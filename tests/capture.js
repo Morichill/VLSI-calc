@@ -17,7 +17,7 @@ simulate(recipe,files,()=>{},()=>{
     fs.writeFileSync(file+'.in',Buffer.from(k.I.buffer,0x67000,0x31000));
     let value;
     const times=[];
-    k.io.timeStep=name==='OXIDI'?(t,dt)=>times.push([t,dt]):null;
+    k.io.timeStep=name==='OXIDI'?(t,dt,ox)=>times.push([t,dt,ox]):null;
     k.io.trace=["PRIOUT","PLOTER"].includes(name)?[]:undefined;
     try{value=k.invoke(name,args)}catch(e){
       if(!expectModel||name!=='OXIDI'||e.message!=='MODEL')throw e;

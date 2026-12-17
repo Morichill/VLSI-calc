@@ -176,6 +176,25 @@ OXID2 steps 78
 1 RESTTL 100 0 0 different, worst 0
 2 GRID 310 0 0 different, worst 0
 3 SUBSTR 310 1 0 different, worst 0
+4 SESTRT 310 1 0 different, worst 0
+5 INPPLO 310 1 0 different, worst 0
+6 INPPLO 310 1 0 different, worst 0
+7 FNI 310 1 0 different, worst 0
+OXID2 steps 53
+8 OXIDI 310 1 0 different, worst 0
+9 SESTRT 310 1 0 different, worst 0
+10 INPPLO 310 1 0 different, worst 0
+11 INPPLO 310 1 0 different, worst 0
+12 FNI 310 1 0 different, worst 0
+OXID2 steps 39
+13 OXIDI 310 1 0 different, worst 0
+14 SESTRT 310 1 0 different, worst 0
+15 INPPLO 310 1 0 different, worst 0
+16 INPPLO 310 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 310 0 0 different, worst 0
+3 SUBSTR 310 1 0 different, worst 0
 4 IMPPAR 310 1 0 different, worst 0
 5 AMOIMP 310 1 0 different, worst 0
 6 IMPLAN 310 1 0 different, worst 0

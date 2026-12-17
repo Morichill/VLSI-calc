@@ -166,7 +166,7 @@ def emit(name):
         if i.address in labels:
             yield 'case '+hex(i.address)+':'
         if i.address == 0x51b36:  # OXID2, accepted step before time accumulation
-            yield '  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4]);'
+            yield '  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);'
         line = translate(i)
         if line:
             yield '  '+line+';'

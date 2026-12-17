@@ -115,7 +115,7 @@ def check(example):
             if name=='OXIDI' and not entry.get('failure'):
                 times=[]
                 def capture_dt(emu,addr,size,unused):
-                    times.append([unpack_from('<f',emu.mem_read(a,4))[0] for a in (0x69a78,0x7d79c)])
+                    times.append([unpack_from('<f',emu.mem_read(a,4))[0] for a in (0x69a78,0x7d79c,0x74978)])
                 uc.hook_add(UC_HOOK_CODE,capture_dt,begin=0x51b36,end=0x51b36)
             if name=='DOINIT':
                 for external in ['RT@Cat','MACHIN','DocuOutput_','ShowDocu_']:
@@ -170,6 +170,8 @@ def check(example):
             if name=='INPPLO':
                 addresses.extend(range(0x670c4,0x670e4,4))
                 addresses.extend([0x6982c,0x69830,0x69a70,0x69a74,0x6a7b8,0x6a7bc,0x6d5dc,0x6d5e0,0x7de70,0x7de74,0x76db0,args[6]])
+            if name=='OXIDI':
+                addresses.extend([0x69a78,0x69a7c])
             if name=='INPPRI':
                 addresses.extend(range(0x670c4,0x67104,4))
                 addresses.extend(range(0x697ec,0x6982c,4))
@@ -216,6 +218,7 @@ if __name__=='__main__':
         'GRID DXSI=.0025 XMAX=1;SUBSTR ELEM=P CONC=1e15;DEPOSIT OXTHI=.1;IMPLANT ELEM=B ENERGY=80 DOSE=2.5e15;PRINT ALL=TRUE',
         'MACRO FILE=sub.mac;PLOT W-LEFT=.05 W-RIGHT=.15;PLOT;PLOT FULL-L=TRUE FULL-R=TRUE;PLOT PAPER=TRUE OVERWRT=FALSE PLOTFIL=test.plt',
         'GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15;PLOT;OXIDIZE MODE="Wet oxidation" TEMP=1000 TIME=10;PLOT;DEPOSIT OXTHI=.4;PLOT;ETCH OXTHI=0;PLOT;ETCH SIDIS=.05;PLOT;EPITAXY ELEM=P TEMP=1050 TIME=2 GROWTHR=.2 DOTPRES=1e-6;PLOT',
+        'GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15;PLOT;OXIDIZE MODE="Dry oxidation" TEMP=1050 OXTHI=.02;PLOT;OXIDIZE MODE="Wet oxidation" TEMP=1000 TIME=5;PLOT',
         hot,'FAIL:'+hot.replace('HTII=TRUE ELEM=B','HTII=TRUE ELEM=P'),
         'GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15[S];PARAMS REFFIL=fit.ref;OPTIMIZE PROFILE=TRUE MXSTEP=2',
         'GRID DXSI=.02 XMAX=3;SUBSTR ELEM=B CONC=1e15[S];DEPOSIT OXTHI=.05um[S];SENSITIV DO=TRUE;OPTIMIZE OXTHI=.08um']:

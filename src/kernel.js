@@ -6021,7 +6021,7 @@ case 0x51af8:
   edx=I[(0x63a34)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
 case 0x51b36:
-  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4]);
+  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   ecx=eax|0;
