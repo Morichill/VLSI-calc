@@ -218,7 +218,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     statusText();stages();draw();
   };
   worker.onerror=e=>{cancel();lastError=e.message||tr('failed');statusText();draw()};
-  worker.postMessage([payload,files,record,watch]);
+  worker.postMessage([payload,files,record,watch,strictICE]);
 }
 $('run').onclick=()=>{if(worker){if(docs[active].trace)docs[active].trace.reason=tr('stop');cancel();statusText();draw()}else run()};
 

@@ -59,6 +59,11 @@ const header=text=>text.split(/\r?\n/).slice(0,20);
 const sample=require('node:fs').readFileSync('Icecrem/hpgl.dat','ascii');
 const plotted=run(boron+'PLOT PAPER=TRUE').plots[0];
 assert.deepEqual(header(plotted.hpgl),header(sample));
+const stampPlot=legacyDate=>simulate('GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=Ga CONC=1e17\nPARAMS NDEC=4 REPMAX=1e22 TOTAL=TRUE\nPLOT PAPER=TRUE',{},()=>{},()=>{
+  const k=make();k.io.now=new Date(2010,8,8,10,34,8);k.io.legacyDate=legacyDate;return k;
+}).plots[0].hpgl.split(/\r?\n/);
+assert.deepEqual(stampPlot(true).slice(0,267),sample.split(/\r?\n/).slice(0,267));
+assert.match(stampPlot(false)[265],/8-SEP-10/);
 assert.equal(run(boron+'PLOT WHENLAST=TRUE\nDEPOSIT OXTHI=.1').plots[0].output.screen,false);
 assert.equal(run(boron+'PLOT WHENLAST=TRUE\nCOMMENT ok\nEND').plots[0].output.screen,true);
 assert.throws(()=>run('MACRO FILE=x.mac',{'x.mac':'MACRO FILE=x.mac'}),/LIMIT/);

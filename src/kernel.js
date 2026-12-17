@@ -188,7 +188,16 @@ const io=(()=>{
       default:throw Error(op);
     }
   }
-  return {call,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
+  // MACHIN 20e51..21351. Preserve its year overflow only for legacy exports.
+  function stamp(date=new Date(),legacy=true){
+    const months='JAN FEB MAR APR MAI JUN JUL AUG SEP OCT NOV DEZ'.split(' ');
+    const pair=v=>String(v).padStart(2,'0');
+    const y=date.getFullYear()-1900;
+    const year=legacy?String.fromCharCode(48+Math.trunc(y/10))+(y%10):pair(date.getFullYear()%100);
+    put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
+    put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
+  }
+  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -19672,6 +19681,7 @@ case 0x46b7d:
   esp-=4; AXIS();
   z=I[(esp + 0x58)>>2]-(0|0);
   if(io.cover)io.cover[290058]|=(z!=0?1:2); if(z!=0){pc=0x47b69; continue};
+  io.stamp(io.now,!!io.legacyDate);
   s[t-1]=F[(0x6dbf4)>>2]; t--;
   s[t]=s[t]+view.getFloat32(0x5edc7,true);
   F[(esp + 0x8c)>>2]=s[t]; t++;

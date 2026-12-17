@@ -70,8 +70,8 @@
 <script id="worker" type="text/plain">/*CORE*/
 onmessage=e=>{
   try{
-    const [source,files,record,watch]=e.data;
-    const result=simulate(source,files,(i,n,cmd,detail)=>postMessage({i,n,cmd,detail}),iceKernel,record,watch);
+    const [source,files,record,watch,legacyDate]=e.data;
+    const result=simulate(source,files,(i,n,cmd,detail)=>postMessage({i,n,cmd,detail}),()=>{const k=iceKernel();k.io.legacyDate=legacyDate;return k},record,watch);
     if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
     else postMessage({result});
   }catch(error){postMessage({error:error.message})}

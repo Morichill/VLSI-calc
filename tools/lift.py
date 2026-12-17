@@ -94,6 +94,8 @@ def translate(i):
         return 'I[0x90100>>2]|='+('1' if i.address==0x42590 else '2')
     if m == 'call':
         name = rev[int(a,16)]
+        if i.address==0x46d10 and name=='MACHIN':
+            return 'io.stamp(io.now,!!io.legacyDate)'
         if name in names:
             return 'esp-=4; '+name+'()'
         if (0x2b2b0<=i.address<0x2bb40 or 0x46120<=i.address<0x4ada0 or 0x53fd0<=i.address<=0x546ef or 0x3cb50<=i.address<0x3e1b0 or 0x48370<=i.address<=0x483fd or 0x30bb0<=i.address<=0x38d9e or 0x39750<=i.address<=0x39d17) and (name.startswith('RT@') or name.startswith('IF@X')):

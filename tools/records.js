@@ -144,7 +144,16 @@ const io=(()=>{
       default:throw Error(op);
     }
   }
-  return {call,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
+  // MACHIN 20e51..21351. Preserve its year overflow only for legacy exports.
+  function stamp(date=new Date(),legacy=true){
+    const months='JAN FEB MAR APR MAI JUN JUL AUG SEP OCT NOV DEZ'.split(' ');
+    const pair=v=>String(v).padStart(2,'0');
+    const y=date.getFullYear()-1900;
+    const year=legacy?String.fromCharCode(48+Math.trunc(y/10))+(y%10):pair(date.getFullYear()%100);
+    put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
+    put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
+  }
+  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
