@@ -45,7 +45,7 @@ function readWafer(raw){
 $('waferDesign').onclick=()=>{
   const defaults=docs[active].wafer||waferDefaults;
   const fields=Object.keys(waferDefaults).map(k=>'<label>'+tr(k)+'<input id="wafer_'+k+'" type="'+(typeof waferDefaults[k]==='number'?'number" step="any':'text')+'" value="'+esc(defaults[k])+'"></label>').join('');
-  dialog(tr('waferDesign'),'<div id="waferLab" class="scienceLab"><div class="measureTools">'+fields+'</div><div id="waferError" role="alert"></div><div class="waferGrid"><div id="waferSketch"></div><div><h3>'+tr('waferAxes')+'</h3><div id="waferMatrix"></div><p>'+tr('chipSelect')+'</p><div id="chipInfo"></div><div class="actions"><button id="applyWafer" class="primary">'+tr('apply')+'</button><button id="waferFile">JSON ↓</button></div></div></div><small>'+tr('waferNote')+'</small></div>');
+  dialog(tr('waferDesign'),'<div id="waferLab" class="scienceLab"><div class="measureTools">'+fields+'</div><div id="waferError" role="alert"></div><div class="waferGrid"><div id="waferSketch"></div><div><h3>'+tr('waferAxes')+'</h3><div id="waferMatrix"></div><p>'+tr('chipSelect')+'</p><div id="chipInfo"></div><div class="actions"><button id="applyWafer" class="primary">'+tr('apply')+'</button><button id="waferFile">JSON ↓</button><button id="geometry2">'+tr('geometry2')+'</button></div></div></div><small>'+tr('waferNote')+'</small></div>');
   let spec,geometry,chosen=defaults.die||'0,0';
   function selectDie(id){
     const die=geometry.dies.find(v=>v.id===id)||geometry.dies.find(v=>v.id==='0,0')||geometry.dies[0];
@@ -72,6 +72,7 @@ $('waferDesign').onclick=()=>{
     $('waferMatrix').innerHTML='<table><tbody>'+axes.map((a,i)=>'<tr><th>'+'XYZ'[i]+'</th>'+a.map(v=>'<td>'+v.toFixed(6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
     selectDie(chosen);
   }
+  $('geometry2').onclick=contourEditor;
   $('waferSketch').onclick=e=>{if(e.target.dataset.die)selectDie(e.target.dataset.die)};
   $('waferLab').oninput=render;
   $('applyWafer').onclick=()=>{docs[active].wafer=spec;changed=true;renderTabs();scheduleDraft();$('dialog').close()};
