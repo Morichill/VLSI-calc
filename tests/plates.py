@@ -10,7 +10,8 @@ with studio() as p:
     assert p.locator('.figurePanel').count()==4
     assert p.locator('.commonLegend').count()==1
     p.click('#pens summary')
-    assert p.locator('[data-pen]').count()>5
+    p.wait_for_function("document.querySelectorAll('#penPreview [data-pen]').length>5")
+    assert p.evaluate("penPreview('IN;SP3;PU0,0;PD100,100;',.35).includes('data-pen=\\\"3\\\"')")
     p.click('#pens summary')
     p.fill('#panelW','112')
     p.press('#panelW','Tab')

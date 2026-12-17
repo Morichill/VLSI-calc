@@ -15,7 +15,7 @@ function runLabel(source,fs){
   return 'ICE-'+(h>>>0).toString(16).padStart(8,'0').toUpperCase();
 }
 function penPreview(text,weight){
-  const pattern=/LB([^\x03]*)\x03|(?:^|[\s;])(SP|PU|PD|PA|PR|IN|RO)\s*([^;]*);/gi;
+  const pattern=/LB([^\x03]*)\x03|(SP|PU|PD|PA|PR|IN|RO)\s*([^;]*);/gi;
   let x=0,y=0,pen=1,down=false,relative=false,angle=0,lines='',l=0,r=1,t=0,b=1;
   for(const m of text.matchAll(pattern)){
     const color=colors[(Math.max(1,pen)-1)%colors.length];

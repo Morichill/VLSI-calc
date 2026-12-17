@@ -581,7 +581,16 @@ const io=(()=>{
       default:throw Error(op);
     }
   }
-  return {call,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
+  // MACHIN 20e51..21351. Preserve its year overflow only for legacy exports.
+  function stamp(date=new Date(),legacy=true){
+    const months='JAN FEB MAR APR MAI JUN JUL AUG SEP OCT NOV DEZ'.split(' ');
+    const pair=v=>String(v).padStart(2,'0');
+    const y=date.getFullYear()-1900;
+    const year=legacy?String.fromCharCode(48+Math.trunc(y/10))+(y%10):pair(date.getFullYear()%100);
+    put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
+    put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
+  }
+  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -20065,6 +20074,7 @@ case 0x46b7d:
   esp-=4; AXIS();
   z=I[(esp + 0x58)>>2]-(0|0);
   if(io.cover)io.cover[290058]|=(z!=0?1:2); if(z!=0){pc=0x47b69; continue};
+  io.stamp(io.now,!!io.legacyDate);
   s[t-1]=F[(0x6dbf4)>>2]; t--;
   s[t]=s[t]+view.getFloat32(0x5edc7,true);
   F[(esp + 0x8c)>>2]=s[t]; t++;
@@ -36727,8 +36737,8 @@ if(typeof module!=='undefined')module.exports=simulate;
 
 onmessage=e=>{
   try{
-    const [source,files,record,watch]=e.data;
-    const result=simulate(source,files,(i,n,cmd,detail)=>postMessage({i,n,cmd,detail}),iceKernel,record,watch);
+    const [source,files,record,watch,legacyDate]=e.data;
+    const result=simulate(source,files,(i,n,cmd,detail)=>postMessage({i,n,cmd,detail}),()=>{const k=iceKernel();k.io.legacyDate=legacyDate;return k},record,watch);
     if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
     else postMessage({result});
   }catch(error){postMessage({error:error.message})}
@@ -37469,7 +37479,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     statusText();stages();draw();
   };
   worker.onerror=e=>{cancel();lastError=e.message||tr('failed');statusText();draw()};
-  worker.postMessage([payload,files,record,watch]);
+  worker.postMessage([payload,files,record,watch,strictICE]);
 }
 $('run').onclick=()=>{if(worker){if(docs[active].trace)docs[active].trace.reason=tr('stop');cancel();statusText();draw()}else run()};
 
@@ -38555,7 +38565,7 @@ function runLabel(source,fs){
   return 'ICE-'+(h>>>0).toString(16).padStart(8,'0').toUpperCase();
 }
 function penPreview(text,weight){
-  const pattern=/LB([^\x03]*)\x03|(?:^|[\s;])(SP|PU|PD|PA|PR|IN|RO)\s*([^;]*);/gi;
+  const pattern=/LB([^\x03]*)\x03|(SP|PU|PD|PA|PR|IN|RO)\s*([^;]*);/gi;
   let x=0,y=0,pen=1,down=false,relative=false,angle=0,lines='',l=0,r=1,t=0,b=1;
   for(const m of text.matchAll(pattern)){
     const color=colors[(Math.max(1,pen)-1)%colors.length];
