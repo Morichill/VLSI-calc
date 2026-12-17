@@ -111,3 +111,12 @@ dialog:has(#compareLab),dialog:has(#layerSheet){width:min(940px,95vw)}
 
 
 #layerInput input{width:110px}
+
+dialog:has(.scienceLab){width:min(1050px,96vw)}
+.scienceLab label{gap:5px;flex-wrap:wrap}
+.scienceLab input:not([type=checkbox],[type=range]){max-width:118px}
+.scienceLab small{display:block;color:#506886}
+#modelBar{flex-wrap:wrap}
+#fieldImage{display:block;height:min(49vh,530px);cursor:crosshair}
+#traceChart svg{max-height:145px}
+#gridMessage,#vertex{font-size:12px;color:#405978}
