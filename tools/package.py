@@ -1,0 +1,24 @@
+"""Assemble and verify the offline distribution from the current sources."""
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+from subprocess import run
+import sys
+
+root = Path(__file__).resolve().parents[1]
+for script in ("build.py", "roadmap.py"):
+    run([sys.executable, str(root / "tools" / script)], cwd=root, check=True)
+paths = [
+    "ICECREM.html", "README.md", "REVERSE.md", "roadmap/BSU-1500.html",
+    "roadmap/COMPARISON.md", "roadmap/1500.md", "roadmap/plan.json",
+]
+output = root / "ICECREM-portable.zip"
+temp = output.with_suffix(".zip.tmp")
+with ZipFile(temp, "w", ZIP_DEFLATED, compresslevel=9) as archive:
+    for name in paths:
+        archive.write(root / name, arcname=name)
+with ZipFile(temp) as archive:
+    for name in paths:
+        if archive.read(name) != (root / name).read_bytes():
+            raise RuntimeError(f"Archive mismatch for {name}")
+temp.replace(output)
+print(output, output.stat().st_size, "bytes")

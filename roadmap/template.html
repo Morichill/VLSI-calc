@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>БГУ · VLSI Studio · 1500 шагов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c48;background:#f2f6fb;font:15px/1.5 "Segoe UI",Arial,sans-serif}header{background:#0b1c38;color:white;padding:16px max(4vw,16px);display:flex;gap:22px;align-items:center;flex-wrap:wrap}header b{font-size:20px}header b span{color:#45e4d3}button,select,input{border:1px solid #cbd8e7;border-radius:6px;background:white;color:inherit;padding:8px 10px;font:inherit;font-size:14px;max-width:100%}button,select,summary,input[type=checkbox]{cursor:pointer}button:hover{border-color:#128781}header button{background:#1f3655;border-color:#354d6b}.on,header .on{background:#087c78;color:#fff;border-color:#087c78}main{margin:auto;padding:24px 4vw 50px;max-width:1540px}h1{font-size:clamp(22px,3vw,32px);line-height:1.23;margin:4px 0 8px}h2,h3,p{margin:5px 0 10px}h2{font-size:21px}h3{font-size:17px}p{max-width:105ch}.muted,small{color:#526b86}section,article,details{background:white;border:1px solid #dbe3ef;border-radius:9px;padding:16px;margin:12px 0}summary{font-weight:600}details p{white-space:pre-line;margin-top:10px}.horizontal,.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}.filter{margin:16px 0}#search{flex:auto;min-width:155px}progress{accent-color:#008378;width:min(280px,50vw)}a{color:#095eaa;text-decoration:none}a:hover{text-decoration:underline}.wave{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.wave button{padding:14px;text-align:left}.wave b,.wave span{display:block}.wave span{font-size:13px;opacity:.86;margin-top:5px}article{padding:0;overflow:hidden}.intro{background:#e8f1fc;padding:14px 18px}.intro small{font-size:13px}.intro p{margin:4px 0}.item{display:grid;grid-template-columns:74px 1fr 120px;gap:14px;align-items:start;padding:12px 18px;border-top:1px solid #e1e9f3}.item input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#007d7c}.item input:not([type=checkbox]){grid-column:2/-1;width:100%}.done{background:#ecfaf6}.blocked{background:#fff6ea}.item>div:nth-child(3){color:#41607a}.cap{font-size:12px;font-weight:600;color:#54718d;background:#f9fbfe}#refs section{border-left:4px solid #0e9286}#refs p{max-width:95ch}#message{color:#855100}#title{color:#087c78;font-weight:600}#pageNav{justify-content:center}#count{font-weight:600}.num{font-variant-numeric:tabular-nums;font-weight:600}#top{align-items:baseline}
+@media(max-width:850px){.item{grid-template-columns:68px 1fr;padding:12px;gap:6px}.item>div:nth-child(3){grid-column:2}.item select{grid-column:2;width:135px}.cap{display:none}.wave{grid-template-columns:1fr 1fr}header{gap:10px}.right{margin-left:0}.filter>*{flex:auto}}
+@media print{header,.filter,.wave,#pageNav,#memory,details,.cap,#dataTools{display:none}main{padding:0}article,section{overflow:visible}body{background:white;font-size:10pt}.item{break-inside:avoid;grid-template-columns:15mm 1fr 25mm}.intro{break-after:avoid}}
+</style>
+<header><b>VLSI <span>Studio</span></b> БГУ · проект развития <button class="right on" id="plan">1500 шагов</button><button id="compare">Аналоги и источники</button></header>
+<main>
+<div id="top" class="horizontal"><span id="title">ОБУЧЕНИЕ И ИССЛЕДОВАНИЯ</span><span class="right muted">17 декабря 2026</span></div>
+<h1>1500 функций для VLSI Studio</h1>
+<p class="muted">Белорусский государственный университет · проект для обсуждения · 15 направлений · 150 групп функций</p>
+<details><summary>Как пользоваться планом</summary><p id="intro"></p></details>
+<div id="work">
+<div id="dataTools" class="horizontal"><span id="count"></span><progress id="progress" max="1500"></progress><button class="right" id="save">Сохранить отметки</button><button id="load">Загрузить отметки</button><input type="file" id="file" accept=".json" hidden></div>
+<small id="memory">Зелёные отметки сборки можно переопределить локально. Для переноса на другой компьютер сохраните отметки в файл. Записи не передаются в сеть.</small>
+<p role="status" id="message"></p>
+<div class="wave" id="waves"></div>
+<div class="filter"><input id="search" type="search" placeholder="Номер, материал, модель, функция" aria-label="Поиск">
+<select id="section" aria-label="Направление"><option value="0">Все направления</option></select>
+<select id="filter" aria-label="Статус"><option value="">Все статусы</option><option value="ready">Доступны по порядку</option><option value="no">Открыты</option><option value="yes">Готовы</option><option value="block">Нужны данные</option></select>
+<select id="order" aria-label="Порядок"><option value="num">По номеру</option><option value="pilot">По очереди внедрения</option></select>
+<button id="clear">Сбросить фильтры</button></div>
+<div id="pageNav" class="horizontal"><button id="prev">←</button><span id="summary"></span><button id="next">→</button></div><div id="rows"></div>
+</div>
+<div hidden id="refs"></div>
+</main>
+<script>
+'use strict';
+const data=/*PLAN*/;
+const $=id=>document.getElementById(id),num=n=>String(n).padStart(4,'0'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let index=0,wave=-1,edits={};
+const key='VLSI-BSU-software-v2';
+function clean(o){
+ if(!o||Array.isArray(o)||typeof o!=='object')throw Error();
+ const safe={};
+ for(const [id,v] of Object.entries(o)){
+   if(!/^[1-9]\d*$/.test(id)||+id>1500||!['no','yes','block'].includes(v.status)||typeof v.note!=='string')throw Error();
+   safe[id]={status:v.status,note:v.note.slice(0,1000)};
+ }
+ return safe;
+}
+try{edits=clean(JSON.parse(localStorage.getItem(key)||'{}'))}catch{$('memory').textContent='Локальное хранение недоступно. Сохраняйте отметки в файл.'}
+$('intro').textContent=data.intro;
+data.sections.forEach((s,i)=>$('section').add(new Option((i+1)+' · '+s.title,i+1)));
+const status=id=>edits[id]?.status||data.road[id-1]?.status||'no';
+const positions=data.waves.flat();
+const ordered=data.road.slice().sort((r,s)=>positions.indexOf(r.package)-positions.indexOf(s.package)||r.id-s.id);
+function count(){
+ const n=data.road.filter(r=>status(r.id)==='yes').length;
+ $('count').textContent=n+' из 1500 выполнено';$('progress').value=n;
+ $('waves').innerHTML=data.labels.map((s,i)=>{
+   const slice=data.road.filter(r=>r.wave===i);
+   return '<button data-wave="'+i+'" class="'+(wave===i?'on':'')+'"><b>'+(i+1)+' · '+s+'</b><span>'+slice.filter(r=>status(r.id)==='yes').length+' из '+slice.length+' шагов</span></button>'
+ }).join('');
+}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(edits))}catch{$('memory').textContent='Сохраните отметки в файл перед выходом.'}
+ count();
+}
+function show(){
+ count();
+ const q=$('search').value.trim().toLowerCase(),s=+$('section').value,f=$('filter').value;
+ const list=($('order').value==='pilot'?ordered:data.road).filter(r=>{
+   if((wave>=0&&wave!==r.wave)||(s&&s!==r.section))return false;
+   if(f==='ready'?(status(r.id)!=='no'||(r.before&&status(r.before)!=='yes')):(f&&f!==status(r.id)))return false;
+   if(/^\d{1,4}$/.test(q))return +q===r.id;
+   return [r.t,r.action,r.ok,edits[r.id]?.note,data.sections[r.section-1].owner,data.sections[r.section-1].title].join(' ').toLowerCase().includes(q)
+ });
+ index=Math.max(0,Math.min(index,Math.ceil(list.length/30)-1));
+ $('prev').disabled=!index;$('next').disabled=list.length<=(index+1)*30;
+ $('summary').textContent=list.length?(index*30+1)+'–'+Math.min((index+1)*30,list.length)+' из '+list.length:'По запросу шагов нет';
+ let text='',last=null;
+ for(const r of list.slice(index*30,(index+1)*30)){
+   const sec=data.sections[r.section-1];
+   if(r.package!==last){
+    if(last)text+='</article>';
+    text+='<article><div class="intro"><small>'+data.labels[r.wave]+' · '+r.section+'. '+sec.title+' · '+sec.owner+'</small><h3>'+r.t+'</h3><p><b>Проверка группы</b> · '+esc(r.ok)+'.</p>'+(r.evidence?'<p style="color:#007469"><b>✓ В сборке</b> · '+esc(r.evidence)+'</p>':'')+'<p>Ориентиры — '+sec.links.map(k=>'<a href="#ref-'+k+'" data-ref="'+k+'">'+esc(data.sources[k].name)+'</a>').join(', ')+'.</p></div><div class="item cap"><span>ШАГ</span><span>ЧТО ДОБАВИТЬ В ПРОГРАММУ</span><span>СТАТУС</span></div>';
+    last=r.package;
+   }
+   const st=status(r.id);
+   text+='<div data-id="'+r.id+'" class="item '+(st==='yes'?'done':st==='block'?'blocked':'')+'"><label class="num"><input type="checkbox" '+(st==='yes'?'checked':'')+'>'+num(r.id)+'</label><div>'+esc(r.action)+'<br><small>'+(r.before?'После шага '+num(r.before):'Начало задачи')+'</small></div><select aria-label="Статус '+r.id+'">'+[['no','Открыт'],['yes','Готов'],['block','Нужны данные']].map(([k,v])=>'<option value="'+k+'" '+(st===k?'selected':'')+'>'+v+'</option>').join('')+'</select><input aria-label="Подтверждение '+r.id+'" maxlength="1000" placeholder="Ссылка на результат, ответственный или причина остановки" value="'+esc(edits[r.id]?.note||'')+'"></div>';
+ }
+ $('rows').innerHTML=text+(last?'</article>':'')
+}
+$('rows').oninput=e=>{
+ const row=e.target.closest('[data-id]');if(!row)return;
+ const id=row.dataset.id,sel=row.querySelector('select'),box=row.querySelector('[type=checkbox]'),note=row.querySelector('[maxlength]');
+ if(e.target===box)sel.value=box.checked?'yes':'no';
+ box.checked=sel.value==='yes';row.className='item '+(box.checked?'done':sel.value==='block'?'blocked':'');
+ edits[id]={status:sel.value,note:note.value};persist();
+ if(e.target!==note&&$('filter').value)show();
+};
+$('waves').onclick=e=>{const b=e.target.closest('button');if(b){const n=+b.dataset.wave;wave=wave===n?-1:n;index=0;show()}};
+for(const k of ['search','section','filter','order'])$(k).oninput=()=>{index=0;show()};
+$('clear').onclick=()=>{wave=-1;index=0;$('search').value='';$('section').value='0';$('filter').value='';show()};
+$('prev').onclick=()=>{index--;show()};$('next').onclick=()=>{index++;show()};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({plan:key,edits:Object.fromEntries(data.road.filter(r=>edits[r.id]||r.status==='yes').map(r=>[r.id,edits[r.id]||{status:'yes',note:r.evidence}]))},null,2)],{type:'application/json'}));
+ a.download='BSU-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ try{const x=JSON.parse(await f.text());if(x.plan!==key)throw Error();const next=clean(x.edits);
+ if(!Object.keys(edits).length||confirm('Заменить текущие отметки загруженными?')){edits=next;persist();show();$('message').textContent='Отметки загружены.'}}
+ catch{$('message').textContent='Не удалось прочитать отметки. Текущие записи сохранены.'}
+ $('file').value=''
+};
+$('refs').innerHTML='<h2>Аналоги и ориентиры</h2><p>Обзор опубликованных описаний. Коммерческие продукты не запускались. Доступ к лицензиям БГУ не предполагается.</p>'+Object.entries(data.sources).map(([id,x])=>'<section id="ref-'+id+'"><h3><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+' ↗</a></h3><p>'+esc(x.feature)+'</p><p><b>Предложение для БГУ.</b> '+esc(x.proposal)+'</p><small>'+esc(x.limit)+'</small></section>').join('');
+function tab(ref){$('work').hidden=ref;$('refs').hidden=!ref;$('plan').classList.toggle('on',!ref);$('compare').classList.toggle('on',ref)}
+$('plan').onclick=()=>tab(false);$('compare').onclick=()=>tab(true);
+$('rows').onclick=e=>{if(e.target.dataset.ref)tab(true)};
+show()
+</script></html>
