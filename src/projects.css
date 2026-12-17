@@ -131,3 +131,14 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 #movingLayers svg{max-height:30vh;display:block;background:#f5f9fc;font-size:13px;fill:#315275;margin-bottom:5px}
 .plotMark[data-snap]{cursor:pointer}
 #motion select{max-width:min(60vw,310px)}
+
+#rowWindow{height:51vh;overflow:auto;margin:7px 0;border:1px solid var(--line)}
+#rowWindow table{border-collapse:separate;border-spacing:0;min-width:max-content}
+#rowWindow :is(td,th){height:30px;padding:3px 8px;background:white;cursor:pointer;user-select:none}
+#rowWindow tr[aria-selected=true] td{background:#c1f2eb}
+#rowWindow th{position:sticky;top:0;background:#e6effb;z-index:2}
+#rowWindow tr[data-row] td:nth-child(-n+3),#rowWindow th:nth-child(-n+3){position:sticky;left:0;min-width:86px;max-width:86px;z-index:1}
+#rowWindow :is(td,th):nth-child(2){left:86px!important}
+#rowWindow :is(td,th):nth-child(3){left:172px!important;min-width:200px!important;border-right:1px solid #acc4dd}
+#rowWindow th:nth-child(-n+3){z-index:3}
+#tableStats{font-size:12px}

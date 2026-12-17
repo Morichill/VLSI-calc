@@ -156,6 +156,7 @@ function draw(){
   }
   if(profileOptions.endNames)svg+=profileLabels(ends,top,bottom,right);
   canvas.innerHTML=svg+'</g><path id="cursor" stroke="#8596af" stroke-dasharray="4 3"/></svg>';
+  bindNodeMarker(canvas,plots,frame);
   if(access.labels!==100)for(const el of canvas.querySelectorAll('svg text'))el.style.fontSize=(Number(el.getAttribute('font-size'))*access.labels/100)+'px';
   canvas.onpointerleave=()=>{$('tip').hidden=true;$('cursor')?.removeAttribute('d')};
   canvas.onpointermove=e=>{
