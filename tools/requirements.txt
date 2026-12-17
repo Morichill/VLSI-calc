@@ -1,3 +1,4 @@
 capstone==5.0.9
 unicorn==2.1.4
 playwright==1.66.0
+pypdf==7.4.1

@@ -179,7 +179,7 @@ function listingPreview(file){
 function printSheet(html){
   const s=printSettings;
   $('pageSize').textContent='@page { size: '+s.size+' '+s.dir+'; margin:'+s.margin+'mm }';
-  $('paper').style.fontSize=s.font+'pt';$('paper').style.filter=s.gray?'grayscale(1)':'none';
+  $('paper').style.fontSize=s.font+'pt';$('paper').style.filter='none';$('paper').classList.toggle('inkOnly',s.gray);
   $('paper').innerHTML='<h2>VLSI Studio · '+esc(fileName)+'</h2>'+html;
   $('dialog').close();document.body.classList.add('printSheet');
   window.print();
@@ -199,13 +199,18 @@ function printSetup(){
   if(!$('dashboard').hidden&&page!=='electro')parts[page==='sensitivity'?'SENSITIV':'OPTIMIZE']=$('dashboard').innerHTML;
   parts.logbook='<pre>'+esc(processLog())+'</pre>';
   for(const f of result?.saved||[])if(['print','document'].includes(f.kind))parts[f.name]='<pre>'+esc(f.text)+'</pre>';
-  dialog(tr('printerSetup'),'<div class="checks">'+Object.keys(parts).map((k,i)=>checkBox('part'+i,tr(k),i===0)).join('')+'</div><label class="row">'+tr('paperSize')+' <select id="size">'+['A4','A3','Letter'].map(k=>opt(k,k)).join('')+'</select></label><label class="row">'+tr('orientation')+' <select id="dir">'+['portrait','landscape'].map(k=>opt(k,tr(k))).join('')+'</select></label>'+['margin','font'].map(k=>'<label class="row">'+tr(k)+' <input id="'+k+'" type="number" min="'+(k==='margin'?0:6)+'" max="30" required value="'+s[k]+'"></label>').join('')+checkBox('gray',tr('mono'),s.gray||current?.plotStyle['B/W-P'])+'<div class="actions">'+btn('printData','printData')+btn('printNow','printNow',true)+'</div><div id="proof"></div>');
+  dialog(tr('printerSetup'),'<div class="checks">'+Object.keys(parts).map((k,i)=>checkBox('part'+i,tr(k),i===0)).join('')+'</div><label class="row">'+tr('paperSize')+' <select id="size">'+['A4','A3','Letter'].map(k=>opt(k,k)).join('')+'</select></label><label class="row">'+tr('orientation')+' <select id="dir">'+['portrait','landscape'].map(k=>opt(k,tr(k))).join('')+'</select></label>'+['margin','font'].map(k=>'<label class="row">'+tr(k)+' <input id="'+k+'" type="number" min="'+(k==='margin'?0:6)+'" max="30" required value="'+s[k]+'"></label>').join('')+checkBox('gray',tr('mono'),s.gray||current?.plotStyle['B/W-P'])+'<div class="actions">'+btn('printData','printData')+(current?btn('platePrint','platePrint'):'')+btn('printNow','printNow',true)+'</div><div id="proof"></div>');
   $('size').value=s.size;$('dir').value=s.dir;
   function proof(){
     const html=Object.values(parts).filter((_,i)=>$('part'+i).checked).join('<hr>');
     $('proof').innerHTML=html;$('proof').style.filter=$('gray').checked?'grayscale(1)':'none';$('printNow').disabled=!html;
   }
   $('content').onchange=()=>{if($('proof'))proof()};proof();
+  if($('platePrint'))$('platePrint').onclick=()=>{
+    if(!$('margin').reportValidity())return;
+    Object.assign(s,{size:$('size').value,dir:$('dir').value,margin:$('margin').valueAsNumber,gray:$('gray').checked});
+    scientificPrint();
+  };
   $('printData').onclick=()=>printColumns(true);
   $('printNow').onclick=()=>{
     if(!$('margin').reportValidity()||!$('font').reportValidity())return;

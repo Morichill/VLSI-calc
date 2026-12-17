@@ -211,6 +211,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
       statusText();draw();return;
     }
     result=data.result;
+    if(result)result.runLabel=runLabel(payload,files);
     if(result){docs[active].stale=false;if(!edited)flow()}
     const style=result?.plots.at(-1)?.plotStyle||{};
     $('quantity').value=style.ACTIVE||style.CARRIER||style.TOTAL||style.IDIV===false?'configured':'total';

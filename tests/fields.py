@@ -16,6 +16,8 @@ with studio() as p:
     assert first and p.locator('.isoLine').first.get_attribute('d')!=first
     assert p.locator('[fill="url(#missingField)"]').count()
     assert '▶' in p.text_content('#fieldImage')
+    with p.expect_download() as dl:p.click('#gridSvg')
+    assert 'class="isoLine"' in dl.value.path().read_text(encoding='utf8')
     p.select_option('#gridSource','ice')
     assert p.locator('#gridIndex option').count()==4
     assert p.is_disabled('#fluxArrows')
