@@ -59,10 +59,15 @@ const header=text=>text.split(/\r?\n/).slice(0,20);
 const sample=require('node:fs').readFileSync('Icecrem/hpgl.dat','ascii');
 const plotted=run(boron+'PLOT PAPER=TRUE').plots[0];
 assert.deepEqual(header(plotted.hpgl),header(sample));
-const stampPlot=legacyDate=>simulate('GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=Ga CONC=1e17\nPARAMS NDEC=4 REPMAX=1e22 TOTAL=TRUE\nPLOT PAPER=TRUE',{},()=>{},()=>{
+const stampPlot=legacyDate=>simulate('GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=Ga CONC=1e17\nIMPLANT ELEM=As ENERGY=150keV DOSE=1e15cm^-2\nPARAMS NDEC=4 REPMAX=1e22 TOTAL=TRUE\nPLOT PAPER=TRUE',{},()=>{},()=>{
   const k=make();k.io.now=new Date(2010,8,8,10,34,8);k.io.legacyDate=legacyDate;return k;
 }).plots[0].hpgl.split(/\r?\n/);
-assert.deepEqual(stampPlot(true).slice(0,267),sample.split(/\r?\n/).slice(0,267));
+const paper=stampPlot(true),reference=sample.split(/\r?\n/);
+// The original process deck is unknown. Compare the frame, pen changes and legends, not the data curves.
+assert.deepEqual(paper.slice(0,369),reference.slice(0,369));
+const legends=lines=>lines.flatMap((v,j)=>/^ LB(TOTAL|GALLIUM|ARSENIC)/.test(v)?lines.slice(j-4,j+2):[]);
+assert.equal(legends(reference).length,18);
+assert.deepEqual(legends(paper),legends(reference));
 assert.match(stampPlot(false)[265],/8-SEP-10/);
 assert.equal(run(boron+'PLOT WHENLAST=TRUE\nDEPOSIT OXTHI=.1').plots[0].output.screen,false);
 assert.equal(run(boron+'PLOT WHENLAST=TRUE\nCOMMENT ok\nEND').plots[0].output.screen,true);
