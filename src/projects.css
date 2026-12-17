@@ -127,3 +127,7 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 #profile3 svg{display:block;height:130px}
 #volumeLab input[type=range]{width:94px}
 #volumeLab output{font-variant-numeric:tabular-nums;min-width:30px}
+
+#movingLayers svg{max-height:30vh;display:block;background:#f5f9fc;font-size:13px;fill:#315275;margin-bottom:5px}
+.plotMark[data-snap]{cursor:pointer}
+#motion select{max-width:min(60vw,310px)}

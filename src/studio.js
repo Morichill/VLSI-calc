@@ -67,18 +67,21 @@ $('ramp').onclick=()=>{thermalView=true;scene(current)};
 function scene(r){
   $('slice').classList.toggle('active',!thermalView);$('ramp').classList.toggle('active',thermalView);
   $('sceneTitle').textContent=r?labels[r.i]:'';
+  $('evolve').disabled=!r||!result?.frames?.length;
   $('layerLab').disabled=!r;
   const target=$('wafer');
   if(!r){target.textContent=tr(worker?'wait':'missing');return}
   const svg=body=>'<svg viewBox="0 0 720 250" width="100%" height="100%" fill="#c8e6fa" font-size="14">'+body+'</svg>';
   if(thermalView){
     let t=0,max=1,segments=[];
-    for(const {p,cmd,line} of blocks()){
-      if(line>=r.line)break;
-      if(!['EPITAXY','OXIDIZE'].includes(cmd)||!p.TIME)continue;
-      const time=p.TIME.replace(/\[S\]/i,''),dt=parseFloat(time)*(/s$/i.test(time)?1/60:/h$/i.test(time)?60:1);
-      const a=parseFloat(p.TEMP),b=a+dt*(parseFloat(p.TRTE)||0);
-      segments.push([t,a,t+dt,b]);max=Math.max(max,a,b);t+=dt;
+    let start;
+    for(const f of result.frames.slice(0,r.frameCount)){
+      if(f.experiment!==r.experiment)continue;
+      if(f.kind==='start')start=f;
+      if(f.kind==='end'&&start){
+        segments.push([start.time,start.temperature,f.time,f.temperature]);
+        max=Math.max(max,start.temperature,f.temperature);t=f.time;start=null;
+      }
     }
     if(!t){target.textContent=tr('noHeat');return}
     const X=x=>65+620*x/t,Y=y=>210-175*y/max;

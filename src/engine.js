@@ -10,6 +10,12 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   const symbols=['','B','P','Sb','As','Ga','Al','BF2'];
   const names=['','boron','phosphorus','antimony','arsenic','gallium','aluminium','bf2'];
   let interfaceShift=0,temperature=null,beam=null;
+  const frames=[];
+  let clock=0,experiment=0,gas='',stepCount=0;
+  function frame(kind,extra={}){
+    const oxide=fp(0x74978)/fp(0x68a74);
+    frames.push({time:clock,oxide,front:interfaceShift,temperature,gas,line,experiment,kind,...extra});
+  }
   const steps=[], plots=[], saved=[], cache=new Map();
   let plotStyle={},report={},line=1, p={}, title='', reference='', decades=4, metadata=[], mode='TOTAL', grid=null;
   function fail(code,info=''){throw Error([line,code,info].join('|'))}
@@ -409,7 +415,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
     if(!curves.length)fail('EMPTY');
     const ref=reference&&plotStyle.REFER!==false?profile(reference):null;
-    return {interfaceShift,temperature,beam,waferThickness:fp(0x6dc00),plotStyle:{...plotStyle},electric:electrical(no,n,curves),line,title,metadata,mode,x,no,ox,dx,curves,decades,reference,
+    return {interfaceShift,temperature,beam,clock,experiment,frameCount:frames.length,waferThickness:fp(0x6dc00),plotStyle:{...plotStyle},electric:electrical(no,n,curves),line,title,metadata,mode,x,no,ox,dx,curves,decades,reference,
       refs:ref?ref.curves.map(c=>({...c,symbol:symbols[c.id]})):[],notes:ref?.notes||[]};
   }
   function coefficients(addr,keys,units,indices=null){
@@ -480,6 +486,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     fp(arg+4,temp);ip(flag+4,3);
     fp(arg+16,num('NI','cm^-3',1,5e22,invoke('FNI',[arg+4])));ip(flag+16,p.NI?3:rate?0:1);
     ip(0x670c4,+bool("RELUE"));ip(0x670c8,+bool("TSINFO"));
+    gas=epi?'EPITAXY':p.MODE||'Inert ambient';
+    frame('start');
+    const initialTime=clock,initialFront=interfaceShift,initialOx=fp(0x74978);
     if(epi){
       check('TSINFO RELUE TEMP TIME ELEM GROWTHR DOTPRES HICONC NI MFCONC PCONST ACONST');
       const id=element(p.ELEM);
@@ -491,7 +500,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       fp(arg+40,num('HICONC','cm^-3',0,5e22,0));
       ['MFCONC','PCONST','ACONST'].forEach((key,j)=>fp(arg+44+4*j,num(key,'',0,1e29,fp(0x6db78+24*j+id*4))));
       call('EPI');
-      interfaceShift-=time*growth;
+      interfaceShift-=time*growth;clock+=time;
     }else{
       check('TSINFO RELUE HCL TEMP TIME TRTE MODE PRES NI OXTHI NOELEM '+Array.from({length:6},(_,j)=>'ELEM'+(j+1)+' CONC'+(j+1)+' EA'+(j+1)).join(' '));
       const m=['inert ambient','dry oxidation','wet oxidation','general oxidation model','high temperature implantation'].indexOf((p.MODE||'Inert ambient').toLowerCase());
@@ -510,10 +519,19 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       }
       if(m===4&&(!ip(0x6e540)||fp(0x74994)!==fp(0x6e520)||fp(0x74978)!==fp(0x6e524)||
         ip(0x749a0)!==ip(0x6e534)||ip(0x749a4)!==ip(0x6e538)))fail('VALUE','HTII / GRID');
-      const beforeOx=fp(0x74978);
-      call('OXIDI');
-      interfaceShift+=fp(0x74978)-beforeOx;
+      // OXID2 stores the accumulated time at 0x51c3b, even in thickness mode.
+      io.timeStep=(t,dt,consumed)=>{
+        if(watch&&times.length<5000)times.push([t,dt]);
+        if(stepCount++>=50000)return;
+        const elapsed=Math.fround(t+dt);
+        frame('OXID2',{time:initialTime+elapsed,temperature:temp+elapsed*rate,
+          oxide:consumed/fp(0x68a74),front:initialFront+consumed-initialOx});
+      };
+      try{call('OXIDI')}finally{io.timeStep=null}
+      interfaceShift+=fp(0x74978)-initialOx;
+      clock+=p.OXTHI?fp(0x69a78):Math.max(time,frames.at(-1).time-initialTime);
     }
+    frame('end',{temperature:temp+(clock-initialTime)*rate});
   }
   function sources(thermal){
     let count=0;
@@ -571,7 +589,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   let dirty=false;
   const defaults=I.slice(0,0x6dee0/4);
   const times=[];
-  if(watch)io.timeStep=(t,dt)=>{if(times.length<5000)times.push([t,dt])};
+
   function monitored(){
     const from=ip(0x749a0),n=ip(0x749a4),node=watch.node-1;
     const slot=Array.from(I.slice(0x749ac/4,0x749ac/4+ip(0x749a8))).findIndex(id=>symbols[id]===watch.element);
@@ -670,6 +688,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       default:fail('COMMAND',step.cmd);
     }
     dirty=true;
+    if(['SUBSTR','STAT-R','STAT-R/W','DATA'].includes(step.cmd)&&ip(0x749a8)&&!/high-temperature/i.test(p.MODE||'')){
+      if(frames.length)experiment++;
+      clock=0;gas='';frame(step.cmd);
+    }else if(['DEPOSIT','ETCH','IMPLANT'].includes(step.cmd))frame(step.cmd);
     if(watch){
       const after=monitored(),x=watch.threshold;
       stopped=x!=null&&before.oxide!==after.oxide&&(before.oxide-x)*(after.oxide-x)<=0;
@@ -690,7 +712,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
     saved.push({name:'document.txt',kind:'document',text:lines.join('\r\n')});
   }
-  return {plots,saved,stopped,executed,resets};
+  plots.forEach((plot,i)=>{
+    const e=frames[plot.frameCount-1];if(e)(e.plots??=[]).push(i);
+  });
+  return {plots,saved,stopped,executed,resets,frames,truncated:stepCount>50000};
 }
 
 // Keep each replay independent, including material constants. Use the original

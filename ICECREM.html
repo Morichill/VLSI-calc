@@ -272,6 +272,10 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 #profile3 svg{display:block;height:130px}
 #volumeLab input[type=range]{width:94px}
 #volumeLab output{font-variant-numeric:tabular-nums;min-width:30px}
+
+#movingLayers svg{max-height:30vh;display:block;background:#f5f9fc;font-size:13px;fill:#315275;margin-bottom:5px}
+.plotMark[data-snap]{cursor:pointer}
+#motion select{max-width:min(60vw,310px)}
 </style>
 </head>
 <body>
@@ -313,7 +317,7 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
       <div id="hints"></div><div id="issues"></div>
     </div>
     <div id="dashboard" hidden></div>
-    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="layerLab" data-t="layersView"></button><button id="fieldMap" data-t="fieldMap"></button><button id="volumeView" data-t="volumeView"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span></div><div id="wafer"></div></div>
+    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="layerLab" data-t="layersView"></button><button id="fieldMap" data-t="fieldMap"></button><button id="volumeView" data-t="volumeView"></button><button id="evolve" data-t="evolve"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span></div><div id="wafer"></div></div>
     <div id="graphs">
       <div class="bar"><h1 data-t="profiles"></h1><span class="space"></span><select id="stage"></select><select id="quantity"></select>
       <label id="compare"><input type="checkbox" id="refs" checked><span data-t="refs"></span></label>
@@ -6358,7 +6362,7 @@ case 0x51af8:
   edx=I[(0x63a34)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
 case 0x51b36:
-  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4]);
+  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   ecx=eax|0;
@@ -35786,6 +35790,12 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   const symbols=['','B','P','Sb','As','Ga','Al','BF2'];
   const names=['','boron','phosphorus','antimony','arsenic','gallium','aluminium','bf2'];
   let interfaceShift=0,temperature=null,beam=null;
+  const frames=[];
+  let clock=0,experiment=0,gas='',stepCount=0;
+  function frame(kind,extra={}){
+    const oxide=fp(0x74978)/fp(0x68a74);
+    frames.push({time:clock,oxide,front:interfaceShift,temperature,gas,line,experiment,kind,...extra});
+  }
   const steps=[], plots=[], saved=[], cache=new Map();
   let plotStyle={},report={},line=1, p={}, title='', reference='', decades=4, metadata=[], mode='TOTAL', grid=null;
   function fail(code,info=''){throw Error([line,code,info].join('|'))}
@@ -36185,7 +36195,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
     if(!curves.length)fail('EMPTY');
     const ref=reference&&plotStyle.REFER!==false?profile(reference):null;
-    return {interfaceShift,temperature,beam,waferThickness:fp(0x6dc00),plotStyle:{...plotStyle},electric:electrical(no,n,curves),line,title,metadata,mode,x,no,ox,dx,curves,decades,reference,
+    return {interfaceShift,temperature,beam,clock,experiment,frameCount:frames.length,waferThickness:fp(0x6dc00),plotStyle:{...plotStyle},electric:electrical(no,n,curves),line,title,metadata,mode,x,no,ox,dx,curves,decades,reference,
       refs:ref?ref.curves.map(c=>({...c,symbol:symbols[c.id]})):[],notes:ref?.notes||[]};
   }
   function coefficients(addr,keys,units,indices=null){
@@ -36256,6 +36266,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     fp(arg+4,temp);ip(flag+4,3);
     fp(arg+16,num('NI','cm^-3',1,5e22,invoke('FNI',[arg+4])));ip(flag+16,p.NI?3:rate?0:1);
     ip(0x670c4,+bool("RELUE"));ip(0x670c8,+bool("TSINFO"));
+    gas=epi?'EPITAXY':p.MODE||'Inert ambient';
+    frame('start');
+    const initialTime=clock,initialFront=interfaceShift,initialOx=fp(0x74978);
     if(epi){
       check('TSINFO RELUE TEMP TIME ELEM GROWTHR DOTPRES HICONC NI MFCONC PCONST ACONST');
       const id=element(p.ELEM);
@@ -36267,7 +36280,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       fp(arg+40,num('HICONC','cm^-3',0,5e22,0));
       ['MFCONC','PCONST','ACONST'].forEach((key,j)=>fp(arg+44+4*j,num(key,'',0,1e29,fp(0x6db78+24*j+id*4))));
       call('EPI');
-      interfaceShift-=time*growth;
+      interfaceShift-=time*growth;clock+=time;
     }else{
       check('TSINFO RELUE HCL TEMP TIME TRTE MODE PRES NI OXTHI NOELEM '+Array.from({length:6},(_,j)=>'ELEM'+(j+1)+' CONC'+(j+1)+' EA'+(j+1)).join(' '));
       const m=['inert ambient','dry oxidation','wet oxidation','general oxidation model','high temperature implantation'].indexOf((p.MODE||'Inert ambient').toLowerCase());
@@ -36286,10 +36299,19 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       }
       if(m===4&&(!ip(0x6e540)||fp(0x74994)!==fp(0x6e520)||fp(0x74978)!==fp(0x6e524)||
         ip(0x749a0)!==ip(0x6e534)||ip(0x749a4)!==ip(0x6e538)))fail('VALUE','HTII / GRID');
-      const beforeOx=fp(0x74978);
-      call('OXIDI');
-      interfaceShift+=fp(0x74978)-beforeOx;
+      // OXID2 stores the accumulated time at 0x51c3b, even in thickness mode.
+      io.timeStep=(t,dt,consumed)=>{
+        if(watch&&times.length<5000)times.push([t,dt]);
+        if(stepCount++>=50000)return;
+        const elapsed=Math.fround(t+dt);
+        frame('OXID2',{time:initialTime+elapsed,temperature:temp+elapsed*rate,
+          oxide:consumed/fp(0x68a74),front:initialFront+consumed-initialOx});
+      };
+      try{call('OXIDI')}finally{io.timeStep=null}
+      interfaceShift+=fp(0x74978)-initialOx;
+      clock+=p.OXTHI?fp(0x69a78):Math.max(time,frames.at(-1).time-initialTime);
     }
+    frame('end',{temperature:temp+(clock-initialTime)*rate});
   }
   function sources(thermal){
     let count=0;
@@ -36347,7 +36369,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   let dirty=false;
   const defaults=I.slice(0,0x6dee0/4);
   const times=[];
-  if(watch)io.timeStep=(t,dt)=>{if(times.length<5000)times.push([t,dt])};
+
   function monitored(){
     const from=ip(0x749a0),n=ip(0x749a4),node=watch.node-1;
     const slot=Array.from(I.slice(0x749ac/4,0x749ac/4+ip(0x749a8))).findIndex(id=>symbols[id]===watch.element);
@@ -36446,6 +36468,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       default:fail('COMMAND',step.cmd);
     }
     dirty=true;
+    if(['SUBSTR','STAT-R','STAT-R/W','DATA'].includes(step.cmd)&&ip(0x749a8)&&!/high-temperature/i.test(p.MODE||'')){
+      if(frames.length)experiment++;
+      clock=0;gas='';frame(step.cmd);
+    }else if(['DEPOSIT','ETCH','IMPLANT'].includes(step.cmd))frame(step.cmd);
     if(watch){
       const after=monitored(),x=watch.threshold;
       stopped=x!=null&&before.oxide!==after.oxide&&(before.oxide-x)*(after.oxide-x)<=0;
@@ -36466,7 +36492,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
     saved.push({name:'document.txt',kind:'document',text:lines.join('\r\n')});
   }
-  return {plots,saved,stopped,executed,resets};
+  plots.forEach((plot,i)=>{
+    const e=frames[plot.frameCount-1];if(e)(e.plots??=[]).push(i);
+  });
+  return {plots,saved,stopped,executed,resets,frames,truncated:stepCount>50000};
 }
 
 // Keep each replay independent, including material constants. Use the original
@@ -38208,6 +38237,118 @@ $('volumeView').onclick=()=>{
 
 'use strict';
 Object.assign(strings,{
+  evolve:'Динамика|Evolution|演变',gasStop:'Пауза при смене среды|Pause on ambient change|气氛改变时暂停',
+  syncEvo:'Сравнить по времени|Sync by time|按时间同步',solvedFrame:'Кадр расчёта|Solved frame|计算帧',
+  interpFrame:'Интерполяция|Interpolated|插值',frameList:'Кадры|Frames|帧',openPlot:'Открыть снимок|Open snapshot|打开快照',
+  frameHint:'Бирюзовая линия показывает движение границы Si в нм. Оранжевая показывает температуру. Точки PLOT открывают рассчитанные профили. Между кадрами линейно меняются только геометрия и температура.|Teal shows Si interface displacement in nm. Orange shows temperature. PLOT points open solved profiles. Only geometry and temperature are interpolated.|青色表示硅界面位移（nm），橙色表示温度。PLOT 点打开计算分布。仅几何和温度插值。',
+  saveMotion:'Запомнить серию|Keep series|保留序列',limitSteps:'Записаны первые 50 000 внутренних шагов|First 50,000 internal steps kept|仅保留前 50000 个内部步',
+  gasChanged:'Смена среды|Ambient changed|气氛改变',crossTime:'Найти смещение Si, нм|Find Si shift, nm|查找硅位移，nm'
+});
+let heldMotion=null;
+function frameAt(frames,t){
+  let i=0,k=frames.length;
+  while(i<k){const m=(i+k)>>1;if(frames[m].time<=t)i=m+1;else k=m}
+  const a=frames[Math.max(0,i-1)],b=frames[i];
+  if(!b||t<=a.time||b.time===a.time)return a;
+  const f={...a,time:t,kind:'interpolation',plots:null};
+  for(const key of ['temperature','front','oxide'])if(a[key]!=null&&b[key]!=null)f[key]=a[key]+(b[key]-a[key])*(t-a.time)/(b.time-a.time);
+  return f;
+}
+$('evolve').onclick=()=>{
+  if(!result?.frames?.length)return;
+  const groups=[];
+  for(const f of result.frames)(groups[f.experiment]??=[]).push(f);
+  let frames,time=0,choice=null,timer=0,previous=0,other,total=0;
+  const options=groups.map((fs,i)=>opt(i,'#'+(i+1)+' · '+fmt(fs.at(-1).time,6)+' '+tr('min'))).join('');
+  dialog(tr('evolve'),'<div id="motion" class="scienceLab"><div class="measureTools"><select id="experiment">'+options+'</select><button id="keepMotion">'+tr('saveMotion')+'</button><label>'+tr('syncEvo')+' <select id="syncEvo"></select></label><button id="saveMotion">JSON ↓</button></div>'+
+  '<div id="movingLayers"></div><input id="motionTime" type="range" min="0" step="any" value="0" style="width:100%">'+
+  '<div class="measureTools"><button id="playMotion">▶</button><select id="motionSpeed">'+[.25,1,4,16].map(v=>opt(v,v+'×')).join('')+'</select><label><input type="checkbox" id="gasStop" checked>'+tr('gasStop')+'</label><span id="motionState" role="status"></span></div>'+
+  '<div class="measureTools"><label>'+tr('frameList')+' <select id="motionFrame"></select></label><button id="openMotion">'+tr('openPlot')+'</button><label>'+tr('crossTime')+' <input id="shiftTarget" type="number" step="any" value="5"></label><button id="findMotion">→</button></div><small>'+tr('frameHint')+(result.truncated?' '+tr('limitSteps'):'')+'</small></div>');
+  $('motionSpeed').value='1';$('experiment').value=current.experiment;
+  const sync=()=>{$('syncEvo').innerHTML=opt('','—')+options+(heldMotion?opt('held',heldMotion.name):'')};
+  sync();
+  function stop(){cancelAnimationFrame(timer);timer=0;$('playMotion').textContent='▶'}
+  $('dialog').addEventListener('close',stop,{once:true});
+  function labelFrame(f){return fmt(f.time,7)+' '+tr('min')+' · '+(f.plots?'PLOT '+(f.plots[0]+1):f.kind)+' · '+f.line}
+  function chart(fs,f,caption){
+    const bounds=fs.reduce(([l,h],q)=>[Math.min(l,q.front-q.oxide),Math.max(h,q.front)],[0,.001]);
+    const range=bounds[1]-bounds[0],x=t=>245+450*t/(total||1),y=z=>40+115*(z-bounds[0])/range;
+    const temp=v=>155-115*v/1450;
+    let front='',heat='',dots='';
+    const stride=Math.ceil(fs.length/1600);let tick=0;
+    for(const q of fs){
+      if(q.kind==="OXID2"&&!q.plots&&tick++%stride)continue;
+      front+=(front?'L':'M')+x(q.time).toFixed(2)+' '+y(q.front).toFixed(2);
+      if(q.temperature!=null)heat+=(heat?'L':'M')+x(q.time).toFixed(2)+' '+temp(q.temperature).toFixed(2);
+      if(q.plots)dots+='<circle class="plotMark" data-snap="'+q.plots[0]+'" cx="'+x(q.time)+'" cy="'+y(q.front)+'" r="5" fill="#065f67" stroke="white"><title>'+esc(labelFrame(q))+'</title></circle>';
+    }
+    const top=y(f.front-f.oxide),junction=y(f.front);
+    return '<svg viewBox="0 0 730 214" width="100%"><text x="15" y="19">'+esc(caption)+' · '+esc(f.gas||f.kind)+'</text>'+
+      '<rect x="15" y="'+junction+'" width="200" height="'+Math.max(0,167-junction)+'" fill="#31649d"/>'+
+      '<rect x="15" y="'+top+'" width="200" height="'+(junction-top)+'" fill="#3bc1b8"/>'+
+      '<path stroke="#718ca0" stroke-dasharray="4 3" d="M15 '+y(0)+'H215 M245 '+y(0)+'H695"/>'+
+      '<text x="15" y="186">SiO₂ '+fmt(f.oxide*1000,5)+' '+tr('nm')+'</text><text x="15" y="204">Si Δ '+fmt(f.front*1000,5)+' '+tr('nm')+'</text>'+
+      '<path fill="none" stroke="#06968b" stroke-width="2.3" d="'+front+'"/><path fill="none" stroke="#d85a20" stroke-width="2.3" d="'+heat+'"/>'+
+      '<path stroke="#42546b" d="M245 35V167H695 M'+x(f.time)+' 33V167"/>'+dots+
+      '<text x="246" y="187">0</text><text x="405" y="187">'+fmt(f.time,7)+' '+tr('min')+'</text><text x="626" y="187">'+fmt(total,6)+' '+tr('min')+'</text>'+
+      '<text x="475" y="19" fill="#b44412">'+(f.temperature==null?'—':fmt(f.temperature,6))+' °C</text><text x="555" y="19">'+tr(f.kind==='interpolation'?'interpFrame':'solvedFrame')+'</text></svg>';
+  }
+
+  function render(message=''){
+    const f=choice||frameAt(frames,time);
+    $('motionTime').value=time;
+    $('movingLayers').innerHTML=chart(frames,f,'A')+(other?chart(other,frameAt(other,time),'B'):'');
+    if(other)for(const el of $('movingLayers').lastElementChild.querySelectorAll('[data-snap]'))el.removeAttribute('data-snap');
+    $('openMotion').disabled=!f.plots;
+    $('motionFrame').value=String(frames.indexOf(f));
+    $('motionState').textContent=message||labelFrame(f);
+  }
+  function reset(){
+    stop();time=0;frames=groups[+$('experiment').value];choice=frames[0];
+    const value=$('syncEvo').value;
+    other=value==='held'?heldMotion.frames:value?groups[+value]:null;
+    total=Math.max(frames.at(-1).time,other?.at(-1).time||0);
+    $('motionTime').max=total||1;
+    $('motionTime').disabled=$('playMotion').disabled=!total;
+    $('motionFrame').innerHTML=frames.map((f,i)=>opt(i,labelFrame(f))).join('');
+    render();
+  }
+  $('keepMotion').onclick=()=>{heldMotion={name:fileName+' · #'+(1+Number($('experiment').value)),frames};sync();reset()};
+  $('experiment').onchange=$('syncEvo').onchange=reset;
+  $('motionTime').oninput=e=>{stop();choice=null;time=+e.target.value;render()};
+  $('motionFrame').onchange=e=>{stop();choice=frames[+e.target.value];time=choice.time;render()};
+  function open(i){
+    if(i==null)return;
+    stop();$('dialog').close();$('stage').value=i;hidden.clear();switchView('visual');
+  }
+  $('movingLayers').onclick=e=>{if(e.target.dataset.snap)open(+e.target.dataset.snap)};
+  $('openMotion').onclick=()=>open((choice||frameAt(frames,time)).plots?.[0]);
+  $('findMotion').onclick=()=>{
+    stop();const target=Number($('shiftTarget').value)/1000;
+    const hit=frames.find((f,i)=>i&&(frames[i-1].front-target)*(f.front-target)<=0);
+    if(!hit){$('motionState').textContent=tr('missing');return}
+    choice=hit;time=hit.time;render();
+  };
+  function tick(t){
+    if(!$('dialog').open||!$('motion'))return;
+    const next=Math.min(total,time+(t-previous)*total*Number($('motionSpeed').value)/20000);
+    previous=t;
+    const hit=$('gasStop').checked&&frames.find((f,i)=>f.time>time&&f.time<=next&&f.kind==='start'&&i>0&&frames[i-1].gas&&frames[i-1].gas!==f.gas);
+    choice=hit||null;time=hit?hit.time:next;
+    render(hit?tr('gasChanged'):'');
+    if(hit||time>=total)stop();else timer=requestAnimationFrame(tick);
+  }
+  $('playMotion').onclick=()=>{
+    if(timer){stop();return}
+    if(time>=total)time=0;
+    previous=performance.now();$('playMotion').textContent='Ⅱ';timer=requestAnimationFrame(tick);
+  };
+  $('saveMotion').onclick=()=>download('frames.json',JSON.stringify({units:{time:'min',temperature:'°C',front:'um',oxide:'um'},frames,comparison:other}),'application/json');
+  reset();
+};
+
+'use strict';
+Object.assign(strings,{
   both:'Полная и активная|Total and active|总浓度和电活性浓度',
   fraction:'Доля активации|Activation fraction|激活率',
   signedNet:'Компенсация Nᴅ − Nᴀ|Net doping Nᴅ − Nᴀ|净掺杂 Nᴅ − Nᴀ',
@@ -38660,18 +38801,21 @@ $('ramp').onclick=()=>{thermalView=true;scene(current)};
 function scene(r){
   $('slice').classList.toggle('active',!thermalView);$('ramp').classList.toggle('active',thermalView);
   $('sceneTitle').textContent=r?labels[r.i]:'';
+  $('evolve').disabled=!r||!result?.frames?.length;
   $('layerLab').disabled=!r;
   const target=$('wafer');
   if(!r){target.textContent=tr(worker?'wait':'missing');return}
   const svg=body=>'<svg viewBox="0 0 720 250" width="100%" height="100%" fill="#c8e6fa" font-size="14">'+body+'</svg>';
   if(thermalView){
     let t=0,max=1,segments=[];
-    for(const {p,cmd,line} of blocks()){
-      if(line>=r.line)break;
-      if(!['EPITAXY','OXIDIZE'].includes(cmd)||!p.TIME)continue;
-      const time=p.TIME.replace(/\[S\]/i,''),dt=parseFloat(time)*(/s$/i.test(time)?1/60:/h$/i.test(time)?60:1);
-      const a=parseFloat(p.TEMP),b=a+dt*(parseFloat(p.TRTE)||0);
-      segments.push([t,a,t+dt,b]);max=Math.max(max,a,b);t+=dt;
+    let start;
+    for(const f of result.frames.slice(0,r.frameCount)){
+      if(f.experiment!==r.experiment)continue;
+      if(f.kind==='start')start=f;
+      if(f.kind==='end'&&start){
+        segments.push([start.time,start.temperature,f.time,f.temperature]);
+        max=Math.max(max,start.temperature,f.temperature);t=f.time;start=null;
+      }
     }
     if(!t){target.textContent=tr('noHeat');return}
     const X=x=>65+620*x/t,Y=y=>210-175*y/max;
@@ -39947,7 +40091,7 @@ function journalDialog(){
 }
 
 // Generated by tools/verify.py
-const verification={"coverage": {"RESTTL": [8, 8], "DOINIT": [29, 30], "FNI": [0, 0], "ARRHEN": [7, 24], "IMPPAR": [13, 24], "CUMIN": [0, 54], "AMOIMP": [4, 16], "AKID": [42, 48], "GRID": [15, 26], "SUBSTR": [8, 12], "OXIDI": [1, 2], "OXID1": [48, 96], "OXID2": [277, 514], "EPI": [51, 80], "EPIDGL": [23, 34], "NEWVER": [24, 30], "NEWDIS": [14, 18], "OXDIFT": [25, 36], "PDCON1": [28, 36], "PDCON2": [0, 40], "PDPAR1": [10, 12], "PDPAR2": [0, 14], "NCARR": [0, 32], "CLBER": [9, 16], "CLBER1": [4, 8], "OED": [9, 12], "IMPLAN": [63, 104], "PEARSN": [49, 130], "IMPINT": [7, 10], "SETDOC": [43, 48], "ETCH": [7, 12], "DEPOS": [16, 32], "ELPOS": [7, 10], "DIVIDE": [8, 14], "OXITRI": [15, 28], "SENINP": [0, 14], "UMOD": [19, 104], "CNIEFF": [1, 2], "POISSO": [37, 50], "UTH": [0, 46], "RESDEP": [159, 272], "CHASUM": [6, 8], "SESTRT": [10, 16], "SENSIT": [21, 30], "OPTIM": [52, 102], "ORTHO": [79, 116], "PLOTER": [116, 276], "AXIS": [31, 48], "FRAME": [17, 30], "MARKS": [11, 16], "PLCUR": [6, 12], "PLOMAX": [34, 60], "PLSCUR": [25, 46], "PUTMRK": [19, 96], "STOCUR": [5, 6], "UDPLOT": [0, 0], "USTYLE": [0, 0], "PENPATH": [42, 56], "BESCHX": [12, 18], "BESCHY": [4, 8], "PLCUR1": [26, 36], "UTIKY": [2, 4], "UNTERT": [16, 30], "UPLOT": [7, 12], "USHEET": [5, 8], "USYMBL": [3, 4], "UNWPEN": [3, 4], "UPLEND": [2, 4], "PDRAW": [1, 2], "PMOVE": [1, 2], "PSHEET": [2, 4], "PSYMBL": [7, 10], "PNWPEN": [2, 4], "PPLEND": [2, 4], "PRIOUT": [131, 200], "NBLEN": [4, 6], "INPPLO": [62, 112], "INPPRI": [48, 82], "MACOFF": [2, 4], "ANPASS": [28, 68], "DSSTAT": [0, 54], "DLSTAT": [0, 60], "CMPWRT": [0, 352], "CMPRD": [0, 1004], "DEVINT": [0, 74], "CMPCON": [0, 26], "CMPEXT": [0, 58]}, "checks": [[7, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [7, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [7, 2, "DLMESS", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 29.948728561401367, 29.948728561401367], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 3, "GRID", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 4, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 5, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 6, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 7, "PLOTER", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 8, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 9, "OXIDI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 10, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 11, "OXIDI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 12, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 13, "OXIDI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 14, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 15, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 16, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [8, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [8, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [8, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0]]], [8, 3, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 4, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 5, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 6, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 7, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 8, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 9, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 10, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 11, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 12, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 13, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 14, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 15, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 16, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 17, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 18, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 19, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 20, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 21, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 22, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 23, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 24, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 25, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 26, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 27, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 28, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 29, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 30, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 31, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 32, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 33, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 34, "OXIDI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 35, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 36, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 37, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 38, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [9, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [9, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [9, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0]]], [9, 3, "SUBSTR", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 4, "FNI", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 5, "EPI", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 6, "SESTRT", 5795, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 7, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 8, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 9, "PLOTER", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]]]};
+const verification={"coverage": {"RESTTL": [8, 8], "DOINIT": [29, 30], "FNI": [0, 0], "ARRHEN": [7, 24], "IMPPAR": [13, 24], "CUMIN": [0, 54], "AMOIMP": [4, 16], "AKID": [42, 48], "GRID": [15, 26], "SUBSTR": [8, 12], "OXIDI": [1, 2], "OXID1": [54, 96], "OXID2": [285, 514], "EPI": [51, 80], "EPIDGL": [23, 34], "NEWVER": [24, 30], "NEWDIS": [14, 18], "OXDIFT": [25, 36], "PDCON1": [28, 36], "PDCON2": [0, 40], "PDPAR1": [10, 12], "PDPAR2": [0, 14], "NCARR": [0, 32], "CLBER": [9, 16], "CLBER1": [4, 8], "OED": [9, 12], "IMPLAN": [63, 104], "PEARSN": [49, 130], "IMPINT": [7, 10], "SETDOC": [43, 48], "ETCH": [7, 12], "DEPOS": [16, 32], "ELPOS": [7, 10], "DIVIDE": [8, 14], "OXITRI": [15, 28], "SENINP": [0, 14], "UMOD": [19, 104], "CNIEFF": [1, 2], "POISSO": [37, 50], "UTH": [0, 46], "RESDEP": [159, 272], "CHASUM": [6, 8], "SESTRT": [10, 16], "SENSIT": [21, 30], "OPTIM": [52, 102], "ORTHO": [79, 116], "PLOTER": [116, 276], "AXIS": [31, 48], "FRAME": [17, 30], "MARKS": [11, 16], "PLCUR": [6, 12], "PLOMAX": [34, 60], "PLSCUR": [25, 46], "PUTMRK": [19, 96], "STOCUR": [5, 6], "UDPLOT": [0, 0], "USTYLE": [0, 0], "PENPATH": [42, 56], "BESCHX": [12, 18], "BESCHY": [4, 8], "PLCUR1": [26, 36], "UTIKY": [2, 4], "UNTERT": [16, 30], "UPLOT": [7, 12], "USHEET": [5, 8], "USYMBL": [3, 4], "UNWPEN": [3, 4], "UPLEND": [2, 4], "PDRAW": [1, 2], "PMOVE": [1, 2], "PSHEET": [2, 4], "PSYMBL": [7, 10], "PNWPEN": [2, 4], "PPLEND": [2, 4], "PRIOUT": [131, 200], "NBLEN": [4, 6], "INPPLO": [62, 112], "INPPRI": [48, 82], "MACOFF": [2, 4], "ANPASS": [28, 68], "DSSTAT": [0, 54], "DLSTAT": [0, 60], "CMPWRT": [0, 352], "CMPRD": [0, 1004], "DEVINT": [0, 74], "CMPCON": [0, 26], "CMPEXT": [0, 58]}, "checks": [[7, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [7, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [7, 2, "DLMESS", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 29.948728561401367, 29.948728561401367], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 3, "GRID", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 4, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 5, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 6, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 7, "PLOTER", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 8, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 9, "OXIDI", 1609, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 10, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 11, "OXIDI", 1609, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 12, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 13, "OXIDI", 1609, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 14, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 15, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 16, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [8, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [8, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [8, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0]]], [8, 3, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 4, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 5, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 6, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 7, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 8, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 9, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 10, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 11, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 12, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 13, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 14, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 15, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 16, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 17, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 18, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 19, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 20, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 21, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 22, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 23, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 24, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 25, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 26, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 27, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 28, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 29, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 30, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 31, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 32, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 33, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 34, "OXIDI", 626, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 35, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 36, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 37, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 38, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [9, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [9, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [9, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0]]], [9, 3, "SUBSTR", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 4, "FNI", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 5, "EPI", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 6, "SESTRT", 5795, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 7, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 8, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 9, "PLOTER", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]]]};
 
 'use strict';
 let strictICE=false;
