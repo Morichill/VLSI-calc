@@ -1,0 +1,222 @@
+'use strict';
+let runUntil=null,liveStep=null,recording=null;
+icons.printer='M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1';
+Object.assign(strings,{
+ configured:'По PARAMS|As configured|按 PARAMS',
+ services:'Сервис|Tools|工具',printing:'Печать и предпросмотр|Print and preview|打印与预览',printNow:'Печать|Print|打印',preview:'Предпросмотр|Preview|预览',
+ macro:'Макросы и вставка файла|Macros and file insertion|宏与插入文件',beginRec:'Записать команды|Record commands|录制命令',finishRec:'Завершить запись|Finish recording|结束录制',recording:'Идёт запись|Recording|录制中',insert:'Вставить перед выбранной строкой|Insert before selected line|在所选行前插入',macroNote:'Запись сохраняет добавленные и применённые команды. Выберите диапазон для сохранения части сценария. Откройте .mac вместе с .ice при использовании ссылки MACRO FILE.|Recording captures added and applied commands. Select a range to save part of a recipe. For MACRO FILE, open the .mac and .ice files together.|录制新增和应用的命令。选择范围以保存部分脚本。使用 MACRO FILE 时请同时打开 .mac 和 .ice 文件。',
+ macroFile:'Загрузить фрагмент|Load snippet|载入片段',linkMacro:'Вставить ссылку MACRO|Insert MACRO reference|插入宏引用',rangeMacro:'Взять строки|Use range|选取行',repeat:'Повторы|Repeats|重复次数',from:'С|From|从',to:'По|To|至',saveMacro:'Сохранить .mac|Save .mac|保存 .mac',runTo:'Рассчитать до выбранной строки|Run to selection|运行至选定行',
+ progress:'Ход расчёта|Progress|计算进度',info:'О программе|About|关于',logbook:'Протокол расчёта|Process log|计算日志',toolbox:'Панель команд|Command toolbox|命令工具箱',statusIO:'Чтение и запись состояния|Read and write status|状态读写',
+ printerSetup:'Параметры страницы|Page setup|页面设置',orientation:'Ориентация листа|Page orientation|纸张方向',portrait:'Книжная|Portrait|纵向',landscape:'Альбомная|Landscape|横向',margin:'Поля, мм|Margins, mm|页边距，毫米',font:'Шрифт, пт|Font size, pt|字号，磅',paperSize:'Формат|Paper size|纸张大小',mono:'Чёрно-белая печать|Black and white|黑白打印',
+ printData:'Таблица ICECREM|ICECREM listing|ICECREM 列表',printPlot:'График и легенда|Chart and legend|图表与图例',printParams:'Параметры PARAMS и PLOT|PARAMS and PLOT settings|PARAMS 和 PLOT 设置',printMask:'Выбор столбцов PRINT|PRINT columns|PRINT 列选择',addPrint:'Вставить PRINT|Insert PRINT|插入 PRINT',sum:'Сумма|Sum|总计',none:'Снять все|Clear all|取消全选',allCols:'Все столбцы|All columns|所有列',details:'Подробности|Details|详情',fix:'Перейти к строке|Go to line|跳转至该行',
+ statusHelp:'Выберите файл состояния для вставки команды чтения или сохраните выбранный снимок. Номер этапа указан в списке над графиком.|Load a status file to insert a read command or save the currently selected snapshot. Select a stage above the graph.|选择状态文件插入读取命令，或保存所选阶段的状态。在图表上方选择阶段。',
+ loadState:'Вставить чтение STA|Insert STA load|插入 STA 读取',saveState:'Сохранить снимок STA|Save snapshot to STA|保存 STA 状态',plotHelp:'Размеры осей указываются в см, границы глубины в мкм, REPMAX в см⁻³. Пустое поле оставляет значение по умолчанию.|Axis lengths in cm, depth boundaries in μm, REPMAX in cm⁻³. Leave blank for defaults.|轴长以 cm 为单位，深度以 μm 为单位，REPMAX 以 cm⁻³ 为单位。留空使用默认值。',
+ IDIV:'Отдельные примеси|Individual dopants|单独杂质',TOTAL:'Суммарная концентрация|Total concentration|总浓度',ACTIVE:'Активные примеси|Active dopants|电活性杂质',CARRIER:'Электроны и дырки|Electrons and holes|电子和空穴',COMMENT_FLAG:'Подписи|Comments|注释','B/W-P':'Ч/б на бумаге|Monochrome paper|纸张黑白','B/W-T':'Ч/б на экране|Monochrome screen|屏幕黑白',REFER:'Показать измерения|Show references|显示实测值',
+ SCREEN:'На экран|Screen plot|屏幕绘图',PAPER:'В файл HPGL|Write HPGL|写入 HPGL',WHENLAST:'Только последний график|Show last plot only|仅显示最后一幅图',NEW:'Без предыдущих кривых|Exclude previous curves|不包括先前曲线',OVERWRT:'Начать файл заново|Restart plot file|重写绘图文件','FULL-L':'Полностью слева|Full left extent|完整左边界','FULL-R':'Полностью справа|Full right extent|完整右边界',docConfig:'Параметры протокола|Log settings|日志设置',COMMAND:'Команды|Commands|命令','PRO-PAR':'Параметры процесса|Process parameters|工艺参数',RESULTS:'Результаты|Results|结果',RESET:'Сброс настроек|Reset settings|重置设置',
+ XLEN:'Длина X, см|X length, cm|X 轴长，cm',YLEN:'Длина Y, см|Y length, cm|Y 轴长，cm',NDEC:'Число декад|Decades|数量级',NUCUR:'Максимум кривых|Curve limit|曲线数上限',PLOTFIL:'Файл HPGL|HPGL file|HPGL 文件',REFFIL:'Файл измерений|Measurements|实测文件','W-LEFT':'Слева, мкм|Left, μm|左，μm','W-RIGHT':'Справа, мкм|Right, μm|右，μm',
+});
+const btn=(id,key,primary=false)=>'<button id="'+id+'" class="'+(primary?'primary':'')+'">'+tr(key)+'</button>';
+const checkBox=(id,label,yes=false)=>'<label class="check"><input type="checkbox" id="'+id+'" '+(yes?'checked':'')+'>'+esc(label)+'</label>';
+const selectedStep=()=>blocks().find(b=>b.line===focused);
+function beforeStep(txt){
+  const rows=blocks(),line=selectedStep()?.line??rows.at(-1)?.end+1;
+  const pos=Number.isInteger(line)?line:0;
+  replace({line:pos,end:pos-1},[txt]);
+}
+function serviceMenu(){
+  if(edited)$('apply')?.click();
+  const actions={toolbox:()=>{$('dialog').close();$('add').click()},macro:()=>macroDialog(),macroTrace:traceDialog,debuggerLabel:debugDialog,compat:compatDialog,statusIO:stateDialog,
+    runTo:()=>{$('dialog').close();run(null,selectedStep()?.end??null)},progress:progressDialog,logbook:logDialog,
+    docConfig:()=>commandDialog('DOCUMENT'),printParams:()=>commandDialog('PLOT'),printMask:()=>printColumns(),printing:printSetup,
+    info:()=>dialog(tr('info'),'<h3>VLSI Studio · ICECREM 4.3</h3><p>ICECREM for WINDOWS · 22.05.1996 · FhG-IIS-B</p><p>'+tr('guide2')+'</p><p>SHA-256 · icecrem.exe</p><code>40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae</code>')};
+  dialog(tr('services'),Object.keys(actions).map(k=>'<button class="choice" data-action="'+k+'">'+icon(k==='printing'?'printer':k==='macro'?'code':k==='info'?'help':'PARAMS')+tr(k)+'</button>').join(''));
+  for(const el of $('content').querySelectorAll('[data-action]'))el.onclick=actions[el.dataset.action];
+}
+$('services').onclick=serviceMenu;
+function macroDialog(file=''){
+  const rows=$('editor').value.split('\n'),name=file||'steps.mac';
+  const data=file?files[file]:recording?.join('\n')||selectedStep()?.raw||'';
+  dialog(tr('macro'),'<p>'+tr('macroNote')+'</p><div class="actions">'+btn('record',recording?'finishRec':'beginRec')+btn('loadSnippet','macroFile')+'<input type="file" hidden id="snippetFile"></div>'+
+    '<div class="actions">'+tr('from')+' <input id="fromLine" type="number" min="1" max="'+rows.length+'" value="'+((focused||0)+1)+'">'+tr('to')+' <input id="toLine" type="number" min="1" max="'+rows.length+'" value="'+((selectedStep()?.end||0)+1)+'">'+btn('rangeMacro','rangeMacro')+'</div>'+
+    '<p><input id="snippetName" value="'+esc(name)+'"></p><textarea id="fragment" spellcheck="false">'+esc(data)+'</textarea>'+
+    '<div class="actions">'+tr('repeat')+' <input id="repeat" type="number" min="1" max="100" value="1">'+btn('saveSnippet','saveMacro')+'</div><div class="actions">'+btn('linkMacro','linkMacro')+btn('insertMacro','insert',true)+'</div>');
+  $('record').onclick=()=>{
+    if(recording){$('fragment').value=recording.join('\n');recording=null;$('record').textContent=tr('beginRec')}
+    else{recording=[];$('dialog').close()}
+    $('services').innerHTML=icon('PARAMS')+tr(recording?'recording':'services');
+  };
+  $('rangeMacro').onclick=()=>{
+    const a=$('fromLine').valueAsNumber,b=$('toLine').valueAsNumber;
+    if(a>=1&&b>=a&&b<=rows.length)$('fragment').value=rows.slice(a-1,b).join('\n');
+  };
+  $('loadSnippet').onclick=()=>$('snippetFile').click();
+  $('snippetFile').onchange=async()=>{
+    const file=$('snippetFile').files[0];if(!file)return;
+    $('snippetName').value=file.name;$('fragment').value=await file.text();
+  };
+  function macroName(){return $('snippetName').value.trim().replace(/[\\/"\r\n]/g,'_')||'steps.mac'}
+  $('saveSnippet').onclick=()=>download(macroName(),$('fragment').value);
+  for(const id of ['insertMacro','linkMacro'])$(id).onclick=()=>{
+    const n=$('repeat').valueAsNumber,text=$('fragment').value.trim();
+    if(!text||!$('repeat').reportValidity()||!n)return;
+    if(id==='linkMacro'){
+      const key=macroName().toLowerCase();
+      if(Object.hasOwn(files,key)&&files[key]!==text&&!confirm(tr('confirm')))return;
+      files[key]=text;preset='';staticLabels();
+    }
+    beforeStep(Array(n).fill(id==='linkMacro'?'MACRO FILE="'+macroName()+'"':text).join('\n'));
+  };
+}
+function stateDialog(){
+  dialog(tr('statusIO'),'<p>'+tr('statusHelp')+'</p><div class="actions">'+btn('readSta','loadState')+btn('writeSta','saveState')+'</div><input type="file" hidden id="staFile">');
+  $('writeSta').disabled=!current||!!worker;
+  $('writeSta').onclick=()=>{$('dialog').close();run({index:current.i,name:'stage-'+(current.i+1)+'.sta',mode:'save: internal status file'})};
+  $('readSta').onclick=()=>$('staFile').click();
+  $('staFile').onchange=async()=>{
+    const f=$('staFile').files[0];if(!f)return;
+    const data=await f.text();
+    if(!data.slice(0,500).includes('ICECREM Programmstatus'))return dialog(tr('statusIO'),tr('PROFILE'));
+    files[f.name.toLowerCase()]=data;preset='';staticLabels();beforeStep('STAT-R FILE="'+f.name.replaceAll('"','')+'"');
+  };
+}
+function progressDialog(){
+  dialog(tr('progress'),'<p id="stepLabel"></p><progress id="barProgress"></progress><p id="liveError"></p>'+btn('stopRun','stop'));refreshProgress();
+}
+function refreshProgress(){
+  if(!$('stepLabel')||!$('dialog').open)return;
+  const d=liveStep;
+  $('stepLabel').textContent=lastError||(!worker?tr(result?'done':'changed'):progress||tr('wait'));
+  if(d){$('barProgress').max=d.n;$('barProgress').value=worker?d.i+1:result?d.n:0}
+  $('liveError').textContent=d?.detail?.error!=null?tr('error')+' '+fmt(d.detail.error,5)+' · '+tr('best')+' '+fmt(d.detail.best,5):'';
+  $('stopRun').disabled=!worker;
+  $('stopRun').onclick=()=>{$('run').click();refreshProgress()};
+}
+$('state').onclick=progressDialog;
+$('error').onclick=()=>{
+  const n=lastOrigin?.rootLine||Number(lastError.split('|')[0]);
+  dialog(tr('details'),'<p>'+esc($('error').textContent)+'</p><pre>'+esc(lastOrigin?originLabel(lastOrigin)+'\n'+lastOrigin.text+'\n':'')+esc($('editor').value.split('\n')[n-1]||'')+'</pre>'+btn('goError','fix'));
+  $('goError').onclick=()=>{
+    $('dialog').close();switchView('code');
+    const token=lastError.split('|')[2]?.split(' ')[0]||'';
+    const issue=findIssues().find(v=>v.line===n-1);
+    const line=Math.max(0,(n||1)-1),row=sourceLines()[line]||'';
+    if(issue)jumpToken(line,issue.start,issue.length);
+    else jumpToken(line,Math.max(0,row.toUpperCase().indexOf(token.toUpperCase())),token.length||row.length);
+  };
+};
+function processLog(){
+  const lines=[fileName,$('state').textContent,lastError,...(result?.macros||[]).map(v=>'MACRO '+v.depth+' · '+v.file),result?.macroMessage||''];
+  if(result)for(const [i,r] of result.plots.entries()){
+    lines.push('#'+(i+1)+'  '+tr('line')+' '+r.line+'  '+r.title,'SiO₂ '+fmt(r.ox*1000,6)+' nm · Δx '+fmt(r.dx,6)+' μm · N '+r.x.length);
+    if(r.electric)lines.push('Xj [μm] '+r.electric.junctions.join(', ')+'  R□ [Ω] '+r.electric.sheet.join(', '),'Vth [V] '+r.electric.vth.join(', '));
+  }
+  for(const v of result?.studies||[])lines.push(v.cmd+' '+v.line+' · '+(v.best?tr('error')+' '+v.best.error:v.metrics.length+' × '+v.params.length));
+  return lines.concat($('editor').value).join('\n');
+}
+function logDialog(){
+  const entries=[{name:tr('logbook'),text:processLog()},...(result?.saved||[]).filter(s=>s.kind)];
+  dialog(tr('logbook'),'<select id="reportIndex">'+entries.map((s,i)=>opt(i,s.name)).join('')+'</select><pre id="reportText"></pre><div class="actions">'+btn('saveLog','save')+btn('printLog','printNow')+'</div>');
+  const currentFile=()=>entries[+$('reportIndex').value];
+  $('reportIndex').onchange=()=>{$('reportText').textContent=currentFile().text};$('reportIndex').onchange();
+  $('saveLog').onclick=()=>download(+$('reportIndex').value?currentFile().name:'process.txt',currentFile().text);
+  $('printLog').onclick=()=>listingPreview(currentFile());
+}
+function commandDialog(cmd){
+  const list=blocks(),target=selectedStep(),plot=cmd==='PLOT';
+  const selected=target?.cmd===cmd?target:list.find(b=>b.cmd===cmd&&b.line>=(focused||0))||list.find(b=>b.cmd===cmd);
+  const params=plot?list.filter(b=>b.cmd==='PARAMS'&&b.line<=(selected?.line??Infinity)).at(-1):null;
+  const config=plot?[
+    ['PARAMS',params,['IDIV','ACTIVE','TOTAL','CARRIER','B/W-T','B/W-P','REFER','COMMENT'],['XLEN','YLEN','REPMAX','NDEC','NUCUR','REFFIL','TEXT1','TEXT2','TEXT3','TEXT4']],
+    ['PLOT',selected,['SCREEN','WHENLAST','PAPER','OVERWRT','NEW','FULL-L','FULL-R'],['W-LEFT','W-RIGHT','PLOTFIL']]
+  ]:[['DOCUMENT',selected,['RESET','COMMAND','PRO-PAR','RESULTS'],['N-MODEL','P-MODEL','NSS']]];
+  dialog(tr(plot?'printParams':'docConfig'),(plot?'<p>'+tr('plotHelp')+'</p>':'')+config.map(([name,b,flags,keys])=>{
+    const p=b?.p||{};
+    return '<h3>'+name+' · '+(b?tr('line')+' '+(b.line+1):tr('add'))+'</h3><div class="checks">'+flags.map(k=>checkBox('set'+k,tr(k==='COMMENT'?'COMMENT_FLAG':k),/^true$/i.test(p[k]??['IDIV','SCREEN','REFER','COMMENT','OVERWRT'].includes(k)))).join('')+'</div>'+keys.map(k=>'<label class="row">'+esc(tr(k))+' <input id="set'+k+'" value="'+esc(p[k]||'')+'"></label>').join('');
+  }).join('')+btn('setCommands','apply',true));
+  if(plot){
+    if(selected?.p.PLOTFIL&&!('PAPER' in selected.p))$('setPAPER').checked=true;
+    $('setPLOTFIL').oninput=()=>{if($('setPLOTFIL').value.trim())$('setPAPER').checked=true};
+  }
+  $('setCommands').onclick=()=>{
+    const rows=$('editor').value.split('\n'),at=selected?.line??list.find(b=>b.cmd==='END')?.line??rows.length;
+    for(const [name,b,flags,keys] of config.reverse()){
+      const p={...b?.p};
+      for(const k of flags)p[k]=$('set'+k).checked?'TRUE':'FALSE';
+      for(const k of keys){
+        const x=$('set'+k).value.trim();
+        if(x)p[k]=x.replaceAll('"','');else delete p[k];
+      }
+      rows.splice(b?.line??at,b?b.end-b.line+1:0,name+' '+Object.entries(p).map(([k,v])=>k+'='+(/\s/.test(v)?'"'+v+'"':v)).join(' '));
+    }
+    $('editor').value=rows.join('\n');$('dialog').close();mark();flow();
+  };
+}
+function printColumns(preview=false){
+  const names=['B','P','SB','AS','GA','AL','SUM'],b=selectedStep()?.cmd==='PRINT'?selectedStep():null;
+  const def=b?.p||{ALL:'TRUE'};
+  dialog(tr('printMask'),'<div class="actions">'+btn('every','allCols')+btn('empty','none')+'</div><table><thead><tr><th>'+tr('ELEM')+'</th><th>'+tr('total')+'</th><th>'+tr('active')+'</th></tr></thead><tbody>'+names.map(name=>'<tr><td>'+(name==='SUM'?tr('sum'):name)+'</td>'+['','-ACT'].map(s=>'<td><input class="colMask" type="checkbox" aria-label="'+name+s+'" value="'+name+s+'" '+(/^true$/i.test(def[name+s]??def.ALL)?'checked':'')+'></td>').join('')+'</tr>').join('')+'</tbody></table><div class="actions">'+btn('saveMask',b?'apply':'addPrint')+btn('previewMask','preview',true)+'</div>');
+  const checks=[...document.querySelectorAll('.colMask')];
+  $('every').onclick=() => checks.forEach(c=>c.checked=true);
+  $('empty').onclick=() => checks.forEach(c=>c.checked=false);
+  const values=()=>checks.filter(c=>c.checked).map(c=>c.value);
+  $('saveMask').onclick=()=>{
+    const v=values(),s='PRINT '+(!v.length?'NONE=TRUE':v.length===14?'ALL=TRUE':v.map(k=>k+'=TRUE').join(' '))+(b?.p.FILE?' FILE="'+b.p.FILE+'"':'');
+    if(b)replace(b,[s]);else beforeStep(s);
+  };
+  $('previewMask').disabled=!current||!!worker;
+  $('previewMask').onclick=()=>{
+    if(!values().length)return;
+    $('dialog').close();
+    run({index:current.i,name:'listing.txt',preview:true,mask:Object.fromEntries(values().map(k=>[k,'TRUE']))},runUntil);
+  };
+}
+const printSettings={size:'A4',dir:'portrait',margin:12,font:9,gray:false};
+function listingPreview(file){
+  dialog(file.name,'<pre id="reportText">'+esc(file.text)+'</pre><div class="actions">'+btn('saveListing','save')+btn('printListing','printNow',true)+'</div>');
+  $('saveListing').onclick=()=>download(file.name,file.text);
+  $('printListing').onclick=()=>printSheet('<pre>'+esc(file.text)+'</pre>');
+}
+function printSheet(html){
+  const s=printSettings;
+  $('pageSize').textContent='@page { size: '+s.size+' '+s.dir+'; margin:'+s.margin+'mm }';
+  $('paper').style.fontSize=s.font+'pt';$('paper').style.filter=s.gray?'grayscale(1)':'none';
+  $('paper').innerHTML='<h2>VLSI Studio · '+esc(fileName)+'</h2>'+html;
+  $('dialog').close();document.body.classList.add('printSheet');
+  window.print();
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printSheet');$('paper').innerHTML='';$('pageSize').textContent=''});
+function printSetup(){
+  const s=printSettings;
+  const chart=$('graphs').hidden?null:$('canvas').querySelector('svg')?.cloneNode(true);
+  chart?.querySelector('#cursor')?.remove();
+  const parts=Object.create(null);
+  if(chart){
+    const r=current;
+    chart.removeAttribute('width');chart.removeAttribute('height');
+    parts.printPlot='<h3>'+esc(labels[r.i])+' · '+esc(r.title)+'</h3>'+chart.outerHTML+'<p>'+esc(series(selected()).filter(v=>!hidden.has(v.key)).map(v=>v.name).join('   /   '))+'</p>'+(r.plotStyle.COMMENT!==false?'<p>'+r.metadata.map(esc).join('<br>')+'</p>':'');
+  }
+  if(current)parts.electro='<h3>'+tr('electro')+'</h3>'+electricalInfo(current,true);
+  if(!$('dashboard').hidden&&page!=='electro')parts[page==='sensitivity'?'SENSITIV':'OPTIMIZE']=$('dashboard').innerHTML;
+  parts.logbook='<pre>'+esc(processLog())+'</pre>';
+  for(const f of result?.saved||[])if(['print','document'].includes(f.kind))parts[f.name]='<pre>'+esc(f.text)+'</pre>';
+  dialog(tr('printerSetup'),'<div class="checks">'+Object.keys(parts).map((k,i)=>checkBox('part'+i,tr(k),i===0)).join('')+'</div><label class="row">'+tr('paperSize')+' <select id="size">'+['A4','A3','Letter'].map(k=>opt(k,k)).join('')+'</select></label><label class="row">'+tr('orientation')+' <select id="dir">'+['portrait','landscape'].map(k=>opt(k,tr(k))).join('')+'</select></label>'+['margin','font'].map(k=>'<label class="row">'+tr(k)+' <input id="'+k+'" type="number" min="'+(k==='margin'?0:6)+'" max="30" required value="'+s[k]+'"></label>').join('')+checkBox('gray',tr('mono'),s.gray||current?.plotStyle['B/W-P'])+'<div class="actions">'+btn('printData','printData')+btn('printNow','printNow',true)+'</div><div id="proof"></div>');
+  $('size').value=s.size;$('dir').value=s.dir;
+  function proof(){
+    const html=Object.values(parts).filter((_,i)=>$('part'+i).checked).join('<hr>');
+    $('proof').innerHTML=html;$('proof').style.filter=$('gray').checked?'grayscale(1)':'none';$('printNow').disabled=!html;
+  }
+  $('content').onchange=()=>{if($('proof'))proof()};proof();
+  $('printData').onclick=()=>printColumns(true);
+  $('printNow').onclick=()=>{
+    if(!$('margin').reportValidity()||!$('font').reportValidity())return;
+    Object.assign(s,{size:$('size').value,dir:$('dir').value,margin:$('margin').valueAsNumber,font:$('font').valueAsNumber,gray:$('gray').checked});
+    printSheet($('proof').innerHTML);
+  };
+}
+$('printing').onclick=printSetup;
+document.addEventListener('keydown',e=>{
+  if($('dialog').open)return;
+  if(e.ctrlKey&&e.key.toLowerCase()==='p'){e.preventDefault();printSetup()}
+  if(e.key==='F1'){e.preventDefault();$('help').click()}
+});
+

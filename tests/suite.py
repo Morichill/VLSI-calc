@@ -1,0 +1,15 @@
+"""Run all offline browser regressions on one installed Chromium channel."""
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[1]
+channel = sys.argv[1] if len(sys.argv) > 1 else "chrome"
+failed = []
+for test in "projects layout route editor inspector macros debugger journal compat access profiles axes cursors compare layers roadmap browser services".split():
+    print(f"Running {test} ({channel})", flush=True)
+    if subprocess.run([sys.executable, f"tests/{test}.py", channel], cwd=root).returncode:
+        failed.append(test)
+if failed:
+    sys.exit("Failed: " + ", ".join(failed))
+print("Suite passed", channel)

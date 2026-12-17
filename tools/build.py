@@ -1,0 +1,13 @@
+"""Build a portable, offline HTML file from the lifted kernel, UI and examples."""
+import json
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+def read(name):
+    return (root/'src'/name).read_text(encoding='utf-8-sig')
+examples={p.name:p.read_text(encoding='ascii') for p in sorted((root/'Icecrem').glob('ex*'))}
+html=read('index.html').replace('/*CSS*/',read('style.css')+read('projects.css'))
+html=html.replace('/*CORE*/',read('kernel.js')+read('paths.js')+read('macros.js')+read('engine.js'))
+html=html.replace('/*DATA*/',json.dumps(examples).replace('<',r'\u003c'))
+html=html.replace('/*UI*/','\n'.join(read(f+'.js') for f in ['paths','macros','catalog','locale','ui','axes','cursors','compare','layers','profiles','chart','studio','services','projects','layout','route','inspector','debug','history','report','compat','access','code']))
+(root/'ICECREM.html').write_bytes(html.encode('utf8'))
+

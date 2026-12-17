@@ -1,0 +1,243 @@
+'use strict';
+Object.assign(strings,{
+ project:'Проект|Project|项目',newTab:'Новый маршрут|New route|新流程',recover:'Восстановить сеанс|Restore session|恢复会话',routes:'Маршрут|Route|流程',layout:'Вид|Layout|布局',
+ saveProject:'Сохранить проект|Save project|保存项目',openProject:'Открыть проект|Open project|打开项目',addFiles:'Добавить файлы|Add files|添加文件',openDir:'Открыть папку ICE|Open ICE folder|打开 ICE 文件夹',relink:'Привязать папку данных|Relink data folder|重新关联数据文件夹',
+ missingFile:'Файл не найден|Missing file|文件缺失',projectError:'Проверьте формат проекта или имена файлов|Check project format or file names|请检查项目格式或文件名',dependency:'Зависимости|Dependencies|依赖项',recent:'Недавние версии|Recent versions|最近版本',byteCount:'байт|bytes|字节',draftError:'Нет места для автосохранения. Сохраните проект в файл.|Autosave unavailable. Save the project to a file.|无法自动保存，请手动保存项目。',
+ rename:'Переименовать|Rename|重命名',closeTab:'Закрыть маршрут|Close route|关闭流程',cycle:'Цикл макросов|Macro cycle|宏循环',generated:'Создаётся при расчёте|Generated at runtime|计算时生成',
+ dataHint:'Перетащите профиль на DATA или PARAMS в дереве. Для переноса всех вкладок и данных сохраните .vlsi.|Drop a profile on DATA or PARAMS in the tree. Save .vlsi to include all tabs and data.|将数据拖到 DATA 或 PARAMS。使用 .vlsi 保存所有标签及数据。',
+ clearHistory:'Очистить историю|Clear history|清除历史',draft:'Автосохранение на этом компьютере|Autosave on this computer|在此设备自动保存',discardDraft:'Удалить черновик|Delete draft|删除草稿',projectName:'Имя проекта|Project name|项目名',sourceFolder:'Папка ссылки|Linked directory|关联目录',linked:'Привязано файлов|Files linked|已关联文件',
+});
+const draftKey='vlsi.session.1',recentKey='vlsi.recent.1',autoKey='vlsi.autosave.1';
+const bytesOf=s=>new TextEncoder().encode(s).length;
+const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount');
+let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,automatic=true,recovery=null,recent=[];
+try{
+  automatic=localStorage.getItem(autoKey)!=='off';
+  recovery=localStorage.getItem(draftKey);
+  recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
+  if(!Array.isArray(recent))recent=[];
+}catch{automatic=false}
+function builtinFiles(source){
+  return Object.fromEntries(iceDependencies(source,examples).filter(d=>!d.missing).map(d=>[d.key,examples[d.key]]));
+}
+function draftSource(){
+  if(!edited||!$('apply'))return $('editor').value;
+  const rows=$('editor').value.split('\n'),b=blocks().find(b=>b.line===focused);
+  if(b)rows.splice(b.line,b.end-b.line+1,inspectorText());
+  return rows.join('\n');
+}
+function captureTab(){
+  const source=draftSource();
+  Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
+}
+function projectState(){
+  captureTab();
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base})=>({name,source,files,focused,branch,changed,ledger,snapshots,base}))};
+}
+function scheduleDraft(){
+  clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
+}
+function saveDraft(){
+  if(!automatic||recovery||!docs.length)return;
+  try{localStorage.setItem(draftKey,JSON.stringify(projectState()));$('draftNote').textContent=''}
+  catch{$('draftNote').textContent=tr('draftError')}
+}
+window.addEventListener('pagehide',saveDraft);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()});
+function renderTabs(){
+  const list=docs.map((d,i)=>({name:i===active?fileName:d.name,dirty:i===active?changed:d.changed}));
+  const html=list.map(({name,dirty},i)=>'<button role="tab" aria-selected="'+(active===i)+'" data-tab="'+i+'" title="'+esc(name)+'">'+(dirty?'● ':'')+esc(name)+'</button>').join('');
+  if($('tabs').innerHTML!==html)$('tabs').innerHTML=html;
+  $('recover').hidden=!recovery;
+}
+function commitFields(){if(edited)$('apply')?.click()}
+function activate(index,keep=true){
+  if(keep){commitFields();captureTab()}
+  cancel();active=index;
+  const d=docs[index];
+  fileName=d.name;files=d.files;edited=false;recording=null;
+  selectPreset(d.preset||'',d.source);
+  files=d.files;
+  if(d.historyList){historyList=d.historyList;pointer=d.pointer}
+  changed=!!d.changed;
+  const b=blocks().find(b=>b.line===d.focused);if(b)edit(b);
+  if(d.page)switchView(d.page);
+  log=d.log??true;table=d.table??false;
+  renderTabs();scheduleDraft();refreshSplit();
+}
+function addRoutes(newDocs){
+  if(!newDocs.length)return;
+  commitFields();captureTab();
+  const next=docs.length;
+  docs.push(...newDocs);activate(next,false);
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b&&+b.dataset.tab!==active)activate(+b.dataset.tab)};
+$('newTab').onclick=()=>addRoutes([{name:'route-'+(docs.length+1)+'.ice',source:examples['new.ice'],files:Object.create(null),changed:true}]);
+function validFS(fs){
+  if(!fs||typeof fs!=='object'||Array.isArray(fs))throw Error();
+  const clean=Object.create(null);
+  for(const [path,text] of Object.entries(fs)){
+    const key=iceKey(path);
+    if(!key||Object.hasOwn(clean,key)||typeof text!=='string')throw Error();
+    clean[key]=text;
+  }
+  return clean;
+}
+function hydrate(raw){
+  const p=JSON.parse(raw);
+  if(p?.format!=='VLSI-Studio'||p.version!==1||typeof p.name!=='string'||!Array.isArray(p.routes)||!Number.isInteger(p.active)||!p.routes[p.active])throw Error();
+  const routes=p.routes.map(d=>{
+    if(!d.name||typeof d.name!=='string'||typeof d.source!=='string')throw Error();
+    return {...cleanHistory(d),name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
+      branch:typeof d.branch==='string'?d.branch:undefined};
+  });
+  if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
+  $('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);
+  return true;
+}
+function failProject(info=''){dialog(tr('project'),'<p>'+tr('projectError')+'</p><p>'+esc(info)+'</p>')}
+async function importProject(file){
+  try{const raw=await file.text();if(hydrate(raw))keepVersion(raw)}
+  catch{failProject(file.name)}
+}
+function keepVersion(raw){
+  const list=[{raw,date:Date.now(),name:projectName},...recent.filter(x=>x.raw!==raw)].slice(0,5);
+  recent=list;
+  if(!automatic)return;
+  try{
+    const cache=list.slice();
+    while(cache.length&&JSON.stringify(cache).length>900000)cache.pop();
+    localStorage.setItem(recentKey,JSON.stringify(cache));
+  }catch{$('draftNote').textContent=tr('draftError')}
+}
+$('recover').onclick=()=>{
+  try{if(hydrate(recovery)){recovery=null;renderTabs();saveDraft()}}
+  catch{failProject()}
+};
+async function fileList(chosen){
+  const input=Object.create(null);
+  for(const f of chosen){
+    const path=icePath(f.webkitRelativePath?.split('/').slice(1).join('/')||f.name);
+    if(Object.hasOwn(input,path)||!path)throw Error(path);
+    input[path]=await f.text();
+  }
+  return input;
+}
+function relativeTo(path,recipe){
+  const from=recipe.split('/').slice(0,-1),to=path.split('/');
+  while(from.length&&from[0]===to[0]){from.shift();to.shift()}
+  return '../'.repeat(from.length)+to.join('/');
+}
+function flattenDeps(nodes){return nodes.flatMap(n=>[n,...flattenDeps(n.children)])}
+async function importRoutes(chosen){
+  try{
+    const inputs=await fileList(chosen);
+    const tabs=Object.keys(inputs).filter(x=>x.endsWith('.ice')).sort().map(name=>{
+      const source=inputs[name],fs=Object.create(null);
+      for(const path in inputs)if(path!==name)fs[relativeTo(path,name)]=inputs[path];
+      const required=flattenDeps(iceDependencies(source,fs)).map(d=>d.key);
+      for(const k of Object.keys(fs))if(!required.includes(k)&&(/\.ice$/i.test(k)||k.startsWith('../')))delete fs[k];
+      return {name,source,files:fs};
+    });
+    if(!tabs.length)throw Error('.ice');
+    $('dialog').close();addRoutes(tabs);
+  }catch(e){failProject(e.message)}
+}
+async function openProfile(f){
+  const data=await f.text(),name=f.name.replaceAll('"',''),ref='FILE="'+name+'" ';
+  let source;
+  if(/ICECREM Programmstatus/.test(data.slice(0,500)))source='DATA '+ref+'MODE="Load: Internal status file"';
+  else if(/^\s*COMPO(SITE|WER) VERSION/.test(data))source='DATA '+ref+'MODE="Load: COMPOSITE & COMPOWER format" YPOS=0um';
+  else{
+    const max=data.split(/\r?\n/).slice(4).reduce((m,l)=>{const v=parseFloat(l);return v>m&&v<1e6?v:m},.01);
+    source='GRID DXSI='+fmt(max/300,6)+'um XMAX='+max+'um\nDATA '+ref+'MODE="Load: Experimental profiles"';
+  }
+  addRoutes([{name:'profile.ice',source:source+'\nPLOT',files:{[iceKey(name)]:data}}]);
+}
+async function attachFiles(chosen){
+  const index=active,input=await fileList(chosen);
+  if(index!==active)return;
+  Object.assign(files,input);preset='';mark();
+}
+function bindDrop(button,b){
+  if(!['DATA','PARAMS'].includes(b.cmd)||/^save:/i.test(b.p.MODE))return;
+  button.ondragover=e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();button.classList.add('drop')}};
+  button.ondragleave=()=>button.classList.remove('drop');
+  button.ondrop=async e=>{
+    e.preventDefault();button.classList.remove('drop');
+    const f=e.dataTransfer.files[0];if(!f||e.dataTransfer.files.length!==1)return;
+    const name=f.name.replaceAll('"',''),key=iceKey(name),data=await f.text();
+    if(!button.isConnected)return;
+    if(Object.hasOwn(files,key)&&files[key]!==data&&!confirm(tr('confirm')))return;
+    const k=b.cmd==='PARAMS'?'REFFIL':'FILE',field=k+'="'+name+'"',rx=new RegExp('\\b'+k+'\\s*=\\s*(?:"[^"]*"|\\S+)','i');
+    files[key]=data;preset='';
+    replace(b,[rx.test(b.raw)?b.raw.replace(rx,()=>field):b.raw+' '+field]);staticLabels();
+  };
+}
+function projectDialog(note=''){
+  commitFields();captureTab();
+  const deps=iceDependencies($('editor').value,files),all=flattenDeps(deps);
+  const folders=[...new Set(all.map(n=>n.key.slice(0,n.key.lastIndexOf('/')+1)))];
+  const list=nodes=>'<ul>'+nodes.map(n=>'<li class="'+(n.missing||n.cycle?'lost':'')+'">'+n.cmd+' · '+esc(n.key)+' — '+
+    (n.cycle?tr('cycle'):n.missing?tr('missingFile'):n.generated?tr('generated'):sizeOf(files[n.key]))+(n.children.length?list(n.children):'')+'</li>').join('')+'</ul>';
+  dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
+    btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+'</div>'+
+    '<p>'+tr('dataHint')+'</p><div class="actions"><input id="routeName" value="'+esc(fileName)+'">'+btn('renameTab','rename')+btn('closeTab','closeTab')+'</div>'+
+    '<h3>'+tr('dependency')+' · '+sizeOf($('editor').value+Object.values(files).join(''))+'</h3><div id="deps"><b>'+esc(fileName)+'</b> · '+sizeOf($('editor').value)+list(deps)+
+    Object.keys(files).filter(k=>!all.some(d=>d.key===k)).map(k=>'<div>'+esc(k)+' · '+sizeOf(files[k])+'</div>').join('')+'</div>'+
+    '<div class="actions">'+btn('attach','addFiles')+'<select aria-label="'+tr('sourceFolder')+'" id="refPath">'+(folders.length?folders:['']).map(p=>opt(p,p||'./')).join('')+'</select>'+btn('rebind','relink')+'</div><p>'+esc(note)+'</p>'+
+    '<input type="file" id="folderInput" webkitdirectory multiple hidden><input type="file" id="projectInput" accept=".vlsi" hidden><input type="file" id="dataInput" multiple hidden>'+
+    '<h3>'+tr('recent')+'</h3>'+recent.map((r,i)=>'<button class="choice" data-recent="'+i+'">'+esc(r.name)+' · '+new Date(r.date).toLocaleString()+'</button>').join('')+
+    '<div class="actions"><label><input id="autoSave" type="checkbox" '+(automatic?'checked':'')+'>'+tr('draft')+'</label>'+btn('clearRecent','clearHistory')+btn('clearDraft','discardDraft')+'</div>');
+  $('writeProject').parentNode.insertAdjacentHTML('afterend',btn('journal','journal'));
+  $('journal').onclick=journalDialog;
+  $('writeProject').onclick=()=>{
+    projectName=$('projectName').value.trim()||'ICECREM';
+    docs.forEach(d=>d.changed=false);changed=false;
+    const raw=JSON.stringify(projectState());download(projectName+'.vlsi',raw,'application/json');
+    keepVersion(raw);renderTabs();scheduleDraft();$('dialog').close();
+  };
+  $('clearRecent').onclick=()=>{recent=[];try{localStorage.removeItem(recentKey)}catch{}projectDialog()};
+  $('clearDraft').onclick=()=>{recovery=null;try{localStorage.removeItem(draftKey)}catch{}renderTabs();$('dialog').close()};
+  $('autoSave').onchange=()=>{
+    automatic=$('autoSave').checked;
+    try{localStorage.setItem(autoKey,automatic?'on':'off')}catch{}
+    if(automatic)scheduleDraft();
+  };
+  for(const el of $('content').querySelectorAll('[data-recent]'))el.onclick=()=>{try{hydrate(recent[+el.dataset.recent].raw)}catch{failProject()}};
+  $('readProject').onclick=()=>$('projectInput').click();
+  $('projectInput').onchange=e=>importProject(e.target.files[0]);
+  $('renameTab').onclick=()=>{
+    const name=$('routeName').value.trim();if(!name)return;
+    fileName=name;preset='';changed=true;staticLabels();scheduleDraft();$('dialog').close();
+  };
+  $('closeTab').disabled=docs.length===1;
+  $('closeTab').onclick=()=>{
+    if(changed&&!confirm(tr('confirm')))return;
+    docs.splice(active,1);$('dialog').close();activate(Math.min(active,docs.length-1),false);
+  };
+  $('attach').onclick=()=>$('dataInput').click();
+  $('dataInput').onchange=async e=>{
+    try{await attachFiles([...e.target.files]);staticLabels();projectDialog()}catch(e){failProject(e.message)}
+  };
+  $('folderIce').onclick=()=>{$('folderInput').onchange=e=>importRoutes([...e.target.files].filter(f=>/\.(ice|rf\d+|ref|mac|out|sta|cmp|txt|dat)$/i.test(f.name)));$('folderInput').click()};
+  $('rebind').onclick=()=>{
+    const prefix=$('refPath').value;
+    $('folderInput').onchange=async e=>{
+      const paths=new Set(all.filter(n=>!n.generated&&n.key.startsWith(prefix)).map(n=>n.key));
+      const selected=[...e.target.files].filter(f=>paths.has(prefix+icePath(f.webkitRelativePath.split('/').slice(1).join('/'))));
+      try{
+        const mapped=await fileList(selected);
+        if(selected.some(f=>!f)||!$('refPath'))return;
+        if(Object.keys(mapped).some(k=>Object.hasOwn(files,prefix+k)&&files[prefix+k]!==mapped[k])&&!confirm(tr('confirm')))return;
+        for(const k in mapped)files[prefix+k]=mapped[k];
+        if(selected.length){preset='';mark();staticLabels()}
+        projectDialog(tr('linked')+' · '+selected.length);
+      }catch(e){failProject(e.message)}
+    };$('folderInput').click();
+  };
+}
+$('project').onclick=()=>projectDialog();
+document.addEventListener('keydown',e=>{
+  if(!$('dialog').open&&e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();projectDialog();$('writeProject').click()}
+});

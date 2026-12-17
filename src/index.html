@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICECREM · VLSI Studio</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true"><path d="M3 19l16 8 16-8M3 25l16 8 16-8" stroke="#32e0d4" stroke-width="2.5" fill="none"/><path d="M3 13L19 5l16 8-16 8z" fill="white"/><path d="M13 13l6-3 6 3-6 3z" fill="#088a9a"/></svg>
+  <b class="brand">VLSI <em>Studio</em></b><span class="version">4.3</span>
+  <nav><button id="visual" data-t="model"></button><button id="profiles" data-t="charts"></button><button id="electro" data-t="electro"></button><button id="sensitivity" data-t="SENSITIV"></button><button id="optimization" data-t="OPTIMIZE"></button><button id="code" data-i="code" data-t="code"></button></nav>
+  <span class="space"></span>
+  <select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="zh">简体中文</option></select>
+  <button id="palette" data-i="steps" data-tip="palette"></button>
+  <button id="help" data-i="help" data-tip="help"></button>
+  <button id="open" data-tip="open" data-i="folder"></button><input id="files" type="file" multiple hidden>
+  <button id="save" data-tip="save" data-i="save"></button>
+</header>
+<div class="toolbar">
+  <span data-i="GRID"></span><select id="example"></select><span class="divider"></span><div id="subtitle"></div>
+  <span class="space"></span><button id="services" data-i="PARAMS" data-t="services"></button><button id="undo" data-tip="undo" data-i="undo"></button><button id="redo" data-tip="redo" data-i="redo"></button><span class="divider"></span>
+  <button id="analysis" data-t="analysis" data-i="PLOT"></button><button id="printing" data-i="printer" data-tip="printing"></button><button id="export" data-i="download" data-t="export"></button><button id="run" class="primary"></button>
+</div>
+<div id="documents">
+  <button id="project" data-i="folder" data-t="project"></button>
+  <div id="tabs" role="tablist"></div><button id="newTab" data-i="plus" data-tip="newTab"></button>
+  <button id="recover" hidden data-t="recover"></button><span id="draftNote"></span>
+  <span class="space"></span><button id="routes" data-i="steps" data-t="routes"></button>
+  <button id="layout" data-i="GRID" data-t="layout"></button>
+</div>
+<main>
+  <aside id="processTree">
+    <div class="head"><h2 data-t="recipe"></h2><button id="add" data-i="plus" data-tip="add"></button></div>
+    <input id="filter" type="search" aria-label="Filter">
+    <div id="flow"></div>
+    <div class="tools"><button data-i="up" id="up" data-tip="up"></button><button data-i="down" id="down" data-tip="down"></button><button data-i="copy" id="copy" data-tip="copy"></button><span class="space"></span><button id="remove" data-i="trash" data-tip="remove"></button></div>
+  </aside>
+  <section>
+    <div id="error" role="alert" hidden></div>
+    <div id="iceView" hidden>
+      <div class="head"><button id="formatCode" data-t="formatCode"></button><button id="revision" data-t="revision"></button><span id="codeHelp"></span></div>
+      <div id="editPane"><pre id="highlight" aria-hidden="true"></pre><textarea id="editor" spellcheck="false" wrap="off" aria-label="ICE" hidden></textarea></div>
+      <div id="hints"></div><div id="issues"></div>
+    </div>
+    <div id="dashboard" hidden></div>
+    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="layerLab" data-t="layersView"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span></div><div id="wafer"></div></div>
+    <div id="graphs">
+      <div class="bar"><h1 data-t="profiles"></h1><span class="space"></span><select id="stage"></select><select id="quantity"></select>
+      <label id="compare"><input type="checkbox" id="refs" checked><span data-t="refs"></span></label>
+      <button id="profileOptions" data-i="PARAMS" data-tip="profileOptions"></button><button id="scale">log</button><button id="view" data-i="table" data-tip="table"></button></div>
+      <div id="profileTools" class="measureTools" hidden><button id="meters" data-t="meters"></button><button id="seriesLab" data-t="seriesLab"></button></div>
+      <div id="reading" hidden></div>
+      <div id="legend"></div>
+      <div id="chart"><div id="canvas"></div><div id="tip" hidden></div></div>
+    </div>
+  </section>
+  <div id="secondDoc" hidden><div class="head"><strong id="secondTitle"></strong><button id="swapDocs" data-t="swap"></button><button id="hideSecond" data-i="close"></button></div><pre id="secondCode"></pre></div>
+  <aside id="properties"><div id="grip"></div><div class="head"><h2 data-t="props"></h2><span id="stepNumber"></span></div>
+    <div id="inspector"></div>
+    <div id="metrics"></div>
+    <div id="summary"></div>
+  </aside>
+</main>
+<footer><div id="state" role="status" aria-live="polite" aria-atomic="true"></div><span class="space"></span><div id="credit"></div></footer>
+
+<div id="focusOrder" aria-hidden="true"></div><div id="overflowAlert" role="status" hidden></div><article id="paper"></article>
+<style id="pageSize"></style><dialog id="dialog"><div class="head"><h2 id="dialogTitle"></h2><button id="close" data-i="close" data-tip="close"></button></div><div id="content"></div></dialog>
+<script id="worker" type="text/plain">/*CORE*/
+onmessage=e=>{
+  try{
+    const [source,files,record,watch]=e.data;
+    const result=simulate(source,files,(i,n,cmd,detail)=>postMessage({i,n,cmd,detail}),iceKernel,record,watch);
+    if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
+    else postMessage({result});
+  }catch(error){postMessage({error:error.message})}
+};
+</script>
+<script>const examples=/*DATA*/;
+/*UI*/</script>
+</body></html>
