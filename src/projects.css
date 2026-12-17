@@ -166,3 +166,11 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 .inkOnly svg path[stroke="#d2dce9"]:not([stroke=none]),.inkOnly svg path[stroke="#e1e7f0"]:not([stroke=none]){stroke:#dedede!important}
 .inkOnly svg text,.inkOnly svg{fill:#222}
 .inkOnly th{background:#eee}
+
+.waferGrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:15px}
+#waferSketch{max-height:50vh}
+#waferSketch svg{display:block;max-height:50vh}
+[data-die]{cursor:pointer}
+[data-die]:hover{fill:#294c82}
+#waferError,#calcStatus{color:#ac4537}
+@media(max-width:740px){.waferGrid{display:block}#waferMatrix{overflow:auto}}
