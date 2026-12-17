@@ -1,0 +1,8 @@
+.analysis/
+__pycache__/
+*.pyc
+Icecrem/*.exe
+Icecrem/*.lnk
+ICECREM-portable.zip
+*.vlsi
+.venv/

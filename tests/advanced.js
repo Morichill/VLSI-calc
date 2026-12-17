@@ -1,0 +1,84 @@
+'use strict';
+const assert=require('node:assert/strict'),simulate=require('../src/engine'),make=require('../src/kernel');
+const run=(code,files={})=>simulate(code,files,()=>{},make);
+const close=(a,b,rel=1e-4)=>assert.ok(Math.abs(a-b)<=rel*Math.abs(b),a+' ≠ '+b);
+const grid='GRID DXSI=.01 XMAX=3\n',boron=grid+'SUBSTR ELEM=B CONC=1e15\n';
+const baseline=run(boron).plots[0].electric;
+close(baseline.muN[0],1362.1);close(baseline.muP[0],461.05);
+close(baseline.sheet[0],257.86);close(baseline.vth[0],-.30899);
+close(baseline.electrons[0]*baseline.holes[0],baseline.ni[0]**2);
+for(const elem of ['B','P','As']){
+  const r=run(grid+'SUBSTR ELEM='+elem+' RESIST=10Ohm.cm').plots[0];
+  close(r.electric.rho[0],10,.002);
+}
+const models=run(grid+'DOCUMENT N-MODEL="Caughey and Thomas" P-MODEL=Wagner NSS=1e11cm^-2\nSUBSTR ELEM=B CONC=1e15').plots[0].electric;
+assert.deepEqual(models.models,[1,3]);close(models.nss,1e11);assert.notEqual(models.muN[0],baseline.muN[0]);
+const fit=run(grid+'SUBSTR ELEM=B CONC=1e15[S]\nDEPOSIT OXTHI=.05um[S]\nSENSITIV DO=TRUE\nOPTIMIZE OXTHI=.08um ACCUR=.005');
+const [s,o]=fit.studies;
+close(s.metrics[0].coeff[0],1);close(s.metrics.find(m=>m.name==='SiO₂').coeff[1],1);
+assert.ok(o.best.error<.005&&o.history.length>4);
+close(run(o.source).plots[0].ox,.08,.005);
+const f=run(grid+'SUBSTR ELEM=B CONC=1e15[S]\nPARAMS REFFIL=m\nOPTIMIZE PROFILE=TRUE MXSTEP=20',{m:'a\nb\nc\n0\nB\n0.1 1e16\n1 1e16\n1e30 1e30'});
+close(f.studies[0].best.x[0],1e16,.02);
+assert.ok(run(boron+'DEPOSIT OXTHI=.05um[S]\nOPTIMIZE GATE=N-Poly VTH=-.19V').studies[0].best.error<.01);
+assert.throws(()=>run(boron+'SENSITIV DO=TRUE'),/VARIED/);
+const implant=boron+'IMPLANT ELEM=P DOSE=1e14 ENERGY=150\n';
+const anneal='OXIDIZE TEMP=1000 TIME=10';
+const cont=run(implant+anneal).plots[0];
+const status=run(implant+'DATA MODE="Save: Internal status file" FILE=tmp.sta').saved[0].text;
+const restored=run('DATA MODE="Load: Internal status file" FILE=tmp.sta\n'+anneal,{'tmp.sta':status}).plots[0];
+assert.deepEqual(restored.curves,cont.curves);
+const dev=run(boron+'DATA FILE=d MODE="Save: Philips device interface"').saved[0];
+assert.match(dev.text,/Philips device/);
+for(const power of [false,true]){
+  const code='COMPOSITE & COMPOWER format" FILE=test.cmp COMPOWER='+power;
+  const cmp=run(boron+'DEPOSIT OXTHI=.05\nDATA MODE="Save: '+code).saved[0];
+  const back=run('DATA MODE="Load: '+code+' YPOS=0um',{'test.cmp':cmp.text}).plots[0];
+  close(back.ox,.05);close(back.curves[0].y.at(-1),1e15);
+}
+const oxide=run(boron+'OXIDIZE MODE="Dry oxidation" TEMP=1050 OXTHI=.05um').plots[0];
+close(oxide.ox,.05);
+const custom=run(boron+'IMPLANT ELEM=P DOSE=1e13 SI-RANG=.2 SI-STDV=.04 OX-RANG=.1 OX-STDV=.03').plots[0];
+assert.ok(Math.max(...custom.curves[1].y)>1e17);
+const report=run('MACRO FILE=sub.txt\nDOCUMENT RESULTS=TRUE\nPRINT SUM=TRUE',{'sub.txt':boron});
+assert.match(report.saved[0].text,/x_um\tSUM/);
+assert.match(report.saved[1].text,/sum concentration/i);
+assert.match(report.saved[2].text,/Vth/);
+assert.match(report.macroMessage,/MACRO MODE OFF/);
+assert.throws(()=>run('STAT-R FILE=broken',{'broken':'not a status file'}),/PROFILE/);
+const grazing=make();
+const gr=simulate('GRID DXSI=.0025 XMAX=1\nSUBSTR ELEM=P CONC=1e15\nDEPOSIT OXTHI=.1\nIMPLANT ELEM=B ENERGY=80 DOSE=2.5e15',{},()=>{},()=>grazing).plots[0];
+close(grazing.F[0x69a98/4],.2683);close(grazing.F[0x69a9c/4],.0734);
+close(gr.x[gr.curves[1].y.indexOf(Math.max(...gr.curves[1].y))],.2891111);
+const sheets=run(boron+'PARAMS TEXT1="ICECREM" TOTAL=TRUE\nPLOT PAPER=TRUE\nPLOT NEW=TRUE PAPER=TRUE').plots;
+for(const sheet of sheets){
+  assert.match(sheet.hpgl,/LBICECREM/);assert.match(sheet.hpgl,/PD 7522, 9784;/);
+  assert.match(sheet.hpgl,/BORON/);assert.match(sheet.hpgl,/SP0;/);
+}
+const header=text=>text.split(/\r?\n/).slice(0,20);
+const sample=require('node:fs').readFileSync('Icecrem/hpgl.dat','ascii');
+const plotted=run(boron+'PLOT PAPER=TRUE').plots[0];
+assert.deepEqual(header(plotted.hpgl),header(sample));
+assert.equal(run(boron+'PLOT WHENLAST=TRUE\nDEPOSIT OXTHI=.1').plots[0].output.screen,false);
+assert.equal(run(boron+'PLOT WHENLAST=TRUE\nCOMMENT ok\nEND').plots[0].output.screen,true);
+assert.throws(()=>run('MACRO FILE=x.mac',{'x.mac':'MACRO FILE=x.mac'}),/LIMIT/);
+assert.throws(()=>run(boron+'PARAMS NUCUR=9'),/NUCUR/);
+assert.throws(()=>run(boron+'PARAMS NDEC=21'),/NDEC/);
+const windows=run(boron+'PLOT W-LEFT=.05 W-RIGHT=.15\nPLOT\nPLOT FULL-L=TRUE FULL-R=TRUE').plots;
+assert.deepEqual(windows[0].window,windows[1].window);
+assert.equal(windows[2].window[0],0);assert.ok(windows[2].window[1]>3);
+assert.throws(()=>run(boron+'PLOT W-RIGHT=9nm'),/VALUE/);
+assert.equal(run(boron+'PLOT W-RIGHT=10nm').plots[0].window[1],Math.fround(.01));
+// The original OXITRI can read residual stack data from a previous plot.
+{
+const epiFlow='GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15;PLOT;OXIDIZE MODE="Wet oxidation" TEMP=1000 TIME=10;PLOT;DEPOSIT OXTHI=.4;PLOT;ETCH OXTHI=0;PLOT;ETCH SIDIS=.05;PLOT;EPITAXY ELEM=P TEMP=1050 TIME=2 GROWTHR=.2 DOTPRES=1e-6;PLOT'.split(';');
+const plotted=run(epiFlow.join('\n')).plots;
+const direct=run(epiFlow.filter(x=>x!=='PLOT').join('\n')).plots.at(-1);
+assert.deepEqual(plotted.at(-1).curves,direct.curves);
+assert.equal(direct.curves[0].y[0],2.940412759780884*Math.fround(.44));
+assert.equal(plotted[0].interfaceShift,0);
+assert.equal(plotted[1].interfaceShift,plotted[3].interfaceShift);
+close(plotted[4].interfaceShift-plotted[3].interfaceShift,.05);
+close(direct.interfaceShift-plotted[4].interfaceShift,-.4);
+}
+console.log('Advanced tests passed');

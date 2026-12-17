@@ -1,0 +1,216 @@
+"""Rebuild the numerical routines from the supplied ICECREM 4.3 Win386 image.
+Run from project root with Python 3.10+ and capstone 5.0.9.
+Only reachable instructions of listed procedures, no Windows or DOS runtime.
+"""
+import hashlib
+import re
+import struct
+from pathlib import Path
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+
+binary = Path('Icecrem/icecrem.exe').read_bytes()
+assert hashlib.sha256(binary).hexdigest() == '40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae'
+base = 0x45d98
+data = binary[base:base+0x697d4]
+sym = {}
+for pos in range(0xb4000, len(binary)-12):
+    addr, seg, module, kind, size = struct.unpack_from('<IHHBB', binary, pos)
+    name = binary[pos+10:pos+10+size]
+    if seg == 1 and kind == 4 and re.fullmatch(b'[A-Za-z_@$0-9]+', name):
+        sym[name.decode()] = addr
+sym['PENPATH'] = 0x49c40  # local procedure called by UDPLOT and USTYLE
+rev = {addr:name for name,addr in sym.items()}
+md = Cs(CS_ARCH_X86, CS_MODE_32)
+names = """RESTTL DOINIT FNI ARRHEN IMPPAR CUMIN AMOIMP AKID GRID SUBSTR OXIDI OXID1 OXID2
+EPI EPIDGL NEWVER NEWDIS OXDIFT PDCON1 PDCON2 PDPAR1 PDPAR2 NCARR CLBER CLBER1
+OED IMPLAN PEARSN IMPINT SETDOC ETCH DEPOS ELPOS DIVIDE OXITRI SENINP
+UMOD CNIEFF POISSO UTH RESDEP CHASUM SESTRT SENSIT OPTIM ORTHO PLOTER AXIS FRAME MARKS PLCUR PLOMAX PLSCUR PUTMRK STOCUR UDPLOT USTYLE PENPATH
+BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE PSHEET PSYMBL PNWPEN PPLEND
+PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
+stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
+
+def scan(n):
+    seen, todo = {}, [sym[n]]
+    while todo:
+        p = todo.pop()
+        for i in md.disasm(data[p:p+700], p):
+            if i.address in seen:
+                break
+            seen[i.address] = i
+            if i.mnemonic.startswith('j') and i.address not in stops:
+                todo.append(int(i.op_str, 16))
+            if i.mnemonic in ('ret','jmp'):
+                break
+            if i.address-p > 550:
+                todo.append(i.address+i.size)
+                break
+    return [seen[k] for k in sorted(seen)]
+
+# FPU stack grows down. Math operations use JS numbers and round to binary32 on store.
+def operand(x, fp):
+    if '[' in x:
+        addr = x[x.index('[')+1:-1]
+        if x.startswith('byte ptr'):
+            return 'B['+addr+']'
+        if '0x7eaa' in addr:
+            # CMPWRT's unaligned temporary vector has no external aliases.
+            addr=addr.replace('0x7eaaa','0x7eaa8')
+        if re.fullmatch(r'0x[0-9a-f]+', addr):
+            num = int(addr,16)
+            if num%4:
+                assert fp
+                return 'view.getFloat32('+addr+',true)'
+        return ('F' if fp else 'I')+'[('+addr+')>>2]'
+    if x.startswith('st('):
+        return 's[t+'+x[3]+']'
+    return x
+
+runtime = {
+    'IF@NINT':'eax=Math.sign(s[t])*Math.floor(Math.abs(Math.fround(s[t++]))+.5)',
+    'FLUSHUNIT':'s[--t]=0', 'OPPLOF':'I[edx>>2]=0',
+    '__CHP':'s[t]=Math.trunc(s[t])',
+    'IF@DPOW':'s[t+1]=Math.pow(s[t],s[t+1]); t++',
+    'IF@SIGN':'s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++',
+    'IF@XAMIN1':'s[--t]=Math.min(F[(esp+4)>>2],F[(esp+8)>>2],F[(esp+12)>>2])',
+    'PrintWndLine_':'io.printLine(eax)', 'OpenPrintWnd_':'', 'InitPrintWnd_':'',
+    'CancelTest_':'eax=0',
+    'StartErrDialog_':'throw Error("MODEL")',
+    'RT@OutREAL':'t++',
+    'RT@OutINT4':'', 'ISTRT':'', 'NBLEN':'throw Error("PROFILE")', 'SetSensiInfo_':'', 'SENOUT':'',
+}
+for n in 'TDRAW TMOVE TNWPEN TPLEND TSHEET TSYMBL MACHIN DocuOutput_ ShowDocu_ RT@Move RT@Cat RT@IOWrite RT@EndIO RT@FmtScan RT@SetIntl RT@SetFmt StartDialog_ EndAbortDialog_ SetTimeLine_ SetProcent_ GFMT'.split():
+    runtime[n] = ''
+
+def translate(i):
+    m = i.mnemonic
+    fp = m.startswith('f') and m not in ('fild','fistp','fist')
+    a,b,c = ([operand(x,fp) for x in i.op_str.split(', ')]+['',''])[:3]
+    if i.address==0x5024b:
+        return ('s[t]=extendedDifference(I[(edx+0x81ea0)>>2],I[(ebx+0x71760)>>2],'
+                'I[(edx+0x81e9c)>>2],I[(ebx+0x7175c)>>2])??(s[t]+'+a+')')
+    if i.address in stops:
+        return 'throw Error("MODEL")'
+    if i.address in (0x42590,0x42771):
+        return 'I[0x90100>>2]|='+('1' if i.address==0x42590 else '2')
+    if m == 'call':
+        name = rev[int(a,16)]
+        if name in names:
+            return 'esp-=4; '+name+'()'
+        if (0x2b2b0<=i.address<0x2bb40 or 0x46120<=i.address<0x4ada0 or 0x53fd0<=i.address<=0x546ef or 0x3cb50<=i.address<0x3e1b0 or 0x48370<=i.address<=0x483fd or 0x30bb0<=i.address<=0x38d9e or 0x39750<=i.address<=0x39d17) and (name.startswith('RT@') or name.startswith('IF@X')):
+            return 'io.call("'+name[3:]+'")'
+        return runtime[name]
+    if m=='sar':
+        return a+'>>='+b
+    if m=='idiv':
+        return 'edx=eax%'+a+'; eax=Math.trunc(eax/'+a+')'
+    if m.startswith('j'):
+        if m == 'jmp':
+            return 'pc='+a+'; continue'
+        cond = dict(je='==',jne='!=',jg='>',jge='>=',jl='<',jle='<=',ja='>',jae='>=',jb='<',jbe='<=')[m]
+        test='z'+cond+'0'
+        return f'if(io.cover)io.cover[{i.address}]|=({test}?1:2); if('+test+'){pc='+a+'; continue}'
+    if m == 'ret':
+        return 'esp+='+str(4+int(a or '0',0))+'; return'
+    if m == 'lea':
+        return a+'=('+b[3:-5]+')|0'
+    if m == 'mov':
+        return a+'='+b+'|0'
+    if m == 'movzx':
+        return a+'='+('eax' if b=='al' else b)+'&255'
+    if m == 'setne':
+        return 'eax=(eax&~255)|Number(z!=0)'
+    if m == 'sete':
+        return 'eax=(eax&~255)|Number(z==0)'
+    if m == 'test':
+        return 'z='+a+'&'+b
+    if m == 'cmp':
+        return 'z='+a+'-('+b+'|0)'
+    if m == 'push':
+        return 'v='+a+'; esp-=4; I[esp>>2]=v'
+    if m == 'pop':
+        return a+'=I[esp>>2]; esp+=4'
+    if m in ('inc','dec','add','sub','xor','shl','or'):
+        op = dict(inc='+',dec='-',add='+',sub='-',xor='^',shl='<<',**{'or':'|'})[m]
+        return 'z='+a+'=('+a+op+'('+(b or '1')+'))|0'
+    if m in ('neg','not'):
+        return a+'='+('-' if m=='neg' else '~')+a
+    if m == 'imul':
+        return a+'=Math.imul('+(b+','+c if c else a+','+b)+')'
+    if m in ('nop','sahf','fnstsw'):
+        return ''
+    if m in ('fld','fild','fld1','fldz','fldl2e','fldln2','fldlg2'):
+        source = dict(fld1='1',fldz='0',fldl2e='Math.LOG2E',fldln2='Math.LN2',fldlg2='Math.LOG10E*Math.LN2').get(m,a)
+        return 's[t-1]='+source+'; t--'
+    if m in ('fst','fstp','fistp','fist'):
+        return a+'=s[t]'+('; t++' if m.endswith('p') else '')
+    if m == 'fxch':
+        return 'v=s[t]; s[t]='+a+'; '+a+'=v'
+    if m in ('fcomp','fcompp'):
+        return 'z=s[t]-'+(a+'; t++' if a else 's[t+1]; t+=2')
+    if m[:4] in ('fadd','fsub','fmul','fdiv'):
+        left,right = (a,b or 's[t]') if b or m.endswith('p') else ('s[t]',a)
+        op = dict(fadd='+',fsub='-',fmul='*',fdiv='/')[m[:4]]
+        expr = right+op+left if 'r' in m else left+op+right
+        return left+'='+expr+('; t++' if m.endswith('p') else '')
+    return dict(fabs='s[t]=Math.abs(s[t])',fchs='s[t]=-s[t]',fsqrt='s[t]=Math.sqrt(s[t])',
+                fprem='s[t]%=s[t+1]',fscale='s[t]*=2**Math.trunc(s[t+1])',
+                f2xm1='s[t]=Math.expm1(Math.LN2*s[t])',fyl2x='s[t+1]*=Math.log2(s[t]); t++',
+                fpatan='s[t+1]=Math.atan2(s[t+1],s[t]); t++')[m]
+
+def emit(name):
+    ins = scan(name)
+    labels = {sym[name]} | {int(i.op_str,16) for i in ins if i.mnemonic.startswith('j')}
+    yield 'function '+name+'(){let pc='+hex(sym[name])+'; for(;;){'
+    yield 'if(--budget<0)throw Error("LIMIT"); switch(pc){'
+    for i in ins:
+        if i.address in labels:
+            yield 'case '+hex(i.address)+':'
+        if i.address == 0x51b36:  # OXID2, accepted step before time accumulation
+            yield '  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4]);'
+        line = translate(i)
+        if line:
+            yield '  '+line+';'
+    yield 'default: throw Error("BRANCH")}}}'
+
+def build():
+    yield '// Generated by tools/lift.py from ICECREM 4.3. Changes belong in the generator.'
+    yield 'function iceKernel(){'
+    yield '''const view=new DataView(new ArrayBuffer(1<<20)), F=new Float32Array(view.buffer), I=new Int32Array(view.buffer);
+const s=new Float64Array(32), B=new Uint8Array(view.buffer);
+let t=24, eax,ebx,ecx,edx,esi,edi,esp,ebp,z,v,budget;
+function invoke(name,args=[]){
+    budget=250000000;
+    t=24;
+    [eax,edx,ebx,ecx]=args;
+    // EPI -> OXITRI 52a06 reads a local before its first write. Never let
+    // a prior SESTRT or other top-level operation seed an unrelated solve.
+    if(name==='EPI')I.fill(0,0xee000>>2,0xf0000>>2);
+    esp=0xf0000;
+    for(let i=args.length-1;i>=4;i--){esp-=4;I[esp>>2]=args[i]}
+    esp-=4;
+    procedures[name]();
+    if(esp!==0xf0000 || t!==(['FNI','UMOD','UTH','CNIEFF','ARRHEN'].includes(name)?23:24))throw Error("STACK "+name+" "+esp+" "+t);
+    return s[t];
+}
+'''
+    yield Path("tools/extended.js").read_text(encoding="utf-8-sig")
+    yield Path("tools/records.js").read_text(encoding="utf-8-sig")
+    # Only the constant pools and model tables, no executable instructions.
+    for start,end in [(0x62324,0x62384),(0x5b168,0x5b2d0),(0x6363c,0x637f0),(0x63d0c,0x63de0),(0x5d778,0x5dc00),(0x62cbc,0x62d4c),(0x5ee6c,0x5ef10),(0x5c010,0x5d638),(0x62600,0x62c0c),(0x58360,0x58380),(0x58540,0x58724),(0x5d638,0x5d7a0),(0x5eaf0,0x60068),(0x62c0c,0x62c98),(0x61b08,0x61ba0),(0x65294,0x670c4),(0x68a70,0x697d4)]:
+        import base64
+        yield f"new Uint8Array(view.buffer).set(Uint8Array.from(atob('{base64.b64encode(data[start:end]).decode()}'),c=>c.charCodeAt(0)),{start})"
+    for start,end in [(0x5e788,0x5e794),(0x5e92d,0x5e92e),(0x600d8,0x60110),(0x6340c,0x635d4),(0x63e6c,0x63ea0)]:
+        yield f"new Uint8Array(view.buffer).set(Uint8Array.from(atob('{base64.b64encode(data[start:end]).decode()}'),c=>c.charCodeAt(0)),{start})"
+    yield 'F[0x68a70>>2]=1e26; F[0x68a78>>2]=1e-6; F[0x68a80>>2]=22; F[0x68a84>>2]=30; F[0x68a88>>2]=26; F[0x68a8c>>2]=1e-22;'
+    for n in names:
+        yield from emit(n)
+    yield 'const procedures={'+','.join(names)+'}; return {invoke,F,I,io}}'
+    yield 'if(typeof module!=="undefined")module.exports=iceKernel;'
+
+if __name__ == '__main__':
+    Path('src/kernel.js').write_text('\n'.join(build())+'\n',encoding='utf8')
+
+
+
+
+

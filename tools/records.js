@@ -1,0 +1,153 @@
+// Watcom formatted sequential I/O for the lifted interchange routines.
+// Logical units live entirely in memory, never on the host file system.
+const io=(()=>{
+  let rows,index,col,fields,pos,line,format,internal,reading,ios;
+  const bad=()=>{throw Error('PROFILE')};
+  const at=a=>view.getUint32(a,true);
+  const string=(a,n)=>{
+    if(n>8192||a+n>B.length)bad();
+    return String.fromCharCode(...B.subarray(a,a+n)).replace(/\0/g,' ');
+  };
+  const get=a=>string(at(a),at(a+4));
+  function put(a,str){
+    const n=at(a+4),ptr=at(a);
+    if(n>8192||ptr+n>B.length)bad();
+    for(let j=0;j<n;j++)B[ptr+j]=str.charCodeAt(j)||32;
+  }
+  function decode(a){
+    if(!a)return null;
+    const fields=[];
+    let repeat=1,scale=0;
+    while(fields.length<2048){
+      const op=B[a++];
+      if(op===20)continue;
+      if(op===21)return fields;
+      if(op===26){repeat=at(a);a+=4;continue}
+      if(op===22){fields.push('\n');continue}
+      if(op===11){scale=view.getInt32(a,true);a+=4;continue}
+      if(op===18){fields.push(' '.repeat(at(a)));a+=4;continue}
+      if(op===8||op===15){
+        const n=at(a);a+=4;
+        if(n>4096)bad();
+        fields.push(op===8?string(a,n):' '.repeat(n));
+        if(op===8)a+=n;
+        continue;
+      }
+      let w,d=0;
+      if(op===0){w=at(a);a+=4}
+      else if([9,4,6].includes(op)){w=B[a++];d=B[a++];if(op===4)a++}
+      else throw Error('FORMAT '+op+' '+a.toString(16));
+      if(w>4096||repeat>4096)bad();
+      for(let j=0;j<repeat;j++)fields.push({op,w,d,scale});
+      repeat=1;
+    }
+    bad();
+  }
+  function flush(){
+    if(reading){index++;col=0}
+    else if(internal)put(internal,line);
+    else rows.push(io.plot?line.replace(/^  /,' '):line);
+    line='';
+  }
+  function next(){
+    while(typeof fields[pos]==='string'){
+      const x=fields[pos++];
+      if(x==='\n')flush();else if(reading)col+=x.length;else line+=x;
+    }
+    return fields[pos];
+  }
+  function field(){
+    if(!next()){flush();pos=0}
+    const item=next();pos++;
+    if(!item)bad();
+    return item;
+  }
+  function out(value){
+    if(!fields){line+=' '+value;return}
+    const {op,w,d,scale}=field();
+    let str=String(value);
+    if(op===0&&w===0){line+=str;return}
+    if(op===6)str=value.toFixed(d);
+    if(op===4&&scale===1){
+      const [m,e]=value.toExponential(d).split('e');
+      str=m+'E'+(Number(e)<0?'-':'+')+String(Math.abs(e)).padStart(2,'0');
+    }else if(op===4){
+      let [mantissa,e]=Math.abs(value).toExponential(d-1).split('e');
+      const exponent=value?Number(e)+1:0;
+      str=(value<0?'-':'')+'0.'+mantissa.replace('.','')+'E'+(exponent<0?'-':'+')+String(Math.abs(exponent)).padStart(2,'0');
+      if(str.length>w)str=str.replace('0.','.');
+    }
+    if(str.length>w&&op!==0){if(internal)str='*'.repeat(w);else bad()}
+    line+=str.slice(0,w).padStart(w);
+  }
+  function input(type){
+    let str;
+    if(fields){
+      const {w}=field();
+      if(index>=rows.length)bad();
+      str=rows[index].slice(col,col+w).padEnd(w);col+=w;
+    }else if(type===0){
+      if(index>=rows.length)bad();
+      str=rows[index].slice(col+1);col=rows[index].length;
+    }else{
+      let token;
+      while(index<rows.length&&!(token=rows[index].slice(col).match(/^[,\s]*([^,\s]+)/))){index++;col=0}
+      if(!token)bad();str=token[1];col+=token[0].length;
+    }
+    if(type===0)return str;
+    if(type===2)return Number(/^\.?t|^1/i.test(str.trim()));
+    const v=Number(str.trim().replace(/[Dd]/,'e').replace(/(\d)([-+]\d{2,3})$/,'$1e$2'));
+    if(!Number.isFinite(v)||type===5&&!Number.isInteger(v))bad();
+    return v;
+  }
+  function call(op){
+    if(io.trace&&['OutREAL','OutINT4','SetFmt'].includes(op))
+      io.trace.push([op,op==='OutREAL'?Math.fround(s[t]):eax]);
+    const sp=esp>>2,count=I[sp];
+    switch(op){
+      case 'XMIN0':eax=Math.min(...I.subarray(sp+1,sp+count+1));break;
+      case 'XAMAX1':case 'XAMIN1':s[--t]=(op==='XAMAX1'?Math.max:Math.min)(...F.subarray(sp+1,sp+count+1));break;
+      case 'Move':put(eax,get(edx));break;
+      case 'TCat':case 'Cat':put(I[sp+1],Array.from(I.subarray(sp+2,sp+count+2),get).join(''));break;
+      case 'LexCmp':{const x=get(eax).trimEnd(),y=get(edx).trimEnd();eax=x===y?0:x<y?-1:1;break}
+      case 'IOClose':eax=0;break;
+      case 'SetStat':case 'SetUnit':case 'SetErr':case 'SetEnd':break;
+      case 'SetIOS':ios=eax;I[ios>>2]=0;break;
+      case 'SetFmt':format=eax;break;
+      case 'SetIntl':internal=eax;break;
+      case 'IORew':index=0;col=0;eax=0;break;
+      case 'IOWrite':case 'IORead':
+        pos=0;fields=decode(format);line='';reading=op==='IORead';eax=reading&&index>=rows.length?-1:0;
+        if(ios)I[ios>>2]=eax;
+        break;
+      case 'EndIO':
+        if(fields)next();
+        flush();internal=format=ios=0;break;
+      case 'OutREAL':out(s[t++]);break;
+      case 'OutINT4':out(eax);break;
+      case 'OutLOG4':out(eax?'T':'F');break;
+      case 'OutCHAR':out(get(eax));break;
+      case 'InpREAL':F[eax>>2]=input(6);break;
+      case 'InpLOG4':I[eax>>2]=input(2);break;
+      case 'InpINT4':I[eax>>2]=input(5);break;
+      case 'InpCHAR':put(eax,input(0));break;
+      case 'PrtArr':case 'InpArr':{
+        if(edx>20000||edx<0||eax<0||eax+edx*4>B.length||![2,5,6].includes(ebx))bad();
+        const data=ebx===6?F:I;
+        for(let j=0;j<edx;j++){
+          const k=(eax>>2)+j;
+          if(reading)data[k]=input(ebx);
+          else out(ebx===2?(data[k]?'T':'F'):data[k]);
+        }
+        break;
+      }
+      default:throw Error(op);
+    }
+  }
+  return {call,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
+    io.plot=plot;
+    rows=text===undefined?[]:text.split(/\r?\n/);
+    index=col=format=internal=ios=0;
+    B.fill(32,0x69639,0x6964a);
+  },text:()=>rows.join('\r\n')+'\r\n'};
+})();
