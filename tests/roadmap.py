@@ -4,6 +4,15 @@ from playwright.sync_api import sync_playwright
 root=Path('roadmap')
 plan=json.loads((root/'plan.json').read_text(encoding='utf8'))
 steps=plan['road']
+completed=json.loads((root/'completed.json').read_text(encoding='utf8'))
+assert sorted(map(int,completed))==list(range(1,len(completed)+1))
+for label in completed.values():
+    test=label.split(' ')[0]
+    assert test.startswith('tests/') and Path(test).is_file(),label
+for i,step in enumerate(steps,1):
+    assert step['evidence']==completed.get(str((i+9)//10),'')
+    assert step['status']==('yes' if i<=len(completed)*10 else 'no')
+assert (root/'1500.md').read_text(encoding='utf8').count('✓ Готово')==10*len(completed)
 assert len(steps)==len(set(s['action'] for s in steps))==1500
 assert [int(x) for x in re.findall(r'^\| (\d{4}) \|',(root/'1500.md').read_text(encoding='utf8'),re.M)]==list(range(1,1501))
 assert sorted(sum(plan['waves'],[]))==list(range(1,151))
