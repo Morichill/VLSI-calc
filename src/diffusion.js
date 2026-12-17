@@ -95,7 +95,7 @@ $('diffusionLab').onclick=()=>{
   dialog(tr('diffusionLab'),'<div class="scienceLab" id="bcPanel"><small>'+tr('bHint')+'</small><div class="measureTools">'+
     [['n','N',60],['D','D, µm²/s',.01],['T','t, s',1],['K','K',1],['H','H, µm/s',.1]].map(([k,l,v])=>'<label>'+l+'<input type="number" step="any" id="bc_'+k+'" value="'+v+'"></label>').join('')+'</div>'+
     [0,1].map(i=>'<div class="measureTools">x = '+i+' µm<select id="bc'+i+'">'+kinds.map(k=>opt(k,tr(k))).join('')+'</select><input type="number" step="any" value="0" id="bv'+i+'"><select id="bu'+i+'"><option value="cm-3">cm⁻³</option><option value="cm-2/s">cm⁻² s⁻¹</option></select></div>').join('')+
-    '<div class="measureTools"><label>CSV<input id="bcLaw" type="file" accept=".csv"></label><button id="bcClear">'+tr('bClear')+'</button><button class="primary" id="bcRun">'+tr('bCalculate')+'</button><button id="bcExport">CSV ↓</button></div><div id="bcResult" aria-live="polite"></div></div>');
+    linearLabOptions()+'<div class="measureTools"><label>CSV<input id="bcLaw" type="file" accept=".csv"></label><button id="bcClear">'+tr('bClear')+'</button><button class="primary" id="bcRun">'+tr('bCalculate')+'</button><button id="bcExport">CSV ↓</button></div><div id="bcResult" aria-live="polite"></div></div>');
   for(const i of [0,1]){
     const kind=$('bc'+i);
     kind.value='bSym';
@@ -107,9 +107,10 @@ $('diffusionLab').onclick=()=>{
   }
   let csv,version=0;
   function invalidate(){version++;$('bcExport').disabled=true;$('bcResult').replaceChildren()}
-  $('bcPanel').oninput=invalidate;
+  $('bcPanel').oninput=()=>{invalidate();linearMemory()};linearMemory();
   $('bcClear').onclick=()=>{$('bcLaw').value='';invalidate()};
-  $('bcRun').onclick=async()=>{
+  $('linRun').onclick=$('bcRun').onclick=async event=>{
+    const linear=event.currentTarget.id==='linRun';
     invalidate();const id=version;
     try{
       const file=$('bcLaw').files[0];
@@ -117,11 +118,12 @@ $('diffusionLab').onclick=()=>{
       const law=file?boundaryLaw(await file.text()):[];
       if(id!==version||!$('bcPanel'))return;
       const sys=diffusionSystem({...diffusionInputs(),law});
+      if(linear){csv=solveLinearLab(sys);$('bcExport').disabled=false;return}
       const r=explicitDiffusion(sys);
       renderDiffusion(sys,r);
       csv='x_um,c0_cm-3,c_cm-3\n'+r.c.map((v,i)=>[(i+.5)*sys.dx,sys.initial[i]*1e15,v*1e15].join(',')).join('\n');
       $('bcExport').disabled=false;
-    }catch(e){if(id===version&&$('bcResult'))$('bcResult').textContent=tr(e.message==='bNegative'?'bNegative':'bBad')}
+    }catch(e){if(id===version&&$('bcResult'))$('bcResult').textContent=tr(['bNegative','zeroPivot','solveFail'].includes(e.message)?e.message:'bBad')}
   };
   $('bcExport').onclick=()=>download('diffusion.csv',csv,'text/csv');
   $('bcRun').click();
