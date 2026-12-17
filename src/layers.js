@@ -19,7 +19,11 @@ $('layerLab').onclick=()=>{
   const si={name:'Si',nm:Math.max(r.x.at(-1)-r.ox,(r.waferThickness||0)-(r.interfaceShift||0))*1000,phase:'crystal'};
   const layers=[oxide,si];
   dialog(tr('layersView'),'<div id="layerSheet"><div class="measureTools">'+['layerScale','meshCrop','maskLayer','beamLayer'].map(k=>'<label><input type="checkbox" id="'+k+'" '+(k==='layerScale'||r.beam&&k==='beamLayer'?'checked':'')+'>'+tr(k)+'</label>').join('')+
-    '<button id="addFilm">'+tr('addFilm')+'</button><label>'+tr('chooseBoundary')+'<select id="highlightBoundary"></select></label></div><div id="layerInput"></div><div id="crossView"></div><small>'+tr('layerHint')+'</small></div>');
+    '<button id="stackEdit">'+tr('stackEdit')+'</button><button id="addFilm">'+tr('addFilm')+'</button><label>'+tr('chooseBoundary')+'<select id="highlightBoundary"></select></label></div><div id="layerInput"></div><div id="crossView"></div><small>'+tr('layerHint')+'</small></div>');
+  $('stackEdit').onclick=()=>{
+    let z=0;
+    editFilms(layers.slice(0,-1).map(f=>({name:f.name,a:z,b:z+=f.nm,x0:1,x1:1,sigma:0})));
+  };
   function fields(){
     $('layerInput').innerHTML=layers.slice(0,-2).map((f,i)=>'<div class="measureTools"><input aria-label="'+tr('layerMaterial')+'" maxlength="16" value="'+esc(f.name)+'"><select aria-label="'+tr('layerPhase')+'">'+['amorphous','crystal','polyPhase'].map(k=>opt(k,tr(k))).join('')+'</select><label>'+tr('thicknessNM')+'<input type="number" min="0.01" max="1000000" step="any" value="'+f.nm+'"></label><button>×</button></div>').join('');
     [...$('layerInput').children].forEach((row,i)=>{

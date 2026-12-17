@@ -174,3 +174,12 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 [data-die]:hover{fill:#294c82}
 #waferError,#calcStatus{color:#ac4537}
 @media(max-width:740px){.waferGrid{display:block}#waferMatrix{overflow:auto}}
+
+#filmRows,#filmEdges{max-height:32vh;overflow:auto}
+#filmEdges{max-height:9vh;padding:7px}
+#filmRows tbody tr{cursor:pointer}
+#filmRows [aria-selected=true]{background:#c6f6f0}
+#filmError{color:#ae313d}
+#filmStrip{position:relative;height:27px;background:#eaf0f7}
+#filmStrip span{position:absolute;top:0;bottom:0;border-right:1px solid white}
+#filmLab input[type=number]{width:90px}
