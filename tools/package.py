@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 for script in ("build.py", "roadmap.py"):
     run([sys.executable, str(root / "tools" / script)], cwd=root, check=True)
 paths = [
-    "ICECREM.html", "README.md", "REVERSE.md", "roadmap/BSU-1500.html",
+    "ICECREM.html", "preview.png", "README.md", "REVERSE.md", "roadmap/BSU-1500.html",
     "roadmap/COMPARISON.md", "roadmap/1500.md", "roadmap/plan.json",
 ]
 output = root / "ICECREM-portable.zip"
