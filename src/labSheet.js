@@ -26,7 +26,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view}){
+function labSheet({name,title,hint,fields,run,view,file}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -56,6 +56,17 @@ function labSheet({name,title,hint,fields,run,view}){
     }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
   }
   $('sheetRoot').oninput=invalidate;
+  if(file){
+    const dest=$(id(file)),upload=document.createElement('input');
+    upload.type='file';upload.accept='.csv,.txt,.dat';upload.id='sheetFile';
+    dest.parentElement.after(upload);
+    upload.onchange=async()=>{
+      const f=upload.files[0];if(!f)return;
+      if(f.size>48000){invalidate();$('sheetError').textContent='max 48 kB';return}
+      const content=await f.text();
+      if(dest.isConnected&&upload.files[0]===f){dest.value=content;calculate()}
+    };
+  }
   $('sheetRun').onclick=calculate;
   $('sheetJSON').onclick=()=>download(name+'.json',JSON.stringify(result,null,2),'application/json');
   $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
