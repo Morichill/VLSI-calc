@@ -65,9 +65,12 @@ def replay_profile(uc,sp,filename):
         block(0x30334,0x30601)
     block(0x3061d,0x30b9f)
 
-def check(example,oxidation=None,epitaxy=None,film=None):
+def check(example,oxidation=None,epitaxy=None,film=None,poisson=None):
     with tempfile.TemporaryDirectory() as folder:
         flags=['--epidgl'] if epitaxy is not None else []
+        if poisson is not None:
+            assert not flags
+            flags=['--poisson']
         calls = subprocess.check_output(['node','tests/capture.js',folder,example,*flags], text=True)
         for j,row in enumerate(calls.splitlines()):
             entry = json.loads(row)
@@ -141,6 +144,8 @@ def check(example,oxidation=None,epitaxy=None,film=None):
                             delta.append((ulp,abs(a-b)/max(abs(a),1e-38)))
                     epi_calls.append(delta)
                 uc.hook_add(UC_HOOK_CODE,compare_step,begin=0x4eaf6,end=0x4eaf6)
+            if poisson is not None and name in ('SESTRT','SENSIT'):
+                finish_trace=poisson(uc,Path(folder,f'{j}.poisson'))
             if name=='DOINIT':
                 for external in ['RT@Cat','MACHIN','DocuOutput_','ShowDocu_']:
                     uc.mem_write(sym[external],bytes([0xc3]))
@@ -225,6 +230,8 @@ def check(example,oxidation=None,epitaxy=None,film=None):
                 for base in (0x6f820,0x71da0):
                     addresses.extend(base+1600*slot+4*i for i in range(n))
             if name in ('SESTRT','SENSIT'):
+                if poisson is not None:
+                    finish_trace()
                 addresses.extend(range(0x75410,0x769c0,4))
                 for addr in [0x770e0,0x77720,0x783a0,0x789e0,0x79020,0x79660,0x7a2e0]:
                     addresses.extend(range(addr,addr+n*4,4))
