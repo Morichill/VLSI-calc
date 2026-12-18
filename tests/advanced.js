@@ -91,4 +91,14 @@ assert.equal(plotted[1].interfaceShift,plotted[3].interfaceShift);
 close(plotted[4].interfaceShift-plotted[3].interfaceShift,.05);
 close(direct.interfaceShift-plotted[4].interfaceShift,-.4);
 }
+{
+  const k=make(),samples=require('../src/umod.json');
+  simulate(boron,{},()=>{},()=>k);
+  assert.equal(samples.length,170);
+  for(const [tag,model,power,expected] of samples){
+    const addr=tag==='B'?0x6d624:0x6d620;
+    k.I[addr>>2]=model;k.I[0x814f0>>2]=tag.charCodeAt(0);k.F[0x90200>>2]=10**power;
+    assert.equal(Math.fround(k.invoke('UMOD',[addr,0x90200,0x6340c])),expected);
+  }
+}
 console.log('Advanced tests passed');

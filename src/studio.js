@@ -133,7 +133,8 @@ function studioDraw(){
   const panel=$('dashboard');
   if(panel.hidden)return;
   if(page==='electro'){
-    panel.innerHTML='<div class="head"><h2>'+tr('electro')+' · '+esc(current?labels[current.i]:'')+'</h2><button id="models">'+tr('DOCUMENT')+'</button></div>'+(current?electricalInfo(current,true):tr('missing'));
+    panel.innerHTML='<div class="head"><h2>'+tr('electro')+' · '+esc(current?labels[current.i]:'')+'</h2><button id="umodView">'+tr('umodView')+'</button><button id="models">'+tr('DOCUMENT')+'</button></div>'+(current?electricalInfo(current,true):tr('missing'));
+    $('umodView').onclick=showMobility;
     $('models').onclick=()=>{
       const b=blocks().find(b=>b.cmd==='DOCUMENT');
       if(b)edit(b);else replace({line:0,end:-1},[recipe('DOCUMENT')]);
