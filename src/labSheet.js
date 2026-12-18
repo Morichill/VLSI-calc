@@ -33,18 +33,18 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,implant,transport}){
+function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
     if(Array.isArray(v))return '<label>'+t+'<select'+tag+'>'+v.map(([key,s])=>opt(key,labText(s))).join('')+'</select></label>';
     if(typeof v==='string')return '<label class="labWide">'+t+'<textarea '+tag+' rows="3" maxlength="48000" spellcheck="false">'+esc(v)+'</textarea></label>';
-    return '<label>'+t+'<input type="number" step="any" required '+tag+' min="'+min+'" max="'+max+'" value="'+v+'"></label>';
+    return '<label>'+t+'<input type="number" step="any" required '+tag+' min="'+min+'" max="'+max+'" value="'+(Math.abs(v)>=1e8?v.toExponential():v)+'"></label>';
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(implant||transport){
-    (implant?implantMenu:transportMenu)($('sheetRoot'));
+  if(implant||transport||coating){
+    (implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
