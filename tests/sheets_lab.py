@@ -5,7 +5,7 @@ import json
 @contextmanager
 def experiment(name):
     with studio() as p:
-        p.click('#chemLab')
+        p.click('#chemLab' if name in ('oxide','kinetic','grains','domains','xrd') else '#implants')
         p.click('#'+name+'Lab')
         def calculate(bad=False,**kwargs):
             for key,value in kwargs.items():
