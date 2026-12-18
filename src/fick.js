@@ -25,12 +25,14 @@ const fickSheet={
      return {x,C,ref,J_left:flux[i].J,J_right:flux[i+1].J};
    });
    const curve=trGrid(101,i=>{const inv=800/T+i*4/T;return {inv,logD:Math.log10(at(1000/inv))}});
-   return {rows,flux,history,D,length:s*Math.SQRT2,curve,error:Math.max(...rows.map(v=>Math.abs(v.C-v.ref)))/rows[0].ref};
+   const legacy=thermalRef.filter(q=>q[0]==='FNI').map(([, [C],ni])=>({C,ni,log:Math.log10(ni)}));
+   return {legacy,rows,flux,history,D,length:s*Math.SQRT2,curve,error:Math.max(...rows.map(v=>Math.abs(v.C-v.ref)))/rows[0].ref};
  },
  view(r){
    const q=r.history.at(-1);
    return labMetrics({'D, cm²/s':r.D,'ℓ, µm':r.length,'Q, cm⁻²':q.Q,'ΔQ / Q':q.error/q.Q,'max |ΔC| / C₁':r.error})+
      trProfile(r.rows,['C',['ref',r.input.mode==='fixed'?'erfc':'Gauss']])+trProfile(r.flux,['J'],'J, cm⁻²s⁻¹')+
-     labPlot(r.history,'t',[['Q','Q'],['added','∫J dt']],'t, s','cm⁻²')+labPlot(r.curve,'inv',[['logD','lg D']],'1000 K / T','lg D',1000/r.input.T);
+     labPlot(r.history,'t',[['Q','Q'],['added','∫J dt']],'t, s','cm⁻²')+labPlot(r.curve,'inv',[['logD','lg D']],'1000 K / T','lg D',1000/r.input.T)+
+     labPlot(r.legacy,'C',[['log','FNI · ICECREM 4.3']],'T, °C','lg nᵢ',r.input.T-273.15);
  }
 };
