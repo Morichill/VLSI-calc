@@ -24,16 +24,17 @@ const bcaSheet={
  hint:'Аморфный Si. Случайный свободный пробег, ZBL, постоянное электронное торможение S. Энергия отдачи выше Ecut запускает вторичные треки. Остаток ниже порога условно отнесён к ядерным потерям. Стандартная ошибка среднего по 8 пакетам. Показаны первые 8 деревьев.|Amorphous Si. Random free paths, ZBL, constant electronic stopping S. Recoils above Ecut are tracked. Subthreshold residual energy assigned to nuclear losses. Mean error from 8 batches. First 8 trees shown.|非晶硅。随机自由程、ZBL、恒定电子阻止 S。跟踪高于 Ecut 的反冲，阈下剩余能量计入核损失。8 组均值标准误，显示前 8 棵级联树。',
  fields:[['ion','Ion',[['B','¹¹B'],['P','³¹P'],['As','⁷⁵As']]],['E','E, eV',1000,100,10000],['count','N / 8',12,2,64],['seed','Seed',117,1,2147483646],
  ['cut','Ecut, eV',25,10,80],['S','S, eV/Å',6,1,100],['b','bₘₐₓ, Å',1.6,.4,2.4]],
- run({ion,E,count,seed,cut,S,b}){
+ run({ion,E,count,seed,cut,S,b,damage}){
    labCheck(Number.isInteger(seed)&&Number.isInteger(count));
    const [Z,M]={B:[5,11],P:[15,31],As:[33,75]}[ion];
-   const free=1/(.05*Math.PI*b*b),batches=[],tracks=[],stops=[];
+   const free=1/(.05*Math.PI*b*b),batches=[],tracks=[],stops=[],deposits=[];
    let nuclear=0,electronic=0,escaped=0,recoils=0,events=0;
    for(let j=0;j<8;j++){
      let state=(seed+104729*j)%2147483647||1;
      const rng=()=>(state=state*16807%2147483647)/2147483647;
      let sum=0;
      for(let p=0;p<count;p++){
+       const start=deposits.length;
        const queue=[{x:0,z:0,u:[0,0,1],energy:E,primary:true}];
        while(queue.length){
          let {x,z,u,energy,primary}=queue.pop();
@@ -56,14 +57,16 @@ const bcaSheet={
            const rotate=t=>u.map((a,i)=>a*Math.cos(t)+side[i]*Math.sin(t));
            if(recoil>cut){
              queue.push({x,z,u:rotate(chi/2-Math.PI/2),energy:recoil,primary:false});recoils++;
-           }else nuclear+=recoil;
+           }else{nuclear+=recoil;deposits.push({z,e:recoil})}
            u=rotate(Math.atan2(28*Math.sin(chi),m+28*Math.cos(chi)));
            energy-=recoil;
          }
-         nuclear+=energy;
+         nuclear+=energy;if(energy>0)deposits.push({z,e:energy});
          if(track)tracks.push({primary,track});
          if(primary){sum+=z;stops.push({z,escaped:energy===0&&z===0})}
        }
+       if(damage)damage.push(deposits.splice(start));
+       else deposits.length=start;
      }
      batches.push(sum/count);
    }

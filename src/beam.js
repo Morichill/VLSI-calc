@@ -4,7 +4,7 @@ $('implants').onclick=()=>{
   labSheet(beamSheet);
 };
 function implantMenu(target){
-  labMenu(target,{beamLab:beamSheet,bcaLab:bcaSheet,channelsLab:channelsSheet,tiltLab:tiltSheet,targetLab:targetSheet,pearsonLab:pearsonSheet,rangesLab:rangesSheet});
+  labMenu(target,{beamLab:beamSheet,damageLab:damageSheet,bcaLab:bcaSheet,channelsLab:channelsSheet,tiltLab:tiltSheet,targetLab:targetSheet,pearsonLab:pearsonSheet,rangesLab:rangesSheet});
 }
 function implantMap(grid,nx,ny,label){
   const max=Math.max(...grid),min=Math.min(...grid),span=max-min||1;
