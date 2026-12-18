@@ -54,6 +54,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetJSON'));
     assert.deepEqual(await page.evaluate(()=>lastAbbe.cuts),[[0,1]]);
     await page.click('#close');
+    await page.click('#devicePhysics');
+    assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#junctionSGLab');
+    await page.selectOption('#junctionSG_method','N');
+    await page.click('#sheetRun');
+    assert(await page.isEnabled('#sheetCSV'));
+    assert.equal(await page.locator('#sheetResult svg').count(),3);
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));
