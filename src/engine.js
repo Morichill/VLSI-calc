@@ -1,7 +1,7 @@
 'use strict';
 const inputPath=typeof module!=='undefined'?require('./paths').iceKey:iceKey;
 // Addresses below refer to the flat Win386 load image, in bytes.
-function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null){
+function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null){
   files=Object.assign(Object.create(null),files);
   const {invoke,F,I,io}=kernelFactory();
   const ip=(a,v)=>v===undefined?I[a>>2]:(I[a>>2]=v);
@@ -604,7 +604,21 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   let stopped=false,executed=0;
 
   const initialNSS=fp(0x6db78);
-  for(let index=0;index<steps.length;index++){
+  // Series workers only. Reuse a private, side-effect-free prefix at a command boundary.
+  const prefix=memo&&!watch&&!record?steps.findIndex(s=>s.line>=memo.line||
+    !['GRID','SUBSTR','IMPLANT','DEPOSIT','ETCH','COMMENT'].includes(s.cmd)):0;
+  const key=prefix>0?JSON.stringify(steps.slice(0,prefix)):null;
+  const reuse=key&&memo.key===key;
+  if(reuse){
+    I.set(memo.image);frames.push(...structuredClone(memo.frames));resets.push(...structuredClone(memo.resets));
+    ({grid,interfaceShift,temperature,beam,clock,experiment,gas,stepCount,dirty}=structuredClone(memo.state));
+    memo.hits++;
+  }
+  for(let index=reuse?prefix:0;index<steps.length;index++){
+    if(key&&!reuse&&index===prefix){
+      Object.assign(memo,{key,image:I.slice(),frames:structuredClone(frames),resets:structuredClone(resets),
+        state:structuredClone({grid,interfaceShift,temperature,beam,clock,experiment,gas,stepCount,dirty}),hits:0});
+    }
     const step=steps[index];({line,p}=step);
     progress(index,steps.length,step.cmd);
     const before=watch?monitored():null;times.length=0;executed=index+1;
