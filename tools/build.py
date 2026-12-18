@@ -8,6 +8,6 @@ examples={p.name:p.read_text(encoding='ascii') for p in sorted((root/'Icecrem').
 html=read('index.html').replace('/*CSS*/',read('style.css')+read('projects.css'))
 html=html.replace('/*CORE*/',read('kernel.js')+read('paths.js')+read('macros.js')+read('engine.js'))
 html=html.replace('/*DATA*/',json.dumps(examples).replace('<',r'\u003c'))
-html=html.replace('/*UI*/','\n'.join(read(f+'.js') for f in ['paths','macros','catalog','locale','ui','axes','cursors','compare','layers','fields','volume','evolution','dataTable','plates','wafer','materials','siDefaults','silicon','sige','filmStack','geometry','solids','mesh1','mesh3','front','linear','timeStep','diffusion','profiles','chart','studio','services','projects','layout','route','inspector','debug','history','report','compat','access','code']))
+html=html.replace('/*UI*/','\n'.join(read(f+'.js') for f in ['paths','macros','catalog','locale','ui','axes','cursors','compare','layers','fields','volume','evolution','dataTable','plates','wafer','materials','siDefaults','silicon','sige','sic','filmStack','geometry','solids','mesh1','mesh3','front','linear','timeStep','diffusion','profiles','chart','studio','services','projects','layout','route','inspector','debug','history','report','compat','access','code']))
 (root/'ICECREM.html').write_bytes(html.encode('utf8'))
 
