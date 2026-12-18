@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.png binary
 Icecrem/* -text
+src/vendor/layout-engine.bin binary
