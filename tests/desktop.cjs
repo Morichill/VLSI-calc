@@ -37,6 +37,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#regrowLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
+    await page.click('#coatings');
+    assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#aldLab');
+    assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#cmpLab');
+    assert((await page.locator('#sheetResult svg').count())>=5);
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));

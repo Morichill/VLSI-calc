@@ -15,6 +15,7 @@ setup=root/'dist'/f'VLSI-Studio-{version}-Setup-x64.exe'
 first=setup
 first_version=version
 previous={
+    '0.6.0':'46c42d000afeb1f04b9d2c9730c217f3eadded7037a51316d6aad0b062e3dc93',
     '0.5.0':'3dbdd2c376d978cc8000b3e047458be9b8fb86de57d371a6c9a4fd628c67d113',
     '0.4.0':'7122d5cec226ff852960eb548e5a5c118599c62f9b992692c46157d13b20e792',
     '0.3.0':'0f8c32c7ed1920d7027109bb82f7758de2de60a3674cc0022cb1e606e3a1615b',
@@ -43,6 +44,7 @@ with tempfile.TemporaryDirectory(dir=root/'.analysis') as tmp:
         run(setup,'/D='+str(folder))
         assert installed_version()==version and location()==folder
         assert marker.read_bytes()==b'user'
+        assert (folder/'docs/tools/EPIDGL.md').read_bytes()==(root/'tools/EPIDGL.md').read_bytes()
         exe=folder/'VLSIStudio.exe'
         assert (folder/'resources/app/ICECREM.html').read_bytes()==(root/'ICECREM.html').read_bytes()
         subprocess.run(['node','tests/desktop.cjs',exe,tmp],cwd=root,check=True,timeout=80)
