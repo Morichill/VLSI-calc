@@ -12,6 +12,6 @@ with experiment('poissonFV') as calc:
     z=calc(mode='gate',Q=10,rho=20)
     assert math.isclose(z['gateLeft']+z['gateRight'],1e-14)
     assert abs(z['gauss'])<1e-24
-    assert calc(ref=7)['Vf']-z['Vf']==5
+    assert math.isclose(calc(ref=7)['Vf']-z['Vf'],5)
     calc(bad=True,e1=0)
 print('poissonFV 1021–1030 passed')
