@@ -7,8 +7,7 @@ OutFile "${OUT}"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\VLSI Studio"
 InstallDirRegKey HKCU "${KEY}" "InstallLocation"
-SetCompressor /SOLID lzma
-SetCompressorDictSize 32
+SetCompressor /SOLID zlib
 VIProductVersion "${VER}.0"
 VIAddVersionKey "ProductName" "VLSI Studio"
 VIAddVersionKey "FileVersion" "${VER}"

@@ -8,7 +8,7 @@ Object.assign(strings,{
  siDose:'Поверхностное количество в верхнем Si|Areal inventory in top Si|顶层硅中的面密度',
  siDry:'Сухое окисление|Dry oxidation|干氧化',siWet:'Влажное окисление|Wet oxidation|湿氧化'
 });
-materialTemplate('Si.amorphous','Si','amorphous',2.329*.982,0,'Custer et al. DOI 10.1063/1.111121 × ρ(c-Si)','α = 0 · 300 K only');
+materialTemplate('Si.amorphous','Si','amorphous',2.329*.982,0,'0.982 × ρ(c-Si), DOI 10.1063/1.111121','α = 0 · 300 K only');
 matTemplates.get('Si.amorphous').u=.1/.982;
 materialTemplate('Si.poly','Si','polycrystalline',2.329,2.6,'≈ c-Si · '+matNSM+'Si/basic.html','≈ c-Si · '+matNSM+'SiGe/thermal.html');
 matModels.set('Si.amorphous',{read:()=>({}),form:()=>'',calc:()=>({lattice:null}),show:()=>{$('matResult').textContent=tr('siAmorph')}});

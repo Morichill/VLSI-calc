@@ -1,7 +1,7 @@
 'use strict';
 Object.assign(strings,{
  materials:'Материалы|Materials|材料',matKey:'Код|Code|代码',matFormula:'Формула|Formula|分子式',matPhase:'Фаза|Phase|物相',
- matAuthor:'Источник ρ₃₀₀|Source of ρ₃₀₀|ρ₃₀₀ 来源',matSlope:'Источник α|Source of α|α 来源',
+ matStandard:'Вернуть образец|Reset template|重置模板',matAuthor:'Источник ρ₃₀₀|Source of ρ₃₀₀|ρ₃₀₀ 来源',matSlope:'Источник α|Source of α|α 来源',
  matRevision:'Ревизии проекта|Project revisions|项目修订版',matCommit:'Сохранить результат|Save result|保存结果',
  matRange:'Температура вне диапазона. Экстраполяция отключена.|Temperature out of range. Extrapolation disabled.|温度超出范围，不允许外推。',
  matInvalid:'Проверьте формулу, значения и источники. Один код задаёт одно вещество и фазу.|Check formula, values and sources. A code represents one substance and phase.|请检查化学式、数值和来源。代码唯一对应物质和相。',
@@ -51,6 +51,9 @@ function validateCard(data,history=[]){
   if(mix)card.rho=mix.rho;
   if(model&&card.temp!==300&&card.code!=='Si.diamond')throw Error('matRange');
   card.result=evaluateMaterial(card);
+  card.result.modelVersion=1;
+  card.result.massSource='https://ciaaw.org/abridged-atomic-weights.htm';
+  if(base)card.result.modifiedInputs=matKeys.filter(k=>k!=='temp'&&card[k]!==base[k]&&!(mix&&k==='rho'));
   if(mix)Object.assign(card.result,mix);
   if(model){
     card.result.model=model.calc(card.params,card);
@@ -84,7 +87,7 @@ function matParams(obj,defaults,spec){
 function openMaterials(){
   const doc=docs[active],history=doc.materials||[];
   const labels=[tr('matKey'),tr('matFormula'),tr('matPhase'),'ρ₃₀₀, g/cm³','α, 10⁻⁶ K⁻¹','u(ρ), %','T min, K','T max, K','T, K',tr('matAuthor'),tr('matSlope')];
-  dialog(tr('materials'),'<div class="scienceLab" id="matPanel"><div class="measureTools"><label>'+tr('matTemplate')+'<select id="matList"><option disabled value="">—</option>'+[...matTemplates.keys()].map(v=>opt(v,v)).join('')+'</select></label><label>'+tr('matRevision')+'<select id="matHistory"></select></label><button id="matRestore">'+tr('matRestore')+'</button></div>'+
+  dialog(tr('materials'),'<div class="scienceLab" id="matPanel"><div class="measureTools"><label>'+tr('matTemplate')+'<select id="matList"><option disabled value="">—</option>'+[...matTemplates.keys()].map(v=>opt(v,v)).join('')+'</select></label><button id="matReset">'+tr('matStandard')+'</button><label>'+tr('matRevision')+'<select id="matHistory"></select></label><button id="matRestore">'+tr('matRestore')+'</button></div>'+
     '<small>'+tr('matHint')+'</small><div id="matForm"></div><div id="matPreview" aria-live="polite"></div><div id="matResult"></div><div class="measureTools"><button id="matCommit" class="primary">'+tr('matCommit')+'</button><button id="matJson">JSON ↓</button><span id="matStatus"></span></div></div>');
   let selected=null;
   function list(){
@@ -93,7 +96,7 @@ function openMaterials(){
   }
   function loadCard(r){
     selected=r.rev||null;
-    $('matList').value=r.code;
+    $('matList').value=matTemplates.has(r.code)?r.code:'Si.diamond';
     const model=matModels.get(r.code);
     $('matForm').innerHTML='<div class="matFields">'+matKeys.map((k,i)=>matInput('mat_'+k,labels[i],r[k],i<3||i>=9?'text':'number')).join('')+'</div><div id="matParams" class="measureTools">'+(model?model.form(model.read(r.params)):'')+'</div>';
     $('mat_rho').readOnly=!!model?.derive;
@@ -120,7 +123,7 @@ function openMaterials(){
       $('matCommit').disabled=history.length>=200;$('matJson').disabled=!selected;
     }catch(e){$('matPreview').textContent=tr(e.message==='matRange'?'matRange':'matInvalid')}
   }
-  $('matList').onchange=()=>loadCard(matTemplates.get($('matList').value));
+  $('matReset').onclick=$('matList').onchange=()=>loadCard(matTemplates.get($('matList').value));
   $('matRestore').onclick=()=>loadCard(history[+$('matHistory').value-1]);
   $('matForm').oninput=()=>{selected=null;$('matParams').hidden=$('mat_code').value!==$('matList').value;update()};
   $('matCommit').onclick=()=>{

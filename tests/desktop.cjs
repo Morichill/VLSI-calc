@@ -14,6 +14,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.waitForFunction(()=>typeof projectName!=='undefined'&&projectName==='Проверка'&&typeof current!=='undefined'&&Math.abs(current?.ox-.025771133)<1e-7,null,{timeout:20000});
     assert.equal(await page.evaluate(()=>typeof require),'undefined');
     assert(await app.evaluate(({app})=>app.isPackaged));
+    await page.click('#materials');
+    await page.selectOption('#matList','AlGaN.wz');
+    await page.click('#matCommit');
+    assert(Math.abs(await page.evaluate(()=>docs[active].materials[0].result.model.bound_C_m2)-.013)<1e-8);
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));
