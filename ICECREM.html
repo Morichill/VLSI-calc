@@ -40823,6 +40823,8 @@ document.addEventListener('keydown',e=>{
   if(!$('dialog').open&&e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();projectDialog();$('writeProject').click()}
 });
 
+window.studioDesktop?.onProject((name,text)=>importProject(new File([text],name)));
+
 'use strict';
 Object.assign(strings,{
  pinLeft:'Слева|Left|左侧',pinRight:'Справа|Right|右侧',offPanel:'Скрыть|Hide|隐藏',iconsOnly:'Только значки|Icons only|仅图标',

@@ -241,3 +241,5 @@ $('project').onclick=()=>projectDialog();
 document.addEventListener('keydown',e=>{
   if(!$('dialog').open&&e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();projectDialog();$('writeProject').click()}
 });
+
+window.studioDesktop?.onProject((name,text)=>importProject(new File([text],name)));

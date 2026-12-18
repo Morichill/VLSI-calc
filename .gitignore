@@ -6,3 +6,4 @@ Icecrem/*.lnk
 ICECREM-portable.zip
 *.vlsi
 .venv/
+dist/
