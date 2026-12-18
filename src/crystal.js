@@ -144,7 +144,7 @@ function openCrystal(){
     const offsets=prim?[[0,0,0]]:[[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]];
     return {vectors:[0,1,2].map(i=>[0,1,2].map(j=>prim?(i===j?0:a/2):(i===j?a:0))),basis:offsets.flatMap(v=>[0,.25].map(t=>['Si',...v.map(x=>x+t)]))};
   };
-  dialog(tr('crystalLab'),'<div id="crystalPanel" class="scienceLab"><small>'+tr('crystalHint')+'</small><div class="measureTools"><button id="thermoLab">'+tr('thermoLab')+'</button><button id="stoichLab">'+tr('stoichLab')+'</button><button id="cellFull">'+tr('crystalFull')+'</button><button id="cellPrim">'+tr('crystalPrimitive')+'</button><label>CIF P1<input type="file" id="cellCIF" accept=".cif"></label></div>'+
+  dialog(tr('crystalLab'),'<div id="crystalPanel" class="scienceLab"><small>'+tr('crystalHint')+'</small><div class="measureTools"><button id="phaseLab">'+tr('phaseLab')+'</button><button id="thermoLab">'+tr('thermoLab')+'</button><button id="stoichLab">'+tr('stoichLab')+'</button><button id="cellFull">'+tr('crystalFull')+'</button><button id="cellPrim">'+tr('crystalPrimitive')+'</button><label>CIF P1<input type="file" id="cellCIF" accept=".cif"></label></div>'+
     '<div class="measureTools"><label>a, b, c<textarea id="cellVectors" rows="4" maxlength="500"></textarea></label><label>XYZ<textarea id="cellBasis" rows="4" maxlength="6000"></textarea></label>'+
     '<label>N<input id="cellRepeat" value="1 1 1"></label><label>h k l<input id="cellHKL" value="1 1 1"></label>'+matInput('cellS','s',1)+checkBox('cellVoid',tr('crystalVoids'),false)+'<button id="cellExport">JSON ↓</button></div><div id="cellData"></div></div>');
   let result;
@@ -165,6 +165,7 @@ function openCrystal(){
     $('cellVectors').value=vectors.map(v=>v.join(' ')).join('\n');
     $('cellBasis').value=basis.map(v=>v.join(' ')).join('\n');render();
   }
+  $('phaseLab').onclick=openPhaseLab;
   $('thermoLab').onclick=openThermo;
   $('stoichLab').onclick=openStoich;
   $('cellFull').onclick=()=>load(preset(false));$('cellPrim').onclick=()=>load(preset(true));
