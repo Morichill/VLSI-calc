@@ -2,7 +2,7 @@
 strings.transport='Перенос|Transport|输运';
 $('transport').onclick=()=>labSheet(fickSheet);
 function transportMenu(target){
-  labMenu(target,{fickLab:fickSheet,variableDLab:variableDSheet,mutualLab:mutualSheet,pairFlowLab:pairFlowSheet,ivBalanceLab:ivBalanceSheet,tedLab:tedSheet,clustersLab:clustersSheet,activateLab:activateSheet,segregationLab:segregationSheet});
+  labMenu(target,{fickLab:fickSheet,variableDLab:variableDSheet,mutualLab:mutualSheet,pairFlowLab:pairFlowSheet,ivBalanceLab:ivBalanceSheet,tedLab:tedSheet,clustersLab:clustersSheet,activateLab:activateSheet,segregationLab:segregationSheet,fastPathsLab:fastPathsSheet});
 }
 const trKB=8.617333262e-5;
 const trGrid=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
