@@ -165,7 +165,7 @@ function openCrystal(){
     $('cellVectors').value=vectors.map(v=>v.join(' ')).join('\n');
     $('cellBasis').value=basis.map(v=>v.join(' ')).join('\n');render();
   }
-  labMenu($('crystalPanel'),{oxideLab:oxideSheet,xrdLab:xrdSheet,domainsLab:domainsSheet,grainsLab:grainsSheet,kineticLab:kineticSheet});
+  labMenu($('crystalPanel'),{oxideLab:oxideSheet,kineticLab:kineticSheet,grainsLab:grainsSheet,domainsLab:domainsSheet,xrdLab:xrdSheet});
   $('defectLab').onclick=openDefectLab;
   $('phaseLab').onclick=openPhaseLab;
   $('thermoLab').onclick=openThermo;

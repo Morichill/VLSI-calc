@@ -55,11 +55,11 @@ const kineticSheet={
    const pos=[[65,86],[350,24],[635,86],[350,148]];
    for(const edge of r.edges){
      const [x,y]=pos[edge.a],[u,v]=pos[edge.b],f=24/Math.hypot(u-x,v-y);
-     graph+='<path d="M'+(x+f*(u-x))+' '+(y+f*(v-y))+'L'+(u-f*(u-x))+' '+(v-f*(v-y))+'" marker-end="url(#kinArr)" '+(edge.back?'marker-start="url(#kinArr)"':'')+' stroke="'+(r.dominant===edge.from+'→'+edge.to?'#e26622':'#315776')+'" stroke-width="2.5"/>';
+     graph+='<path d="M'+(x+f*(u-x))+' '+(y+f*(v-y))+'L'+(u-f*(u-x))+' '+(v-f*(v-y))+'" marker-end="url(#kinArr)" '+(edge.back?'marker-start="url(#kinArr)"':'')+' stroke="'+(r.dominant===(edge.net<0?edge.to+'→'+edge.from:edge.from+'→'+edge.to)?'#e26622':'#315776')+'" stroke-width="2.5"/>';
    }
    graph+=pos.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="20" fill="#175992"/><text x="'+x+'" y="'+(y+5)+'" fill="white" text-anchor="middle">'+'ABCD'[j]+'</text>').join('')+'</svg>';
-   return matTable({'X(A)':r.rows.at(-1).X,'t½, s':r.half,'max |Σx−1|':r.maxError,'max |Δ|':r.dominant})+graph+
+   return labMetrics({'X(A)':r.rows.at(-1).X,'t½, s':r.half,'max |Σx−1|':r.maxError,'max |Δ|':r.dominant})+graph+
      labPlot(r.rows,'t',[...'ABCD'].map(k=>[k,k]),'t, s','x')+
-     r.edges.map(e=>matTable({[e.from+'→'+e.to+' · k⁺']:e.k,'k⁻':e.back,'Δ':e.net})).join('');
+     r.edges.map(e=>labMetrics({[e.from+'→'+e.to+' · k⁺']:e.k,'k⁻':e.back,'Δ':e.net})).join('');
  }
 };

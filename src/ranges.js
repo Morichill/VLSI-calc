@@ -33,11 +33,11 @@ const rangesSheet={
  },
  view({exact,sets,rows,comparison:q,input,baseDose,ratio}){
    return '<strong>'+esc(input.ion)+' · '+input.E+' keV · '+(exact?'IMPPAR':labText('Интерполяция|Interpolated|插值'))+'</strong>'+
-   matTable({"AMOIMP · AM-DOSE, cm⁻²":baseDose,"AMD/D, %":ratio})+
-   sets.map(r=>matTable({[r.medium+' · Rp, µm']:r.Rp,'σz, µm':r.sigma,'σ⊥, µm':r.lateral,'γ₁':r.skew,'β₂':r.kurt,'Rp/d':r.ratio})).join('')+
-   (q?matTable({'Rp (file), µm':q.Rp,'ΔRp, µm':q.deltaR,'Δσz, µm':q.deltaZ,'Δσ⊥, µm':q.deltaT}):'')+
+   labMetrics({"AMOIMP · AM-DOSE, cm⁻²":baseDose,"AMD/D, %":ratio})+
+   sets.map(r=>labMetrics({[r.medium+' · Rp, µm']:r.Rp,'σz, µm':r.sigma,'σ⊥, µm':r.lateral,'γ₁':r.skew,'β₂':r.kurt,'Rp/d':r.ratio})).join('')+
+   (q?labMetrics({'Rp (file), µm':q.Rp,'ΔRp, µm':q.deltaR,'Δσz, µm':q.deltaZ,'Δσ⊥, µm':q.deltaT}):'')+
    labPlot(rows,'keV',[['ox_um','SiO₂'],['Si_um','Si'],['AM_um','AM']],'E, keV','Rp, µm',input.E)+
    '<table><thead><tr><th>keV</th><th>Rp, µm</th><th>σz, µm</th><th>σ⊥, µm</th><th>γ₁</th><th>β₂</th></tr></thead><tbody>'+
-   rows.map(r=>'<tr>'+[r.keV,r.R_um,r.sigmaZ_um,r.sigmaT_um,r.skew,r.kurt].map(v=>'<td>'+fmt(v,6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+   rows.map(r=>'<tr>'+[r.keV,r.R_um,r.sigmaZ_um,r.sigmaT_um,r.skew,r.kurt].map(v=>'<td>'+labNumber(v,6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  }
 };

@@ -349,6 +349,14 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 #sheetResult{margin-top:12px;overflow:auto}
 #sheetResult svg{min-width:520px;display:block}
 #sheetRun{background:#175992;color:white}
+
+.labMenu{padding-bottom:9px;border-bottom:1px solid #dbe5ee;margin-bottom:12px}
+.labMenu [aria-current=page]{background:#155c86;color:#fff;border-color:#155c86}
+.labMetrics{display:flex;gap:7px 18px;background:#f1f6fa;border-left:3px solid #28859a;margin:6px 0;padding:9px 12px;flex-wrap:wrap}
+.labMetrics span{color:#486380;white-space:nowrap}
+.labMetrics b{font-variant-numeric:tabular-nums;color:#123e61}
+#sheetRoot small{font-size:13px;line-height:1.45}
+#sheetRoot #sheetFile{max-width:100%;grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -39739,7 +39747,7 @@ function openCrystal(){
     $('cellVectors').value=vectors.map(v=>v.join(' ')).join('\n');
     $('cellBasis').value=basis.map(v=>v.join(' ')).join('\n');render();
   }
-  labMenu($('crystalPanel'),{oxideLab:oxideSheet,xrdLab:xrdSheet,domainsLab:domainsSheet,grainsLab:grainsSheet,kineticLab:kineticSheet});
+  labMenu($('crystalPanel'),{oxideLab:oxideSheet,kineticLab:kineticSheet,grainsLab:grainsSheet,domainsLab:domainsSheet,xrdLab:xrdSheet});
   $('defectLab').onclick=openDefectLab;
   $('phaseLab').onclick=openPhaseLab;
   $('thermoLab').onclick=openThermo;
@@ -40227,6 +40235,13 @@ function openDefectLab(){
 // Localized sheet shared by the chemistry and implantation exercises.
 const labText=s=>s.split('|')[lang]??s;
 const labColors=['#00796f','#1858a5','#c2471b','#934596','#84631b','#345469'];
+function labNumber(v,digits=6){
+  const n=Math.abs(v);
+  return n>=1e5||n>0&&n<.001?v.toExponential(Math.min(digits-1,4)).replace(/\.?0+e/, 'e').replace('e+','e'):fmt(v,digits);
+}
+function labMetrics(values){
+  return '<div class="labMetrics">'+Object.entries(values).map(([k,v])=>'<span>'+esc(k)+' <b>'+esc(v==null?'—':typeof v==='number'?labNumber(v):v)+'</b></span>').join('')+'</div>';
+}
 function labCheck(ok,why){
   if(!ok)throw new RangeError(why||'Проверьте поля и допустимые интервалы.|Check inputs and bounds.|请检查输入及范围。');
 }
@@ -40239,8 +40254,8 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(t)+'</text>';
   for(let i=0;i<=4;i++){
     const u=a+(b-a)*i/4,v=c+(d-c)*i/4;
-    svg+='<path d="M'+X(u)+' 43V206M86 '+Y(v)+'H746" stroke="#d8e3ec"/>'+txt(X(u),225,fmt(u,4));
-    if(d!==c||!i)svg+=txt(78,Y(v)+4,fmt(v,4),'end');
+    svg+='<path d="M'+X(u)+' 43V206M86 '+Y(v)+'H746" stroke="#d8e3ec"/>'+txt(X(u),225,labNumber(u,4));
+    if(d!==c||!i)svg+=txt(78,Y(v)+4,labNumber(v,4),'end');
   }
   svg+=txt(413,249,xlabel)+txt(10,18,ylabel,'start');
   if(mark>=a&&mark<=b)svg+='<path d="M'+X(mark)+' 38V206" stroke="#bd590b" stroke-dasharray="5 3"/>';
@@ -40261,7 +40276,10 @@ function labSheet({name,title,hint,fields,run,view,file,implant}){
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(implant)implantMenu($('sheetRoot'));
+  if(implant){
+    implantMenu($('sheetRoot'));
+    $(name+'Lab').setAttribute('aria-current','page');
+  }
   let result;
   const invalidate=()=>{$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
   function calculate(){
@@ -40297,9 +40315,10 @@ function labSheet({name,title,hint,fields,run,view,file,implant}){
   $('sheetJSON').onclick=()=>download(name+'.json',JSON.stringify(result,null,2),'application/json');
   $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
   calculate();
+  $('content').scrollTop=0;
 }
 function labMenu(target,items){
-  const menu=document.createElement('div');menu.className='measureTools';
+  const menu=document.createElement('div');menu.className='measureTools labMenu';
   for(const [id,build] of Object.entries(items)){
     const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
   }
@@ -40333,9 +40352,9 @@ const oxideSheet={
    return {rows,point,Kr,Ki,slope,dop,compensation:{vacancies:2*point.delta,carriers:point.p-point.n}};
  },
  view({rows,point:q,slope:s,dop}){
-   return matTable({'ΔμO, eV':q.muO_eV,'δ':q.delta,'M³⁺':q.n,'M⁴⁺':q.M4,'M⁵⁺':q.p,'⟨z⟩M':q.meanM,'D·Δz':dop,'2δ':2*q.delta,'p−n':q.p-q.n,'Σq':q.charge,'max':q.dominant})+
+   return labMetrics({'ΔμO, eV':q.muO_eV,'δ':q.delta,'M³⁺':q.n,'M⁴⁺':q.M4,'M⁵⁺':q.p,'⟨z⟩M':q.meanM,'D·Δz':dop,'2δ':2*q.delta,'p−n':q.p-q.n,'Σq':q.charge,'max':q.dominant})+
      labPlot(rows,'lgP',[['lgV','Vₒ••'],['lgN','M³⁺'],['lgH','M⁵⁺']],'lg(pO₂ / bar)','lg c',q.lgP)+
-     matTable({'d lg δ / d lg pO₂':s.lgV,'M³⁺ ↗':s.lgN,'M⁵⁺ ↗':s.lgH,'σᵢ, S/cm':q.ionic,'σₑ, S/cm':q.electronic});
+     labMetrics({'d lg δ / d lg pO₂':s.lgV,'M³⁺ ↗':s.lgN,'M⁵⁺ ↗':s.lgH,'σᵢ, S/cm':q.ionic,'σₑ, S/cm':q.electronic});
  }
 };
 
@@ -40396,12 +40415,12 @@ const kineticSheet={
    const pos=[[65,86],[350,24],[635,86],[350,148]];
    for(const edge of r.edges){
      const [x,y]=pos[edge.a],[u,v]=pos[edge.b],f=24/Math.hypot(u-x,v-y);
-     graph+='<path d="M'+(x+f*(u-x))+' '+(y+f*(v-y))+'L'+(u-f*(u-x))+' '+(v-f*(v-y))+'" marker-end="url(#kinArr)" '+(edge.back?'marker-start="url(#kinArr)"':'')+' stroke="'+(r.dominant===edge.from+'→'+edge.to?'#e26622':'#315776')+'" stroke-width="2.5"/>';
+     graph+='<path d="M'+(x+f*(u-x))+' '+(y+f*(v-y))+'L'+(u-f*(u-x))+' '+(v-f*(v-y))+'" marker-end="url(#kinArr)" '+(edge.back?'marker-start="url(#kinArr)"':'')+' stroke="'+(r.dominant===(edge.net<0?edge.to+'→'+edge.from:edge.from+'→'+edge.to)?'#e26622':'#315776')+'" stroke-width="2.5"/>';
    }
    graph+=pos.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="20" fill="#175992"/><text x="'+x+'" y="'+(y+5)+'" fill="white" text-anchor="middle">'+'ABCD'[j]+'</text>').join('')+'</svg>';
-   return matTable({'X(A)':r.rows.at(-1).X,'t½, s':r.half,'max |Σx−1|':r.maxError,'max |Δ|':r.dominant})+graph+
+   return labMetrics({'X(A)':r.rows.at(-1).X,'t½, s':r.half,'max |Σx−1|':r.maxError,'max |Δ|':r.dominant})+graph+
      labPlot(r.rows,'t',[...'ABCD'].map(k=>[k,k]),'t, s','x')+
-     r.edges.map(e=>matTable({[e.from+'→'+e.to+' · k⁺']:e.k,'k⁻':e.back,'Δ':e.net})).join('');
+     r.edges.map(e=>labMetrics({[e.from+'→'+e.to+' · k⁺']:e.k,'k⁻':e.back,'Δ':e.net})).join('');
  }
 };
 
@@ -40436,12 +40455,12 @@ const grainsSheet={
  },
  view({rc,barrier,het,state,n,rows,bins,ttt}){
    const top=Math.max(...bins.map(b=>b.count))||1;
-   return matTable({'r*, nm':rc,'ΔG*, eV':barrier,'ΔG*ₕ, eV':het,'v, nm/s':state.rate,'I, m⁻³s⁻¹':n===4?state.flux:0,'n':n,'X':rows.at(-1).X})+
+   return labMetrics({'r*, nm':rc,'ΔG*, eV':barrier,'ΔG*ₕ, eV':het,'v, nm/s':state.rate,'I, m⁻³s⁻¹':n===4?state.flux:0,'n':n,'X':rows.at(-1).X})+
      labPlot(rows,'t',[['X','JMAK']],'t, s','X')+
      '<svg viewBox="0 0 800 165" width="100%"><text x="25" y="16">N, m⁻³</text>'+bins.map((b,i)=>{
        const h=b.count/top*105;
-       return '<rect x="'+(90+41*i)+'" y="'+(126-h)+'" width="38" height="'+h+'" fill="#2776a3"><title>'+fmt(b.nm,5)+' nm · '+fmt(b.count,6)+' m⁻³</title></rect>';
-     }).join('')+'<text x="82" y="150">0</text><text x="385" y="150">R, nm</text><text x="720" y="150">'+fmt(bins.at(-1).nm*32/31,5)+'</text></svg>'+
+       return '<rect x="'+(90+41*i)+'" y="'+(126-h)+'" width="38" height="'+h+'" fill="#2776a3"><title>'+labNumber(b.nm,5)+' nm · '+labNumber(b.count,6)+' m⁻³</title></rect>';
+     }).join('')+'<text x="82" y="150">0</text><text x="385" y="150">R, nm</text><text x="720" y="150">'+labNumber(bins.at(-1).nm*32/31,5)+'</text></svg>'+
      labPlot(ttt,'T',[['t01','1%'],['t50','50%'],['t99','99%']],'T, K','lg(t / s)',state.T);
  }
 };
@@ -40488,8 +40507,8 @@ const domainsSheet={
  },
  view({n,dt,initial,final,rows}){
    const q=rows.at(-1);
-   return matTable({'Δt':dt,'⟨φ⟩':q.mean,'Δ⟨φ⟩':q.mean-rows[0].mean,'F':q.F,'L':q.L,'φ>0, %':100*q.fraction})+
-     '<svg viewBox="0 -4 86 45" width="100%" style="max-height:360px">'+domainImage(initial,n,'t = 0')+'<g transform="translate(46 0)">'+domainImage(final,n,'t = '+fmt(q.t,4))+'</g></svg>'+
+   return labMetrics({'Δt':dt,'⟨φ⟩':q.mean,'Δ⟨φ⟩':q.mean-rows[0].mean,'F':q.F,'L':q.L,'φ>0, %':100*q.fraction})+
+     '<svg viewBox="0 -4 86 45" width="100%" style="max-height:360px">'+domainImage(initial,n,'t = 0')+'<g transform="translate(46 0)">'+domainImage(final,n,'t = '+labNumber(q.t,4))+'</g></svg>'+
      labPlot(rows,'t',[['F','F(t)']],'t','F')+labPlot(rows,'t',[['fraction','φ > 0'],['mean','⟨φ⟩']],'t','φ');
  }
 };
@@ -40551,9 +40570,9 @@ const xrdSheet={
    return {rows,reflections,matches,fit:matches.length?matches.reduce((s,r)=>s+r.a,0)/matches.length:null};
  },
  view({rows,reflections,matches,fit,input}){
-   return matTable({'a (fit), Å':fit,'N (fit)':matches.length})+labPlot(rows,'angle',input.data?[['I','I'],['measured','I (exp)']]:[['I','I']],'2θ, °','I, %')+
+   return labMetrics({'a (fit), Å':fit,'N (fit)':matches.length})+labPlot(rows,'angle',input.data?[['I','I'],['measured','I (exp)']]:[['I','I']],'2θ, °','I, %')+
    '<table><thead><tr><th>h k l</th><th>2θ, °</th><th>|F|²</th><th>m</th><th>FWHM, °</th><th>2θ (exp)</th></tr></thead><tbody>'+
-   reflections.map(r=>'<tr><td>'+[r.h,r.k,r.l].join(' ')+'</td><td>'+fmt(r.angle,6)+'</td><td>'+(r.extinct?'0 · ×':fmt(r.F2,5))+'</td><td>'+r.mult+'</td><td>'+fmt(r.width,4)+'</td><td>'+(matches.find(q=>q.angle===r.angle)?.x??'—')+'</td></tr>').join('')+'</tbody></table>';
+   reflections.map(r=>'<tr><td>'+[r.h,r.k,r.l].join(' ')+'</td><td>'+labNumber(r.angle,6)+'</td><td>'+(r.extinct?'0 · ×':labNumber(r.F2,5))+'</td><td>'+r.mult+'</td><td>'+labNumber(r.width,4)+'</td><td>'+(matches.find(q=>q.angle===r.angle)?.x??'—')+'</td></tr>').join('')+'</tbody></table>';
  }
 };
 
@@ -40563,7 +40582,7 @@ $('implants').onclick=()=>{
   labSheet(beamSheet);
 };
 function implantMenu(target){
-  labMenu(target,{beamLab:beamSheet,pulsesLab:pulsesSheet,erosionLab:erosionSheet,damageLab:damageSheet,bcaLab:bcaSheet,channelsLab:channelsSheet,tiltLab:tiltSheet,targetLab:targetSheet,pearsonLab:pearsonSheet,rangesLab:rangesSheet});
+  labMenu(target,{beamLab:beamSheet,rangesLab:rangesSheet,pearsonLab:pearsonSheet,targetLab:targetSheet,tiltLab:tiltSheet,channelsLab:channelsSheet,bcaLab:bcaSheet,damageLab:damageSheet,erosionLab:erosionSheet,pulsesLab:pulsesSheet});
 }
 function implantMap(grid,nx,ny,label){
   const max=Math.max(...grid),min=Math.min(...grid),span=max-min||1;
@@ -40571,9 +40590,9 @@ function implantMap(grid,nx,ny,label){
   svg+='<text x="20" y="20">'+esc(label)+'</text>';
   for(let j=0;j<grid.length;j++){
     const t=(grid[j]-min)/span,x=j%nx,y=Math.floor(j/nx);
-    svg+='<rect x="'+(40+570*x/nx)+'" y="'+(36+250*y/ny)+'" width="'+(570/nx+.2)+'" height="'+(250/ny+.2)+'" fill="hsl('+(211-187*t)+' 72% 43%)"><title>'+fmt(grid[j],6)+'</title></rect>';
+    svg+='<rect x="'+(40+570*x/nx)+'" y="'+(36+250*y/ny)+'" width="'+(570/nx+.2)+'" height="'+(250/ny+.2)+'" fill="hsl('+(211-187*t)+' 72% 43%)"><title>'+labNumber(grid[j],6)+'</title></rect>';
   }
-  return svg+'<text x="625" y="55" fill="#b74410">max '+fmt(max,5)+'</text><text x="625" y="282" fill="#10599b">min '+fmt(min,5)+'</text></svg>';
+  return svg+'<text x="625" y="55" fill="#b74410">max '+labNumber(max,5)+'</text><text x="625" y="282" fill="#10599b">min '+labNumber(min,5)+'</text></svg>';
 }
 const beamSheet={
  name:'beam',implant:true,title:'Пучок|Ion beam|离子束',
@@ -40596,8 +40615,8 @@ const beamSheet={
    return {E,flux,dose,sigma,charges:dose*q,atoms:fragments.reduce((s,r)=>s+r.dose,0),fragments,rows,spectrum};
  },
  view(r){
-   return matTable({'E, keV':r.E,'σE, keV':r.sigma,'Φ, cm⁻²s⁻¹':r.flux,'Q/eS, cm⁻²':r.charges,'D (ion), cm⁻²':r.dose,'ΣD (atom), cm⁻²':r.atoms})+
-    r.fragments.map(f=>matTable({[f.A+f.symbol+' ×']:f.count,'E, keV':f.energy,'σE, keV':f.sigma,'D, cm⁻²':f.dose})).join('')+
+   return labMetrics({'E, keV':r.E,'σE, keV':r.sigma,'Φ, cm⁻²s⁻¹':r.flux,'Q/eS, cm⁻²':r.charges,'D (ion), cm⁻²':r.dose,'ΣD (atom), cm⁻²':r.atoms})+
+    r.fragments.map(f=>labMetrics({[f.A+f.symbol+' ×']:f.count,'E, keV':f.energy,'σE, keV':f.sigma,'D, cm⁻²':f.dose})).join('')+
     implantMap(r.rows.map(x=>x.ions_cm2),40,20,'D (ion), cm⁻² · x,y ∈ [−1,1]')+
     labPlot(r.spectrum,'keV',[['I','I / Iₘₐₓ']],'E, keV','I');
  }
@@ -40638,12 +40657,12 @@ const rangesSheet={
  },
  view({exact,sets,rows,comparison:q,input,baseDose,ratio}){
    return '<strong>'+esc(input.ion)+' · '+input.E+' keV · '+(exact?'IMPPAR':labText('Интерполяция|Interpolated|插值'))+'</strong>'+
-   matTable({"AMOIMP · AM-DOSE, cm⁻²":baseDose,"AMD/D, %":ratio})+
-   sets.map(r=>matTable({[r.medium+' · Rp, µm']:r.Rp,'σz, µm':r.sigma,'σ⊥, µm':r.lateral,'γ₁':r.skew,'β₂':r.kurt,'Rp/d':r.ratio})).join('')+
-   (q?matTable({'Rp (file), µm':q.Rp,'ΔRp, µm':q.deltaR,'Δσz, µm':q.deltaZ,'Δσ⊥, µm':q.deltaT}):'')+
+   labMetrics({"AMOIMP · AM-DOSE, cm⁻²":baseDose,"AMD/D, %":ratio})+
+   sets.map(r=>labMetrics({[r.medium+' · Rp, µm']:r.Rp,'σz, µm':r.sigma,'σ⊥, µm':r.lateral,'γ₁':r.skew,'β₂':r.kurt,'Rp/d':r.ratio})).join('')+
+   (q?labMetrics({'Rp (file), µm':q.Rp,'ΔRp, µm':q.deltaR,'Δσz, µm':q.deltaZ,'Δσ⊥, µm':q.deltaT}):'')+
    labPlot(rows,'keV',[['ox_um','SiO₂'],['Si_um','Si'],['AM_um','AM']],'E, keV','Rp, µm',input.E)+
    '<table><thead><tr><th>keV</th><th>Rp, µm</th><th>σz, µm</th><th>σ⊥, µm</th><th>γ₁</th><th>β₂</th></tr></thead><tbody>'+
-   rows.map(r=>'<tr>'+[r.keV,r.R_um,r.sigmaZ_um,r.sigmaT_um,r.skew,r.kurt].map(v=>'<td>'+fmt(v,6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+   rows.map(r=>'<tr>'+[r.keV,r.R_um,r.sigmaZ_um,r.sigmaT_um,r.skew,r.kurt].map(v=>'<td>'+labNumber(v,6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  }
 };
 
@@ -40726,8 +40745,8 @@ const pearsonSheet={
    return {rows,components,retained,left,right:components.reduce((s,q)=>s+q.right,0),mean,peak,sigma,skew:moment(mean,3)/sigma**3,beta:moment(mean,4)/sigma**4};
  },
  view(r){
-   return r.components.map((v,i)=>matTable({['P'+(i+1)]:v.kind,'⟨x⟩, µm':v.mean,'xₘ, µm':v.mode,'D [0,L]':v.retained})).join('')+
-     matTable({'D < 0':r.left,'D [0,L]':r.retained,'D > L':r.right,'⟨x⟩, µm':r.mean,'xₘ, µm':r.peak,'σ':r.sigma,'γ':r.skew,'β':r.beta})+
+   return r.components.map((v,i)=>labMetrics({['P'+(i+1)]:v.kind,'⟨x⟩, µm':v.mean,'xₘ, µm':v.mode,'D [0,L]':v.retained})).join('')+
+     labMetrics({'D < 0':r.left,'D [0,L]':r.retained,'D > L':r.right,'⟨x⟩, µm':r.mean,'xₘ, µm':r.peak,'σ':r.sigma,'γ':r.skew,'β':r.beta})+
      labPlot(r.rows,'x',r.components.length===1?[['C','C']]:[['C','Σ'],['C1','C₁'],['C2','C₂']],'x, µm','C, cm⁻³',r.peak);
  }
 };
@@ -40778,9 +40797,9 @@ const targetSheet={
    return {layers,escaped,balance,shield,rows};
  },
  view({layers,escaped,shield,rows,balance,input}){
-   return matTable({'D₁':layers[0].retained,'Dₜ / D':layers[0].pass,'D (substr.)':layers.at(-1).retained,'D (out)':escaped,'ΣD / D':balance/input.dose,'d*, µm':shield})+
+   return labMetrics({'D₁':layers[0].retained,'Dₜ / D':layers[0].pass,'D (substr.)':layers.at(-1).retained,'D (out)':escaped,'ΣD / D':balance/input.dose,'d*, µm':shield})+
      labPlot(rows,'depth_um',[['C','C']],'z, µm','C, cm⁻³',layers[0].d)+
-     layers.map(l=>matTable({'#':l.layer,'d, µm':l.d,'Eᵢₙ, keV':l.entrance_keV,'σ²E, keV²':l.variance_keV2,'Eₒᵤₜ, keV':l.exit_keV,'ΔE / ion, keV':l.loss_keV,'Rᵣ, µm':l.residual_um,'σ²R, µm²':l.variance_um2,'D, cm⁻²':l.retained,'T':l.transmission,'T > 0':l.pass>0?'✓':'—'})).join('');
+     layers.map(l=>labMetrics({'#':l.layer,'d, µm':l.d,'Eᵢₙ, keV':l.entrance_keV,'σ²E, keV²':l.variance_keV2,'Eₒᵤₜ, keV':l.exit_keV,'ΔE / ion, keV':l.loss_keV,'Rᵣ, µm':l.residual_um,'σ²R, µm²':l.variance_um2,'D, cm⁻²':l.retained,'T':l.transmission,'T > 0':l.pass>0?'✓':'—'})).join('');
  }
 };
 
@@ -40842,9 +40861,9 @@ const tiltSheet={
    const overlay=r.contour.map(p=>'<circle cx="'+X(p.x)+'" cy="'+Z(p.z)+'" r="2" fill="white"/>').join('')+
      [-1,1].map(s=>'<path d="M'+X(s*r.input.w/2)+' 36V286" stroke="#101e33" stroke-dasharray="5 4"/>').join('');
    return (r.coarse?'<small>'+labText('Грубая сетка относительно окна или разброса. Асимметрия приближённая.|Coarse relative to aperture or spread. Asymmetry approximate.|网格较粗，不对称性为近似值。')+'</small>':'')+
-     matTable({'Dₛ, cm⁻²':r.surface,'zₚ, µm':r.peak,'N←, cm⁻¹':r.left,'N→, cm⁻¹':r.right,'(R−L)/(R+L)':r.asymmetry})+
-     r.paths.map(p=>matTable({'φ, °':p.phi,'Δx, µm':p.shift,'wₒ, µm':p.open,'w−wₒ, µm':r.input.w-p.open})).join('')+
-     implantMap(r.rows.map(q=>q.C),r.nx,r.ny,'C, cm⁻³ · x = ±'+fmt(r.span,4)+' µm · z = 0 … '+fmt(r.zmax,4)+' µm').replace('</svg>',overlay+'</svg>')+
+     labMetrics({'Dₛ, cm⁻²':r.surface,'zₚ, µm':r.peak,'N←, cm⁻¹':r.left,'N→, cm⁻¹':r.right,'(R−L)/(R+L)':r.asymmetry})+
+     r.paths.map(p=>labMetrics({'φ, °':p.phi,'Δx, µm':p.shift,'wₒ, µm':p.open,'w−wₒ, µm':r.input.w-p.open})).join('')+
+     implantMap(r.rows.map(q=>q.C),r.nx,r.ny,'C, cm⁻³ · x = ±'+labNumber(r.span,4)+' µm · z = 0 … '+labNumber(r.zmax,4)+' µm').replace('</svg>',overlay+'</svg>')+
      labPlot(r.slice,'x',[['C','z = zₚ']],'x, µm','C, cm⁻³');
  }
 };
@@ -40883,10 +40902,10 @@ const channelsSheet={
    return {...q,ax,pl,rows,map,survive};
  },
  view(r){
-   return matTable({'ψₐ, °':r.ax,'ψₚ, °':r.pl,'P₀':r.trapped,'P(L)':r.survive,'P (tail)':r.fraction})+
+   return labMetrics({'ψₐ, °':r.ax,'ψₚ, °':r.pl,'P₀':r.trapped,'P(L)':r.survive,'P (tail)':r.fraction})+
      labPlot(r.rows,'x',[['bulk','Rp'],['tail','2Rp'],['total','Σ']],'x, µm','f, µm⁻¹')+
      implantMap(r.map,73,46,'P · φ → 0…360° · θ ↓ 0…90°')+
-     '<table><tr><th>h k l</th><th>[hkl] °</th><th>(hkl) °</th></tr>'+r.angles.map(v=>'<tr><td>'+v.hkl+'</td><td>'+fmt(v.axis,5)+(v.axis<=r.ax?' ✓':'')+'</td><td>'+fmt(v.plane,5)+(v.plane<=r.pl?' ✓':'')+'</td></tr>').join('')+'</table>';
+     '<table><tr><th>h k l</th><th>[hkl] °</th><th>(hkl) °</th></tr>'+r.angles.map(v=>'<tr><td>'+v.hkl+'</td><td>'+labNumber(v.axis,5)+(v.axis<=r.ax?' ✓':'')+'</td><td>'+labNumber(v.plane,5)+(v.plane<=r.pl?' ✓':'')+'</td></tr>').join('')+'</table>';
  }
 };
 
@@ -40971,8 +40990,8 @@ const bcaSheet={
  view(r){
    const pts=r.tracks.flatMap(t=>t.track);
    const mx=pts.reduce((a,p)=>Math.max(a,Math.abs(p[0])),1),mz=pts.reduce((a,p)=>Math.max(a,p[1]),1);
-   return matTable({'N':r.N,'Rp ± SE, Å':fmt(r.mean,5)+' ± '+fmt(r.stderr,4),'Eₙ, eV':r.nuclear,'Eₑ, eV':r.electronic,'E↑, eV':r.escaped,'N₂':r.recoils})+
-    '<svg viewBox="0 0 760 260" width="100%"><text x="20" y="18">x = ±'+fmt(mx,4)+' Å · z ↓ 0 … '+fmt(mz,4)+' Å</text>'+
+   return labMetrics({'N':r.N,'Rp ± SE, Å':labNumber(r.mean,5)+' ± '+labNumber(r.stderr,4),'Eₙ, eV':r.nuclear,'Eₑ, eV':r.electronic,'E↑, eV':r.escaped,'N₂':r.recoils})+
+    '<svg viewBox="0 0 760 260" width="100%"><text x="20" y="18">x = ±'+labNumber(mx,4)+' Å · z ↓ 0 … '+labNumber(mz,4)+' Å</text>'+
     r.tracks.map(v=>'<polyline points="'+v.track.map(([x,z])=>(380+330*x/mx)+','+(29+215*z/mz)).join(' ')+'" stroke="'+(v.primary?'#1058a3':'#c25d1c')+'" fill="none" stroke-width="'+(v.primary?2:1)+'"/>').join('')+'</svg>'+
     labPlot(r.rows,'z_A',[['count','N']],'z, Å','N');
  }
@@ -41016,7 +41035,7 @@ const damageSheet={
    return {rows,history,pairs,dx,bands,damage_eV:r.nuclear,peakV:peak('V').z,peakC:peak('C').z,end:r.mean+Math.sqrt(r.stops.reduce((s,p)=>s+(p.z-r.mean)**2,0)/r.N)};
  },
  view(r){
-   return matTable({'Tᵈ, eV':r.damage_eV,'NRT / ion':r.pairs,'z(V), Å':r.peakV,'z(C), Å':r.peakC,'Rp + σ, Å':r.end,'a-Si, Å':r.bands.map(q=>q.map(x=>fmt(x,4)).join('–')).join(', ')||'—'})+
+   return labMetrics({'Tᵈ, eV':r.damage_eV,'NRT / ion':r.pairs,'z(V), Å':r.peakV,'z(C), Å':r.peakC,'Rp + σ, Å':r.end,'a-Si, Å':r.bands.map(q=>q.map(x=>labNumber(x,4)).join('–')).join(', ')||'—'})+
     labPlot(r.rows,'z',[['C','Ion'],['V','V₀'],['I','I₀'],['Va','V(t)'],['Ia','I(t)']],'z, Å','cm⁻³',r.end)+
     labPlot(r.rows,'z',[['nrt','NRT'],['dpa','dpa (R)']],'z, Å','dpa',r.end)+
     labPlot(r.history,'D',[['max','max'],['limit','dpa*']],'D, cm⁻²','dpa');
@@ -41055,7 +41074,7 @@ const erosionSheet={
    return {rows,history,A,B,depth,loss,retained:current.reduce((s,v)=>s+v),reflected:fluence*back,a,peak0:peak(before),peak:peak(current),yield:(A+B)/fluence};
  },
  view(r){
-   return matTable({'Y':r.yield,'A, cm⁻²':r.A,'B, cm⁻²':r.B,'xₐ':r.a,'R·F':r.reflected,'Δz, nm':r.depth,'D↑':r.loss,'Dᵣ':r.retained,'z₀, nm':r.peak0,'zₘ, nm':r.peak})+
+   return labMetrics({'Y':r.yield,'A, cm⁻²':r.A,'B, cm⁻²':r.B,'xₐ':r.a,'R·F':r.reflected,'Δz, nm':r.depth,'D↑':r.loss,'Dᵣ':r.retained,'z₀, nm':r.peak0,'zₘ, nm':r.peak})+
    labPlot(r.rows,'z_nm',[['initial','C₀'],['final','C']],'z, nm','C, cm⁻³')+labPlot(r.history,'F',[['depth','Δz']],'F, cm⁻²','Δz, nm');
  }
 };
@@ -41123,10 +41142,10 @@ const pulsesSheet={
    return {rows,pulses,before,cv,mean:total*1e4/sum};
  },
  view(r){
-   return matTable({'CV₀, %':100*r.before,'CV, %':100*r.cv,'⟨B⟩, cm⁻³':r.mean})+
+   return labMetrics({'CV₀, %':100*r.before,'CV, %':100*r.cv,'⟨B⟩, cm⁻³':r.mean})+
    labPlot(r.rows,'x',[['initial','B₀'],['B','B'],['Ge','Ge'],['C','C']],'z, µm','C, cm⁻³')+
    labPlot(r.rows,'x',r.pulses.flatMap((p,i)=>p.ion==='B'?[['C'+(i+1),'B #'+(i+1)]]:[]),'z, µm','B, cm⁻³')+
-   r.pulses.map((p,i)=>matTable({['#'+(i+1)]:p.ion,'keV':p.E,'T, K':p.T,'D, cm⁻²':p.dose,'A(t/2)':p.am,'A(t)':p.end,'A(t+Δt)':p.after})).join('');
+   r.pulses.map((p,i)=>labMetrics({['#'+(i+1)]:p.ion,'keV':p.E,'T, K':p.T,'D, cm⁻²':p.dose,'A(t/2)':p.am,'A(t)':p.end,'A(t+Δt)':p.after})).join('');
  }
 };
 

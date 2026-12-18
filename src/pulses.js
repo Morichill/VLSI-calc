@@ -61,9 +61,9 @@ const pulsesSheet={
    return {rows,pulses,before,cv,mean:total*1e4/sum};
  },
  view(r){
-   return matTable({'CV₀, %':100*r.before,'CV, %':100*r.cv,'⟨B⟩, cm⁻³':r.mean})+
+   return labMetrics({'CV₀, %':100*r.before,'CV, %':100*r.cv,'⟨B⟩, cm⁻³':r.mean})+
    labPlot(r.rows,'x',[['initial','B₀'],['B','B'],['Ge','Ge'],['C','C']],'z, µm','C, cm⁻³')+
    labPlot(r.rows,'x',r.pulses.flatMap((p,i)=>p.ion==='B'?[['C'+(i+1),'B #'+(i+1)]]:[]),'z, µm','B, cm⁻³')+
-   r.pulses.map((p,i)=>matTable({['#'+(i+1)]:p.ion,'keV':p.E,'T, K':p.T,'D, cm⁻²':p.dose,'A(t/2)':p.am,'A(t)':p.end,'A(t+Δt)':p.after})).join('');
+   r.pulses.map((p,i)=>labMetrics({['#'+(i+1)]:p.ion,'keV':p.E,'T, K':p.T,'D, cm⁻²':p.dose,'A(t/2)':p.am,'A(t)':p.end,'A(t+Δt)':p.after})).join('');
  }
 };

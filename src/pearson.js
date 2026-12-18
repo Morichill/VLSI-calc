@@ -77,8 +77,8 @@ const pearsonSheet={
    return {rows,components,retained,left,right:components.reduce((s,q)=>s+q.right,0),mean,peak,sigma,skew:moment(mean,3)/sigma**3,beta:moment(mean,4)/sigma**4};
  },
  view(r){
-   return r.components.map((v,i)=>matTable({['P'+(i+1)]:v.kind,'⟨x⟩, µm':v.mean,'xₘ, µm':v.mode,'D [0,L]':v.retained})).join('')+
-     matTable({'D < 0':r.left,'D [0,L]':r.retained,'D > L':r.right,'⟨x⟩, µm':r.mean,'xₘ, µm':r.peak,'σ':r.sigma,'γ':r.skew,'β':r.beta})+
+   return r.components.map((v,i)=>labMetrics({['P'+(i+1)]:v.kind,'⟨x⟩, µm':v.mean,'xₘ, µm':v.mode,'D [0,L]':v.retained})).join('')+
+     labMetrics({'D < 0':r.left,'D [0,L]':r.retained,'D > L':r.right,'⟨x⟩, µm':r.mean,'xₘ, µm':r.peak,'σ':r.sigma,'γ':r.skew,'β':r.beta})+
      labPlot(r.rows,'x',r.components.length===1?[['C','C']]:[['C','Σ'],['C1','C₁'],['C2','C₂']],'x, µm','C, cm⁻³',r.peak);
  }
 };

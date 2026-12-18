@@ -40,8 +40,8 @@ const domainsSheet={
  },
  view({n,dt,initial,final,rows}){
    const q=rows.at(-1);
-   return matTable({'Δt':dt,'⟨φ⟩':q.mean,'Δ⟨φ⟩':q.mean-rows[0].mean,'F':q.F,'L':q.L,'φ>0, %':100*q.fraction})+
-     '<svg viewBox="0 -4 86 45" width="100%" style="max-height:360px">'+domainImage(initial,n,'t = 0')+'<g transform="translate(46 0)">'+domainImage(final,n,'t = '+fmt(q.t,4))+'</g></svg>'+
+   return labMetrics({'Δt':dt,'⟨φ⟩':q.mean,'Δ⟨φ⟩':q.mean-rows[0].mean,'F':q.F,'L':q.L,'φ>0, %':100*q.fraction})+
+     '<svg viewBox="0 -4 86 45" width="100%" style="max-height:360px">'+domainImage(initial,n,'t = 0')+'<g transform="translate(46 0)">'+domainImage(final,n,'t = '+labNumber(q.t,4))+'</g></svg>'+
      labPlot(rows,'t',[['F','F(t)']],'t','F')+labPlot(rows,'t',[['fraction','φ > 0'],['mean','⟨φ⟩']],'t','φ');
  }
 };

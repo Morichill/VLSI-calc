@@ -56,9 +56,9 @@ const tiltSheet={
    const overlay=r.contour.map(p=>'<circle cx="'+X(p.x)+'" cy="'+Z(p.z)+'" r="2" fill="white"/>').join('')+
      [-1,1].map(s=>'<path d="M'+X(s*r.input.w/2)+' 36V286" stroke="#101e33" stroke-dasharray="5 4"/>').join('');
    return (r.coarse?'<small>'+labText('Грубая сетка относительно окна или разброса. Асимметрия приближённая.|Coarse relative to aperture or spread. Asymmetry approximate.|网格较粗，不对称性为近似值。')+'</small>':'')+
-     matTable({'Dₛ, cm⁻²':r.surface,'zₚ, µm':r.peak,'N←, cm⁻¹':r.left,'N→, cm⁻¹':r.right,'(R−L)/(R+L)':r.asymmetry})+
-     r.paths.map(p=>matTable({'φ, °':p.phi,'Δx, µm':p.shift,'wₒ, µm':p.open,'w−wₒ, µm':r.input.w-p.open})).join('')+
-     implantMap(r.rows.map(q=>q.C),r.nx,r.ny,'C, cm⁻³ · x = ±'+fmt(r.span,4)+' µm · z = 0 … '+fmt(r.zmax,4)+' µm').replace('</svg>',overlay+'</svg>')+
+     labMetrics({'Dₛ, cm⁻²':r.surface,'zₚ, µm':r.peak,'N←, cm⁻¹':r.left,'N→, cm⁻¹':r.right,'(R−L)/(R+L)':r.asymmetry})+
+     r.paths.map(p=>labMetrics({'φ, °':p.phi,'Δx, µm':p.shift,'wₒ, µm':p.open,'w−wₒ, µm':r.input.w-p.open})).join('')+
+     implantMap(r.rows.map(q=>q.C),r.nx,r.ny,'C, cm⁻³ · x = ±'+labNumber(r.span,4)+' µm · z = 0 … '+labNumber(r.zmax,4)+' µm').replace('</svg>',overlay+'</svg>')+
      labPlot(r.slice,'x',[['C','z = zₚ']],'x, µm','C, cm⁻³');
  }
 };

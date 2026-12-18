@@ -2,6 +2,13 @@
 // Localized sheet shared by the chemistry and implantation exercises.
 const labText=s=>s.split('|')[lang]??s;
 const labColors=['#00796f','#1858a5','#c2471b','#934596','#84631b','#345469'];
+function labNumber(v,digits=6){
+  const n=Math.abs(v);
+  return n>=1e5||n>0&&n<.001?v.toExponential(Math.min(digits-1,4)).replace(/\.?0+e/, 'e').replace('e+','e'):fmt(v,digits);
+}
+function labMetrics(values){
+  return '<div class="labMetrics">'+Object.entries(values).map(([k,v])=>'<span>'+esc(k)+' <b>'+esc(v==null?'—':typeof v==='number'?labNumber(v):v)+'</b></span>').join('')+'</div>';
+}
 function labCheck(ok,why){
   if(!ok)throw new RangeError(why||'Проверьте поля и допустимые интервалы.|Check inputs and bounds.|请检查输入及范围。');
 }
@@ -14,8 +21,8 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(t)+'</text>';
   for(let i=0;i<=4;i++){
     const u=a+(b-a)*i/4,v=c+(d-c)*i/4;
-    svg+='<path d="M'+X(u)+' 43V206M86 '+Y(v)+'H746" stroke="#d8e3ec"/>'+txt(X(u),225,fmt(u,4));
-    if(d!==c||!i)svg+=txt(78,Y(v)+4,fmt(v,4),'end');
+    svg+='<path d="M'+X(u)+' 43V206M86 '+Y(v)+'H746" stroke="#d8e3ec"/>'+txt(X(u),225,labNumber(u,4));
+    if(d!==c||!i)svg+=txt(78,Y(v)+4,labNumber(v,4),'end');
   }
   svg+=txt(413,249,xlabel)+txt(10,18,ylabel,'start');
   if(mark>=a&&mark<=b)svg+='<path d="M'+X(mark)+' 38V206" stroke="#bd590b" stroke-dasharray="5 3"/>';
@@ -36,7 +43,10 @@ function labSheet({name,title,hint,fields,run,view,file,implant}){
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(implant)implantMenu($('sheetRoot'));
+  if(implant){
+    implantMenu($('sheetRoot'));
+    $(name+'Lab').setAttribute('aria-current','page');
+  }
   let result;
   const invalidate=()=>{$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
   function calculate(){
@@ -72,9 +82,10 @@ function labSheet({name,title,hint,fields,run,view,file,implant}){
   $('sheetJSON').onclick=()=>download(name+'.json',JSON.stringify(result,null,2),'application/json');
   $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
   calculate();
+  $('content').scrollTop=0;
 }
 function labMenu(target,items){
-  const menu=document.createElement('div');menu.className='measureTools';
+  const menu=document.createElement('div');menu.className='measureTools labMenu';
   for(const [id,build] of Object.entries(items)){
     const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
   }

@@ -36,7 +36,7 @@ const damageSheet={
    return {rows,history,pairs,dx,bands,damage_eV:r.nuclear,peakV:peak('V').z,peakC:peak('C').z,end:r.mean+Math.sqrt(r.stops.reduce((s,p)=>s+(p.z-r.mean)**2,0)/r.N)};
  },
  view(r){
-   return matTable({'Tᵈ, eV':r.damage_eV,'NRT / ion':r.pairs,'z(V), Å':r.peakV,'z(C), Å':r.peakC,'Rp + σ, Å':r.end,'a-Si, Å':r.bands.map(q=>q.map(x=>fmt(x,4)).join('–')).join(', ')||'—'})+
+   return labMetrics({'Tᵈ, eV':r.damage_eV,'NRT / ion':r.pairs,'z(V), Å':r.peakV,'z(C), Å':r.peakC,'Rp + σ, Å':r.end,'a-Si, Å':r.bands.map(q=>q.map(x=>labNumber(x,4)).join('–')).join(', ')||'—'})+
     labPlot(r.rows,'z',[['C','Ion'],['V','V₀'],['I','I₀'],['Va','V(t)'],['Ia','I(t)']],'z, Å','cm⁻³',r.end)+
     labPlot(r.rows,'z',[['nrt','NRT'],['dpa','dpa (R)']],'z, Å','dpa',r.end)+
     labPlot(r.history,'D',[['max','max'],['limit','dpa*']],'D, cm⁻²','dpa');

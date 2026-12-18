@@ -44,8 +44,8 @@ const targetSheet={
    return {layers,escaped,balance,shield,rows};
  },
  view({layers,escaped,shield,rows,balance,input}){
-   return matTable({'D₁':layers[0].retained,'Dₜ / D':layers[0].pass,'D (substr.)':layers.at(-1).retained,'D (out)':escaped,'ΣD / D':balance/input.dose,'d*, µm':shield})+
+   return labMetrics({'D₁':layers[0].retained,'Dₜ / D':layers[0].pass,'D (substr.)':layers.at(-1).retained,'D (out)':escaped,'ΣD / D':balance/input.dose,'d*, µm':shield})+
      labPlot(rows,'depth_um',[['C','C']],'z, µm','C, cm⁻³',layers[0].d)+
-     layers.map(l=>matTable({'#':l.layer,'d, µm':l.d,'Eᵢₙ, keV':l.entrance_keV,'σ²E, keV²':l.variance_keV2,'Eₒᵤₜ, keV':l.exit_keV,'ΔE / ion, keV':l.loss_keV,'Rᵣ, µm':l.residual_um,'σ²R, µm²':l.variance_um2,'D, cm⁻²':l.retained,'T':l.transmission,'T > 0':l.pass>0?'✓':'—'})).join('');
+     layers.map(l=>labMetrics({'#':l.layer,'d, µm':l.d,'Eᵢₙ, keV':l.entrance_keV,'σ²E, keV²':l.variance_keV2,'Eₒᵤₜ, keV':l.exit_keV,'ΔE / ion, keV':l.loss_keV,'Rᵣ, µm':l.residual_um,'σ²R, µm²':l.variance_um2,'D, cm⁻²':l.retained,'T':l.transmission,'T > 0':l.pass>0?'✓':'—'})).join('');
  }
 };

@@ -55,8 +55,8 @@ const xrdSheet={
    return {rows,reflections,matches,fit:matches.length?matches.reduce((s,r)=>s+r.a,0)/matches.length:null};
  },
  view({rows,reflections,matches,fit,input}){
-   return matTable({'a (fit), Å':fit,'N (fit)':matches.length})+labPlot(rows,'angle',input.data?[['I','I'],['measured','I (exp)']]:[['I','I']],'2θ, °','I, %')+
+   return labMetrics({'a (fit), Å':fit,'N (fit)':matches.length})+labPlot(rows,'angle',input.data?[['I','I'],['measured','I (exp)']]:[['I','I']],'2θ, °','I, %')+
    '<table><thead><tr><th>h k l</th><th>2θ, °</th><th>|F|²</th><th>m</th><th>FWHM, °</th><th>2θ (exp)</th></tr></thead><tbody>'+
-   reflections.map(r=>'<tr><td>'+[r.h,r.k,r.l].join(' ')+'</td><td>'+fmt(r.angle,6)+'</td><td>'+(r.extinct?'0 · ×':fmt(r.F2,5))+'</td><td>'+r.mult+'</td><td>'+fmt(r.width,4)+'</td><td>'+(matches.find(q=>q.angle===r.angle)?.x??'—')+'</td></tr>').join('')+'</tbody></table>';
+   reflections.map(r=>'<tr><td>'+[r.h,r.k,r.l].join(' ')+'</td><td>'+labNumber(r.angle,6)+'</td><td>'+(r.extinct?'0 · ×':labNumber(r.F2,5))+'</td><td>'+r.mult+'</td><td>'+labNumber(r.width,4)+'</td><td>'+(matches.find(q=>q.angle===r.angle)?.x??'—')+'</td></tr>').join('')+'</tbody></table>';
  }
 };

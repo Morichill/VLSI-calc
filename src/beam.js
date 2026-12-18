@@ -4,7 +4,7 @@ $('implants').onclick=()=>{
   labSheet(beamSheet);
 };
 function implantMenu(target){
-  labMenu(target,{beamLab:beamSheet,pulsesLab:pulsesSheet,erosionLab:erosionSheet,damageLab:damageSheet,bcaLab:bcaSheet,channelsLab:channelsSheet,tiltLab:tiltSheet,targetLab:targetSheet,pearsonLab:pearsonSheet,rangesLab:rangesSheet});
+  labMenu(target,{beamLab:beamSheet,rangesLab:rangesSheet,pearsonLab:pearsonSheet,targetLab:targetSheet,tiltLab:tiltSheet,channelsLab:channelsSheet,bcaLab:bcaSheet,damageLab:damageSheet,erosionLab:erosionSheet,pulsesLab:pulsesSheet});
 }
 function implantMap(grid,nx,ny,label){
   const max=Math.max(...grid),min=Math.min(...grid),span=max-min||1;
@@ -12,9 +12,9 @@ function implantMap(grid,nx,ny,label){
   svg+='<text x="20" y="20">'+esc(label)+'</text>';
   for(let j=0;j<grid.length;j++){
     const t=(grid[j]-min)/span,x=j%nx,y=Math.floor(j/nx);
-    svg+='<rect x="'+(40+570*x/nx)+'" y="'+(36+250*y/ny)+'" width="'+(570/nx+.2)+'" height="'+(250/ny+.2)+'" fill="hsl('+(211-187*t)+' 72% 43%)"><title>'+fmt(grid[j],6)+'</title></rect>';
+    svg+='<rect x="'+(40+570*x/nx)+'" y="'+(36+250*y/ny)+'" width="'+(570/nx+.2)+'" height="'+(250/ny+.2)+'" fill="hsl('+(211-187*t)+' 72% 43%)"><title>'+labNumber(grid[j],6)+'</title></rect>';
   }
-  return svg+'<text x="625" y="55" fill="#b74410">max '+fmt(max,5)+'</text><text x="625" y="282" fill="#10599b">min '+fmt(min,5)+'</text></svg>';
+  return svg+'<text x="625" y="55" fill="#b74410">max '+labNumber(max,5)+'</text><text x="625" y="282" fill="#10599b">min '+labNumber(min,5)+'</text></svg>';
 }
 const beamSheet={
  name:'beam',implant:true,title:'Пучок|Ion beam|离子束',
@@ -37,8 +37,8 @@ const beamSheet={
    return {E,flux,dose,sigma,charges:dose*q,atoms:fragments.reduce((s,r)=>s+r.dose,0),fragments,rows,spectrum};
  },
  view(r){
-   return matTable({'E, keV':r.E,'σE, keV':r.sigma,'Φ, cm⁻²s⁻¹':r.flux,'Q/eS, cm⁻²':r.charges,'D (ion), cm⁻²':r.dose,'ΣD (atom), cm⁻²':r.atoms})+
-    r.fragments.map(f=>matTable({[f.A+f.symbol+' ×']:f.count,'E, keV':f.energy,'σE, keV':f.sigma,'D, cm⁻²':f.dose})).join('')+
+   return labMetrics({'E, keV':r.E,'σE, keV':r.sigma,'Φ, cm⁻²s⁻¹':r.flux,'Q/eS, cm⁻²':r.charges,'D (ion), cm⁻²':r.dose,'ΣD (atom), cm⁻²':r.atoms})+
+    r.fragments.map(f=>labMetrics({[f.A+f.symbol+' ×']:f.count,'E, keV':f.energy,'σE, keV':f.sigma,'D, cm⁻²':f.dose})).join('')+
     implantMap(r.rows.map(x=>x.ions_cm2),40,20,'D (ion), cm⁻² · x,y ∈ [−1,1]')+
     labPlot(r.spectrum,'keV',[['I','I / Iₘₐₓ']],'E, keV','I');
  }

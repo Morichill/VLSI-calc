@@ -25,8 +25,8 @@ const oxideSheet={
    return {rows,point,Kr,Ki,slope,dop,compensation:{vacancies:2*point.delta,carriers:point.p-point.n}};
  },
  view({rows,point:q,slope:s,dop}){
-   return matTable({'ΔμO, eV':q.muO_eV,'δ':q.delta,'M³⁺':q.n,'M⁴⁺':q.M4,'M⁵⁺':q.p,'⟨z⟩M':q.meanM,'D·Δz':dop,'2δ':2*q.delta,'p−n':q.p-q.n,'Σq':q.charge,'max':q.dominant})+
+   return labMetrics({'ΔμO, eV':q.muO_eV,'δ':q.delta,'M³⁺':q.n,'M⁴⁺':q.M4,'M⁵⁺':q.p,'⟨z⟩M':q.meanM,'D·Δz':dop,'2δ':2*q.delta,'p−n':q.p-q.n,'Σq':q.charge,'max':q.dominant})+
      labPlot(rows,'lgP',[['lgV','Vₒ••'],['lgN','M³⁺'],['lgH','M⁵⁺']],'lg(pO₂ / bar)','lg c',q.lgP)+
-     matTable({'d lg δ / d lg pO₂':s.lgV,'M³⁺ ↗':s.lgN,'M⁵⁺ ↗':s.lgH,'σᵢ, S/cm':q.ionic,'σₑ, S/cm':q.electronic});
+     labMetrics({'d lg δ / d lg pO₂':s.lgV,'M³⁺ ↗':s.lgN,'M⁵⁺ ↗':s.lgH,'σᵢ, S/cm':q.ionic,'σₑ, S/cm':q.electronic});
  }
 };

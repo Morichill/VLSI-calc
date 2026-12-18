@@ -32,9 +32,9 @@ const channelsSheet={
    return {...q,ax,pl,rows,map,survive};
  },
  view(r){
-   return matTable({'ψₐ, °':r.ax,'ψₚ, °':r.pl,'P₀':r.trapped,'P(L)':r.survive,'P (tail)':r.fraction})+
+   return labMetrics({'ψₐ, °':r.ax,'ψₚ, °':r.pl,'P₀':r.trapped,'P(L)':r.survive,'P (tail)':r.fraction})+
      labPlot(r.rows,'x',[['bulk','Rp'],['tail','2Rp'],['total','Σ']],'x, µm','f, µm⁻¹')+
      implantMap(r.map,73,46,'P · φ → 0…360° · θ ↓ 0…90°')+
-     '<table><tr><th>h k l</th><th>[hkl] °</th><th>(hkl) °</th></tr>'+r.angles.map(v=>'<tr><td>'+v.hkl+'</td><td>'+fmt(v.axis,5)+(v.axis<=r.ax?' ✓':'')+'</td><td>'+fmt(v.plane,5)+(v.plane<=r.pl?' ✓':'')+'</td></tr>').join('')+'</table>';
+     '<table><tr><th>h k l</th><th>[hkl] °</th><th>(hkl) °</th></tr>'+r.angles.map(v=>'<tr><td>'+v.hkl+'</td><td>'+labNumber(v.axis,5)+(v.axis<=r.ax?' ✓':'')+'</td><td>'+labNumber(v.plane,5)+(v.plane<=r.pl?' ✓':'')+'</td></tr>').join('')+'</table>';
  }
 };

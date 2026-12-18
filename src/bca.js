@@ -79,8 +79,8 @@ const bcaSheet={
  view(r){
    const pts=r.tracks.flatMap(t=>t.track);
    const mx=pts.reduce((a,p)=>Math.max(a,Math.abs(p[0])),1),mz=pts.reduce((a,p)=>Math.max(a,p[1]),1);
-   return matTable({'N':r.N,'Rp ± SE, Å':fmt(r.mean,5)+' ± '+fmt(r.stderr,4),'Eₙ, eV':r.nuclear,'Eₑ, eV':r.electronic,'E↑, eV':r.escaped,'N₂':r.recoils})+
-    '<svg viewBox="0 0 760 260" width="100%"><text x="20" y="18">x = ±'+fmt(mx,4)+' Å · z ↓ 0 … '+fmt(mz,4)+' Å</text>'+
+   return labMetrics({'N':r.N,'Rp ± SE, Å':labNumber(r.mean,5)+' ± '+labNumber(r.stderr,4),'Eₙ, eV':r.nuclear,'Eₑ, eV':r.electronic,'E↑, eV':r.escaped,'N₂':r.recoils})+
+    '<svg viewBox="0 0 760 260" width="100%"><text x="20" y="18">x = ±'+labNumber(mx,4)+' Å · z ↓ 0 … '+labNumber(mz,4)+' Å</text>'+
     r.tracks.map(v=>'<polyline points="'+v.track.map(([x,z])=>(380+330*x/mx)+','+(29+215*z/mz)).join(' ')+'" stroke="'+(v.primary?'#1058a3':'#c25d1c')+'" fill="none" stroke-width="'+(v.primary?2:1)+'"/>').join('')+'</svg>'+
     labPlot(r.rows,'z_A',[['count','N']],'z, Å','N');
  }

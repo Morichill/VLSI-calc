@@ -29,12 +29,12 @@ const grainsSheet={
  },
  view({rc,barrier,het,state,n,rows,bins,ttt}){
    const top=Math.max(...bins.map(b=>b.count))||1;
-   return matTable({'r*, nm':rc,'ΔG*, eV':barrier,'ΔG*ₕ, eV':het,'v, nm/s':state.rate,'I, m⁻³s⁻¹':n===4?state.flux:0,'n':n,'X':rows.at(-1).X})+
+   return labMetrics({'r*, nm':rc,'ΔG*, eV':barrier,'ΔG*ₕ, eV':het,'v, nm/s':state.rate,'I, m⁻³s⁻¹':n===4?state.flux:0,'n':n,'X':rows.at(-1).X})+
      labPlot(rows,'t',[['X','JMAK']],'t, s','X')+
      '<svg viewBox="0 0 800 165" width="100%"><text x="25" y="16">N, m⁻³</text>'+bins.map((b,i)=>{
        const h=b.count/top*105;
-       return '<rect x="'+(90+41*i)+'" y="'+(126-h)+'" width="38" height="'+h+'" fill="#2776a3"><title>'+fmt(b.nm,5)+' nm · '+fmt(b.count,6)+' m⁻³</title></rect>';
-     }).join('')+'<text x="82" y="150">0</text><text x="385" y="150">R, nm</text><text x="720" y="150">'+fmt(bins.at(-1).nm*32/31,5)+'</text></svg>'+
+       return '<rect x="'+(90+41*i)+'" y="'+(126-h)+'" width="38" height="'+h+'" fill="#2776a3"><title>'+labNumber(b.nm,5)+' nm · '+labNumber(b.count,6)+' m⁻³</title></rect>';
+     }).join('')+'<text x="82" y="150">0</text><text x="385" y="150">R, nm</text><text x="720" y="150">'+labNumber(bins.at(-1).nm*32/31,5)+'</text></svg>'+
      labPlot(ttt,'T',[['t01','1%'],['t50','50%'],['t99','99%']],'T, K','lg(t / s)',state.T);
  }
 };

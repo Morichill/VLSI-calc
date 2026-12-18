@@ -30,7 +30,7 @@ const erosionSheet={
    return {rows,history,A,B,depth,loss,retained:current.reduce((s,v)=>s+v),reflected:fluence*back,a,peak0:peak(before),peak:peak(current),yield:(A+B)/fluence};
  },
  view(r){
-   return matTable({'Y':r.yield,'A, cm⁻²':r.A,'B, cm⁻²':r.B,'xₐ':r.a,'R·F':r.reflected,'Δz, nm':r.depth,'D↑':r.loss,'Dᵣ':r.retained,'z₀, nm':r.peak0,'zₘ, nm':r.peak})+
+   return labMetrics({'Y':r.yield,'A, cm⁻²':r.A,'B, cm⁻²':r.B,'xₐ':r.a,'R·F':r.reflected,'Δz, nm':r.depth,'D↑':r.loss,'Dᵣ':r.retained,'z₀, nm':r.peak0,'zₘ, nm':r.peak})+
    labPlot(r.rows,'z_nm',[['initial','C₀'],['final','C']],'z, nm','C, cm⁻³')+labPlot(r.history,'F',[['depth','Δz']],'F, cm⁻²','Δz, nm');
  }
 };
