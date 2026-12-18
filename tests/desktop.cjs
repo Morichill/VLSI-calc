@@ -44,6 +44,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#cmpLab');
     assert((await page.locator('#sheetResult svg').count())>=5);
     await page.click('#close');
+    await page.click('#lithography');
+    const sample=await page.evaluate(()=>Array.from(maskGds([maskBox(0,0,1,1)],4,2)));
+    await page.setInputFiles('#maskFile',{name:'mask.gds',mimeType:'application/octet-stream',buffer:Buffer.from(sample)});
+    await page.waitForFunction(()=>maskState.format==='GDSII' && maskState.layer==='4/2');
+    await page.click('#abbeLab');
+    await page.selectOption('#abbe_mode','layout');
+    await page.click('#sheetRun');
+    assert(await page.isEnabled('#sheetJSON'));
+    assert.deepEqual(await page.evaluate(()=>lastAbbe.cuts),[[0,1]]);
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));

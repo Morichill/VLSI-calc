@@ -34,7 +34,7 @@ def prepare(stage,target):
     dest.mkdir(parents=True,exist_ok=True)
     for name in ['main.cjs','package.json','preload.cjs','studio.png']:shutil.copyfile(app/name,dest/name)
     shutil.copyfile(root/'ICECREM.html',dest/'ICECREM.html')
-    for name in ['README.md','REVERSE.md','tools/EPIDGL.md','preview.png','roadmap/BSU-1500.html','roadmap/1500.md','roadmap/plan.json','roadmap/COMPARISON.md']:
+    for name in ['README.md','REVERSE.md','tools/EPIDGL.md','src/vendor/NOTICE.md','preview.png','roadmap/BSU-1500.html','roadmap/1500.md','roadmap/plan.json','roadmap/COMPARISON.md']:
         path=stage/'docs'/name
         path.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(root/name,path)
