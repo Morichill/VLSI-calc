@@ -119,4 +119,16 @@ close(direct.interfaceShift-plotted[4].interfaceShift,-.4);
     assert.equal(Math.fround(k.invoke(name,args)),expected);
   }
 }
+{
+  const rows=require('../src/oxidationRef.json');
+  assert.equal(rows.length,24);
+  for(const {orientation,gas,T_C,mode,nm,steps,ratio} of rows){
+    const model=mode===1?'Deal-Grove oxidation model':'Power-law oxidation';
+    const r=run(grid+'SUBSTR ELEM=B CONC=1e15 ORNT='+orientation+'\nXMODEL MODE="'+gas+
+      ' oxidation" MODEL="'+model+'"\nOXIDIZE MODE="'+gas+' oxidation" TEMP='+T_C+' TIME=10');
+    close(r.plots[0].ox*1000,nm,1e-7);
+    close(steps.at(-1)[0],10,1e-6);
+    close(ratio,.44);
+  }
+}
 console.log('Advanced tests passed');

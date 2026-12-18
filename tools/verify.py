@@ -65,7 +65,7 @@ def replay_profile(uc,sp,filename):
         block(0x30334,0x30601)
     block(0x3061d,0x30b9f)
 
-def check(example):
+def check(example,oxidation=None):
     with tempfile.TemporaryDirectory() as folder:
         calls = subprocess.check_output(['node','tests/capture.js',folder,example], text=True)
         for j,row in enumerate(calls.splitlines()):
@@ -147,6 +147,8 @@ def check(example):
             assert uc.reg_read(UC_X86_REG_EIP)==0xffff0
             if name=='OXIDI':
                 assert times==entry['times'],(times[:2],entry['times'][:2])
+                if oxidation is not None:
+                    oxidation(uc,times)
                 print('OXID2 steps',len(times))
             if name=='FNI':
                 assert uc.mem_read(0x90010,4)==pack('<f',entry['value'])
