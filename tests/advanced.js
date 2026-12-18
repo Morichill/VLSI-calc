@@ -101,4 +101,14 @@ close(direct.interfaceShift-plotted[4].interfaceShift,-.4);
     assert.equal(Math.fround(k.invoke('UMOD',[addr,0x90200,0x6340c])),expected);
   }
 }
+{
+  const k=make(), ranges=require('../src/ranges.json');
+  for(const [j,ion] of ['B','P','Sb','As','Ga','Al','BF2'].entries()){
+    for(const [energy,...values] of ranges[ion]){
+      k.I[0x698dc>>2]=j+1;k.F[0x69a70>>2]=energy;
+      k.invoke('IMPPAR',[0x69a70,0x698dc,...Array.from({length:12},(_,i)=>0x69a78+4*i)]);
+      assert.deepEqual(Array.from(k.F.slice(0x69a78>>2,0x69aa8>>2)),values);
+    }
+  }
+}
 console.log('Advanced tests passed');
