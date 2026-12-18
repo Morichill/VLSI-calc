@@ -2,7 +2,7 @@
 strings.transport='Перенос|Transport|输运';
 $('transport').onclick=()=>labSheet(fickSheet);
 function transportMenu(target){
-  labMenu(target,{fickLab:fickSheet});
+  labMenu(target,{fickLab:fickSheet,variableDLab:variableDSheet});
 }
 const trKB=8.617333262e-5;
 const trGrid=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
