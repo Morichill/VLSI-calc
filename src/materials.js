@@ -5,13 +5,14 @@ Object.assign(strings,{
  matRevision:'Ревизии проекта|Project revisions|项目修订版',matCommit:'Сохранить результат|Save result|保存结果',
  matRange:'Температура вне диапазона. Экстраполяция отключена.|Temperature out of range. Extrapolation disabled.|温度超出范围，不允许外推。',
  matInvalid:'Проверьте формулу, значения и источники. Один код задаёт одно вещество и фазу.|Check formula, values and sources. A code represents one substance and phase.|请检查化学式、数值和来源。代码唯一对应物质和相。',
- matHint:'Для новой карточки измените код. Введите формулу без скобок, например SiO2. Относительная неопределённость ρ задаётся в %. Пустое поле означает, что оценка отсутствует. Ревизии сохраняются в проекте .vlsi.|Change the code for a new card. Use formulas without brackets such as SiO2. Relative uncertainty of ρ in %. Leave blank if unknown. Revisions are stored in .vlsi projects.|更改代码新建卡片。分子式不带括号，如 SiO2。ρ 相对不确定度以百分比计，未知请留空。修订版保存在 .vlsi 项目中。',
+ matHint:'Для новой карточки измените код. Введите формулу со скобками или без них, например Al2(SO4)3. Относительная неопределённость ρ задаётся в %. Пустое поле означает, что оценка отсутствует. Ревизии сохраняются в проекте .vlsi.|Change the code for a new card. Use formulas such as Al2(SO4)3. Relative uncertainty of ρ in %. Leave blank if unknown. Revisions are stored in .vlsi projects.|更改代码新建卡片。分子式例如 Al2(SO4)3。ρ 相对不确定度以百分比计，未知请留空。修订版保存在 .vlsi 项目中。',
  matUnknown:'Не указана|Unknown|未指定',matRestore:'Восстановить|Restore|恢复',matTemplate:'Образец|Template|模板',
  matExtras:'Модели и параметры|Models and parameters|模型与参数',matExamples:'Учебные параметры|Illustrative values|教学参数',
  matStack:'Перенести в стек|Apply to layer stack|应用到叠层',matUpdated:'Добавлена ревизия|Revision saved|已保存版本'
 });
-const atomicMass={H:1.008,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,K:39.098,Ca:40.078,Ti:47.867,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Zr:91.224,Mo:95.95,Ag:107.87,Cd:112.41,In:114.82,Sn:118.71,Sb:121.76,Te:127.60,Hf:178.49,Ta:180.95,W:183.84,Pt:195.08,Au:196.97,Pb:207.2};
+const atomicMass={H:1.008,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,Ca:40.078,K:39.098,Ti:47.867,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Zr:91.224,Mo:95.95,Ag:107.87,Cd:112.41,In:114.82,Sn:118.71,Sb:121.76,Te:127.60,Hf:178.49,Ta:180.95,W:183.84,Pt:195.08,Au:196.97,Pb:207.2};
 function formulaMass(formula){
+  if(/[()\[\]·^]/.test(formula))return parseSpecies(formula).mass;
   let M=0,i=0;
   for(const m of formula.matchAll(/([A-Z][a-z]?)(\d+(?:\.\d+)?)?/g)){
     const n=Number(m[2]??1);
