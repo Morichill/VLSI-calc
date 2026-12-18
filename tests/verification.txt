@@ -377,3 +377,67 @@ OXID2 steps 17
 137 DEPOS 160 1 0 different, worst 0
 138 SESTRT 160 1 0 different, worst 0
 139 OPTIM 0 0 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 48
+5 OXIDI 210 1 0 different, worst 0
+6 SESTRT 210 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 55
+5 OXIDI 210 1 0 different, worst 0
+6 SESTRT 210 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 74
+5 OXIDI 210 1 0 different, worst 0
+6 SESTRT 210 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 88
+5 OXIDI 215 1 0 different, worst 0
+6 SESTRT 215 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 52
+5 OXIDI 210 1 0 different, worst 0
+6 SESTRT 210 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 56
+5 OXIDI 210 1 0 different, worst 0
+6 SESTRT 210 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 78
+5 OXIDI 210 1 0 different, worst 0
+6 SESTRT 210 1 0 different, worst 0
+0 DOINIT 100 0 0 different, worst 0
+1 RESTTL 100 0 0 different, worst 0
+2 GRID 210 0 0 different, worst 0
+3 SUBSTR 210 1 0 different, worst 0
+4 FNI 210 1 0 different, worst 0
+OXID2 steps 96
+5 OXIDI 218 1 0 different, worst 0
+6 SESTRT 218 1 0 different, worst 0

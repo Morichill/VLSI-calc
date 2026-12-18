@@ -171,7 +171,7 @@ def check(example):
                 addresses.extend(range(0x670c4,0x670e4,4))
                 addresses.extend([0x6982c,0x69830,0x69a70,0x69a74,0x6a7b8,0x6a7bc,0x6d5dc,0x6d5e0,0x7de70,0x7de74,0x76db0,args[6]])
             if name=='OXIDI':
-                addresses.extend([0x69a78,0x69a7c])
+                addresses.extend([0x69a78,0x69a7c,0x6d630])
             if name=='INPPRI':
                 addresses.extend(range(0x670c4,0x67104,4))
                 addresses.extend(range(0x697ec,0x6982c,4))
@@ -213,6 +213,8 @@ if __name__=='__main__':
                'OXIDIZE TEMP=1000 TIME=10;OXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=25;'
                'DEPOSIT OXTHI=0.3;ETCH OXTHI=0.1')
     hot='GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15;IMPLANT HTII=TRUE ELEM=B ENERGY=150 DOSE=1e13;OXIDIZE MODE="High temperature implantation" TEMP=1000 TIME=30'
+    orientations=[f'GRID DXSI=.01 XMAX=2;SUBSTR ELEM=B CONC=1e15 ORNT={orientation};OXIDIZE MODE="{gas} oxidation" TEMP={temperature} TIME=10'
+                  for orientation in [100,111] for gas in ['Dry','Wet'] for temperature in [950,1050]]
     for example in sys.argv[1:] or ['7','8','9',process,
         'MACRO FILE=sub.mac;PRINT;PRINT ALL=TRUE;PRINT NONE=TRUE;PRINT B-ACT=TRUE SUM=TRUE',
         'GRID DXSI=.0025 XMAX=1;SUBSTR ELEM=P CONC=1e15;DEPOSIT OXTHI=.1;IMPLANT ELEM=B ENERGY=80 DOSE=2.5e15;PRINT ALL=TRUE',
@@ -221,7 +223,7 @@ if __name__=='__main__':
         'GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15;PLOT;OXIDIZE MODE="Dry oxidation" TEMP=1050 OXTHI=.02;PLOT;OXIDIZE MODE="Wet oxidation" TEMP=1000 TIME=5;PLOT',
         hot,'FAIL:'+hot.replace('HTII=TRUE ELEM=B','HTII=TRUE ELEM=P'),
         'GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15[S];PARAMS REFFIL=fit.ref;OPTIMIZE PROFILE=TRUE MXSTEP=2',
-        'GRID DXSI=.02 XMAX=3;SUBSTR ELEM=B CONC=1e15[S];DEPOSIT OXTHI=.05um[S];SENSITIV DO=TRUE;OPTIMIZE OXTHI=.08um']:
+        'GRID DXSI=.02 XMAX=3;SUBSTR ELEM=B CONC=1e15[S];DEPOSIT OXTHI=.05um[S];SENSITIV DO=TRUE;OPTIMIZE OXTHI=.08um',*orientations]:
         check(example)
     if len(sys.argv)==1:
         report()
