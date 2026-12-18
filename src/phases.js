@@ -1,6 +1,6 @@
 'use strict';
 Object.assign(strings,{
- phaseLab:'Фазовая диаграмма|Phase diagram|相图',phasePath:'Охлаждение|Cooling|冷却',phaseIdeal:'Идеальный|Ideal|理想',phaseRegular:'Регулярный|Regular|正规',
+ binaryPhaseLab:'Фазовая диаграмма|Phase diagram|相图',phasePath:'Охлаждение|Cooling|冷却',phaseIdeal:'Идеальный|Ideal|理想',phaseRegular:'Регулярный|Regular|正规',
  phaseHelp:'Бинарный раствор, x — доля B. Энергии в Дж/моль. Сетка Δx = 0,0025. Бирюзовый — солидус, синий — ликвидус, пурпурный — спинодаль твёрдой фазы, оранжевый — общая касательная. Путь охлаждения равновесный. TDB — две одноподрешёточные фазы, включая LIQUID, один интервал a+b*T, G и L₀…₂.|Binary solution, x is the B fraction. Energies in J/mol. Δx = 0.0025. Teal solidus, blue liquidus, purple solid spinodal, orange common tangent. Equilibrium cooling. TDB accepts two single-sublattice phases with LIQUID, one interval a+b*T, G and L₀…₂.|二元溶液，x 为 B 分数，能量 J/mol。Δx = 0.0025。青色固相线，蓝色液相线，紫色固相自旋分解线，橙色公切线。平衡冷却。TDB 支持含 LIQUID 的两个单亚晶格相，单区间 a+b*T、G 和 L₀…₂。',
  phaseBad:'Проверьте состав, интервал T или формат бинарной модели TDB.|Check x, temperature range or binary TDB syntax.|检查成分、温度范围或二元 TDB 格式。',
  phaseDemo:'Учебная система A–B|Example A–B system|教学体系 A–B'
@@ -94,7 +94,7 @@ function phasePlot(db,T,x,lower,upper){
   return {svg,rows,point:r.path};
 }
 function openPhaseLab(){
-  dialog(tr('phaseLab'),'<div id="phasePanel" class="scienceLab"><small>'+tr('phaseHelp')+'</small><div class="measureTools"><select id="phaseKind">'+opt('ideal',tr('phaseIdeal'))+opt('regular',tr('phaseRegular'))+opt('rk','Redlich–Kister')+opt('tdb','TDB')+'</select><label>TDB<input id="phaseFile" type="file" accept=".tdb"></label>'+
+  dialog(tr('binaryPhaseLab'),'<div id="phasePanel" class="scienceLab"><small>'+tr('phaseHelp')+'</small><div class="measureTools"><select id="phaseKind">'+opt('ideal',tr('phaseIdeal'))+opt('regular',tr('phaseRegular'))+opt('rk','Redlich–Kister')+opt('tdb','TDB')+'</select><label>TDB<input id="phaseFile" type="file" accept=".tdb"></label>'+
     [['T','T, K',500],['x','x',.4],['low','T min',350],['high','T max',1650],['0','L₀, J/mol',12000],['1','L₁, J/mol',0],['2','L₂, J/mol',0]].map(([id,k,v])=>matInput('phase'+id,k,v)).join('')+
     '<button id="phaseSave">'+tr('phasePath')+' · CSV ↓</button></div><div id="phaseView"></div></div>');
   let imported,rows;

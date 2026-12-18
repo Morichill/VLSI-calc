@@ -6,6 +6,12 @@ PARAMETER G(LIQUID,AL;0) 298.15 12000-12*T; 2000 N !
 PARAMETER G(LIQUID,CU;0) 298.15 18000-12*T; 2000 N !
 PARAMETER L(FCC_A1,AL,CU;0) 298.15 12000; 2000 N !"""
 with studio() as p:
+    for lang,caption in [('zh','相图'),('en','Phase diagram'),('ru','Фазовая диаграмма')]:
+        p.select_option('#lang',lang)
+        p.click('#chemLab')
+        assert p.inner_text('#phaseLab')==caption
+        assert p.evaluate("tr('iiiNoMatch')!==tr('noMatch') && tr('binaryPhaseLab')!==tr('phaseLab')")
+        p.click('#close')
     p.click('#chemLab')
     p.click('#phaseLab')
     p.wait_for_selector('#phaseView svg')

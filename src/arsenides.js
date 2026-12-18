@@ -4,7 +4,7 @@ Object.assign(strings,{
  directIII:'Прямая|Direct|直接',indirectIII:'Непрямая|Indirect|间接',bandType:'Щель|Gap|带隙',
  iiiHelp:'300 K. x — доля Al в AlGaAs и In в остальных сплавах. y — доля As. a интерполируется по Вегарду. Кривая состава не учитывает деформации. Для InAlAs задаётся учебный прогиб Γ. Для четверного сплава показана аппроксимация Γ.|300 K. x denotes Al in AlGaAs and In in the other alloys. y denotes As. Vegard lattice, unstrained bands. InAlAs uses illustrative Γ bowing. The quaternary reports a Γ fit.|300 K。x 在 AlGaAs 中表示 Al，其余合金中表示 In。y 表示 As。使用维加定律，忽略应变。InAlAs 的 Γ 弯曲为示例值，四元合金显示 Γ 拟合值。',
  sandwich:'Двойная гетероструктура|Double heterostructure|双异质结构',iiibarrier:'Барьер, нм|Barrier, nm|势垒，nm',iiiwell:'Яма, нм|Well, nm|势阱，nm',
- noMatch:'Нет решения в [0,1]|No solution in [0,1]|区间内无解'
+ iiiNoMatch:'Нет решения в [0,1]|No solution in [0,1]|区间内无解'
 });
 // Schema shared by material cards with bounded numeric and enumerated fields.
 function registerLab({code,formula,phase,rho,source,fields,calc,show,derive,help}){
@@ -106,7 +106,7 @@ for(const f of ['GaAs','AlAs','AlGaAs','InP','InAs','InGaAs','InAlAs','InGaAsP']
           '<svg viewBox="0 0 710 188" width="100%"><rect x="'+x+'" y="8" width="'+(y-x)+'" height="170" fill="#e1f3ff"/>'+line(59,m.dEc_eV,'#22579a')+line(144,m.dEv_eV,'#077771')+'<text x="30" y="56">Ec</text><text x="30" y="146">Ev</text><text x="355" text-anchor="middle" y="104">AlGaAs / GaAs / AlGaAs</text></svg><button id="iiiStack">'+tr('sandwich')+'</button>');
         $('iiiStack').onclick=()=>editFilms(m.films,true);
       }
-      panel.insertAdjacentHTML('beforeend','<button id="iiiMatch" '+(m.matchInP==null?'disabled':'')+'>'+tr('matchInP')+' · '+(m.matchInP==null?tr('noMatch'):fmt(m.matchInP,6))+'</button><button id="iiiCSV">CSV ↓</button>'+alloyChart(rows,[['a_A','a, Å','#136e79'],['Eg_eV','Eg, eV','#305aa4']],p.x));
+      panel.insertAdjacentHTML('beforeend','<button id="iiiMatch" '+(m.matchInP==null?'disabled':'')+'>'+tr('matchInP')+' · '+(m.matchInP==null?tr('iiiNoMatch'):fmt(m.matchInP,6))+'</button><button id="iiiCSV">CSV ↓</button>'+alloyChart(rows,[['a_A','a, Å','#136e79'],['Eg_eV','Eg, eV','#305aa4']],p.x));
       $('iiiMatch').onclick=()=>{$('mat_sub').value='InP';$('mat_x').value=m.matchInP;$('mat_x').dispatchEvent(new Event('input',{bubbles:true}))};
       $('iiiCSV').onclick=()=>matCurveCSV(f+'.csv',rows);
     }
