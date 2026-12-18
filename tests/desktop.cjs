@@ -71,6 +71,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetCSV'));
     assert.equal(await page.locator('#sheetResult svg').count(),3);
     await page.click('#close');
+    await page.click('#nano');
+    assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#yeeFilmLab');
+    assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#photoCellLab');
+    await page.selectOption('#photoCell_source','fdtd');
+    await page.click('#sheetRun');
+    assert(await page.isEnabled('#sheetJSON'));
+    assert.equal(await page.locator('#sheetResult svg').count(),3);
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));
