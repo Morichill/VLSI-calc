@@ -87,7 +87,7 @@ function matParams(obj,defaults,spec){
 function openMaterials(){
   const doc=docs[active],history=doc.materials||[];
   const labels=[tr('matKey'),tr('matFormula'),tr('matPhase'),'ρ₃₀₀, g/cm³','α, 10⁻⁶ K⁻¹','u(ρ), %','T min, K','T max, K','T, K',tr('matAuthor'),tr('matSlope')];
-  dialog(tr('materials'),'<div class="scienceLab" id="matPanel"><div class="measureTools"><label>'+tr('matTemplate')+'<select id="matList"><option disabled value="">—</option>'+[...matTemplates.keys()].map(v=>opt(v,v)).join('')+'</select></label><button id="matReset">'+tr('matStandard')+'</button><label>'+tr('matRevision')+'<select id="matHistory"></select></label><button id="matRestore">'+tr('matRestore')+'</button></div>'+
+  dialog(tr('materials'),'<div class="scienceLab" id="matPanel"><div class="measureTools"><label>'+tr('matTemplate')+'<select id="matList"><option disabled value="">—</option>'+[...matTemplates.keys()].map(v=>opt(v,v)).join('')+'</select></label><button id="interfaceLab">'+tr('interfaceLab')+'</button><button id="matReset">'+tr('matStandard')+'</button><label>'+tr('matRevision')+'<select id="matHistory"></select></label><button id="matRestore">'+tr('matRestore')+'</button></div>'+
     '<small>'+tr('matHint')+'</small><div id="matForm"></div><div id="matPreview" aria-live="polite"></div><div id="matResult"></div><div class="measureTools"><button id="matCommit" class="primary">'+tr('matCommit')+'</button><button id="matJson">JSON ↓</button><span id="matStatus"></span></div></div>');
   let selected=null;
   function list(){
@@ -123,6 +123,7 @@ function openMaterials(){
       $('matCommit').disabled=history.length>=200;$('matJson').disabled=!selected;
     }catch(e){$('matPreview').textContent=tr(e.message==='matRange'?'matRange':'matInvalid')}
   }
+  $('interfaceLab').onclick=openPairs;
   $('matReset').onclick=$('matList').onchange=()=>loadCard(matTemplates.get($('matList').value));
   $('matRestore').onclick=()=>loadCard(history[+$('matHistory').value-1]);
   $('matForm').oninput=()=>{selected=null;$('matParams').hidden=$('mat_code').value!==$('matList').value;update()};

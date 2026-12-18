@@ -32,7 +32,7 @@ function captureTab(){
 }
 function projectState(){
   captureTab();
-  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials}))};
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs}))};
 }
 function scheduleDraft(){
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
@@ -88,7 +88,8 @@ function hydrate(raw){
   if(p?.format!=='VLSI-Studio'||p.version!==1||typeof p.name!=='string'||!Array.isArray(p.routes)||!Number.isInteger(p.active)||!p.routes[p.active])throw Error();
   const routes=p.routes.map(d=>{
     if(!d.name||typeof d.name!=='string'||typeof d.source!=='string')throw Error();
-    return {...cleanHistory(d),materials:readMaterials(d.materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
+    const materials=readMaterials(d.materials);
+    return {...cleanHistory(d),materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
       branch:typeof d.branch==='string'?d.branch:undefined};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
