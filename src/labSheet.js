@@ -1,0 +1,70 @@
+'use strict';
+// Localized sheet shared by the chemistry and implantation exercises.
+const labText=s=>s.split('|')[lang]??s;
+const labColors=['#00796f','#1858a5','#c2471b','#934596','#84631b','#345469'];
+function labCheck(ok,why){
+  if(!ok)throw new RangeError(why||'Проверьте поля и допустимые интервалы.|Check inputs and bounds.|请检查输入及范围。');
+}
+function labPlot(rows,x,lines,xlabel,ylabel,mark){
+  const xs=rows.map(v=>v[x]),ys=lines.flatMap(([k])=>rows.map(v=>v[k])).filter(Number.isFinite);
+  const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  labCheck(Number.isFinite(a+b+c+d)&&b>a);
+  const X=u=>86+660*(u-a)/(b-a),Y=u=>206-163*(u-c)/(d-c||1);
+  let svg='<svg viewBox="0 0 808 256" width="100%" style="max-height:310px;font-size:13px;fill:#28445d">';
+  const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(t)+'</text>';
+  for(let i=0;i<=4;i++){
+    const u=a+(b-a)*i/4,v=c+(d-c)*i/4;
+    svg+='<path d="M'+X(u)+' 43V206M86 '+Y(v)+'H746" stroke="#d8e3ec"/>'+txt(X(u),225,fmt(u,4));
+    if(d!==c||!i)svg+=txt(78,Y(v)+4,fmt(v,4),'end');
+  }
+  svg+=txt(413,249,xlabel)+txt(10,18,ylabel,'start');
+  if(mark>=a&&mark<=b)svg+='<path d="M'+X(mark)+' 38V206" stroke="#bd590b" stroke-dasharray="5 3"/>';
+  lines.forEach(([k,label],j)=>{
+    const color=labColors[j%labColors.length],left=170+j*580/lines.length;
+    svg+='<path d="M'+left+' 15h20" stroke="'+color+'" stroke-width="3"/>'+txt(left+24,19,label,'start')+
+      '<polyline stroke="'+color+'" stroke-width="2" fill="none" points="'+rows.filter(v=>Number.isFinite(v[k])).map(r=>X(r[x]).toFixed(2)+','+Y(r[k]).toFixed(2)).join(' ')+'"/>';
+  });
+  return svg+'</svg>';
+}
+function labSheet({name,title,hint,fields,run,view}){
+  const id=k=>name+'_'+k;
+  const inputs=fields.map(([k,label,v,min,max])=>{
+    const t=esc(labText(label)),tag=' id="'+id(k)+'"';
+    if(Array.isArray(v))return '<label>'+t+'<select'+tag+'>'+v.map(([key,s])=>opt(key,labText(s))).join('')+'</select></label>';
+    if(typeof v==='string')return '<label class="labWide">'+t+'<textarea '+tag+' rows="3" maxlength="48000" spellcheck="false">'+esc(v)+'</textarea></label>';
+    return '<label>'+t+'<input type="number" step="any" required '+tag+' min="'+min+'" max="'+max+'" value="'+v+'"></label>';
+  });
+  dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
+    '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
+  let result;
+  const invalidate=()=>{$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
+  function calculate(){
+    invalidate();
+    try{
+      const p={};
+      for(const [k,label,v,min,max] of fields){
+        const e=$(id(k));
+        if(typeof v==='number'){
+          const n=e.valueAsNumber;
+          labCheck(n>=min&&n<=max,labText(label)+' ∈ ['+min+', '+max+']');p[k]=n;
+        }else p[k]=e.value.trim();
+      }
+      result={input:p,...run(p)};
+      JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
+      $('sheetResult').innerHTML=view(result);
+      $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
+    }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
+  }
+  $('sheetRoot').oninput=invalidate;
+  $('sheetRun').onclick=calculate;
+  $('sheetJSON').onclick=()=>download(name+'.json',JSON.stringify(result,null,2),'application/json');
+  $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
+  calculate();
+}
+function labMenu(target,items){
+  const menu=document.createElement('div');menu.className='measureTools';
+  for(const [id,build] of Object.entries(items)){
+    const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
+  }
+  target.prepend(menu);
+}

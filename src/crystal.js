@@ -165,6 +165,7 @@ function openCrystal(){
     $('cellVectors').value=vectors.map(v=>v.join(' ')).join('\n');
     $('cellBasis').value=basis.map(v=>v.join(' ')).join('\n');render();
   }
+  labMenu($('crystalPanel'),{oxideLab:oxideSheet});
   $('defectLab').onclick=openDefectLab;
   $('phaseLab').onclick=openPhaseLab;
   $('thermoLab').onclick=openThermo;

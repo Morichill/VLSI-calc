@@ -338,6 +338,17 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 #matResult{overflow:auto;max-height:40vh}
 #matPanel small{overflow-wrap:anywhere}
 @media(max-width:720px){.matFields{grid-template-columns:1fr}}
+
+.labGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:9px 20px;margin:14px 0}
+.labGrid label{display:flex;align-items:center;justify-content:space-between;color:#28445d}
+.labGrid input,.labGrid select{min-width:0;width:110px}
+.labGrid select{width:auto;max-width:100%}
+.labGrid .labWide{grid-column:1/-1}
+.labWide textarea{width:100%;resize:vertical;white-space:pre;font:13px monospace}
+#sheetError{color:#ab311e}
+#sheetResult{margin-top:12px;overflow:auto}
+#sheetResult svg{min-width:520px;display:block}
+#sheetRun{background:#175992;color:white}
 </style>
 </head>
 <body>
@@ -39724,6 +39735,7 @@ function openCrystal(){
     $('cellVectors').value=vectors.map(v=>v.join(' ')).join('\n');
     $('cellBasis').value=basis.map(v=>v.join(' ')).join('\n');render();
   }
+  labMenu($('crystalPanel'),{oxideLab:oxideSheet});
   $('defectLab').onclick=openDefectLab;
   $('phaseLab').onclick=openPhaseLab;
   $('thermoLab').onclick=openThermo;
@@ -40206,6 +40218,110 @@ function openDefectLab(){
   $('ptSave').onclick=()=>download('defects.json',JSON.stringify(data,null,2),'application/json');
   $('ptPanel').oninput=render;render();
 }
+
+'use strict';
+// Localized sheet shared by the chemistry and implantation exercises.
+const labText=s=>s.split('|')[lang]??s;
+const labColors=['#00796f','#1858a5','#c2471b','#934596','#84631b','#345469'];
+function labCheck(ok,why){
+  if(!ok)throw new RangeError(why||'Проверьте поля и допустимые интервалы.|Check inputs and bounds.|请检查输入及范围。');
+}
+function labPlot(rows,x,lines,xlabel,ylabel,mark){
+  const xs=rows.map(v=>v[x]),ys=lines.flatMap(([k])=>rows.map(v=>v[k])).filter(Number.isFinite);
+  const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+  labCheck(Number.isFinite(a+b+c+d)&&b>a);
+  const X=u=>86+660*(u-a)/(b-a),Y=u=>206-163*(u-c)/(d-c||1);
+  let svg='<svg viewBox="0 0 808 256" width="100%" style="max-height:310px;font-size:13px;fill:#28445d">';
+  const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(t)+'</text>';
+  for(let i=0;i<=4;i++){
+    const u=a+(b-a)*i/4,v=c+(d-c)*i/4;
+    svg+='<path d="M'+X(u)+' 43V206M86 '+Y(v)+'H746" stroke="#d8e3ec"/>'+txt(X(u),225,fmt(u,4));
+    if(d!==c||!i)svg+=txt(78,Y(v)+4,fmt(v,4),'end');
+  }
+  svg+=txt(413,249,xlabel)+txt(10,18,ylabel,'start');
+  if(mark>=a&&mark<=b)svg+='<path d="M'+X(mark)+' 38V206" stroke="#bd590b" stroke-dasharray="5 3"/>';
+  lines.forEach(([k,label],j)=>{
+    const color=labColors[j%labColors.length],left=170+j*580/lines.length;
+    svg+='<path d="M'+left+' 15h20" stroke="'+color+'" stroke-width="3"/>'+txt(left+24,19,label,'start')+
+      '<polyline stroke="'+color+'" stroke-width="2" fill="none" points="'+rows.filter(v=>Number.isFinite(v[k])).map(r=>X(r[x]).toFixed(2)+','+Y(r[k]).toFixed(2)).join(' ')+'"/>';
+  });
+  return svg+'</svg>';
+}
+function labSheet({name,title,hint,fields,run,view}){
+  const id=k=>name+'_'+k;
+  const inputs=fields.map(([k,label,v,min,max])=>{
+    const t=esc(labText(label)),tag=' id="'+id(k)+'"';
+    if(Array.isArray(v))return '<label>'+t+'<select'+tag+'>'+v.map(([key,s])=>opt(key,labText(s))).join('')+'</select></label>';
+    if(typeof v==='string')return '<label class="labWide">'+t+'<textarea '+tag+' rows="3" maxlength="48000" spellcheck="false">'+esc(v)+'</textarea></label>';
+    return '<label>'+t+'<input type="number" step="any" required '+tag+' min="'+min+'" max="'+max+'" value="'+v+'"></label>';
+  });
+  dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
+    '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
+  let result;
+  const invalidate=()=>{$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
+  function calculate(){
+    invalidate();
+    try{
+      const p={};
+      for(const [k,label,v,min,max] of fields){
+        const e=$(id(k));
+        if(typeof v==='number'){
+          const n=e.valueAsNumber;
+          labCheck(n>=min&&n<=max,labText(label)+' ∈ ['+min+', '+max+']');p[k]=n;
+        }else p[k]=e.value.trim();
+      }
+      result={input:p,...run(p)};
+      JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
+      $('sheetResult').innerHTML=view(result);
+      $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
+    }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
+  }
+  $('sheetRoot').oninput=invalidate;
+  $('sheetRun').onclick=calculate;
+  $('sheetJSON').onclick=()=>download(name+'.json',JSON.stringify(result,null,2),'application/json');
+  $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
+  calculate();
+}
+function labMenu(target,items){
+  const menu=document.createElement('div');menu.className='measureTools';
+  for(const [id,build] of Object.entries(items)){
+    const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
+  }
+  target.prepend(menu);
+}
+
+'use strict';
+const oxideSheet={
+ name:'oxide',title:'Оксиды|Oxides|氧化物',
+ hint:'Модель M₁₋ₐDₐO₂₋δ. Электроны и дырки локализованы на M³⁺ и M⁵⁺. Энергии ΔG задаются для выбранной T. Оранжевая линия отмечает выбранное давление относительно 1 бар. Наклоны даны в этой точке.|Model M₁₋ₐDₐO₂₋δ. Electrons and holes localized on M³⁺ and M⁵⁺. Enter ΔG at the chosen T. Orange marks pressure relative to 1 bar. Slopes are local.|模型 M₁₋ₐDₐO₂₋δ。电子和空穴局域在 M³⁺、M⁵⁺，输入选定温度的 ΔG。橙线表示相对 1 bar 的压力，给出局部斜率。',
+ fields:[['T','T, K',1000,200,3000],['A','a (D)',.001,0,.5],['z','z (D)',[['3','D³⁺'],['2','D²⁺'],['5','D⁵⁺'],['4','D⁴⁺']]],
+ ['G','ΔGᵣ, eV',2.8,-5,10],['I','ΔGᵢ, eV',1.2,.01,8],['P','lg pO₂',-8,-40,10],['N','N, cm⁻³',2e22,1e10,1e24],
+ ['mv','μᵥ, cm²/Vs',1e-5,0,1e5],['mn','μₙ, cm²/Vs',.1,0,1e5],['mp','μₚ, cm²/Vs',.05,0,1e5]],
+ run({T,A,z,G,I,P,N,mv,mn,mp}){
+   const kT=8.617333262e-5*T,Kr=Math.exp(-G/kT),Ki=Math.exp(-I/kT),dop=(+z-4)*A;
+   // x=n/M4, y=p/M4. The charge residual is strictly decreasing in ln x.
+   function at(lgP){
+     let l=-650,h=650;
+     for(let i=0;i<120;i++){
+       const u=(l+h)/2,x=Math.exp(u),y=Math.exp(-I/kT-u),M4=(1-A)/(1+x+y);
+       const delta=2/(1+Math.exp(G/kT+2*u+lgP*Math.LN10/2));
+       const n=M4*x,p=M4*y,charge=2*delta+p+dop-n;
+       if(i===119)return {lgP,muO_eV:kT*lgP*Math.LN10/2,delta,n,p,M4,charge,
+         meanM:(3*n+4*M4+5*p)/(1-A),ionic:1.602176634e-19*N*2*delta*mv,electronic:1.602176634e-19*N*(n*mn+p*mp),
+         dominant:['δ','M³⁺','M⁵⁺'][[delta,n,p].indexOf(Math.max(delta,n,p))],lgV:Math.log10(delta),lgN:Math.log10(n),lgH:Math.log10(p)};
+       if(charge>0)l=u;else h=u;
+     }
+   }
+   const rows=Array.from({length:251},(_,j)=>at(-40+j/5)),point=at(P),slope={};
+   for(const k of ['lgV','lgN','lgH'])slope[k]=(at(P+.001)[k]-at(P-.001)[k])/.002;
+   return {rows,point,Kr,Ki,slope,dop,compensation:{vacancies:2*point.delta,carriers:point.p-point.n}};
+ },
+ view({rows,point:q,slope:s,dop}){
+   return matTable({'ΔμO, eV':q.muO_eV,'δ':q.delta,'M³⁺':q.n,'M⁴⁺':q.M4,'M⁵⁺':q.p,'⟨z⟩M':q.meanM,'D·Δz':dop,'2δ':2*q.delta,'p−n':q.p-q.n,'Σq':q.charge,'max':q.dominant})+
+     labPlot(rows,'lgP',[['lgV','Vₒ••'],['lgN','M³⁺'],['lgH','M⁵⁺']],'lg(pO₂ / bar)','lg c',q.lgP)+
+     matTable({'d lg δ / d lg pO₂':s.lgV,'M³⁺ ↗':s.lgN,'M⁵⁺ ↗':s.lgH,'σᵢ, S/cm':q.ionic,'σₑ, S/cm':q.electronic});
+ }
+};
 
 'use strict';
 Object.assign(strings,{

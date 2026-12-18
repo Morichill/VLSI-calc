@@ -193,3 +193,14 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 #matResult{overflow:auto;max-height:40vh}
 #matPanel small{overflow-wrap:anywhere}
 @media(max-width:720px){.matFields{grid-template-columns:1fr}}
+
+.labGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:9px 20px;margin:14px 0}
+.labGrid label{display:flex;align-items:center;justify-content:space-between;color:#28445d}
+.labGrid input,.labGrid select{min-width:0;width:110px}
+.labGrid select{width:auto;max-width:100%}
+.labGrid .labWide{grid-column:1/-1}
+.labWide textarea{width:100%;resize:vertical;white-space:pre;font:13px monospace}
+#sheetError{color:#ab311e}
+#sheetResult{margin-top:12px;overflow:auto}
+#sheetResult svg{min-width:520px;display:block}
+#sheetRun{background:#175992;color:white}
