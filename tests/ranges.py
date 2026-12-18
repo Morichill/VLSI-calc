@@ -10,5 +10,10 @@ with experiment('ranges') as calc:
     assert math.isclose(r['comparison']['Rp'],.2) and math.isclose(r['comparison']['lateral'],.05)
     calc(bad=True,E=95)
     calc(bad=True,ion='As',E=1100,data='')
-    assert len(calc(ion='BF2',E=80)['rows'])==28
+    bf=calc(ion='BF2',E=80)
+    assert len(bf['rows'])==28 and bf['baseDose']<a['baseDose']
+    assert math.isclose(bf['ratio'],100/1.2,rel_tol=1e-6)
+    assert calc(E=999.999)['baseDose']==bf['baseDose']
+    assert calc(E=1000)['ratio']==5
+    assert calc(E=1001,dose=1e12)['baseDose'] is None
 print('ranges 511–520 passed')
