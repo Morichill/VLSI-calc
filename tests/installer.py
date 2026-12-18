@@ -1,5 +1,5 @@
 """Exercise a clean per-user x64 installation on Windows. Skip existing installations."""
-import json, os, subprocess, tempfile, winreg
+import hashlib, json, os, subprocess, tempfile, winreg
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
@@ -12,17 +12,29 @@ def location():
 if location() is not None:raise SystemExit('Existing VLSI Studio installation. Use a clean Windows test profile.')
 version=json.loads((root/'desktop/package.json').read_text())['version']
 setup=root/'dist'/f'VLSI-Studio-{version}-Setup-x64.exe'
+first=setup
+first_version=version
+if os.environ.get('VLSI_TEST_UPGRADE_030')=='1':
+    first_version='0.3.0'
+    first=root/'dist'/f'VLSI-Studio-{first_version}-Setup-x64.exe'
+    with first.open('rb') as f:
+        assert hashlib.file_digest(f,'sha256').hexdigest()=='0f8c32c7ed1920d7027109bb82f7758de2de60a3674cc0022cb1e606e3a1615b'
+def installed_version():
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER,key) as k:
+        return winreg.QueryValueEx(k,'DisplayVersion')[0]
 def run(exe,args):
     # NSIS expects /D and _?= unquoted and last, including when the directory contains spaces.
     subprocess.run(f'"{exe}" /S {args}',check=True,timeout=150,creationflags=subprocess.CREATE_NO_WINDOW)
 with tempfile.TemporaryDirectory(dir=root/'.analysis') as tmp:
     folder=Path(tmp)/'Тест VLSI'
-    run(setup,'/D='+str(folder))
+    run(first,'/D='+str(folder))
     assert location()==folder,location()
     try:
+        assert installed_version()==first_version
         marker=folder/'leave-this.vlsi'
         marker.write_bytes(b'user')
         run(setup,'/D='+str(folder))
+        assert installed_version()==version and location()==folder
         assert marker.read_bytes()==b'user'
         exe=folder/'VLSIStudio.exe'
         assert (folder/'resources/app/ICECREM.html').read_bytes()==(root/'ICECREM.html').read_bytes()
@@ -30,4 +42,4 @@ with tempfile.TemporaryDirectory(dir=root/'.analysis') as tmp:
     finally:
         run(folder/'Uninstall.exe','_?='+str(folder))
     assert location() is None and marker.read_bytes()==b'user' and not (folder/'VLSIStudio.exe').exists()
-print('Installation, in-place update and uninstall passed')
+print('Installation, in-place update and uninstall passed',first_version,'->',version)

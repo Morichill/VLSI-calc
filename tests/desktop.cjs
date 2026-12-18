@@ -19,6 +19,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#matCommit');
     assert(Math.abs(await page.evaluate(()=>docs[active].materials[0].result.model.bound_C_m2)-.013)<1e-8);
     await page.click('#close');
+    await page.click('#chemLab');
+    await page.click('#thermoLab');
+    assert(await page.isEnabled('#thSave'));
+    assert((await page.innerText('#thResult')).includes('75448'));
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));

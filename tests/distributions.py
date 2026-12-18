@@ -1,17 +1,33 @@
 """Read the actual release artifacts back and check architecture and contents."""
-import hashlib, io, json, struct, tarfile
+import hashlib, io, json, shutil, struct, subprocess, tarfile, tempfile
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 version=json.loads((root/'desktop/package.json').read_text())['version']
 checks={f:sha for sha,f in (line.split() for line in (dist/'SHA256SUMS.txt').read_text().splitlines())}
-assert len(checks)==4
+assert set(checks)=={f'VLSI-Studio-{version}-Setup-{arch}.exe' for arch in ('x64','arm64')} | {
+    f'vlsi-studio_{version}_{arch}.deb' for arch in ('amd64','arm64')}
+seven=shutil.which('7z') or r'C:\Program Files\7-Zip\7z.exe'
+resources=('ICECREM.html','package.json','main.cjs','preload.cjs')
 for f,sha in checks.items():
     with (dist/f).open('rb') as fp:assert hashlib.file_digest(fp,'sha256').hexdigest()==sha
 for cpu in ('x64','arm64'):
     with (dist/f'VLSI-Studio-{version}-Setup-{cpu}.exe').open('rb') as fp:
         assert fp.read(2)==b'MZ' and fp.seek(0,2)>80000000
+    with tempfile.TemporaryDirectory() as temp:
+        files=['resources/app/'+name for name in resources]
+        subprocess.run([seven,'x',dist/f'VLSI-Studio-{version}-Setup-{cpu}.exe','-o'+temp,
+                        'VLSIStudio.exe',*files,'-y'],stdout=subprocess.DEVNULL,check=True)
+        folder=Path(temp)
+        for name in resources:
+            source=root/name if name=='ICECREM.html' else root/'desktop'/name
+            assert (folder/'resources/app'/name).read_bytes()==source.read_bytes()
+        with (folder/'VLSIStudio.exe').open('rb') as ex:
+            ex.seek(60)
+            ex.seek(struct.unpack('<I',ex.read(4))[0])
+            assert ex.read(4)==b'PE\0\0'
+            assert struct.unpack('<H',ex.read(2))[0]=={'x64':0x8664,'arm64':0xaa64}[cpu]
 for arch,machine in [('amd64',62),('arm64',183)]:
     with (dist/f'vlsi-studio_{version}_{arch}.deb').open('rb') as f:
         assert f.read(8)==b'!<arch>\n'
@@ -26,7 +42,8 @@ for arch,machine in [('amd64',62),('arm64',183)]:
                 continue
             with tarfile.open(fileobj=io.BytesIO(payload),mode='r:gz') as tar:
                 if key=='control.tar.gz':
-                    assert f'Architecture: {arch}' in tar.extractfile('./control').read().decode()
+                    control=tar.extractfile('./control').read().decode().splitlines()
+                    assert f'Architecture: {arch}' in control and f'Version: {version}' in control
                     continue
                 base='./opt/vlsi-studio/'
                 app=base+'resources/app/'
@@ -38,9 +55,9 @@ for arch,machine in [('amd64',62),('arm64',183)]:
                 assert tar.getmember(base+'vlsi-studio').mode==0o755
                 hdr=tar.extractfile(base+'vlsi-studio').read(20)
                 assert hdr[:4]==b'\x7fELF' and struct.unpack_from('<H',hdr,18)[0]==machine
-                for name in ('ICECREM.html','package.json','main.cjs','preload.cjs'):
+                for name in resources:
                     source=root/name if name=='ICECREM.html' else root/'desktop'/name
                     assert tar.extractfile(app+name).read()==source.read_bytes()
                 assert b'/opt/vlsi-studio/vlsi-studio %f' in tar.extractfile('./usr/share/applications/vlsi-studio.desktop').read()
         assert not f.read(1)
-print('Checksums, Debian metadata, ELF machines, sandbox mode and payloads passed')
+print('Checksums, Windows PE machines and resources, Debian metadata, ELF machines, sandbox mode and payloads passed')
