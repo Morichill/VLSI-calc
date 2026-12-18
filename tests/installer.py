@@ -14,16 +14,18 @@ version=json.loads((root/'desktop/package.json').read_text())['version']
 setup=root/'dist'/f'VLSI-Studio-{version}-Setup-x64.exe'
 first=setup
 first_version=version
-if os.environ.get('VLSI_TEST_UPGRADE_040')=='1':
-    first_version='0.4.0'
-    first=root/'dist'/f'VLSI-Studio-{first_version}-Setup-x64.exe'
-    with first.open('rb') as f:
-        assert hashlib.file_digest(f,'sha256').hexdigest()=='7122d5cec226ff852960eb548e5a5c118599c62f9b992692c46157d13b20e792'
-elif os.environ.get('VLSI_TEST_UPGRADE_030')=='1':
-    first_version='0.3.0'
-    first=root/'dist'/f'VLSI-Studio-{first_version}-Setup-x64.exe'
-    with first.open('rb') as f:
-        assert hashlib.file_digest(f,'sha256').hexdigest()=='0f8c32c7ed1920d7027109bb82f7758de2de60a3674cc0022cb1e606e3a1615b'
+previous={
+    '0.5.0':'3dbdd2c376d978cc8000b3e047458be9b8fb86de57d371a6c9a4fd628c67d113',
+    '0.4.0':'7122d5cec226ff852960eb548e5a5c118599c62f9b992692c46157d13b20e792',
+    '0.3.0':'0f8c32c7ed1920d7027109bb82f7758de2de60a3674cc0022cb1e606e3a1615b',
+}
+for old,digest in previous.items():
+    if os.environ.get('VLSI_TEST_UPGRADE_'+old.replace('.',''))=='1':
+        first_version=old
+        first=root/'dist'/f'VLSI-Studio-{old}-Setup-x64.exe'
+        with first.open('rb') as f:
+            assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+        break
 def installed_version():
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER,key) as k:
         return winreg.QueryValueEx(k,'DisplayVersion')[0]

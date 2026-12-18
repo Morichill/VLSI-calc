@@ -31,6 +31,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#pulsesLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
+    await page.click('#transport');
+    await page.click('#dealLab');
+    assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#regrowLab');
+    assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));
