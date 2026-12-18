@@ -19,6 +19,7 @@ with TemporaryDirectory() as folder:
     for name in names:
         generated = (dest / name).read_bytes()
         assert (generated if name == 'ICECREM.html' else generated.replace(b'\r\n', b'\n')) == before[name], name
+    run(['node','tools/si_tables.js','--check'],cwd=dest,check=True)
     for name in ['tests/engine.js', 'tests/advanced.js']:
         run(['node', name], cwd=dest, check=True)
 print('Clean build from HEAD passed')

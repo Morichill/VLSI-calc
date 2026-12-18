@@ -19,8 +19,8 @@ function validFilms(rows){
   for(let i=1;i<list.length;i++)if(Math.abs(list[i].a-list[i-1].b)<1e-8)list[i].topSigma=list[i-1].sigma;
   return list;
 }
-function editFilms(seed){
-  let films=validFilms(docs[active].films??seed),index=0,lock=null;
+function editFilms(seed,useSeed=false){
+  let films=validFilms(useSeed?seed:(docs[active].films??seed)),index=0,lock=null;
   const span=list=>list.length?list.at(-1).b-list[0].a:0;
   const entry=(id,label,value)=>'<label>'+label+'<input id="'+id+'" type="number" step="any" value="'+value+'"></label>';
   const action=k=>'<button id="'+k+'">'+tr(k)+'</button>';
