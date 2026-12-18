@@ -15296,8 +15296,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": null,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1142,
@@ -15309,8 +15309,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1141,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1143,
@@ -15322,8 +15322,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1142,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1144,
@@ -15335,8 +15335,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1143,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1145,
@@ -15348,8 +15348,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1144,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1146,
@@ -15361,8 +15361,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1145,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1147,
@@ -15374,8 +15374,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1146,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1148,
@@ -15387,8 +15387,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1147,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1149,
@@ -15400,8 +15400,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1148,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1150,
@@ -15413,8 +15413,8 @@
    "t": "Планарный МОП-транзистор",
    "ok": "Снять семейства Id–Vg при двух Vd и оценить DIBL",
    "before": 1149,
-   "evidence": "",
-   "status": "no"
+   "evidence": "tests/planarIV.py · Длина и ширина по двум контурам, nMOS и pMOS, подложка, порог по току, SS и DIBL.",
+   "status": "yes"
   },
   {
    "id": 1151,
