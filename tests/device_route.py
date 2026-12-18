@@ -28,6 +28,9 @@ with studio() as p:
     hall=read('hallBar')
     assert [d['symbol'] for d in hall['doses']]==['P','B','As']
     pn=read('pnCurve')
+    assert .26<pn['legacy']<.27 and len(pn['trace'])==4
+    last=pn['trace'][-1]
+    assert last['hi']-last['lo']<=last['tolerance']
     bjt=read('verticalBjt')
     assert bjt['kind']=='npn'
     assert .24<pn['xj']<.3 and math.isclose(bjt['WE'],pn['xj'])

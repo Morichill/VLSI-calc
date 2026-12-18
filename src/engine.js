@@ -341,13 +341,16 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     const start=0x670c4/4, backup=I.slice(start,0x90010/4);
     try{
       ip(0x670c4,1);ip(0x670c8,0);ip(0x670cc,1);ip(0x75414,1);ip(0x90100,0);
-      const doses=[];
+      const doses=[],junctionTrace=[];
+      io.junctionStep=(node,no,dx,lo,hi,fraction,tolerance)=>{
+        junctionTrace.push({node,no,dx,lo,hi,fraction,tolerance});
+      };
       io.dose=(slot,total,oxide,active)=>doses.push({slot,symbol:curves[slot-1].symbol,total,oxide,active});
-      try{invoke('SESTRT',[])}finally{io.dose=null}
+      try{invoke('SESTRT',[])}finally{io.dose=null;io.junctionStep=null}
       const j=ip(0x75418),s=ip(0x7546c);
       const values=Array.from(F.slice(0x75610/4,0x75610/4+28+j+s));
       const flags=ip(0x90100);
-      const e={flags,values,doses,junctions:values.slice(28,28+j),sheet:values.slice(28+j),vth:values.slice(25,28),
+      const e={flags,values,doses,junctionTrace,junctions:values.slice(28,28+j),sheet:values.slice(28+j),vth:values.slice(25,28),
         models:[ip(0x6d620),ip(0x6d624)],nss:fp(0x6db78)};
       if(flags&1)e.vth.fill(null);
       if(flags&2){e.sheet=[];return e}

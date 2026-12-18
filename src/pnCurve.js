@@ -32,13 +32,18 @@ deviceLab({name:'pnCurve',title:'p–n-диод|p–n diode|p–n 二极管',
  fields:[['source',dvRoute[1],[...dvRoute[2],['text','Таблица|Table|表格']]],['index','№',1,1,100],phTemp,['Na','Na, cm⁻³',1e17,1e14,1e20],['Nd','Nd, cm⁻³',1e16,1e14,1e20],['gradient','a, cm⁻⁴',1e21,1e15,1e27],['area','S, µm²',1000,1,1e8],['V','VR, V',5,.01,100],['Is','Is, A',1e-13,1e-30,1],['n','n',1.3,.5,5],['profile','x (µm), N (cm⁻³)','0 -1e17\n0.25 -1e16\n0.45 1e16\n1 1e16'],['data','V, I','']],file:'data',
  run({source,index,T,Na,Nd,gradient,area,V,Is,n,profile,data}){
   const stage=source==='route'?dvProfile():null;
-  let xj=null;
+  let xj=null,legacy=null,trace=[];
   if(source!=='manual'){
    const points=stage?.rows??labNumericLines(profile,2).map(([x,N])=>({x,N}));
    labCheck(points.length<=1000&&points.every((p,i)=>!i||p.x>points[i-1].x));
-   const junction=dvJunctions(points)[index-1];
+   const junctions=dvJunctions(points),junction=junctions[index-1];
    labCheck(junction,'Нет такой смены типа. Проверьте номер перехода и профиль.|No such polarity change. Check index and profile.|无此导电类型变化，请检查编号和剖面。');
    ({Na,Nd,gradient,x:xj}=junction);
+   if(stage&&stage.junctions.length===junctions.length){
+    legacy=stage.junctions[index-1];
+    const nodes=[...new Set((stage.trace||[]).map(q=>q.node))];
+    trace=(stage.trace||[]).filter(q=>q.node===nodes[index-1]);
+   }
   }
   const vt=trKB*T,eps=phEps*11.7,A=area*1e-8,Ne=Na*Nd/(Na+Nd),Vbi=vt*Math.log(Na*Nd/phSi(T).ni**2);
   labCheck(Vbi>0);
@@ -55,9 +60,9 @@ deviceLab({name:'pnCurve',title:'p–n-диод|p–n diode|p–n 二极管',
   const samples=data?labNumericLines(data,2):iv.slice(1).map(q=>[q.v,q.I]);
   const fit=dvShockleyFit(samples,vt);
   const compare=samples.map(([v,I])=>({v,logI:phLog(I),fit:phLog(fit.Is*Math.expm1(v/(fit.n*vt)))})).sort((a,b)=>a.v-b.v);
-  return {rows,iv,fit,compare,Na,Nd,gradient,xj,Ne,Vbi,stage:stage?.stage??null};
+  return {rows,iv,fit,compare,Na,Nd,gradient,xj,legacy,trace,Ne,Vbi,stage:stage?.stage??null};
  },
- view(r){const a=r.rows.at(-1);return labMetrics({'№':r.stage,'xj, µm':r.xj,Na:r.Na,Nd:r.Nd,'Vbi, V':r.Vbi,'Wp, µm':a.Wp,'Wn, µm':a.Wn,'Emax, V/cm':a.E,'Ncv, cm⁻³':a.NA,n:r.fit.n,'Is, A':r.fit.Is,'RMS ln I':r.fit.rms})+
+ view(r){const a=r.rows.at(-1);return labMetrics({'№':r.stage,'xj, µm':r.xj,...(r.legacy==null?{}:{'RESDEP, µm':r.legacy,'Δx, nm':1000*(r.xj-r.legacy),'N iter':r.trace.length}),Na:r.Na,Nd:r.Nd,'Vbi, V':r.Vbi,'Wp, µm':a.Wp,'Wn, µm':a.Wn,'Emax, V/cm':a.E,'Ncv, cm⁻³':a.NA,n:r.fit.n,'Is, A':r.fit.Is,'RMS ln I':r.fit.rms})+
  depCurve(r.rows,'VR',['A','G'],'VR, V','C, F')+depCurve(r.rows,'VR',['invA','invG'],'VR, V','1/C²')+depCurve(r.rows,'VR',['NA','NG'],'VR, V','N, cm⁻³')+
  depCurve(r.iv,'v',['ideal','I'],'V','A')+depCurve(r.compare,'v',['logI','fit'],'V','lg I')}
 });

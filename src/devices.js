@@ -11,7 +11,7 @@ function dvProfile(){
  labCheck(r?.electric&&!(r.electric.flags&2)&&r.electric.sigma?.length>1,dvMissing);
  const rows=r.x.slice(r.no).map((x,i)=>({x:x-r.ox,N:-trSum(r.curves.map(c=>c.sign*c.active[r.no+i])),
     sigma:r.electric.sigma[i],n:r.electric.electrons[i],p:r.electric.holes[i],muN:r.electric.muN[i],muP:r.electric.muP[i]}));
- return {stage:r.i+1,rows,dx:r.dx,ox:r.ox,vth:r.electric.vth,sheet:r.electric.sheet,doses:r.electric.doses};
+ return {stage:r.i+1,rows,dx:r.dx,ox:r.ox,vth:r.electric.vth,junctions:r.electric.junctions,trace:r.electric.junctionTrace,sheet:r.electric.sheet,doses:r.electric.doses};
 }
 function dvFit(points){
  labCheck(points.length>1);

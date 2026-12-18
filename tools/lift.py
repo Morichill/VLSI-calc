@@ -171,6 +171,8 @@ def emit(name):
             yield '  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);'
         if i.address == 0x4bd20:  # SESTRT, all three REAL outputs still live after CHASUM
             yield '  if(io.dose)io.dose(I[(esp+4)>>2],F[(esp+12)>>2],F[esp>>2],F[(esp+8)>>2]);'
+        if i.address == 0x42e84:  # RESDEP, interval test after a logarithmic interpolation
+            yield '  if(io.junctionStep)io.junctionStep(ebp,I[0x749a0>>2],F[(esp+0x114)>>2],F[(esp+0xa4)>>2],F[(esp+0xf4)>>2],F[(esp+0x98)>>2],F[(esp+0x16c)>>2]);'
         line = translate(i)
         if line:
             yield '  '+line+';'

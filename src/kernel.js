@@ -16726,6 +16726,7 @@ case 0x42e43:
 case 0x42e79:
   I[(esp + 0x16c)>>2]=0x3dcccccd|0;
 case 0x42e84:
+  if(io.junctionStep)io.junctionStep(ebp,I[0x749a0>>2],F[(esp+0x114)>>2],F[(esp+0xa4)>>2],F[(esp+0xf4)>>2],F[(esp+0x98)>>2],F[(esp+0x16c)>>2]);
   s[t-1]=F[(esp + 0xf4)>>2]; t--;
   s[t]=s[t]-F[(esp + 0xa4)>>2];
   z=s[t]-F[(esp + 0x16c)>>2]; t++;
