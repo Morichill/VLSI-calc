@@ -62,6 +62,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetCSV'));
     assert.equal(await page.locator('#sheetResult svg').count(),3);
     await page.click('#close');
+    await page.click('#devices');
+    await page.selectOption('#hallBar_source','route');
+    await page.click('#sheetRun');
+    assert(await page.isEnabled('#sheetJSON'));
+    assert((await page.innerText('#sheetResult')).includes('CHASUM'));
+    await page.click('#testKeysLab');
+    assert(await page.isEnabled('#sheetCSV'));
+    assert.equal(await page.locator('#sheetResult svg').count(),3);
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));
