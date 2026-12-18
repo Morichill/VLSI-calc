@@ -1,7 +1,7 @@
 'use strict';
 function labNumericLines(text,cols){
   return text.split(/\r?\n/).filter(s=>s.trim()).map(line=>{
-    const parts=line.trim().split(/[ \t]+|[,;]/);
+    const parts=line.trim().replace(/\s*[,;]\s*/g,' ' ).split(/\s+/);
     labCheck(parts.length===cols&&parts.every(x=>x.trim()!==''&&Number.isFinite(Number(x))));
     return parts.map(Number);
   });

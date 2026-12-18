@@ -4,7 +4,7 @@ $('implants').onclick=()=>{
   labSheet(beamSheet);
 };
 function implantMenu(target){
-  labMenu(target,{beamLab:beamSheet});
+  labMenu(target,{beamLab:beamSheet,rangesLab:rangesSheet});
 }
 function implantMap(grid,nx,ny,label){
   const max=Math.max(...grid),min=Math.min(...grid),span=max-min||1;
