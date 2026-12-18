@@ -10,6 +10,7 @@ with experiment('hallBar') as calc:
     assert a['R']>8*r['Rs'] and a['Vh']>0
     assert calc(shape='mask')['squares']==.5
     b=calc(source='route')
+    assert b['doses'][0]['symbol']=='P' and b['doses'][0]['active']<0
     assert b['stage'] and math.isclose(b['Rs'],1/sum(x['g'] for x in b['rows']))
     assert calc(B=0)['Ns'] is None
     calc(bad=True,f=0)

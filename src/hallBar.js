@@ -25,11 +25,12 @@ deviceLab({name:'hallBar',title:'Резистор и Холл|Resistor and Hall|
   const vdp=phRoot(R=>Math.exp(-Math.PI*RA/R)+Math.exp(-Math.PI*RB/R)-1,1e-10,1e11);
   const Vh=I*1e-3*B*1e-4*r*phQ*H/G**2;
   const Ns=Vh?r*I*1e-3*Math.abs(B)/(phQ*Math.abs(Vh))*1e-4:null;
-  return {rows,L,W,squares:L/W,spreading,Rs,R,alpha,vdp,Vh,Ns,mu:Ns?G/(phQ*Ns):null,V4:Rs*I*.001*Math.log(2)/Math.PI,stage:profile?.stage??null};
+  return {rows,doses:profile?.doses??[],L,W,squares:L/W,spreading,Rs,R,alpha,vdp,Vh,Ns,mu:Ns?G/(phQ*Ns):null,V4:Rs*I*.001*Math.log(2)/Math.PI,stage:profile?.stage??null};
  },
  view(r){
   const four=[120,280,440,600].map((x,i)=>dvLine(x,48,x,84)+dvBox(x-5,78,10,12,'#125174')+dvLabel(x,36,['I+','V+','V−','I−'][i])).join('');
   return labMetrics({'№':r.stage,'L/W':r.squares,'R□, Ω':r.Rs,'ΔR, Ω':r.spreading,'R, Ω':r.R,'α, K⁻¹':r.alpha,'V₄∞, V':r.V4,'R vdP, Ω':r.vdp,'VH, V':r.Vh,'Ns, cm⁻²':r.Ns,'μ, cm²/Vs':r.mu})+
+  (r.doses.length?'<h4>CHASUM · cm⁻² · +B, −P, −As</h4>'+r.doses.map(d=>labMetrics({[d.symbol+' · Σ']:d.total,'SiO₂':d.oxide,'Si':d.total-d.oxide,'Si act':d.active})).join(''):'')+
   dvSvg(dvBox(38,72,644,39,'#9ed8d9')+four+dvLabel(360,143,'L = '+labNumber(r.L)+' µm   ·   W = '+labNumber(r.W)+' µm'))+
   trProfile([{x:0,G:0},...r.rows],['G'],'S')+(r.stage?'':labMetrics(Object.fromEntries(r.rows.map((q,i)=>['R□ '+(i+1)+' Ω',q.Rs]))))
  }

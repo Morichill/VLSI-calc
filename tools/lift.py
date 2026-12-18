@@ -169,6 +169,8 @@ def emit(name):
             yield 'case '+hex(i.address)+':'
         if i.address == 0x51b36:  # OXID2, accepted step before time accumulation
             yield '  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);'
+        if i.address == 0x4bd20:  # SESTRT, all three REAL outputs still live after CHASUM
+            yield '  if(io.dose)io.dose(I[(esp+4)>>2],F[(esp+12)>>2],F[esp>>2],F[(esp+8)>>2]);'
         line = translate(i)
         if line:
             yield '  '+line+';'

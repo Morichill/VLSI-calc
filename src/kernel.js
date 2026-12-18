@@ -17834,6 +17834,7 @@ case 0x4bcd4:
   eax=(esp + 4)|0;
   ebx=esp|0;
   esp-=4; CHASUM();
+  if(io.dose)io.dose(I[(esp+4)>>2],F[(esp+12)>>2],F[esp>>2],F[(esp+8)>>2]);
   edx=Math.imul(I[(esp + 4)>>2],4);
   s[t-1]=F[(esp + 0xc)>>2]; t--;
   s[t]=s[t]-F[(esp)>>2];
