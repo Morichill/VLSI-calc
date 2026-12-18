@@ -22,5 +22,16 @@ with TemporaryDirectory() as folder:
     run(['node','tools/si_tables.js','--check'],cwd=dest,check=True)
     for name in ['tests/engine.js', 'tests/advanced.js']:
         run(['node', name], cwd=dest, check=True)
-print('Clean build from HEAD passed')
+    # Deliberately break the isolated source, never the working tree.
+    target = dest / 'ICECREM.html'
+    good = target.read_bytes()
+    for script in ('src/nano.js', 'src/engine.js'):
+        src = dest / script
+        original = src.read_bytes()
+        src.write_bytes(original + b'\nconst broken = ;\n')
+        bad = run([sys.executable, 'tools/build.py'], cwd=dest, capture_output=True)
+        assert bad.returncode and b'SyntaxError' in bad.stderr, script
+        assert target.read_bytes() == good, script
+        src.write_bytes(original)
+print('Clean build from HEAD and preservation of last good HTML passed')
 
