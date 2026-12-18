@@ -131,4 +131,11 @@ close(direct.interfaceShift-plotted[4].interfaceShift,-.4);
     close(ratio,.44);
   }
 }
+for(const ref of require('../src/epiRef.json')){
+  const k=make();
+  simulate(grid+'SUBSTR ELEM=B CONC=1e15\nEPITAXY ELEM=P TEMP=1050 TIME='+ref.time+' GROWTHR=.2 DOTPRES=1e-6\nPLOT',{},()=>{},()=>k);
+  const no=k.I[0x749a0>>2];
+  assert.equal(ref.profile.length,k.I[0x749a4>>2]-no);
+  ref.profile.forEach(([,v],i)=>assert.equal(k.F[((0x6f820+1600)>>2)+no+i],v));
+}
 console.log('Advanced tests passed');

@@ -65,7 +65,7 @@ def replay_profile(uc,sp,filename):
         block(0x30334,0x30601)
     block(0x3061d,0x30b9f)
 
-def check(example,oxidation=None):
+def check(example,oxidation=None,epitaxy=None):
     with tempfile.TemporaryDirectory() as folder:
         calls = subprocess.check_output(['node','tests/capture.js',folder,example], text=True)
         for j,row in enumerate(calls.splitlines()):
@@ -117,6 +117,9 @@ def check(example,oxidation=None):
                 def capture_dt(emu,addr,size,unused):
                     times.append([unpack_from('<f',emu.mem_read(a,4))[0] for a in (0x69a78,0x7d79c,0x74978)])
                 uc.hook_add(UC_HOOK_CODE,capture_dt,begin=0x51b36,end=0x51b36)
+            if name=='EPI' and epitaxy is not None:
+                epi_calls=[]
+                uc.hook_add(UC_HOOK_CODE,lambda *args: epi_calls.append(1),begin=sym['EPIDGL'],end=sym['EPIDGL'])
             if name=='DOINIT':
                 for external in ['RT@Cat','MACHIN','DocuOutput_','ShowDocu_']:
                     uc.mem_write(sym[external],bytes([0xc3]))
@@ -150,6 +153,8 @@ def check(example,oxidation=None):
                 if oxidation is not None:
                     oxidation(uc,times)
                 print('OXID2 steps',len(times))
+            if name=='EPI' and epitaxy is not None:
+                epitaxy(uc,len(epi_calls))
             if name=='FNI':
                 assert uc.mem_read(0x90010,4)==pack('<f',entry['value'])
             actual=Path(folder,f'{j}.out').read_bytes()
