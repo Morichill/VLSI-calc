@@ -1,4 +1,4 @@
-"""Confirm EPIDGL is reached and capture the original phosphorus profile in the Si part of the mesh."""
+"""Compare intermediate EPIDGL arrays and capture the original phosphorus profile in the Si part of the mesh. See EPIDGL.md."""
 from verify import check
 from struct import unpack
 from pathlib import Path
@@ -16,4 +16,5 @@ def capture(uc,count):
 for time in (1,2,3):
     check('GRID DXSI=.01 XMAX=3;SUBSTR ELEM=B CONC=1e15;'
           f'EPITAXY ELEM=P TEMP=1050 TIME={time} GROWTHR=.2 DOTPRES=1e-6;PLOT',epitaxy=capture)
+assert [r['calls'] for r in rows]==[169,251,287]
 Path('src/epiRef.json').write_bytes((json.dumps(rows,separators=(',',':'))+'\n').encode())

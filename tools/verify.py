@@ -67,7 +67,8 @@ def replay_profile(uc,sp,filename):
 
 def check(example,oxidation=None,epitaxy=None):
     with tempfile.TemporaryDirectory() as folder:
-        calls = subprocess.check_output(['node','tests/capture.js',folder,example], text=True)
+        flags=['--epidgl'] if epitaxy is not None else []
+        calls = subprocess.check_output(['node','tests/capture.js',folder,example,*flags], text=True)
         for j,row in enumerate(calls.splitlines()):
             entry = json.loads(row)
             name,args = entry['name'],entry['args']
@@ -118,8 +119,28 @@ def check(example,oxidation=None,epitaxy=None):
                     times.append([unpack_from('<f',emu.mem_read(a,4))[0] for a in (0x69a78,0x7d79c,0x74978)])
                 uc.hook_add(UC_HOOK_CODE,capture_dt,begin=0x51b36,end=0x51b36)
             if name=='EPI' and epitaxy is not None:
+                # Return address after CALL EPIDGL in OXID2. Compare both six-slot
+                # concentration arrays and ten workspace words at every return.
+                record_size=0x4b00+40
+                records=Path(folder,f'{j}.epi').read_bytes()
+                assert records and len(records)%record_size==0
                 epi_calls=[]
-                uc.hook_add(UC_HOOK_CODE,lambda *args: epi_calls.append(1),begin=sym['EPIDGL'],end=sym['EPIDGL'])
+                def compare_step(em,addr,size,unused):
+                    offset=len(epi_calls)*record_size
+                    got=records[offset:offset+record_size]
+                    ref=em.mem_read(0x6f820,0x4b00)+em.mem_read(0x7d79c,40)
+                    assert len(got)==len(ref) and got[0x4b00:]==ref[0x4b00:]
+                    delta=[]
+                    if got!=ref:
+                        for k in range(0,0x4b00,4):
+                            if got[k:k+4]==ref[k:k+4]:
+                                continue
+                            a,b=(unpack_from('<f',buf,k)[0] for buf in (ref,got))
+                            ulp=abs(unpack_from('<I',ref,k)[0]-unpack_from('<I',got,k)[0])
+                            assert math.isfinite(a) and math.isfinite(b) and ulp<=2,(len(epi_calls)+1,hex(0x6f820+k),a,b,ulp)
+                            delta.append((ulp,abs(a-b)/max(abs(a),1e-38)))
+                    epi_calls.append(delta)
+                uc.hook_add(UC_HOOK_CODE,compare_step,begin=0x4eaf6,end=0x4eaf6)
             if name=='DOINIT':
                 for external in ['RT@Cat','MACHIN','DocuOutput_','ShowDocu_']:
                     uc.mem_write(sym[external],bytes([0xc3]))
@@ -154,6 +175,11 @@ def check(example,oxidation=None,epitaxy=None):
                     oxidation(uc,times)
                 print('OXID2 steps',len(times))
             if name=='EPI' and epitaxy is not None:
+                assert len(epi_calls)*record_size==len(records)
+                diffs=[pair for row in epi_calls for pair in row]
+                print('EPIDGL returns',len(epi_calls),'different words',len(diffs),
+                      'max ULP',max((p[0] for p in diffs),default=0),
+                      'max relative error',max((p[1] for p in diffs),default=0))
                 epitaxy(uc,len(epi_calls))
             if name=='FNI':
                 assert uc.mem_read(0x90010,4)==pack('<f',entry['value'])
