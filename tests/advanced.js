@@ -138,4 +138,14 @@ for(const ref of require('../src/epiRef.json')){
   assert.equal(ref.profile.length,k.I[0x749a4>>2]-no);
   ref.profile.forEach(([,v],i)=>assert.equal(k.F[((0x6f820+1600)>>2)+no+i],v));
 }
+// DEPOS sets a total thickness. Partial removal exposes the previous film.
+for(const element of ['B','P','Sb','As','Ga','Al']){
+  const film=run(boron+'DEPOSIT OXTHI=.08 ELEM1='+element+' CONC1=3e18\nPLOT\n'+
+    'DEPOSIT OXTHI=.16 ELEM1=P CONC1=4e17\nPLOT\nETCH OXTHI=.06\nPLOT\nETCH OXTHI=0\nPLOT\nETCH SIDIS=.05\nPLOT').plots;
+  assert.equal(film.length,5);
+  [.08,.16,.06,.001/.44,.001/.44].forEach((x,i)=>close(film[i].ox,x,2e-6));
+  for(const i of [0,2])close(film[i].curves.find(c=>c.symbol===element).y[0],3e18);
+  close(film[1].curves.find(c=>c.symbol==='P').y[0],4e17);
+  close(film[4].interfaceShift-film[3].interfaceShift,.05);
+}
 console.log('Advanced tests passed');

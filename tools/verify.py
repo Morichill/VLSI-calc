@@ -65,7 +65,7 @@ def replay_profile(uc,sp,filename):
         block(0x30334,0x30601)
     block(0x3061d,0x30b9f)
 
-def check(example,oxidation=None,epitaxy=None):
+def check(example,oxidation=None,epitaxy=None,film=None):
     with tempfile.TemporaryDirectory() as folder:
         flags=['--epidgl'] if epitaxy is not None else []
         calls = subprocess.check_output(['node','tests/capture.js',folder,example,*flags], text=True)
@@ -216,6 +216,10 @@ def check(example,oxidation=None,epitaxy=None):
                 addresses+=args[3:]
             if name=='DOINIT':
                 addresses.extend(range(0x6d5ec,0x6ded8,4))
+            if name in ('DEPOS','ETCH'):
+                addresses.extend(0x74320+4*i for i in range(count))
+                if film is not None:
+                    film(name,uc,n,count)
             for slot in range(count):
                 addresses.append(0x749ac+4*slot)
                 for base in (0x6f820,0x71da0):
