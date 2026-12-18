@@ -6,7 +6,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 channel = sys.argv[1] if len(sys.argv) > 1 else "chrome"
 failed = []
-for test in "projects layout route editor inspector macros debugger journal compat access profiles axes cursors compare layers fields volume evolution node_table plates wafer film_stack geometry solids mesh1 mesh3 front diffusion linear time_step materials silicon sige sic nitrides mobility arsenides dielectrics metals sheets interfaces crystal stoichiometry thermo phases defects oxide kinetic grains domains xrd beam ranges pearson target tilt channels bca damage erosion pulses lab_languages fick variableD mutual pairFlow ivBalance ted roadmap browser services".split():
+for test in "projects layout route editor inspector macros debugger journal compat access profiles axes cursors compare layers fields volume evolution node_table plates wafer film_stack geometry solids mesh1 mesh3 front diffusion linear time_step materials silicon sige sic nitrides mobility arsenides dielectrics metals sheets interfaces crystal stoichiometry thermo phases defects oxide kinetic grains domains xrd beam ranges pearson target tilt channels bca damage erosion pulses lab_languages fick variableD mutual pairFlow ivBalance ted clusters roadmap browser services".split():
     print(f"Running {test} ({channel})", flush=True)
     if subprocess.run([sys.executable, f"tests/{test}.py", channel], cwd=root).returncode:
         failed.append(test)
