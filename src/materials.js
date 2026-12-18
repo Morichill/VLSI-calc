@@ -44,10 +44,15 @@ function validateCard(data,history=[]){
   const card=Object.fromEntries(matKeys.map(k=>[k,data[k]]));
   const base=matTemplates.get(card.code)||history.find(r=>r.code===card.code);
   if(base&&(card.formula!==base.formula||card.phase!==base.phase))throw Error('matInvalid');
-  card.result=evaluateMaterial(card);
+
   const model=matModels.get(card.code);
+  if(model)card.params=model.read(data.params);
+  const mix=model?.derive?.(card.params);
+  if(mix)card.rho=mix.rho;
+  if(model&&model.fixedT!==false&&card.temp!==300&&card.code!=='Si.diamond')throw Error('matRange');
+  card.result=evaluateMaterial(card);
+  if(mix)Object.assign(card.result,mix);
   if(model){
-    card.params=model.read(data.params);
     card.result.model=model.calc(card.params,card);
   }
   return card;
@@ -107,6 +112,8 @@ function openMaterials(){
       const r=currentCard(),x=r.result;
       $('matPreview').textContent=(selected?'#'+selected+' · ':'')+'M = '+fmt(x.molar_g_mol,8)+' g/mol   ·   ρ('+r.temp+' K) = '+fmt(x.density_g_cm3,8)+' g/cm³   ·   u = '+(x.uncertainty_g_cm3==null?tr('matUnknown'):fmt(x.uncertainty_g_cm3,5)+' g/cm³');
       const model=matModels.get(r.code);
+      $('mat_rho').readOnly=!!model?.derive;
+      if(model?.derive)$('mat_rho').value=fmt(r.rho,9);
       if(model)model.show(r);
       $('matCommit').disabled=history.length>=200;$('matJson').disabled=!selected;
     }catch(e){$('matPreview').textContent=tr(e.message==='matRange'?'matRange':'matInvalid')}
