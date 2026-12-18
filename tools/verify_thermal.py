@@ -1,6 +1,6 @@
-"""Compare FNI(T in Celsius) and ARRHEN(prefactor, exponent) to the original x87 results."""
+"""Compare FNI(T in Celsius) ARRHEN(prefactor, exponent) and CNIEFF(N,T in K) to the original x87 results."""
 from struct import pack,unpack
-import json,subprocess
+import json,subprocess,math
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_EDX,UC_X86_REG_EBX,UC_X86_REG_ESP,UC_X86_REG_EIP,UC_X86_REG_FPCW,UC_X86_REG_FPTAG
@@ -33,6 +33,18 @@ def run():
     for factor in [0,-1,1,1e-15,1e16,1e25]:
         for exponent in [-150,-72,-71,-70,-4,0,4,70,71,72,150]:
             scalar('ARRHEN',[factor,exponent])
+    split=len(rows)
+    # UTH calls CNIEFF with 300 K. Exercise the two-argument entry directly too.
+    def f32(x):
+        return unpack('<f',pack('<f',x))[0]
+    a,b,c,d,e,g=unpack('<6f',data[0x5ec78:0x5ec90])
+    for temperature in (200,250,273,293,300,325,350,400,500,600,900,1200):
+        base=f32(b*temperature**a*math.exp(-c/temperature))
+        for n in [-1e15,-1,0,.5,1,*[10**i for i in range(2,22)]]:
+            scalar('CNIEFF',[n,temperature])
+            log=math.log(max(1,f32(n))/d)
+            predicted=f32(base*math.exp(g/temperature*(log+math.sqrt(log*log+e))))
+            assert rows[-1][-1]==predicted,(rows[-1],predicted)
     js="""const k=require('./src/kernel')();
     const rows=JSON.parse(require('fs').readFileSync(0,'utf8'));
     console.log(JSON.stringify(rows.map(([name,values])=>{
@@ -43,5 +55,6 @@ def run():
     errors=[(r,v) for r,v in zip(rows,got,strict=True) if pack("<f",r[2])!=pack("<I",v)]
     assert not errors,(len(errors),errors[:5])
     print(len(rows),'scalar Float32 results matched')
-    Path('src/thermalRef.json').write_bytes((json.dumps(rows)+'\n').encode())
+    Path('src/cniRef.json').write_bytes((json.dumps(rows[split:])+'\n').encode())
+    Path('src/thermalRef.json').write_bytes((json.dumps(rows[:split])+'\n').encode())
 if __name__=='__main__':run()

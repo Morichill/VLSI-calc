@@ -114,6 +114,9 @@ close(direct.interfaceShift-plotted[4].interfaceShift,-.4);
 {
   const k=make(),rows=require('../src/thermalRef.json');
   assert.equal(rows.length,123);
+  const cni=require('../src/cniRef.json');
+  assert.equal(cni.length,300);
+  rows.push(...cni);
   for(const [name,input,expected] of rows){
     const args=input.map((x,i)=>{const addr=0x90200+4*i;k.F[addr>>2]=x;return addr});
     assert.equal(Math.fround(k.invoke(name,args)),expected);
