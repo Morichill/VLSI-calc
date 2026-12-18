@@ -40308,7 +40308,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport}){
   $('sheetRoot').oninput=invalidate;
   if(file){
     const dest=$(id(file)),upload=document.createElement('input');
-    upload.type='file';upload.accept='.csv,.txt,.dat';upload.id='sheetFile';
+    upload.type='file';upload.accept=name==='ted'?'.json':'.csv,.txt,.dat';upload.id='sheetFile';
     dest.parentElement.after(upload);
     upload.onchange=async()=>{
       const f=upload.files[0];if(!f)return;
