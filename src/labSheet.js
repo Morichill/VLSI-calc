@@ -33,7 +33,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating,litho,physics,device,nano,research,setup}){
+function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating,litho,physics,device,nano,research,course,setup}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -43,8 +43,8 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(implant||transport||coating||litho||physics||device||nano||research){
-    (research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
+  if(implant||transport||coating||litho||physics||device||nano||research||course){
+    (course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;

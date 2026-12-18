@@ -5,7 +5,7 @@ import json
 @contextmanager
 def experiment(name):
     with studio() as p:
-        p.click('#chemLab' if name in ('oxide','kinetic','grains','domains','xrd') else '#implants' if name in 'beam ranges pearson target tilt channels bca damage erosion pulses'.split() else '#research' if p.evaluate('name => Object.hasOwn(researchSheets,name+"Lab")',name) else '#nano' if p.evaluate('name => Object.hasOwn(nanoSheets,name+"Lab")',name) else '#devices' if p.evaluate('name => Object.hasOwn(deviceSheets,name+"Lab")',name) else '#devicePhysics' if p.evaluate('name => Object.hasOwn(physicsSheets,name+"Lab")',name) else '#lithography' if p.evaluate('name => Object.hasOwn(lithoSheets,name+"Lab")',name) else '#coatings' if p.evaluate('name => Object.hasOwn(coatingSheets,name+"Lab")',name) else '#transport')
+        p.click('#chemLab' if name in ('oxide','kinetic','grains','domains','xrd') else '#implants' if name in 'beam ranges pearson target tilt channels bca damage erosion pulses'.split() else '#course' if p.evaluate('name => Object.hasOwn(courseSheets,name+"Lab")',name) else '#research' if p.evaluate('name => Object.hasOwn(researchSheets,name+"Lab")',name) else '#nano' if p.evaluate('name => Object.hasOwn(nanoSheets,name+"Lab")',name) else '#devices' if p.evaluate('name => Object.hasOwn(deviceSheets,name+"Lab")',name) else '#devicePhysics' if p.evaluate('name => Object.hasOwn(physicsSheets,name+"Lab")',name) else '#lithography' if p.evaluate('name => Object.hasOwn(lithoSheets,name+"Lab")',name) else '#coatings' if p.evaluate('name => Object.hasOwn(coatingSheets,name+"Lab")',name) else '#transport')
         p.click('#'+name+'Lab')
         def calculate(bad=False,**kwargs):
             for key,value in kwargs.items():

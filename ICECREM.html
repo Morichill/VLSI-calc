@@ -398,7 +398,7 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
       <div id="hints"></div><div id="issues"></div>
     </div>
     <div id="dashboard" hidden></div>
-    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><button id="lithography" data-t="lithography"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button><button id="layerLab" data-t="layersView"></button><button id="fieldMap" data-t="fieldMap"></button><button id="volumeView" data-t="volumeView"></button><button id="evolve" data-t="evolve"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span></div><div id="wafer"></div></div>
+    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><button id="lithography" data-t="lithography"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button><button id="layerLab" data-t="layersView"></button><button id="fieldMap" data-t="fieldMap"></button><button id="volumeView" data-t="volumeView"></button><button id="evolve" data-t="evolve"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span></div><div id="wafer"></div></div>
     <div id="graphs">
       <div class="bar"><h1 data-t="profiles"></h1><span class="space"></span><select id="stage"></select><select id="quantity"></select>
       <label id="compare"><input type="checkbox" id="refs" checked><span data-t="refs"></span></label>
@@ -48221,7 +48221,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating,litho,physics,device,nano,research,setup}){
+function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating,litho,physics,device,nano,research,course,setup}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -48231,8 +48231,8 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(implant||transport||coating||litho||physics||device||nano||research){
-    (research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
+  if(implant||transport||coating||litho||physics||device||nano||research||course){
+    (course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
@@ -53427,6 +53427,67 @@ researchLab({name:'validateModel',title:'Паспорт точности|Validat
 });
 
 'use strict';
+strings.course='Практикум|Course|实验课';
+const courseSheets=Object.create(null);
+function courseLab(sheet){courseSheets[sheet.name+'Lab']={...sheet,course:true}}
+function courseMenu(target){labMenu(target,courseSheets)}
+$('course').onclick=()=>labSheet(courseSheets.guidedLab);
+function courseRead(c){
+ if(!c)return;
+ labCheck(typeof c==='object'&&!Array.isArray(c)&&JSON.stringify(c).length<=4000000);
+ return {lesson:c.lesson,assignment:c.assignment,book:c.book};
+}
+function courseSave(key,v){
+ const d=docs[active];d.course??={};d.course[key]=v;scheduleDraft();
+}
+function courseLink(id,label,handler){
+ const node=rsButton(id,label,handler);
+ node.type='button';return node;
+}
+const courseField=(key,title,options)=>[key,title,options.map(v=>Array.isArray(v)?v:[v,v])];
+const courseYN=[['yes','Да|Yes|是'],['no','Нет|No|否']];
+
+'use strict';
+const guidedTasks=[
+ ['diff','Диффузия · L=2√Dt|Diffusion · L=2√Dt|扩散 · L=2√Dt','Оцените длину диффузии за заданное время.|Estimate the diffusion length after a given time.|估算给定时间内的扩散长度。'],
+ ['drift','Дрейф · L=vt|Drift · L=vt|漂移 · L=vt','Оцените путь носителя при постоянной скорости.|Estimate travel at constant speed.|估算恒速运动的距离。']
+];
+courseLab({name:'guided',title:'Каталог работ|Lab catalogue|实验目录',
+ hint:'1. Выберите работу и введите прогноз в мкм. 2. Выполните расчёт. 3. Проверьте единицы и повторите.|1. Pick a task and enter a prediction in µm. 2. Calculate. 3. Check units and repeat.|1. 选择实验并输入预测值 (µm)。2. 计算。3. 检查单位并重试。',
+ fields:[courseField('task','Работа|Task|实验',guidedTasks),['D','D, cm²/s',1e-12,1e-20,1],['v','v, cm/s',.001,1e-12,1e9],['t','t, s',100,1e-6,1e8],
+ courseField('help','Подсказка|Hint|提示',courseYN),['prediction','Прогноз, µm|Prediction, µm|预测, µm','']],
+ setup({id}){
+  const get=k=>$(id(k)),root=$('sheetRoot'),saved=docs[active].course?.lesson;
+  for(const [k] of courseSheets.guidedLab.fields)if(typeof saved?.draft?.[k]==='string')get(k).value=saved.draft[k];
+  const info=document.createElement('p');get('task').parentNode.parentNode.before(info);
+  function guide(){
+   const task=guidedTasks.find(v=>v[0]===get('task').value)||guidedTasks[0],diff=task[0]==='diff';
+   for(const k of ['D','v'])get(k).parentNode.style.display=(k==='D')===diff?'':'none';
+   info.textContent=labText(task[2])+(get('help').value==='yes'?' · '+(diff?'[√(cm²/s · s)]':'[cm/s · s]')+' × 10⁴ → µm':'');
+  }
+  guide();root.addEventListener('input',e=>{
+   if(e.target===get('task'))get('prediction').value='';
+   guide();
+   const draft=Object.fromEntries(courseSheets.guidedLab.fields.map(([k])=>[k,get(k).value]));
+   courseSave('lesson',{draft,step:1});
+  });
+  courseLink('goBack','К прогнозу|Edit prediction|修改预测',()=>{get('prediction').focus();get('prediction').select()});
+ },
+ run(p){
+  const forecast=Number(p.prediction.replace(',','.'));
+  labCheck(p.prediction&&Number.isFinite(forecast)&&forecast>0,'Шаг 1 · введите прогноз в мкм|Step 1 · predict in µm|第1步 · 请输入预测值');
+  const length=t=>1e4*(p.task==='diff'?2*Math.sqrt(p.D*t):p.v*t);
+  const answer=length(p.t),ratio=forecast/answer;
+  const draft=Object.fromEntries(Object.entries(p).map(([k,v])=>[k,String(v)]));
+  courseSave('lesson',{draft,task:p.task,objective:labText(guidedTasks.find(v=>v[0]===p.task)[2]),forecast,answer,step:3});
+  return {forecast,answer,ratio,rows:trGrid(51,i=>({t:p.t*i/50,L:length(p.t*i/50),forecast}))};
+ },
+ view:r=>labMetrics({'3 · L, µm':r.answer,'L*/L':r.ratio})+
+  (Math.abs(Math.log10(r.ratio))>2?labText('Проверьте перевод см в мкм. 1 см = 10⁴ мкм.|Check cm to µm. 1 cm = 10⁴ µm.|请检查单位，1 cm = 10⁴ µm。'):'')+
+  depCurve(r.rows,'t',['L','forecast'],'s','µm')
+});
+
+'use strict';
 Object.assign(strings,{
  stackEdit:'Редактор стека|Layer editor|叠层编辑器',cutFilm:'Разделить|Split|拆分',joinFilm:'Объединить со следующим|Merge with next|与下一层合并',
  flipGrowth:'Инвертировать рост|Reverse growth|反转生长顺序',repeatFilms:'Повторить период|Repeat period|重复周期',
@@ -55315,7 +55376,7 @@ function captureTab(){
 }
 function projectState(){
   captureTab();
-  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs}))};
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course}))};
 }
 function scheduleDraft(){
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
@@ -55372,7 +55433,7 @@ function hydrate(raw){
   const routes=p.routes.map(d=>{
     if(!d.name||typeof d.name!=='string'||typeof d.source!=='string')throw Error();
     const materials=readMaterials(d.materials);
-    return {...cleanHistory(d),materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
+    return {...cleanHistory(d),course:courseRead(d.course),materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
       branch:typeof d.branch==='string'?d.branch:undefined};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
