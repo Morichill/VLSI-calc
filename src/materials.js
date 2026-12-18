@@ -49,7 +49,7 @@ function validateCard(data,history=[]){
   if(model)card.params=model.read(data.params);
   const mix=model?.derive?.(card.params);
   if(mix)card.rho=mix.rho;
-  if(model&&model.fixedT!==false&&card.temp!==300&&card.code!=='Si.diamond')throw Error('matRange');
+  if(model&&card.temp!==300&&card.code!=='Si.diamond')throw Error('matRange');
   card.result=evaluateMaterial(card);
   if(mix)Object.assign(card.result,mix);
   if(model){
@@ -96,12 +96,14 @@ function openMaterials(){
     $('matList').value=r.code;
     const model=matModels.get(r.code);
     $('matForm').innerHTML='<div class="matFields">'+matKeys.map((k,i)=>matInput('mat_'+k,labels[i],r[k],i<3||i>=9?'text':'number')).join('')+'</div><div id="matParams" class="measureTools">'+(model?model.form(model.read(r.params)):'')+'</div>';
+    $('mat_rho').readOnly=!!model?.derive;
     if(model)for(const [k,v] of Object.entries(model.read(r.params)))if($('mat_'+k))$('mat_'+k).value=v;
     update();
   }
   function currentCard(){
     const raw=Object.fromEntries(matKeys.map((k,i)=>[k,i<3||i>=9?$('mat_'+k).value.trim():k==='u'&&!$('mat_u').value?null:matNumber(k)]));
     const model=matModels.get(raw.code);
+    if(model&&raw.code!==$('matList').value)throw Error('matInvalid');
     if(model)raw.params=Object.fromEntries(Object.entries(model.read()).map(([k,v])=>[k,typeof v==='number'?matNumber(k):$('mat_'+k).value]));
     return validateCard(raw,history);
   }
@@ -120,7 +122,7 @@ function openMaterials(){
   }
   $('matList').onchange=()=>loadCard(matTemplates.get($('matList').value));
   $('matRestore').onclick=()=>loadCard(history[+$('matHistory').value-1]);
-  $('matForm').oninput=()=>{selected=null;update()};
+  $('matForm').oninput=()=>{selected=null;$('matParams').hidden=$('mat_code').value!==$('matList').value;update()};
   $('matCommit').onclick=()=>{
     const card=currentCard();
     selected=history.length+1;
