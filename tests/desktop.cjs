@@ -24,6 +24,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#thSave'));
     assert((await page.innerText('#thResult')).includes('75448'));
     await page.click('#close');
+    await page.click('#implants');
+    await page.click('#rangesLab');
+    assert(await page.isEnabled('#sheetJSON'));
+    assert((await page.innerText('#sheetResult')).includes('0.2683'));
+    await page.click('#pulsesLab');
+    assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));

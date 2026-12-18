@@ -14,7 +14,12 @@ version=json.loads((root/'desktop/package.json').read_text())['version']
 setup=root/'dist'/f'VLSI-Studio-{version}-Setup-x64.exe'
 first=setup
 first_version=version
-if os.environ.get('VLSI_TEST_UPGRADE_030')=='1':
+if os.environ.get('VLSI_TEST_UPGRADE_040')=='1':
+    first_version='0.4.0'
+    first=root/'dist'/f'VLSI-Studio-{first_version}-Setup-x64.exe'
+    with first.open('rb') as f:
+        assert hashlib.file_digest(f,'sha256').hexdigest()=='7122d5cec226ff852960eb548e5a5c118599c62f9b992692c46157d13b20e792'
+elif os.environ.get('VLSI_TEST_UPGRADE_030')=='1':
     first_version='0.3.0'
     first=root/'dist'/f'VLSI-Studio-{first_version}-Setup-x64.exe'
     with first.open('rb') as f:
