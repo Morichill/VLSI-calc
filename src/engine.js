@@ -901,6 +901,13 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
         if(!yes('SILENT'))progress(j,limit+1,cmd,{error,best:study.best.error});
         i[0x755b0/4]=j;f[0x76a10/4]=error**2;i[0x755b4/4]=1;i[0x90000/4]=i[0x90004/4]=0;
         opt.invoke('OPTIM',[0x90000,0x90004]);
+        // OPTIM keeps 1-based direction columns in a 20-word leading dimension.
+        const direction=i[0x7e5b0/4];
+        entry.optim={direction,counter:i[0x7e5ac/4],storedError:f[0x7e500/4],
+          scale:Array.from(f.slice(0x7e508/4,0x7e508/4+n)),
+          delta:Array.from(f.slice(0x7e55c/4,0x7e55c/4+n)),
+          step:Array.from({length:n},(_,k)=>f[0x85330/4+20*(k+1)+direction]),
+          stop:i[0x90000/4],bounds:i[0x90004/4]};
         if(i[0x90000/4]||error<=accuracy)break;
         x=Array.from(f.slice(0x769c0/4,0x769c0/4+n));
       }
