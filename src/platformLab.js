@@ -71,6 +71,6 @@ courseLab({name:'platformLab',title:'Самопроверка|Diagnostics|自检
   const valid=values.every((x,i)=>platformRef[i]===x);if(valid)platformStencil=kernel;
   return {report,valid,boot:platformBoot,rows};
  },
- view:r=>labMetrics({OS:r.report.platform,CPU:r.report.arch,bit:r.report.bits,WebAssembly:r.report.mode,boot:r.boot?'✓':'×',test:r.valid?'✓':'×'})+
+ view:r=>labMetrics({OS:r.report.platform,CPU:r.report.arch,Compact:compactMode?'✓':'–',bit:r.report.bits,WebAssembly:r.report.mode,boot:r.boot?'✓':'×',test:r.valid?'✓':'×'})+
  depCurve(r.rows,'i',['x','reference'],'i','C')+rsTable(r.rows)
 });

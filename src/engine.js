@@ -1,7 +1,7 @@
 'use strict';
 const inputPath=typeof module!=='undefined'?require('./paths').iceKey:iceKey;
 // Addresses below refer to the flat Win386 load image, in bytes.
-function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null){
+function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null,frameLimit=50000){
   files=Object.assign(Object.create(null),files);
   const {invoke,F,I,io}=kernelFactory();
   const ip=(a,v)=>v===undefined?I[a>>2]:(I[a>>2]=v);
@@ -11,6 +11,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   const names=['','boron','phosphorus','antimony','arsenic','gallium','aluminium','bf2'];
   let interfaceShift=0,temperature=null,beam=null;
   const frames=[];
+  // Trial runs and series only consume the last numerical profile.
+  const summary=!!memo||frameLimit===0;
+  if(summary)frameLimit=0;
   let clock=0,experiment=0,gas='',stepCount=0;
   function frame(kind,extra={}){
     const oxide=fp(0x74978)/fp(0x68a74);
@@ -336,33 +339,35 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
   }
   function electrical(no,n,curves){
-    if(!curves.some(c=>c.active.slice(no).some(v=>v>0)))return null;
+    if(!curves.some(c=>c.active.some((v,i)=>i>=no&&v>0)))return null;
     // SESTRT reuses the transport solver's work arrays. A plot must be non-destructive.
     const start=0x670c4/4, backup=I.slice(start,0x90010/4);
     try{
       ip(0x670c4,1);ip(0x670c8,0);ip(0x670cc,1);ip(0x75414,1);ip(0x90100,0);
       const doses=[],junctionTrace=[];
-      io.junctionStep=(node,no,dx,lo,hi,fraction,tolerance)=>{
+      if(!summary)io.junctionStep=(node,no,dx,lo,hi,fraction,tolerance)=>{
         junctionTrace.push({node,no,dx,lo,hi,fraction,tolerance});
       };
-      io.dose=(slot,total,oxide,active)=>doses.push({slot,symbol:curves[slot-1].symbol,total,oxide,active});
+      if(!summary)io.dose=(slot,total,oxide,active)=>doses.push({slot,symbol:curves[slot-1].symbol,total,oxide,active});
       try{invoke('SESTRT',[])}finally{io.dose=null;io.junctionStep=null}
       const j=ip(0x75418),s=ip(0x7546c);
-      const values=Array.from(F.slice(0x75610/4,0x75610/4+28+j+s));
+      const values=Array.from(F.subarray(0x75610/4,0x75610/4+28+j+s));
       const flags=ip(0x90100);
       const e={flags,values,doses,junctionTrace,junctions:values.slice(28,28+j),sheet:values.slice(28+j),vth:values.slice(25,28),
         models:[ip(0x6d620),ip(0x6d624)],nss:fp(0x6db78)};
       if(flags&1)e.vth.fill(null);
       if(flags&2){e.sheet=[];return e}
-      for(const key of ['phi','ni','muN','muP','electrons','holes','rho','sigma','charge'])e[key]=[];
+      if(!summary)for(const key of ['phi','ni','muN','muP','electrons','holes','rho','sigma','charge'])e[key]=[];
       for(let i=no;i<n;i++){
-        const get=a=>fp(a+4*i);
-        const phi=get(0x77720),ni=get(0x783a0),muN=get(0x789e0),muP=get(0x79020);
-        const electrons=ni*get(0x79660),holes=ni/get(0x79660);
-        const sigma=1.602176634e-19*(electrons*muN+holes*muP);
-        const row={phi,ni,muN,muP,electrons,holes,sigma,rho:1/sigma,charge:get(0x770e0)};
-        if(!Object.values(row).every(Number.isFinite)){e.flags|=2;e.sheet=[];return e}
-        for(const key in row)e[key].push(row[key]);
+        const phi=F[0x77720/4+i],ni=F[0x783a0/4+i],muN=F[0x789e0/4+i],muP=F[0x79020/4+i];
+        const ratio=F[0x79660/4+i],electrons=ni*ratio,holes=ni/ratio;
+        const sigma=1.602176634e-19*(electrons*muN+holes*muP),rho=1/sigma,charge=F[0x770e0/4+i];
+        if(!Number.isFinite(phi)||!Number.isFinite(ni)||!Number.isFinite(muN)||!Number.isFinite(muP)||
+           !Number.isFinite(electrons)||!Number.isFinite(holes)||!Number.isFinite(sigma)||
+           !Number.isFinite(rho)||!Number.isFinite(charge)){e.flags|=2;e.sheet=[];return e}
+        if(summary)continue;
+        e.phi.push(phi);e.ni.push(ni);e.muN.push(muN);e.muP.push(muP);
+        e.electrons.push(electrons);e.holes.push(holes);e.sigma.push(sigma);e.rho.push(rho);e.charge.push(charge);
       }
       return e;
     }finally{I.set(backup,start)}
@@ -411,11 +416,11 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     const {x,no,ox,dx,n}=mesh(), curves=[];
     for(let j=0;j<ip(0x749a8);j++){
       const id=ip(0x749ac+4*j), sign=ip(0x6978c+4*id);
-      const read=base=>Array.from(F.slice(base/4+j*400,base/4+j*400+n),y=>y*sign);
+      const read=base=>Array.from(F.subarray(base/4+j*400,base/4+j*400+n),y=>y*sign);
       const y=read(0x6f820), active=read(0x71da0);
       for(let i=0;i<no;i++)y[i]*=fp(0x68a74);
       const boundary=y[no]*fp(0x74320+j*4)*fp(0x68a74);
-      if([...y,...active].some(v=>!Number.isFinite(v)))fail('MODEL',symbols[id]);
+      if(!y.every(Number.isFinite)||!active.every(Number.isFinite))fail('MODEL',symbols[id]);
       curves.push({symbol:symbols[id],sign,y,active,boundary});
     }
     if(!curves.length)fail('EMPTY');
@@ -525,16 +530,18 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       if(m===4&&(!ip(0x6e540)||fp(0x74994)!==fp(0x6e520)||fp(0x74978)!==fp(0x6e524)||
         ip(0x749a0)!==ip(0x6e534)||ip(0x749a4)!==ip(0x6e538)))fail('VALUE','HTII / GRID');
       // OXID2 stores the accumulated time at 0x51c3b, even in thickness mode.
+      let lastTime=initialTime;
       io.timeStep=(t,dt,consumed)=>{
         if(watch&&times.length<5000)times.push([t,dt]);
-        if(stepCount++>=50000)return;
         const elapsed=Math.fround(t+dt);
-        frame('OXID2',{time:initialTime+elapsed,temperature:temp+elapsed*rate,
+        lastTime=initialTime+elapsed;
+        if(stepCount++>=frameLimit)return;
+        frame('OXID2',{time:lastTime,temperature:temp+elapsed*rate,
           oxide:consumed/fp(0x68a74),front:initialFront+consumed-initialOx});
       };
       try{call('OXIDI')}finally{io.timeStep=null}
       interfaceShift+=fp(0x74978)-initialOx;
-      clock+=p.OXTHI?fp(0x69a78):Math.max(time,frames.at(-1).time-initialTime);
+      clock+=p.OXTHI?fp(0x69a78):Math.max(time,lastTime-initialTime);
     }
     frame('end',{temperature:temp+(clock-initialTime)*rate});
   }
@@ -592,7 +599,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   const end=steps.findIndex(s=>s.cmd==='END');
   const lastStep=steps.slice(0,end<0?steps.length:end).findLast(s=>s.cmd!=='COMMENT');
   let dirty=false;
-  const defaults=I.slice(0,0x6dee0/4);
+  const defaults=steps.some(s=>'CLEAR' in s.p)?I.slice(0,0x6dee0/4):null;
   const times=[];
 
   function monitored(){
@@ -734,18 +741,18 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   plots.forEach((plot,i)=>{
     const e=frames[plot.frameCount-1];if(e)(e.plots??=[]).push(i);
   });
-  return {plots,saved,stopped,executed,resets,frames,truncated:stepCount>50000};
+  return {plots,saved,stopped,executed,resets,frames,truncated:stepCount>frameLimit,frameLimit};
 }
 
 // Keep each replay independent, including material constants. Use the original
 // search and sensitivity routines on the final state of the selected prefix.
-function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record=null,watch=null){
+function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,compact=false){
   files=Object.fromEntries(Object.entries(files).map(([k,v])=>[inputPath(k),v]));
   const expand=typeof module!=='undefined'?require('./macros'):expandICE;
   const expanded=expand(source,files,inputPath);
   const macroLog=expanded.calls.map(({file,depth,number})=>({file,depth,number}));
   source=expanded.text;
-  const kernel=kernelFactory(),{I,F,invoke}=kernel, initial=I.slice();
+  const kernel=kernelFactory(),{I,F,invoke}=kernel;
   const params=[], commands=[],rows=source.replace(/^\uFEFF/,'').split(/\r?\n/);
   let cmd,study,stop=false;
   const marked=/("[^"]*")|([\w/-]+)(\s*=\s*)([-+]?(?:\d+\.?\d*|\.\d+)(?:[eEdD][-+]?\d+)?)([^\s"\[]*)\[S\]/gi;
@@ -774,7 +781,8 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
     }).join('\n');
   }
   const plain=recipe(null);
-  const result=processFlow(plain,files,progress,()=>kernel,record,watch);
+  const initial=commands.length?I.slice():null;
+  const result=processFlow(plain,files,progress,()=>kernel,record,watch,null,compact?2048:50000);
   if(record)return result;
   result.studies=[];
   result.macros=macroLog;
@@ -807,7 +815,7 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
 
     function trial(vector,until=line){
       I.set(initial);
-      return processFlow(render(vector,until-1),files,()=>{},()=>kernel).plots.at(-1);
+      return processFlow(render(vector,until-1),files,()=>{},()=>kernel,null,null,null,0).plots.at(-1);
     }
     const base=trial(start);
     const study={cmd,line,params:selected};

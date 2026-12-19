@@ -1,5 +1,8 @@
 'use strict';
 const {app,BrowserWindow,Menu,session,dialog} = require('electron');
+const os=require('node:os');
+const compact=!process.argv.includes('--vlsi-full')&&(process.argv.includes('--vlsi-compact')||
+  os.totalmem()<=4.5*1024**3||os.availableParallelism()<=2);
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
@@ -51,7 +54,7 @@ else{
     local.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(_,cb)=>cb({cancel:true}));
     primary=new BrowserWindow({title,show:false,width:1480,height:960,minWidth:820,minHeight:560,
       backgroundColor:'#0b1c38',icon:path.join(__dirname,'studio.png'),
-      webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
+      webPreferences:{additionalArguments:compact?['--vlsi-compact']:[],preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
     primary.on('page-title-updated',e=>e.preventDefault());
     primary.on('closed',()=>app.quit());
     primary.once('ready-to-show',()=>{primary.maximize();primary.show()});

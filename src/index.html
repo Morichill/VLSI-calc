@@ -70,8 +70,14 @@
 <script id="worker" type="text/plain">/*CORE*/
 onmessage=e=>{
   try{
-    const [source,files,record,watch,legacyDate,stamp]=e.data;
-    const result=simulate(source,files,(i,n,cmd,detail)=>postMessage({i,n,cmd,detail}),()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch);
+    const [source,files,record,watch,legacyDate,stamp,compact]=e.data;
+    let lastUpdate=-Infinity;
+    function progress(i,n,cmd,detail){
+      const now=performance.now();
+      if(compact&&!watch&&i>0&&i<n-1&&now-lastUpdate<100)return;
+      lastUpdate=now;postMessage({i,n,cmd,detail});
+    }
+    const result=simulate(source,files,progress,()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch,compact);
     if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
     else postMessage({result});
   }catch(error){postMessage({error:error.message})}

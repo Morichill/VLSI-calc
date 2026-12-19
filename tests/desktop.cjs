@@ -7,13 +7,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   const project=path.join(dir,'Проверка.vlsi');
   const recipe='GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=10\nPLOT';
   fs.writeFileSync(project,JSON.stringify({format:'VLSI-Studio',version:1,name:'Проверка',active:0,routes:[{name:'example.ice',source:recipe,files:{}}]}));
-  const app=await _electron.launch({executablePath:exe,args:['--user-data-dir='+path.join(dir,'profile'),project],timeout:30000});
+  const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+path.join(dir,'profile'),project],timeout:30000});
   try{
     const page=await app.firstWindow();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.waitForFunction(()=>typeof projectName!=='undefined'&&projectName==='Проверка'&&typeof current!=='undefined'&&Math.abs(current?.ox-.025771133)<1e-7,null,{timeout:20000});
     assert.equal(await page.evaluate(()=>typeof require),'undefined');
     assert(await app.evaluate(({app})=>app.isPackaged));
+    assert(await page.evaluate(()=>compactMode&&result.frameLimit===2048));
+    console.log('Working sets KiB',await app.evaluate(({app})=>app.getAppMetrics().map(x=>[x.type,x.memory.workingSetSize])));
     await page.click('#materials');
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');

@@ -4,7 +4,7 @@ Object.assign(strings,{
   syncEvo:'Сравнить по времени|Sync by time|按时间同步',solvedFrame:'Кадр расчёта|Solved frame|计算帧',
   interpFrame:'Интерполяция|Interpolated|插值',frameList:'Кадры|Frames|帧',openPlot:'Открыть снимок|Open snapshot|打开快照',
   frameHint:'Бирюзовая линия показывает движение границы Si в нм. Оранжевая показывает температуру. Точки PLOT открывают рассчитанные профили. Между кадрами линейно меняются только геометрия и температура.|Teal shows Si interface displacement in nm. Orange shows temperature. PLOT points open solved profiles. Only geometry and temperature are interpolated.|青色表示硅界面位移（nm），橙色表示温度。PLOT 点打开计算分布。仅几何和温度插值。',
-  saveMotion:'Запомнить серию|Keep series|保留序列',limitSteps:'Записаны первые 50 000 внутренних шагов|First 50,000 internal steps kept|仅保留前 50000 个内部步',
+  saveMotion:'Запомнить серию|Keep series|保留序列',limitSteps:'Записаны первые {N} внутренних шагов|First {N} internal steps kept|仅保留前 {N} 个内部步',
   gasChanged:'Смена среды|Ambient changed|气氛改变',crossTime:'Найти смещение Si, нм|Find Si shift, nm|查找硅位移，nm'
 });
 let heldMotion=null;
@@ -26,7 +26,7 @@ $('evolve').onclick=()=>{
   dialog(tr('evolve'),'<div id="motion" class="scienceLab"><div class="measureTools"><select id="experiment">'+options+'</select><button id="keepMotion">'+tr('saveMotion')+'</button><label>'+tr('syncEvo')+' <select id="syncEvo"></select></label><button id="saveMotion">JSON ↓</button></div>'+
   '<div id="movingLayers"></div><input id="motionTime" type="range" min="0" step="any" value="0" style="width:100%">'+
   '<div class="measureTools"><button id="playMotion">▶</button><select id="motionSpeed">'+[.25,1,4,16].map(v=>opt(v,v+'×')).join('')+'</select><label><input type="checkbox" id="gasStop" checked>'+tr('gasStop')+'</label><span id="motionState" role="status"></span></div>'+
-  '<div class="measureTools"><label>'+tr('frameList')+' <select id="motionFrame"></select></label><button id="openMotion">'+tr('openPlot')+'</button><label>'+tr('crossTime')+' <input id="shiftTarget" type="number" step="any" value="5"></label><button id="findMotion">→</button></div><small>'+tr('frameHint')+(result.truncated?' '+tr('limitSteps'):'')+'</small></div>');
+  '<div class="measureTools"><label>'+tr('frameList')+' <select id="motionFrame"></select></label><button id="openMotion">'+tr('openPlot')+'</button><label>'+tr('crossTime')+' <input id="shiftTarget" type="number" step="any" value="5"></label><button id="findMotion">→</button></div><small>'+tr('frameHint')+(result.truncated?' '+tr('limitSteps').replace('{N}',result.frameLimit):'')+'</small></div>');
   $('motionSpeed').value='1';$('experiment').value=current.experiment;
   const sync=()=>{$('syncEvo').innerHTML=opt('','—')+options+(heldMotion?opt('held',heldMotion.name):'')};
   sync();

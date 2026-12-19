@@ -51,7 +51,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
    const text=rsReplace(rsReplace(p.recipe,p.la,p.ka,A),p.lb,p.kb,B);
    return {n:i+1,A,B,state:'pending',attempts:0,reused:false,oxide_nm:null,Xj_um:null,Rs_ohm:null,peak_cm3:null,text,message:''};
   });
-  return {profile_ms:{},workers:Math.min(4,N,Math.floor(p.memory/32)),nx:a.length,ny:b.length,rows};
+  return {profile_ms:{},workers:Math.min(compactMode?1:4,N,Math.floor(p.memory/32)),nx:a.length,ny:b.length,rows};
  },view:rsSeriesView,
  setup({id,result,calculate}){
   let workers=[];
@@ -71,7 +71,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
    const r=result(),queue=r.rows.filter(v=>v.state===(failed?'failed':'pending'));
    if(!queue.length)return;
    const url=URL.createObjectURL(new Blob([$('worker').textContent,'\nonmessage=',rsJob.toString()],{type:'text/javascript'}));
-   let active=0;
+   let active=0,completed=0,lastPaint=0;
    function next(w){
     if(!workers.includes(w))return;
     const row=queue.shift();
@@ -79,12 +79,12 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
      row.state='running';row.attempts++;row.message='';active++;
      w.onmessage=({data})=>{
       if(!workers.includes(w))return;
-      active--;const {times,...out}=data;Object.assign(row,out);if(times)r.profile_ms[row.n]=times;next(w);
+      active--;completed++;const {times,...out}=data;Object.assign(row,out);if(times)r.profile_ms[row.n]=times;next(w);
      };
      w.onerror=e=>{e.preventDefault();w.onmessage({data:{state:'failed',message:e.message}})};
      w.postMessage({line:Math.min(r.input.la,r.input.lb),text:row.text});
     }else if(!active)halt();
-    refresh();
+    if(completed<=1||!active||performance.now()-lastPaint>=100){refresh();lastPaint=performance.now()}
    }
    try{workers=trGrid(Math.min(r.workers,queue.length),()=>new Worker(url));workers.forEach(next)}
    finally{URL.revokeObjectURL(url)}

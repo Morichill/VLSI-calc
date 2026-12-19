@@ -33,6 +33,7 @@ examples['new.ice']=['GRID','SUBSTR','PLOT'].map(recipe).join('\n');
 examples['fit.ice']=['GRID','SUBSTR','DOCUMENT'].map(recipe).join('\n')+'\nDEPOSIT OXTHI=0.05um[S]\nPLOT\nSENSITIV DO=TRUE\nOPTIMIZE OXTHI=0.08um ACCUR=0.005 MXSTEP=30';
 let files=Object.create(null);
 const presets=['ex8','ex7','ex9','lab','fit','new'];
+const compactMode=window.studioDesktop?.compact??(navigator.deviceMemory<=4||navigator.hardwareConcurrency<=2);
 let lang=0, preset='ex8', fileName='ex8.ice', visual=true, changed=false,worker=null,result=null,table=false,log=true;
 let hidden=new Set(), lastError='',progress='', markers=[], labels=[], current=null;
 const tr=k=>strings[k]?.split('|')[lang]??k;
@@ -220,7 +221,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     statusText();stages();draw();
   };
   worker.onerror=e=>{cancel();lastError=e.message||tr('failed');statusText();draw()};
-  worker.postMessage([payload,files,record,watch,strictICE]);
+  worker.postMessage([payload,files,record,watch,strictICE,null,compactMode]);
 }
 $('run').onclick=()=>{if(worker){if(docs[active].trace)docs[active].trace.reason=tr('stop');cancel();statusText();draw()}else run()};
 
