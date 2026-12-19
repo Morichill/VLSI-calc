@@ -14,8 +14,34 @@ const io=(()=>{
     if(n>8192||ptr+n>B.length)bad();
     for(let j=0;j<n;j++)B[ptr+j]=str.charCodeAt(j)||32;
   }
+  // GFMT builds one or two 9-character edit descriptors. Decode only
+  // the bounded grammar emitted by EXPFMT, never evaluate format text.
+  function scanFormat(text){
+    const fields=[];
+    let scale=0;
+    const m=text.trim().match(/^\(T2,(.*)\)$/);
+    if(!m)bad();
+    let rest=m[1];
+    fields.push(' ');
+    while(rest){
+      const token=rest.match(/^(?:([01])P([EF])(\d+)\.(\d+)|([1-9])X|'(,  )')\s*(?:,|$)/);
+      if(!token||fields.length>8)bad();
+      if(token[6])fields.push(token[6]);
+      else if(token[5])fields.push(' '.repeat(+token[5]));
+      else{
+        scale=+token[1];
+        const w=+token[3],d=+token[4];
+        if(w>16||d>9)bad();
+        fields.push({op:token[2]==='E'?4:6,w,d,scale});
+      }
+      rest=rest.slice(token[0].length);
+    }
+    return fields;
+  }
   function decode(a){
+    if(typeof a==='string')return scanFormat(a);
     if(!a)return null;
+    const experimental=a>=0x5d432&&a<=0x5d4d4;
     const fields=[];
     let repeat=1,scale=0;
     while(fields.length<2048){
@@ -29,7 +55,7 @@ const io=(()=>{
       if(op===8||op===15){
         const n=at(a);a+=4;
         if(n>4096)bad();
-        fields.push(op===8?string(a,n):' '.repeat(n));
+        fields.push(op===8?string(a,n):' '.repeat(experimental?n-1:n));
         if(op===8)a+=n;
         continue;
       }
@@ -113,6 +139,7 @@ const io=(()=>{
       case 'IOClose':eax=0;break;
       case 'SetStat':case 'SetUnit':case 'SetErr':case 'SetEnd':break;
       case 'SetIOS':ios=eax;I[ios>>2]=0;break;
+      case 'FmtScan':format=get(eax);if(io.trace)io.trace.push(['format',format]);break;
       case 'SetFmt':format=eax;break;
       case 'SetIntl':internal=eax;break;
       case 'IORew':index=0;col=0;eax=0;break;
@@ -153,7 +180,7 @@ const io=(()=>{
     put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
     put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
   }
-  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).trimEnd())},start(text,plot=false){
+  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

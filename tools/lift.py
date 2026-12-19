@@ -26,7 +26,7 @@ EPI EPIDGL NEWVER NEWDIS OXDIFT PDCON1 PDCON2 PDPAR1 PDPAR2 NCARR CLBER CLBER1
 OED IMPLAN PEARSN IMPINT SETDOC ETCH DEPOS ELPOS DIVIDE OXITRI SENINP
 UMOD CNIEFF POISSO UTH RESDEP CHASUM SESTRT SENSIT OPTIM ORTHO PLOTER AXIS FRAME MARKS PLCUR PLOMAX PLSCUR PUTMRK STOCUR UDPLOT USTYLE PENPATH
 BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE PSHEET PSYMBL PNWPEN PPLEND
-PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
+GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
 def scan(n):
@@ -94,11 +94,11 @@ def translate(i):
         return 'I[0x90100>>2]|='+('1' if i.address==0x42590 else '2')
     if m == 'call':
         name = rev[int(a,16)]
-        if i.address==0x46d10 and name=='MACHIN':
+        if i.address in (0x46d10,0x38db1) and name=='MACHIN':
             return 'io.stamp(io.now,!!io.legacyDate)'
         if name in names:
             return 'esp-=4; '+name+'()'
-        if (0x2b2b0<=i.address<0x2bb40 or 0x46120<=i.address<0x4ada0 or 0x53fd0<=i.address<=0x546ef or 0x3cb50<=i.address<0x3e1b0 or 0x48370<=i.address<=0x483fd or 0x30bb0<=i.address<=0x38d9e or 0x39750<=i.address<=0x39d17) and (name.startswith('RT@') or name.startswith('IF@X')):
+        if (0x2b2b0<=i.address<0x2bb40 or 0x46120<=i.address<0x4ada0 or 0x53fd0<=i.address<=0x546ef or 0x3cb50<=i.address<0x3e1b0 or 0x48370<=i.address<=0x483fd or 0x30bb0<=i.address<=0x39434 or 0x39e70<=i.address<=0x3a14d or 0x39750<=i.address<=0x39d17) and (name.startswith('RT@') or name.startswith('IF@X')):
             return 'io.call("'+name[3:]+'")'
         return runtime[name]
     if m=='sar':
@@ -202,7 +202,7 @@ function invoke(name,args=[]){
     yield Path("tools/extended.js").read_text(encoding="utf-8-sig")
     yield Path("tools/records.js").read_text(encoding="utf-8-sig")
     # Only the constant pools and model tables, no executable instructions.
-    for start,end in [(0x62324,0x62384),(0x5b168,0x5b2d0),(0x6363c,0x637f0),(0x63d0c,0x63de0),(0x5d778,0x5dc00),(0x62cbc,0x62d4c),(0x5ee6c,0x5ef10),(0x5c010,0x5d638),(0x62600,0x62c0c),(0x58360,0x58380),(0x58540,0x58724),(0x5d638,0x5d7a0),(0x5eaf0,0x60068),(0x62c0c,0x62c98),(0x61b08,0x61ba0),(0x65294,0x670c4),(0x68a70,0x697d4)]:
+    for start,end in [(0x689f0,0x68a70),(0x62324,0x62384),(0x5b168,0x5b2d0),(0x6363c,0x637f0),(0x63d0c,0x63de0),(0x5d778,0x5dc00),(0x62cbc,0x62d4c),(0x5ee6c,0x5ef10),(0x5c010,0x5d638),(0x62600,0x62c0c),(0x58360,0x58380),(0x58540,0x58724),(0x5d638,0x5d7a0),(0x5eaf0,0x60068),(0x62c0c,0x62c98),(0x61b08,0x61ba0),(0x65294,0x670c4),(0x68a70,0x697d4)]:
         import base64
         yield f"new Uint8Array(view.buffer).set(Uint8Array.from(atob('{base64.b64encode(data[start:end]).decode()}'),c=>c.charCodeAt(0)),{start})"
     for start,end in [(0x5e788,0x5e794),(0x5e92d,0x5e92e),(0x600d8,0x60110),(0x6340c,0x635d4),(0x63e6c,0x63ea0)]:

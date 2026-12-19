@@ -151,4 +151,18 @@ for(const element of ['B','P','Sb','As','Ga','Al']){
   close(film[1].curves.find(c=>c.symbol==='P').y[0],4e17);
   close(film[4].interfaceShift-film[3].interfaceShift,.05);
 }
+
+
+// Dynamic 1PE / 0PF Watcom formats and a complete save/load round trip.
+{
+ const src='TITLE TITLE="test"\n'+boron+'PARAMS TEXT1="header"\n';
+ const exp=run(src+'DATA FILE=test.out MODE="Save: Experimental data format"\nPLOT');
+ const txt=exp.saved[0].text;
+ assert.match(txt,/^ICECREM V\. 4\.3/);
+ assert.match(txt,/\r\ntest +\r\nheader +\r\n 2\.273E-03\r\n BORON/);
+ assert.match(txt,/ 1\.E30, +1\.E30\r\n BORON +ACTIVE/);
+ assert.deepEqual(exp.plots[0].curves,run(src+'PLOT').plots[0].curves);
+ const again=run('DATA FILE=test.out MODE="Load: Experimental profiles"\nPLOT',{'test.out':txt});
+ close(again.plots[0].curves[0].y.at(-1),1e15);
+}
 console.log('Advanced tests passed');

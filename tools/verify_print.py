@@ -4,12 +4,17 @@ from win386 import Machine, R, SP, BP
 
 def original(lines,clip,height,leading):
     m=Machine()
+    m.hook('GLOBALLOCK',lambda:m.ret(16<<16 | 0x8000,1))
+    m.hook('GLOBALUNLOCK',lambda:m.ret(1,1))
     for i,line in enumerate(lines):
-        addr=0x8000+81*i
+        addr=0x90000
         m.m.mem_write(addr,line.encode('ascii')[:80].ljust(80)+b'!')
         m.w(SP,0xefffc)
         m.w(R[0],addr)
-        m.run(0x54e8,0x5510)
+        m.run(0x54e8)
+        assert m.string(0x8000+81*i,81)==line[:80].rstrip(' ')
+    assert m.word(0x7d8a4)==len(lines)
+    assert m.word(0x7d8a0)==max((len(s[:80].rstrip(' ')) for s in lines),default=0)
     bp=0xdf000
     m.w(BP,bp)
     m.w(SP,bp-0x200)
@@ -28,7 +33,6 @@ def original(lines,clip,height,leading):
         n,ptr,y,x=[m.word(m.r(SP)+4*i) for i in range(1,5)]
         pages[-1].append([x,y,m.string(ptr,n) if n else ''])
         m.ret(1,5)
-    m.hook('GLOBALLOCK',lambda:m.ret(16<<16 | 0x8000,1))
     m.hook('ENDPAGE',lambda:m.ret(1,1))
     m.hook('STARTPAGE',start)
     m.hook('sprintf_',fmt)

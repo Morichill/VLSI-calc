@@ -218,6 +218,7 @@ $('export').onclick=()=>{
   actions.push(['HPGL · '+tr('chart'),()=>download(stem+'.plt',current.hpgl||hpgl(current))]);
   for(const [name,text] of plotFiles())actions.push([name,()=>download(name,text)]);
   extraExports(actions,stem);
+  actions.push(['OUT · Win386 / Fortran',()=>run({index:current.i,name:stem+'-win386.out',mode:'save: experimental data format'},runUntil)]);
   result.saved.forEach(s=>actions.push([s.name,()=>download(s.name,s.text??outFile(s.plot))]));
   dialog(tr('export'),actions.map(([label])=>'<button class="choice">'+icon('download')+esc(label)+'</button>').join(''));
   $('content').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{actions[i][1]();$('dialog').close()});

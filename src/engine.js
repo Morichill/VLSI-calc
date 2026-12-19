@@ -107,13 +107,22 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     const input=mode.startsWith('load:');
     if(input&&!Object.hasOwn(files,key))fail('FILE',key);
     if(mode==='save: experimental data format'){
-      const plot=snapshot();
-      saved.push({name:p.FILE,plot});
-      files[key]=[title,'','',plot.ox,...plot.curves.flatMap(c=>[false,true].flatMap(active=>[
-        c.symbol+(active?' ACTIVE':''),...plot.x.slice(active?plot.no:0).flatMap((x,i)=>[
-          ...(!active&&i===plot.no?[x+' '+c.boundary]:[]),x+' '+(active?c.active[i+plot.no]:c.y[i])
-        ]),'1e30 1e30'
-      ]))].join('\n');
+      if(!ip(0x749a8))fail('EMPTY');
+      // The Watcom exporter uses two fixed CHAR*64 records and dynamic
+      // GFMT descriptors. Preserve these COMMON strings across a save.
+      const bytes=new Uint8Array(I.buffer,0x689f0,128),prev=bytes.slice();
+      try{
+        bytes.fill(32);
+        [metadata[0]||'',title].forEach((v,j)=>{
+          for(let i=0;i<Math.min(v.length,64);i++){
+            const code=v.charCodeAt(i);
+            bytes[64*j+i]=code>=32&&code<=126?code:63;
+          }
+        });
+        io.start();call('EXPFMT');
+        const text=io.text().split('\r\n').map((v,i)=>i>=3&&/^\s*[-+.\d]/.test(v)?v.trimEnd():v).join('\r\n');
+        files[key]=text;saved.push({name:p.FILE,text});
+      }finally{bytes.set(prev)}
       cache.delete(key);
       return;
     }
@@ -407,6 +416,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(!record||record.index!==plots.length)return;
     const prev=p;
     try{
+      if(record.mode==='save: experimental data format'){
+        p={FILE:record.name};transfer(record.mode);return;
+      }
       if(record.mask){p={...record.mask,FILE:record.name};printProfile(snapshot());return}
       p={FILE:record.name,COMPOWER:String(!!record.power)};
       transfer(record.mode);
