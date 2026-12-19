@@ -20,7 +20,7 @@ function traceDialog(){
       const row=rows[op.line];
       return '<button data-trace="'+i+'"><small>'+(op.line+1)+' · '+esc(row.file)+' #'+row.number+' · '+row.line+'</small>'+esc(op.raw)+'</button>';
     }).join('')+'</div><b>'+tr('stack')+'</b><pre id="callStack"></pre><div class="actions">'+btn('stepThrough','breakHere')+btn('stepOut','leaveMacro')+'</div>'+
-    '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p>'+btn('saveExpanded','expandSave'));
+    '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p>'+btn('saveExpanded','expandSave')+'<button id="winExport">Win386 · .ice</button><p id="winExportError" role="alert"></p>');
   let index=0;
   function select(i){
     index=i;const row=rows[ops[i].line],frame=row.stack.at(-1);
@@ -58,6 +58,10 @@ function traceDialog(){
       return {'=':a===b,'==':a===b,'!=':a!==b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b}[m[2]];
     });
     if(i<0)$('matchNote').textContent=tr('noMatch');else execute(i);
+  };
+  $('winExport').onclick=()=>{
+    try{download(fileName.replace(/\.ice$/i,'')+'-win386.ice',winExport(trace))}
+    catch(e){$('winExportError').textContent=e.message}
   };
   $('saveExpanded').onclick=()=>download(fileName.replace(/\.ice$/i,'')+'-expanded.ice',trace.text);
 }

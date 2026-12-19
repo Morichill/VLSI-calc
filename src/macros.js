@@ -2,7 +2,7 @@
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
   const calls=[],lines=[],visits=new Map();
-  let size=0;
+  let size=0,ended=false;
   function visit(text,file,args,parents,callsite){
     const n=parents.length;
     const fail=(line,code,what)=>{throw Error([parents[0]?.rootLine||line,code,[...parents.slice(1).map(f=>f.file),file].join(' → ')+' · '+line+' · '+what].join('|'))};
@@ -20,9 +20,9 @@ function expandICE(source,files,pathKey,root='main.ice'){
         return vars[key];
       });
     }
-    const rows=text.replace(/^\uFEFF/,'').split(/\r?\n/);
-    for(const [i,row] of rows.entries()){
-      const line=i+1;
+    const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    for(let i=0;i<rows.length&&!ended;i++){
+      const row=rows[i],line=i+1;
       const def=row.match(/^\s*#@(param|local)\s+([a-z_]\w*):(\w+)(?:\s*=\s*(?:"([^"]*)"|(\S+)))?\s*$/i);
       if(def){
         const key=def[2].toUpperCase(),type=def[3].toLowerCase();
@@ -37,8 +37,16 @@ function expandICE(source,files,pathKey,root='main.ice'){
         continue;
       }
       if(/^\s*#@(param|local)\b/i.test(row))fail(line,'SYNTAX',row);
-      const expanded=/^\s*[#!*]/.test(row)?row:substitute(row,line);
-      if(/^\s*MACRO\s+/i.test(expanded)&&expanded.trim().toUpperCase()!=='MACRO'){
+      let expanded=/^\s*[#!*]/.test(row)?row:substitute(row,line);
+      if(/^\s*MACRO(?:\s|$)/i.test(expanded)){
+        for(let j=i+1;j<rows.length;j++){
+          if(/^\s*(?:$|[!*]|#(?!@))/.test(rows[j]))continue;
+          if(!/^\s*[a-z_]\w*\s*=/i.test(rows[j]))break;
+          expanded+=' '+substitute(rows[j].trim(),j+1);i=j;
+        }
+      }
+      if(/^\s*END\s*$/i.test(expanded))ended=true;
+      if(/^\s*MACRO\s+\S/i.test(expanded)){
         const params=Object.create(null);
         let input=expanded.trim().slice(5).trim();
         while(input){

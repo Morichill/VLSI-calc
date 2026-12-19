@@ -35816,7 +35816,7 @@ if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies};
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
   const calls=[],lines=[],visits=new Map();
-  let size=0;
+  let size=0,ended=false;
   function visit(text,file,args,parents,callsite){
     const n=parents.length;
     const fail=(line,code,what)=>{throw Error([parents[0]?.rootLine||line,code,[...parents.slice(1).map(f=>f.file),file].join(' → ')+' · '+line+' · '+what].join('|'))};
@@ -35834,9 +35834,9 @@ function expandICE(source,files,pathKey,root='main.ice'){
         return vars[key];
       });
     }
-    const rows=text.replace(/^\uFEFF/,'').split(/\r?\n/);
-    for(const [i,row] of rows.entries()){
-      const line=i+1;
+    const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    for(let i=0;i<rows.length&&!ended;i++){
+      const row=rows[i],line=i+1;
       const def=row.match(/^\s*#@(param|local)\s+([a-z_]\w*):(\w+)(?:\s*=\s*(?:"([^"]*)"|(\S+)))?\s*$/i);
       if(def){
         const key=def[2].toUpperCase(),type=def[3].toLowerCase();
@@ -35851,8 +35851,16 @@ function expandICE(source,files,pathKey,root='main.ice'){
         continue;
       }
       if(/^\s*#@(param|local)\b/i.test(row))fail(line,'SYNTAX',row);
-      const expanded=/^\s*[#!*]/.test(row)?row:substitute(row,line);
-      if(/^\s*MACRO\s+/i.test(expanded)&&expanded.trim().toUpperCase()!=='MACRO'){
+      let expanded=/^\s*[#!*]/.test(row)?row:substitute(row,line);
+      if(/^\s*MACRO(?:\s|$)/i.test(expanded)){
+        for(let j=i+1;j<rows.length;j++){
+          if(/^\s*(?:$|[!*]|#(?!@))/.test(rows[j]))continue;
+          if(!/^\s*[a-z_]\w*\s*=/i.test(rows[j]))break;
+          expanded+=' '+substitute(rows[j].trim(),j+1);i=j;
+        }
+      }
+      if(/^\s*END\s*$/i.test(expanded))ended=true;
+      if(/^\s*MACRO\s+\S/i.test(expanded)){
         const params=Object.create(null);
         let input=expanded.trim().slice(5).trim();
         while(input){
@@ -44788,7 +44796,7 @@ if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies};
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
   const calls=[],lines=[],visits=new Map();
-  let size=0;
+  let size=0,ended=false;
   function visit(text,file,args,parents,callsite){
     const n=parents.length;
     const fail=(line,code,what)=>{throw Error([parents[0]?.rootLine||line,code,[...parents.slice(1).map(f=>f.file),file].join(' → ')+' · '+line+' · '+what].join('|'))};
@@ -44806,9 +44814,9 @@ function expandICE(source,files,pathKey,root='main.ice'){
         return vars[key];
       });
     }
-    const rows=text.replace(/^\uFEFF/,'').split(/\r?\n/);
-    for(const [i,row] of rows.entries()){
-      const line=i+1;
+    const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    for(let i=0;i<rows.length&&!ended;i++){
+      const row=rows[i],line=i+1;
       const def=row.match(/^\s*#@(param|local)\s+([a-z_]\w*):(\w+)(?:\s*=\s*(?:"([^"]*)"|(\S+)))?\s*$/i);
       if(def){
         const key=def[2].toUpperCase(),type=def[3].toLowerCase();
@@ -44823,8 +44831,16 @@ function expandICE(source,files,pathKey,root='main.ice'){
         continue;
       }
       if(/^\s*#@(param|local)\b/i.test(row))fail(line,'SYNTAX',row);
-      const expanded=/^\s*[#!*]/.test(row)?row:substitute(row,line);
-      if(/^\s*MACRO\s+/i.test(expanded)&&expanded.trim().toUpperCase()!=='MACRO'){
+      let expanded=/^\s*[#!*]/.test(row)?row:substitute(row,line);
+      if(/^\s*MACRO(?:\s|$)/i.test(expanded)){
+        for(let j=i+1;j<rows.length;j++){
+          if(/^\s*(?:$|[!*]|#(?!@))/.test(rows[j]))continue;
+          if(!/^\s*[a-z_]\w*\s*=/i.test(rows[j]))break;
+          expanded+=' '+substitute(rows[j].trim(),j+1);i=j;
+        }
+      }
+      if(/^\s*END\s*$/i.test(expanded))ended=true;
+      if(/^\s*MACRO\s+\S/i.test(expanded)){
         const params=Object.create(null);
         let input=expanded.trim().slice(5).trim();
         while(input){
@@ -45367,6 +45383,50 @@ function winPages(text,clipHeight,height,leading=0){
  return {pages,rows,step,declared,clipped};
 }
 if(typeof module!=='undefined')module.exports=winPages;
+
+'use strict';
+// Export a flat ICE file. Never forward Studio-only directives to ReadProcessFile_.
+function winExport(trace){
+ const read=typeof module!=='undefined'?require('./winReader'):winRead;
+ const {combos}=typeof module!=='undefined'?require('./winTable'):winTable;
+ const names={B:'Boron',P:'Phosphorus',SB:'Antimony',AS:'Arsenic',AL:'Aluminium',GA:'Gallium',ALUMINUM:'Aluminium'};
+ const rows=trace.lines.map(({text})=>/^\s*[#!*]/.test(text)?text.replace(/^\s*[#!*]/,'*'):
+   text.replace(/"[^"]*"|[\w/-]+(?=\s*=)/g,s=>s.startsWith('"')?s:s.toUpperCase()));
+ function fail(line,key){
+  const origin=trace.lines[line-1];
+  throw Error(origin.file+' · '+origin.line+' · '+key);
+ }
+ // Rewrite from right to left so that the original column offsets remain valid.
+ const fields=read(rows.join('\n')).fields.sort((a,b)=>b.line-a.line||b.offset-a.offset);
+ for(const {value,type,unit,line,offset} of fields){
+  if(type==='F')continue;
+  let v=value.replace(/^"(.*)"$/,'$1');
+  if(type==='B'){
+   const name=unit.endsWith('ELEM')||unit==='ELEMENT'?names[v.toUpperCase()]||v:v;
+   v=Object.keys(combos[unit]).find(x=>x.toLowerCase()===name.toLowerCase())??v;
+   if(/\s/.test(v))v='"'+v+'"';
+  }else if(type==='L')v=v.toUpperCase();
+  else if(type==='R'&&!v.startsWith('[void]')){
+   const match=v.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:[eEdD][-+]?\d+)?)([^\s\[]*)(\[S\])?$/i);
+   if(!match)fail(line,value);
+   const [,number,u,flag]=match;
+   const suffix=u.replace(/[µμ]/g,'u').replace('°','o').toLowerCase();
+   const factor=!u||suffix===unit.toLowerCase()?1:
+     {'um:nm':.001,'min:s':1/60,'min:h':60,'oc:c':1,'kev:ev':.001,'cm^-3:cm-3':1,'cm^-2:cm-2':1}[unit.toLowerCase()+':'+suffix];
+   if(!factor)fail(line,value);
+   const num=number.replace(/[dD]/,'e');
+   v=(factor===1?num:String(Number(num)*factor))+(u&&unit!=='-'?unit:'')+(flag?'[S]':'');
+  }
+  const row=rows[line-1];
+  rows[line-1]=row.slice(0,offset)+v+row.slice(offset+value.length);
+ }
+ const out=rows.join('\r\n')+'\r\n';
+ const error=read(out).errors[0];
+ if(error)fail(error.line,error.code+' · '+error.token);
+ rows.forEach((row,i)=>{if(/[^\t\x20-\x7e]/.test(row))fail(i+1,'ASCII')});
+ return out;
+}
+if(typeof module!=='undefined')module.exports=winExport;
 
 const strings={
 analysis:'Анализ|Analysis|分析',dose:'Доза в Si|Dose in Si|硅中剂量',junctions:'Смена типа легирования|Doping type changes|掺杂类型变化',cm2:'см⁻²|cm⁻²|cm⁻²',
@@ -56741,7 +56801,7 @@ function traceDialog(){
       const row=rows[op.line];
       return '<button data-trace="'+i+'"><small>'+(op.line+1)+' · '+esc(row.file)+' #'+row.number+' · '+row.line+'</small>'+esc(op.raw)+'</button>';
     }).join('')+'</div><b>'+tr('stack')+'</b><pre id="callStack"></pre><div class="actions">'+btn('stepThrough','breakHere')+btn('stepOut','leaveMacro')+'</div>'+
-    '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p>'+btn('saveExpanded','expandSave'));
+    '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p>'+btn('saveExpanded','expandSave')+'<button id="winExport">Win386 · .ice</button><p id="winExportError" role="alert"></p>');
   let index=0;
   function select(i){
     index=i;const row=rows[ops[i].line],frame=row.stack.at(-1);
@@ -56779,6 +56839,10 @@ function traceDialog(){
       return {'=':a===b,'==':a===b,'!=':a!==b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b}[m[2]];
     });
     if(i<0)$('matchNote').textContent=tr('noMatch');else execute(i);
+  };
+  $('winExport').onclick=()=>{
+    try{download(fileName.replace(/\.ice$/i,'')+'-win386.ice',winExport(trace))}
+    catch(e){$('winExportError').textContent=e.message}
   };
   $('saveExpanded').onclick=()=>download(fileName.replace(/\.ice$/i,'')+'-expanded.ice',trace.text);
 }

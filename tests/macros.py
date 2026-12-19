@@ -32,6 +32,10 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     with p.expect_download() as dl:p.click('#saveExpanded')
     text=dl.value.path().read_text()
     assert 'MACRO' not in text and 'OXTHI=120nm' in text and 'OXTHI=50nm' in text
+    with p.expect_download() as flat:p.click('#winExport')
+    ice=flat.value.path().read_bytes()
+    assert b'ELEM=Boron' in ice and b'OXTHI=0.05um\r\n' in ice and b'MACRO' not in ice
+    assert not p.evaluate('s=>winRead(s).errors',ice.decode())
     p.click('#runIf')
     p.wait_for_selector('#canvas svg')
     assert '120' in p.inner_text('#metrics') and '#2' in p.inner_text('#state')
@@ -39,7 +43,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     p.click('#stepOut')
     p.wait_for_selector('#canvas svg')
     assert p.locator('#legend button').count()==2
-    files['a.mac']='MACRO FILE=anneal.mac D=100s'
+    assert p.evaluate(r'''()=>expandICE('MACRO\r FILE=ok.mac\rEND\rMACRO FILE=missing.mac',{'ok.mac':'GRID'},iceKey).text''')=='GRID\nEND'
+    files['a.mac']='MACRO\n* comment\n FILE=anneal.mac\n D=100s'
     load()
     p.wait_for_selector('#error:not([hidden])')
     assert 'length' in p.inner_text('#error')
