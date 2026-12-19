@@ -6,7 +6,7 @@ with studio() as p:
         p.select_option('#lang',lang)
         p.click('#coatings')
         assert p.inner_text('#dialogTitle')==title
-        for name in 'adsorb evaporate sputter cvd ald pecvd trench copper silicide cmp mbe epiCvd carbonize ebeamFilm magFilm'.split():
+        for name in 'adsorb evaporate sputter cvd ald pecvd trench copper silicide cmp mbe epiCvd carbonize ebeamFilm magFilm columns porosity misfitNet'.split():
             p.click('#'+name+'Lab')
             assert p.inner_text('#dialogTitle')==p.inner_text('#'+name+'Lab')
             assert p.locator('.labMenu [aria-current=page]').count()==1
@@ -25,4 +25,4 @@ with studio() as p:
     p.set_input_files('#sheetFile',dict(name='bad.txt',mimeType='text/plain',buffer=b'2 1\n10 -3'))
     p.wait_for_function("document.querySelector('#sheetError').textContent.length>0")
     assert p.is_disabled('#sheetCSV')
-print('Fifteen coating labs, three languages, small screen, spectrum upload and exports passed')
+print('Eighteen coating labs, three languages, small screen, spectrum upload and exports passed')

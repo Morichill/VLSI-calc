@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','coatings','filmStack','growth','epiGrowth','carbonize','vacuumGrowth']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','carbonize','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -64,3 +64,36 @@ for(const compactMode of [true,false]){
  assert(run('magFilm',{p:2}).mean<mag.mean);
  console.log('Compact',compactMode,'Al evaporation and magnetron mean nm',e.mean,mag.mean);
 }
+
+for(const seed of [1,53,123456]){
+ for(const stick of [0,.22,1]){
+  const p=run('porosity',{seed,stick});
+  assert.equal(p.area,192*64+p.open+p.closed);
+  close(p.mean*(1-p.phi),80);
+  close(p.rho*p.mean,2.33*80);
+  assert.equal(p.rows.reduce((a,r)=>a+r.solid,0),64*192);
+  assert.equal(p.map.join('').split('x').length-1,p.closed);
+  assert.deepEqual(p.map,run('porosity',{seed,stick}).map);
+  if(!stick)assert.equal(p.phi,0);
+  else assert(p.closed>0);
+  if(stick===1)assert(p.open>0);
+  assert.equal(p.map.join('').split('o').length-1,p.open);
+ }
+}
+const net=run('misfitNet',{alpha:0});
+close(net.R*.008*net.spacing_nm,.384/2);
+close(net.stress_MPa,-run('misfitNet',{f:-.8,alpha:0}).stress_MPa);
+assert(net.thread_cm2<1e9&&net.energy_J_m2>0);
+assert.equal(run('misfitNet',{h:net.hc}).R,0);
+assert.equal(run('misfitNet',{f:0}).spacing_nm,null);
+close(run('misfitNet',{f:0}).stress_MPa,54);
+close(run('misfitNet',{k:0}).thread_cm2,1e9);
+const col=run('columns');
+assert(col.survivors<32);
+close(col.grains.reduce((a,g)=>a+g.area_nm2,0),240*80);
+close(col.grains.reduce((a,g)=>a+g.surface_nm,0),240);
+assert(run('columns',{anis:0}).rows.every(r=>r.grains===32));
+assert.equal(run('columns',{count:1}).edges,0);
+assert.throws(()=>run('columns',{width:1}));
+assert.throws(()=>run('porosity',{w:90.2}));
+console.log('Porosity, connectivity, misfit, threading and column area checks passed');

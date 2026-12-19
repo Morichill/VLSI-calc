@@ -1,8 +1,8 @@
 'use strict';
 // Matthews–Blakeslee estimate for a 60° dislocation, lengths in nm.
-function trCritical(f,nu){
+function trCritical(f,nu,b=.384){
   if(!f)return null;
-  const b=.384,k=b*(1-nu/4)/(8*Math.PI*Math.abs(f)*(1+nu)*Math.SQRT1_2);
+  const k=b*(1-nu/4)/(8*Math.PI*Math.abs(f)*(1+nu)*Math.SQRT1_2);
   let h=b;
   for(let i=0;i<50;i++)h=Math.max(b,k*(1+Math.log(h/b)));
   return h;

@@ -40,7 +40,9 @@ function growthLab(sheet){
  growthModels.set(name,sheet);
  coatingLab({...sheet,view(r){
   return '<div class="measureTools"><button id="growthKeep">'+labText('Сохранить параметры в проекте|Keep inputs in project|保存参数到项目')+'</button>'+
-   '<button id="growthStack" '+(r.layers.some(f=>f.h>0)?'':'disabled')+'>'+labText('Добавить в стек…|Add to stack…|添加到叠层…')+'</button>'+
+   (r.layers.length?'<button id="growthStack" '+(r.layers.some(f=>f.h>0)?'':'disabled')+'>'+labText('Добавить в стек…|Add to stack…|添加到叠层…')+'</button>':'')+
+   (r.layers.some(f=>f.h>0)?'<span>'+labText('Передать только толщину|Transfer thickness only|仅传递厚度')+'</span>'+
+    ['porosity','misfitNet','columns'].map(k=>'<button data-section="'+k+'">'+labText(growthModels.get(k).title)+'</button>').join(''):'')+
    (r.radial?'<button id="growthRadius">r · h CSV ↓</button>':'')+
    '<span id="growthNote" role="status"></span></div>'+sheet.view(r)+
    '<small>'+labText('Учебная модель. Перед прогнозом подберите коэффициенты по измерениям установки.|Teaching model. Fit coefficients to equipment data before prediction.|教学模型。预测前请使用设备实测数据校准系数。')+'</small>';
@@ -48,6 +50,15 @@ function growthLab(sheet){
   const saved=docs[active].growth?.[name];
   if(saved)for(const [key] of fields)$(id(key)).value=saved[key];
   $('sheetResult').onclick=e=>{
+   const target=e.target.dataset.section;
+   if(target){
+    const h=trSum(result().layers.map(f=>f.h));
+    labSheet(coatingSheets[target+'Lab']);
+    $(target+'_h').value=h;
+    if(target==='columns')$('columns_width').value=h*3;
+    $('sheetRun').click();
+    return;
+   }
    if(e.target.id==='growthRadius')matCurveCSV(name+'-radial.csv',result().radial);
    if(e.target.id==='growthKeep'){
     (docs[active].growth??={})[name]={...result().input};

@@ -46,6 +46,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
     }
+    for(const name of ['porosity','misfitNet','columns']){
+      await page.click('#'+name+'Lab');
+      assert(await page.isEnabled('#sheetJSON'),name);
+      assert(await page.isEnabled('#growthKeep'),name);
+    }
     await page.click('#aldLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#cmpLab');
