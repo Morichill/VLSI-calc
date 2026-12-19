@@ -43,6 +43,7 @@ jobs:
         run: |
           node tests/engine.js
           node tests/advanced.js
+          node --max-old-space-size=96 tests/compact.cjs
           node api/run.cjs api/pn.json > result.json
       - name: Install and start Debian package
         if: runner.os == 'Linux'
