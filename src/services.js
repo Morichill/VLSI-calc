@@ -171,16 +171,46 @@ function printColumns(preview=false){
   };
 }
 const printSettings={size:'A4',dir:'portrait',margin:12,font:9,gray:false};
+Object.assign(strings,{
+ legacyRows:'Строк на листе|Rows per sheet|每页行数',legacyCount:'Листов в макете|Actual sheets|实际页数',
+ legacyCut:'Строк обрезано до 80 знаков|Lines clipped to 80 characters|截断为 80 个字符的行数',
+ legacyTotal:'Число страниц в шапке вычислено по формуле Win386|Header total follows the original Win386 formula|页眉总数按 Win386 原公式计算',
+});
 function listingPreview(file){
-  dialog(file.name,'<pre id="reportText">'+esc(file.text)+'</pre><div class="actions">'+btn('saveListing','save')+btn('printListing','printNow',true)+'</div>');
+  dialog(file.name,'<pre id="reportText">'+esc(file.text)+'</pre><div class="actions">'+btn('saveListing','save')+'<button id="winProof">Win386</button>'+btn('printListing','printNow',true)+'</div>');
+  $('winProof').onclick=()=>winProof(file);
   $('saveListing').onclick=()=>download(file.name,file.text);
   $('printListing').onclick=()=>printSheet('<pre>'+esc(file.text)+'</pre>');
 }
-function printSheet(html){
+function winProof(file){
+  const s=printSettings, [w,h]=({A4:[210,297],A3:[297,420],Letter:[215.9,279.4]})[s.size];
+  const [width,height]=(s.dir==='portrait'?[w,h]:[h,w]).map(v=>(v-2*s.margin)*72/25.4);
+  const initial=Math.min(200,Math.max(3,Math.floor(height/(1.2*s.font))));
+  dialog('Win386 · '+file.name,'<div class="actions"><label>'+tr('legacyRows')+' <input id="winRows" type="number" required min="3" max="200" value="'+initial+'"></label>'+btn('winSave','save')+btn('winPrint','printNow',true)+'</div><p id="winCount"></p><div id="winPreview"></div>');
+  let sheets;
+  function update(){
+    const rows=$('winRows').valueAsNumber,valid=$('winRows').checkValidity();
+    $('winPrint').disabled=$('winSave').disabled=!valid;
+    $('winPreview').replaceChildren();$('winCount').textContent='';
+    if(!valid)return;
+    const step=Math.floor(100*(height-2)/rows)/100;
+    const size=Math.min(s.font,step/1.15,(width-8)/52);
+    const job=winPages(file.text,rows,1);
+    sheets=job.pages.map(page=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
+    $('winCount').textContent=tr('legacyCount')+' '+sheets.length+' · '+tr('legacyCut')+' '+job.clipped+
+      (sheets.length!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:'');
+    $('winPreview').innerHTML=sheets.map(text=>'<pre class="winPage" style="font-size:'+size+'pt;line-height:'+step+'pt">'+esc(text)+'</pre>').join('');
+    $('winPrint').disabled=$('winSave').disabled=!sheets.length;
+  }
+  $('winRows').oninput=update;update();
+  $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
+  $('winPrint').onclick=()=>printSheet($('winPreview').innerHTML,true);
+}
+function printSheet(html,legacy=false){
   const s=printSettings;
   $('pageSize').textContent='@page { size: '+s.size+' '+s.dir+'; margin:'+s.margin+'mm }';
   $('paper').style.fontSize=s.font+'pt';$('paper').style.filter='none';$('paper').classList.toggle('inkOnly',s.gray);
-  $('paper').innerHTML='<h2>VLSI Studio · '+esc(fileName)+'</h2>'+html;
+  $('paper').innerHTML=(legacy?'':'<h2>VLSI Studio · '+esc(fileName)+'</h2>')+html;
   $('dialog').close();document.body.classList.add('printSheet');
   window.print();
 }

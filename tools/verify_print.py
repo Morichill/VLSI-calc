@@ -1,0 +1,51 @@
+"""Compare real Win386 page transitions, TextOut calls and trimmed line buffers."""
+import json, subprocess
+from win386 import Machine, R, SP, BP
+
+def original(lines,clip,height,leading):
+    m=Machine()
+    for i,line in enumerate(lines):
+        addr=0x8000+81*i
+        m.m.mem_write(addr,line.encode('ascii')[:80].ljust(80)+b'!')
+        m.w(SP,0xefffc)
+        m.w(R[0],addr)
+        m.run(0x54e8,0x5510)
+    bp=0xdf000
+    m.w(BP,bp)
+    m.w(SP,bp-0x200)
+    for offset,value in [(0x34,len(lines)),(0x64,height),(0x5c,leading),(0x42,7),(0x3e,7+clip)]:
+        m.put(bp-offset,value)
+    pages=[]
+    def start():
+        pages.append([])
+        m.ret(1,1)
+    def fmt():
+        dest,pattern,page,total=[m.word(m.r(SP)+4*i) for i in range(1,5)]
+        buf=(m.string(pattern)%(page,total)).encode('ascii')
+        m.m.mem_write(dest,buf+b'\0')
+        m.ret(len(buf))
+    def output():
+        n,ptr,y,x=[m.word(m.r(SP)+4*i) for i in range(1,5)]
+        pages[-1].append([x,y,m.string(ptr,n) if n else ''])
+        m.ret(1,5)
+    m.hook('GLOBALLOCK',lambda:m.ret(16<<16 | 0x8000,1))
+    m.hook('ENDPAGE',lambda:m.ret(1,1))
+    m.hook('STARTPAGE',start)
+    m.hook('sprintf_',fmt)
+    m.hook('TEXTOUT',output)
+    m.run(0x10f04,0x11095)
+    return pages
+
+cases=[]
+expected=[]
+for clip,height,leading in [(60,15,3),(103,12,2),(960,16,0)]:
+    cap=clip//(height+leading)-2
+    for n in sorted({0,1,cap,cap+1,2*cap,2*cap+1}):
+        lines=(['   ','a'*81,'   abc  ','b'*80]+[str(i) for i in range(n)])[:n]
+        expected.append(original(lines,clip,height,leading))
+        cases.append([''.join(x+'\r\n' for x in lines),clip,height,leading])
+js="""const p=require('./src/winPrint');console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(x=>p(...x).pages)))"""
+actual=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(cases).encode()))
+for i,(a,b) in enumerate(zip(expected,actual,strict=True)):
+    assert a==b,(i,a[:1],b[:1])
+print(len(cases),'print jobs,',sum(len(page) for job in actual for page in job),'TextOut calls matched')

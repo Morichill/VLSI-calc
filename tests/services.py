@@ -66,6 +66,15 @@ with sync_playwright() as pw:
     page.click('#previewMask')
     page.wait_for_selector('#reportText')
     assert 'BORON Active concentration' in page.inner_text('#reportText')
+    page.click('#winProof')
+    page.fill('#winRows','7')
+    pages=page.locator('#winPreview .winPage')
+    assert pages.count()>1 and 'Page 1 of ' in pages.first.text_content()
+    assert pages.first.text_content().splitlines()[1]==''
+    with page.expect_download() as listing:page.click('#winSave')
+    assert listing.value.path().read_bytes().count(b'\x0c')==pages.count()-1
+    page.fill('#winRows','2')
+    assert page.is_disabled('#winPrint')
     page.click('#close')
     page.click('#printing')
     page.evaluate('window.print=()=>document.body.dataset.printed="yes"')
