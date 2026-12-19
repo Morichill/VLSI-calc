@@ -1,0 +1,111 @@
+'use strict';
+// Watcom IsReal_ (0xB914) accepts incomplete mantissas. Conversion is a
+// separate strtod_ step. Keep lexical acceptance distinct from physical bounds.
+function winReal(s){
+ let point=false,exp=false,occupied=false,power=0;
+ for(const c of s){
+  if(c>='0'&&c<='9'){
+   occupied=true;
+   if(exp&&!point&&(power=power*10+Number(c))>30)return false;
+  }else if(c==='.'&&!point){point=occupied=true}
+  else if((c==='E'||c==='e')&&!exp){exp=true;occupied=point=false}
+  else if((c==='+'||c==='-')&&!occupied)occupied=true;
+  else return false;
+ }
+ return true;
+}
+function winRead(source){
+ const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
+ const records=[],errors=[],fields=[],packed=[];
+ let strings=0;
+ const issue=(code,line,col,end,token)=>{
+  if(errors.length<10)errors.push({code,line,col,end,token});
+ };
+ let record=null;
+ const lines=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+ for(let pos=0;pos<lines.length&&errors.length<10;pos++){
+  const line=pos+1,s=lines[pos];
+  if(s.startsWith('*'))continue;
+  let j=0,column=1,seen=false;
+  const take=()=>{column+=s[j++]==='\t'?8-(column-1)%8:1};
+  const space=()=>{while(s[j]===' '||s[j]==='\t')take()};
+  while(j<s.length&&errors.length<10){
+   space();if(j===s.length)break;
+   const col=column,a=j;
+   while(j<s.length&&!/[ \t=]/.test(s[j]))take();
+   const key=s.slice(a,j),end=column-1;
+   if(!key){issue('ASSIGN',line,col,col,'=');break}
+   if(key.length>8)issue('LONG_KEY',line,col,end,key);
+   space();
+   const pair=s[j]==='=';
+   let value='',start=0,last=0,offset=0;
+   if(pair){
+    take();space();start=column;offset=j;
+    if(j===s.length||s[j]==='='){issue('ASSIGN',line,col,column-1,key);break}
+    if(s[j]==='"'){
+     take();while(j<s.length&&s[j]!=='"')take();
+     if(j===s.length){issue('QUOTE',line,start,column-1,key);break}
+     take();
+    }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
+    value=s.slice(offset,j);last=column-1;
+    if(value.length>99)issue('LONG_ARG',line,start,last,value);
+   }
+   if(!pair||!record){
+    if(seen)issue('TRAIL',line,col,end,key);
+    record=[];records.push(record);
+   }
+   record.push({key,value,line,col,end,start,last,offset});
+   seen=true;
+  }
+ }
+ for(const list of records){
+  const [first,...args]=list,cmd=first.key.replace(/[a-z]/g,c=>c.toUpperCase());
+  const bad=(v,code)=>issue(code,v.line,v.col,v.end,v.key);
+  if(!Object.hasOwn(rows,cmd)){bad(first,'CMD');continue}
+  const groups=rows[cmd],seen=new Set();
+  let option=0;
+  const entry=[Object.keys(rows).indexOf(cmd)+1,[]];packed.push(entry);
+  for(const [gi,group] of groups.entries()){
+   if(gi>0&&gi!==(cmd==='DATA'?option-6:option))continue;
+   for(const item of args){
+    const {key,value,line,start,last}=item;
+    if(!Object.hasOwn(group,key))continue;
+    if(seen.has(key)){bad(item,'DUP');continue}
+    seen.add(key);
+    const [type,unit,id,slot]=group[key];
+    const field={cmd,key,line,start,last,type,unit,id,slot,offset:item.offset,value};
+    fields.push(field);
+    let v=value;
+    if(type==='R'){
+     field.varied=v.endsWith('[S]');
+     if(field.varied)v=v.slice(0,-3);
+     if(unit!=='-'&&v.endsWith(unit))v=v.slice(0,-unit.length);
+     if(v==='[void]'){
+      if(!field.varied)issue('VOID',line,start,last,value);
+      field.empty=true;field.number=0;
+     }else if(!winReal(v))issue('REAL',line,start,last,value);
+     else field.number=Math.fround(parseFloat(v)||0);
+    }else if(type==='F'){field.number=strings++}
+    else if(type==='I'){
+     if(!/^[+-]?\d*$/.test(v))issue('INT',line,start,last,value);
+     else field.number=Math.trunc(Math.fround(parseFloat(v)||0));
+    }else if(type==='L'){
+     if(!['TRUE','FALSE'].includes(v))issue('BOOL',line,start,last,value);
+     else field.number=+(v==='TRUE');
+    }else if(type==='B'){
+     if(v.startsWith('"'))v=v.slice(1,-1);
+     if(!Object.hasOwn(combos[unit],v))issue('BOX',line,start,last,value);
+     else{
+      field.number=combos[unit][v];
+      if(!gi&&key===(cmd==='XMODEL'?'MODEL':'MODE'))option=field.number;
+     }
+    }
+    entry[1].push([id,field.number,field.empty?2:field.varied?1:0]);
+   }
+  }
+  for(const v of args)if(!seen.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
+ }
+ errors.sort((a,b)=>a.line-b.line||a.col-b.col);
+ return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed};
+}
+if(typeof module!=='undefined')module.exports=winRead;

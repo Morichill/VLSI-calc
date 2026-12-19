@@ -177,10 +177,12 @@ function run(record=null,until=null,stopAt=null,watch=null){
   const trace=watch?revision.trace:null;
   const input=until==null?$('editor').value:$('editor').value.split('\n').slice(0,until+1).join('\n');
   if(strictICE){
-    const violations=extensions(input);
+    const parsed=winRead(input),violations=extensions(input,parsed);
     if(violations.length){
       lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;statusText();stages();draw();return;
     }
+    const pending=parsed.fields.filter(v=>v.empty);
+    if(pending.length){fillWinFields(pending,()=>run(record,until,stopAt,watch));return}
   }
   let expanded;
   try{expanded=expandICE(input,files,iceKey,fileName)}

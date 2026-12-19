@@ -1,0 +1,23 @@
+from science import studio
+with studio() as p:
+    p.click('#code')
+    p.fill('#editor','grid DXSI=[void]um[S] XMAX=[void]um[S]\nSUBSTR ELEM=Boron CONC=1e15\nPLOT')
+    p.click('#services')
+    p.click('[data-action="compat"]')
+    assert p.locator('#winRecords tr').count()==5
+    p.check('#strictICE')
+    p.click('#close')
+    p.click('#run')
+    p.fill('#void0','.02')
+    p.fill('#void1','3')
+    p.click('#voidRun')
+    p.wait_for_function("result && !worker && current?.curves?.length===1")
+    assert abs(p.evaluate('current.dx')-(3-.001)/149.5)<1e-8
+    assert 'DXSI=.02um[S] XMAX=3um[S]' in p.input_value('#editor')
+    p.fill('#editor','GRID DXSI=1e-31um XMAX=2um')
+    p.click('#run')
+    assert '11–17' in p.inner_text('#error')
+    p.fill('#editor','grid dxsi=.03 XMAX=1')
+    p.click('#run')
+    assert '6–9' in p.inner_text('#error')
+print('Win386 packed fields, placeholders, case and exponent limits passed')

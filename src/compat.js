@@ -6,25 +6,33 @@ Object.assign(strings,{
  scope:'Строгий режим проверяет имена и единицы, известные из EXE. Снимки и покрытие сняты при сборке на тестах, включая исходные примеры 7–9. В таблице показаны выборочные поля. Полное совпадение всех режимов не установлено.|Strict mode checks names and units from the EXE. Build-time tests include the original examples 7–9. The table shows selected fields. Full equivalence remains unverified.|严格模式按 EXE 检查名称与单位。构建时测试包括原例 7–9。表中为部分字段，尚未验证完全等价。',
  precision:'Округление входных чисел|Input rounding|输入舍入',addresses:'Поля STA и память|STA fields and memory|STA 字段与内存',compareAddress:'Адрес|Address|地址',noIssues:'Нет замечаний|No issues|无问题',
 });
-function extensions(text){
-  const out=[];
-  for(const r of parseOperations(text)){
-    const cmd=r.cmd;
-    const add=name=>out.push({line:r.line+1,name});
-    if(!Object.hasOwn(iceCatalog,cmd)){add(cmd);continue}
-    if(cmd==='COMMENT')continue;
-    const spec=Object.assign(Object.create(null),...iceCatalog[cmd]);
-    for(const [k,v] of Object.entries(r.p)){
-      if(!Object.hasOwn(spec,k)){add(cmd+' '+k);continue}
-      const number=splitValue(v);
-      if(number?.[2]&&spec[k]!=='*'&&number[2].toLowerCase()!==spec[k].toLowerCase())add(k+' · '+number[2]);
-    }
-  }
-  text.split('\n').forEach((s,i)=>{if(/^\s*#@(local|param|module|off|end)\b/i.test(s))out.push({line:i+1,name:s})});
-  return out.sort((a,b)=>a.line-b.line);
+const winDiagnostics={
+ CMD:'Неизвестная команда|Unknown command|未知命令',KEY:'Неизвестное поле|Unknown keyword|未知字段',
+ LONG_KEY:'Более 8 символов|Over 8 characters|超过 8 个字符',LONG_ARG:'Более 99 символов|Over 99 characters|超过 99 个字符',
+ TRAIL:'Команда после полей|Command after keywords|字段后的命令',ASSIGN:'Нужен аргумент|Argument missing|缺少参数',
+ QUOTE:'Нет закрывающей кавычки|Missing closing quote|引号未闭合',DUP:'Повтор поля|Duplicate keyword|重复字段',
+ REAL:'Вещественное число и единица|Real number and unit|实数与单位',INT:'Целое число|Integer required|需要整数',
+ BOOL:'TRUE / FALSE',VOID:'[S]',BOX:'Нет в списке Win386|Invalid Win386 option|不在 Win386 列表中',
+ INACTIVE:'Неактивное подменю|Inactive submenu|未激活子菜单'
+};
+function extensions(text,parsed=winRead(text)){
+ return parsed.errors.map(v=>({line:v.line,name:v.col+'–'+v.end+' · '+labText(winDiagnostics[v.code])+' · '+v.token.replaceAll('|','¦')}));
+}
+function fillWinFields(fields,done){
+ dialog('ICECREM 4.3 · [void]',fields.map(({cmd,key,line,unit},i)=>
+  '<label class="row">'+line+' · '+esc(cmd+' '+key+' '+unit)+' <input type="number" step="any" required id="void'+i+'"></label>').join('')+
+  '<button id="voidRun" class="primary">'+tr('run')+'</button>');
+ $('voidRun').onclick=()=>{
+  if(!fields.every((v,i)=>$('void'+i).reportValidity()))return;
+  const rows=$('editor').value.split('\n');
+  fields.map((v,i)=>({...v,number:$('void'+i).value})).sort((a,b)=>b.offset-a.offset).forEach(f=>{
+   const s=rows[f.line-1];rows[f.line-1]=s.slice(0,f.offset)+f.number+s.slice(f.offset+6);
+  });
+  $('dialog').close();$('editor').value=rows.join('\n');mark();flow();done();
+ };
 }
 function compatDialog(){
-  const extra=extensions($('editor').value);
+  const parsed=winRead($('editor').value),extra=extensions($('editor').value,parsed);
   const rows=(a)=>'<table>'+a.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>';
   const section=(key,html)=>'<details id="compat-'+key+'"><summary>'+tr(key)+'</summary>'+html+'</details>';
   const floats=[];
@@ -39,6 +47,7 @@ function compatDialog(){
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
+    '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
     section('codes',rows(Object.entries(commandCodes)))+section('addresses',rows(state))+
     section('precision',rows([['№','ICE','Number','Float32','Δ'],...floats]))+
     section('resets',rows((result?.resets||[]).map(e=>[e.line,'N '+e.n+' → '+e.newN,'ELEM '+e.elements+' → '+e.newElements,'Si '+fmt(e.oxide)+' → '+fmt(e.newOxide)])))+

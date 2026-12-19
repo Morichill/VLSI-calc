@@ -1,0 +1,49 @@
+"""Run the original ReadProcessFile_, CheckInputLine_ and numeric reader on ICE streams."""
+from pathlib import Path
+import json, subprocess
+from win386 import parse
+from win_catalog import generate
+
+def verify():
+    assert Path('src/winTable.js').read_text()==generate()
+    files=[Path('Icecrem/ex%d.ice'%j).read_text() for j in (7,8,9)]
+    cases=files+[
+        'grid DXSI = 1.2um[S]\tXMAX=2','GRID\nDXSI=1\nXMAX=2\nPLOT',
+        '* comment\n  grid DXSI=.2\n* note\n\tXMAX=5','GRID DXSI=[void]um[S]',
+        'SUBSTR ELEM="Boron" ORNT=111 CONC=2e15','TITLE TITLE="Title with spaces"',
+        'PRINT ALL=TRUE NONE=FALSE','MACRO\nEND','GRID DXSI=11.2UM','GRID DXSI=1e31',
+        'GRID DXSI=2nm XMAX=4','GRID DXSI=1e-3um[S]','END','GRID DXSI=1 DXSI=2',
+        'GRID DXSI=1.0e-3um[S] XMAX=2um','PLOT PAPER=true','print all=true',
+        'MACRO FILE=test.mac','SUBSTR ELEM=B','GRID DXSI=1d-3','GRID DXSI=1e-31',
+        'GRID DXSI=+1E-30','GRID DXSI=[void]','GRID DXSI=3um[s]','PARAMS NDEC=1.0',
+        'IMPLANT ENERGY=10keV','GRID DXSI=1um[S]\nXMAX=1um[S]',
+        'DATA FILE=x NV1=1','PRINT FILE=test.txt','TITLE TITLE=""',
+        'GRID DXSI=2[S]um','PLOT PAPER=FALSE[S]','PARAMS NDEC=1[S]',
+        'PARAMS NDEC=4','GRID DXSI = .03 XMAX = 2','PLOT PAPER=TRUE SCREEN=FALSE',
+        'GRID DXSI=1\nXMAX=1\nDXSI=1','SUBSTR ELEM=boron','ABCDEF','GRID DXSI=1e',
+    ]
+    texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
+    script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"
+    results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(texts).encode()))
+    keys={'Duplicate':'DUP','Unrecognizable key':'KEY','Unrecognizable command':'CMD',
+          'Real':'REAL','Integer':'INT','Logical':'BOOL','Invalid combo':'BOX',
+          '[S]':'VOID','Key belongs':'INACTIVE'}
+    count=fields=0
+    for text,result in zip(texts,results):
+        packed=[]
+        status,records,errors=parse(text,packed)
+        assert records==result['records'],(text[:50],[(a,b) for a,b in zip(records,result['records']) if a!=b][:1])
+        if status:
+            msg,line,col,end=errors[0]
+            key=next(k for s,k in keys.items() if msg.split(': ')[-1].startswith(s))
+            assert result['errors'] and [result['errors'][0][j] for j in ('code','line','col','end')]==[key,line,col,end],(text,errors,result['errors'])
+        else:
+            assert result['errors']==[],(text,result['errors'])
+            for a,b in zip(packed,result['packed']):
+                assert a==b,(text[:40],a,b)
+            assert len(packed)==len(result['packed'])
+            fields+=sum(len(row[1]) for row in packed)
+        count+=len(records)
+    print('Win386 reader:',len(texts),'files,',count,'commands,',fields,'packed fields and error positions matched')
+
+if __name__=='__main__':verify()
