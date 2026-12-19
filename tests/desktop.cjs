@@ -81,6 +81,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetJSON'));
     assert.equal(await page.locator('#sheetResult svg').count(),3);
     await page.click('#close');
+    await page.click('#research');
+    assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#validateModelLab');
+    assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#close');
+    await page.click('#course');
+    await page.click('#platformLabLab');
+    assert.equal(await page.evaluate(()=>window.studioDesktop.architecture),'x64');
+    assert(await page.evaluate(()=>platformBoot));
+    await page.click('#close');
     await page.click('#profiles');
     await page.click('#diffusionLab');
     assert(await page.isEnabled('#bcExport'));
