@@ -23,4 +23,4 @@ with studio() as p:
     p.set_input_files('#sheetFile',path)
     p.wait_for_function("document.querySelector('#ted_data').value.includes('damage_eV') && !document.querySelector('#sheetJSON').disabled")
     assert p.is_enabled('#sheetCSV')
-print('20 transport labs in three languages and damage JSON import passed')
+print('23 transport labs in three languages and damage JSON import passed')

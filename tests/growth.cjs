@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','coatings','filmStack','growth','epiGrowth','carbonize']){
+for(const file of ['labSheet','xrd','transport','coatings','filmStack','growth','epiGrowth','carbonize','vacuumGrowth']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -44,3 +44,23 @@ close(stack.at(-1).b,100+film.z-film.consumed);
 close(stack.at(-1).a,film.z);
 assert.throws(()=>ctx.growthStack(film,[{...si,name:'SiO2'}]));
 console.log('MBE inventory, CVD feeds and 3C-SiC conversion passed');
+
+for(const compactMode of [true,false]){
+ ctx.compactMode=compactMode;
+ const e=run('ebeamFilm',{delay:0});
+ assert(e.mean>0&&e.T>300&&e.T<e.Tb);
+ close(e.residual,0,1e-5);
+ close(e.fraction,.95*(1-180**2/(75**2+180**2)),1e-7);
+ close(run('ebeamFilm',{delay:120}).mean,0);
+ close(run('ebeamFilm',{I:0,delay:0}).mg,0);
+ assert.throws(()=>run('ebeamFilm',{U:30,I:2000,a:1}));
+ const dc=run('magFilm',{duty:1,reactive:0});
+ close(dc.theta,0);close(dc.yieldEff,.65);
+ const mag=run('magFilm');
+ assert(mag.mean>0&&mag.theta>0&&mag.theta<1&&mag.theta1<mag.theta0&&mag.mean<dc.mean);
+ close(run('magFilm',{duty:0}).mean,0);
+ close(run('magFilm',{P:0}).mean,0);
+ close(run('magFilm',{measured:mag.mean}).calibration,1);
+ assert(run('magFilm',{p:2}).mean<mag.mean);
+ console.log('Compact',compactMode,'Al evaporation and magnetron mean nm',e.mean,mag.mean);
+}

@@ -41,6 +41,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
+    for(const name of ['mbe','epiCvd','carbonize','magFilm','ebeamFilm']){
+      await page.click('#'+name+'Lab');
+      assert(await page.isEnabled('#sheetJSON'),name);
+      assert(await page.isEnabled('#growthStack'),name);
+    }
     await page.click('#aldLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#cmpLab');
