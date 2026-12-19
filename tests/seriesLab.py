@@ -18,7 +18,9 @@ with studio() as p:
     p.click('#sheetRun')
     def export():
         with p.expect_download() as dl:p.click('#sheetJSON')
-        return json.loads(dl.value.path().read_text(encoding='utf8'))['rows']
+        result=json.loads(dl.value.path().read_text(encoding='utf8'))
+        assert all('IMPLAN' in result['profile_ms'][str(v['n'])] for v in result['rows'] if v['state']=='ok')
+        return result['rows']
     p.evaluate("""()=>{const panel=$('sheetResult');const obs=new MutationObserver(()=>{
       if(panel.textContent.includes('ok')){obs.disconnect();$('jobStop').click()}
     });obs.observe(panel,{childList:true});$('jobStart').click()}""")

@@ -63,7 +63,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
       result={input:p,...run(p)};
       JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
       $('sheetResult').innerHTML=view(result);
-      if(p.seed!=null)(docs[active].seeds??={})[name]=p.seed;
+      if(p.seed!=null){(docs[active].seeds??={})[name]=p.seed;scheduleDraft()}
       $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
     }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
   }
@@ -82,6 +82,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
   $('sheetRun').onclick=calculate;
   $('sheetJSON').onclick=()=>download(name+'.json',JSON.stringify(result,null,2),'application/json');
   $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
+  if($(id('seed'))&&docs[active].seeds?.[name]!=null)$(id('seed')).value=docs[active].seeds[name];
   if(setup)setup({id,calculate,invalidate,result:()=>result});
   calculate();
   $('content').scrollTop=0;

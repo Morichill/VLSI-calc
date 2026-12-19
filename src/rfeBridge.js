@@ -62,7 +62,7 @@ courseLab({name:'rfeBridge',title:'Обмен RFEStudio|RFEStudio exchange|RFESt
    if($('sheetJSON').disabled)return;
    projectModules.VLSI.execute('select',result().bundle.vlsi.selected);editFilms(result().films,true);
   });
-  if(docs[active].films?.length){$(id('from')).value='VLSI';$(id('index')).value=(docs[active].rfeIndex||0)+1}
+  if(docs[active].films?.length&&docs[active].films.every(v=>rfeLibrary.some(m=>m.name===v.name.replace('SiO2','SiO₂')))){$(id('from')).value='VLSI';$(id('index')).value=(docs[active].rfeIndex||0)+1}
  },
  run({data,index,from,sigma,power,eps}){
   const {RFE,VLSI}=projectModules,src=from==='RFE'?JSON.parse(data):rfeDefault;
@@ -78,5 +78,5 @@ courseLab({name:'rfeBridge',title:'Обмен RFEStudio|RFEStudio exchange|RFESt
   const rows=films.map((v,i)=>({layer:i+1,material:v.name,z0_nm:v.a,z1_nm:v.b,z1_um:v.b*.001,selected:i===index-1}));
   return {rows,bundle,films,catalog:Object.values(projectModules).map(m=>({id:m.id,commands:m.commands.join(' · ')}))};
  },
- view:r=>dvSection(r.rows.map(v=>[v.material,v.z1_nm-v.z0_nm,v.selected?'#ffa452':'#99ccd9']))+rsTable(r.rows)+rsTable(r.catalog)
+ view:r=>dvSvg(r.rows.map((v,i)=>{const w=680/r.rows.length;return dvBox(20+i*w,24,Math.max(1,w-1),48,v.selected?'#ffa452':'#99ccd9')+(r.rows.length<=8?dvLabel(20+(i+.5)*w,54,v.material)+dvLabel(20+(i+.5)*w,96,labNumber(v.z1_nm-v.z0_nm)+' nm'):'')}).join(''),112)+rsTable(r.rows)+rsTable(r.catalog)
 });

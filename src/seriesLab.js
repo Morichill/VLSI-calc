@@ -15,9 +15,9 @@ function rsJob({data}){
 }
 function rsSeriesView(r){
  const ok=r.rows.filter(v=>v.state==='ok'),k=r.input.metric,vals=ok.filter(v=>Number.isFinite(v[k]));
- const times={};for(const job of ok)for(const [k,t] of Object.entries(job.times||{}))times[k]=(times[k]||0)+t;
+ const times={};for(const job of ok)for(const [k,t] of Object.entries(r.profile_ms[job.n]||{}))times[k+' ms']=(times[k+' ms']||0)+t;
  return labMetrics({'✓':ok.length,N:r.rows.length,Workers:r.workers,'↺':ok.filter(v=>v.reused).length,
-  'MiB ≤ (plan)':32*r.workers})+labMetrics(times)+
+  'MiB ≈':32*r.workers})+labMetrics(times)+
   (vals.length===r.rows.length&&r.input.mode!=='zip'?lithoMap(vals.map(v=>v[k]),r.nx,r.ny,k+' · A → B ↓'):
    vals.length>1?depCurve(vals,'n',[k],'#',k):dvSvg(dvLabel(360,90,ok.length+' / '+r.rows.length)))+rsTable(r.rows,256);
 }
@@ -79,7 +79,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
      row.state='running';row.attempts++;row.message='';active++;
      w.onmessage=({data})=>{
       if(!workers.includes(w))return;
-      active--;const {times,...out}=data;Object.assign(row,out);Object.defineProperty(row,'times',{value:times,configurable:true});if(times)r.profile_ms[row.n]=times;next(w);
+      active--;const {times,...out}=data;Object.assign(row,out);if(times)r.profile_ms[row.n]=times;next(w);
      };
      w.onerror=e=>{e.preventDefault();w.onmessage({data:{state:'failed',message:e.message}})};
      w.postMessage({line:Math.min(r.input.la,r.input.lb),text:row.text});
@@ -93,7 +93,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
   const retry=rsButton('jobRetry','Повтор ошибок|Retry failed|重试失败项',()=>launch(true));
   const stop=rsButton('jobStop','Пауза|Pause|暂停',()=>{halt();refresh()});stop.disabled=true;
   rsButton('jobEditor','Из редактора|From editor|从编辑器',()=>{halt();$(id('recipe')).value=$('editor').value;calculate()});
-  $('sheetCSV').onclick=()=>matCurveCSV('series.csv',result().rows.map(({text,message,times,...r})=>r));
+  $('sheetCSV').onclick=()=>matCurveCSV('series.csv',result().rows.map(({text,message,...r})=>r));
   root.addEventListener('input',halt,true);
   const observer=new MutationObserver(()=>{if(!root.isConnected||!$('dialog').open){halt();observer.disconnect()}});
   observer.observe($('dialog'),{subtree:true,childList:true,attributes:true,attributeFilter:['open']});

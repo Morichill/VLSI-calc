@@ -42,7 +42,7 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
    invalidate();preview.replaceChildren();
    try{
     if(box.raw){
-     const {bytes}=box.raw;let decoded;
+     const {bytes}=box.raw;let decoded;box.value='';
      try{decoded=rsDecode(bytes,field('code').value)}catch(e){if(field('code').value!=='auto')throw e;decoded=rsDecode(bytes,'windows-1251')}
      box.raw.encoding=decoded.code;box.value=decoded.text;
     }
