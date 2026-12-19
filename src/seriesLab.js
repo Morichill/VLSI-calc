@@ -3,7 +3,11 @@ function rsJob({data}){
  const memo=self.prefixCache??={line:data.line};
  try{
   const hits=memo.hits||0;
-  const times={},kernel=iceKernel();
+  // Each worker owns its solver. Restore *all* COMMON blocks, stack and
+  // constants between trials. Only a verified process prefix may carry over.
+  const times={},kernel=self.solver??=iceKernel();
+  if(self.pristine)kernel.I.set(self.pristine);
+  else self.pristine=kernel.I.slice();
   const factory=()=>({...kernel,invoke(name,args){
    const start=performance.now();
    try{return kernel.invoke(name,args)}finally{times[name]=(times[name]||0)+performance.now()-start}
@@ -11,7 +15,11 @@ function rsJob({data}){
   const r=processFlow(data.text,{},()=>{},factory,null,null,memo).plots.at(-1);
   postMessage({state:'ok',times,reused:memo.hits>hits,oxide_nm:r.ox*1000,Xj_um:r.electric?.junctions[0]??null,
    Rs_ohm:r.electric?.sheet[0]??null,peak_cm3:Math.max(...r.curves.at(-1).y.map(Math.abs))});
- }catch(e){postMessage({state:'failed',message:e.message})}
+ }catch(e){
+  // An interrupted lifted call can leave registers and IO callbacks live.
+  self.solver=self.pristine=self.prefixCache=null;
+  postMessage({state:'failed',message:e.message});
+ }
 }
 function rsSeriesView(r){
  const ok=r.rows.filter(v=>v.state==='ok'),k=r.input.metric,vals=ok.filter(v=>Number.isFinite(v[k]));

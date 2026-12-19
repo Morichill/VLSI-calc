@@ -36939,7 +36939,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   function electrical(no,n,curves){
     if(!curves.some(c=>c.active.some((v,i)=>i>=no&&v>0)))return null;
     // SESTRT reuses the transport solver's work arrays. A plot must be non-destructive.
-    const start=0x670c4/4, backup=I.slice(start,0x90010/4);
+    const start=0x670c4/4,end=0x90010/4;
+    const backup=memo?(memo.scratch??=new Int32Array(end-start)):I.slice(start,end);
+    if(memo)backup.set(I.subarray(start,end));
     try{
       ip(0x670c4,1);ip(0x670c8,0);ip(0x670cc,1);ip(0x75414,1);ip(0x90100,0);
       const doses=[],junctionTrace=[];
@@ -37310,6 +37312,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
             if(r.output.last&&step!==lastStep)r.output.screen=false;
             if(r.output.paper||steps.slice(index+1).some(s=>s.cmd==='PLOT'&&(s.p.PLOTFIL||/^true$/i.test(s.p.PAPER))))plotProfile(r);
           }
+          // Sweeps return one set of scalar metrics, never the earlier plots.
+          if(memo)plots.length=0;
           plots.push(r);dirty=false;continue;
         }
       default:fail('COMMAND',step.cmd);
@@ -37328,7 +37332,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
   }
   if(!grid&&!ip(0x749a8))fail('GRID');
-  if(dirty||!plots.length){captureRecord();plots.push(snapshot())}
+  if(dirty||!plots.length){captureRecord();if(memo)plots.length=0;plots.push(snapshot())}
   if(report.COMMAND||report['PRO-PAR']||report.RESULTS){
     const lines=['ICECREM 4.3',title];
     if(report.COMMAND)lines.push(source);
@@ -54295,7 +54299,11 @@ function rsJob({data}){
  const memo=self.prefixCache??={line:data.line};
  try{
   const hits=memo.hits||0;
-  const times={},kernel=iceKernel();
+  // Each worker owns its solver. Restore *all* COMMON blocks, stack and
+  // constants between trials. Only a verified process prefix may carry over.
+  const times={},kernel=self.solver??=iceKernel();
+  if(self.pristine)kernel.I.set(self.pristine);
+  else self.pristine=kernel.I.slice();
   const factory=()=>({...kernel,invoke(name,args){
    const start=performance.now();
    try{return kernel.invoke(name,args)}finally{times[name]=(times[name]||0)+performance.now()-start}
@@ -54303,7 +54311,11 @@ function rsJob({data}){
   const r=processFlow(data.text,{},()=>{},factory,null,null,memo).plots.at(-1);
   postMessage({state:'ok',times,reused:memo.hits>hits,oxide_nm:r.ox*1000,Xj_um:r.electric?.junctions[0]??null,
    Rs_ohm:r.electric?.sheet[0]??null,peak_cm3:Math.max(...r.curves.at(-1).y.map(Math.abs))});
- }catch(e){postMessage({state:'failed',message:e.message})}
+ }catch(e){
+  // An interrupted lifted call can leave registers and IO callbacks live.
+  self.solver=self.pristine=self.prefixCache=null;
+  postMessage({state:'failed',message:e.message});
+ }
 }
 function rsSeriesView(r){
  const ok=r.rows.filter(v=>v.state==='ok'),k=r.input.metric,vals=ok.filter(v=>Number.isFinite(v[k]));

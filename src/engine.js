@@ -350,7 +350,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   function electrical(no,n,curves){
     if(!curves.some(c=>c.active.some((v,i)=>i>=no&&v>0)))return null;
     // SESTRT reuses the transport solver's work arrays. A plot must be non-destructive.
-    const start=0x670c4/4, backup=I.slice(start,0x90010/4);
+    const start=0x670c4/4,end=0x90010/4;
+    const backup=memo?(memo.scratch??=new Int32Array(end-start)):I.slice(start,end);
+    if(memo)backup.set(I.subarray(start,end));
     try{
       ip(0x670c4,1);ip(0x670c8,0);ip(0x670cc,1);ip(0x75414,1);ip(0x90100,0);
       const doses=[],junctionTrace=[];
@@ -721,6 +723,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
             if(r.output.last&&step!==lastStep)r.output.screen=false;
             if(r.output.paper||steps.slice(index+1).some(s=>s.cmd==='PLOT'&&(s.p.PLOTFIL||/^true$/i.test(s.p.PAPER))))plotProfile(r);
           }
+          // Sweeps return one set of scalar metrics, never the earlier plots.
+          if(memo)plots.length=0;
           plots.push(r);dirty=false;continue;
         }
       default:fail('COMMAND',step.cmd);
@@ -739,7 +743,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
   }
   if(!grid&&!ip(0x749a8))fail('GRID');
-  if(dirty||!plots.length){captureRecord();plots.push(snapshot())}
+  if(dirty||!plots.length){captureRecord();if(memo)plots.length=0;plots.push(snapshot())}
   if(report.COMMAND||report['PRO-PAR']||report.RESULTS){
     const lines=['ICECREM 4.3',title];
     if(report.COMMAND)lines.push(source);
