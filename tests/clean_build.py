@@ -13,7 +13,7 @@ with TemporaryDirectory() as folder:
     with ZipFile(archive) as z:
         assert not any(name.lower().endswith(('.exe', '.lnk')) for name in z.namelist())
         z.extractall(dest)
-    names = ['ICECREM.html', 'roadmap/plan.json', 'roadmap/BSU-1500.html', 'roadmap/1500.md']
+    names = ['ICECREM.html', 'roadmap/plan.json', 'roadmap/BSU-1500.html', 'roadmap/BSU-7500.html', 'roadmap/1501-7500.md', 'roadmap/next.json', 'roadmap/1500.md']
     before = {name: (dest / name).read_bytes().replace(b'\r\n', b'\n') for name in names}
     run([sys.executable, 'tools/package.py'], cwd=dest, check=True)
     for name in names:

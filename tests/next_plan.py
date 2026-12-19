@@ -1,0 +1,32 @@
+from pathlib import Path
+import json,sys
+from playwright.sync_api import sync_playwright
+
+items=json.loads(Path('roadmap/next.json').read_text(encoding='utf8'))
+assert [r['id'] for r in items]==list(range(1501,7501))
+assert len(set(r['action'] for r in items))==6000
+assert all(r['status']=='proposed' for r in items)
+with sync_playwright() as driver:
+    browser=driver.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else 'chrome')
+    page=browser.new_page(offline=True)
+    page.goto(Path('roadmap/BSU-7500.html').resolve().as_uri())
+    assert page.inner_text('#count').startswith('6000 ')
+    assert page.locator('label').count()==50
+    page.click('#next')
+    page.check('#s1551')
+    page.reload()
+    page.select_option('#state','1')
+    assert page.is_checked('#s1551')
+    with page.expect_download() as dl:page.click('#save')
+    page.click('#s1551')
+    assert page.locator('label').count()==0
+    page.set_input_files('#file',dl.value.path())
+    page.wait_for_selector('#s1551:checked')
+    page.select_option('#state','')
+    page.select_option('#wave',index=2)
+    assert page.inner_text('#count').startswith('1000 ')
+    page.select_option('#wave','')
+    page.fill('#search','7500')
+    assert page.locator('label').count()==1 and page.is_visible('#s7500')
+    print('6000 proposals, offline search, paging, progress and backup passed')
+    browser.close()
