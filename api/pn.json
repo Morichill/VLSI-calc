@@ -1,0 +1,13 @@
+{
+  "format": "VLSI-Studio",
+  "version": 1,
+  "active": 0,
+  "name": "Si",
+  "routes": [
+    {
+      "name": "pn.ice",
+      "source": "GRID DXSI=.02 XMAX=3\nSUBSTR ELEM=B CONC=1e15\nIMPLANT ELEM=P ENERGY=60 DOSE=1e13\nPLOT",
+      "files": {}
+    }
+  ]
+}

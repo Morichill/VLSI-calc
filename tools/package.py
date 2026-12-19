@@ -8,6 +8,8 @@ root = Path(__file__).resolve().parents[1]
 for script in ("build.py", "roadmap.py"):
     run([sys.executable, str(root / "tools" / script)], cwd=root, check=True)
 paths = [
+    "api/run.cjs", "api/vlsi.py", "api/example.ipynb", "api/pn.json", "api/project-v1.schema.json",
+    "src/engine.js", "src/kernel.js", "src/paths.js", "src/macros.js",
     "ICECREM.html", "preview.png", "README.md", "REVERSE.md", "tools/EPIDGL.md", "src/vendor/NOTICE.md", "roadmap/BSU-1500.html",
     "roadmap/COMPARISON.md", "roadmap/1500.md", "roadmap/plan.json",
 ]
