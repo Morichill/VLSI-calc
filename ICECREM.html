@@ -46107,6 +46107,41 @@ function winCompile(source,parsed){
 if(typeof module!=='undefined')module.exports=winRead;
 
 'use strict';
+// Watcom sprintf("%g") uses six significant digits and three exponent digits.
+function winGeneral(x){
+ if(!x)return '0';
+ const [mant,power]=x.toExponential(5).split('e'),e=+power;
+ if(e>=-4&&e<6)return String(Number(x.toPrecision(6)));
+ return String(Number(mant))+'e'+(e<0?'-':'+')+String(Math.abs(e)).padStart(3,'0');
+}
+function winWrite(text){
+ const read=typeof module!=='undefined'?require('./winReader'):winRead;
+ const parsed=read(text);
+ if(parsed.errors.length)throw Error(parsed.errors[0].line+' · '+parsed.errors[0].token);
+ const index=new Map(parsed.fields.map(f=>[f.line+' '+f.key,f]));
+ const lines=[];
+ for(const [command,...args] of parsed.records){
+  let row=command[0].toUpperCase().padEnd(9);
+  for(const [key,value,line] of args){
+   const f=index.get(line+' '+key);
+   let v=value;
+   if(f.type==='I')v=winGeneral(f.number);
+   if(f.type==='R')v=(f.empty?'[void]':winGeneral(f.number))+(f.unit==='-'?'':f.unit)+(f.varied?'[S]':'');
+   if(f.type==='B'||f.type==='F'){
+    v=v.replace(/^"(.*)"$/,'$1');
+    if(!v||/\s/.test(v))v='"'+v+'"';
+   }
+   const field=key+'='+v+' ';
+   if(row.length+field.length>72){lines.push(row);row=' '.repeat(9)}
+   row+=field;
+  }
+  lines.push(row);
+ }
+ return lines.map(s=>s+'\r\n').join('');
+}
+if(typeof module!=='undefined')module.exports=winWrite;
+
+'use strict';
 // PrintWndLine_ and PrintPrint_. TextOut coordinates are device units.
 // The original headline divides by rows-1 even though two rows are reserved.
 function winPages(text,clipHeight,height,leading=0){
@@ -46322,10 +46357,6 @@ function edit(b){
   $('apply').onclick=()=>{
     edited=false;
     const txt=inspectorText();
-    if(recording){
-      if(recording.pending===b)recording.pop();
-      recording.push(txt);recording.pending=null;
-    }
     replace(b,[txt])
   };
   inspectorText=()=>{
@@ -46335,6 +46366,13 @@ function edit(b){
   if(!raw)decorateFields(b,keys);
 }
 function replace(b,insert){
+  if(recording){
+    const amend=recording.pending===b.line&&b.end>=b.line;
+    if(amend)recording.pop();
+    if(insert.length)recording.push(insert.join('\n'));
+    recording.pending=insert.length&&(amend||b.end<b.line)&&!insert.join('\n').includes('\n')?b.line:null;
+    recordingLabel();
+  }
   const rows=$('editor').value.split('\n');rows.splice(b.line,b.end-b.line+1,...insert);
   focused=b.line;$('editor').value=rows.join('\n');$('dialog').close();mark();flow();
 }
@@ -46345,7 +46383,7 @@ $('add').onclick=()=>{
   $('insert').onclick=()=>{
     const line=Math.min(+$('position').value,$('editor').value.split('\n').length);
     replace({line,end:line-1},[recipe($('cmd').value)]);
-    const b=blocks().find(r=>r.line===line);if(b){edit(b);if(recording){recording.push(b.raw);recording.pending=b}}
+    const b=blocks().find(r=>r.line===line);if(b)edit(b);
   };
 };
 function cancel(){
@@ -56612,17 +56650,20 @@ function serviceMenu(){
   for(const el of $('content').querySelectorAll('[data-action]'))el.onclick=actions[el.dataset.action];
 }
 $('services').onclick=serviceMenu;
+function recordingLabel(){
+  $('services').innerHTML=icon('PARAMS')+tr(recording?'recording':'services')+(recording?' · '+recording.length:'');
+}
 function macroDialog(file=''){
   const rows=$('editor').value.split('\n'),name=file||'steps.mac';
-  const data=file?files[file]:recording?.join('\n')||selectedStep()?.raw||'';
+  const data=file?files[file]:recording?.join('\n')??docs[active].macroDraft??selectedStep()?.raw??'';
   dialog(tr('macro'),'<p>'+tr('macroNote')+'</p><div class="actions">'+btn('record',recording?'finishRec':'beginRec')+btn('loadSnippet','macroFile')+'<input type="file" hidden id="snippetFile"></div>'+
     '<div class="actions">'+tr('from')+' <input id="fromLine" type="number" min="1" max="'+rows.length+'" value="'+((focused||0)+1)+'">'+tr('to')+' <input id="toLine" type="number" min="1" max="'+rows.length+'" value="'+((selectedStep()?.end||0)+1)+'">'+btn('rangeMacro','rangeMacro')+'</div>'+
     '<p><input id="snippetName" value="'+esc(name)+'"></p><textarea id="fragment" spellcheck="false">'+esc(data)+'</textarea>'+
-    '<div class="actions">'+tr('repeat')+' <input id="repeat" type="number" min="1" max="100" value="1">'+btn('saveSnippet','saveMacro')+'</div><div class="actions">'+btn('linkMacro','linkMacro')+btn('insertMacro','insert',true)+'</div>');
+    '<div class="actions">'+tr('repeat')+' <input id="repeat" type="number" min="1" max="100" value="1">'+btn('saveSnippet','saveMacro')+'<button id="saveWinMacro">Win386 · .ice ↓</button><button id="seeWinMacro">Win386 · %g</button></div><pre id="macroOutput" hidden></pre><div class="actions">'+btn('linkMacro','linkMacro')+btn('insertMacro','insert',true)+'</div>');
   $('record').onclick=()=>{
-    if(recording){$('fragment').value=recording.join('\n');recording=null;$('record').textContent=tr('beginRec')}
+    if(recording){$('fragment').value=recording.join('\n');docs[active].macroDraft=$('fragment').value;recording=null;scheduleDraft();$('record').textContent=tr('beginRec')}
     else{recording=[];$('dialog').close()}
-    $('services').innerHTML=icon('PARAMS')+tr(recording?'recording':'services');
+    recordingLabel();
   };
   $('rangeMacro').onclick=()=>{
     const a=$('fromLine').valueAsNumber,b=$('toLine').valueAsNumber;
@@ -56634,6 +56675,20 @@ function macroDialog(file=''){
     $('snippetName').value=file.name;$('fragment').value=await file.text();
   };
   function macroName(){return $('snippetName').value.trim().replace(/[\\/"\r\n]/g,'_')||'steps.mac'}
+  function legacy(save){
+    const out=$('macroOutput');
+    out.hidden=false;
+    try{
+      const trace=expandICE($('fragment').value,files,iceKey,macroName());
+      const ice=winWrite(winExport(trace));
+      if(!ice)throw Error(tr('blank'));
+      out.textContent=ice;
+      if(save)download(macroName().replace(/\.(mac|ice)$/i,'')+'.ice',ice);
+    }catch(e){out.textContent=e.message}
+  }
+  $('saveWinMacro').onclick=()=>legacy(true);
+  $('seeWinMacro').onclick=()=>legacy(false);
+  $('fragment').oninput=()=>{$('macroOutput').hidden=true};
   $('saveSnippet').onclick=()=>download(macroName(),$('fragment').value);
   for(const id of ['insertMacro','linkMacro'])$(id).onclick=()=>{
     const n=$('repeat').valueAsNumber,text=$('fragment').value.trim();
@@ -56868,8 +56923,9 @@ function captureTab(){
   Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
 }
 function projectState(){
+  if(recording)docs[active].macroDraft=recording.join("\n");
   captureTab();
-  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,seeds})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,seeds}))};
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,macroDraft,seeds})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,macroDraft,seeds}))};
 }
 function scheduleDraft(){
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
@@ -56890,9 +56946,10 @@ function renderTabs(){
 function commitFields(){if(edited)$('apply')?.click()}
 function activate(index,keep=true){
   if(keep){commitFields();captureTab()}
+  if(keep&&recording)docs[active].activeRecording=recording;
   cancel();active=index;
   const d=docs[index];
-  fileName=d.name;files=d.files;edited=false;recording=null;
+  fileName=d.name;files=d.files;edited=false;recording=d.activeRecording??null;delete d.activeRecording;recordingLabel();
   selectPreset(d.preset||'',d.source);
   files=d.files;
   if(d.historyList){historyList=d.historyList;pointer=d.pointer}
@@ -56926,7 +56983,7 @@ function hydrate(raw){
   const routes=p.routes.map(d=>{
     if(!d.name||typeof d.name!=='string'||typeof d.source!=='string')throw Error();
     const materials=readMaterials(d.materials);
-    return {...cleanHistory(d),course:courseRead(d.course),seeds:d.seeds?Object.fromEntries(Object.entries(d.seeds).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&Number.isSafeInteger(v))):undefined,materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
+    return {...cleanHistory(d),macroDraft:typeof d.macroDraft==='string'&&d.macroDraft.length<=8e6?d.macroDraft:undefined,course:courseRead(d.course),seeds:d.seeds?Object.fromEntries(Object.entries(d.seeds).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&Number.isSafeInteger(v))):undefined,materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
       branch:typeof d.branch==='string'?d.branch:undefined};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;

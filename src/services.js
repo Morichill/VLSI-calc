@@ -33,17 +33,20 @@ function serviceMenu(){
   for(const el of $('content').querySelectorAll('[data-action]'))el.onclick=actions[el.dataset.action];
 }
 $('services').onclick=serviceMenu;
+function recordingLabel(){
+  $('services').innerHTML=icon('PARAMS')+tr(recording?'recording':'services')+(recording?' · '+recording.length:'');
+}
 function macroDialog(file=''){
   const rows=$('editor').value.split('\n'),name=file||'steps.mac';
-  const data=file?files[file]:recording?.join('\n')||selectedStep()?.raw||'';
+  const data=file?files[file]:recording?.join('\n')??docs[active].macroDraft??selectedStep()?.raw??'';
   dialog(tr('macro'),'<p>'+tr('macroNote')+'</p><div class="actions">'+btn('record',recording?'finishRec':'beginRec')+btn('loadSnippet','macroFile')+'<input type="file" hidden id="snippetFile"></div>'+
     '<div class="actions">'+tr('from')+' <input id="fromLine" type="number" min="1" max="'+rows.length+'" value="'+((focused||0)+1)+'">'+tr('to')+' <input id="toLine" type="number" min="1" max="'+rows.length+'" value="'+((selectedStep()?.end||0)+1)+'">'+btn('rangeMacro','rangeMacro')+'</div>'+
     '<p><input id="snippetName" value="'+esc(name)+'"></p><textarea id="fragment" spellcheck="false">'+esc(data)+'</textarea>'+
-    '<div class="actions">'+tr('repeat')+' <input id="repeat" type="number" min="1" max="100" value="1">'+btn('saveSnippet','saveMacro')+'</div><div class="actions">'+btn('linkMacro','linkMacro')+btn('insertMacro','insert',true)+'</div>');
+    '<div class="actions">'+tr('repeat')+' <input id="repeat" type="number" min="1" max="100" value="1">'+btn('saveSnippet','saveMacro')+'<button id="saveWinMacro">Win386 · .ice ↓</button><button id="seeWinMacro">Win386 · %g</button></div><pre id="macroOutput" hidden></pre><div class="actions">'+btn('linkMacro','linkMacro')+btn('insertMacro','insert',true)+'</div>');
   $('record').onclick=()=>{
-    if(recording){$('fragment').value=recording.join('\n');recording=null;$('record').textContent=tr('beginRec')}
+    if(recording){$('fragment').value=recording.join('\n');docs[active].macroDraft=$('fragment').value;recording=null;scheduleDraft();$('record').textContent=tr('beginRec')}
     else{recording=[];$('dialog').close()}
-    $('services').innerHTML=icon('PARAMS')+tr(recording?'recording':'services');
+    recordingLabel();
   };
   $('rangeMacro').onclick=()=>{
     const a=$('fromLine').valueAsNumber,b=$('toLine').valueAsNumber;
@@ -55,6 +58,20 @@ function macroDialog(file=''){
     $('snippetName').value=file.name;$('fragment').value=await file.text();
   };
   function macroName(){return $('snippetName').value.trim().replace(/[\\/"\r\n]/g,'_')||'steps.mac'}
+  function legacy(save){
+    const out=$('macroOutput');
+    out.hidden=false;
+    try{
+      const trace=expandICE($('fragment').value,files,iceKey,macroName());
+      const ice=winWrite(winExport(trace));
+      if(!ice)throw Error(tr('blank'));
+      out.textContent=ice;
+      if(save)download(macroName().replace(/\.(mac|ice)$/i,'')+'.ice',ice);
+    }catch(e){out.textContent=e.message}
+  }
+  $('saveWinMacro').onclick=()=>legacy(true);
+  $('seeWinMacro').onclick=()=>legacy(false);
+  $('fragment').oninput=()=>{$('macroOutput').hidden=true};
   $('saveSnippet').onclick=()=>download(macroName(),$('fragment').value);
   for(const id of ['insertMacro','linkMacro'])$(id).onclick=()=>{
     const n=$('repeat').valueAsNumber,text=$('fragment').value.trim();

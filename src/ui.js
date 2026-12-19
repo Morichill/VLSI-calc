@@ -125,10 +125,6 @@ function edit(b){
   $('apply').onclick=()=>{
     edited=false;
     const txt=inspectorText();
-    if(recording){
-      if(recording.pending===b)recording.pop();
-      recording.push(txt);recording.pending=null;
-    }
     replace(b,[txt])
   };
   inspectorText=()=>{
@@ -138,6 +134,13 @@ function edit(b){
   if(!raw)decorateFields(b,keys);
 }
 function replace(b,insert){
+  if(recording){
+    const amend=recording.pending===b.line&&b.end>=b.line;
+    if(amend)recording.pop();
+    if(insert.length)recording.push(insert.join('\n'));
+    recording.pending=insert.length&&(amend||b.end<b.line)&&!insert.join('\n').includes('\n')?b.line:null;
+    recordingLabel();
+  }
   const rows=$('editor').value.split('\n');rows.splice(b.line,b.end-b.line+1,...insert);
   focused=b.line;$('editor').value=rows.join('\n');$('dialog').close();mark();flow();
 }
@@ -148,7 +151,7 @@ $('add').onclick=()=>{
   $('insert').onclick=()=>{
     const line=Math.min(+$('position').value,$('editor').value.split('\n').length);
     replace({line,end:line-1},[recipe($('cmd').value)]);
-    const b=blocks().find(r=>r.line===line);if(b){edit(b);if(recording){recording.push(b.raw);recording.pending=b}}
+    const b=blocks().find(r=>r.line===line);if(b)edit(b);
   };
 };
 function cancel(){

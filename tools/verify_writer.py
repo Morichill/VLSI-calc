@@ -1,0 +1,40 @@
+"""Drive the original file reader, ProcessFileWrite_ and Watcom sprintf_."""
+import subprocess,json
+from pathlib import Path
+from win386 import Machine, R, sym, SP
+
+def write(src):
+    m=Machine()
+    m.run(sym['__setEFGfmt_'])
+    m.w(SP,0xefffc)
+    m.run(sym['combox_'])
+    m.w(SP,0xefffc)
+    m.hook('free_',lambda:m.ret())
+    m.read_file(src.replace('\n','\r\n')+'\r\n')
+    assert m.r(R[0])==0
+    out=[]
+    def capture():
+        sp=m.r(SP)
+        n=m.word(sp+4)
+        out.append(m.string(m.word(sp+8),n))
+        m.ret(n,3)
+    m.hook('_LWRITE',capture)
+    m.hook('_LCREAT',lambda:m.ret(1,2))
+    m.w(R[0],0);m.w(R[1],0);m.w(R[2],0x90000)
+    m.w(SP,0xefffc)
+    # File does not exist, take the new-file branch.
+    m.hook(0x94a3,lambda:m.w(R[0],65535))
+    m.run(sym['ProcessFileWrite_'])
+    return ''.join(out)
+texts=[Path('Icecrem/ex%d.ice'%n).read_text().strip() for n in [7,8,9]]+[
+ 'GRID DXSI=[void]um[S] XMAX=1.234567um[S]',
+ 'GRID DXSI=1e-5 XMAX=1e6\nSUBSTR ELEM=Boron CONC=2e15\nPRINT ALL=TRUE\nEND',
+ 'TITLE TITLE="Title with spaces"\nIMPLANT ELEM=Phosphorus ENERGY=50 DOSE=1e-6 SI-RANG=.00001 SI-STDV=.35\nPARAMS NDEC=5 TOTAL=TRUE',
+ 'DATA FILE="test.sta" MODE="Save: Internal status file"\nMACRO',
+ 'PLOT PAPER=TRUE SCREEN=FALSE PLOTFIL="a b.plt"\nSUBSTR ELEM="Boron" ORNT=111 CONC=3e15']
+js="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winWriter'))))"
+got=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(texts).encode()))
+for src,out in zip(texts,got,strict=True):
+    original=write(src)
+    assert original==out,[(x,y) for x,y in zip(original.splitlines(),out.splitlines()) if x!=y][:2]
+print(len(texts),'files,',sum(len(x) for x in got),'bytes match native ProcessFileWrite_')

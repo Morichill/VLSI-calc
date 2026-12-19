@@ -37,6 +37,11 @@ with sync_playwright() as pw:
     service('macro')
     page.click('#record')
     assert '4e15' in page.input_value('#fragment')
+    page.fill('#fragment','GRID DXSI=10nm XMAX=2\nSUBSTR ELEM=B CONC=4e15\nPLOT')
+    with page.expect_download() as rec:page.click('#saveWinMacro')
+    raw=rec.value.path().read_bytes()
+    assert b'GRID     DXSI=0.01um XMAX=2um \r\n' in raw and b'CONC=4e+015cm^-3 ' in raw
+    assert '4e15' in page.evaluate('projectState().routes[active].macroDraft')
     page.click('#close')
     page.click('.PLOT')
     service('printParams')
@@ -59,6 +64,9 @@ with sync_playwright() as pw:
         page.get_by_text('run.plt',exact=True).click()
     hpgl=output.value.path().read_bytes()
     assert b'LBICECREM for WINDOWS, Version 4.3' in hpgl and b'SP0;' in hpgl
+    page.click('#export')
+    with page.expect_download() as d:page.locator('button.choice',has_text='Win386 / Fortran').click()
+    assert d.value.path().read_bytes().startswith(b'ICECREM V. 4.3')
     page.click('#printing')
     page.click('#printData')
     page.click('#empty')
