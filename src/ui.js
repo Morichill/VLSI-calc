@@ -139,6 +139,7 @@ function replace(b,insert){
     if(amend)recording.pop();
     if(insert.length)recording.push(insert.join('\n'));
     recording.pending=insert.length&&(amend||b.end<b.line)&&!insert.join('\n').includes('\n')?b.line:null;
+    recLog(!insert.length?'REMOVE':amend?'AMEND':'ADD',1,1,insert.join('\n').length);
     recordingLabel();
   }
   const rows=$('editor').value.split('\n');rows.splice(b.line,b.end-b.line+1,...insert);
