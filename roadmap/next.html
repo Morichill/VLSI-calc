@@ -52,7 +52,7 @@ function render(){
   if(r.id<=lastDelivered){
    const evidence=document.createElement('small');
    evidence.style.display='block';
-   evidence.textContent='✓ Реализовано · '+proof[(r.id-1501)%10]+' · ICE '+(1501+10*Math.floor((r.id-1501)/10));
+   evidence.textContent='✓ Реализовано · '+proof[r.id-1501]+' · ICE '+(1501+10*Math.floor((r.id-1501)/10));
    description.append(evidence);
   }
   label.append(box,num,description);list.append(label);

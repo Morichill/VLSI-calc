@@ -8,13 +8,16 @@ def save(name,text):
 
 fixtures=json.loads((root.parent/'tests/ice_pairs.json').read_text(encoding='utf8'))
 assert len(fixtures)==20
-last=1500+10*len(fixtures)
+last=1720
 proof=['tests/ice_pairs.json','tests/ice_workshop.py','tests/ice_cases.cjs','src/iceWorkshop.js','src/iceWorkshop.js','tests/ice_workshop.py','tests/ice_workshop.py','tests/ice_cases.cjs','tools/ice_cases.py','tests/ice_workshop.py']
-assert all((root.parent/p).is_file() for p in proof)
+proof=proof*len(fixtures)+['tools/macro_steps.py','src/macroReference.js','tests/macro_session.py',
+ 'src/macroSession.js','src/macroSession.js','tests/macro_session.py','src/projects.js',
+ 'tests/macro_session.py','tests/macro_steps.cjs','src/compat.js']*2
+assert len(proof)==last-1500 and all((root.parent/p).is_file() for p in proof)
 lines=iter((root/'next.txt').read_text(encoding='utf8').splitlines())
 waves,steps,groups=[],[],[]
 md=['# БГУ · предложения 1501–7500','',
-    'Пункты 1501–1700 проверены на контрольных парах Win386. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
+    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
     'Внутри раздела сравниваются разные объекты по общей методике. '
     'Для закрытия пункта приложите проверяемый результат и ссылку на тест, данные или протокол.','']
 for title in lines:
@@ -32,7 +35,7 @@ for title in lines:
         for action in actions:
             number=1501+len(steps)
             done=number<=last
-            evidence=proof[(number-1501)%10]+' · ICE '+str(1501+10*((number-1501)//10)) if done else ''
+            evidence=proof[number-1501]+' · ICE '+str(1501+10*((number-1501)//10)) if done else ''
             steps.append(dict(id=number,wave=wave,section=title,topic=topic,action=f"{topic} · {action}",status='completed' if done else 'proposed',evidence=evidence))
             md.append(f'- [x] {number} {action} · {evidence}' if done else f'- [ ] {number} {action}')
         md.append('')

@@ -1805,8 +1805,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/macro_steps.py · ICE 1701"
  },
  {
   "id": 1702,
@@ -1814,8 +1814,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroReference.js · ICE 1701"
  },
  {
   "id": 1703,
@@ -1823,8 +1823,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_session.py · ICE 1701"
  },
  {
   "id": 1704,
@@ -1832,8 +1832,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1701"
  },
  {
   "id": 1705,
@@ -1841,8 +1841,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1701"
  },
  {
   "id": 1706,
@@ -1850,8 +1850,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_session.py · ICE 1701"
  },
  {
   "id": 1707,
@@ -1859,8 +1859,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 1701"
  },
  {
   "id": 1708,
@@ -1868,8 +1868,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_session.py · ICE 1701"
  },
  {
   "id": 1709,
@@ -1877,8 +1877,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_steps.cjs · ICE 1701"
  },
  {
   "id": 1710,
@@ -1886,8 +1886,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Запуск записи MACRO",
   "action": "Запуск записи MACRO · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1701"
  },
  {
   "id": 1711,
@@ -1895,8 +1895,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/macro_steps.py · ICE 1711"
  },
  {
   "id": 1712,
@@ -1904,8 +1904,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroReference.js · ICE 1711"
  },
  {
   "id": 1713,
@@ -1913,8 +1913,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_session.py · ICE 1711"
  },
  {
   "id": 1714,
@@ -1922,8 +1922,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1711"
  },
  {
   "id": 1715,
@@ -1931,8 +1931,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1711"
  },
  {
   "id": 1716,
@@ -1940,8 +1940,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_session.py · ICE 1711"
  },
  {
   "id": 1717,
@@ -1949,8 +1949,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 1711"
  },
  {
   "id": 1718,
@@ -1958,8 +1958,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_session.py · ICE 1711"
  },
  {
   "id": 1719,
@@ -1967,8 +1967,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/macro_steps.cjs · ICE 1711"
  },
  {
   "id": 1720,
@@ -1976,8 +1976,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор MACOFF",
   "action": "Повтор MACOFF · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1711"
  },
  {
   "id": 1721,
