@@ -63,6 +63,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
       result={input:p,...run(p)};
       JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
       $('sheetResult').innerHTML=view(result);
+      if(p.seed!=null)(docs[active].seeds??={})[name]=p.seed;
       $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
     }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
   }
