@@ -71,6 +71,16 @@ def windows(stage,arch,kib):
     return out
 
 def add(tar,name,data,mode=0o644):
+    # dpkg extracts in stream order. Include each parent before the first child.
+    from pathlib import PurePosixPath
+    for parent in reversed(PurePosixPath(name).parents):
+        if str(parent)=='.':continue
+        key='./'+str(parent)
+        if any(entry.name==key for entry in tar.members):continue
+        folder=tarfile.TarInfo(key)
+        folder.type=tarfile.DIRTYPE
+        folder.mode=0o755
+        tar.addfile(folder)
     info=tarfile.TarInfo('./'+name)
     info.mode=mode
     if isinstance(data,Path):

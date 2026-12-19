@@ -47,9 +47,16 @@ for arch,machine in [('amd64',62),('arm64',183)]:
                     continue
                 base='./opt/vlsi-studio/'
                 app=base+'resources/app/'
+                directories={'.'}
                 for item in tar:
-                    assert item.name.startswith(('./opt/','./usr/')) and '..' not in Path(item.name).parts
-                    assert item.uid==item.gid==0 and item.isfile()
+                    assert item.name.split('/')[1] in ('opt','usr') and '..' not in Path(item.name).parts
+                    assert item.uid==item.gid==0
+                    assert item.name.rsplit('/',1)[0] in directories,item.name
+                    if item.isdir():
+                        assert item.mode==0o755 and item.name not in directories
+                        directories.add(item.name)
+                        continue
+                    assert item.isfile()
                     if item.mode&0o4000:assert item.name==base+'chrome-sandbox'
                 assert tar.getmember(base+'chrome-sandbox').mode==0o4755
                 assert tar.getmember(base+'vlsi-studio').mode==0o755
