@@ -115,7 +115,8 @@ $('volumeView').onclick=()=>{
       }
     }
     if(prior!==level+':'+uniform){
-      triangles=tetraSurface([axis(0,4,21),axis(0,3,17),uniform?[...new Set(net.x.map(x=>Math.min(maxDepth,x-current.ox+.2)))]:axis(.2,2,14)],value,level);
+      const compact=(navigator.deviceMemory||8)<=2||uniform&&net.x.length>180;
+      triangles=tetraSurface([axis(0,4,compact?10:21),axis(0,3,compact?8:17),uniform?[...new Set(net.x.map(x=>Math.min(maxDepth,x-current.ox+.2)))]:axis(.2,2,compact?8:14)],value,level);
       prior=level+':'+uniform;
     }
     let count=0;

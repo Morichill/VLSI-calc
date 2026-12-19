@@ -11,7 +11,9 @@ courseLab({name:'explainFick',title:'Формула и сетка|Equation and g
   for(let k=0;k<steps;k++){
    const flux=v.slice(1).map((y,i)=>(y-v[i])*(1+beta*(y+v[i])/(2*exact(0,t))));
    step={before:v[node],left:flux[node-1],right:flux[node],alpha};
+   const prev=v;
    v=v.map((y,i)=>y+alpha*((flux[i]??-flux[i-1])-(flux[i-1]??-flux[i])));
+   if(!beta)diffusionInterior(prev,v,alpha,platformStencil);
    step.after=v[node];
   }
   const time=t+dt*steps,rows=trGrid(41,i=>({i,x:i*dx*1e4,exact:exact(i,time),numeric:v[i],start:exact(i,t)}));

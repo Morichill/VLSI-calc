@@ -46250,7 +46250,8 @@ $('volumeView').onclick=()=>{
       }
     }
     if(prior!==level+':'+uniform){
-      triangles=tetraSurface([axis(0,4,21),axis(0,3,17),uniform?[...new Set(net.x.map(x=>Math.min(maxDepth,x-current.ox+.2)))]:axis(.2,2,14)],value,level);
+      const compact=(navigator.deviceMemory||8)<=2||uniform&&net.x.length>180;
+      triangles=tetraSurface([axis(0,4,compact?10:21),axis(0,3,compact?8:17),uniform?[...new Set(net.x.map(x=>Math.min(maxDepth,x-current.ox+.2)))]:axis(.2,2,compact?8:14)],value,level);
       prior=level+':'+uniform;
     }
     let count=0;
@@ -53005,15 +53006,21 @@ function rsJob({data}){
  const memo=self.prefixCache??={line:data.line};
  try{
   const hits=memo.hits||0;
-  const r=processFlow(data.text,{},()=>{},iceKernel,null,null,memo).plots.at(-1);
-  postMessage({state:'ok',reused:memo.hits>hits,oxide_nm:r.ox*1000,Xj_um:r.electric?.junctions[0]??null,
+  const times={},kernel=iceKernel();
+  const factory=()=>({...kernel,invoke(name,args){
+   const start=performance.now();
+   try{return kernel.invoke(name,args)}finally{times[name]=(times[name]||0)+performance.now()-start}
+  }});
+  const r=processFlow(data.text,{},()=>{},factory,null,null,memo).plots.at(-1);
+  postMessage({state:'ok',times,reused:memo.hits>hits,oxide_nm:r.ox*1000,Xj_um:r.electric?.junctions[0]??null,
    Rs_ohm:r.electric?.sheet[0]??null,peak_cm3:Math.max(...r.curves.at(-1).y.map(Math.abs))});
  }catch(e){postMessage({state:'failed',message:e.message})}
 }
 function rsSeriesView(r){
  const ok=r.rows.filter(v=>v.state==='ok'),k=r.input.metric,vals=ok.filter(v=>Number.isFinite(v[k]));
+ const times={};for(const job of ok)for(const [k,t] of Object.entries(job.times||{}))times[k]=(times[k]||0)+t;
  return labMetrics({'✓':ok.length,N:r.rows.length,Workers:r.workers,'↺':ok.filter(v=>v.reused).length,
-  'MiB ≤ (plan)':32*r.workers})+
+  'MiB ≤ (plan)':32*r.workers})+labMetrics(times)+
   (vals.length===r.rows.length&&r.input.mode!=='zip'?lithoMap(vals.map(v=>v[k]),r.nx,r.ny,k+' · A → B ↓'):
    vals.length>1?depCurve(vals,'n',[k],'#',k):dvSvg(dvLabel(360,90,ok.length+' / '+r.rows.length)))+rsTable(r.rows,256);
 }
@@ -53047,7 +53054,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
    const text=rsReplace(rsReplace(p.recipe,p.la,p.ka,A),p.lb,p.kb,B);
    return {n:i+1,A,B,state:'pending',attempts:0,reused:false,oxide_nm:null,Xj_um:null,Rs_ohm:null,peak_cm3:null,text,message:''};
   });
-  return {workers:Math.min(4,N,Math.floor(p.memory/32)),nx:a.length,ny:b.length,rows};
+  return {profile_ms:{},workers:Math.min(4,N,Math.floor(p.memory/32)),nx:a.length,ny:b.length,rows};
  },view:rsSeriesView,
  setup({id,result,calculate}){
   let workers=[];
@@ -53075,7 +53082,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
      row.state='running';row.attempts++;row.message='';active++;
      w.onmessage=({data})=>{
       if(!workers.includes(w))return;
-      active--;Object.assign(row,data);next(w);
+      active--;const {times,...out}=data;Object.assign(row,out);Object.defineProperty(row,'times',{value:times,configurable:true});if(times)r.profile_ms[row.n]=times;next(w);
      };
      w.onerror=e=>{e.preventDefault();w.onmessage({data:{state:'failed',message:e.message}})};
      w.postMessage({line:Math.min(r.input.la,r.input.lb),text:row.text});
@@ -53089,7 +53096,7 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
   const retry=rsButton('jobRetry','Повтор ошибок|Retry failed|重试失败项',()=>launch(true));
   const stop=rsButton('jobStop','Пауза|Pause|暂停',()=>{halt();refresh()});stop.disabled=true;
   rsButton('jobEditor','Из редактора|From editor|从编辑器',()=>{halt();$(id('recipe')).value=$('editor').value;calculate()});
-  $('sheetCSV').onclick=()=>matCurveCSV('series.csv',result().rows.map(({text,message,...r})=>r));
+  $('sheetCSV').onclick=()=>matCurveCSV('series.csv',result().rows.map(({text,message,times,...r})=>r));
   root.addEventListener('input',halt,true);
   const observer=new MutationObserver(()=>{if(!root.isConnected||!$('dialog').open){halt();observer.disconnect()}});
   observer.observe($('dialog'),{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
@@ -53536,7 +53543,9 @@ courseLab({name:'explainFick',title:'Формула и сетка|Equation and g
   for(let k=0;k<steps;k++){
    const flux=v.slice(1).map((y,i)=>(y-v[i])*(1+beta*(y+v[i])/(2*exact(0,t))));
    step={before:v[node],left:flux[node-1],right:flux[node],alpha};
+   const prev=v;
    v=v.map((y,i)=>y+alpha*((flux[i]??-flux[i-1])-(flux[i-1]??-flux[i])));
+   if(!beta)diffusionInterior(prev,v,alpha,platformStencil);
    step.after=v[node];
   }
   const time=t+dt*steps,rows=trGrid(41,i=>({i,x:i*dx*1e4,exact:exact(i,time),numeric:v[i],start:exact(i,t)}));
@@ -53799,6 +53808,86 @@ courseLab({name:'rfeBridge',title:'Обмен RFEStudio|RFEStudio exchange|RFESt
   return {rows,bundle,films,catalog:Object.values(projectModules).map(m=>({id:m.id,commands:m.commands.join(' · ')}))};
  },
  view:r=>dvSection(r.rows.map(v=>[v.material,v.z1_nm-v.z0_nm,v.selected?'#ffa452':'#99ccd9']))+rsTable(r.rows)+rsTable(r.catalog)
+});
+
+// Generated by tools/wasm_step.py
+const diffusionBinary=['AGFzbQEAAAABBQFgAXwAAwIBAAUDAQABBw4CA21lbQIABHN0ZXAAAApOAUwAQSBBCCsDACAAQRArAwBBCCsDAKFBCCsDAEEAKwMAoaGioDkDAEEoQRArAwAgAEEYKwMAQRArAwChQRArAwBBCCsDAKGhoqA5AwAL','AGFzbQEAAAABBQFgAXwAAwIBAAUDAQABBw4CA21lbQIABHN0ZXAAAAo7ATkAQSBBCP0ABAAgAP0UQRD9AAQAQQj9AAQA/fEBQQj9AAQAQQD9AAQA/fEB/fEB/fIB/fAB/QsEAAs='];
+
+'use strict';
+function diffusionKernel(simd){
+ if(typeof WebAssembly==='undefined')return null;
+ for(let lane=Number(simd);lane>=0;lane--){
+  const bytes=Uint8Array.from(atob(diffusionBinary[lane]),ch=>ch.charCodeAt(0));
+  try{
+   const {step,mem}=new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports;
+   return {step,data:new Float64Array(mem.buffer,0,6),mode:lane?'SIMD':'scalar'};
+  }catch{}
+ }
+ return null;
+}
+let platformStencil=diffusionKernel(true);
+function diffusionInterior(input,out,alpha,kernel){
+ if(!kernel)return;
+ const {step,data}=kernel;
+ for(let i=1;i<input.length-2;i+=2){
+  for(let j=0;j<4;j++)data[j]=input[i+j-1];
+  step(alpha);out[i]=data[4];out[i+1]=data[5];
+ }
+}
+function platformCheck(kernel){
+ const a=[1,3,6,4,1,0],b=a.slice();
+ for(let i=1;i<5;i++)b[i]=a[i]+.25*((a[i+1]-a[i])-(a[i]-a[i-1]));
+ diffusionInterior(a,b,.25,kernel);
+ return b;
+}
+const platformRef=[1,3.25,4.75,3.75,1.5,0];
+const platformBoot=platformCheck(platformStencil).every((x,i)=>x===platformRef[i]);
+if(!platformBoot)platformStencil=null;
+function ulpDifference(a,b){
+ labCheck(Number.isFinite(a)&&Number.isFinite(b));
+ const buf=new DataView(new ArrayBuffer(8));
+ function code(v){buf.setFloat64(0,Math.abs(v));return (v<0?-1n:1n)*buf.getBigUint64(0)}
+ const delta=code(a)-code(b);return String(delta<0n?-delta:delta);
+}
+const platformKeys=['course','research','materials','nano','devices','transport','waferDesign'];
+courseLab({name:'platformLab',title:'Самопроверка|Diagnostics|自检',
+ hint:'Контрольный шаг диффузии и сравнение с отчётом другой машины. Режим применяется к формуле Фика. Пакет локализации меняет подписи инструментов.|Check a diffusion step and compare a report from another system. Mode applies to the Fick exercise. Locale packs change tool labels.|扩散单步自检并比较其他系统的报告。模式用于菲克实验。语言包修改工具标签。',
+ fields:[courseField('path','WebAssembly',['auto','scalar','JS']),['ref','VLSI.check/1','']],
+ setup({id,calculate,result}){
+  const input=document.createElement('input');input.type='file';input.id='checkFile';input.accept='.json';$(id('ref')).parentNode.after(input);
+  const pack=document.createElement('input');pack.type='file';pack.id='packFile';pack.accept='.json';pack.style.display='none';input.after(pack);
+  input.onchange=async()=>{const f=input.files[0];if(f&&f.size<=8192){$(id('ref')).value=await f.text();calculate()}};
+  courseLink('reportCheck','ULP ↓',()=>{if(!$('sheetJSON').disabled)download('check.json',JSON.stringify(result().report),'application/json')});
+  courseLink('packSave','RU / EN / ZH ↓',()=>download('locale.json',JSON.stringify({version:1,labels:Object.fromEntries(platformKeys.map(k=>[k,strings[k]]))}),'application/json'));
+  courseLink('packLoad','RU / EN / ZH ↑',()=>pack.click());
+  pack.onchange=async()=>{
+   try{
+    const f=pack.files[0];labCheck(f.size<16384);
+    const p=JSON.parse(await f.text());
+    labCheck(p.version===1&&platformKeys.every(k=>typeof p.labels?.[k]==='string'&&p.labels[k].split('|').length===3&&!/[<>&]/.test(p.labels[k])));
+    for(const k of platformKeys)strings[k]=p.labels[k];staticLabels();
+   }catch{$('sheetError').textContent='Locale v1'}
+  };
+  if(!window.studioDesktop&&navigator.userAgentData?.getHighEntropyValues){
+   const dest=$(id('path'));
+   navigator.userAgentData.getHighEntropyValues(['architecture','bitness']).then(v=>{
+    if(dest.isConnected&&v.architecture){dest.info=v;calculate()}
+   }).catch(()=>{});
+  }
+ },
+ run({path,ref}){
+  const e=window.studioDesktop,b=$('platformLab_path').info;
+  const arch=e?.architecture||b?.architecture||'?',bits=e?(/64/.test(arch)?64:32):b?.bitness||'?';
+  const kernel=path==='JS'?null:diffusionKernel(path==='auto'),values=platformCheck(kernel);
+  const report={format:'VLSI.check/1',platform:e?.platform||navigator.userAgentData?.platform||'?',arch,bits,mode:kernel?.mode||'JS',values};
+  const other=ref?JSON.parse(ref):{...report,values:platformRef};
+  labCheck(other?.format===report.format&&Array.isArray(other.values)&&values.length===other.values.length);
+  const rows=values.map((x,i)=>({i,x,reference:other.values[i],ULP:ulpDifference(x,other.values[i])}));
+  const valid=values.every((x,i)=>platformRef[i]===x);if(valid)platformStencil=kernel;
+  return {report,valid,boot:platformBoot,rows};
+ },
+ view:r=>labMetrics({OS:r.report.platform,CPU:r.report.arch,bit:r.report.bits,WebAssembly:r.report.mode,boot:r.boot?'✓':'×',test:r.valid?'✓':'×'})+
+ depCurve(r.rows,'i',['x','reference'],'i','C')+rsTable(r.rows)
 });
 
 'use strict';
