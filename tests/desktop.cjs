@@ -88,7 +88,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#course');
     await page.click('#platformLabLab');
-    assert.equal(await page.evaluate(()=>window.studioDesktop.architecture),'x64');
+    assert.equal(await page.evaluate(()=>window.studioDesktop.architecture),process.env.VLSI_ARCH||process.arch);
     assert(await page.evaluate(()=>platformBoot));
     await page.click('#close');
     await page.click('#profiles');
@@ -99,6 +99,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.selectOption('#lang','en');
     await page.selectOption('#lang','ru');
     assert.deepEqual(errors,[]);
+    console.log('Native runtime',await app.evaluate(()=>[process.platform,process.arch,process.versions.electron]));
     console.log('Packaged UI, project launch, x86 profile, sandbox and three languages passed');
   }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,67 @@
+name: Native desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/native.yml
+      - desktop/package.json
+permissions:
+  contents: read
+jobs:
+  smoke:
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            arch: x64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+          - os: windows-11-arm
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: 1
+      VLSI_ARCH: ${{ matrix.arch }}
+      PLAYWRIGHT_PACKAGE: playwright-core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test driver
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Numerical tests
+        run: |
+          node tests/engine.js
+          node tests/advanced.js
+          node api/run.cjs api/pn.json > result.json
+      - name: Install and start Debian package
+        if: runner.os == 'Linux'
+        run: |
+          uname -m
+          python tools/desktop.py "linux-$VLSI_ARCH"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth ./dist/*.deb
+          xvfb-run -a node tests/desktop.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP"
+          sudo apt-get remove -y vlsi-studio
+      - name: Install and start Windows ARM64 package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python tools/desktop.py win32-arm64
+          if ($LASTEXITCODE) { exit 1 }
+          $setup = Get-ChildItem -Path dist -Filter '*-Setup-arm64.exe' | Select-Object -First 1
+          $target = Join-Path $env:RUNNER_TEMP 'VLSI-Test'
+          $installer = Start-Process -FilePath $setup.FullName -ArgumentList "/S /D=$target" -Wait -PassThru -WindowStyle Hidden
+          if ($installer.ExitCode) { exit 1 }
+          node tests/desktop.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP"
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Process -FilePath "$target\Uninstall.exe" -ArgumentList "/S _?=$target" -Wait -WindowStyle Hidden
