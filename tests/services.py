@@ -81,6 +81,14 @@ with sync_playwright() as pw:
     assert pages.first.text_content().splitlines()[1]==''
     with page.expect_download() as listing:page.click('#winSave')
     assert listing.value.path().read_bytes().count(b'\x0c')==pages.count()-1
+    with page.expect_download() as buf:page.click('#winBuffer')
+    raw=buf.value.path().read_bytes()
+    assert len(raw)%81==0 and all(raw[i+80]==0 for i in range(0,len(raw),81))
+    page.fill('#winFirst','2')
+    page.fill('#winLast','2')
+    assert pages.count()==1 and 'Page 2 of ' in pages.first.text_content()
+    page.fill('#winFirst','3')
+    assert page.is_disabled('#winPrint')
     page.fill('#winRows','2')
     assert page.is_disabled('#winPrint')
     page.fill('#winRows','50')

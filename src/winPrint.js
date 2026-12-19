@@ -17,4 +17,18 @@ function winPages(text,clipHeight,height,leading=0){
  }
  return {pages,rows,step,declared,clipped};
 }
-if(typeof module!=='undefined')module.exports=winPages;
+// InitPrintWnd_ reserves 81 bytes per record. Only the bytes through the
+// first NUL are meaningful. Zero the unused part instead of copying stack data.
+function winBuffer(job){
+ const count=job.pages.reduce((n,p)=>n+p.length-1,0);
+ const bytes=new Uint8Array(81*count);
+ let offset=0;
+ for(const page of job.pages)for(let i=1;i<page.length;i++){
+  const text=page[i][2];
+  if(/[^\x01-\x7f]/.test(text))throw Error('ASCII');
+  for(let j=0;j<text.length;j++)bytes[offset+j]=text.charCodeAt(j);
+  offset+=81;
+ }
+ return bytes;
+}
+if(typeof module!=='undefined'){module.exports=winPages;module.exports.buffer=winBuffer}

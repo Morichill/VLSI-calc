@@ -4,6 +4,14 @@ from win386 import Machine, R, SP, BP
 
 def original(lines,clip,height,leading):
     m=Machine()
+    allocated=[]
+    def alloc():
+        allocated.append(m.word(m.r(SP)+4))
+        m.ret(1,2)
+    m.hook('GLOBALALLOC',alloc)
+    m.w(R[0],len(lines))
+    m.run(0x5470)
+    assert allocated==[len(lines)*81]
     m.hook('GLOBALLOCK',lambda:m.ret(16<<16 | 0x8000,1))
     m.hook('GLOBALUNLOCK',lambda:m.ret(1,1))
     for i,line in enumerate(lines):

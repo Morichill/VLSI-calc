@@ -189,6 +189,7 @@ function printColumns(preview=false){
 }
 const printSettings={size:'A4',dir:'portrait',margin:12,font:9,gray:false};
 Object.assign(strings,{
+ legacyRange:'Листы|Sheets|页码',legacyBuffer:'Буфер строк|Line buffer|行缓冲区',
  legacyRows:'Строк на листе|Rows per sheet|每页行数',legacyCount:'Листов в макете|Actual sheets|实际页数',
  legacyCut:'Строк обрезано до 80 знаков|Lines clipped to 80 characters|截断为 80 个字符的行数',
  legacyTotal:'Число страниц в шапке вычислено по формуле Win386|Header total follows the original Win386 formula|页眉总数按 Win386 原公式计算',
@@ -203,23 +204,33 @@ function winProof(file){
   const s=printSettings, [w,h]=({A4:[210,297],A3:[297,420],Letter:[215.9,279.4]})[s.size];
   const [width,height]=(s.dir==='portrait'?[w,h]:[h,w]).map(v=>(v-2*s.margin)*72/25.4);
   const initial=Math.min(200,Math.max(3,Math.floor(height/(1.2*s.font))));
-  dialog('Win386 · '+file.name,'<div class="actions"><label>'+tr('legacyRows')+' <input id="winRows" type="number" required min="3" max="200" value="'+initial+'"></label>'+btn('winSave','save')+btn('winPrint','printNow',true)+'</div><p id="winCount"></p><div id="winPreview"></div>');
-  let sheets;
-  function update(){
-    const rows=$('winRows').valueAsNumber,valid=$('winRows').checkValidity();
+  dialog('Win386 · '+file.name,'<div class="actions"><label>'+tr('legacyRows')+' <input id="winRows" type="number" required min="3" max="200" value="'+initial+'"></label>'+
+    '<label>'+tr('legacyRange')+' <input id="winFirst" type="number" required min="1" value="1"> – <input id="winLast" type="number" required min="1"></label></div>'+
+    '<div class="actions"><button id="winBuffer">'+tr('legacyBuffer')+' · 81 B</button>'+btn('winSave','save')+btn('winPrint','printNow',true)+'</div><p id="winCount"></p><div id="winPreview"></div>');
+  let job,sheets;
+  function range(){
+    $('winPreview').replaceChildren();sheets=[];
+    const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
+    const valid=job&&$('winFirst').checkValidity()&&$('winLast').checkValidity()&&first<=last;
     $('winPrint').disabled=$('winSave').disabled=!valid;
-    $('winPreview').replaceChildren();$('winCount').textContent='';
     if(!valid)return;
-    const step=Math.floor(100*(height-2)/rows)/100;
+    const step=Math.floor(100*(height-2)/job.rows)/100;
     const size=Math.min(s.font,step/1.15,(width-8)/52);
-    const job=winPages(file.text,rows,1);
-    sheets=job.pages.map(page=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
-    $('winCount').textContent=tr('legacyCount')+' '+sheets.length+' · '+tr('legacyCut')+' '+job.clipped+
-      (sheets.length!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:'');
+    sheets=job.pages.slice(first-1,last).map(page=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
     $('winPreview').innerHTML=sheets.map(text=>'<pre class="winPage" style="font-size:'+size+'pt;line-height:'+step+'pt">'+esc(text)+'</pre>').join('');
-    $('winPrint').disabled=$('winSave').disabled=!sheets.length;
   }
-  $('winRows').oninput=update;update();
+  function update(){
+    job=$('winRows').checkValidity()?winPages(file.text,$('winRows').valueAsNumber,1):null;
+    const n=job?.pages.length||0;
+    $('winFirst').max=$('winLast').max=n;
+    $('winFirst').value=1;$('winLast').value=n;
+    $('winBuffer').disabled=!n||/[^\x01-\x7f]/.test(file.text);
+    $('winCount').textContent=job?tr('legacyCount')+' '+n+' · '+tr('legacyCut')+' '+job.clipped+
+      (n!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:''):'';
+    range();
+  }
+  $('winRows').oninput=update;$('winFirst').oninput=$('winLast').oninput=range;update();
+  $('winBuffer').onclick=()=>download(file.name+'.win386.bin',winBuffer(job),'application/octet-stream');
   $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
   $('winPrint').onclick=()=>printSheet($('winPreview').innerHTML,true);
 }
