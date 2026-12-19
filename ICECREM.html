@@ -50100,7 +50100,7 @@ const pulsesSheet={
 strings.transport='Перенос|Transport|输运';
 $('transport').onclick=()=>labSheet(fickSheet);
 function transportMenu(target){
-  labMenu(target,{fickLab:fickSheet,variableDLab:variableDSheet,mutualLab:mutualSheet,pairFlowLab:pairFlowSheet,ivBalanceLab:ivBalanceSheet,tedLab:tedSheet,clustersLab:clustersSheet,activateLab:activateSheet,segregationLab:segregationSheet,fastPathsLab:fastPathsSheet,furnaceLab:furnaceSheet,ambientLab:ambientSheet,dealLab:dealSheet,massoudLab:massoudSheet,locosLab:locosSheet,rtaLab:rtaSheet,laserMeltLab:laserMeltSheet,homoLab:homoSheet,heteroLab:heteroSheet,regrowLab:regrowSheet});
+  labMenu(target,{fickLab:fickSheet,variableDLab:variableDSheet,mutualLab:mutualSheet,pairFlowLab:pairFlowSheet,ivBalanceLab:ivBalanceSheet,tedLab:tedSheet,clustersLab:clustersSheet,activateLab:activateSheet,segregationLab:segregationSheet,fastPathsLab:fastPathsSheet,furnaceLab:furnaceSheet,ambientLab:ambientSheet,dealLab:dealSheet,massoudLab:massoudSheet,locosLab:locosSheet,rtaLab:rtaSheet,laserMeltLab:laserMeltSheet,homoLab:homoSheet,heteroLab:heteroSheet,regrowLab:regrowSheet,mbeLab:{...coatingSheets.mbeLab,coating:false,transport:true},epiCvdLab:{...coatingSheets.epiCvdLab,coating:false,transport:true},carbonizeLab:{...coatingSheets.carbonizeLab,coating:false,transport:true}});
 }
 const trKB=8.617333262e-5;
 const trGrid=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
@@ -51041,6 +51041,185 @@ function depRand(seed){
   labCheck(Number.isInteger(seed));
   return ()=> (seed=seed*16807%2147483647)/2147483647;
 }
+
+'use strict';
+// Growth results are chronological. The film editor measures depth inward
+// from the final surface. A conversion step consumes part of the Si substrate.
+const growthModels=new Map();
+function growthRead(raw){
+ const state={};
+ for(const [name,{fields}] of growthModels){
+  const p=raw?.[name];
+  if(!p)continue;
+  const clean={};
+  for(const [key,,v,min,max] of fields){
+   const x=p[key];
+   if(typeof v==='number'?Number.isFinite(x)&&x>=min&&x<=max:
+     Array.isArray(v)?v.some(([k])=>k===x):typeof x==='string'&&x.length<=48000)clean[key]=x;
+  }
+  if(Object.keys(clean).length===fields.length)state[name]=clean;
+ }
+ return Object.keys(state).length?state:undefined;
+}
+function growthStack(r,base=[]){
+ const old=validFilms(base);
+ if(r.consumed>0&&old.length){
+  labCheck(/^Si$/i.test(old[0].name)&&old[0].a===0&&old[0].b>r.consumed,
+   'Для карбидизации нужен верхний слой Si достаточной толщины.|Carbonization requires enough Si at the surface.|碳化需足够厚的硅表层。');
+  old[0].a+=r.consumed;
+ }
+ const layers=[];
+ let depth=0;
+ for(const {name,h,x=0} of r.layers.slice().reverse()){
+  if(h<=0)continue;
+  labCheck(h>=1e-6,'Слой тоньше 10⁻⁶ нм|Layer below 10⁻⁶ nm|层厚低于10⁻⁶ nm');
+  layers.push({name,a:depth,b:depth+h,x0:x,x1:x,sigma:0});
+  depth+=h;
+ }
+ const shift=depth-(r.consumed||0);
+ return validFilms(layers.concat(old.map(f=>({...f,a:f.a+shift,b:f.b+shift}))));
+}
+function growthLab(sheet){
+ const {name,fields}=sheet;
+ growthModels.set(name,sheet);
+ coatingLab({...sheet,view(r){
+  return '<div class="measureTools"><button id="growthKeep">'+labText('Сохранить параметры в проекте|Keep inputs in project|保存参数到项目')+'</button>'+
+   '<button id="growthStack" '+(r.layers.some(f=>f.h>0)?'':'disabled')+'>'+labText('Добавить в стек…|Add to stack…|添加到叠层…')+'</button>'+
+   '<span id="growthNote" role="status"></span></div>'+sheet.view(r)+
+   '<small>'+labText('Учебная модель. Перед прогнозом подберите коэффициенты по измерениям установки.|Teaching model. Fit coefficients to equipment data before prediction.|教学模型。预测前请使用设备实测数据校准系数。')+'</small>';
+ },setup({id,result}){
+  const saved=docs[active].growth?.[name];
+  if(saved)for(const [key] of fields)$(id(key)).value=saved[key];
+  $('sheetResult').onclick=e=>{
+   if(e.target.id==='growthKeep'){
+    (docs[active].growth??={})[name]={...result().input};
+    changed=true;renderTabs();scheduleDraft();$('growthNote').textContent='✓ '+name;
+   }
+   if(e.target.id==='growthStack'){
+    try{editFilms(growthStack(result(),docs[active].films),true)}
+    catch(error){$('growthNote').textContent=error instanceof RangeError?labText(error.message):tr(error.message)}
+   }
+  };
+ }});
+}
+const growthRate=(ref,E,T,T0)=>ref*Math.exp(E/trKB*(1/T0-1/T));
+const growthSi=4.995e22,growthGe=4.414e22; // atoms/cm³, additive atomic volumes
+const growthLayer=(si,ge)=>({name:ge===0?'Si':si===0?'Ge':'SiGe',h:1e7*(si/growthSi+ge/growthGe),x:ge/(si+ge||1)});
+const growthTime=['t','t, s',120,0.01,86400];
+
+'use strict';
+growthLab({
+ name:'mbe',title:'МЛЭ Si / SiGe|Si / SiGe MBE|Si / SiGe 分子束外延',
+ hint:'Затворы по строкам в порядке роста. Время шага (с), потоки Si и Ge в 10¹⁴ и B в 10¹⁰ атомов/(см²·с). s — прилипание. Ge на поверхности встраивается на длине L или десорбируется за τ(T). B — химическая концентрация. В стек передаются средние составы шагов.|One shutter step per row. Seconds, Si and Ge fluxes in 10¹⁴ and B in 10¹⁰ atoms/(cm²·s). Sticking s. Surface Ge incorporates over length L or desorbs with τ(T). Chemical B concentration. Stack uses step averages.|每行依次为时间(秒)、Si、Ge 通量(10¹⁴)、B 通量(10¹⁰ 原子/(cm²·s))。s 为黏附率。Ge 按长度 L 掺入或按 τ(T) 脱附。B 为化学浓度。叠层采用每步平均成分。',
+ file:'shutters',fields:[['T','T, K',820,300,1400],['sSi','s Si',1,0,1],['sGe','s Ge',.98,0,1],['sB','s B',.8,0,1],
+ ['L','L, nm',.7,0,100],['tau','τ Ge (820 K), s',100,1e-4,1e8],['E','E des, eV',1.2,0,4],
+ ['periods','Периоды|Periods|周期',2,1,40],['shutters','Δt · Si · Ge · B','45 6 0 0\n30 5 1 3\n10 0 0 0\n30 6 0 0']],
+ run({T,sSi,sGe,sB,L,tau,E,shutters,periods}){
+  const recipe=labNumericLines(shutters,4);
+  labCheck(Number.isInteger(periods)&&recipe.length&&recipe.length*periods<=120&&
+   recipe.every(([dt,a,b,c])=>dt>0&&dt<=86400&&Math.min(a,b,c)>=0&&Math.max(a,b,c)<=1e4),
+   'До 120 шагов с учётом периодов. Проверьте время и потоки.|Up to 120 steps including repeats. Check time and fluxes.|含重复在内最多120步，请检查时间及通量。');
+  const escape=growthRate(1/tau,E,T,820),rows=[],layers=[];
+  let z=0,t=0,surface=0,desorbed=0,inGe=0,filmGe=0,dose=0;
+  for(let j=0;j<periods*recipe.length;j++){
+   const [duration,a,b,c]=recipe[j%recipe.length],si=a*1e14*sSi,ge=b*1e14*sGe;
+   const speed=growthLayer(si,ge).h,k=L?speed/L:0,rate=k+escape;
+   const n=Math.max(8,Math.ceil(480/(recipe.length*periods))),dt=duration/n;
+   let sumGe=0;
+   for(let i=0;i<n;i++){
+    const supplied=ge*dt,prev=surface;
+    surface=L?prev*Math.exp(-rate*dt)+ge*(-Math.expm1(-rate*dt))/rate:0;
+    const released=Math.max(0,prev+supplied-surface);
+    const g=L?released*k/rate:released;
+    const h=growthLayer(si*dt,g).h,B=h?c*1e10*sB*dt:0;
+    t+=dt;z+=h;dose+=B;inGe+=supplied;filmGe+=g;sumGe+=g;desorbed+=released-g;
+    rows.push({step:j+1,t,z,rate:h/dt,xGe:g/(si*dt+g||1),B:h?B*1e7/h:0,surfaceGe:surface,desorbed});
+   }
+   if(si||sumGe)layers.push(growthLayer(si*duration,sumGe));
+  }
+  return {rows,layers,z,t,surface,desorbed,inGe,filmGe,dose};
+ },
+ view:r=>labMetrics({'h, nm':r.z,'t, s':r.t,'Ge → film, cm⁻²':r.filmGe,'Ge ↑, cm⁻²':r.desorbed,'Ge surf, cm⁻²':r.surface,'B, cm⁻²':r.dose})+
+  depCurve(r.rows,'t',['rate'],'t, s','nm/s')+depCurve(r.rows,'t',['xGe'],'t, s','Ge')+
+  depCurve(r.rows,'t',['surfaceGe','desorbed'],'t, s','cm⁻²')+(r.z?depCurve(r.rows.filter(q=>q.rate>0),'z',['B'],'z, nm','cm⁻³'):'')
+});
+
+growthLab({
+ name:'epiCvd',title:'CVD-эпитаксия SiGe|SiGe CVD epitaxy|SiGe 化学气相外延',
+ hint:'SiH₄ и GeH₄ в H₂. Расходы чистых компонентов при 0 °C и 1 атм. Идеальное смешение и постоянный объёмный расход при разбавлении. h — перенос через пограничный слой, k — поверхностная реакция при 1000 K, K — ингибирование водородом. График для фиксированных расходов.|SiH₄ and GeH₄ in H₂. Pure component flows at 0 °C, 1 atm. Well-mixed dilute feed at constant volumetric flow. Boundary transport h, surface reaction k at 1000 K, hydrogen inhibition K. Fixed-flow sweep.|氢气中硅烷与锗烷，纯组分流量按 0°C、1 atm。稀释、完全混合和恒定体积流量。h 为传质，k 为1000 K表面反应，K 为氢抑制系数。固定流量扫描。',
+ fields:[['Si','SiH₄, sccm',15,0,2000],['Ge','GeH₄, sccm',2,0,2000],['H','H₂, sccm',2000,1,1e6],
+ ['T','T, K',1000,550,1550],['p','p, Pa',1800,1,101325],['area','S, cm²',314,1,1e5],growthTime,
+ ['h','h (1000 K, 1800 Pa), m/s',.25,.0001,1e3],['ks','k Si, m/s',.015,0,1e3],['kg','k Ge, m/s',.04,0,1e3],
+ ['Es','E Si, eV',1.4,0,4],['Eg','E Ge, eV',1,0,4],['K','K, Pa⁻¹',.0001,0,10]],
+ run({Si,Ge,H,T,p,area,t,h,ks,kg,Es,Eg,K}){
+  const sum=Si+Ge+H;
+  labCheck((Si+Ge)/sum<=.1,'Сумма прекурсоров ≤ 10 %|Combined precursor fraction ≤ 10%|前驱物总量 ≤ 10%');
+  function state(Kelvin){
+   const flow=sum*1e-6/60*Kelvin/273.15*101325/p;
+   const transport=h*(Kelvin/1000)**1.75*1800/p;
+   function gas(q,k0,E){
+    const k=growthRate(k0,E,Kelvin,1000)/(1+K*p*H/sum);
+    const eff=k/(1+k/transport);
+    const feed=q*1e-6/60*101325/(8.314462618*273.15);
+    const bulk=feed/(flow+area*1e-4*eff);
+    const flux=bulk*eff*depNA*1e-4;
+    return {flux,feed,out:flow*bulk,used:area*flux/depNA,Da:k/transport,surface:bulk/(1+k/transport)};
+   }
+   const a=gas(Si,ks,Es),b=gas(Ge,kg,Eg),layer=growthLayer(a.flux,b.flux);
+   return {T:Kelvin,rate:layer.h,xGe:layer.x,DaSi:a.Da,DaGe:b.Da,Si:a,Ge:b};
+  }
+  const at=state(T);
+  const rows=trGrid(101,i=>{const {Si,Ge,...r}=state(550+10*i);return {...r,SiOut:Si.out,GeOut:Ge.out}});
+  return {...at,rows,layers:[growthLayer(at.Si.flux*t,at.Ge.flux*t)],z:at.rate*t};
+ },
+ view:r=>labMetrics({'h, nm':r.z,'v, nm/s':r.rate,'x Ge':r.xGe,'Da Si':r.DaSi,'Da Ge':r.DaGe,'Si, mol/s':r.Si.used,'Ge, mol/s':r.Ge.used})+
+  depCurve(r.rows,'T',['rate'],'T, K','nm/s',r.T)+depCurve(r.rows,'T',['xGe'],'T, K','Ge',r.T)+depCurve(r.rows,'T',['DaSi','DaGe'],'T, K','Da',r.T)
+});
+
+'use strict';
+growthLab({
+ name:'carbonize',title:'Карбидизация Si → 3C-SiC|Si carbonization → 3C-SiC|硅碳化 → 3C-SiC',
+ hint:'Первая стадия расходует Si подложки. F — доступный поток атомов C после разложения, D₀ — доза смыкания островков при покрытии 63 %. v и B задают линейную и диффузионную кинетику при 1350 K. Затем можно подать Si и C из газа. Сплошной второй слой допускается при покрытии от 99 %. Поры и дефекты решётки не рассчитываются.|Stage one consumes substrate Si. F is available atomic C after cracking. D₀ gives 63% island coverage. Linear v and parabolic B at 1350 K. Optional gas-fed Si and C overgrowth requires 99% coverage. No void or lattice-defect prediction.|第一阶段消耗衬底硅。F 为裂解后有效碳原子通量，D₀ 为覆盖率达到63%时的剂量。v、B 为1350 K线性与抛物线参数。覆盖率达99%后可用气相硅碳继续生长。未预测孔洞与晶格缺陷。',
+ fields:[['T','T, K',1350,700,1650],growthTime,['flux','F C, cm⁻²s⁻¹',2e15,0,1e19],['stick','s C',.6,0,1],
+ ['dose','D₀, cm⁻²',4e16,1e12,1e20],['m','m',2,.5,5],['v','v, nm/s',.18,.00001,100],['B','B, nm²/s',.65,.00001,1000],
+ ['Ev','E v, eV',1.2,0,4],['Eb','E B, eV',2.1,0,5],['available','Si, nm',500000,.01,1e7],
+ ['over','CVD, s',0,0,86400],['fSi','CVD Si, cm⁻²s⁻¹',2e15,0,1e19],['fC','CVD C, cm⁻²s⁻¹',2.5e15,0,1e19]],
+ run({T,t,flux,stick,dose,m,v,B,Ev,Eb,available,over,fSi,fC}){
+  const pairs=3.21*depNA/40.0965,ratio=pairs/growthSi;
+  const speed=growthRate(v,Ev,T,1350),diff=growthRate(B,Eb,T,1350);
+  const incoming=flux*stick,limit=incoming/pairs*1e7;
+  const fraction=time=>-Math.expm1(-((time*incoming/dose)**m));
+  const rows=[{t:0,coverage:0,seed:0,over:0,h:0,Si:0,top:0,rate:0}];
+  let seed=0;
+  const dt=t/240;
+  for(let i=1;i<=240;i++){
+   const time=i*dt,eff=dt*fraction(time-dt/2);
+   // Integrate (1/v + 1/v_supply + 2h/B) dh = coverage dt.
+   const a=limit?1/limit+1/speed+2*seed/diff:0;
+   const dh=a?2*eff/(a+Math.sqrt(a*a+4*eff/diff)):0;
+   seed+=dh;
+   labCheck(seed*ratio<=available,'Исчерпан слой Si|Si layer exhausted|硅层已耗尽');
+   rows.push({t:time,coverage:fraction(time),seed,over:0,h:seed,Si:seed*ratio,top:seed*(1-ratio),rate:dh/dt});
+  }
+  const coverage=fraction(t),consumed=seed*ratio;
+  const layers=[{name:'3C-SiC',h:seed}];
+  if(over){
+   labCheck(coverage>=.99,'Покрытие SiC ниже 99 %|SiC coverage below 99%|SiC 覆盖率低于 99%');
+   const rate=Math.min(fSi,fC)/pairs*1e7;
+   for(let i=1;i<=60;i++){
+    const time=i/60*over,h=seed+rate*time;
+    rows.push({t:t+time,coverage,seed,over:rate*time,h,Si:consumed,top:h-consumed,rate});
+   }
+   layers.push({name:'3C-SiC CVD',h:rate*over});
+  }
+  return {rows,layers,seed,consumed,coverage,ratio,limit,speed,diff,usedC:seed*pairs*1e-7,
+   remaining:available-consumed,gasPairs:over*Math.min(fSi,fC),z:rows.at(-1).h};
+ },
+ view:r=>labMetrics({'3C-SiC, nm':r.z,'Si → SiC, nm':r.consumed,'Si, nm':r.remaining,'θ, %':100*r.coverage,'C, cm⁻²':r.usedC,
+  'v C, nm/s':r.limit,'B, nm²/s':r.diff,'CVD, cm⁻²':r.gasPairs})+
+  depCurve(r.rows,'t',[['seed','3C-SiC'],['over','CVD'],['Si','ΔSi'],['top','Δz']],'t, s','nm',r.input.t)+
+  depCurve(r.rows,'t',[['coverage','θ']],'t, s','1')+depCurve(r.rows,'t',['rate'],'t, s','nm/s')
+});
 
 'use strict';
 coatingLab({
@@ -56925,7 +57104,7 @@ function captureTab(){
 function projectState(){
   if(recording)docs[active].macroDraft=recording.join("\n");
   captureTab();
-  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,macroDraft,seeds})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,macroDraft,seeds}))};
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,seeds})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,seeds}))};
 }
 function scheduleDraft(){
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
@@ -56983,7 +57162,7 @@ function hydrate(raw){
   const routes=p.routes.map(d=>{
     if(!d.name||typeof d.name!=='string'||typeof d.source!=='string')throw Error();
     const materials=readMaterials(d.materials);
-    return {...cleanHistory(d),macroDraft:typeof d.macroDraft==='string'&&d.macroDraft.length<=8e6?d.macroDraft:undefined,course:courseRead(d.course),seeds:d.seeds?Object.fromEntries(Object.entries(d.seeds).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&Number.isSafeInteger(v))):undefined,materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
+    return {...cleanHistory(d),growth:growthRead(d.growth),macroDraft:typeof d.macroDraft==='string'&&d.macroDraft.length<=8e6?d.macroDraft:undefined,course:courseRead(d.course),seeds:d.seeds?Object.fromEntries(Object.entries(d.seeds).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&Number.isSafeInteger(v))):undefined,materials,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
       branch:typeof d.branch==='string'?d.branch:undefined};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;

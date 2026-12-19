@@ -4,7 +4,7 @@ with studio() as p:
     for lang in ['en','ru','zh']:
         p.select_option('#lang',lang)
         p.click('#transport')
-        for key in 'fick variableD mutual pairFlow ivBalance ted clusters activate segregation fastPaths furnace ambient deal massoud locos rta laserMelt homo hetero regrow'.split():
+        for key in 'fick variableD mutual pairFlow ivBalance ted clusters activate segregation fastPaths furnace ambient deal massoud locos rta laserMelt homo hetero regrow mbe epiCvd carbonize'.split():
             p.click('#'+key+'Lab')
             assert p.is_enabled('#sheetJSON'),(lang,key,p.inner_text('#sheetError'))
             assert p.inner_text('#dialogTitle')==p.inner_text('#'+key+'Lab')
