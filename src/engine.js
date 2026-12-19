@@ -806,8 +806,8 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
   result.studies=[];
   result.macros=macroLog;
   if(macroLog.length){
-    kernel.io.start();I[0x670c0/4]=1;I[0x90400/4]=-1;
-    invoke('MACOFF',[0x90400,0x670c0]);
+    I[0x670c0/4]=1;
+    result.macroExit=kernel.io.macroStep(99);
     result.macroMessage=kernel.io.text().trim();
   }
   if(watch&&result.stopped)return result;

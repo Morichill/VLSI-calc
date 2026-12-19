@@ -137,6 +137,10 @@ const io=(()=>{
     return v;
   }
   function call(op){
+    if(io.macroEvents){
+      if(op==='SetUnit'||op==='SetFmt')io.macroEvents.push([op,eax]);
+      if(op==='IOWrite'||op==='IOClose')io.macroEvents.push([op]);
+    }
     if(io.trace&&['OutREAL','OutINT4','SetFmt'].includes(op))
       io.trace.push([op,op==='OutREAL'?Math.fround(s[t]):eax]);
     const sp=esp>>2,count=I[sp];
@@ -146,8 +150,9 @@ const io=(()=>{
       case 'Move':put(eax,get(edx));break;
       case 'TCat':case 'Cat':put(I[sp+1],Array.from(I.subarray(sp+2,sp+count+2),get).join(''));break;
       case 'LexCmp':{const x=get(eax).trimEnd(),y=get(edx).trimEnd();eax=x===y?0:x<y?-1:1;break}
-      case 'IOClose':eax=0;break;
-      case 'SetStat':case 'SetUnit':case 'SetErr':case 'SetEnd':break;
+      case 'IOClose':eax=io.closeUnit?.(io.unit)??0;break;
+      case 'SetUnit':io.unit=eax;break;
+      case 'SetStat':case 'SetErr':case 'SetEnd':break;
       case 'SetIOS':ios=eax;I[ios>>2]=0;break;
       case 'FmtScan':format=get(eax);if(io.trace)io.trace.push(['format',format]);break;
       case 'SetFmt':format=eax;break;
@@ -190,7 +195,20 @@ const io=(()=>{
     put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
     put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
   }
-  return {call,stamp,put,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  // STEPS 2359b..235c3. The input command MACRO (98) leaves the
+  // existing flag untouched. END (99) closes unit 8 only once.
+  function macroStep(cmd){
+    const before=I[0x670c0>>2],events=[];
+    if(cmd===99&&before){
+      io.start();io.macroEvents=events;
+      try{
+        I[0x90400>>2]=-1;
+        invoke('MACOFF',[0x90400,0x670c0]);
+      }finally{delete io.macroEvents}
+    }
+    return {cmd,before,after:I[0x670c0>>2],events};
+  }
+  return {call,stamp,put,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
