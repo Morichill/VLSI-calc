@@ -211,8 +211,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     r.output={screen:!!ip(0x670c4),paper:!!ip(0x670c8),fresh:!!ip(0x670d0),last:bool('WHENLAST'),overwrite:!!ip(0x670e0)};
     if(r.output.paper)r.plotFile=p.PLOTFIL||'hpgl.dat';
   }
+  let paperScratch,electricScratch;
   function plotProfile(r){
-    const saved=I.slice(0,0x90000/4),bytes=new Uint8Array(I.buffer);
+    const saved=paperScratch??=new Int32Array(0x90000/4),bytes=new Uint8Array(I.buffer);
+    saved.set(I.subarray(0,saved.length));
     const ranges=[[0x6a7c0,0x6d3e0],[0x6d434,0x6d438],[0x6d43c,0x6d5c0],[0x7e3d0,0x7e3d4]];
     try{
       if(plotMemory&&!r.output.fresh)ranges.forEach(([a],i)=>I.set(plotMemory[i],a/4));
@@ -281,11 +283,12 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(name==='RESTTL')resets.push({line,n:ip(0x749a4),elements:ip(0x749a8),oxide:fp(0x74978)});
     ip(status,0);ip(status+4,0);
     try{invoke(name,[status,status+4])}catch(e){
+      if(e.message==='MODEL'&&(name==='DLSTAT'||name==='CMPRD'))fail('PROFILE',name);
       if(e.message==='MODEL'||e.message==='LIMIT')fail(e.message,name);
       throw e;
     }
     if(name==='RESTTL')Object.assign(resets.at(-1),{newN:ip(0x749a4),newElements:ip(0x749a8),newOxide:fp(0x74978)});
-    if(ip(status))fail('MODEL',name);
+    if(ip(status))fail(name==='DLSTAT'||name==='CMPRD'?'PROFILE':'MODEL',name);
   }
   function mesh(){
     const ox=fp(0x74978)/fp(0x68a74), no=ip(0x749a0), n=ip(0x749a4);
@@ -351,8 +354,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(!curves.some(c=>c.active.some((v,i)=>i>=no&&v>0)))return null;
     // SESTRT reuses the transport solver's work arrays. A plot must be non-destructive.
     const start=0x670c4/4,end=0x90010/4;
-    const backup=memo?(memo.scratch??=new Int32Array(end-start)):I.slice(start,end);
-    if(memo)backup.set(I.subarray(start,end));
+    const backup=memo?(memo.scratch??=new Int32Array(end-start)):(electricScratch??=new Int32Array(end-start));
+    backup.set(I.subarray(start,end));
     try{
       ip(0x670c4,1);ip(0x670c8,0);ip(0x670cc,1);ip(0x75414,1);ip(0x90100,0);
       const doses=[],junctionTrace=[];

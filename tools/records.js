@@ -38,7 +38,17 @@ const io=(()=>{
     }
     return fields;
   }
-  function decode(a){
+  // Immutable FORMAT tables and bounded dynamic EXPFMT strings.
+  const formats=new Map();
+  function decode(key){
+    if(!key)return null;
+    if(formats.has(key))return formats.get(key);
+    const descriptors=parseFormat(key);
+    if(formats.size>=64)formats.clear();
+    formats.set(key,descriptors);
+    return descriptors;
+  }
+  function parseFormat(a){
     if(typeof a==='string')return scanFormat(a);
     if(!a)return null;
     const experimental=a>=0x5d432&&a<=0x5d4d4;
@@ -180,7 +190,7 @@ const io=(()=>{
     put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
     put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
   }
-  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

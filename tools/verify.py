@@ -9,7 +9,7 @@ from pathlib import Path
 from struct import pack, unpack_from
 from unicorn import UC_HOOK_CODE, Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import *
-from lift import data,sym,names,scan,stops
+from lift import data,sym,names,scan,stops,portable
 coverage={}
 comparisons=[]
 
@@ -22,6 +22,7 @@ class Difference(AssertionError):
 def report():
     stats={}
     for name in names:
+        if name in portable:continue
         branches=[i.address for i in scan(name) if i.mnemonic.startswith('j') and i.mnemonic!='jmp' and i.address not in stops]
         stats[name]=[sum(coverage.get(i,0).bit_count() for i in branches),2*len(branches)]
     output={'coverage':stats,'checks':comparisons}

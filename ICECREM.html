@@ -443,7 +443,7 @@ function invoke(name,args=[]){
     esp-=4;
     procedures[name]();
     if(esp!==0xf0000 || t!==(['FNI','UMOD','UTH','CNIEFF','ARRHEN'].includes(name)?23:24))throw Error("STACK "+name+" "+esp+" "+t);
-    return s[t];
+    return name==="ISTRT"||name==="NBLEN"?eax:s[t];
 }
 
 // OXID2 0x50239..0x50250. Four binary32 operands, with independent
@@ -510,7 +510,17 @@ const io=(()=>{
     }
     return fields;
   }
-  function decode(a){
+  // Immutable FORMAT tables and bounded dynamic EXPFMT strings.
+  const formats=new Map();
+  function decode(key){
+    if(!key)return null;
+    if(formats.has(key))return formats.get(key);
+    const descriptors=parseFormat(key);
+    if(formats.size>=64)formats.clear();
+    formats.set(key,descriptors);
+    return descriptors;
+  }
+  function parseFormat(a){
     if(typeof a==='string')return scanFormat(a);
     if(!a)return null;
     const experimental=a>=0x5d432&&a<=0x5d4d4;
@@ -652,7 +662,7 @@ const io=(()=>{
     put(0x6364c,String(date.getDate()).padStart(2)+'-'+months[date.getMonth()]+'-'+year);
     put(0x6363c,[date.getHours(),date.getMinutes(),date.getSeconds()].map(pair).join(':'));
   }
-  return {call,stamp,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -684,6 +694,66 @@ new Uint8Array(view.buffer).set(Uint8Array.from(atob('ZmaGPwAAAAAAAAAAAAAAAEIAAA
 new Uint8Array(view.buffer).set(Uint8Array.from(atob('8BQIAAEAAADxFAgAhAAAAHUVCABPAAAAgJcGAAEAAADEFQgACAAAAMjrBgAUAAAAtOsGABQAAACg6wYAFAAAAMwVCAAJAAAA1RUIAAkAAADeFQgACQAAAOcVCAAJAAAA8BUIAAkAAAD5FQgACQAAAAIWCAAJAAAACxYIAAkAAAAUFggACQAAAB0WCAAJAAAAJhYIAAkAAAAvFggACQAAADgWCAAJAAAAQRYIAAkAAABKFggACQAAAFMWCAAJAAAAXBYIAAkAAABlFggACQAAAG4WCAAJAAAAdxYIAAkAAACAFggACQAAAIkWCAAJAAAAkhYIAAkAAACbFggACQAAAKQWCAAJAAAAmOcFABoAAACy5wUAGgAAAMznBQAKAAAA1ucFAAoAAADg5wUABQAAAOXnBQABAAAA5ucFABkAAAD/5wUAMQAAADDoBQAxAAAAYegFACkAAACK6AUAGQAAAKPoBQAZAAAAvOgFACQAAADg6AUAKQAAAAnpBQAOAAAAF+kFAA0AAAAk6QUABwAAACvpBQABAAAALOkFAAEAAAAt6QUAAQAAAAAAAAAAAAAAAAAAAAEAAAA46wUAJAAAAFzrBQAhAAAA'),c=>c.charCodeAt(0)),406540)
 new Uint8Array(view.buffer).set(Uint8Array.from(atob('AHoIAAEAAACAlwYAAQAAAMjrBgAUAAAAtOsGABQAAACg6wYAFAAAAOgABgABAAAAEHoIAA=='),c=>c.charCodeAt(0)),409196)
 F[0x68a70>>2]=1e26; F[0x68a78>>2]=1e-6; F[0x68a80>>2]=22; F[0x68a84>>2]=30; F[0x68a88>>2]=26; F[0x68a8c>>2]=1e-22;
+// Portable replacements for Win386 entry points. Only the wrappers know
+// about register arguments and the x87 return stack.
+function arrhenius(prefactor,exponent){
+  const f=Math.fround,lo=F[0x58570>>2],hi=F[0x58574>>2]; // Watcom rounded hi one ULP above f(1e31)
+  let value=Math.abs(prefactor);
+  const large=Math.abs(exponent)>71;
+  const parts=large?1+Math.trunc(exponent>0?f(exponent*f(1/71)):-exponent*f(1/71)):1;
+  // Once clipped, further passes cannot move away from the limit.
+  const factor=f(Math.exp(-exponent/parts));
+  let limit=(factor>1?hi:lo)/factor;
+  if(large)limit=f(limit);
+  for(let i=0;i<Math.min(parts,4);i++){
+    if(factor>1?value>=limit:value<=limit){value=factor>1?hi:0;break}
+    value=f(value*factor);
+    if(!value)break;
+  }
+  return prefactor<0?-value:value;
+}
+function ARRHEN(){
+  s[--t]=arrhenius(F[eax>>2],F[edx>>2]);
+  esp+=4;
+}
+function FNI(){
+  const f=Math.fround,T=F[eax>>2]+f(273.15);
+  const bandgap=f(1.205)-T*f(.00028);
+  const prefactor=f(f(6.4278e15)*T**1.5);
+  s[--t]=arrhenius(prefactor,f(.5*bandgap/(T*f(.00008616))));
+  esp+=4;
+}
+// CHARACTER offsets are one-based. ISTRT returns LEN for a blank string.
+function ISTRT(){
+  const start=I[eax>>2],n=I[(eax+4)>>2];
+  let i=0;
+  while(i<n&&B[start+i]===32)i++;
+  eax=Math.min(i+1,n);
+  esp+=4;
+}
+function NBLEN(){
+  const start=I[eax>>2];
+  let n=I[(eax+4)>>2];
+  while(n>0&&B[start+n-1]===32)n--;
+  eax=Math.max(0,n);
+  esp+=4;
+}
+function generalFormat(x){
+  const a=Math.abs(x),neg=x<0,f=Math.fround;
+  if(!a)return '0PF3.1,7X';
+  if(a<f(.0099995)||a>=f(999.95))return neg?'1PE10.3':'1PE9.3,1X';
+  if(a<=f(.099995))return neg?'0PF8.5,2X':'0PF7.5,3X';
+  if(a<=f(.99995))return neg?'0PF7.4,3X':'0PF6.4,4X';
+  // The original rounds both logs and the carry test to REAL*4.
+  const digits=v=>Math.trunc(Math.max(0,f(Math.log10(v))));
+  const places=3-digits(f(a+5*10**(digits(a)-4)));
+  return (neg?'0PF6.':'0PF5.')+places+(neg?',4X':',5X');
+}
+function GFMT(){
+  io.put(edx,generalFormat(F[eax>>2]));
+  esp+=4;
+}
+
 function RESTTL(){let pc=0x203d0; for(;;){
 if(--budget<0)throw Error("LIMIT"); switch(pc){
 case 0x203d0:
@@ -1034,199 +1104,6 @@ case 0x20dbe:
   edi=I[esp>>2]; esp+=4;
   esi=I[esp>>2]; esp+=4;
   edx=I[esp>>2]; esp+=4;
-  ecx=I[esp>>2]; esp+=4;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-default: throw Error("BRANCH")}}}
-function FNI(){let pc=0x21410; for(;;){
-if(--budget<0)throw Error("LIMIT"); switch(pc){
-case 0x21410:
-  v=edx; esp-=4; I[esp>>2]=v;
-  z=esp=(esp-(0x1c))|0;
-  s[t-1]=F[(eax)>>2]; t--;
-  s[t]=s[t]+F[(0x58548)>>2];
-  s[t-1]=s[t+0]; t--;
-  s[t]=s[t]*F[(0x5854c)>>2];
-  s[t-1]=1; t--;
-  s[t+1]=s[t]/s[t+1]; t++;
-  s[t-1]=s[t+1]; t--;
-  s[t]=s[t]*F[(0x58550)>>2];
-  s[t]=F[(0x58554)>>2]-s[t];
-  s[t-1]=F[(0x58558)>>2]; t--;
-  s[t-1]=s[t+3]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
-  s[t+3]=s[t]; t++;
-  v=s[t]; s[t]=s[t+2]; s[t+2]=v;
-  s[t]=s[t]*F[(0x5855c)>>2];
-  F[(esp + 0xc)>>2]=s[t]; t++;
-  s[t+1]=s[t+1]*s[t]; t++;
-  s[t]=s[t]*F[(0x58560)>>2];
-  F[(esp + 0x10)>>2]=s[t]; t++;
-  edx=(esp + 0x10)|0;
-  eax=(esp + 0xc)|0;
-  esp-=4; ARRHEN();
-  F[(esp + 0x14)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x14)>>2]; t--;
-  z=esp=(esp+(0x1c))|0;
-  edx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-default: throw Error("BRANCH")}}}
-function ARRHEN(){let pc=0x21480; for(;;){
-if(--budget<0)throw Error("LIMIT"); switch(pc){
-case 0x21480:
-  v=ebx; esp-=4; I[esp>>2]=v;
-  v=ecx; esp-=4; I[esp>>2]=v;
-  z=esp=(esp-(0x28))|0;
-  s[t-1]=F[(eax)>>2]; t--;
-  ecx=eax|0;
-  s[t]=Math.abs(s[t]);
-  F[(esp + 0x24)>>2]=s[t]; t++;
-  s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x58568)>>2]; t++;
-  if(io.cover)io.cover[136346]|=(z<=0?1:2); if(z<=0){pc=0x21539; continue};
-  s[t-1]=F[(edx)>>2]; t--;
-  s[t]=s[t]*F[(0x58578)>>2];
-  F[(esp + 0xc)>>2]=s[t];
-  z=s[t]-F[(0x5857c)>>2]; t++;
-  if(io.cover)io.cover[136373]|=(z>0?1:2); if(z>0){pc=0x21652; continue};
-  s[t-1]=F[(esp + 0xc)>>2]; t--;
-  s[t]=Math.trunc(s[t]);
-  I[(esp + 4)>>2]=s[t]; t++;
-  eax=I[(esp + 4)>>2]|0;
-  z=eax=(eax+(1))|0;
-  I[(esp)>>2]=eax|0;
-  s[t-1]=I[(esp)>>2]; t--;
-  s[t]=F[(edx)>>2]/s[t];
-  s[t]=-s[t];
-  s[t-1]=1; t--;
-  s[t-1]=Math.LOG2E; t--;
-  s[t]=s[t]*s[t+2];
-  s[t+2]=s[t];
-  s[t]%=s[t+1];
-  s[t]=Math.expm1(Math.LN2*s[t]);
-  s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
-  s[t+1]=s[t]; t++;
-  ebx=I[(esp)>>2]|0;
-  edx=1|0;
-  F[(esp + 0x20)>>2]=s[t]; t++;
-  z=edx-(ebx|0);
-  if(io.cover)io.cover[136439]|=(z>0?1:2); if(z>0){pc=0x2165a; continue};
-  s[t-1]=F[(0x58570)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x20)>>2];
-  F[(esp + 0x14)>>2]=s[t]; t++;
-case 0x2150b:
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  z=s[t]-F[(esp + 0x14)>>2]; t++;
-  if(io.cover)io.cover[136470]|=(z<=0?1:2); if(z<=0){pc=0x21526; continue};
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x20)>>2];
-  F[(esp + 0x24)>>2]=s[t]; t++;
-  pc=0x2152e; continue;
-case 0x21526:
-  I[(esp + 0x24)>>2]=0|0;
-case 0x2152e:
-  z=edx=(edx+(1))|0;
-  z=edx-(ebx|0);
-  if(io.cover)io.cover[136497]|=(z>0?1:2); if(z>0){pc=0x2165a; continue};
-  pc=0x2150b; continue;
-case 0x21539:
-  s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5856c)>>2]; t++;
-  if(io.cover)io.cover[136516]|=(z>=0?1:2); if(z>=0){pc=0x215ce; continue};
-  s[t-1]=F[(edx)>>2]; t--;
-  s[t]=s[t]*F[(0x58578)>>2];
-  s[t]=-s[t];
-  s[t]=Math.trunc(s[t]);
-  I[(esp + 4)>>2]=s[t]; t++;
-  eax=I[(esp + 4)>>2]|0;
-  z=eax=(eax+(1))|0;
-  I[(esp)>>2]=eax|0;
-  s[t-1]=I[(esp)>>2]; t--;
-  s[t]=F[(edx)>>2]/s[t];
-  s[t]=-s[t];
-  s[t-1]=1; t--;
-  s[t-1]=Math.LOG2E; t--;
-  s[t]=s[t]*s[t+2];
-  s[t+2]=s[t];
-  s[t]%=s[t+1];
-  s[t]=Math.expm1(Math.LN2*s[t]);
-  s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
-  s[t+1]=s[t]; t++;
-  ebx=I[(esp)>>2]|0;
-  edx=1|0;
-  F[(esp + 0x1c)>>2]=s[t]; t++;
-  z=edx-(ebx|0);
-  if(io.cover)io.cover[136588]|=(z>0?1:2); if(z>0){pc=0x2165a; continue};
-  s[t-1]=F[(0x58574)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x1c)>>2];
-  F[(esp + 0x18)>>2]=s[t]; t++;
-case 0x215a0:
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  z=s[t]-F[(esp + 0x18)>>2]; t++;
-  if(io.cover)io.cover[136619]|=(z>=0?1:2); if(z>=0){pc=0x215bb; continue};
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x1c)>>2];
-  F[(esp + 0x24)>>2]=s[t]; t++;
-  pc=0x215c3; continue;
-case 0x215bb:
-  I[(esp + 0x24)>>2]=0x72fc6f7d|0;
-case 0x215c3:
-  z=edx=(edx+(1))|0;
-  z=edx-(ebx|0);
-  if(io.cover)io.cover[136646]|=(z>0?1:2); if(z>0){pc=0x2165a; continue};
-  pc=0x215a0; continue;
-case 0x215ce:
-  s[t-1]=F[(edx)>>2]; t--;
-  s[t]=-s[t];
-  s[t-1]=1; t--;
-  s[t-1]=Math.LOG2E; t--;
-  s[t]=s[t]*s[t+2];
-  s[t+2]=s[t];
-  s[t]%=s[t+1];
-  s[t]=Math.expm1(Math.LN2*s[t]);
-  s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
-  s[t+1]=s[t]; t++;
-  F[(esp + 0x10)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x10)>>2];
-  F[(esp + 8)>>2]=s[t]; t++;
-  s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x10)>>2]; t++;
-  if(io.cover)io.cover[136701]|=(z>=0?1:2); if(z>=0){pc=0x21626; continue};
-  s[t-1]=F[(0x58574)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x10)>>2];
-  z=s[t]-F[(esp + 0x24)>>2]; t++;
-  if(io.cover)io.cover[136720]|=(z<=0?1:2); if(z<=0){pc=0x2161c; continue};
-  eax=I[(esp + 8)>>2]|0;
-  I[(esp + 0x24)>>2]=eax|0;
-  pc=0x2165a; continue;
-case 0x2161c:
-  I[(esp + 0x24)>>2]=0x72fc6f7d|0;
-  pc=0x2165a; continue;
-case 0x21626:
-  s[t-1]=F[(0x58570)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x10)>>2];
-  z=s[t]-F[(esp + 0x24)>>2]; t++;
-  if(io.cover)io.cover[136759]|=(z>=0?1:2); if(z>=0){pc=0x21652; continue};
-  eax=I[(esp + 8)>>2]|0;
-  I[(esp + 0x24)>>2]=eax|0;
-  s[t-1]=F[(ecx)>>2]; t--;
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
-  z=esp=(esp+(0x28))|0;
-  ecx=I[esp>>2]; esp+=4;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x21652:
-  I[(esp + 0x24)>>2]=0|0;
-case 0x2165a:
-  s[t-1]=F[(ecx)>>2]; t--;
-  s[t-1]=F[(esp + 0x24)>>2]; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
-  z=esp=(esp+(0x28))|0;
   ecx=I[esp>>2]; esp+=4;
   ebx=I[esp>>2]; esp+=4;
   esp+=4; return;
@@ -17399,6 +17276,7 @@ case 0x432da:
   edx=8|0;
   z=eax=(eax+(1))|0;
   eax=0x6342c|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -17995,6 +17873,7 @@ case 0x43ffc:
   edx=8|0;
   z=eax=(eax+(1))|0;
   eax=0x6342c|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24484,6 +24363,7 @@ case 0x5404d:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x63d1c|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24553,6 +24433,7 @@ case 0x5416d:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x63d44|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24627,6 +24508,7 @@ case 0x544bb:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x63d94|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24726,6 +24608,7 @@ case 0x54644:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x63dbc|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24791,6 +24674,7 @@ case 0x54264:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x63d5c|0;
+  esp-=4; ISTRT();
   z=ecx=(ecx-(eax))|0;
   z=ecx=(ecx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24865,6 +24749,7 @@ case 0x54385:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x63d74|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -24890,225 +24775,6 @@ case 0x54385:
 case 0x5441c:
   z=esp=(esp+(0x1c))|0;
   ecx=I[esp>>2]; esp+=4;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-default: throw Error("BRANCH")}}}
-function GFMT(){let pc=0x39e70; for(;;){
-if(--budget<0)throw Error("LIMIT"); switch(pc){
-case 0x39e70:
-  v=ebx; esp-=4; I[esp>>2]=v;
-  z=esp=(esp-(0x2c))|0;
-  ebx=eax|0;
-  z=I[(eax)>>2]&0x7fffffff;
-  if(io.cover)io.cover[237180]|=(z!=0?1:2); if(z!=0){pc=0x39e8f; continue};
-  eax=edx|0;
-  edx=0x62bfc|0;
-  io.call("Move");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x39e8f:
-  s[t-1]=F[(eax)>>2]; t--;
-  s[t]=Math.abs(s[t]);
-  z=s[t]-view.getFloat32(0x5d611,true); t++;
-  if(io.cover)io.cover[237212]|=(z<0?1:2); if(z<0){pc=0x39eb8; continue};
-  s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d615,true); t++;
-  if(io.cover)io.cover[237225]|=(z>=0?1:2); if(z>=0){pc=0x39eb8; continue};
-  s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d619,true); t++;
-  if(io.cover)io.cover[237238]|=(z>0?1:2); if(z>0){pc=0x39ee3; continue};
-case 0x39eb8:
-  s[t-1]=0; t--;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[237247]|=(z>=0?1:2); if(z>=0){pc=0x39ed2; continue};
-  eax=edx|0;
-  edx=0x62bf4|0;
-  io.call("Move");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x39ed2:
-  eax=edx|0;
-  edx=0x62bec|0;
-  io.call("Move");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x39ee3:
-  s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d61d,true); t++;
-  if(io.cover)io.cover[237294]|=(z<=0?1:2); if(z<=0){pc=0x39fbf; continue};
-  s[t-1]=F[(ebx)>>2]; t--;
-  s[t-1]=Math.LOG10E*Math.LN2; t--;
-  v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]*=Math.log2(s[t]); t++;
-  F[(esp + 0x14)>>2]=s[t]; t++;
-  s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x14)>>2]; t++;
-  if(io.cover)io.cover[237321]|=(z<=0?1:2); if(z<=0){pc=0x39f15; continue};
-  I[(esp + 8)>>2]=0|0;
-  pc=0x39f1d; continue;
-case 0x39f15:
-  eax=I[(esp + 0x14)>>2]|0;
-  I[(esp + 8)>>2]=eax|0;
-case 0x39f1d:
-  s[t-1]=F[(esp + 8)>>2]; t--;
-  s[t]=Math.trunc(s[t]);
-  I[(esp + 4)>>2]=s[t]; t++;
-  eax=4|0;
-  z=eax=(eax-(I[(esp + 4)>>2]))|0;
-  I[(esp + 4)>>2]=eax|0;
-  I[(esp + 4)>>2]=-I[(esp + 4)>>2];
-  s[t-1]=I[(esp + 4)>>2]; t--;
-  s[t-1]=view.getFloat32(0x5d62d,true); t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
-  s[t]=s[t]*view.getFloat32(0x5d631,true);
-  s[t]=s[t]+F[(ebx)>>2];
-  F[(esp)>>2]=s[t]; t++;
-  eax=edx|0;
-  edx=1|0;
-  io.call("SetIntl");
-  eax=0x5d5f5|0;
-  io.call("SetFmt");
-  io.call("IOWrite");
-  s[t-1]=F[(esp)>>2]; t--;
-  s[t-1]=Math.LOG10E*Math.LN2; t--;
-  v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]*=Math.log2(s[t]); t++;
-  F[(esp + 0x10)>>2]=s[t]; t++;
-  s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x10)>>2]; t++;
-  if(io.cover)io.cover[237446]|=(z<=0?1:2); if(z<=0){pc=0x39f92; continue};
-  I[(esp + 0x1c)>>2]=0|0;
-  pc=0x39f9a; continue;
-case 0x39f92:
-  eax=I[(esp + 0x10)>>2]|0;
-  I[(esp + 0x1c)>>2]=eax|0;
-case 0x39f9a:
-  s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  s[t]=Math.trunc(s[t]);
-  I[(esp + 4)>>2]=s[t]; t++;
-  eax=3|0;
-  z=eax=(eax-(I[(esp + 4)>>2]))|0;
-  io.call("OutINT4");
-  io.call("EndIO");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x39fbf:
-  s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d621,true); t++;
-  if(io.cover)io.cover[237514]|=(z<=0?1:2); if(z<=0){pc=0x39fe2; continue};
-  eax=edx|0;
-  edx=1|0;
-  io.call("SetIntl");
-  eax=0x5d5df|0;
-  pc=0x3a13a; continue;
-case 0x39fe2:
-  s[t-1]=0; t--;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[237545]|=(z>=0?1:2); if(z>=0){pc=0x3a010; continue};
-  eax=edx|0;
-  edx=1|0;
-  io.call("SetIntl");
-  eax=0x5d5c9|0;
-  io.call("SetFmt");
-  io.call("IOWrite");
-  io.call("EndIO");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x3a010:
-  s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d625,true); t++;
-  if(io.cover)io.cover[237595]|=(z>=0?1:2); if(z>=0){pc=0x3a0ee; continue};
-  s[t-1]=F[(ebx)>>2]; t--;
-  s[t]=-s[t];
-  s[t-1]=Math.LOG10E*Math.LN2; t--;
-  v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]*=Math.log2(s[t]); t++;
-  F[(esp + 0xc)>>2]=s[t]; t++;
-  s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[237624]|=(z<=0?1:2); if(z<=0){pc=0x3a044; continue};
-  I[(esp + 0x20)>>2]=0|0;
-  pc=0x3a04c; continue;
-case 0x3a044:
-  eax=I[(esp + 0xc)>>2]|0;
-  I[(esp + 0x20)>>2]=eax|0;
-case 0x3a04c:
-  s[t-1]=F[(esp + 0x20)>>2]; t--;
-  s[t]=Math.trunc(s[t]);
-  I[(esp + 4)>>2]=s[t]; t++;
-  eax=4|0;
-  z=eax=(eax-(I[(esp + 4)>>2]))|0;
-  I[(esp + 4)>>2]=eax|0;
-  I[(esp + 4)>>2]=-I[(esp + 4)>>2];
-  s[t-1]=I[(esp + 4)>>2]; t--;
-  s[t-1]=view.getFloat32(0x5d62d,true); t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
-  s[t]=s[t]*view.getFloat32(0x5d631,true);
-  s[t]=s[t]-F[(ebx)>>2];
-  F[(esp)>>2]=s[t]; t++;
-  eax=edx|0;
-  edx=1|0;
-  io.call("SetIntl");
-  eax=0x5d5ad|0;
-  io.call("SetFmt");
-  io.call("IOWrite");
-  s[t-1]=F[(esp)>>2]; t--;
-  s[t-1]=Math.LOG10E*Math.LN2; t--;
-  v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]*=Math.log2(s[t]); t++;
-  F[(esp + 0x24)>>2]=s[t]; t++;
-  s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x24)>>2]; t++;
-  if(io.cover)io.cover[237749]|=(z<=0?1:2); if(z<=0){pc=0x3a0c1; continue};
-  I[(esp + 0x18)>>2]=0|0;
-  pc=0x3a0c9; continue;
-case 0x3a0c1:
-  eax=I[(esp + 0x24)>>2]|0;
-  I[(esp + 0x18)>>2]=eax|0;
-case 0x3a0c9:
-  s[t-1]=F[(esp + 0x18)>>2]; t--;
-  s[t]=Math.trunc(s[t]);
-  I[(esp + 4)>>2]=s[t]; t++;
-  eax=3|0;
-  z=eax=(eax-(I[(esp + 4)>>2]))|0;
-  io.call("OutINT4");
-  io.call("EndIO");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x3a0ee:
-  s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d629,true); t++;
-  if(io.cover)io.cover[237817]|=(z>=0?1:2); if(z>=0){pc=0x3a120; continue};
-  eax=edx|0;
-  edx=1|0;
-  io.call("SetIntl");
-  eax=0x5d597|0;
-  io.call("SetFmt");
-  io.call("IOWrite");
-  io.call("EndIO");
-  z=esp=(esp+(0x2c))|0;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-case 0x3a120:
-  s[t-1]=0; t--;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[237863]|=(z<=0?1:2); if(z<=0){pc=0x3a149; continue};
-  eax=edx|0;
-  edx=1|0;
-  io.call("SetIntl");
-  eax=0x5d581|0;
-case 0x3a13a:
-  io.call("SetFmt");
-  io.call("IOWrite");
-  io.call("EndIO");
-case 0x3a149:
-  z=esp=(esp+(0x2c))|0;
   ebx=I[esp>>2]; esp+=4;
   esp+=4; return;
 default: throw Error("BRANCH")}}}
@@ -25474,6 +25140,7 @@ case 0x39393:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x62ab4|0;
+  esp-=4; ISTRT();
   z=ebx=(ebx-(eax))|0;
   z=ebx=(ebx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -26852,32 +26519,6 @@ case 0x3e195:
   esi=I[esp>>2]; esp+=4;
   edx=I[esp>>2]; esp+=4;
   ecx=I[esp>>2]; esp+=4;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-default: throw Error("BRANCH")}}}
-function NBLEN(){let pc=0x3e1b0; for(;;){
-if(--budget<0)throw Error("LIMIT"); switch(pc){
-case 0x3e1b0:
-  v=ebx; esp-=4; I[esp>>2]=v;
-  v=edx; esp-=4; I[esp>>2]=v;
-  edx=I[(eax)>>2]|0;
-  eax=I[(eax + 4)>>2]|0;
-  I[(0x62d4c)>>2]=edx|0;
-  I[(0x62d50)>>2]=eax|0;
-  z=eax-(1|0);
-  if(io.cover)io.cover[254405]|=(z<0?1:2); if(z<0){pc=0x3e1dc; continue};
-  ebx=I[(0x62d4c)>>2]|0;
-case 0x3e1cd:
-  edx=(eax - 1)|0;
-  z=B[edx + ebx]-(0x20|0);
-  if(io.cover)io.cover[254420]|=(z!=0?1:2); if(z!=0){pc=0x3e1de; continue};
-  z=eax=(eax-(1))|0;
-  z=eax-(1|0);
-  if(io.cover)io.cover[254426]|=(z>=0?1:2); if(z>=0){pc=0x3e1cd; continue};
-case 0x3e1dc:
-  z=eax=(eax^(eax))|0;
-case 0x3e1de:
-  edx=I[esp>>2]; esp+=4;
   ebx=I[esp>>2]; esp+=4;
   esp+=4; return;
 default: throw Error("BRANCH")}}}
@@ -28545,6 +28186,7 @@ case 0x31380:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x626fc|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -29075,6 +28717,7 @@ case 0x31ca5:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x6274c|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -30866,6 +30509,7 @@ case 0x33f82:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x6287c|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -34465,6 +34109,7 @@ case 0x37c12:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x62904|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -34505,6 +34150,7 @@ case 0x37cd9:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x62904|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -35317,6 +34963,7 @@ case 0x38c02:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x62904|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -35354,6 +35001,7 @@ case 0x38ccf:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x62904|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -35855,6 +35503,7 @@ case 0x3244f:
   io.call("OutINT4");
   io.call("EndIO");
   eax=0x627a4|0;
+  esp-=4; ISTRT();
   z=edx=(edx-(eax))|0;
   z=edx=(edx+(1))|0;
   z=eax=(eax-(1))|0;
@@ -36409,7 +36058,7 @@ case 0x39a1c:
   esi=I[esp>>2]; esp+=4;
   esp+=8; return;
 default: throw Error("BRANCH")}}}
-const procedures={RESTTL,DOINIT,FNI,ARRHEN,IMPPAR,CUMIN,AMOIMP,AKID,GRID,SUBSTR,OXIDI,OXID1,OXID2,EPI,EPIDGL,NEWVER,NEWDIS,OXDIFT,PDCON1,PDCON2,PDPAR1,PDPAR2,NCARR,CLBER,CLBER1,OED,IMPLAN,PEARSN,IMPINT,SETDOC,ETCH,DEPOS,ELPOS,DIVIDE,OXITRI,SENINP,UMOD,CNIEFF,POISSO,UTH,RESDEP,CHASUM,SESTRT,SENSIT,OPTIM,ORTHO,PLOTER,AXIS,FRAME,MARKS,PLCUR,PLOMAX,PLSCUR,PUTMRK,STOCUR,UDPLOT,USTYLE,PENPATH,BESCHX,BESCHY,PLCUR1,UTIKY,UNTERT,UPLOT,USHEET,USYMBL,UNWPEN,UPLEND,PDRAW,PMOVE,PSHEET,PSYMBL,PNWPEN,PPLEND,GFMT,EXPFMT,PRIOUT,NBLEN,INPPLO,INPPRI,MACOFF,ANPASS,DSSTAT,DLSTAT,CMPWRT,CMPRD,DEVINT,CMPCON,CMPEXT}; return {invoke,F,I,io}}
+const procedures={RESTTL,DOINIT,FNI,ARRHEN,IMPPAR,CUMIN,AMOIMP,AKID,GRID,SUBSTR,OXIDI,OXID1,OXID2,EPI,EPIDGL,NEWVER,NEWDIS,OXDIFT,PDCON1,PDCON2,PDPAR1,PDPAR2,NCARR,CLBER,CLBER1,OED,IMPLAN,PEARSN,IMPINT,SETDOC,ETCH,DEPOS,ELPOS,DIVIDE,OXITRI,SENINP,UMOD,CNIEFF,POISSO,UTH,RESDEP,CHASUM,SESTRT,SENSIT,OPTIM,ORTHO,PLOTER,AXIS,FRAME,MARKS,PLCUR,PLOMAX,PLSCUR,PUTMRK,STOCUR,UDPLOT,USTYLE,PENPATH,BESCHX,BESCHY,PLCUR1,UTIKY,UNTERT,UPLOT,USHEET,USYMBL,UNWPEN,UPLEND,PDRAW,PMOVE,PSHEET,PSYMBL,PNWPEN,PPLEND,ISTRT,GFMT,EXPFMT,PRIOUT,NBLEN,INPPLO,INPPRI,MACOFF,ANPASS,DSSTAT,DLSTAT,CMPWRT,CMPRD,DEVINT,CMPCON,CMPEXT}; return {invoke,F,I,io}}
 if(typeof module!=="undefined")module.exports=iceKernel;
 'use strict';
 // Keys are virtual paths relative to a recipe. Never access the host filesystem.
@@ -36739,8 +36388,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     r.output={screen:!!ip(0x670c4),paper:!!ip(0x670c8),fresh:!!ip(0x670d0),last:bool('WHENLAST'),overwrite:!!ip(0x670e0)};
     if(r.output.paper)r.plotFile=p.PLOTFIL||'hpgl.dat';
   }
+  let paperScratch,electricScratch;
   function plotProfile(r){
-    const saved=I.slice(0,0x90000/4),bytes=new Uint8Array(I.buffer);
+    const saved=paperScratch??=new Int32Array(0x90000/4),bytes=new Uint8Array(I.buffer);
+    saved.set(I.subarray(0,saved.length));
     const ranges=[[0x6a7c0,0x6d3e0],[0x6d434,0x6d438],[0x6d43c,0x6d5c0],[0x7e3d0,0x7e3d4]];
     try{
       if(plotMemory&&!r.output.fresh)ranges.forEach(([a],i)=>I.set(plotMemory[i],a/4));
@@ -36809,11 +36460,12 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(name==='RESTTL')resets.push({line,n:ip(0x749a4),elements:ip(0x749a8),oxide:fp(0x74978)});
     ip(status,0);ip(status+4,0);
     try{invoke(name,[status,status+4])}catch(e){
+      if(e.message==='MODEL'&&(name==='DLSTAT'||name==='CMPRD'))fail('PROFILE',name);
       if(e.message==='MODEL'||e.message==='LIMIT')fail(e.message,name);
       throw e;
     }
     if(name==='RESTTL')Object.assign(resets.at(-1),{newN:ip(0x749a4),newElements:ip(0x749a8),newOxide:fp(0x74978)});
-    if(ip(status))fail('MODEL',name);
+    if(ip(status))fail(name==='DLSTAT'||name==='CMPRD'?'PROFILE':'MODEL',name);
   }
   function mesh(){
     const ox=fp(0x74978)/fp(0x68a74), no=ip(0x749a0), n=ip(0x749a4);
@@ -36879,8 +36531,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(!curves.some(c=>c.active.some((v,i)=>i>=no&&v>0)))return null;
     // SESTRT reuses the transport solver's work arrays. A plot must be non-destructive.
     const start=0x670c4/4,end=0x90010/4;
-    const backup=memo?(memo.scratch??=new Int32Array(end-start)):I.slice(start,end);
-    if(memo)backup.set(I.subarray(start,end));
+    const backup=memo?(memo.scratch??=new Int32Array(end-start)):(electricScratch??=new Int32Array(end-start));
+    backup.set(I.subarray(start,end));
     try{
       ip(0x670c4,1);ip(0x670c8,0);ip(0x670cc,1);ip(0x75414,1);ip(0x90100,0);
       const doses=[],junctionTrace=[];
@@ -58089,7 +57741,7 @@ function journalDialog(){
 }
 
 // Generated by tools/verify.py
-const verification={"coverage": {"RESTTL": [8, 8], "DOINIT": [29, 30], "FNI": [0, 0], "ARRHEN": [7, 24], "IMPPAR": [13, 24], "CUMIN": [0, 54], "AMOIMP": [4, 16], "AKID": [42, 48], "GRID": [15, 26], "SUBSTR": [8, 12], "OXIDI": [1, 2], "OXID1": [56, 96], "OXID2": [286, 514], "EPI": [51, 80], "EPIDGL": [23, 34], "NEWVER": [24, 30], "NEWDIS": [14, 18], "OXDIFT": [26, 36], "PDCON1": [28, 36], "PDCON2": [0, 40], "PDPAR1": [10, 12], "PDPAR2": [0, 14], "NCARR": [0, 32], "CLBER": [9, 16], "CLBER1": [4, 8], "OED": [9, 12], "IMPLAN": [63, 104], "PEARSN": [49, 130], "IMPINT": [7, 10], "SETDOC": [43, 48], "ETCH": [7, 12], "DEPOS": [16, 32], "ELPOS": [7, 10], "DIVIDE": [8, 14], "OXITRI": [15, 28], "SENINP": [0, 14], "UMOD": [19, 104], "CNIEFF": [1, 2], "POISSO": [37, 50], "UTH": [0, 46], "RESDEP": [159, 272], "CHASUM": [6, 8], "SESTRT": [10, 16], "SENSIT": [21, 30], "OPTIM": [52, 102], "ORTHO": [79, 116], "PLOTER": [116, 276], "AXIS": [31, 48], "FRAME": [17, 30], "MARKS": [11, 16], "PLCUR": [6, 12], "PLOMAX": [34, 60], "PLSCUR": [25, 46], "PUTMRK": [19, 96], "STOCUR": [5, 6], "UDPLOT": [0, 0], "USTYLE": [0, 0], "PENPATH": [42, 56], "BESCHX": [12, 18], "BESCHY": [4, 8], "PLCUR1": [26, 36], "UTIKY": [2, 4], "UNTERT": [16, 30], "UPLOT": [7, 12], "USHEET": [5, 8], "USYMBL": [3, 4], "UNWPEN": [3, 4], "UPLEND": [2, 4], "PDRAW": [1, 2], "PMOVE": [1, 2], "PSHEET": [2, 4], "PSYMBL": [7, 10], "PNWPEN": [2, 4], "PPLEND": [2, 4], "GFMT": [0, 30], "EXPFMT": [0, 22], "PRIOUT": [131, 200], "NBLEN": [4, 6], "INPPLO": [62, 112], "INPPRI": [48, 82], "MACOFF": [2, 4], "ANPASS": [28, 68], "DSSTAT": [0, 54], "DLSTAT": [0, 60], "CMPWRT": [0, 352], "CMPRD": [0, 1004], "DEVINT": [0, 74], "CMPCON": [0, 26], "CMPEXT": [0, 58]}, "checks": [[7, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [7, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [7, 2, "DLMESS", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 29.948728561401367, 29.948728561401367], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 3, "GRID", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 4, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 5, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 6, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 7, "PLOTER", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 8, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 9, "OXIDI", 1610, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 10, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 11, "OXIDI", 1610, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 12, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 13, "OXIDI", 1610, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 14, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 15, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 16, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [8, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [8, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [8, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0]]], [8, 3, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 4, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 5, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 6, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 7, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 8, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 9, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 10, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 11, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 12, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 13, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 14, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 15, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 16, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 17, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 18, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 19, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 20, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 21, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 22, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 23, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 24, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 25, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 26, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 27, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 28, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 29, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 30, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 31, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 32, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 33, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 34, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 35, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 36, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 37, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 38, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [9, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [9, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [9, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0]]], [9, 3, "SUBSTR", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 4, "FNI", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 5, "EPI", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 6, "SESTRT", 5795, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 7, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 8, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 9, "PLOTER", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]]]};
+const verification={"coverage": {"RESTTL": [8, 8], "DOINIT": [29, 30], "IMPPAR": [13, 24], "CUMIN": [0, 54], "AMOIMP": [4, 16], "AKID": [42, 48], "GRID": [15, 26], "SUBSTR": [8, 12], "OXIDI": [1, 2], "OXID1": [56, 96], "OXID2": [286, 514], "EPI": [51, 80], "EPIDGL": [23, 34], "NEWVER": [24, 30], "NEWDIS": [14, 18], "OXDIFT": [26, 36], "PDCON1": [28, 36], "PDCON2": [0, 40], "PDPAR1": [10, 12], "PDPAR2": [0, 14], "NCARR": [0, 32], "CLBER": [9, 16], "CLBER1": [4, 8], "OED": [9, 12], "IMPLAN": [63, 104], "PEARSN": [49, 130], "IMPINT": [7, 10], "SETDOC": [43, 48], "ETCH": [7, 12], "DEPOS": [16, 32], "ELPOS": [7, 10], "DIVIDE": [8, 14], "OXITRI": [15, 28], "SENINP": [0, 14], "UMOD": [19, 104], "CNIEFF": [1, 2], "POISSO": [37, 50], "UTH": [0, 46], "RESDEP": [159, 272], "CHASUM": [6, 8], "SESTRT": [10, 16], "SENSIT": [21, 30], "OPTIM": [52, 102], "ORTHO": [79, 116], "PLOTER": [116, 276], "AXIS": [31, 48], "FRAME": [17, 30], "MARKS": [11, 16], "PLCUR": [6, 12], "PLOMAX": [34, 60], "PLSCUR": [25, 46], "PUTMRK": [19, 96], "STOCUR": [5, 6], "UDPLOT": [0, 0], "USTYLE": [0, 0], "PENPATH": [42, 56], "BESCHX": [12, 18], "BESCHY": [4, 8], "PLCUR1": [26, 36], "UTIKY": [2, 4], "UNTERT": [16, 30], "UPLOT": [7, 12], "USHEET": [5, 8], "USYMBL": [3, 4], "UNWPEN": [3, 4], "UPLEND": [2, 4], "PDRAW": [1, 2], "PMOVE": [1, 2], "PSHEET": [2, 4], "PSYMBL": [7, 10], "PNWPEN": [2, 4], "PPLEND": [2, 4], "EXPFMT": [0, 22], "PRIOUT": [131, 200], "INPPLO": [62, 112], "INPPRI": [48, 82], "MACOFF": [2, 4], "ANPASS": [28, 68], "DSSTAT": [0, 54], "DLSTAT": [0, 60], "CMPWRT": [0, 352], "CMPRD": [0, 1004], "DEVINT": [0, 74], "CMPCON": [0, 26], "CMPEXT": [0, 58]}, "checks": [[7, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [7, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [7, 2, "DLMESS", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 29.948728561401367, 29.948728561401367], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 3, "GRID", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 4, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 5, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 6, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 7, "PLOTER", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 8, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000009265152.0, -10000009265152.0]]], [7, 9, "OXIDI", 1610, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 10, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -10000010313728.0, -10000010313728.0]]], [7, 11, "OXIDI", 1610, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 12, "FNI", 1607, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999998779392.0, -9999998779392.0]]], [7, 13, "OXIDI", 1610, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 14, "SESTRT", 5795, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 15, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [7, 16, "INPPLO", 1627, [["0x74978", 0.0010001200716942549, 0.0010001200716942549], ["0x74994", 100.0, 100.0], ["0x6fe5c", -9999997730816.0, -9999997730816.0]]], [8, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [8, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [8, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0]]], [8, 3, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 4, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 5, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 6, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 7, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 8, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 9, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 10, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 11, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1273053824.0, -1273053824.0]]], [8, 12, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 13, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 14, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 15, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 16, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -3563598336.0, -3563598336.0]]], [8, 17, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 18, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 19, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 20, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 21, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 22, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -780764053504.0, -780764053504.0]]], [8, 23, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 24, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 25, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 26, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 27, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -1790337482752.0, -1790337482752.0]]], [8, 28, "DLMESS", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 29, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -24093758.0, -24093758.0]]], [8, 30, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 31, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -98366792.0, -98366792.0]]], [8, 32, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 33, "FNI", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.092168549446451e+16, -2.092168549446451e+16]]], [8, 34, "OXIDI", 627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 35, "SESTRT", 4175, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 36, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 37, "INPPLO", 644, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [8, 38, "PLOTER", 624, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 3.0, 3.0], ["0x6fcf0", -2.372623686172672e+16, -2.372623686172672e+16]]], [9, 0, "DOINIT", 576, [["0x74978", 0.0, 0.0], ["0x74994", 1.0, 1.0]]], [9, 1, "RESTTL", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 1.0, 1.0]]], [9, 2, "GRID", 5, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0]]], [9, 3, "SUBSTR", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 4, "FNI", 806, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.0, 6.0], ["0x6fe5c", 999999986991104.0, 999999986991104.0]]], [9, 5, "EPI", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 6, "SESTRT", 5795, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 7, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 8, "INPPLO", 1627, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]], [9, 9, "PLOTER", 1607, [["0x74978", 0.0010000000474974513, 0.0010000000474974513], ["0x74994", 6.019025802612305, 6.019025802612305], ["0x6fe5c", 999998980358144.0, 999998980358144.0]]]]};
 
 'use strict';
 let strictICE=false;

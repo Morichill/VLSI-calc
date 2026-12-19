@@ -33,6 +33,9 @@ try{
   const r=simulate(src,{},undefined,make,null,null,true);
   assert.equal(r.plots[0].electric.sheet[0],257.8597412109375);
  }
+ const repeated=simulate(src+' PAPER=TRUE'+'\nPLOT PAPER=TRUE NEW=TRUE'.repeat(19),{},undefined,make,null,null,true);
+ assert.equal(repeated.plots.length,20);
+ for(const plot of repeated.plots)assert.deepEqual(plot.electric,full.plots[0].electric);
 }finally{Int32Array.prototype.slice=slice}
-assert(bytes<20*1024*1024);
+assert(bytes<1024*1024);
 console.log('100 runs, Int32Array.slice MiB',bytes/1048576,'max RSS KiB',process.resourceUsage().maxRSS);
