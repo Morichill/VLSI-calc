@@ -22,6 +22,7 @@ with TemporaryDirectory() as folder:
     run(['node','tools/si_tables.js','--check'],cwd=dest,check=True)
     for name in ['tests/engine.js', 'tests/advanced.js']:
         run(['node', name], cwd=dest, check=True)
+    run(['node','--max-old-space-size=96','tests/compact.cjs'],cwd=dest,check=True)
     # Deliberately break the isolated source, never the working tree.
     target = dest / 'ICECREM.html'
     good = target.read_bytes()

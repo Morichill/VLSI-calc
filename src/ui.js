@@ -176,7 +176,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   if(!record&&!stopAt)revision.trace=null;
   if(watch)revision.trace={source:$('editor').value,fs:{...files},watch,events:[],reason:tr('wait'),date:new Date().toISOString()};
   const trace=watch?revision.trace:null;
-  const input=until==null?$('editor').value:$('editor').value.split('\n').slice(0,until+1).join('\n');
+  let input=until==null?$('editor').value:$('editor').value.split('\n').slice(0,until+1).join('\n');
   if(strictICE){
     const parsed=winRead(input),violations=extensions(input,parsed);
     if(violations.length){
@@ -184,6 +184,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     }
     const pending=parsed.fields.filter(v=>v.empty);
     if(pending.length){fillWinFields(pending,()=>run(record,until,stopAt,watch));return}
+    input=winCompile(input,parsed);
   }
   let expanded;
   try{expanded=expandICE(input,files,iceKey,fileName)}

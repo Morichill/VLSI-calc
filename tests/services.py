@@ -75,7 +75,17 @@ with sync_playwright() as pw:
     assert listing.value.path().read_bytes().count(b'\x0c')==pages.count()-1
     page.fill('#winRows','2')
     assert page.is_disabled('#winPrint')
-    page.click('#close')
+    page.fill('#winRows','50')
+    sheet_count=pages.count()
+    page.evaluate('window.print=()=>{}')
+    page.click('#winPrint')
+    page.emulate_media(media='print')
+    assert page.locator('#paper .winPage').count()==sheet_count and not page.locator('#paper h2').count()
+    import re
+    pdf=page.pdf(prefer_css_page_size=True)
+    assert len(re.findall(rb'/Type\s*/Page\b',pdf))==sheet_count
+    page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+    page.emulate_media(media='screen')
     page.click('#printing')
     page.evaluate('window.print=()=>document.body.dataset.printed="yes"')
     page.select_option('#dir','landscape')

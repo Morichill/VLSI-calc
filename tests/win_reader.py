@@ -14,6 +14,10 @@ with studio() as p:
     p.wait_for_function("result && !worker && current?.curves?.length===1")
     assert abs(p.evaluate('current.dx')-(3-.001)/149.5)<1e-8
     assert 'DXSI=.02um[S] XMAX=3um[S]' in p.input_value('#editor')
+    p.fill('#editor','GRID DXSI=.02um XMAX=2eum\nSUBSTR ELEM=Boron CONC=1e15\nPLOT')
+    p.click('#run')
+    p.wait_for_function("result && !worker && current?.curves?.length===1")
+    assert '2eum' in p.input_value('#editor')
     p.fill('#editor','GRID DXSI=1e-31um XMAX=2um')
     p.click('#run')
     assert '11–17' in p.inner_text('#error')

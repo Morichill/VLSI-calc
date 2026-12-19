@@ -108,4 +108,19 @@ function winRead(source){
  errors.sort((a,b)=>a.line-b.line||a.col-b.col);
  return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed};
 }
+// Normalize Watcom-only literals for the expression parser without changing
+// source lines, file names, or study markers in the editable document.
+function winCompile(source,parsed){
+ const rows=source.split(/\r\n?|\n/);
+ for(const f of parsed.fields.slice().sort((a,b)=>b.offset-a.offset)){
+  if(!['R','I'].includes(f.type)||f.empty)continue;
+  const {line,offset,value,unit,varied,number}=f;
+  const suffix=(unit!=='-'&&value.endsWith(unit+(varied?'[S]':''))?unit:'')+(varied?'[S]':'');
+  const raw=value.slice(0,value.length-suffix.length);
+  if(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(raw))continue;
+  const row=rows[line-1];
+  rows[line-1]=row.slice(0,offset)+number+suffix+row.slice(offset+value.length);
+ }
+ return rows.join('\n');
+}
 if(typeof module!=='undefined')module.exports=winRead;
