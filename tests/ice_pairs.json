@@ -1,0 +1,82 @@
+[
+  [
+    "\r\nGRID\r\n\r\n DXSI=.2\r\nPLOT\r\n",
+    "\r\nGRID\r\n\r\n DXSI=bad\r\nPLOT\r\n"
+  ],
+  [
+    "TITLE TITLE=\"A B\"\r\n",
+    "TITLE TITLE=\"A \"B\"\"\r\n"
+  ],
+  [
+    "GRID\r\n DXSI=.2\r\n",
+    "GRID\r\n DXSI=z\r\n"
+  ],
+  [
+    "GRID DXSI=.2\r\n",
+    "GRID DXSI=.2"
+  ],
+  [
+    "GRID\rPLOT\r\n",
+    "GRID\rBOGUS\r\n"
+  ],
+  [
+    "GRID\tDXSI=.2\tXMAX=2\r\n",
+    "GRID\tDXSI=.2\tXMAX=z\r\n"
+  ],
+  [
+    "GRID DXSI=0.2\r\n",
+    "GRID DXSI=0,2\r\n"
+  ],
+  [
+    "GRID DXSI=1E-2\r\n",
+    "GRID DXSI=1D-2\r\n"
+  ],
+  [
+    "GRID DXSI=+.2\r\n",
+    "GRID DXSI=+-.2\r\n"
+  ],
+  [
+    "GRID DXSI=.2\r\n",
+    "GRID DXSI=.2 DXSI=1\r\n"
+  ],
+  [
+    "SUBSTR ELEM=Boron\r\n",
+    "SUBST ELEM=Boron\r\n"
+  ],
+  [
+    "DATA FILE=\"a b.ice\"\r\n",
+    "DATA FILE=a b.ice\r\n"
+  ],
+  [
+    "GRID\r\nPLOT\r\n",
+    "GRID\r\n\u001aPLOT\r\n"
+  ],
+  [
+    "TITLE TITLE=\"Тест\"\r\n",
+    "TITLE TITLE=\"Тест\" BAD=1\r\n"
+  ],
+  [
+    "TITLE TITLE=\"Плёнка\"\r\n",
+    "TITLE TITLE=\"Плёнка\" BAD=1\r\n"
+  ],
+  [
+    "DATA FILE=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n",
+    "DATA FILE=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n"
+  ],
+  [
+    "GRID DXSI=1\r\n",
+    "GRID DXsi=1\r\n"
+  ],
+  [
+    "GRID DXSI=.2\r\n",
+    "GRID DXSI==.2\r\n"
+  ],
+  [
+    "GRID DXSI=.2\r\n* note\r\n",
+    "GRID DXSI=.2 * note\r\n"
+  ],
+  [
+    "GRID DXSI=.2\r\n",
+    "GRID DXSI=\r\n"
+  ]
+]

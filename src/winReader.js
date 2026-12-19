@@ -41,14 +41,14 @@ function winRead(source){
    let value='',start=0,last=0,offset=0;
    if(pair){
     take();space();start=column;offset=j;
-    if(j===s.length||s[j]==='='){issue('ASSIGN',line,col,column-1,key);break}
+    if(j===s.length){issue('ASSIGN',line,col,end,key);break}
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
      if(j===s.length){issue('QUOTE',line,start,column-1,key);break}
      take();
     }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
     value=s.slice(offset,j);last=column-1;
-    if(value.length>99)issue('LONG_ARG',line,start,last,value);
+    if(value.length>98){issue('LONG_ARG',line,start,last,value);value=' '}
    }
    if(!pair||!record){
     if(seen)issue('TRAIL',line,col,end,key);

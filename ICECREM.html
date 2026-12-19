@@ -45617,14 +45617,14 @@ function winRead(source){
    let value='',start=0,last=0,offset=0;
    if(pair){
     take();space();start=column;offset=j;
-    if(j===s.length||s[j]==='='){issue('ASSIGN',line,col,column-1,key);break}
+    if(j===s.length){issue('ASSIGN',line,col,end,key);break}
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
      if(j===s.length){issue('QUOTE',line,start,column-1,key);break}
      take();
     }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
     value=s.slice(offset,j);last=column-1;
-    if(value.length>99)issue('LONG_ARG',line,start,last,value);
+    if(value.length>98){issue('LONG_ARG',line,start,last,value);value=' '}
    }
    if(!pair||!record){
     if(seen)issue('TRAIL',line,col,end,key);
@@ -45700,6 +45700,138 @@ function winCompile(source,parsed){
  return rows.join('\n');
 }
 if(typeof module!=='undefined')module.exports=winRead;
+
+const iceCases=[{"id":1501,"encoding":"cp1251","variants":[{"hex":"0d0a475249440d0a0d0a20445853493d2e320d0a504c4f540d0a","records":[[["GRID","",2,1],["DXSI",".2",4,2]],[["PLOT","",5,1]]],"error":null},{"hex":"0d0a475249440d0a0d0a20445853493d6261640d0a504c4f540d0a","records":[[["GRID","",2,1],["DXSI","bad",4,2]],[["PLOT","",5,1]]],"error":["REAL",4,7,9]}]},{"id":1511,"encoding":"cp1251","variants":[{"hex":"5449544c45205449544c453d22412042220d0a","records":[[["TITLE","",1,1],["TITLE","\"A B\"",1,7]]],"error":null},{"hex":"5449544c45205449544c453d224120224222220d0a","records":[[["TITLE","",1,1],["TITLE","\"A \"",1,7]],[["B\"\"","",1,17]]],"error":["TRAIL",1,17,19]}]},{"id":1521,"encoding":"cp1251","variants":[{"hex":"475249440d0a20445853493d2e320d0a","records":[[["GRID","",1,1],["DXSI",".2",2,2]]],"error":null},{"hex":"475249440d0a20445853493d7a0d0a","records":[[["GRID","",1,1],["DXSI","z",2,2]]],"error":["REAL",2,7,7]}]},{"id":1531,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d2e320d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6]]],"error":null},{"hex":"4752494420445853493d2e32","records":[[["GRID","",1,1]]],"error":["TRAIL",1,6,9]}]},{"id":1541,"encoding":"cp1251","variants":[{"hex":"475249440d504c4f540d0a","records":[[["GRID","",1,1]],[["PLOT","",1,1]]],"error":null},{"hex":"475249440d424f4755530d0a","records":[[["GRID","",1,1]],[["BOGUS","",1,1]]],"error":["CMD",1,1,5]}]},{"id":1551,"encoding":"cp1251","variants":[{"hex":"4752494409445853493d2e3209584d41583d320d0a","records":[[["GRID","",1,1],["DXSI",".2",1,9],["XMAX","2",1,17]]],"error":null},{"hex":"4752494409445853493d2e3209584d41583d7a0d0a","records":[[["GRID","",1,1],["DXSI",".2",1,9],["XMAX","z",1,17]]],"error":["REAL",1,22,22]}]},{"id":1561,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d302e320d0a","records":[[["GRID","",1,1],["DXSI","0.2",1,6]]],"error":null},{"hex":"4752494420445853493d302c320d0a","records":[[["GRID","",1,1],["DXSI","0,2",1,6]]],"error":["REAL",1,11,13]}]},{"id":1571,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d31452d320d0a","records":[[["GRID","",1,1],["DXSI","1E-2",1,6]]],"error":null},{"hex":"4752494420445853493d31442d320d0a","records":[[["GRID","",1,1],["DXSI","1D-2",1,6]]],"error":["REAL",1,11,14]}]},{"id":1581,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d2b2e320d0a","records":[[["GRID","",1,1],["DXSI","+.2",1,6]]],"error":null},{"hex":"4752494420445853493d2b2d2e320d0a","records":[[["GRID","",1,1],["DXSI","+-.2",1,6]]],"error":["REAL",1,11,14]}]},{"id":1591,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d2e320d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6]]],"error":null},{"hex":"4752494420445853493d2e3220445853493d310d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6],["DXSI","1",1,14]]],"error":["DUP",1,14,17]}]},{"id":1601,"encoding":"cp1251","variants":[{"hex":"53554253545220454c454d3d426f726f6e0d0a","records":[[["SUBSTR","",1,1],["ELEM","Boron",1,8]]],"error":null},{"hex":"535542535420454c454d3d426f726f6e0d0a","records":[[["SUBST","",1,1],["ELEM","Boron",1,7]]],"error":["CMD",1,1,5]}]},{"id":1611,"encoding":"cp1251","variants":[{"hex":"444154412046494c453d226120622e696365220d0a","records":[[["DATA","",1,1],["FILE","\"a b.ice\"",1,6]]],"error":null},{"hex":"444154412046494c453d6120622e6963650d0a","records":[[["DATA","",1,1],["FILE","a",1,6]],[["b.ice","",1,13]]],"error":["TRAIL",1,13,17]}]},{"id":1621,"encoding":"cp1251","variants":[{"hex":"475249440d0a504c4f540d0a","records":[[["GRID","",1,1]],[["PLOT","",2,1]]],"error":null},{"hex":"475249440d0a1a504c4f540d0a","records":[[["GRID","",1,1]],[["\u001aPLOT","",2,1]]],"error":["CMD",2,1,5]}]},{"id":1631,"encoding":"cp866","variants":[{"hex":"5449544c45205449544c453d2292a5e1e2220d0a","records":[[["TITLE","",1,1],["TITLE","\"Тест\"",1,7]]],"error":null},{"hex":"5449544c45205449544c453d2292a5e1e222204241443d310d0a","records":[[["TITLE","",1,1],["TITLE","\"Тест\"",1,7],["BAD","1",1,20]]],"error":["KEY",1,20,22]}]},{"id":1641,"encoding":"cp1251","variants":[{"hex":"5449544c45205449544c453d22cfebb8edeae0220d0a","records":[[["TITLE","",1,1],["TITLE","\"Плёнка\"",1,7]]],"error":null},{"hex":"5449544c45205449544c453d22cfebb8edeae022204241443d310d0a","records":[[["TITLE","",1,1],["TITLE","\"Плёнка\"",1,7],["BAD","1",1,22]]],"error":["KEY",1,22,24]}]},{"id":1651,"encoding":"cp1251","variants":[{"hex":"444154412046494c453d61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610d0a","records":[[["DATA","",1,1],["FILE","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",1,6]]],"error":null},{"hex":"444154412046494c453d6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610d0a","records":[[["DATA","",1,1],["FILE"," ",1,6]]],"error":["LONG_ARG",1,11,109]}]},{"id":1661,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d310d0a","records":[[["GRID","",1,1],["DXSI","1",1,6]]],"error":null},{"hex":"4752494420445873693d310d0a","records":[[["GRID","",1,1],["DXsi","1",1,6]]],"error":["KEY",1,6,9]}]},{"id":1671,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d2e320d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6]]],"error":null},{"hex":"4752494420445853493d3d2e320d0a","records":[[["GRID","",1,1],["DXSI","=.2",1,6]]],"error":["REAL",1,11,13]}]},{"id":1681,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d2e320d0a2a206e6f74650d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6]]],"error":null},{"hex":"4752494420445853493d2e32202a206e6f74650d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6]],[["*","",1,14]],[["note","",1,16]]],"error":["TRAIL",1,14,14]}]},{"id":1691,"encoding":"cp1251","variants":[{"hex":"4752494420445853493d2e320d0a","records":[[["GRID","",1,1],["DXSI",".2",1,6]]],"error":null},{"hex":"4752494420445853493d0d0a","records":[[["GRID","",1,1]]],"error":["ASSIGN",1,6,9]}]}];
+
+'use strict';
+// Physical byte offsets are independent of the line counter (LF only).
+function iceBytes(hex){
+ return Uint8Array.from(hex.match(/../g)||[],v=>parseInt(v,16));
+}
+function iceStream(bytes,encoding){
+ const decoder=new TextDecoder(encoding==='cp866'?'ibm866':'windows-1251');
+ const parts=[],numbers=[],rows=[];
+ let start=0,line=1;
+ for(let i=0;i<bytes.length;i++){
+  if(bytes[i]!==10&&bytes[i]!==13)continue;
+  const end=i;
+  if(bytes[i]===13&&bytes[i+1]===10)i++;
+  parts.push({start,end,next:i+1,line});
+  if(bytes[i]===10)line++;
+  start=i+1;
+ }
+ if(start<bytes.length)parts.push({start,end:bytes.length,next:bytes.length,line});
+ let eof=null;
+ for(const p of parts){
+  let row=decoder.decode(bytes.subarray(p.start,p.end));
+  numbers.push(p.line);
+  if(p.end===p.next&&!row.startsWith('*')){
+   // A pending unquoted token is not committed at physical EOF.
+   const field=/([^ \t=]+)[ \t]*=[ \t]*([^" \t]*)$/.exec(row);
+   if(field){
+    const col=iceColumn(row.slice(0,field.index));
+    eof={code:field[2]?'TRAIL':'ASSIGN',line:p.line,col,end:col+field[1].length-1,token:field[1]};
+    row=row.slice(0,field.index);
+   }else if(!row.includes('='))row='';
+   else eof={code:'TRAIL',line:p.line,col:0,end:0,token:''};
+  }
+  rows.push(row);
+ }
+ const result=winRead(rows.join('\n'));
+ for(const group of result.records)for(const token of group)token[2]=numbers[token[2]-1];
+ for(const f of [...result.errors,...result.fields]){f.physical=f.line;f.line=numbers[f.line-1]}
+ if(eof){
+  if(eof.code==='ASSIGN'){result.records.pop();result.packed.pop()}
+  result.errors.push(eof);
+ }
+ return {...result,parts,text:decoder.decode(bytes)};
+}
+function iceColumn(s){
+ let col=1;
+ for(const c of s)col+=c==='\t'?8-(col-1)%8:1;
+ return col;
+}
+function iceCompare(bytes,encoding,expected){
+ const r=iceStream(bytes,encoding),e=r.errors[0];
+ const error=e?[e.code,e.line,e.col,e.end]:null;
+ const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+ const a=r.records.flat(),b=expected?.records.flat()||[];
+ const diff=expected?Array.from({length:Math.max(a.length,b.length)},(_,i)=>i).find(i=>!same(a[i],b[i])):undefined;
+ const restored=new Uint8Array(bytes.length);
+ for(const p of r.parts)restored.set(bytes.subarray(p.start,p.next),p.start);
+ const again=iceStream(restored,encoding);
+ return {...r,error,diff,match:expected&&diff===undefined&&same(error,expected.error),
+  roundtrip:restored.every((v,i)=>v===bytes[i])&&same(r.records,again.records)&&same(r.errors,again.errors)};
+}
+function iceWorkshop(){
+ const t=labText;
+ const names=[
+ 'Пустые строки|Blank lines|空行','Кавычки|Quotes|引号','Продолжение|Continuation|续行','Обрыв записи|Truncation|截断','CR без LF|CR only|仅 CR',
+ 'Табуляция|Tabs|制表符','Десятичная запятая|Decimal comma|小数逗号','Показатель D|D exponent|D 指数','Знак|Sign|符号','Повтор|Duplicate|重复',
+ 'Сокращение|Abbreviation|缩写','Путь|Path|路径','Конец DOS|DOS EOF|DOS 结束符','CP866','CP1251','Длина имени|Name length|文件名长度',
+ 'Регистр|Case|大小写','Разделитель|Delimiter|分隔符','Комментарий|Comment|注释','Нет значения|Missing value|缺少值'];
+ dialog('ICE · Win386','<div class="measureTools"><select id="icePair">'+iceCases.map((c,i)=>opt(i,c.id+' · '+t(names[i]))).join('')+
+ '</select><button id="iceFail">'+t('Ошибка|Error|错误')+'</button><button id="iceGood">'+t('Эталон|Reference|参考')+'</button></div>'+
+ '<p>'+t('Выберите пару или загрузите однобайтовый файл. В редактор передаётся текст с обычными переводами строк. Исходный файл остаётся без изменений.|Choose a pair or a single-byte file. The editor receives normalized line endings. The original file stays unchanged.|选择示例或单字节文件。编辑器将规范化换行，原文件保持不变。')+'</p>'+
+ '<div class="measureTools"><select id="icePage"><option>CP1251</option><option>CP866</option></select><input type="file" id="iceFile" accept=".ice,.txt"></div>'+
+ '<div id="iceInspection"></div><div id="iceRepair"><p>'+t('Предлагаемый вариант · можно изменить|Suggested edit · editable|建议修改 · 可编辑')+'</p>'+
+ '<textarea style="width:100%" rows="4" id="iceDraft"></textarea><div class="measureTools"><button id="iceTest">'+t('Проверить|Check|检查')+'</button>'+
+ '<button id="iceInsert" disabled>'+t('Вставить в конец редактора|Append to editor|追加至编辑器')+'</button><span id="iceCheck" role="status"></span></div></div>');
+ const selection=()=>iceCases[+$('icePair').value];
+ let raw;
+ function show(bytes,expected,good){
+  const encoding=$('icePage').value.toLowerCase();
+  const r=iceCompare(bytes,encoding,expected),e=r.errors[0];
+  const hex=Array.from(bytes.subarray(0,4096),x=>x.toString(16).padStart(2,'0')).join(' ');
+  let marked='',row=0;
+  for(const p of r.parts.slice(0,200)){
+   const s=r.text.slice(p.start,p.end);
+   let col=1;
+   const hit=e&&e.line===p.line&&(e.physical===undefined||e.physical===row+1);
+   let line='';
+   for(const c of s){
+    const next=col+(c==='\t'?8-(col-1)%8:1);
+    const v=c==='\x1a'?'␚':esc(c);
+    line+=hit&&col<=e.end&&next>e.col?'<mark>'+v+'</mark>':v;col=next;
+   }
+   marked+=p.line+' ['+p.start+'…'+p.next+')  '+line+'  '+(p.next===p.end?'EOF':p.next-p.end===2?'CRLF':bytes[p.end]===13?'CR':'LF')+'\n';
+   row++;
+  }
+  const status=expected?'EXE '+(r.match?'✓':'Δ '+(r.diff??'!')):'';
+  $('iceInspection').innerHTML='<p id="iceStatus">'+status+' · '+encoding+' · '+bytes.length+' B · ↻ '+(r.roundtrip?'✓':'Δ')+' · '+
+   (e?esc(t(winDiagnostics[e.code]))+' · '+r.error.join(' '):tr('noIssues'))+'</p><pre style="overflow:auto;tab-size:8">'+marked+'</pre>'+
+   '<details><summary>HEX · 0…'+Math.min(bytes.length,4096)+'</summary><pre style="white-space:pre-wrap">'+hex+'</pre></details>'+
+   '<details><summary>ICE · '+r.records.length+'</summary><pre style="overflow:auto">'+esc(JSON.stringify(r.records.slice(0,60),null,1))+'</pre></details>';
+  $('iceDraft').value=good?iceStream(iceBytes(good.hex),encoding).text:r.text;
+  $('iceInsert').disabled=true;$('iceCheck').textContent='';
+ }
+ function sample(index){
+  const c=selection();raw=null;$('iceFile').value='';$('icePage').value=c.encoding.toUpperCase();
+  show(iceBytes(c.variants[index].hex),c.variants[index],c.variants[0]);
+ }
+ $('icePair').onchange=$('iceFail').onclick=()=>sample(1);
+ $('iceGood').onclick=()=>sample(0);
+ $('icePage').onchange=()=>{if(raw)show(raw);else sample(1)};
+ $('iceFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>65536){$('iceInspection').textContent='Max 64 KiB';$('iceInsert').disabled=true;return}
+  const bytes=new Uint8Array(await f.arrayBuffer());
+  if(e.target.isConnected&&e.target.files[0]===f)show(raw=bytes);
+ };
+ $('iceDraft').oninput=()=>{$('iceInsert').disabled=true;$('iceCheck').textContent=''};
+ $('iceTest').onclick=()=>{
+  const s=$('iceDraft').value,r=winRead(s);
+  const ok=!r.errors.length&&r.records.length&&JSON.stringify(winRead(winWrite(s)).packed)===JSON.stringify(r.packed);
+  $('iceCheck').textContent=ok?'✓ ICE → CRLF → ICE':extensions(s,r)[0]?.name||'Δ';
+  $('iceInsert').disabled=!ok;
+ };
+ $('iceInsert').onclick=()=>{
+  const editor=$('editor');
+  editor.value+=(editor.value&&!editor.value.endsWith('\n')?'\n':'')+$('iceDraft').value;
+  $('dialog').close();mark();flow();
+ };
+ sample(1);
+}
 
 'use strict';
 // Watcom sprintf("%g") uses six significant digits and three exponent digits.
@@ -57919,7 +58051,7 @@ Object.assign(strings,{
 });
 const winDiagnostics={
  CMD:'Неизвестная команда|Unknown command|未知命令',KEY:'Неизвестное поле|Unknown keyword|未知字段',
- LONG_KEY:'Более 8 символов|Over 8 characters|超过 8 个字符',LONG_ARG:'Более 99 символов|Over 99 characters|超过 99 个字符',
+ LONG_KEY:'Более 8 символов|Over 8 characters|超过 8 个字符',LONG_ARG:'Более 98 символов|Over 98 characters|超过 98 个字符',
  TRAIL:'Команда после полей|Command after keywords|字段后的命令',ASSIGN:'Нужен аргумент|Argument missing|缺少参数',
  QUOTE:'Нет закрывающей кавычки|Missing closing quote|引号未闭合',DUP:'Повтор поля|Duplicate keyword|重复字段',
  REAL:'Вещественное число и единица|Real number and unit|实数与单位',INT:'Целое число|Integer required|需要整数',
@@ -57952,17 +58084,19 @@ function compatDialog(){
     const x=Number(m[1].replace(/[dD]/,'e')),y=Math.fround(x);
     floats.push([b.line+1,k,x,y,y-x]);
   }
-  const state=[['STA','0x',''],['NO','749A0',1],['N','749A4',1],['NELEM','749A8',1],['ELEM','749AC',6],['K','74320',6],['SiO₂ × 0.44','74978',1],['XMAX','74994',1],['C','6F820','6 × 400'],['C act','71DA0','6 × 400'],['ORNT','6D630',1],['NDEC','6D628',1],['NUCUR','6D62C',1],['NSS','6DB78',1],['WAFTHI','6DC00',1]];
+  const state=[['STA','0x',''],['NO','749A0',1],['N','749A4',1],['NELEM','749A8',1],['ELEM','749AC',6],['K','74320',6],['SiO₂ × 0.44','74978',1],['XMAX','74984',1],['C','6F820','6 × 400'],['C act','71DA0','6 × 400'],['ORNT','6D630',1],['NDEC','6D628',1],['NUCUR','6D62C',1],['NSS','6DB78',1],['WAFTHI','6DC00',1]];
   const compare=[['EX','№','ICE',tr('compareAddress'),'x87 → f32','JS → f32']];
   for(const [ex,j,n,count,samples] of verification.checks)for(const [a,x,y] of samples)compare.push([ex,j,n+' ('+count+')',a,x,y]);
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
+    '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
     section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
     '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
     section('codes',rows(Object.entries(commandCodes)))+section('addresses',rows(state))+
     section('precision',rows([['№','ICE','Number','Float32','Δ'],...floats]))+
     section('resets',rows((result?.resets||[]).map(e=>[e.line,'N '+e.n+' → '+e.newN,'ELEM '+e.elements+' → '+e.newElements,'Si '+fmt(e.oxide)+' → '+fmt(e.newOxide)])))+
     section('checks',rows(compare))+section('branches',rows(coverage)));
+  $('iceBench').onclick=iceWorkshop;
   $('strictICE').onchange=e=>{strictICE=e.target.checked;$('services').classList.toggle('strict',strictICE)};
 }
 
