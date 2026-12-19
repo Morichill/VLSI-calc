@@ -5,13 +5,19 @@ from playwright.sync_api import sync_playwright
 items=json.loads(Path('roadmap/next.json').read_text(encoding='utf8'))
 assert [r['id'] for r in items]==list(range(1501,7501))
 assert len(set(r['action'] for r in items))==6000
-assert all(r['status']=='proposed' for r in items)
+assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==list(range(1501,1701))
+assert all(r['status']=='proposed' for r in items[200:])
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else 'chrome')
     page=browser.new_page(offline=True)
     page.goto(Path('roadmap/BSU-7500.html').resolve().as_uri())
     assert page.inner_text('#count').startswith('6000 ')
     assert page.locator('label').count()==50
+    page.select_option('#deliveryFilter','yes')
+    assert page.inner_text('#count').startswith('200 ') and page.is_visible('#s1501')
+    page.select_option('#deliveryFilter','no')
+    assert page.inner_text('#count').startswith('5800 ') and page.is_visible('#s1701')
+    page.select_option('#deliveryFilter','')
     page.click('#next')
     page.check('#s1551')
     page.reload()
@@ -28,5 +34,5 @@ with sync_playwright() as driver:
     page.select_option('#wave','')
     page.fill('#search','7500')
     assert page.locator('label').count()==1 and page.is_visible('#s7500')
-    print('6000 proposals, offline search, paging, progress and backup passed')
+    print('6000 steps, offline search, paging, progress and backup passed')
     browser.close()

@@ -3,9 +3,9 @@
 <style>
 *{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#18374b;background:#f3f7f9;margin:0}main{max-width:1024px;margin:auto;padding:22px}header{border-top:6px solid #168474}h1{font-size:clamp(24px,4vw,36px);margin:10px 0}h2{font-size:18px;margin:24px 0 8px}p{margin:8px 0 16px}nav,section{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{padding:12px 0}button,input,select,a{font:inherit;max-width:100%;padding:7px;border-radius:5px;border:1px solid #b6cbd3;background:white;color:#185068}button,a,input[type=checkbox],label{cursor:pointer}button:disabled{opacity:.45}input[type=search]{flex:1 1 230px}input[type=checkbox]{width:18px;height:18px;accent-color:#007967}label{display:grid;grid-template-columns:24px 50px 1fr;gap:8px;background:white;padding:9px;border-bottom:1px solid #dbe6ea}label:has(:checked){background:#ddf5ec}b{color:#057668}output{flex:1}small{color:#476475}progress{width:100%;accent-color:#007967}#list{padding-bottom:15px}
 </style>
-<main><header><h1>БГУ · VLSI Studio</h1><b>6000 предложений · 1501–7500</b>
-<p>Каждая тема объединяет десять работ. Для закрытия пункта приложите тест, результат измерения или протокол к проекту. Личные отметки хранятся в этом браузере и не меняют статус разработки.</p></header>
-<section><input type="search" id="search" aria-label="Поиск" placeholder="Номер или слова"><select id="wave" aria-label="Этап"><option value="">Все этапы</option></select><select id="state" aria-label="Статус"><option value="">Все пункты</option><option value="0">Без отметки</option><option value="1">Отмеченные</option></select></section>
+<main><header><h1>БГУ · VLSI Studio</h1><b>6000 шагов · 1501–7500</b>
+<p id="delivery"></p><p>Каждая тема объединяет десять работ. Для закрытия пункта приложите тест, результат измерения или протокол к проекту. Личные отметки хранятся в этом браузере и не меняют статус разработки.</p></header>
+<section><input type="search" id="search" aria-label="Поиск" placeholder="Номер или слова"><select id="wave" aria-label="Этап"><option value="">Все этапы</option></select><select id="deliveryFilter" aria-label="Разработка"><option value="">Все статусы</option><option value="yes">Реализовано</option><option value="no">Предложено</option></select><select id="state"  aria-label="Статус"><option value="">Все пункты</option><option value="0">Без отметки</option><option value="1">Отмеченные</option></select></section>
 <progress id="progress" max="6000" value="0" aria-label="Личный прогресс"></progress>
 <nav><output id="count" aria-live="polite"></output><button id="prev">← Назад</button><button id="next">Далее →</button></nav>
 <section><a href="BSU-1500.html">Пункты 1–1500</a><button id="save">Скачать отметки</button><button id="restore">Добавить из файла</button><input id="file" type="file" accept=".json" hidden></section>
@@ -13,6 +13,8 @@
 <script>
 'use strict';
 const groups=/*DATA*/,el=id=>document.getElementById(id),key='bsu-1501-v1',done=new Set(),rows=[];
+const lastDelivered=/*LAST*/,proof=/*PROOF*/;
+el('delivery').textContent='Реализовано '+(lastDelivered-1500)+' из 6000 · следующий пункт '+(lastDelivered+1);
 let page=0;
 function load(text){
  const ids=JSON.parse(text);
@@ -30,7 +32,8 @@ for(const [wave,title,topics,actions] of groups)for(const topic of topics)for(co
 }
 function render(){
  const words=el('search').value.trim().toLowerCase().split(/\s+/),w=el('wave').value,state=el('state').value;
- const matches=rows.filter(r=>(!w||r.wave===w)&&(!state||+state===+done.has(r.id))&&words.every(t=>r.text.includes(t)));
+ const filter=el('deliveryFilter').value;
+ const matches=rows.filter(r=>(!filter||(r.id<=lastDelivered?'yes':'no')===filter)&&(!w||r.wave===w)&&(!state||+state===+done.has(r.id))&&words.every(t=>r.text.includes(t)));
  const pages=Math.max(1,Math.ceil(matches.length/50));
  page=Math.max(0,Math.min(page,pages-1));
  el('count').textContent=matches.length+' найдено · '+done.size+' отмечено · '+(page+1)+' / '+pages;
@@ -45,10 +48,17 @@ function render(){
   const label=document.createElement('label'),box=document.createElement('input'),num=document.createElement('b');
   box.type='checkbox';box.checked=done.has(r.id);box.id='s'+r.id;num.textContent=r.id;
   box.onchange=()=>{box.checked?done.add(r.id):done.delete(r.id);store();render();el(box.id)?.focus({preventScroll:true})};
-  label.append(box,num,r.action);list.append(label);
+  const description=document.createElement('span');description.textContent=r.action;
+  if(r.id<=lastDelivered){
+   const evidence=document.createElement('small');
+   evidence.style.display='block';
+   evidence.textContent='✓ Реализовано · '+proof[(r.id-1501)%10]+' · ICE '+(1501+10*Math.floor((r.id-1501)/10));
+   description.append(evidence);
+  }
+  label.append(box,num,description);list.append(label);
  }
 }
-for(const id of ['search','wave','state'])el(id).oninput=()=>{page=0;render()};
+for(const id of ['search','wave','state','deliveryFilter'])el(id).oninput=()=>{page=0;render()};
 el('prev').onclick=()=>{page--;render()};el('next').onclick=()=>{page++;render()};
 el('save').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify([...done])],{type:'application/json'}));
