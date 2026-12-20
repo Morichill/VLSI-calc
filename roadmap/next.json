@@ -3335,8 +3335,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/branch_steps.py · ICE 1871"
  },
  {
   "id": 1872,
@@ -3344,8 +3344,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/branchReference.js · ICE 1871"
  },
  {
   "id": 1873,
@@ -3353,8 +3353,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1871"
  },
  {
   "id": 1874,
@@ -3362,8 +3362,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inspector.js · ICE 1871"
  },
  {
   "id": 1875,
@@ -3371,8 +3371,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1871"
  },
  {
   "id": 1876,
@@ -3380,8 +3380,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1871"
  },
  {
   "id": 1877,
@@ -3389,8 +3389,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1871"
  },
  {
   "id": 1878,
@@ -3398,8 +3398,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1871"
  },
  {
   "id": 1879,
@@ -3407,8 +3407,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1871"
  },
  {
   "id": 1880,
@@ -3416,8 +3416,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Смена единиц редактора",
   "action": "Смена единиц редактора · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1871"
  },
  {
   "id": 1881,
@@ -3425,8 +3425,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/branch_steps.py · ICE 1881"
  },
  {
   "id": 1882,
@@ -3434,8 +3434,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/branchReference.js · ICE 1881"
  },
  {
   "id": 1883,
@@ -3443,8 +3443,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1881"
  },
  {
   "id": 1884,
@@ -3452,8 +3452,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/branch.js · ICE 1881"
  },
  {
   "id": 1885,
@@ -3461,8 +3461,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1881"
  },
  {
   "id": 1886,
@@ -3470,8 +3470,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1881"
  },
  {
   "id": 1887,
@@ -3479,8 +3479,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1881"
  },
  {
   "id": 1888,
@@ -3488,8 +3488,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1881"
  },
  {
   "id": 1889,
@@ -3497,8 +3497,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1881"
  },
  {
   "id": 1890,
@@ -3506,8 +3506,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Повтор ветви оптимизации",
   "action": "Повтор ветви оптимизации · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1881"
  },
  {
   "id": 1891,
@@ -3515,8 +3515,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/branch_steps.py · ICE 1891"
  },
  {
   "id": 1892,
@@ -3524,8 +3524,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/branchReference.js · ICE 1891"
  },
  {
   "id": 1893,
@@ -3533,8 +3533,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1891"
  },
  {
   "id": 1894,
@@ -3542,8 +3542,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/engine.js · ICE 1891"
  },
  {
   "id": 1895,
@@ -3551,8 +3551,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1891"
  },
  {
   "id": 1896,
@@ -3560,8 +3560,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1891"
  },
  {
   "id": 1897,
@@ -3569,8 +3569,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1891"
  },
  {
   "id": 1898,
@@ -3578,8 +3578,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1891"
  },
  {
   "id": 1899,
@@ -3587,8 +3587,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/branches.py · ICE 1891"
  },
  {
   "id": 1900,
@@ -3596,8 +3596,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Достижение лимита STEPS",
   "action": "Достижение лимита STEPS · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1891"
  },
  {
   "id": 1901,
@@ -3605,8 +3605,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1901"
  },
  {
   "id": 1902,
@@ -3614,8 +3614,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/resttl.json · ICE 1901"
  },
  {
   "id": 1903,
@@ -3623,8 +3623,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1901"
  },
  {
   "id": 1904,
@@ -3632,8 +3632,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1901"
  },
  {
   "id": 1905,
@@ -3641,8 +3641,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/resttl.cjs · ICE 1901"
  },
  {
   "id": 1906,
@@ -3650,8 +3650,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1901"
  },
  {
   "id": 1907,
@@ -3659,8 +3659,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_resttl.py · ICE 1901"
  },
  {
   "id": 1908,
@@ -3668,8 +3668,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/resttl.json · ICE 1901"
  },
  {
   "id": 1909,
@@ -3677,8 +3677,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1901"
  },
  {
   "id": 1910,
@@ -3686,8 +3686,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "RESTTL",
   "action": "RESTTL · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1901"
  },
  {
   "id": 1911,
