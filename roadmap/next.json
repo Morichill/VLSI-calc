@@ -23405,8 +23405,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4101"
  },
  {
   "id": 4102,
@@ -23414,8 +23414,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4101"
  },
  {
   "id": 4103,
@@ -23423,8 +23423,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4101"
  },
  {
   "id": 4104,
@@ -23432,8 +23432,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4101"
  },
  {
   "id": 4105,
@@ -23441,8 +23441,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4101"
  },
  {
   "id": 4106,
@@ -23450,8 +23450,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4101"
  },
  {
   "id": 4107,
@@ -23459,8 +23459,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4101"
  },
  {
   "id": 4108,
@@ -23468,8 +23468,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4101"
  },
  {
   "id": 4109,
@@ -23477,8 +23477,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4101"
  },
  {
   "id": 4110,
@@ -23486,8 +23486,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в Si",
   "action": "B в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4101"
  },
  {
   "id": 4111,
@@ -23495,8 +23495,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4111"
  },
  {
   "id": 4112,
@@ -23504,8 +23504,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4111"
  },
  {
   "id": 4113,
@@ -23513,8 +23513,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4111"
  },
  {
   "id": 4114,
@@ -23522,8 +23522,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4111"
  },
  {
   "id": 4115,
@@ -23531,8 +23531,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4111"
  },
  {
   "id": 4116,
@@ -23540,8 +23540,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4111"
  },
  {
   "id": 4117,
@@ -23549,8 +23549,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4111"
  },
  {
   "id": 4118,
@@ -23558,8 +23558,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4111"
  },
  {
   "id": 4119,
@@ -23567,8 +23567,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4111"
  },
  {
   "id": 4120,
@@ -23576,8 +23576,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в Si",
   "action": "P в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4111"
  },
  {
   "id": 4121,
@@ -23585,8 +23585,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4121"
  },
  {
   "id": 4122,
@@ -23594,8 +23594,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4121"
  },
  {
   "id": 4123,
@@ -23603,8 +23603,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4121"
  },
  {
   "id": 4124,
@@ -23612,8 +23612,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4121"
  },
  {
   "id": 4125,
@@ -23621,8 +23621,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4121"
  },
  {
   "id": 4126,
@@ -23630,8 +23630,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4121"
  },
  {
   "id": 4127,
@@ -23639,8 +23639,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4121"
  },
  {
   "id": 4128,
@@ -23648,8 +23648,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4121"
  },
  {
   "id": 4129,
@@ -23657,8 +23657,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4121"
  },
  {
   "id": 4130,
@@ -23666,8 +23666,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Si",
   "action": "As в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4121"
  },
  {
   "id": 4131,
@@ -23675,8 +23675,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4131"
  },
  {
   "id": 4132,
@@ -23684,8 +23684,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4131"
  },
  {
   "id": 4133,
@@ -23693,8 +23693,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4131"
  },
  {
   "id": 4134,
@@ -23702,8 +23702,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4131"
  },
  {
   "id": 4135,
@@ -23711,8 +23711,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4131"
  },
  {
   "id": 4136,
@@ -23720,8 +23720,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4131"
  },
  {
   "id": 4137,
@@ -23729,8 +23729,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4131"
  },
  {
   "id": 4138,
@@ -23738,8 +23738,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4131"
  },
  {
   "id": 4139,
@@ -23747,8 +23747,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4131"
  },
  {
   "id": 4140,
@@ -23756,8 +23756,8 @@
   "section": "Перенос и термообработка",
   "topic": "Sb в Si",
   "action": "Sb в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4131"
  },
  {
   "id": 4141,
@@ -23765,8 +23765,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4141"
  },
  {
   "id": 4142,
@@ -23774,8 +23774,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4141"
  },
  {
   "id": 4143,
@@ -23783,8 +23783,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4141"
  },
  {
   "id": 4144,
@@ -23792,8 +23792,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4141"
  },
  {
   "id": 4145,
@@ -23801,8 +23801,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4141"
  },
  {
   "id": 4146,
@@ -23810,8 +23810,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4141"
  },
  {
   "id": 4147,
@@ -23819,8 +23819,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4141"
  },
  {
   "id": 4148,
@@ -23828,8 +23828,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4141"
  },
  {
   "id": 4149,
@@ -23837,8 +23837,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4141"
  },
  {
   "id": 4150,
@@ -23846,8 +23846,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ga в Si",
   "action": "Ga в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4141"
  },
  {
   "id": 4151,
@@ -23855,8 +23855,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4151"
  },
  {
   "id": 4152,
@@ -23864,8 +23864,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4151"
  },
  {
   "id": 4153,
@@ -23873,8 +23873,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4151"
  },
  {
   "id": 4154,
@@ -23882,8 +23882,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4151"
  },
  {
   "id": 4155,
@@ -23891,8 +23891,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4151"
  },
  {
   "id": 4156,
@@ -23900,8 +23900,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4151"
  },
  {
   "id": 4157,
@@ -23909,8 +23909,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4151"
  },
  {
   "id": 4158,
@@ -23918,8 +23918,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4151"
  },
  {
   "id": 4159,
@@ -23927,8 +23927,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4151"
  },
  {
   "id": 4160,
@@ -23936,8 +23936,8 @@
   "section": "Перенос и термообработка",
   "topic": "Al в Si",
   "action": "Al в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4151"
  },
  {
   "id": 4161,
@@ -23945,8 +23945,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4161"
  },
  {
   "id": 4162,
@@ -23954,8 +23954,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4161"
  },
  {
   "id": 4163,
@@ -23963,8 +23963,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4161"
  },
  {
   "id": 4164,
@@ -23972,8 +23972,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4161"
  },
  {
   "id": 4165,
@@ -23981,8 +23981,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4161"
  },
  {
   "id": 4166,
@@ -23990,8 +23990,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4161"
  },
  {
   "id": 4167,
@@ -23999,8 +23999,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4161"
  },
  {
   "id": 4168,
@@ -24008,8 +24008,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4161"
  },
  {
   "id": 4169,
@@ -24017,8 +24017,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4161"
  },
  {
   "id": 4170,
@@ -24026,8 +24026,8 @@
   "section": "Перенос и термообработка",
   "topic": "O в Si",
   "action": "O в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4161"
  },
  {
   "id": 4171,
@@ -24035,8 +24035,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4171"
  },
  {
   "id": 4172,
@@ -24044,8 +24044,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4171"
  },
  {
   "id": 4173,
@@ -24053,8 +24053,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4171"
  },
  {
   "id": 4174,
@@ -24062,8 +24062,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4171"
  },
  {
   "id": 4175,
@@ -24071,8 +24071,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4171"
  },
  {
   "id": 4176,
@@ -24080,8 +24080,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4171"
  },
  {
   "id": 4177,
@@ -24089,8 +24089,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4171"
  },
  {
   "id": 4178,
@@ -24098,8 +24098,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4171"
  },
  {
   "id": 4179,
@@ -24107,8 +24107,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4171"
  },
  {
   "id": 4180,
@@ -24116,8 +24116,8 @@
   "section": "Перенос и термообработка",
   "topic": "C в Si",
   "action": "C в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4171"
  },
  {
   "id": 4181,
@@ -24125,8 +24125,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4181"
  },
  {
   "id": 4182,
@@ -24134,8 +24134,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4181"
  },
  {
   "id": 4183,
@@ -24143,8 +24143,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4181"
  },
  {
   "id": 4184,
@@ -24152,8 +24152,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4181"
  },
  {
   "id": 4185,
@@ -24161,8 +24161,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4181"
  },
  {
   "id": 4186,
@@ -24170,8 +24170,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4181"
  },
  {
   "id": 4187,
@@ -24179,8 +24179,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4181"
  },
  {
   "id": 4188,
@@ -24188,8 +24188,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4181"
  },
  {
   "id": 4189,
@@ -24197,8 +24197,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4181"
  },
  {
   "id": 4190,
@@ -24206,8 +24206,8 @@
   "section": "Перенос и термообработка",
   "topic": "Au в Si",
   "action": "Au в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4181"
  },
  {
   "id": 4191,
@@ -24215,8 +24215,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4191"
  },
  {
   "id": 4192,
@@ -24224,8 +24224,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4191"
  },
  {
   "id": 4193,
@@ -24233,8 +24233,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4191"
  },
  {
   "id": 4194,
@@ -24242,8 +24242,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4191"
  },
  {
   "id": 4195,
@@ -24251,8 +24251,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4191"
  },
  {
   "id": 4196,
@@ -24260,8 +24260,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4191"
  },
  {
   "id": 4197,
@@ -24269,8 +24269,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4191"
  },
  {
   "id": 4198,
@@ -24278,8 +24278,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4191"
  },
  {
   "id": 4199,
@@ -24287,8 +24287,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4191"
  },
  {
   "id": 4200,
@@ -24296,8 +24296,8 @@
   "section": "Перенос и термообработка",
   "topic": "Pt в Si",
   "action": "Pt в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4191"
  },
  {
   "id": 4201,
@@ -24305,8 +24305,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4201"
  },
  {
   "id": 4202,
@@ -24314,8 +24314,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4201"
  },
  {
   "id": 4203,
@@ -24323,8 +24323,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4201"
  },
  {
   "id": 4204,
@@ -24332,8 +24332,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4201"
  },
  {
   "id": 4205,
@@ -24341,8 +24341,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4201"
  },
  {
   "id": 4206,
@@ -24350,8 +24350,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4201"
  },
  {
   "id": 4207,
@@ -24359,8 +24359,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4201"
  },
  {
   "id": 4208,
@@ -24368,8 +24368,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4201"
  },
  {
   "id": 4209,
@@ -24377,8 +24377,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4201"
  },
  {
   "id": 4210,
@@ -24386,8 +24386,8 @@
   "section": "Перенос и термообработка",
   "topic": "Fe в Si",
   "action": "Fe в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4201"
  },
  {
   "id": 4211,
@@ -24395,8 +24395,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4211"
  },
  {
   "id": 4212,
@@ -24404,8 +24404,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4211"
  },
  {
   "id": 4213,
@@ -24413,8 +24413,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4211"
  },
  {
   "id": 4214,
@@ -24422,8 +24422,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4211"
  },
  {
   "id": 4215,
@@ -24431,8 +24431,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4211"
  },
  {
   "id": 4216,
@@ -24440,8 +24440,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4211"
  },
  {
   "id": 4217,
@@ -24449,8 +24449,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4211"
  },
  {
   "id": 4218,
@@ -24458,8 +24458,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4211"
  },
  {
   "id": 4219,
@@ -24467,8 +24467,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4211"
  },
  {
   "id": 4220,
@@ -24476,8 +24476,8 @@
   "section": "Перенос и термообработка",
   "topic": "Cu в Si",
   "action": "Cu в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4211"
  },
  {
   "id": 4221,
@@ -24485,8 +24485,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4221"
  },
  {
   "id": 4222,
@@ -24494,8 +24494,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4221"
  },
  {
   "id": 4223,
@@ -24503,8 +24503,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4221"
  },
  {
   "id": 4224,
@@ -24512,8 +24512,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4221"
  },
  {
   "id": 4225,
@@ -24521,8 +24521,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4221"
  },
  {
   "id": 4226,
@@ -24530,8 +24530,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4221"
  },
  {
   "id": 4227,
@@ -24539,8 +24539,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4221"
  },
  {
   "id": 4228,
@@ -24548,8 +24548,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4221"
  },
  {
   "id": 4229,
@@ -24557,8 +24557,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4221"
  },
  {
   "id": 4230,
@@ -24566,8 +24566,8 @@
   "section": "Перенос и термообработка",
   "topic": "H в Si",
   "action": "H в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4221"
  },
  {
   "id": 4231,
@@ -24575,8 +24575,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4231"
  },
  {
   "id": 4232,
@@ -24584,8 +24584,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4231"
  },
  {
   "id": 4233,
@@ -24593,8 +24593,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4231"
  },
  {
   "id": 4234,
@@ -24602,8 +24602,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4231"
  },
  {
   "id": 4235,
@@ -24611,8 +24611,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4231"
  },
  {
   "id": 4236,
@@ -24620,8 +24620,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4231"
  },
  {
   "id": 4237,
@@ -24629,8 +24629,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4231"
  },
  {
   "id": 4238,
@@ -24638,8 +24638,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4231"
  },
  {
   "id": 4239,
@@ -24647,8 +24647,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4231"
  },
  {
   "id": 4240,
@@ -24656,8 +24656,8 @@
   "section": "Перенос и термообработка",
   "topic": "Ge в Si",
   "action": "Ge в Si · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4231"
  },
  {
   "id": 4241,
@@ -24665,8 +24665,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4241"
  },
  {
   "id": 4242,
@@ -24674,8 +24674,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4241"
  },
  {
   "id": 4243,
@@ -24683,8 +24683,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4241"
  },
  {
   "id": 4244,
@@ -24692,8 +24692,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4241"
  },
  {
   "id": 4245,
@@ -24701,8 +24701,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4241"
  },
  {
   "id": 4246,
@@ -24710,8 +24710,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4241"
  },
  {
   "id": 4247,
@@ -24719,8 +24719,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4241"
  },
  {
   "id": 4248,
@@ -24728,8 +24728,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4241"
  },
  {
   "id": 4249,
@@ -24737,8 +24737,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4241"
  },
  {
   "id": 4250,
@@ -24746,8 +24746,8 @@
   "section": "Перенос и термообработка",
   "topic": "Si в Ge",
   "action": "Si в Ge · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4241"
  },
  {
   "id": 4251,
@@ -24755,8 +24755,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4251"
  },
  {
   "id": 4252,
@@ -24764,8 +24764,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4251"
  },
  {
   "id": 4253,
@@ -24773,8 +24773,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4251"
  },
  {
   "id": 4254,
@@ -24782,8 +24782,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4251"
  },
  {
   "id": 4255,
@@ -24791,8 +24791,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4251"
  },
  {
   "id": 4256,
@@ -24800,8 +24800,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4251"
  },
  {
   "id": 4257,
@@ -24809,8 +24809,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4251"
  },
  {
   "id": 4258,
@@ -24818,8 +24818,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4251"
  },
  {
   "id": 4259,
@@ -24827,8 +24827,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4251"
  },
  {
   "id": 4260,
@@ -24836,8 +24836,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiGe",
   "action": "B в SiGe · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4251"
  },
  {
   "id": 4261,
@@ -24845,8 +24845,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4261"
  },
  {
   "id": 4262,
@@ -24854,8 +24854,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4261"
  },
  {
   "id": 4263,
@@ -24863,8 +24863,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4261"
  },
  {
   "id": 4264,
@@ -24872,8 +24872,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4261"
  },
  {
   "id": 4265,
@@ -24881,8 +24881,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4261"
  },
  {
   "id": 4266,
@@ -24890,8 +24890,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4261"
  },
  {
   "id": 4267,
@@ -24899,8 +24899,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4261"
  },
  {
   "id": 4268,
@@ -24908,8 +24908,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4261"
  },
  {
   "id": 4269,
@@ -24917,8 +24917,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4261"
  },
  {
   "id": 4270,
@@ -24926,8 +24926,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiGe",
   "action": "P в SiGe · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4261"
  },
  {
   "id": 4271,
@@ -24935,8 +24935,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4271"
  },
  {
   "id": 4272,
@@ -24944,8 +24944,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4271"
  },
  {
   "id": 4273,
@@ -24953,8 +24953,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4271"
  },
  {
   "id": 4274,
@@ -24962,8 +24962,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4271"
  },
  {
   "id": 4275,
@@ -24971,8 +24971,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4271"
  },
  {
   "id": 4276,
@@ -24980,8 +24980,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4271"
  },
  {
   "id": 4277,
@@ -24989,8 +24989,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4271"
  },
  {
   "id": 4278,
@@ -24998,8 +24998,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4271"
  },
  {
   "id": 4279,
@@ -25007,8 +25007,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4271"
  },
  {
   "id": 4280,
@@ -25016,8 +25016,8 @@
   "section": "Перенос и термообработка",
   "topic": "As в Ge",
   "action": "As в Ge · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4271"
  },
  {
   "id": 4281,
@@ -25025,8 +25025,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4281"
  },
  {
   "id": 4282,
@@ -25034,8 +25034,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4281"
  },
  {
   "id": 4283,
@@ -25043,8 +25043,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4281"
  },
  {
   "id": 4284,
@@ -25052,8 +25052,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4281"
  },
  {
   "id": 4285,
@@ -25061,8 +25061,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4281"
  },
  {
   "id": 4286,
@@ -25070,8 +25070,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4281"
  },
  {
   "id": 4287,
@@ -25079,8 +25079,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4281"
  },
  {
   "id": 4288,
@@ -25088,8 +25088,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4281"
  },
  {
   "id": 4289,
@@ -25097,8 +25097,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4281"
  },
  {
   "id": 4290,
@@ -25106,8 +25106,8 @@
   "section": "Перенос и термообработка",
   "topic": "B в SiO₂",
   "action": "B в SiO₂ · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4281"
  },
  {
   "id": 4291,
@@ -25115,8 +25115,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Выбрать переносимые состояния примеси по литературным данным",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Anneal 4291"
  },
  {
   "id": 4292,
@@ -25124,8 +25124,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Задать вклады механизмов в эффективную диффузию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4291"
  },
  {
   "id": 4293,
@@ -25133,8 +25133,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Реализовать ограничение растворимости с учётом осадка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4291"
  },
  {
   "id": 4294,
@@ -25142,8 +25142,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Добавить обмен с поверхностным резервуаром",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4291"
  },
  {
   "id": 4295,
@@ -25151,8 +25151,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Рассчитать профиль при линейном нагреве",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4291"
  },
  {
   "id": 4296,
@@ -25160,8 +25160,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Сравнить ступенчатый и непрерывный термоциклы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4291"
  },
  {
   "id": 4297,
@@ -25169,8 +25169,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Показать вклад отдельных стадий в уширение",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/annealSeries.js · Anneal 4291"
  },
  {
   "id": 4298,
@@ -25178,8 +25178,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Проверить знак потока на скачке концентрации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4291"
  },
  {
   "id": 4299,
@@ -25187,8 +25187,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Свести баланс растворённой и связанной примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.cjs · Anneal 4291"
  },
  {
   "id": 4300,
@@ -25196,8 +25196,8 @@
   "section": "Перенос и термообработка",
   "topic": "P в SiO₂",
   "action": "P в SiO₂ · Идентифицировать коэффициенты по серии времён отжига",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/anneal_series.py · Anneal 4291"
  },
  {
   "id": 4301,
