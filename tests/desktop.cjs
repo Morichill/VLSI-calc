@@ -20,6 +20,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');
     assert(Math.abs(await page.evaluate(()=>docs[active].materials[0].result.model.bound_C_m2)-.013)<1e-8);
+    await page.click('#samplePassport');
+    assert.equal(await page.locator('#specimen_material option').count(),20);
+    assert.equal(await page.locator('#sheetResult tbody tr').count(),9);
     await page.click('#close');
     await page.click('#chemLab');
     await page.click('#thermoLab');
