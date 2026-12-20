@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','carbonize','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','carbonize','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -267,3 +267,27 @@ const light=run('mbeStructure',{mode:'si28'}),heavy=run('mbeStructure',{mode:'si
 close(light.final.h,heavy.final.h);
 close(heavy.ng_cm2/light.ng_cm2,heavy.mass/light.mass);
 assert(run('mbeStructure',{mode:'si30',massPower:.5}).Si.D<light.Si.D);
+
+for(const feed of ['SiH4','Si2H6','SiH2Cl2','SiHCl3','SiCl4','GeH4','Ge2H6']){
+ const calc=opts=>run('cvdFlow',{feed,...opts});
+ const r=calc(),first=r.line[0],last=r.line.at(-1);
+ assert(r.rows.length>600&&first.C>last.C&&first.surface<first.C);
+ assert(r.maxError<1e-12&&r.clipped===0);
+ for(const {nu} of r.reactions)for(let i=0;i<3;i++)
+  close(Object.entries(nu).reduce((a,[key,v])=>a+v*r.atoms[key][i],0),0);
+ for(const v of r.rows){
+  close(r.km*(v.C-v.surface),v.used*.015/(.2/41),1e-13);
+  assert(v.free>0&&v.free<1&&v.rate_nm_s>=0);
+ }
+ assert(r.high>r.low&&r.slope>0);
+ assert(calc({delta:10}).mean<r.mean);
+ assert(calc({KH:0,K:0,KL:0}).mean>r.mean);
+ assert(calc({kg:0}).mean>r.mean);
+ assert(calc({scale:.001,E:.01}).crossover===null);
+ close(calc({T:r.crossover,edge:0,kg:0}).line[0].Da,1);
+ const check=calc({samples:'0 '+r.line[20].h_nm+'\n100,'+(last.h_nm+2)});
+ close(check.rmse,Math.sqrt(2));
+ assert.throws(()=>calc({samples:'101,2'}));
+ if(['SiHCl3','SiCl4'].includes(feed))close(calc({h2:0}).mean,0);
+ console.log(feed,r.mean,r.crossover,r.maxError);
+}

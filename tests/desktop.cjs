@@ -41,10 +41,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
-    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','epiCvd','carbonize','magFilm','ebeamFilm']){
+    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','epiCvd','carbonize','magFilm','ebeamFilm']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
+      if(name==='cvdFlow'){
+        await page.selectOption('#cvdFlow_feed','Ge2H6');
+        await page.click('#sheetRun');
+        assert(await page.locator('#cvdMap rect').count()>600);
+        assert(await page.isEnabled('#sheetCSV'));
+      }
       if(name==='mbeStructure'){
         assert.equal(await page.locator('#mbeStructure_mode option').count(),6);
         await page.selectOption('#mbeStructure_mode','well');
