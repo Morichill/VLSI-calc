@@ -177,6 +177,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#research');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#digitalLabLab');
+    assert.equal(await page.locator('#digitalLab_mode option').count(),20);
+    assert(await page.isEnabled('#sheetCSV'));
+    assert.equal(await page.locator('#sheetResult svg').count(),2);
     await page.click('#solverBenchLab');
     assert.equal(await page.locator('#solverBench_mode option').count(),20);
     assert(await page.isEnabled('#sheetCSV'));
