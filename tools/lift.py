@@ -29,7 +29,7 @@ BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE 
 ISTRT GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
-portable={'RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT'}
+portable={'DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT'}
 
 def scan(n):
     seen, todo = {}, [sym[n]]
@@ -207,12 +207,12 @@ function invoke(name,args=[]){
     yield Path("tools/extended.js").read_text(encoding="utf-8-sig")
     yield Path("tools/records.js").read_text(encoding="utf-8-sig")
     # Only the constant pools and model tables, no executable instructions.
-    for start,end in [(0x689f0,0x68a70),(0x62324,0x62384),(0x5b168,0x5b2d0),(0x6363c,0x637f0),(0x63d0c,0x63de0),(0x5d778,0x5dc00),(0x62cbc,0x62d4c),(0x5ee6c,0x5ef10),(0x5c010,0x5d638),(0x62600,0x62c0c),(0x58360,0x58380),(0x58540,0x58724),(0x5d638,0x5d7a0),(0x5eaf0,0x60068),(0x62c0c,0x62c98),(0x61b08,0x61ba0),(0x65294,0x670c4),(0x68a70,0x697d4)]:
+    for start,end in [(0x689f0,0x68a70),(0x62324,0x62384),(0x5b168,0x5b2d0),(0x6363c,0x637f0),(0x63d0c,0x63de0),(0x5d778,0x5dc00),(0x62cbc,0x62d4c),(0x5ee6c,0x5ef10),(0x5c010,0x5d638),(0x62600,0x62c0c),(0x58218,0x58380),(0x615dc,0x615e0),(0x58540,0x58724),(0x5d638,0x5d7a0),(0x5eaf0,0x60068),(0x62c0c,0x62c98),(0x61b08,0x61ba0),(0x65294,0x670c4),(0x68a70,0x697d4)]:
         import base64
         yield f"new Uint8Array(view.buffer).set(Uint8Array.from(atob('{base64.b64encode(data[start:end]).decode()}'),c=>c.charCodeAt(0)),{start})"
     for start,end in [(0x5e788,0x5e794),(0x5e92d,0x5e92e),(0x600d8,0x60110),(0x6340c,0x635d4),(0x63e6c,0x63ea0)]:
         yield f"new Uint8Array(view.buffer).set(Uint8Array.from(atob('{base64.b64encode(data[start:end]).decode()}'),c=>c.charCodeAt(0)),{start})"
-    yield 'F[0x68a70>>2]=1e26; F[0x68a78>>2]=1e-6; F[0x68a80>>2]=22; F[0x68a84>>2]=30; F[0x68a88>>2]=26; F[0x68a8c>>2]=1e-22;'
+    yield 'F[0x68a70>>2]=Math.fround(1e-4)/Math.fround(1e-30); F[0x68a78>>2]=1e-6; F[0x68a80>>2]=22; F[0x68a84>>2]=30; F[0x68a88>>2]=26; F[0x68a8c>>2]=1e-22;'
     yield Path("tools/portable.js").read_text(encoding="utf-8-sig")
     for n in names:
         if n not in portable:yield from emit(n)
