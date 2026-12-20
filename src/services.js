@@ -134,7 +134,10 @@ function refreshProgress(){
   if(!$('stepLabel')||!$('dialog').open)return;
   const d=liveStep;
   $('stepLabel').textContent=lastError||(!worker?tr(result?'done':'changed'):progress||tr('wait'));
-  if(d){$('barProgress').max=d.n;$('barProgress').value=worker?d.i+1:result?d.n:0}
+  if(d){
+    const fractional=d.detail?.percent==null?1:Math.min(1,Math.max(0,d.detail.percent/100));
+    $('barProgress').max=d.n;$('barProgress').value=worker?d.i+fractional:result?d.n:0;
+  }
   $('liveError').textContent=d?.detail?.error!=null?tr('error')+' '+fmt(d.detail.error,5)+' · '+tr('best')+' '+fmt(d.detail.best,5):'';
   $('stopRun').disabled=!worker;
   $('stopRun').onclick=()=>{$('run').click();refreshProgress()};

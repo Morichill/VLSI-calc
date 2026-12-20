@@ -2,9 +2,9 @@
 import json,sys
 from pathlib import Path
 from struct import pack
-from win386 import Machine,SP,sym
+from win386 import Machine,SP,sym,R
 
-def trace(width,height,percent):
+def trace(width,height,percent,slot=None):
     m=Machine()
     calls=[]
     def intercept(name,n,reply):
@@ -24,6 +24,14 @@ def trace(width,height,percent):
         ('SELECTOBJECT',2,lambda:next(objects)),('RECTANGLE',5,1),
         ('DELETEOBJECT',1,1),('RELEASEDC',2,1)]:
         intercept(name,count,value)
+    if slot:
+        intercept('SETDLGITEMINT',4,1)
+        m.put(0x7ddd4,slot)
+        m.put(0x7ddae+2*slot,110+slot)
+        m.w(R[0],percent & 0xffffffff)
+        m.run(sym['SetProcent_'])
+        assert m.word(0x7ddd0)==percent & 0xffffffff
+        return calls
     m.put(0x7ddd0,percent)
     m.w(SP,0xefe00)
     m.put(0xefe10,15)
@@ -37,3 +45,10 @@ text=json.dumps(cases)+'\n'
 if '--write' in sys.argv:path.write_bytes(text.encode())
 else:assert path.read_text()==text
 print('Win386 WM_PAINT',len(cases),'cases',cases[3])
+
+cases=[[slot,p,trace(137,13,p,slot)] for slot in range(1,5) for p in (-1,0,1,33,50,99,100,101,65537)]
+path=Path('tests/percent.json')
+text=json.dumps(cases)+'\n'
+if '--write' in sys.argv:path.write_bytes(text.encode())
+else:assert path.read_text()==text
+print('SetProcent_',len(cases),'cases',cases[0])

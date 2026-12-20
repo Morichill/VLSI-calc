@@ -291,10 +291,18 @@ io.endAbortDialog=function(slot,host=()=>{}){
 };
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
 // WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
-io.paintAbort=function(dialog,host){
+io.setPercent=function(value,host=io.dialogHost){
+  I[0x7ddd0>>2]=value;
+  io.onPercent?.(value);
+  if(!host)return;
+  const dialog=()=>view.getUint16(0x7ddae+2*I[0x7ddd4>>2],true);
+  host('SETDLGITEMINT',dialog(),500,value&65535,0);
+  io.paintAbort(dialog(),host,value);
+};
+io.paintAbort=function(dialog,host,explicit){
   const item=host('GETDLGITEM',dialog&65535,506)&65535;
   host('INVALIDATERECT',item,0,1);
-  const percent=I[0x7ddd0>>2];
+  const percent=explicit??I[0x7ddd0>>2];
   host('UPDATEWINDOW',item);
   const dc=host('GETDC',item)&65535;
   const [x,y,right,bottom]=host('GETCLIENTRECT',item);

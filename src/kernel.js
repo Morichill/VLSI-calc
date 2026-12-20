@@ -624,10 +624,18 @@ io.endAbortDialog=function(slot,host=()=>{}){
 };
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
 // WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
-io.paintAbort=function(dialog,host){
+io.setPercent=function(value,host=io.dialogHost){
+  I[0x7ddd0>>2]=value;
+  io.onPercent?.(value);
+  if(!host)return;
+  const dialog=()=>view.getUint16(0x7ddae+2*I[0x7ddd4>>2],true);
+  host('SETDLGITEMINT',dialog(),500,value&65535,0);
+  io.paintAbort(dialog(),host,value);
+};
+io.paintAbort=function(dialog,host,explicit){
   const item=host('GETDLGITEM',dialog&65535,506)&65535;
   host('INVALIDATERECT',item,0,1);
-  const percent=I[0x7ddd0>>2];
+  const percent=explicit??I[0x7ddd0>>2];
   host('UPDATEWINDOW',item);
   const dc=host('GETDC',item)&65535;
   const [x,y,right,bottom]=host('GETCLIENTRECT',item);
@@ -1663,6 +1671,7 @@ exit6: {
   eax=eax&255;
   z=eax=(eax+(1))|0;
   I[(0x7af94)>>2]=eax|0;
+  if(io.dialogHost)io.startDialog(eax,io.dialogHost);
 }
   s[t-1]=F[(0x7aff0)>>2]; t--;
   s[t]=s[t]-F[(0x69a78)>>2];
@@ -2147,6 +2156,7 @@ exit43: {
   if(io.cover)io.cover[323624]|=(z>0?1:2); if(z>0){break exit42};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -2499,6 +2509,7 @@ exit56: {
   if(io.cover)io.cover[325144]|=(z>0?1:2); if(z>0){break exit55};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -4124,6 +4135,7 @@ exit159: {
   if(io.cover)io.cover[332012]|=(z>0?1:2); if(z>0){break exit158};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -4424,6 +4436,7 @@ exit182: {
   if(io.cover)io.cover[333131]|=(z>0?1:2); if(z>0){break exit181};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -4553,6 +4566,7 @@ exit188: {
   t++;
   eax=localI[81]|0;
   edx=I[(0x63a34)>>2]|0;
+  io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=io.cancelTest(eax);
@@ -4699,6 +4713,7 @@ exit195: {
   t++;
   eax=localI[82]|0;
   edx=I[(0x63a34)>>2]|0;
+  io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
 }
   if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);
@@ -4947,6 +4962,7 @@ exit228: {
   if(io.cover)io.cover[335617]|=(z>0?1:2); if(z>0){break exit227};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -5078,6 +5094,7 @@ exit234: {
   t++;
   eax=I[(esp + 0x104)>>2]|0;
   edx=I[(0x63a34)>>2]|0;
+  io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=io.cancelTest(eax);
@@ -5189,6 +5206,7 @@ exit248: {
   if(io.cover)io.cover[336782]|=(z>0?1:2); if(z>0){break exit247};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   z=I[(0x75410)>>2]-(1|0);
 exit249: {
@@ -5570,6 +5588,7 @@ exit4: {
   if(io.cover)io.cover[347204]|=(z>0?1:2); if(z>0){break exit3};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.startDialog(eax,io.dialogHost);
 }
   eax=I[(0x749a4)>>2]|0;
   ecx=I[(0x749a0)>>2]|0;
@@ -6006,6 +6025,7 @@ exit41: {
   if(io.cover)io.cover[348762]|=(z>0?1:2); if(z>0){break exit40};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   z=esp=(esp+(0x8c))|0;
   ebp=I[esp>>2]; esp+=4;

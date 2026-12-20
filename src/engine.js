@@ -712,7 +712,15 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       case 'PDMODEL':defects();continue;
       case 'XMODEL':oxidationModel();continue;
       case 'IMPLANT':implant();break;
-      case 'OXIDIZE':case 'EPITAXY':thermal(step.cmd==='EPITAXY');break;
+      case 'OXIDIZE':case 'EPITAXY':{
+        let last=-1;
+        io.onPercent=percent=>{
+          if(percent!==last)progress(index,steps.length,step.cmd,{percent});
+          last=percent;
+        };
+        try{thermal(step.cmd==='EPITAXY')}finally{io.onPercent=null}
+        break;
+      }
       case 'DEPOSIT':
         check('OXTHI NOELEM ELEM1 CONC1 ELEM2 CONC2 ELEM3 CONC3 ELEM4 CONC4 ELEM5 CONC5 ELEM6 CONC6');
         sources(false);fp(arg+4,num('OXTHI','um',mesh().ox,1e5));call('DEPOS');break;

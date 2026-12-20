@@ -270,7 +270,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     if(running!==worker)return;
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
-      liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
+      liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd)+(data.detail?.percent!=null?' · '+data.detail.percent+'%':'');statusText();refreshProgress();return}
     if(!data.error&&!record&&!watch&&payload.length<=65536&&Object.keys(files).length===0)restSolver();
     else cancel();
     lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();

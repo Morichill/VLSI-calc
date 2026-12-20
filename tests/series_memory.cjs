@@ -117,3 +117,37 @@ for(const [slot,mask,created,calls,active,proc,handles] of require('./start_dial
  assert.deepEqual([0,1,2,3].map(i=>m.getUint16(0x7ddb0+2*i,true)),handles);
 }
 console.log('Win386 StartDialog matched 128 creation and failure traces');
+
+for(const [slot,value,expected] of require('./percent.json')){
+ const k=require('../src/kernel')(),events=[],m=new DataView(k.I.buffer);
+ m.setUint16(0x7ddae+2*slot,110+slot,true);
+ k.I[0x7ddd4>>2]=slot;
+ k.io.setPercent(value,(op,...args)=>{
+  events.push([op,...args]);
+  if(op==='SELECTOBJECT')return args[1]===22?23:22;
+  return {GETDLGITEM:20,GETDC:21,GETCLIENTRECT:[0,0,137,13],GETSTOCKOBJECT:22}[op]??1;
+ });
+ assert.deepEqual(events,expected);
+ assert.equal(k.I[0x7ddd0>>2],value);
+}
+console.log('Win386 SetProcent matched 36 numeric displays and paint sequences');
+
+{
+const updates=[];
+const simulate=require('../src/engine'),events=[];
+const recipe='GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=10 TSINFO=TRUE\nPLOT';
+const out=simulate(recipe,{},(i,n,cmd,d)=>{if(d)updates.push(d.percent)},()=>{
+ const k=require('../src/kernel')();
+ k.io.dialogHost=(op,...args)=>{
+  events.push([op,...args]);
+  return {MAKE:100,CREATE:23,GETDLGITEM:20,GETDC:21,GETCLIENTRECT:[0,0,137,13],GETSTOCKOBJECT:22}[op]??1;
+ };
+ return k;
+});
+assert.equal(events.find(a=>a[0]==='CREATE')[2],'TIMESTEP1');
+assert(events.some(a=>a[0]==='DESTROYWINDOW'));
+assert.equal(updates[0],0);
+assert.equal(updates.at(-1),100);
+assert(updates.length>2&&updates.every((x,i)=>!i||x>updates[i-1]));
+assert.equal(out.plots[0].ox,simulate(recipe.replace(' TSINFO=TRUE',''),{},()=>{},require('../src/kernel')).plots[0].ox);
+}
