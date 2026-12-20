@@ -131,6 +131,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#devicePhysics');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#electroMapLab');
+    assert.equal(await page.locator('#electroMap_pair option').count(),20);
+    assert(await page.isVisible('#emMap'));
     await page.click('#junctionSGLab');
     await page.selectOption('#junctionSG_method','N');
     await page.click('#sheetRun');
