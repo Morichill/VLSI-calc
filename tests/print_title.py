@@ -10,6 +10,9 @@ out=Path('.analysis/print-title-'+(sys.argv[1] if len(sys.argv)>1 else 'chrome')
 out.mkdir(parents=True,exist_ok=True)
 cases=json.loads(Path('tests/print_title.json').read_text(encoding='utf8'))
 cases+=json.loads(Path('tests/print_matrix.json').read_text(encoding='utf8'))
+fields=json.loads(Path('tests/print_fields.json').read_text(encoding='utf8'))
+cases+=fields['jobs']
+assert [s[-1] for s in fields['abort']['states']]==[1,1,0,1]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else 'chrome')
     p=browser.new_page(viewport={'width':1440,'height':1024},offline=True,device_scale_factor=2)
@@ -25,6 +28,10 @@ with sync_playwright() as pw:
         p.click('#winProof')
         matrix='wrap' in case
         key=str(dpi)+('-wrap' if case.get('wrap') else '-cut' if matrix else '')
+        if 'fields' in case:
+            key+='-fields'
+            p.fill('#winSpecimen',case['fields'][0])
+            p.fill('#winOperator',case['fields'][1])
         if matrix:
             p.check('#winSample')
             p.check('#winTractor')
@@ -35,6 +42,12 @@ with sync_playwright() as pw:
         def download(selector):
             with p.expect_download() as d:p.click(selector)
             return d.value.path().read_bytes()
+        if 'fields' in case:
+            p.click('#winAbort')
+            assert p.is_disabled('#winPrint') and p.is_disabled('#winJob') and p.is_disabled('#winBuffer')
+            assert p.locator('.winPhysical').count()==0 and not p.evaluate('!!window.queued')
+            p.click('#winAbort')
+            assert not p.is_disabled('#winPrint')
         job=json.loads(download('#winJob'))
         assert job['calibration'] and job['pages']==case['pages'],job
         assert job['layout']['stepDots']==case['stepDots']
@@ -42,6 +55,8 @@ with sync_playwright() as pw:
         if matrix:
             assert raw[-81:].rstrip(b'\0').decode('cp1251')=='SiC  0.125 µm'
             assert job['clipped']==int(not case['wrap'])
+        elif 'fields' in case:
+            assert len(raw)==405 and raw[:13]==b'Sample: Si-17' and raw[81:94]==b'Operator: BSU'
         else:assert len(raw)==243 and raw[:80].rstrip(b'\0').decode('cp1251')==case['title']
         p.set_input_files('#winDiff',{'name':'difference.png','mimeType':'image/png','buffer':p.locator('#winTest').screenshot()})
         p.wait_for_function("document.getElementById('winMap').naturalWidth>0")
@@ -64,13 +79,14 @@ with sync_playwright() as pw:
             assert '0.001' in text and '1.000E+15' in text and 'µm' in text,text
             assert ('81 END' in text)==case['wrap'],text
         else:assert case['title'] in text,text
+        if 'fields' in case:assert all(label in text for label in case['fields'])
         width=241.3 if matrix else 210
         right=int(width*192/25.4)-8
         assert abs(float(doc.pages[0].mediabox.width)*25.4/72-width)<.5
         subprocess.run(['pdftoppm','-singlefile','-r','192','-png',str(pdf),str(out/f'{key}-pdf')],check=True)
         def mask(im):
             # Compare the printed area only, excluding the page outline.
-            ink=im.convert('L').crop((0,0,right,400)).point(lambda x:255 if x<160 else 0)
+            ink=im.convert('L').crop((0,0,right,440)).point(lambda x:255 if x<160 else 0)
             ink.paste(0,(0,0,right,80))
             return ink
         screen=mask(Image.open(BytesIO(shot)))

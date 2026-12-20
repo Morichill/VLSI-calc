@@ -56931,6 +56931,8 @@ function winProof(file){
   const controls=document.createElement('div');
   controls.className='actions';
   controls.innerHTML='<label>'+labText('Заголовок|Title|标题')+' <input id="winTitle" maxlength="80"></label>'+
+    '<label>'+labText('Образец|Sample|样品')+' <input id="winSpecimen" maxlength="80" placeholder="Si-17"></label>'+
+    '<label>'+labText('Оператор|Operator|操作员')+' <input id="winOperator" maxlength="80"></label>'+
     '<label>DPI <select id="winDpi"><option>96</option><option selected>300</option><option>600</option></select></label>'+
     '<label>'+labText('Масштаб|Zoom|缩放')+' <select id="winZoom"><option>75</option><option selected>100</option><option>200</option><option>400</option></select>%</label>'+
     '<button id="winTest">'+labText('Контрольный лист|Test sheet|测试页')+'</button>'+
@@ -56943,6 +56945,7 @@ function winProof(file){
   queueControls.className='actions';
   queueControls.innerHTML='<label>'+labText('Нумерованные копии|Numbered copies|编号副本')+' <input type="number" id="winCopies" min="1" max="99" required value="1"></label>'+
     '<label><input type="checkbox" id="winActual">'+labText('Фактическое число страниц|Actual page total|实际总页数')+'</label>'+
+    '<button id="winAbort">'+labText('Отменить задание|Cancel job|取消任务')+'</button>'+
     '<span id="winOrder" role="status"></span>';
   const diff=document.createElement('details');
   diff.innerHTML='<summary>'+labText('Сравнение с PDF · карта расхождений|PDF comparison · difference image|PDF 对比 · 差异图')+'</summary>'+
@@ -56957,14 +56960,14 @@ function winProof(file){
     reader.onload=()=>{image.src=reader.result;image.hidden=false;zoom()};
     reader.readAsDataURL(file);
   };
-  let job,queue,sheets,layout,calibration=false,markup='',previousTitle='';
+  let cancelled=false,job,queue,sheets,layout,calibration=false,markup='',previousTitle='';
   function range(){
     $('winPreview').replaceChildren();sheets=[];
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
     const copies=$('winCopies').valueAsNumber;
-    const valid=$('winCopies').checkValidity()&&job&&$('winFirst').checkValidity()&&$('winLast').checkValidity()&&first<=last;
+    const valid=!cancelled&&$('winCopies').checkValidity()&&job&&$('winFirst').checkValidity()&&$('winLast').checkValidity()&&first<=last;
     $('winJob').disabled=$('winPrint').disabled=$('winSave').disabled=!valid;
-    $('winOrder').textContent='';
+    $('winOrder').textContent=cancelled?labText('Задание отменено|Job cancelled|任务已取消'):'';
     if(!valid)return;
     queue=winQueue(job,first,last,copies,$('winActual').checked);
     $('winOrder').textContent=labText('Листов|Sheets|张')+' '+queue.length+' · '+labText('Строк на последнем|Rows on last|末页行数')+' '+queue.at(-1).rows;
@@ -56983,13 +56986,15 @@ function winProof(file){
   function update(){
     const title=$('winTitle').value;
     s=$('winTractor').checked?{...printSettings,size:'Tractor',margin:12.7,dir:'portrait'}:printSettings;
-    const text=$('winQueueTest').checked?winQueueSample():$('winSample').checked?winMatrixSample():calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
+    const body=$('winQueueTest').checked?winQueueSample():$('winSample').checked?winMatrixSample():calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
+    const fields=[$('winSpecimen').value,$('winOperator').value].filter(v=>v.trim());
+    const text=fields.map(v=>v+'\r\n').join('')+body;
     layout=winLayout(s,$('winRows').valueAsNumber,Number($('winDpi').value));
     job=$('winRows').checkValidity()?winPages(text,layout.stepDots*layout.rows,layout.stepDots,0,$('winWrap').checked):null;
     const n=job?.pages.length||0;
     $('winFirst').max=$('winLast').max=n;
     $('winFirst').value=1;$('winLast').value=n;
-    $('winBuffer').disabled=!n||/[^\x01-\x7fА-Яа-яЁёµμ]/.test(text);
+    $('winBuffer').disabled=cancelled||!n||/[^\x01-\x7fА-Яа-яЁёµμ]/.test(text);
     $('winBuffer').title=$('winBuffer').disabled?labText('Буфер поддерживает русский алфавит и ASCII|Buffer supports Russian and ASCII|缓冲区支持俄文和 ASCII'):'Windows-1251 · μ → µ';
     $('winCount').textContent=job?tr('legacyCount')+' '+n+' · '+tr('legacyCut')+' '+job.clipped+
       (n!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:''):'';
@@ -56997,6 +57002,16 @@ function winProof(file){
     range();
   }
   $('winZoom').onchange=zoom;
+  $('winAbort').onclick=()=>{
+    cancelled=!cancelled;
+    $('winAbort').textContent=cancelled?labText('Создать заново|Rebuild job|重新创建任务'):labText('Отменить задание|Cancel job|取消任务');
+    if(cancelled){
+      queue=[];markup='';
+      $('winBuffer').disabled=true;
+      range();
+    }else update();
+  };
+  $('winSpecimen').oninput=$('winOperator').oninput=update;
   $('winCopies').oninput=$('winActual').onchange=range;
   let previousRows;
   $('winSample').onchange=$('winQueueTest').onchange=e=>{
@@ -57028,7 +57043,7 @@ function winProof(file){
   $('winRows').oninput=update;$('winFirst').oninput=$('winLast').oninput=range;update();
   $('winBuffer').onclick=()=>download(file.name+'.win386.bin',winBuffer(job),'application/octet-stream');
   $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
-  $('winPrint').onclick=()=>printSheet(markup,true,s);
+  $('winPrint').onclick=()=>{if(!cancelled&&markup)printSheet(markup,true,s)};
 }
 function printSheet(html,legacy=false,s=printSettings){
   const size=s.size==='Tractor'?'241.3mm 279.4mm':s.size+' '+s.dir;

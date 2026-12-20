@@ -106,3 +106,39 @@ data=json.dumps(queue,ensure_ascii=False,indent=1)+'\n'
 if '--write' in sys.argv:path.write_bytes(data.encode())
 else:assert path.read_text(encoding='utf8')==data
 print('PrintPrint page boundaries',len(queue))
+
+def abort_trace():
+    m=Machine()
+    calls=[]
+    def capture(name,n):
+        def invoke():
+            calls.append([name,*[m.word(m.r(SP)+4*i) for i in range(n,0,-1)]])
+            m.ret(1,n)
+        m.hook(name,invoke)
+    capture('ENABLEWINDOW',2)
+    capture('DESTROYWINDOW',1)
+    m.put(0x7de10,42+(17<<16))
+    states=[]
+    for message,command in [(0x110,0),(0x111,1),(0x111,2),(0x110,0)]:
+        m.w(SP,0xeff00)
+        m.m.mem_write(0xeff0c,pack('<III',command,message,42))
+        m.run(sym['PRINTERABORTDLGPROC'],0x10b19)
+        handled=m.r(R[0])
+        m.w(R[0],0)
+        m.run(0x10b71,0x10b80)
+        states.append([message,command,handled,m.word(0x7de14)&65535,m.r(R[0])])
+    return dict(states=states,calls=calls)
+
+from struct import pack
+from win386 import sym
+fields=['Sample: Si-17','Operator: BSU','БГУ. Кремний. Ёмкость затвора','B  1.000E+15 cm^-3','1234567890'*8]
+records=[]
+for dpi in (96,300,600):
+    step=int((297-24-1)*dpi/25.4/50)
+    records.append(dict(dpi=dpi,rows=50,stepDots=step,title=fields[2],fields=fields[:2],
+                        pages=original(fields,50*step,step,0)))
+path=Path('tests/print_fields.json')
+data=json.dumps(dict(jobs=records,abort=abort_trace()),ensure_ascii=False,indent=1)+'\n'
+if '--write' in sys.argv:path.write_bytes(data.encode())
+else:assert path.read_text(encoding='utf8')==data
+print('Dialog abort states',abort_trace())
