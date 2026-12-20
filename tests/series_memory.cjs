@@ -85,3 +85,19 @@ for(const [width,height,percent,expected] of require('./abort_paint.json')){
  assert.deepEqual(calls,expected);
 }
 console.log('Win386 progress repaint matched 16 original call sequences');
+
+for(const [slot,mask,calls,flags] of require('./end_abort.json')){
+ const k=require('../src/kernel')(),m=new DataView(k.I.buffer),events=[];
+ m.setUint16(0x7d836,91,true);
+ for(let i=0;i<4;i++){
+  m.setUint32(0x7dda0+4*i,1000+i,true);
+  m.setUint16(0x7ddb0+2*i,mask&(1<<i)?51+i:0,true);
+  m.setUint16(0x7ddc8+2*i,1,true);
+ }
+ const record=(...args)=>events.push(args);
+ k.io.endAbortDialog(slot,record);
+ k.io.endAbortDialog(slot,record);
+ assert.deepEqual(events,calls);
+ assert.deepEqual([0x7ddb0,0x7ddc8].map(base=>[0,1,2,3].map(i=>m.getUint16(base+2*i,true))),flags);
+}
+console.log('Win386 EndAbortDialog matched all slots and handle masks');

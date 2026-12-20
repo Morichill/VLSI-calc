@@ -260,6 +260,21 @@ io.studyDialog=function(mode,message,command=0){
   if(message===0x111&&command===2)view.setUint16(flag,1,true);
   return 0;
 };
+// EndAbortDialog_ clears one slot and re-enables the parent after the last dialog.
+io.endAbortDialog=function(slot,host=()=>{}){
+  if(!Number.isInteger(slot)||slot<1||slot>4)throw RangeError('abort slot');
+  const pos=0x7ddae+2*slot,handle=view.getUint16(pos,true);
+  if(!handle)return;
+  const enable=value=>host('ENABLEWINDOW',view.getUint16(0x7d836,true),value);
+  enable(1);
+  host('DESTROYWINDOW',handle);
+  enable(0);
+  view.setUint16(pos,0,true);
+  view.setUint16(0x7ddc6+2*slot,0,true);
+  host('FREE',view.getUint32(0x7dd9c+4*slot,true));
+  for(let i=0;i<4;i++)if(view.getUint16(0x7ddb0+2*i,true))return;
+  enable(1);
+};
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
 // WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
 io.paintAbort=function(dialog,host){
