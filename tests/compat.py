@@ -33,6 +33,7 @@ with sync_playwright() as pw:
         p.click('#checkKernel')
         p.wait_for_function("!document.querySelector('#checkKernel').disabled")
         report=p.inner_text('#kernelResult')
+        assert all(check in report for check in ['OXID1 × 25','OXID2 × 9','OXITRI × 9','EPI × 6']),report
         assert 'CUMIN × 245' in report and ' = 0' in report and '22-MAI-96' in report,report
     p.check('#strictICE')
     p.click('#close')

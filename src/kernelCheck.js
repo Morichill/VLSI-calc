@@ -26,10 +26,23 @@ function checkPortableKernel(fixtures){
   F[base]=x;
   compare('CUMIN',x,[y],[invoke('CUMIN',[args[0]])]);
  }
+ for(const [proc,rows] of Object.entries(fixtures.thermal)){
+  counts[proc]=0;
+  const {cases,setup}=thermalCases(proc,iceKernel,processFlow);
+  for(const c of Array.isArray(cases)?cases:Object.keys(cases)){
+   const name=typeof c==='string'?c:proc==='OXITRI'?c.join('-'):c[0];
+   const {b,run,steps=[]}=setup(c);
+   run();
+   const [words,times]=rows[name],memory=new Uint32Array(b.buffer);
+   const expected=Object.values(words).concat(times.length,times.flat());
+   const actual=Object.keys(words).map(a=>memory[Number(a)/4]).concat(steps.length,steps.flat());
+   compare(proc,name,expected,actual);
+  }
+ }
  return {header,counts,errors};
 }
 function kernelPanel(){
- return '<details id="kernelPanel"><summary>DOINIT · IMPPAR · AMOIMP · CUMIN</summary><p>'+
+ return '<details id="kernelPanel"><summary>DOINIT · IMPPAR · AMOIMP · CUMIN · OXID1 · OXID2 · OXITRI · EPI</summary><p>'+
  labText('Сравните результаты этого компьютера с образцами Win386. Для CUMIN при неопределённом выходе использован нулевой стек.|Compare this device with Win386 samples. Undefined CUMIN outputs use a zeroed stack.|与 Win386 样本比较。CUMIN 未定义的结果使用清零的堆栈。')+
  '</p><button id="checkKernel">'+labText('Проверить ядро|Check kernel|检查内核')+'</button><pre id="kernelResult" role="status"></pre></details>';
 }

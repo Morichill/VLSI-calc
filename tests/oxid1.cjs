@@ -2,40 +2,11 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto');
 const kernel=require(process.argv[2]==='bench'?process.argv[3]:'../src/kernel');
 const simulate=require('../src/engine');
-const cases=[
-  ['inert',''],['dry','TIME=0.00001'],['hot','TEMP=1400 PRES=99'],
-  ['wet','TIME=20 PRES=2'],['chlorine','HCL=3'],['sources','ELEM1=B CONC1=1e15 ELEM2=P CONC2=1e17'],
-  ['limit','',false,'P CONC=1e17'],['above','',false,'P CONC=1.01e17'],
-  ['linear','',true],['plane111','PRES=0.5',true],['thickness','OXTHI=0.5',true],
-  ['cap','OXTHI=2.9',true],['low','TEMP=500',true],['powerTarget','OXTHI=0.1'],
-  ['inverse','',true],['inversePower',''],['inverseCold','TEMP=800'],
-  ['inverseHCl','HCL=2'],['invalid','',true],['invalidPower',''],['sensitivity','',true],
-  ['disabledLow','',true],['disabledHigh','',true],['implant',''],['general','']
-];
-function setup([name,params,deal,substr='B CONC=1e15']){
-  const mode=name==='inert'?'Inert ambient':name==='wet'?'Wet oxidation':'Dry oxidation';
-  const recipe=['GRID DXSI=.01 XMAX=3','SUBSTR ORNT='+(name==='plane111'?111:100)+' ELEM='+substr,
-    deal?'XMODEL MODE="Dry oxidation" MODEL="Deal-Grove oxidation model"':'',
-    'OXIDIZE MODE="'+mode+'" '+(params.includes('TEMP')?'':'TEMP=1000 ')+
-      (/TIME|OXTHI/.test(params)?'':'TIME=10 ')+params].join('\n');
-  const k=kernel(),{I,F}=k,stop={};
-  k.io.now=new Date(1996,4,22,14,2,1);
-  try{
-    simulate(recipe,{},()=>{},()=>({...k,invoke(proc,args){
-      if(proc==='OXIDI')throw stop;
-      return k.invoke(proc,args);
-    }}));
-    assert.fail(name);
-  }catch(e){if(e!==stop)throw e}
-  if(/^(inverse|invalid|sensitivity)/.test(name)){
-    I[0x69838/4]=3; F[0x69a7c/4]=name.startsWith('invalid')?.005:.05;
-    F[0x74978/4]=.01;
-    if(name==='sensitivity')I[0x75410/4]=1;
-  }
-  if(name==='implant')I[0x698f4/4]=4;
-  if(name==='general')I[0x698f4/4]=3;
-  if(name.startsWith('disabled'))F[0x6db54/4+44+(name==='disabledLow'?0:4)]=0;
-  return {b:Buffer.from(I.buffer,0x67000,0x31000),run:()=>k.invoke('OXID1',[0x90000])};
+const {cases,setup:prepare}=require('../src/thermalCases')('OXID1',kernel,simulate,process.argv[2]);
+function setup(c){
+  const row=prepare(c);
+  row.b=Buffer.from(row.b.buffer,row.b.byteOffset,row.b.byteLength);
+  return row;
 }
 if(process.argv[2]==='bench'){
   const {b,run}=setup(cases[8]),initial=Buffer.from(b);
