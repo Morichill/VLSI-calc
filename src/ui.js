@@ -64,6 +64,13 @@ function dialog(label,html){
   $('dialogTitle').textContent=label;$('content').innerHTML=html;$('dialog').showModal();
 }
 $('close').onclick=()=>$('dialog').close();
+// Closing a modal does not detach its children. Release large, transient
+// views without touching a replacement dialog opened in the same event.
+$('dialog').addEventListener('close',()=>{
+  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab')){
+    $('content').replaceChildren();
+  }
+});
 function staticLabels(){
   document.documentElement.lang=['ru','en','zh-Hans'][lang];
   for(const el of document.querySelectorAll('[data-t],[data-i]')){

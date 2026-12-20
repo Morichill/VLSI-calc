@@ -45,12 +45,16 @@ function readWafer(raw){
 $('waferDesign').onclick=()=>{
   const defaults=docs[active].wafer||waferDefaults;
   const fields=Object.keys(waferDefaults).map(k=>'<label>'+tr(k)+'<input id="wafer_'+k+'" type="'+(typeof waferDefaults[k]==='number'?'number" step="any':'text')+'" value="'+esc(defaults[k])+'"></label>').join('');
-  dialog(tr('waferDesign'),'<div id="waferLab" class="scienceLab"><div class="measureTools">'+fields+'</div><div id="waferError" role="alert"></div><div class="waferGrid"><div id="waferSketch"></div><div><h3>'+tr('waferAxes')+'</h3><div id="waferMatrix"></div><p>'+tr('chipSelect')+'</p><div id="chipInfo"></div><div class="actions"><button id="applyWafer" class="primary">'+tr('apply')+'</button><button id="waferFile">JSON ↓</button><button id="geometry2">'+tr('geometry2')+'</button></div></div></div><small>'+tr('waferNote')+'</small></div>');
+  dialog(tr('waferDesign'),'<div id="waferLab" class="scienceLab"><div class="measureTools">'+fields+'</div><div id="waferError" role="alert"></div><div class="waferGrid"><div><div id="waferSketch"></div></div><div><h3>'+tr('waferAxes')+'</h3><div id="waferMatrix"></div><p>'+tr('chipSelect')+'</p><div id="chipInfo"></div><div class="actions"><button id="applyWafer" class="primary">'+tr('apply')+'</button><button id="waferFile">JSON ↓</button><button id="geometry2">'+tr('geometry2')+'</button></div></div></div><small>'+tr('waferNote')+'</small></div>');
+  const resetView=svgView($('waferSketch'));
+  let highlighted;
   let spec,geometry,chosen=defaults.die||'0,0';
   function selectDie(id){
     const die=geometry.dies.find(v=>v.id===id)||geometry.dies.find(v=>v.id==='0,0')||geometry.dies[0];
     chosen=die.id;spec.die=chosen;
-    for(const rect of $('waferSketch').querySelectorAll('[data-die]'))rect.setAttribute('fill',rect.dataset.die===chosen?'#ea892c':'#459abe');
+    highlighted?.removeAttribute('fill');
+    highlighted=$('waferSketch').querySelector('[data-die="'+chosen+'"]');
+    highlighted?.setAttribute('fill','#ea892c');
     $('chipInfo').innerHTML='<b>№ '+chosen+' · '+geometry.dies.length+'</b><p>X '+fmt(die.x,5)+' mm · Y '+fmt(die.y,5)+' mm</p><p>[100] / [010] / [001]<br>'+die.xyz.map(v=>fmt(v,6)).join(' / ')+' mm</p>';
   }
   function render(){
@@ -58,7 +62,7 @@ $('waferDesign').onclick=()=>{
       spec=Object.fromEntries(Object.keys(waferDefaults).map(k=>[k,typeof waferDefaults[k]==='number'?$('wafer_'+k).valueAsNumber:$('wafer_'+k).value]));
       geometry=waferGeometry(spec);
     }catch{
-      $('waferSketch').replaceChildren();$('chipInfo').replaceChildren();$('waferMatrix').replaceChildren();
+      $('waferSketch').replaceChildren();highlighted=null;resetView();$('chipInfo').replaceChildren();$('waferMatrix').replaceChildren();
       $('waferError').textContent=tr('waferInvalid');$('waferFile').disabled=$('applyWafer').disabled=true;return;
     }
     $('waferError').textContent='';$('waferFile').disabled=$('applyWafer').disabled=false;
@@ -68,9 +72,9 @@ $('waferDesign').onclick=()=>{
       if(!w)return '<circle r="'+radius+'" fill="'+fill+'"/>';
       return '<path d="M'+(-w)+' '+y+'A'+radius+' '+radius+' 0 1 1 '+w+' '+y+'Z" fill="'+fill+'"/>';
     }
-    $('waferSketch').innerHTML='<svg viewBox="-1.15 -1.15 2.3 2.3" width="100%"><g transform="scale('+1/r+')">'+edge(r,'#2c475f')+edge(r-spec.bevel,'#f2cfa5')+edge(usable,'#d5edf7')+dies.map(d=>'<rect data-die="'+d.id+'" x="'+(d.x-spec.chipW/2)+'" y="'+(-d.y-spec.chipH/2)+'" width="'+spec.chipW+'" height="'+spec.chipH+'" stroke="#f5fbff" stroke-width="'+(.005*r)+'"/>').join('')+'</g><path d="M-1.03 0H1.03 M0 1.03V-1.03" stroke="#193453" stroke-width=".006" pointer-events="none"/><text x="1.05" y=".03" font-size=".08">X</text><text x="-.025" y="-1.04" font-size=".08">Y</text></svg>';
+    $('waferSketch').innerHTML='<svg viewBox="-1.15 -1.15 2.3 2.3" width="100%"><g fill="#459abe" transform="scale('+1/r+')">'+edge(r,'#2c475f')+edge(r-spec.bevel,'#f2cfa5')+edge(usable,'#d5edf7')+dies.map(d=>'<rect data-die="'+d.id+'" x="'+(d.x-spec.chipW/2)+'" y="'+(-d.y-spec.chipH/2)+'" width="'+spec.chipW+'" height="'+spec.chipH+'" stroke="#f5fbff" stroke-width="'+(.005*r)+'"/>').join('')+'</g><path d="M-1.03 0H1.03 M0 1.03V-1.03" stroke="#193453" stroke-width=".006" pointer-events="none"/><text x="1.05" y=".03" font-size=".08">X</text><text x="-.025" y="-1.04" font-size=".08">Y</text></svg>';
     $('waferMatrix').innerHTML='<table><tbody>'+axes.map((a,i)=>'<tr><th>'+'XYZ'[i]+'</th>'+a.map(v=>'<td>'+v.toFixed(6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-    selectDie(chosen);
+    resetView();selectDie(chosen);
   }
   $('geometry2').onclick=contourEditor;
   $('waferSketch').onclick=e=>{if(e.target.dataset.die)selectDie(e.target.dataset.die)};

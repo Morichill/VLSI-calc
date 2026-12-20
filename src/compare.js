@@ -12,7 +12,7 @@ Object.assign(strings,{
   comparedTo:'Вычитать|Subtract|减去',
   compareHelp:'Полная концентрация от внешней поверхности. T — начало последней термооперации. Лента и разность строятся в общей части сеток. Сохранённые серии остаются в памяти этой страницы.|Total concentration from the outer surface. T is the last thermal step’s initial temperature. Band and differences use overlapping grids. Kept runs last until the page closes.|从外表面算起的总浓度。T 为最后一步热处理的起始温度。范围带与差值使用网格重合区。保留的系列仅在本页有效。'
 });
-const heldRuns=[];
+const heldRuns=[],heldLimit=64;
 function comparedCurves(){
   return selected().flatMap(r=>series([r],'total').map((s,i)=>({
     ...s,symbol:r.curves[i].symbol,no:r.no,temperature:r.temperature,ox:r.ox,
@@ -23,11 +23,13 @@ function materialProfile(s,region,normal){
   const start=region==='Si'?s.no:0,end=region==='Si'?s.x.length:s.no;
   const x=s.x.slice(start,end),y=s.y.slice(start,end);
   if(x.length<2)return null;
-  const area=x.slice(1).reduce((sum,v,i)=>sum+(v-x[i])*(y[i]+y[i+1])/2,0);
+  let area=0;
+  if(normal)for(let i=1;i<x.length;i++)area+=(x[i]-x[i-1])*(y[i-1]+y[i])/2;
   if(normal&&area<=0)return null;
   const scale=normal?1/area:1;
   const refs=s.refs.flatMap(r=>r.x.flatMap((v,i)=>(region==='Si'?v>=s.ox:v<s.ox)?[[v,r.y[i]*scale]]:[]));
-  return {...s,x,y:y.map(v=>v*scale),refs};
+  if(normal)for(let i=0;i<y.length;i++)y[i]*=scale;
+  return {...s,x,y,refs};
 }
 $('seriesLab').onclick=()=>{
   const activeRows=comparedCurves();
@@ -40,7 +42,9 @@ $('seriesLab').onclick=()=>{
     const options=[...new Set(combined().map(s=>s.symbol))];
     $('labSymbol').innerHTML=options.map(k=>opt(k,k)).join('');
     if(options.includes(key))$('labSymbol').value=key;
-    $('kept').textContent=String(heldRuns.length);
+    $('kept').textContent=heldRuns.length+' / '+heldLimit;
+    $('holdRun').disabled=heldRuns.length+activeRows.length>heldLimit;
+    $('holdRun').title=$('holdRun').disabled?labText('Очистите сохранённые серии|Clear kept runs|清除已保存的曲线'):'';
     render();
   }
   function render(){
@@ -86,10 +90,31 @@ $('seriesLab').onclick=()=>{
       if($('miniProfiles').checked)minis+=make(axis+title(78,14,s.name+' · '+unit)+line,230,'miniProfile');
     }
     if($('connectRefs').checked)for(const points of links.values())if(points.length>1)svg+=path(points,'#8d97aa','linkRefs');
-    const diff=rows.filter(s=>s!==base).map(s=>({color:s.color,points:base.x.flatMap((x,i)=>x<s.x[0]||x>s.x.at(-1)?[]:[[x,meterValue(s,x,false)-base.y[i]]])}));
-    const span=Math.max(1e-30,...diff.map(s=>Math.max(...s.points.map(p=>Math.abs(p[1])))));
+    // Both region grids increase in depth. Interpolate each pair in one pass.
+    let span=1e-30;
+    const diff=[];
+    for(const s of rows){
+      if(s===base)continue;
+      const values=new Float64Array(base.x.length);
+      let first=-1,end=0,j=0;
+      for(let i=0;i<base.x.length;i++){
+        const x=base.x[i];
+        if(x<s.x[0])continue;
+        while(j<s.x.length&&s.x[j]<x)j++;
+        if(j===s.x.length)break;
+        const v=x===s.x[j]||!j?s.y[j]:s.y[j-1]+(s.y[j]-s.y[j-1])*((x-s.x[j-1])/(s.x[j]-s.x[j-1]));
+        values[i]=v-base.y[i];span=Math.max(span,Math.abs(values[i]));
+        if(first<0)first=i;
+        end=i+1;
+      }
+      diff.push({color:s.color,values,first,end});
+    }
     svg+=title(78,247,'Δ · '+unit+' · '+tr('comparedTo')+' '+base.name)+title(3,265,exp(span))+title(3,369,'−'+exp(span))+'<path d="M78 260V370 M78 315H784" stroke="#99afc2"/>';
-    for(const s of diff)svg+=path(s.points.map(([x,y])=>[x,315-55*y/span]),s.color,'runDelta');
+    for(const s of diff){
+      let d='';
+      for(let i=s.first;i>=0&&i<s.end;i++)d+=(i===s.first?'M':'L')+X(base.x[i]).toFixed(2)+' '+(315-55*s.values[i]/span).toFixed(2);
+      svg+='<path class="runDelta" fill="none" stroke="'+s.color+'" stroke-width="1.8" d="'+d+'"/>';
+    }
     $('labPlot').innerHTML=make(svg,382,'comparisonPlot')+'<div class="miniGrid">'+minis+'</div>';
   }
   $('holdRun').onclick=()=>{

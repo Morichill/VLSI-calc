@@ -58,12 +58,31 @@ function journalDialog(){
   commitFields();
   const doc=docs[active],versions=doc.snapshots??=[],base=versions[doc.base??0];
   dialog(tr('journal'),'<div class="actions"><input id="localAuthor" placeholder="'+tr('author')+'" value="'+esc(localAuthor)+'"><input id="snapName" placeholder="'+tr('snapshotName')+'">'+btn('saveSnap','saveVersion',true)+'</div>'+
-    '<details><summary>'+tr('timeline')+' · '+(doc.ledger?.length||0)+'</summary><pre id="timeline">'+esc((doc.ledger||[]).slice().reverse().map(v=>v.date+' · '+v.author+' · '+v.line+'\n− '+v.old+'\n+ '+v.value).join('\n'))+'</pre></details>'+
+    '<details id="editLog"><summary>'+tr('timeline')+' · '+(doc.ledger?.length||0)+'</summary>'+
+    '<div id="logNav" class="actions"><button id="logNewer">← '+labText('Новее|Newer|较新')+'</button><output id="logRange"></output><button id="logOlder">'+labText('Старее|Older|较早')+' →</button></div><pre id="timeline" tabindex="0"></pre></details>'+
     (base?'<div id="historyInfo">'+tr('baseline')+' · '+esc(base.name)+' · '+sizeOf(JSON.stringify({versions,ledger:doc.ledger}))+'</div>'+
     '<select id="snapshotList">'+versions.map((v,i)=>opt(i,v.name+' · '+v.author+' · '+new Date(v.date).toLocaleString())).join('')+'</select>'+
     '<div id="oldGraph"></div><details><summary>ICE · '+tr('readOnly')+'</summary><pre id="oldCode"></pre></details>'+
     '<div class="actions">'+btn('setBase','markBase')+btn('mergeFields','merge')+btn('cloneSnapshot','cloneSnap')+'</div><pre id="conflicts" class="lost"></pre>'+
     '<p>'+tr('cacheHint')+'</p>'+btn('clearCache','cache'):''));
+  const ledger=doc.ledger||[],batch=25;
+  let offset=0;
+  function pageLog(){
+    const end=Math.min(offset+batch,ledger.length),lines=[];
+    for(let i=offset;i<end;i++){
+      const v=ledger[ledger.length-1-i];
+      lines.push(v.date+' · '+v.author+' · '+v.line+'\n− '+v.old+'\n+ '+v.value);
+    }
+    $('timeline').textContent=lines.join('\n');
+    $('timeline').scrollTop=0;
+    $('logNav').hidden=ledger.length<=batch;
+    $('logRange').textContent=(offset+1)+'–'+end+' / '+ledger.length;
+    $('logNewer').disabled=!offset;
+    $('logOlder').disabled=end===ledger.length;
+  }
+  $('logOlder').onclick=()=>{offset+=batch;pageLog()};
+  $('logNewer').onclick=()=>{offset-=batch;pageLog()};
+  pageLog();
   $('localAuthor').oninput=e=>{
     localAuthor=e.target.value.trim();
     try{localStorage.setItem('vlsi.author',localAuthor)}catch{}

@@ -1018,6 +1018,27 @@ function CUMIN(){
   esp+=4;
 }
 
+// OPTIABORTDLGPROC and SENSABORTDLGPROC. The two flags are adjacent
+// 16-bit words, not a shared 32-bit cancellation state.
+io.studyDialog=function(mode,message,command=0){
+  if(mode!==2&&mode!==5)throw RangeError('study mode');
+  const flag=mode===2?0x7ddcc:0x7ddce;
+  if(message===0x110){
+    I[(mode===2?0x7ddc0:0x7ddc4)>>2]=0;
+    view.setUint16(flag,0,true);
+    return 1;
+  }
+  if(message===0x111&&command===2)view.setUint16(flag,1,true);
+  return 0;
+};
+io.cancelTest=function(slot){
+  const mode=I[0x75410>>2];
+  if((slot===1||slot===2)&&!I[0x76ca0>>2]&&(mode===2||mode===5)){
+    if(view.getUint16(mode===2?0x7ddcc:0x7ddce,true))return 1;
+  }
+  return view.getInt16(0x7ddc6+2*slot,true);
+};
+
 // OXID1, 4de50..4e728. Only the ABI adapter passes stack references to
 // unconverted routines. The COMMON views below are the explicit in/out state.
 function OXID1(){
@@ -4898,7 +4919,7 @@ exit188: {
   edx=I[(0x63a34)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
-  eax=0;
+  eax=io.cancelTest(eax);
   esi=eax|0;
   break exit183;
 }
@@ -5222,7 +5243,7 @@ exit220: {
   if(io.cover)io.cover[335343]|=(z>0?1:2); if(z>0){break exit219};
 }
   eax=I[(0x7af94)>>2]|0;
-  eax=0;
+  eax=io.cancelTest(eax);
   esi=eax|0;
   break exit218;
 }
@@ -5423,7 +5444,7 @@ exit234: {
   edx=I[(0x63a34)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
-  eax=0;
+  eax=io.cancelTest(eax);
   esi=eax|0;
   break exit229;
 }
@@ -35976,6 +35997,30 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
 }
 if(typeof module!=='undefined')module.exports=simulate;
 
+'use strict';
+function rsJob({data}){
+ const memo=self.prefixCache??={line:data.line};
+ try{
+  const hits=memo.hits||0;
+  // Each worker owns its solver. Restore *all* COMMON blocks, stack and
+  // constants between trials. Only a verified process prefix may carry over.
+  const times={},kernel=self.solver??=iceKernel();
+  if(self.pristine)kernel.I.set(self.pristine);
+  else self.pristine=kernel.I.slice();
+  const factory=()=>({...kernel,invoke(name,args){
+   const start=performance.now();
+   try{return kernel.invoke(name,args)}finally{times[name]=(times[name]||0)+performance.now()-start}
+  }});
+  const r=processFlow(data.text,{},()=>{},factory,null,null,memo).plots.at(-1);
+  postMessage({state:'ok',times,reused:memo.hits>hits,oxide_nm:r.ox*1000,Xj_um:r.electric?.junctions[0]??null,
+   Rs_ohm:r.electric?.sheet[0]??null,peak_cm3:Math.max(...r.curves.at(-1).y.map(Math.abs))});
+ }catch(e){
+  // An interrupted lifted call can leave registers and IO callbacks live.
+  self.solver=self.pristine=self.prefixCache=null;
+  postMessage({state:'failed',message:e.message});
+ }
+}
+
 // Shared by the offline compatibility worker and the Win386 capture tools.
 // Each vector gets an isolated kernel, so the active project is untouched.
 function thermalCases(proc,kernel,simulate,mode){
@@ -36179,6 +36224,7 @@ function electricalCases(proc,kernel,simulate){
 if(typeof module!=='undefined')module.exports=electricalCases;
 
 onmessage=e=>{
+  if(e.data?.sweep)return rsJob(e);
   try{
     const [source,files,record,watch,legacyDate,stamp,compact,transfer]=e.data;
     let lastUpdate=-Infinity;
@@ -45635,6 +45681,13 @@ function dialog(label,html){
   $('dialogTitle').textContent=label;$('content').innerHTML=html;$('dialog').showModal();
 }
 $('close').onclick=()=>$('dialog').close();
+// Closing a modal does not detach its children. Release large, transient
+// views without touching a replacement dialog opened in the same event.
+$('dialog').addEventListener('close',()=>{
+  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab')){
+    $('content').replaceChildren();
+  }
+});
 function staticLabels(){
   document.documentElement.lang=['ru','en','zh-Hans'][lang];
   for(const el of document.querySelectorAll('[data-t],[data-i]')){
@@ -46101,7 +46154,7 @@ Object.assign(strings,{
   comparedTo:'Вычитать|Subtract|减去',
   compareHelp:'Полная концентрация от внешней поверхности. T — начало последней термооперации. Лента и разность строятся в общей части сеток. Сохранённые серии остаются в памяти этой страницы.|Total concentration from the outer surface. T is the last thermal step’s initial temperature. Band and differences use overlapping grids. Kept runs last until the page closes.|从外表面算起的总浓度。T 为最后一步热处理的起始温度。范围带与差值使用网格重合区。保留的系列仅在本页有效。'
 });
-const heldRuns=[];
+const heldRuns=[],heldLimit=64;
 function comparedCurves(){
   return selected().flatMap(r=>series([r],'total').map((s,i)=>({
     ...s,symbol:r.curves[i].symbol,no:r.no,temperature:r.temperature,ox:r.ox,
@@ -46112,11 +46165,13 @@ function materialProfile(s,region,normal){
   const start=region==='Si'?s.no:0,end=region==='Si'?s.x.length:s.no;
   const x=s.x.slice(start,end),y=s.y.slice(start,end);
   if(x.length<2)return null;
-  const area=x.slice(1).reduce((sum,v,i)=>sum+(v-x[i])*(y[i]+y[i+1])/2,0);
+  let area=0;
+  if(normal)for(let i=1;i<x.length;i++)area+=(x[i]-x[i-1])*(y[i-1]+y[i])/2;
   if(normal&&area<=0)return null;
   const scale=normal?1/area:1;
   const refs=s.refs.flatMap(r=>r.x.flatMap((v,i)=>(region==='Si'?v>=s.ox:v<s.ox)?[[v,r.y[i]*scale]]:[]));
-  return {...s,x,y:y.map(v=>v*scale),refs};
+  if(normal)for(let i=0;i<y.length;i++)y[i]*=scale;
+  return {...s,x,y,refs};
 }
 $('seriesLab').onclick=()=>{
   const activeRows=comparedCurves();
@@ -46129,7 +46184,9 @@ $('seriesLab').onclick=()=>{
     const options=[...new Set(combined().map(s=>s.symbol))];
     $('labSymbol').innerHTML=options.map(k=>opt(k,k)).join('');
     if(options.includes(key))$('labSymbol').value=key;
-    $('kept').textContent=String(heldRuns.length);
+    $('kept').textContent=heldRuns.length+' / '+heldLimit;
+    $('holdRun').disabled=heldRuns.length+activeRows.length>heldLimit;
+    $('holdRun').title=$('holdRun').disabled?labText('Очистите сохранённые серии|Clear kept runs|清除已保存的曲线'):'';
     render();
   }
   function render(){
@@ -46175,10 +46232,31 @@ $('seriesLab').onclick=()=>{
       if($('miniProfiles').checked)minis+=make(axis+title(78,14,s.name+' · '+unit)+line,230,'miniProfile');
     }
     if($('connectRefs').checked)for(const points of links.values())if(points.length>1)svg+=path(points,'#8d97aa','linkRefs');
-    const diff=rows.filter(s=>s!==base).map(s=>({color:s.color,points:base.x.flatMap((x,i)=>x<s.x[0]||x>s.x.at(-1)?[]:[[x,meterValue(s,x,false)-base.y[i]]])}));
-    const span=Math.max(1e-30,...diff.map(s=>Math.max(...s.points.map(p=>Math.abs(p[1])))));
+    // Both region grids increase in depth. Interpolate each pair in one pass.
+    let span=1e-30;
+    const diff=[];
+    for(const s of rows){
+      if(s===base)continue;
+      const values=new Float64Array(base.x.length);
+      let first=-1,end=0,j=0;
+      for(let i=0;i<base.x.length;i++){
+        const x=base.x[i];
+        if(x<s.x[0])continue;
+        while(j<s.x.length&&s.x[j]<x)j++;
+        if(j===s.x.length)break;
+        const v=x===s.x[j]||!j?s.y[j]:s.y[j-1]+(s.y[j]-s.y[j-1])*((x-s.x[j-1])/(s.x[j]-s.x[j-1]));
+        values[i]=v-base.y[i];span=Math.max(span,Math.abs(values[i]));
+        if(first<0)first=i;
+        end=i+1;
+      }
+      diff.push({color:s.color,values,first,end});
+    }
     svg+=title(78,247,'Δ · '+unit+' · '+tr('comparedTo')+' '+base.name)+title(3,265,exp(span))+title(3,369,'−'+exp(span))+'<path d="M78 260V370 M78 315H784" stroke="#99afc2"/>';
-    for(const s of diff)svg+=path(s.points.map(([x,y])=>[x,315-55*y/span]),s.color,'runDelta');
+    for(const s of diff){
+      let d='';
+      for(let i=s.first;i>=0&&i<s.end;i++)d+=(i===s.first?'M':'L')+X(base.x[i]).toFixed(2)+' '+(315-55*s.values[i]/span).toFixed(2);
+      svg+='<path class="runDelta" fill="none" stroke="'+s.color+'" stroke-width="1.8" d="'+d+'"/>';
+    }
     $('labPlot').innerHTML=make(svg,382,'comparisonPlot')+'<div class="miniGrid">'+minis+'</div>';
   }
   $('holdRun').onclick=()=>{
@@ -46189,6 +46267,81 @@ $('seriesLab').onclick=()=>{
   $('clearRuns').onclick=()=>{heldRuns.length=0;refresh()};
   $('compareLab').onchange=render;refresh();
 };
+
+'use strict';
+// Keep one live SVG. Change only its visible rectangle when navigating.
+function svgView(host){
+  const controls=document.createElement('div');
+  controls.className='measureTools svgNavigation';
+  const help=labText('Перетаскивайте для перемещения|Drag to pan|拖动平移');
+  controls.innerHTML='<button data-step="-1" aria-label="−">−</button><output>100%</output>'+
+    '<button data-step="1" aria-label="+">+</button><button data-step="0">'+labText('Сброс|Reset|重置')+'</button><small>'+help+'</small>';
+  host.before(controls);
+  const label=controls.querySelector('output');
+  let base,svg,x=0,y=0,level=0,drag=null,moved=false;
+  const scale=()=>2**(level/2);
+  function paint(){
+    const w=base.width/scale(),h=base.height/scale();
+    x=Math.max(base.x,Math.min(base.x+base.width-w,x));
+    y=Math.max(base.y,Math.min(base.y+base.height-h,y));
+    svg.setAttribute('viewBox',[x,y,w,h].join(' '));
+    svg.style.touchAction=level?'none':'pan-y';
+    svg.style.cursor=level?'grab':'';
+    label.textContent=Math.round(scale()*100)+'%';
+    controls.querySelector('[data-step="-1"]').disabled=!level;
+    controls.querySelector('[data-step="1"]').disabled=level===8;
+  }
+  function zoom(step,a=.5,b=.5){
+    const old=1/scale();
+    level=step?Math.min(8,Math.max(0,level+step)):0;
+    x+=base.width*a*(old-1/scale());
+    y+=base.height*b*(old-1/scale());
+    paint();
+  }
+  controls.onclick=e=>{if(e.target.dataset.step!=null)zoom(+e.target.dataset.step)};
+  return ()=>{
+    svg=host.querySelector('svg');
+    controls.hidden=!svg;
+    if(!svg)return;
+    const v=svg.viewBox.baseVal;
+    base={x:v.x,y:v.y,width:v.width,height:v.height};
+    x=v.x;y=v.y;level=0;drag=null;moved=false;
+    svg.style.touchAction='pan-y';
+    svg.setAttribute('tabindex','0');
+    svg.setAttribute('aria-label',help);
+    svg.onwheel=e=>{
+      if(!e.deltaY||e.ctrlKey)return;
+      e.preventDefault();
+      const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      zoom(e.deltaY<0?1:-1,(point.x-x)*scale()/base.width,(point.y-y)*scale()/base.height);
+    };
+    svg.onpointerdown=e=>{
+      moved=false;
+      if(!level||e.button!==0)return;
+      drag={id:e.pointerId,cx:e.clientX,cy:e.clientY,x,y,unit:svg.getScreenCTM().a};
+    };
+    svg.onpointermove=e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;
+      if(!moved&&Math.hypot(dx,dy)<3)return;
+      if(!moved)svg.setPointerCapture(e.pointerId);
+      moved=true;x=drag.x-dx/drag.unit;y=drag.y-dy/drag.unit;
+      paint();
+    };
+    svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=()=>{drag=null};
+    svg.onpointerleave=()=>{if(!moved)drag=null};
+    svg.onclick=e=>{if(moved){e.stopPropagation();moved=false}};
+    svg.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'].includes(e.key))return;
+      e.preventDefault();
+      if(!e.key.startsWith('Arrow'))return zoom(e.key==='Home'?0:e.key==='-'?-1:1);
+      x+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*base.width/scale()/8;
+      y+=((e.key==='ArrowDown')-(e.key==='ArrowUp'))*base.height/scale()/8;
+      paint();
+    };
+    paint();
+  };
+}
 
 'use strict';
 Object.assign(strings,{
@@ -46212,6 +46365,7 @@ $('layerLab').onclick=()=>{
   const layers=[oxide,si];
   dialog(tr('layersView'),'<div id="layerSheet"><div class="measureTools">'+['layerScale','meshCrop','maskLayer','beamLayer'].map(k=>'<label><input type="checkbox" id="'+k+'" '+(k==='layerScale'||r.beam&&k==='beamLayer'?'checked':'')+'>'+tr(k)+'</label>').join('')+
     '<button id="stackEdit">'+tr('stackEdit')+'</button><button id="addFilm">'+tr('addFilm')+'</button><label>'+tr('chooseBoundary')+'<select id="highlightBoundary"></select></label></div><div id="layerInput"></div><div id="crossView"></div><small>'+tr('layerHint')+'</small></div>');
+  const resetView=svgView($('crossView'));
   $('stackEdit').onclick=()=>{
     let z=0;
     editFilms(layers.slice(0,-1).map(f=>({name:f.name,a:z,b:z+=f.nm,x0:1,x1:1,sigma:0})));
@@ -46292,6 +46446,7 @@ $('layerLab').onclick=()=>{
     }
     svg+=txt(592,67,'10^'+(maxLog-10))+txt(729,67,'10^'+maxLog+' '+tr('cm'));
     $('crossView').innerHTML=svg+'</svg>';
+    resetView();
   }
   fields();
 };
@@ -47372,12 +47527,16 @@ function readWafer(raw){
 $('waferDesign').onclick=()=>{
   const defaults=docs[active].wafer||waferDefaults;
   const fields=Object.keys(waferDefaults).map(k=>'<label>'+tr(k)+'<input id="wafer_'+k+'" type="'+(typeof waferDefaults[k]==='number'?'number" step="any':'text')+'" value="'+esc(defaults[k])+'"></label>').join('');
-  dialog(tr('waferDesign'),'<div id="waferLab" class="scienceLab"><div class="measureTools">'+fields+'</div><div id="waferError" role="alert"></div><div class="waferGrid"><div id="waferSketch"></div><div><h3>'+tr('waferAxes')+'</h3><div id="waferMatrix"></div><p>'+tr('chipSelect')+'</p><div id="chipInfo"></div><div class="actions"><button id="applyWafer" class="primary">'+tr('apply')+'</button><button id="waferFile">JSON ↓</button><button id="geometry2">'+tr('geometry2')+'</button></div></div></div><small>'+tr('waferNote')+'</small></div>');
+  dialog(tr('waferDesign'),'<div id="waferLab" class="scienceLab"><div class="measureTools">'+fields+'</div><div id="waferError" role="alert"></div><div class="waferGrid"><div><div id="waferSketch"></div></div><div><h3>'+tr('waferAxes')+'</h3><div id="waferMatrix"></div><p>'+tr('chipSelect')+'</p><div id="chipInfo"></div><div class="actions"><button id="applyWafer" class="primary">'+tr('apply')+'</button><button id="waferFile">JSON ↓</button><button id="geometry2">'+tr('geometry2')+'</button></div></div></div><small>'+tr('waferNote')+'</small></div>');
+  const resetView=svgView($('waferSketch'));
+  let highlighted;
   let spec,geometry,chosen=defaults.die||'0,0';
   function selectDie(id){
     const die=geometry.dies.find(v=>v.id===id)||geometry.dies.find(v=>v.id==='0,0')||geometry.dies[0];
     chosen=die.id;spec.die=chosen;
-    for(const rect of $('waferSketch').querySelectorAll('[data-die]'))rect.setAttribute('fill',rect.dataset.die===chosen?'#ea892c':'#459abe');
+    highlighted?.removeAttribute('fill');
+    highlighted=$('waferSketch').querySelector('[data-die="'+chosen+'"]');
+    highlighted?.setAttribute('fill','#ea892c');
     $('chipInfo').innerHTML='<b>№ '+chosen+' · '+geometry.dies.length+'</b><p>X '+fmt(die.x,5)+' mm · Y '+fmt(die.y,5)+' mm</p><p>[100] / [010] / [001]<br>'+die.xyz.map(v=>fmt(v,6)).join(' / ')+' mm</p>';
   }
   function render(){
@@ -47385,7 +47544,7 @@ $('waferDesign').onclick=()=>{
       spec=Object.fromEntries(Object.keys(waferDefaults).map(k=>[k,typeof waferDefaults[k]==='number'?$('wafer_'+k).valueAsNumber:$('wafer_'+k).value]));
       geometry=waferGeometry(spec);
     }catch{
-      $('waferSketch').replaceChildren();$('chipInfo').replaceChildren();$('waferMatrix').replaceChildren();
+      $('waferSketch').replaceChildren();highlighted=null;resetView();$('chipInfo').replaceChildren();$('waferMatrix').replaceChildren();
       $('waferError').textContent=tr('waferInvalid');$('waferFile').disabled=$('applyWafer').disabled=true;return;
     }
     $('waferError').textContent='';$('waferFile').disabled=$('applyWafer').disabled=false;
@@ -47395,9 +47554,9 @@ $('waferDesign').onclick=()=>{
       if(!w)return '<circle r="'+radius+'" fill="'+fill+'"/>';
       return '<path d="M'+(-w)+' '+y+'A'+radius+' '+radius+' 0 1 1 '+w+' '+y+'Z" fill="'+fill+'"/>';
     }
-    $('waferSketch').innerHTML='<svg viewBox="-1.15 -1.15 2.3 2.3" width="100%"><g transform="scale('+1/r+')">'+edge(r,'#2c475f')+edge(r-spec.bevel,'#f2cfa5')+edge(usable,'#d5edf7')+dies.map(d=>'<rect data-die="'+d.id+'" x="'+(d.x-spec.chipW/2)+'" y="'+(-d.y-spec.chipH/2)+'" width="'+spec.chipW+'" height="'+spec.chipH+'" stroke="#f5fbff" stroke-width="'+(.005*r)+'"/>').join('')+'</g><path d="M-1.03 0H1.03 M0 1.03V-1.03" stroke="#193453" stroke-width=".006" pointer-events="none"/><text x="1.05" y=".03" font-size=".08">X</text><text x="-.025" y="-1.04" font-size=".08">Y</text></svg>';
+    $('waferSketch').innerHTML='<svg viewBox="-1.15 -1.15 2.3 2.3" width="100%"><g fill="#459abe" transform="scale('+1/r+')">'+edge(r,'#2c475f')+edge(r-spec.bevel,'#f2cfa5')+edge(usable,'#d5edf7')+dies.map(d=>'<rect data-die="'+d.id+'" x="'+(d.x-spec.chipW/2)+'" y="'+(-d.y-spec.chipH/2)+'" width="'+spec.chipW+'" height="'+spec.chipH+'" stroke="#f5fbff" stroke-width="'+(.005*r)+'"/>').join('')+'</g><path d="M-1.03 0H1.03 M0 1.03V-1.03" stroke="#193453" stroke-width=".006" pointer-events="none"/><text x="1.05" y=".03" font-size=".08">X</text><text x="-.025" y="-1.04" font-size=".08">Y</text></svg>';
     $('waferMatrix').innerHTML='<table><tbody>'+axes.map((a,i)=>'<tr><th>'+'XYZ'[i]+'</th>'+a.map(v=>'<td>'+v.toFixed(6)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-    selectDie(chosen);
+    resetView();selectDie(chosen);
   }
   $('geometry2').onclick=contourEditor;
   $('waferSketch').onclick=e=>{if(e.target.dataset.die)selectDie(e.target.dataset.die)};
@@ -54205,7 +54364,7 @@ function rsSeriesView(r){
  const ok=r.rows.filter(v=>v.state==='ok'),k=r.input.metric,vals=ok.filter(v=>Number.isFinite(v[k]));
  const times={};for(const job of ok)for(const [k,t] of Object.entries(r.profile_ms[job.n]||{}))times[k+' ms']=(times[k+' ms']||0)+t;
  return labMetrics({'✓':ok.length,N:r.rows.length,Workers:r.workers,'↺':ok.filter(v=>v.reused).length,
-  'MiB ≈':32*r.workers})+labMetrics(times)+
+  [labText('Отменено|Cancelled|已取消')]:r.rows.filter(row=>row.state==='cancelled').length,'MiB ≈':32*r.workers})+labMetrics(times)+
   (vals.length===r.rows.length&&r.input.mode!=='zip'?lithoMap(vals.map(v=>v[k]),r.nx,r.ny,k+' · A → B ↓'):
    vals.length>1?depCurve(vals,'n',[k],'#',k):dvSvg(dvLabel(360,90,ok.length+' / '+r.rows.length)))+rsTable(r.rows,256);
 }
@@ -54247,18 +54406,22 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
   function refresh(){
    const r=result();$('sheetResult').innerHTML=rsSeriesView(r);
    run.disabled=workers.length>0;stop.disabled=!workers.length;
+   abort.disabled=!r.rows.some(v=>v.state==='pending'||v.state==='running');
    start.disabled=retry.disabled=workers.length>0;
   }
   function halt(){
-   for(const w of workers)w.terminate();workers=[];
+   for(const w of workers){
+    w.onmessage=w.onerror=null;
+    w.terminate();
+   }
+   workers=[];
    for(const row of result()?.rows||[])if(row.state==='running')row.state='pending';
-   run.disabled=false;stop.disabled=true;start.disabled=retry.disabled=false;
+   run.disabled=false;stop.disabled=true;start.disabled=retry.disabled=false;abort.disabled=false;
   }
   function launch(failed){
    if(workers.length||$('sheetJSON').disabled)return;
    const r=result(),queue=r.rows.filter(v=>v.state===(failed?'failed':'pending'));
    if(!queue.length)return;
-   const url=URL.createObjectURL(new Blob([$('worker').textContent,'\nonmessage=',rsJob.toString()],{type:'text/javascript'}));
    let active=0,completed=0,lastPaint=0;
    function next(w){
     if(!workers.includes(w))return;
@@ -54270,16 +54433,28 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
       active--;completed++;const {times,...out}=data;Object.assign(row,out);if(times)r.profile_ms[row.n]=times;next(w);
      };
      w.onerror=e=>{e.preventDefault();w.onmessage({data:{state:'failed',message:e.message}})};
-     w.postMessage({line:Math.min(r.input.la,r.input.lb),text:row.text});
+     w.postMessage({sweep:true,line:Math.min(r.input.la,r.input.lb),text:row.text});
     }else if(!active)halt();
     if(completed<=1||!active||performance.now()-lastPaint>=100){refresh();lastPaint=performance.now()}
    }
-   try{workers=trGrid(Math.min(r.workers,queue.length),()=>new Worker(url));workers.forEach(next)}
-   finally{URL.revokeObjectURL(url)}
+   try{
+    for(let j=0;j<Math.min(r.workers,queue.length);j++)workers.push(solverWorker());
+    workers.forEach(next);
+   }catch(error){
+    halt();refresh();
+    $('sheetError').textContent=error.message;
+   }
   }
   const start=rsButton('jobStart','Запуск / продолжить|Start / resume|开始 / 继续',()=>launch(false));
   const retry=rsButton('jobRetry','Повтор ошибок|Retry failed|重试失败项',()=>launch(true));
   const stop=rsButton('jobStop','Пауза|Pause|暂停',()=>{halt();refresh()});stop.disabled=true;
+  const abort=rsButton('jobCancel','Отменить серию|Cancel sweep|取消扫描',()=>{
+   if(!result()||$('sheetJSON').disabled)return;
+   halt();
+   for(const row of result().rows)if(row.state==='pending')row.state='cancelled';
+   refresh();
+  });
+  run.addEventListener('click',()=>{abort.disabled=false});
   rsButton('jobEditor','Из редактора|From editor|从编辑器',()=>{halt();$(id('recipe')).value=$('editor').value;calculate()});
   $('sheetCSV').onclick=()=>matCurveCSV('series.csv',result().rows.map(({text,message,...r})=>r));
   root.addEventListener('input',halt,true);
@@ -58164,12 +58339,31 @@ function journalDialog(){
   commitFields();
   const doc=docs[active],versions=doc.snapshots??=[],base=versions[doc.base??0];
   dialog(tr('journal'),'<div class="actions"><input id="localAuthor" placeholder="'+tr('author')+'" value="'+esc(localAuthor)+'"><input id="snapName" placeholder="'+tr('snapshotName')+'">'+btn('saveSnap','saveVersion',true)+'</div>'+
-    '<details><summary>'+tr('timeline')+' · '+(doc.ledger?.length||0)+'</summary><pre id="timeline">'+esc((doc.ledger||[]).slice().reverse().map(v=>v.date+' · '+v.author+' · '+v.line+'\n− '+v.old+'\n+ '+v.value).join('\n'))+'</pre></details>'+
+    '<details id="editLog"><summary>'+tr('timeline')+' · '+(doc.ledger?.length||0)+'</summary>'+
+    '<div id="logNav" class="actions"><button id="logNewer">← '+labText('Новее|Newer|较新')+'</button><output id="logRange"></output><button id="logOlder">'+labText('Старее|Older|较早')+' →</button></div><pre id="timeline" tabindex="0"></pre></details>'+
     (base?'<div id="historyInfo">'+tr('baseline')+' · '+esc(base.name)+' · '+sizeOf(JSON.stringify({versions,ledger:doc.ledger}))+'</div>'+
     '<select id="snapshotList">'+versions.map((v,i)=>opt(i,v.name+' · '+v.author+' · '+new Date(v.date).toLocaleString())).join('')+'</select>'+
     '<div id="oldGraph"></div><details><summary>ICE · '+tr('readOnly')+'</summary><pre id="oldCode"></pre></details>'+
     '<div class="actions">'+btn('setBase','markBase')+btn('mergeFields','merge')+btn('cloneSnapshot','cloneSnap')+'</div><pre id="conflicts" class="lost"></pre>'+
     '<p>'+tr('cacheHint')+'</p>'+btn('clearCache','cache'):''));
+  const ledger=doc.ledger||[],batch=25;
+  let offset=0;
+  function pageLog(){
+    const end=Math.min(offset+batch,ledger.length),lines=[];
+    for(let i=offset;i<end;i++){
+      const v=ledger[ledger.length-1-i];
+      lines.push(v.date+' · '+v.author+' · '+v.line+'\n− '+v.old+'\n+ '+v.value);
+    }
+    $('timeline').textContent=lines.join('\n');
+    $('timeline').scrollTop=0;
+    $('logNav').hidden=ledger.length<=batch;
+    $('logRange').textContent=(offset+1)+'–'+end+' / '+ledger.length;
+    $('logNewer').disabled=!offset;
+    $('logOlder').disabled=end===ledger.length;
+  }
+  $('logOlder').onclick=()=>{offset+=batch;pageLog()};
+  $('logNewer').onclick=()=>{offset-=batch;pageLog()};
+  pageLog();
   $('localAuthor').oninput=e=>{
     localAuthor=e.target.value.trim();
     try{localStorage.setItem('vlsi.author',localAuthor)}catch{}

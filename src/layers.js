@@ -20,6 +20,7 @@ $('layerLab').onclick=()=>{
   const layers=[oxide,si];
   dialog(tr('layersView'),'<div id="layerSheet"><div class="measureTools">'+['layerScale','meshCrop','maskLayer','beamLayer'].map(k=>'<label><input type="checkbox" id="'+k+'" '+(k==='layerScale'||r.beam&&k==='beamLayer'?'checked':'')+'>'+tr(k)+'</label>').join('')+
     '<button id="stackEdit">'+tr('stackEdit')+'</button><button id="addFilm">'+tr('addFilm')+'</button><label>'+tr('chooseBoundary')+'<select id="highlightBoundary"></select></label></div><div id="layerInput"></div><div id="crossView"></div><small>'+tr('layerHint')+'</small></div>');
+  const resetView=svgView($('crossView'));
   $('stackEdit').onclick=()=>{
     let z=0;
     editFilms(layers.slice(0,-1).map(f=>({name:f.name,a:z,b:z+=f.nm,x0:1,x1:1,sigma:0})));
@@ -100,6 +101,7 @@ $('layerLab').onclick=()=>{
     }
     svg+=txt(592,67,'10^'+(maxLog-10))+txt(729,67,'10^'+maxLog+' '+tr('cm'));
     $('crossView').innerHTML=svg+'</svg>';
+    resetView();
   }
   fields();
 };
