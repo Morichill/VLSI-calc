@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','carbonize','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonize','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -290,4 +290,36 @@ for(const feed of ['SiH4','Si2H6','SiH2Cl2','SiHCl3','SiCl4','GeH4','Ge2H6']){
  assert.throws(()=>calc({samples:'101,2'}));
  if(['SiHCl3','SiCl4'].includes(feed))close(calc({h2:0}).mean,0);
  console.log(feed,r.mean,r.crossover,r.maxError);
+}
+
+const recipes=['sige','dcsGe','nitride','dcsN','teos','ozone','oxide','wfH','wfSi','tin','mts','propane','ethylene'];
+for(const recipe of recipes){
+ const calc=changes=>run('cvdMix',{recipe,...changes}),r=calc();
+ const v=r.line[0];
+ assert(r.mean>0&&r.high>r.low&&r.slope>0&&r.maxError<1e-12&&!r.clipped,recipe);
+ assert(r.line.at(-1).C<v.C&&v.surface<v.C&&v.free<1&&r.rows.length>600);
+ for(const reaction of r.reactions)for(const element of r.elements)
+  close(Object.entries(reaction.nu).reduce((a,[k,b])=>a+b*(r.atoms[k][element]||0),0),0);
+ for(const cell of r.rows){
+  close(r.km*(cell.C-cell.surface),cell.flux,1e-13);
+  close(r.km*(cell.B-cell.surfaceB),cell.fluxB,1e-13);
+  if(!r.alloy)close(cell.usedB,r.q*cell.used);
+  assert(cell.rate_nm_s>=0&&cell.free>0);
+ }
+ close(calc({T:r.crossover,edge:0,kg:0}).line[0].Da,1);
+ assert(calc({delta:10}).mean<r.mean);
+ assert(calc({K:1}).mean<r.mean);
+ // With a limiting co-reactant, less P can actually free sites (ozone).
+ const noLoss=calc({kg:0});
+ assert(noLoss.line[0].gas===0&&noLoss.line[0].C>v.C);
+ assert(recipe==='ozone'?noLoss.mean<r.mean:noLoss.mean>r.mean,recipe);
+ close(calc({samples:'0,'+(r.line[20].h_nm+3)}).rmse,3);
+ if(r.Q&&!r.alloy)close(calc({second:0,h2:0}).mean,0);
+ if(r.alloy){
+  close(calc({second:0}).layers[0].x,0);
+  assert(calc({second:100}).layers[0].x>r.layers[0].x);
+  close(calc({T:r.geCross,edge:0,kg:0}).line[0].DaGe,1);
+ }
+ if(['SiNx','SiOx'].includes(r.M))assert(calc({nitrogen:.7,oxygen:.8}).maxError<1e-12);
+ console.log(recipe,r.mean,r.crossover,r.maxError);
 }
