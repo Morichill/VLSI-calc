@@ -61,7 +61,7 @@ function sbRun(p){
   const history=[],t0=performance.now();
   let nnz=0;
   function block(system,left){
-   const {solution,history:h,nnz:nz}=linearSolve(system.rows,system.rhs,{method:'GMRES',scale:!ilu,ilu,tol:p.tol});
+   const {solution,history:h,nnz:nz}=linearSolve(system.rows,system.rhs,{method:'GMRES',scale:!ilu,ilu,tol:p.tol,krylov:mesh.length>33?64:30});
    history.push(...h);nnz+=nz;
    return [left,...solution];
   }

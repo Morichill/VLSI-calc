@@ -45,7 +45,7 @@ function sparseFactors(rows,incomplete){
     return x;
   };
 }
-function linearSolve(rows,rhs,{method='LU',scale=false,ilu=false,tol=1e-9}={}){
+function linearSolve(rows,rhs,{method='LU',scale=false,ilu=false,tol=1e-9,krylov=30}={}){
   const n=rows.length,original=packCSR(rows),history=[];
   const weights=rows.map((r,i)=>{
     const d=r.get(i);
@@ -86,7 +86,7 @@ function linearSolve(rows,rhs,{method='LU',scale=false,ilu=false,tol=1e-9}={}){
       axpy(z,next/rho,p);p=z;rho=next;
     }
   }else if(method==='GMRES'){
-    const m=Math.min(n,30);
+    const m=Math.min(n,krylov);
     for(let restart=0;restart<40;restart++){
       const base=x.slice(),r=pre(diff(b,multiply(x))),beta=norm(r);
       const v=[r.map(t=>t/beta)],h=[],cs=[],sn=[],g=new Float64Array(m+1);

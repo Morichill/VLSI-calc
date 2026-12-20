@@ -27,5 +27,9 @@ const ref=JSON.parse(fs.readFileSync(path));
 assert.equal(cases.length,20);
 assert.equal(ref.length,20);
 results.forEach((v,i)=>{for(const k of Object.keys(v))assert(Math.abs(ref[i][k]-v[k])<1e-10)});
+for(let i=0;i<20;i++){
+ const fine=sample(i,{levels:4,robin:0}).rows.at(-1);
+ assert(fine.N===64&&fine.gap<1e-6);
+}
 assert.throws(()=>sample(0,{n:20}),RangeError);
 console.log('20 manufactured solutions, refinement, mixed boundaries, CSR and preconditioners passed');
