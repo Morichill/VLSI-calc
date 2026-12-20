@@ -622,6 +622,30 @@ io.endAbortDialog=function(slot,host=()=>{}){
   for(let i=0;i<4;i++)if(view.getUint16(0x7ddb0+2*i,true))return;
   enable(1);
 };
+// SetTimeLine_ splits a writable 59-byte record before updating controls.
+io.timeLine=function(slot,ptr,host=io.dialogHost){
+  if(slot<1||slot>4)return;
+  const fields=[null,[[501,0,10],[511,11,21],[521,22,31],[541,32,58]],
+    [[531,0,10],[501,11,21],[511,22,32],[521,33,42],[541,43,58]],[],
+    [[501,0,5],[511,7,17],[521,19,58]]][slot];
+  B[ptr+58]=0;
+  for(const [,,end] of fields)B[ptr+end]=0;
+  const index=(0x7ddb4>>2)+slot,row=I[index]&65535;
+  if(row<5)I[index]++;
+  if(!host)return;
+  const handle=view.getUint16(0x7ddae+slot*2,true);
+  if(row>=5){
+    const columns=slot===1?[501,511,521,541]:[501,511,521];
+    for(let j=1;j<=4;j++)for(const id of columns){
+      const text=host('GETDLGITEMTEXT',handle,id+j,58)??'';
+      host('SETDLGITEMTEXT',handle,id+j-1,String(text).slice(0,57));
+    }
+  }
+  for(const [id,start,end] of fields){
+    const value=String.fromCharCode(...B.subarray(ptr+start,ptr+end)).split('\0')[0];
+    host('SETDLGITEMTEXT',handle,id+Math.min(row,4),value);
+  }
+};
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
 // WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
 io.setPercent=function(value,host=io.dialogHost){
@@ -4568,6 +4592,7 @@ exit188: {
   edx=I[(0x63a34)>>2]|0;
   io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
+  io.timeLine(eax,edx);
   eax=I[(0x7af94)>>2]|0;
   eax=io.cancelTest(eax);
   esi=eax|0;
@@ -4715,6 +4740,7 @@ exit195: {
   edx=I[(0x63a34)>>2]|0;
   io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
+  io.timeLine(eax,edx);
 }
   if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);
   eax=I[(0x749a8)>>2]|0;
@@ -5096,6 +5122,7 @@ exit234: {
   edx=I[(0x63a34)>>2]|0;
   io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
+  io.timeLine(eax,edx);
   eax=I[(0x7af94)>>2]|0;
   eax=io.cancelTest(eax);
   esi=eax|0;
@@ -16633,6 +16660,7 @@ case 0x53377:
   edx=I[(0x63c8c)>>2]|0;
   t++;
   eax=4|0;
+  io.timeLine(eax,edx);
   eax=I[(esp + 0x18)>>2]|0;
   I[(eax)>>2]=0|0;
   z=esp=(esp+(0x2c))|0;
@@ -16742,6 +16770,7 @@ case 0x53594:
   t++;
   eax=4|0;
   edx=I[(0x63c8c)>>2]|0;
+  io.timeLine(eax,edx);
 case 0x535ae:
   s[t-1]=F[(esp)>>2]; t--;
   z=s[t]-F[(0x7e500)>>2]; t++;

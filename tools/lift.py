@@ -78,12 +78,13 @@ runtime = {
     'CancelTest_':'eax=io.cancelTest(eax)',
     'StartDialog_':'if(io.dialogHost)io.startDialog(eax,io.dialogHost)',
     'EndAbortDialog_':'if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost)',
+    'SetTimeLine_':'io.timeLine(eax,edx)',
     'SetProcent_':'io.setPercent(eax)',
     'StartErrDialog_':'throw Error("MODEL")',
     'RT@OutREAL':'t++',
     'RT@OutINT4':'', 'ISTRT':'', 'NBLEN':'throw Error("PROFILE")', 'SetSensiInfo_':'', 'SENOUT':'',
 }
-for n in 'TDRAW TMOVE TNWPEN TPLEND TSHEET TSYMBL MACHIN DocuOutput_ ShowDocu_ RT@Move RT@Cat RT@IOWrite RT@EndIO RT@FmtScan RT@SetIntl RT@SetFmt SetTimeLine_ GFMT'.split():
+for n in 'TDRAW TMOVE TNWPEN TPLEND TSHEET TSYMBL MACHIN DocuOutput_ ShowDocu_ RT@Move RT@Cat RT@IOWrite RT@EndIO RT@FmtScan RT@SetIntl RT@SetFmt GFMT'.split():
     runtime[n] = ''
 
 def translate(i):

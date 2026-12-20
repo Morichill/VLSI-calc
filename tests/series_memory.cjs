@@ -151,3 +151,16 @@ assert.equal(updates.at(-1),100);
 assert(updates.length>2&&updates.every((x,i)=>!i||x>updates[i-1]));
 assert.equal(out.plots[0].ox,simulate(recipe.replace(' TSINFO=TRUE',''),{},()=>{},require('../src/kernel')).plots[0].ox);
 }
+
+for(const [slot,row,count,expected] of require('./timeline.json')){
+ const k=require('../src/kernel')(),calls=[],view=new DataView(k.I.buffer);
+ view.setUint16(0x7ddae+2*slot,110+slot,true);
+ const counter=(0x7ddb4>>2)+slot;
+ k.I[counter]=row;
+ for(let j=0;j<60;j++)view.setUint8(0x92000+j,j+48);
+ k.io.timeLine(slot,0x92000,(...args)=>{calls.push(args);return String(args[2])});
+ assert.deepEqual(calls,expected);
+ assert.equal(k.I[counter],count);
+ assert.equal(view.getUint8(0x92000+58),0);
+}
+console.log('Win386 SetTimeLine matched 28 traces');
