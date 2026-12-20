@@ -8465,8 +8465,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2441"
  },
  {
   "id": 2442,
@@ -8474,8 +8474,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2441"
  },
  {
   "id": 2443,
@@ -8483,8 +8483,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2441"
  },
  {
   "id": 2444,
@@ -8492,8 +8492,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2441"
  },
  {
   "id": 2445,
@@ -8501,8 +8501,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mesh3.js · ICE 2441"
  },
  {
   "id": 2446,
@@ -8510,8 +8510,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mesh3.js · ICE 2441"
  },
  {
   "id": 2447,
@@ -8519,8 +8519,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2441"
  },
  {
   "id": 2448,
@@ -8528,8 +8528,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2441"
  },
  {
   "id": 2449,
@@ -8546,8 +8546,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Построение сетки 3D",
   "action": "Построение сетки 3D · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2441"
  },
  {
   "id": 2451,
@@ -8555,8 +8555,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2451"
  },
  {
   "id": 2452,
@@ -8564,8 +8564,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2451"
  },
  {
   "id": 2453,
@@ -8573,8 +8573,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2451"
  },
  {
   "id": 2454,
@@ -8582,8 +8582,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2451"
  },
  {
   "id": 2455,
@@ -8591,8 +8591,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/tradeoff.js · ICE 2451"
  },
  {
   "id": 2456,
@@ -8600,8 +8600,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/tradeoff.js · ICE 2451"
  },
  {
   "id": 2457,
@@ -8609,8 +8609,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2451"
  },
  {
   "id": 2458,
@@ -8618,8 +8618,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2451"
  },
  {
   "id": 2459,
@@ -8636,8 +8636,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Параметрический поиск",
   "action": "Параметрический поиск · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2451"
  },
  {
   "id": 2461,
@@ -8645,8 +8645,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2461"
  },
  {
   "id": 2462,
@@ -8654,8 +8654,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2461"
  },
  {
   "id": 2463,
@@ -8663,8 +8663,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2461"
  },
  {
   "id": 2464,
@@ -8672,8 +8672,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2461"
  },
  {
   "id": 2465,
@@ -8681,8 +8681,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/labBook.js · ICE 2461"
  },
  {
   "id": 2466,
@@ -8690,8 +8690,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/labBook.js · ICE 2461"
  },
  {
   "id": 2467,
@@ -8699,8 +8699,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2461"
  },
  {
   "id": 2468,
@@ -8708,8 +8708,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2461"
  },
  {
   "id": 2469,
@@ -8726,8 +8726,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Запись отчёта",
   "action": "Запись отчёта · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2461"
  },
  {
   "id": 2471,
@@ -8735,8 +8735,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2471"
  },
  {
   "id": 2472,
@@ -8744,8 +8744,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2471"
  },
  {
   "id": 2473,
@@ -8753,8 +8753,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2471"
  },
  {
   "id": 2474,
@@ -8762,8 +8762,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2471"
  },
  {
   "id": 2475,
@@ -8771,8 +8771,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macros.js · ICE 2471"
  },
  {
   "id": 2476,
@@ -8780,8 +8780,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macros.js · ICE 2471"
  },
  {
   "id": 2477,
@@ -8789,8 +8789,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2471"
  },
  {
   "id": 2478,
@@ -8798,8 +8798,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2471"
  },
  {
   "id": 2479,
@@ -8816,8 +8816,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Повтор макроса",
   "action": "Повтор макроса · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2471"
  },
  {
   "id": 2481,
@@ -8825,8 +8825,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2481"
  },
  {
   "id": 2482,
@@ -8834,8 +8834,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2481"
  },
  {
   "id": 2483,
@@ -8843,8 +8843,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2481"
  },
  {
   "id": 2484,
@@ -8852,8 +8852,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2481"
  },
  {
   "id": 2485,
@@ -8861,8 +8861,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/materials.js · ICE 2481"
  },
  {
   "id": 2486,
@@ -8870,8 +8870,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/materials.js · ICE 2481"
  },
  {
   "id": 2487,
@@ -8879,8 +8879,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2481"
  },
  {
   "id": 2488,
@@ -8888,8 +8888,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2481"
  },
  {
   "id": 2489,
@@ -8906,8 +8906,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Загрузка библиотеки материалов",
   "action": "Загрузка библиотеки материалов · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2481"
  },
  {
   "id": 2491,
@@ -8915,8 +8915,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2491"
  },
  {
   "id": 2492,
@@ -8924,8 +8924,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2491"
  },
  {
   "id": 2493,
@@ -8933,8 +8933,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2491"
  },
  {
   "id": 2494,
@@ -8942,8 +8942,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute.json · ICE 2491"
  },
  {
   "id": 2495,
@@ -8951,8 +8951,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 2491"
  },
  {
   "id": 2496,
@@ -8960,8 +8960,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 2491"
  },
  {
   "id": 2497,
@@ -8969,8 +8969,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2491"
  },
  {
   "id": 2498,
@@ -8978,8 +8978,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/compute_cases.cjs · ICE 2491"
  },
  {
   "id": 2499,
@@ -8996,8 +8996,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Прогрев решателя",
   "action": "Прогрев решателя · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2491"
  },
  {
   "id": 2501,
