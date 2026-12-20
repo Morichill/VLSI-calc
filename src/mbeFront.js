@@ -10,24 +10,9 @@ function mbeKinetics(p){
  const face=mbeFaces.find(f=>f[0]===p.face);
  labCheck(face&&p.stop-p.delay>=1e-6&&p.flux*p.stop<=160,
   'Открытие ≥ 1 мкс, F·t ≤ 160.|Exposure ≥ 1 µs, F·t ≤ 160.|曝光时间 ≥ 1 µs，F·t ≤ 160。');
- const [,label,x,base,bilayer]=face;
- const lattice=y=>(5.431+.20*y+.027*y*y)/10;
- const a=lattice(x),misfit=a/lattice(base)-1,open=p.stop-p.delay;
- // Cubic (001) plane stress with a user-specified degree of coherency.
- const parallel=p.coherent*(lattice(base)/a-1);
- const normal=-2*(63.9-15.6*x)/(165.8-37.3*x)*parallel;
- const unit=bilayer?a/Math.sqrt(3):a*(1+normal)/4;
- const sites=bilayer?8/(Math.sqrt(3)*a*a):2/(a*(1+parallel))**2;
- const channel=(key,fraction)=>{
-  const D=growthRate(p['D'+key],p['Em'+key],p.T,800);
-  const escape=growthRate(p['kd'+key],p['Ed'+key],p.T,800);
-  const sticking=p['s'+key]/(1+p.flux/p.saturation+Math.exp((p.T-p.half)/p.span));
-  const F=fraction*p.flux,ads=F*sticking;
-  const step=12*D/p.width**2;
-  const island=p.beta*Math.sqrt(D*sites*p.flux);
-  const rate=step+island+escape;
-  return {D,escape,sticking,F,ads,step,island,rate,migration:Math.sqrt(4*D/rate)};
- };
+ const [,label,x,base,bilayer]=face,open=p.stop-p.delay;
+ const {unit,sites,misfit,parallel,normal}=mbeGeometry(p,x,base,bilayer);
+ const channel=(key,fraction)=>mbeChannel(p,sites,key,fraction*p.flux);
  const Si=channel('Si',1-x),Ge=channel('Ge',x);
  const duration=p.stop+p.hold;
  function state(c,t){
@@ -152,3 +137,24 @@ growthLab({
  },
  run:mbeKinetics,view:mbeView
 });
+
+function mbeGeometry(p,x,base,bilayer=false){
+ const lattice=y=>(5.431+.20*y+.027*y*y)/10;
+ const a=lattice(x),misfit=a/lattice(base)-1;
+ // Cubic (001) plane stress with a user-specified degree of coherency.
+ const parallel=p.coherent*(lattice(base)/a-1);
+ const normal=-2*(63.9-15.6*x)/(165.8-37.3*x)*parallel;
+ const unit=bilayer?a/Math.sqrt(3):a*(1+normal)/4;
+ const sites=bilayer?8/(Math.sqrt(3)*a*a):2/(a*(1+parallel))**2;
+ return {unit,sites,misfit,parallel,normal};
+}
+function mbeChannel(p,sites,key,F){
+  const D=growthRate(p['D'+key],p['Em'+key],p.T,800);
+  const escape=growthRate(p['kd'+key],p['Ed'+key],p.T,800);
+  const sticking=p['s'+key]/(1+p.flux/p.saturation+Math.exp((p.T-p.half)/p.span));
+  const ads=F*sticking;
+  const step=12*D/p.width**2;
+  const island=p.beta*Math.sqrt(D*sites*p.flux);
+  const rate=step+island+escape;
+  return {D,escape,sticking,F,ads,step,island,rate,migration:Math.sqrt(4*D/rate)};
+}

@@ -47,9 +47,9 @@ function growthLab(sheet){
    '<span id="growthNote" role="status"></span></div>'+sheet.view(r)+
    '<small>'+labText('Учебная модель. Перед прогнозом подберите коэффициенты по измерениям установки.|Teaching model. Fit coefficients to equipment data before prediction.|教学模型。预测前请使用设备实测数据校准系数。')+'</small>';
  },setup({id,result}){
-  sheet.setup?.({id,result});
   const saved=docs[active].growth?.[name];
   if(saved)for(const [key] of fields)$(id(key)).value=saved[key];
+  sheet.setup?.({id,result});
   $('sheetResult').onclick=e=>{
    const target=e.target.dataset.section;
    if(target){
