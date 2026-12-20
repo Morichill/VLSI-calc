@@ -177,7 +177,9 @@ function draw(){
 }
 $('scale').onclick=()=>{log=!log;draw()};
 $('view').onclick=()=>{table=!table;draw()};
+$('stage').onkeydown=plotKeys;
 for(const id of ['quantity','stage','refs'])$(id).onchange=()=>{
+  if(id==='stage')plotChange();
   hidden.clear();
   const signed=['phi','charge'].includes($('quantity').value);
   $('scale').disabled=signed;

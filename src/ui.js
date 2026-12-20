@@ -62,7 +62,7 @@ function staticLabels(){
   const q=$('quantity').value||'total';
   $('quantity').innerHTML=['total','active','both','fraction','signedNet','net','configured',...Object.keys(units)].map(id=>opt(id,tr(id))).join('');
   $('quantity').value=q;
-  $('quantity').ariaLabel=tr('conc');$('example').ariaLabel=tr('recipe');$('stage').ariaLabel=tr('stage');
+  $('quantity').ariaLabel=tr('conc');$('example').ariaLabel=tr('recipe');$('stage').ariaLabel=tr('stage');$('stage').title=tr('plotKeys');
   $('filter').placeholder=tr('filter');flow();statusText();stages();draw();
 }
 $('lang').onchange=()=>{if(edited)$('apply')?.click();lang=$('lang').selectedIndex;staticLabels()};
@@ -173,24 +173,28 @@ function cancel(){
   worker?.terminate();worker=null;progress='';
 }
 function mark(){
+  invalidateNavigation();
   debugStop=null;docs[active].stale=true;remember();cancel();scheduleDraft();changed=true;lastError='';result=null;statusText();stages();draw();
 }
 $('editor').oninput=()=>{mark();flow()};
 function statusText(){
   $('run').innerHTML=icon(worker?'stop':'play')+tr(worker?'stop':'run');
   $('state').textContent=progress||tr(worker?'wait':result?'done':'changed');
-  if(debugStop&&result&&!worker)$('state').textContent=tr('paused')+' · '+debugStop.label;
+  if(debugStop&&result&&!worker)$('state').textContent=tr('paused')+' · '+(debugStop.out?tr('leaveMacro')+' · ':'')+debugStop.label;
   $('state').classList.toggle('pending',!result);
   $('error').hidden=!lastError;
-  const [l,key,info]=lastError.split('|');
-  $('error').textContent=key?tr('line')+' '+l+' · '+tr(key==='FILE'?'fileError':key==='GRID'?'gridError':key)+(info?' · '+info:''):lastError;
+  $('error').textContent=errorMessage(lastError);
+  if(!worker&&navigation().stopped){
+    $('state').textContent=tr('paused');
+    $('run').title=tr('restartRun');
+  }else $('run').title=tr(worker?'stop':'run');
   renderTabs();$('subtitle').textContent=fileName+(runUntil!=null&&result?' · '+tr('line')+' '+(runUntil+1):'');
 }
 function run(record=null,until=null,stopAt=null,watch=null){
   const view=docs[active].pendingView;delete docs[active].pendingView;
   if(edited)$('apply')?.click();cancel();flow();if(!record)result=null;lastError='';hidden.clear();
   runUntil=until;liveStep=null;lastOrigin=null;
-  if(!record)debugStop=stopAt;
+  if(!record){rememberRun(until,stopAt,watch);debugStop=stopAt}
   const revision=docs[active];
   if(!record&&!stopAt)revision.trace=null;
   if(watch)revision.trace={source:$('editor').value,fs:{...files},watch,events:[],reason:tr('wait'),date:new Date().toISOString()};
@@ -199,7 +203,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   if(strictICE){
     const parsed=winRead(input),violations=extensions(input,parsed);
     if(violations.length){
-      lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;statusText();stages();draw();return;
+      lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;saveRunError();statusText();stages();draw();return;
     }
     const pending=parsed.fields.filter(v=>v.empty);
     if(pending.length){fillWinFields(pending,()=>run(record,until,stopAt,watch));return}
@@ -207,22 +211,23 @@ function run(record=null,until=null,stopAt=null,watch=null){
   }
   let expanded;
   try{expanded=expandICE(input,files,iceKey,fileName)}
-  catch(e){lastError=e.message;if(trace)trace.reason=lastError;statusText();stages();draw();return}
+  catch(e){lastError=e.message;if(trace)trace.reason=lastError;saveRunError();statusText();stages();draw();return}
   if(trace)trace.expanded=expanded;
   const payload=record?.source??(debugStop?expanded.lines.slice(0,debugStop.limit).map(row=>row.text).join('\n'):input);
   const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
   try{worker=new Worker(url)}catch(e){lastError=tr('failed')+' · '+e.message}
   URL.revokeObjectURL(url);
   statusText();stages();draw();
-  if(!worker)return;
+  if(!worker){saveRunError();return}
   const running=worker;
   worker.onmessage=({data})=>{
     if(running!==worker)return;
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
       liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
-    cancel();lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;refreshProgress();
+    cancel();lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
     if(trace){
+      delete navigation().watch;
       trace.reason=lastError||tr(data.result?.stopped?'thresholdHit':'done');
       if(data.result?.stopped){
         const last=trace.events.at(-1);debugStop={line:last.line-1,limit:last.line,label:tr('thresholdHit')+' · '+last.line};
@@ -242,19 +247,27 @@ function run(record=null,until=null,stopAt=null,watch=null){
     $('quantity').value=style.ACTIVE||style.CARRIER||style.TOTAL||style.IDIV===false?'configured':'total';
     statusText();stages();
     for(const key of ['stage','quantity']){
-      if(view&&[...$(key).options].some(o=>o.value===view[key]))$(key).value=view[key];
+      const choice=view?.[key]??(key==='stage'?navigation().page:null);
+      if([...$(key).options].some(o=>o.value===choice))$(key).value=choice;
     }
     draw();
   };
-  worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');statusText();draw()};
+  worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');saveRunError();statusText();draw()};
   worker.postMessage([payload,files,record,watch,strictICE,null,compactMode]);
 }
-$('run').onclick=()=>{if(worker){if(docs[active].trace)docs[active].trace.reason=tr('stop');cancel();statusText();draw()}else run()};
+$('run').onclick=()=>{
+  if(worker)return interruptRun();
+  const nav=navigation();
+  if(nav.stopped)return run(null,nav.until??null,nav.point??null,nav.watch??null);
+  run();
+};
 
-function selectPreset(id,text=examples[id+'.ice']){
+
+function selectPreset(id,text=examples[id+'.ice'],restore=false){
+  if(!restore)recState().nav=readNavigation();
   preset=id;if(id){fileName=id+'.ice';files=builtinFiles(text);delete docs[active].branch}
   runUntil=null;$('editor').value=text;changed=false;visual=true;log=true;table=false;thermalView=false;$('stage').replaceChildren();$('scale').disabled=false;
-  focused=undefined;edited=false;historyList=[text];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();run()
+  focused=undefined;edited=false;historyList=[text];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
 }
 $('example').onchange=()=>{
   if(changed&&!confirm(tr('confirm'))){$('example').value=preset;return}

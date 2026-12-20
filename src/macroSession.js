@@ -1,12 +1,12 @@
 'use strict';
 // Editor events are separate from STEPS. Only command text enters a .mac.
-const recEvents=['MAC_WRITE','MAC_KEEP','NAME_ERR','ENTER','LEAVE','CLOSE','KEEP','REOPEN','TITLE','GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
+const recEvents=['PROFILE_CANCEL','PROFILE_OPEN','PLOT_PAGE','BREAK_SET','BREAK_BACK','INTERRUPT','RESTART','RUN_ERROR','ERROR_BACK','ERROR_NEXT','ERROR_GO','MAC_WRITE','MAC_KEEP','NAME_ERR','ENTER','LEAVE','CLOSE','KEEP','REOPEN','TITLE','GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
 function readSession(raw){
  if(!raw)return;
  const ok=s=>typeof s==='string'&&s.length<=8e6;
  const log=Array.isArray(raw.log)?raw.log.slice(-100).filter(a=>Array.isArray(a)&&a.length===4&&recEvents.includes(a[0])&&
   a.slice(1).every(v=>Number.isSafeInteger(v)&&v>=0)).map(a=>a.slice()):[];
- const state={log};
+ const state={log,nav:readNavigation(raw.nav)};
  if(ok(raw.retry?.text)&&ok(raw.retry.name))state.retry={text:raw.retry.text,name:raw.retry.name};
  if(ok(raw.partial))state.partial=raw.partial;
  if(state.partial===undefined&&ok(raw.preview)&&Number.isInteger(raw.cursor)&&raw.cursor>=0&&raw.cursor<=raw.preview.length&&(!raw.cursor||raw.preview[raw.cursor-1]==='\n')){

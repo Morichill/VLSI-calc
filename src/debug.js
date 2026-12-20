@@ -30,12 +30,12 @@ function traceDialog(){
     $('traceRows').children[i].scrollIntoView({block:'nearest'});
   }
   for(const el of $('traceRows').children)el.onclick=()=>select(+el.dataset.trace);
-  select(Math.max(0,ops.findIndex(op=>op.line===debugStop?.line)));
+  select(Math.max(0,ops.findIndex(op=>op.line===(debugStop??navigation().point)?.line)));
   function execute(i,out=false){
     const op=ops[i],row=rows[op.line],frame=row.stack.at(-1);
     const limit=out?frame.end:op.end+1;
     $('dialog').close();switchView('visual');
-    run(null,null,{limit,line:out?ops.findLast(o=>o.line<limit).line:op.line,label:(out?tr('leaveMacro')+' · ':'')+row.file+' #'+row.number+' · '+rows[limit-1].line});
+    run(null,null,{limit,line:out?ops.findLast(o=>o.line<limit).line:op.line,out,label:row.file+' #'+row.number+' · '+rows[limit-1].line});
   }
   $('stepThrough').onclick=()=>execute(index);
   $('stepOut').onclick=()=>execute(index,true);

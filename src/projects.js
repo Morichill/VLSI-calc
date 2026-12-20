@@ -58,8 +58,8 @@ function activate(index,keep=true){
   const d=docs[index];
   fileName=d.name;files=d.files;edited=false;recording=d.activeRecording??null;delete d.activeRecording;recordingLabel();
   documentEvent('ENTER');
-  d.pendingView={stage:d.stage,quantity:d.quantity};
-  selectPreset(d.preset||'',d.source);
+  d.pendingView={stage:d.stage??navigation().page,quantity:d.quantity};
+  selectPreset(d.preset||'',d.source,true);
   files=d.files;
   if(d.historyList){historyList=d.historyList;pointer=d.pointer}
   changed=!!d.changed;
@@ -148,14 +148,26 @@ async function importRoutes(chosen){
   }catch(e){failProject(e.message)}
 }
 async function openProfile(f){
-  const data=await f.text(),name=f.name.replaceAll('"',''),ref='FILE="'+name+'" ';
+  const owner=docs[active],sourceBefore=draftSource(),session=recording;
+  const data=await f.text();
+  if(owner!==docs[active]||sourceBefore!==draftSource()||recording!==session)return;
+  const name=f.name.replaceAll('"',''),ref='FILE="'+name+'" ';
   let source;
   if(/ICECREM Programmstatus/.test(data.slice(0,500)))source='DATA '+ref+'MODE="Load: Internal status file"';
   else if(/^\s*COMPO(SITE|WER) VERSION/.test(data))source='DATA '+ref+'MODE="Load: COMPOSITE & COMPOWER format" YPOS=0um';
   else{
-    const max=data.split(/\r?\n/).slice(4).reduce((m,l)=>{const v=parseFloat(l);return v>m&&v<1e6?v:m},.01);
+    let max=.01,skip=4;
+    for(const row of data.matchAll(/[^\r\n]*(?:\r\n?|\n|$)/g)){
+      if(skip>0){skip--;continue}
+      const v=parseFloat(row[0].replace(/[dD]/g,'e'));
+      if(v>max&&v<=1e6)max=v;
+    }
     source='GRID DXSI='+fmt(max/300,6)+'um XMAX='+max+'um\nDATA '+ref+'MODE="Load: Experimental profiles"';
   }
+  if(recording&&!confirm(labText('Приостановить запись и открыть профиль в отдельном маршруте?|Pause recording and open the profile in a separate route?|暂停录制并在单独流程中打开剖面？')+'\n'+name)){
+    navLog('PROFILE_CANCEL');return;
+  }
+  navLog('PROFILE_OPEN');
   addRoutes([{name:'profile.ice',source:source+'\nPLOT',files:{[iceKey(name)]:data}}]);
 }
 async function attachFiles(chosen){

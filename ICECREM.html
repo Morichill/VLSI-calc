@@ -36267,8 +36267,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     const key=inputPath(String(file));
     if(cache.has(key))return cache.get(key);
     if(!Object.hasOwn(files,key))fail('FILE',key);
-    const rows=files[key].split(/\r?\n/);
-    const oxide=Math.fround(Number(rows[3])), curves=[];
+    const rows=files[key].split(/\r\n?|\n/);
+    const oxide=Math.fround(Number(rows[3]?.replace(/[dD]/g,'e'))), curves=[];
     if(!Number.isFinite(oxide)||oxide<0)fail('PROFILE',key);
     let curve;
     for(let j=4;j<rows.length;j++){
@@ -45862,13 +45862,13 @@ const macroReference=[{"active":0,"close":0,"trace":[{"cmd":98,"before":0,"after
 
 'use strict';
 // Editor events are separate from STEPS. Only command text enters a .mac.
-const recEvents=['MAC_WRITE','MAC_KEEP','NAME_ERR','ENTER','LEAVE','CLOSE','KEEP','REOPEN','TITLE','GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
+const recEvents=['PROFILE_CANCEL','PROFILE_OPEN','PLOT_PAGE','BREAK_SET','BREAK_BACK','INTERRUPT','RESTART','RUN_ERROR','ERROR_BACK','ERROR_NEXT','ERROR_GO','MAC_WRITE','MAC_KEEP','NAME_ERR','ENTER','LEAVE','CLOSE','KEEP','REOPEN','TITLE','GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
 function readSession(raw){
  if(!raw)return;
  const ok=s=>typeof s==='string'&&s.length<=8e6;
  const log=Array.isArray(raw.log)?raw.log.slice(-100).filter(a=>Array.isArray(a)&&a.length===4&&recEvents.includes(a[0])&&
   a.slice(1).every(v=>Number.isSafeInteger(v)&&v>=0)).map(a=>a.slice()):[];
- const state={log};
+ const state={log,nav:readNavigation(raw.nav)};
  if(ok(raw.retry?.text)&&ok(raw.retry.name))state.retry={text:raw.retry.text,name:raw.retry.name};
  if(ok(raw.partial))state.partial=raw.partial;
  if(state.partial===undefined&&ok(raw.preview)&&Number.isInteger(raw.cursor)&&raw.cursor>=0&&raw.cursor<=raw.preview.length&&(!raw.cursor||raw.preview[raw.cursor-1]==='\n')){
@@ -46100,6 +46100,129 @@ function macroBackupName(name){
  return dot<0?name+'.~':name.length-dot<4?name+'~':name.slice(0,-1)+'~';
 }
 
+const navigationReference={"data":[[1,[["DLMESS",0]],0],[2,[["DSSTAT",null]],0],[3,[["DLSTAT",null]],0],[4,[["DLMESS",1]],1],[5,[["DLMESS",2]],0],[6,[["DEVINT",null]],0],[7,[["CMPWRT",null]],0],[8,[["CMPRD",null]],1],[9,[["EXPFMT",null]],0]],"plot":[{"msg":256,"key":34,"retain":0,"events":[["_COVER_SENDMESSAGE",42,273,16,0]],"after":[0,7,8]},{"msg":256,"key":33,"retain":0,"events":[["_COVER_SENDMESSAGE",42,273,16,0]],"after":[0,7,8]},{"msg":16,"key":0,"retain":0,"events":[["ENABLEWINDOW",0,1],["ENABLEWINDOW",0,1],["_COVER_SENDMESSAGE",0,547,42,0]],"after":[0,7,8]},{"msg":2,"key":0,"retain":0,"events":[["DELETEMETAFILE",7],["DELETEMETAFILE",8]],"after":[1,0,0]},{"msg":2,"key":0,"retain":1,"events":[["DELETEMETAFILE",7]],"after":[1,0,8]}],"steps":[{"current":2,"requested":4,"count":0,"selection":0,"target":4,"base":2,"events":[]},{"current":4,"requested":2,"count":0,"selection":0,"target":2,"base":0,"events":["RESINP"]},{"current":2,"requested":2,"count":0,"selection":0,"target":2,"base":2,"events":[]},{"current":2,"requested":0,"count":5,"selection":-1,"target":4,"base":2,"events":[]},{"current":2,"requested":0,"count":5,"selection":7,"target":4,"base":2,"events":[]},{"current":3,"requested":0,"count":5,"selection":2,"target":2,"base":0,"events":["RESINP"]}],"abort":[[[272,0,0,0],[273,1,0,0],[273,2,1,1],[273,2,1,1],[272,0,0,0]],[[272,0,0,0],[273,1,0,0],[273,2,1,1],[273,2,1,1],[272,0,0,0]]],"error":[{"msg":273,"key":1,"retain":0,"events":[["ENDDIALOG",42,1]],"after":[0,7,8]},{"msg":273,"key":2,"retain":0,"events":[],"after":[0,7,8]}]};
+
+'use strict';
+// Only small, language-independent bookmarks belong in project files.
+function readNavigation(raw={}){
+ const index=v=>Number.isSafeInteger(v)&&v>=0&&v<1e7;
+ const page=v=>v==='all'||(typeof v==='string'&&/^\d{1,7}$/.test(v));
+ const nav={errors:[]};
+ if(!raw)return nav;
+ if(page(raw.page))nav.page=raw.page;
+ if(page(raw.previous))nav.previous=raw.previous;
+ const b=raw.point;
+ if(index(b?.line)&&index(b.limit)&&b.limit>b.line&&typeof b.label==='string')
+   nav.point={line:b.line,limit:b.limit,label:b.label.slice(0,256),out:b.out===true};
+ if(raw.stopped===true)nav.stopped=true;
+ if(index(raw.until))nav.until=raw.until;
+ const w=raw.watch;
+ if(index(w?.node)&&w.node>0&&w.node<=400&&['B','P','Sb','As','Ga','Al'].includes(w.element)&&
+    (w.threshold===null||Number.isFinite(w.threshold)&&w.threshold>=0))
+   nav.watch={node:w.node,element:w.element,threshold:w.threshold};
+ if(Array.isArray(raw.errors))nav.errors=raw.errors.slice(-16).filter(e=>index(e?.line)&&
+   ['error','origin','source'].every(k=>typeof e[k]==='string')).map(e=>({
+    line:e.line,error:e.error.slice(0,512),origin:e.origin.slice(0,512),source:e.source.slice(0,512)}));
+ if(index(raw.cursor)&&raw.cursor<nav.errors.length)nav.cursor=raw.cursor;
+ return nav;
+}
+function navigation(){return recState().nav??=readNavigation()}
+function navLog(code){
+ recLog(code,!!recording,!!recording,recording?.join('\n').length||0);
+}
+function invalidateNavigation(){
+ const nav=navigation();
+ delete nav.point;delete nav.until;delete nav.watch;delete nav.page;delete nav.previous;delete nav.stopped;
+}
+function plotChange(){
+ const nav=navigation(),next=$('stage').value;
+ nav.previous=nav.page??(result?.plots.length>1?'all':'0');
+ nav.page=next;
+ navLog('PLOT_PAGE');
+}
+function plotKeys(e){
+ const list=e.currentTarget;
+ if(!['PageDown','PageUp','Escape'].includes(e.key)||!result)return;
+ const index=e.key==='Escape'?[...list.options].findIndex(o=>o.value===navigation().previous):
+    list.selectedIndex+(e.key==='PageDown'?1:-1);
+ e.preventDefault();
+ if(index<0||index>=list.options.length||index===list.selectedIndex)return;
+ list.selectedIndex=index;list.onchange();
+}
+function rememberRun(until,stop,watch){
+ const nav=navigation();
+ if(nav.stopped)navLog('RESTART');
+ nav.stopped=false;nav.until=until;nav.watch=watch;
+ if(stop&&stop!==nav.point)navLog(nav.point&&stop.line<nav.point.line?'BREAK_BACK':'BREAK_SET');
+ nav.point=stop;
+}
+function interruptRun(){
+ if(!worker)return;
+ if(docs[active].trace)docs[active].trace.reason=tr('stop');
+ cancel();
+ navigation().stopped=true;
+ navLog('INTERRUPT');
+ statusText();refreshProgress();draw();
+}
+function restoreRun(){
+ const nav=navigation();
+ if(nav.stopped){
+  lastOrigin=liveStep=debugStop=result=null;lastError='';runUntil=null;
+  statusText();stages();draw();return;
+ }
+ run(null,nav.until??null,nav.point??null,nav.watch??null);
+}
+function saveRunError(){
+ if(!lastError)return;
+ const line=lastOrigin?.rootLine||Number(lastError.split('|')[0])||0;
+ const item={error:lastError.slice(0,512),line,origin:lastOrigin?(originLabel(lastOrigin)+'\n'+lastOrigin.text).slice(0,512):'',
+   source:($('editor').value.split('\n')[line-1]||'').slice(0,512)};
+ const entries=navigation().errors;
+ if(Object.keys(item).every(k=>entries.at(-1)?.[k]===item[k]))return;
+ delete navigation().cursor;
+ entries.push(item);if(entries.length>16)entries.shift();
+ navLog('RUN_ERROR');
+}
+function errorMessage(error){
+ const [l,key,info]=error.split('|');
+ return key?tr('line')+' '+l+' · '+tr(key==='FILE'?'fileError':key==='GRID'?'gridError':key)+(info?' · '+info:''):error;
+}
+function errorHistory(latest=false){
+ const list=navigation().errors;
+ if(!list.length)return dialog(tr('errorsBack'),esc(tr('noIssues')));
+ let i=latest===true?list.length-1:navigation().cursor??list.length-1;
+ function show(){
+  navigation().cursor=i;
+  const e=list[i],lines=sourceLines(),match=s=>s===e.source&&!!s;
+  let line=e.line-1;
+  if(!match(lines[line])){
+   line=lines.findIndex(match);
+   if(line!==lines.findLastIndex(match))line=-1;
+  }
+  dialog(tr('errorsBack'),'<div class="actions"><button id="olderError">← '+tr('olderError')+'</button>'+
+    (i+1)+' / '+list.length+'<button id="newerError">'+tr('newerError')+' →</button></div><p>'+
+    esc(errorMessage(e.error))+'</p><pre id="errorSource">'+esc(e.origin+'\n'+e.source)+'</pre>'+
+    btn('goError','fix')+(line<0?'<p>'+tr('staleError')+'</p>':''));
+  $('olderError').disabled=!i;$('newerError').disabled=i===list.length-1;
+  $('olderError').onclick=()=>{i--;navLog('ERROR_BACK');show()};
+  $('newerError').onclick=()=>{i++;navLog('ERROR_NEXT');show()};
+  $('goError').disabled=line<0;
+  $('goError').onclick=()=>{
+   $('dialog').close();switchView('code');
+   const token=e.error.split('|')[2]?.split(' ')[0]||'',issue=findIssues().find(v=>v.line===line);
+   if(issue)jumpToken(line,issue.start,issue.length);
+   else jumpToken(line,Math.max(0,e.source.toUpperCase().indexOf(token.toUpperCase())),token.length||e.source.length);
+   navLog('ERROR_GO');
+  };
+ }
+ show();
+}
+function navigationReport(){
+ return '<details id="navProof"><summary>Win386 · PLOTWNDPROC / StepTo_ / CancelTest_ / ERRTXTDLGPROC / DATA</summary><p>'+
+ labText('Обе клавиши передают WM_COMMAND 16. Перелистывание и журнал ошибок добавлены в Studio.|Both keys send WM_COMMAND 16. Paging and error history are Studio extensions.|两个键都发送 WM_COMMAND 16。翻页和错误历史由 Studio 提供。')+
+ '</p><pre style="white-space:pre-wrap">'+esc(JSON.stringify(navigationReference,null,2))+'</pre></details>';
+}
+
 'use strict';
 // Watcom sprintf("%g") uses six significant digits and three exponent digits.
 function winGeneral(x){
@@ -46302,7 +46425,7 @@ function staticLabels(){
   const q=$('quantity').value||'total';
   $('quantity').innerHTML=['total','active','both','fraction','signedNet','net','configured',...Object.keys(units)].map(id=>opt(id,tr(id))).join('');
   $('quantity').value=q;
-  $('quantity').ariaLabel=tr('conc');$('example').ariaLabel=tr('recipe');$('stage').ariaLabel=tr('stage');
+  $('quantity').ariaLabel=tr('conc');$('example').ariaLabel=tr('recipe');$('stage').ariaLabel=tr('stage');$('stage').title=tr('plotKeys');
   $('filter').placeholder=tr('filter');flow();statusText();stages();draw();
 }
 $('lang').onchange=()=>{if(edited)$('apply')?.click();lang=$('lang').selectedIndex;staticLabels()};
@@ -46413,24 +46536,28 @@ function cancel(){
   worker?.terminate();worker=null;progress='';
 }
 function mark(){
+  invalidateNavigation();
   debugStop=null;docs[active].stale=true;remember();cancel();scheduleDraft();changed=true;lastError='';result=null;statusText();stages();draw();
 }
 $('editor').oninput=()=>{mark();flow()};
 function statusText(){
   $('run').innerHTML=icon(worker?'stop':'play')+tr(worker?'stop':'run');
   $('state').textContent=progress||tr(worker?'wait':result?'done':'changed');
-  if(debugStop&&result&&!worker)$('state').textContent=tr('paused')+' · '+debugStop.label;
+  if(debugStop&&result&&!worker)$('state').textContent=tr('paused')+' · '+(debugStop.out?tr('leaveMacro')+' · ':'')+debugStop.label;
   $('state').classList.toggle('pending',!result);
   $('error').hidden=!lastError;
-  const [l,key,info]=lastError.split('|');
-  $('error').textContent=key?tr('line')+' '+l+' · '+tr(key==='FILE'?'fileError':key==='GRID'?'gridError':key)+(info?' · '+info:''):lastError;
+  $('error').textContent=errorMessage(lastError);
+  if(!worker&&navigation().stopped){
+    $('state').textContent=tr('paused');
+    $('run').title=tr('restartRun');
+  }else $('run').title=tr(worker?'stop':'run');
   renderTabs();$('subtitle').textContent=fileName+(runUntil!=null&&result?' · '+tr('line')+' '+(runUntil+1):'');
 }
 function run(record=null,until=null,stopAt=null,watch=null){
   const view=docs[active].pendingView;delete docs[active].pendingView;
   if(edited)$('apply')?.click();cancel();flow();if(!record)result=null;lastError='';hidden.clear();
   runUntil=until;liveStep=null;lastOrigin=null;
-  if(!record)debugStop=stopAt;
+  if(!record){rememberRun(until,stopAt,watch);debugStop=stopAt}
   const revision=docs[active];
   if(!record&&!stopAt)revision.trace=null;
   if(watch)revision.trace={source:$('editor').value,fs:{...files},watch,events:[],reason:tr('wait'),date:new Date().toISOString()};
@@ -46439,7 +46566,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   if(strictICE){
     const parsed=winRead(input),violations=extensions(input,parsed);
     if(violations.length){
-      lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;statusText();stages();draw();return;
+      lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;saveRunError();statusText();stages();draw();return;
     }
     const pending=parsed.fields.filter(v=>v.empty);
     if(pending.length){fillWinFields(pending,()=>run(record,until,stopAt,watch));return}
@@ -46447,22 +46574,23 @@ function run(record=null,until=null,stopAt=null,watch=null){
   }
   let expanded;
   try{expanded=expandICE(input,files,iceKey,fileName)}
-  catch(e){lastError=e.message;if(trace)trace.reason=lastError;statusText();stages();draw();return}
+  catch(e){lastError=e.message;if(trace)trace.reason=lastError;saveRunError();statusText();stages();draw();return}
   if(trace)trace.expanded=expanded;
   const payload=record?.source??(debugStop?expanded.lines.slice(0,debugStop.limit).map(row=>row.text).join('\n'):input);
   const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
   try{worker=new Worker(url)}catch(e){lastError=tr('failed')+' · '+e.message}
   URL.revokeObjectURL(url);
   statusText();stages();draw();
-  if(!worker)return;
+  if(!worker){saveRunError();return}
   const running=worker;
   worker.onmessage=({data})=>{
     if(running!==worker)return;
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
       liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
-    cancel();lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;refreshProgress();
+    cancel();lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
     if(trace){
+      delete navigation().watch;
       trace.reason=lastError||tr(data.result?.stopped?'thresholdHit':'done');
       if(data.result?.stopped){
         const last=trace.events.at(-1);debugStop={line:last.line-1,limit:last.line,label:tr('thresholdHit')+' · '+last.line};
@@ -46482,19 +46610,27 @@ function run(record=null,until=null,stopAt=null,watch=null){
     $('quantity').value=style.ACTIVE||style.CARRIER||style.TOTAL||style.IDIV===false?'configured':'total';
     statusText();stages();
     for(const key of ['stage','quantity']){
-      if(view&&[...$(key).options].some(o=>o.value===view[key]))$(key).value=view[key];
+      const choice=view?.[key]??(key==='stage'?navigation().page:null);
+      if([...$(key).options].some(o=>o.value===choice))$(key).value=choice;
     }
     draw();
   };
-  worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');statusText();draw()};
+  worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');saveRunError();statusText();draw()};
   worker.postMessage([payload,files,record,watch,strictICE,null,compactMode]);
 }
-$('run').onclick=()=>{if(worker){if(docs[active].trace)docs[active].trace.reason=tr('stop');cancel();statusText();draw()}else run()};
+$('run').onclick=()=>{
+  if(worker)return interruptRun();
+  const nav=navigation();
+  if(nav.stopped)return run(null,nav.until??null,nav.point??null,nav.watch??null);
+  run();
+};
 
-function selectPreset(id,text=examples[id+'.ice']){
+
+function selectPreset(id,text=examples[id+'.ice'],restore=false){
+  if(!restore)recState().nav=readNavigation();
   preset=id;if(id){fileName=id+'.ice';files=builtinFiles(text);delete docs[active].branch}
   runUntil=null;$('editor').value=text;changed=false;visual=true;log=true;table=false;thermalView=false;$('stage').replaceChildren();$('scale').disabled=false;
-  focused=undefined;edited=false;historyList=[text];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();run()
+  focused=undefined;edited=false;historyList=[text];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
 }
 $('example').onchange=()=>{
   if(changed&&!confirm(tr('confirm'))){$('example').value=preset;return}
@@ -56744,7 +56880,9 @@ function draw(){
 }
 $('scale').onclick=()=>{log=!log;draw()};
 $('view').onclick=()=>{table=!table;draw()};
+$('stage').onkeydown=plotKeys;
 for(const id of ['quantity','stage','refs'])$(id).onchange=()=>{
+  if(id==='stage')plotChange();
   hidden.clear();
   const signed=['phi','charge'].includes($('quantity').value);
   $('scale').disabled=signed;
@@ -57125,6 +57263,10 @@ function showMobility(){
 let runUntil=null,liveStep=null,recording=null;
 icons.printer='M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1';
 Object.assign(strings,{
+ errorsBack:'История ошибок|Error history|错误历史',olderError:'Раньше|Older|上一条',newerError:'Позже|Newer|下一条',
+ staleError:'Строка изменена или неоднозначна|Line has changed or is ambiguous|行已更改或不唯一',
+ plotKeys:'Page Up / Page Down — сменить этап, Esc — вернуться|Page Up / Page Down to change stage, Esc to return|Page Up / Page Down 切换阶段，Esc 返回',
+ restartRun:'Повторить остановленный расчёт с начала|Restart stopped run from the beginning|从头重新运行已停止的计算',
  configured:'По PARAMS|As configured|按 PARAMS',
  services:'Сервис|Tools|工具',printing:'Печать и предпросмотр|Print and preview|打印与预览',printNow:'Печать|Print|打印',preview:'Предпросмотр|Preview|预览',
  macro:'Макросы и вставка файла|Macros and file insertion|宏与插入文件',beginRec:'Записать команды|Record commands|录制命令',finishRec:'Завершить запись|Finish recording|结束录制',recording:'Идёт запись|Recording|录制中',insert:'Вставить перед выбранной строкой|Insert before selected line|在所选行前插入',macroNote:'Запись сохраняет добавленные и применённые команды. Выберите диапазон для сохранения части сценария. Откройте .mac вместе с .ice при использовании ссылки MACRO FILE.|Recording captures added and applied commands. Select a range to save part of a recipe. For MACRO FILE, open the .mac and .ice files together.|录制新增和应用的命令。选择范围以保存部分脚本。使用 MACRO FILE 时请同时打开 .mac 和 .ice 文件。',
@@ -57148,7 +57290,7 @@ function beforeStep(txt){
 }
 function serviceMenu(){
   if(edited)$('apply')?.click();
-  const actions={toolbox:()=>{$('dialog').close();$('add').click()},macro:()=>macroDialog(),macroTrace:traceDialog,debuggerLabel:debugDialog,compat:compatDialog,statusIO:stateDialog,
+  const actions={toolbox:()=>{$('dialog').close();$('add').click()},macro:()=>macroDialog(),macroTrace:traceDialog,debuggerLabel:debugDialog,errorsBack:errorHistory,compat:compatDialog,statusIO:stateDialog,
     runTo:()=>{$('dialog').close();run(null,selectedStep()?.end??null)},progress:progressDialog,logbook:logDialog,
     docConfig:()=>commandDialog('DOCUMENT'),printParams:()=>commandDialog('PLOT'),printMask:()=>printColumns(),printing:printSetup,
     info:()=>dialog(tr('info'),'<h3>VLSI Studio · ICECREM 4.3</h3><p>ICECREM for WINDOWS · 22.05.1996 · FhG-IIS-B</p><p>'+tr('guide2')+'</p><p>SHA-256 · icecrem.exe</p><code>40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae</code>')};
@@ -57259,18 +57401,7 @@ function refreshProgress(){
   $('stopRun').onclick=()=>{$('run').click();refreshProgress()};
 }
 $('state').onclick=progressDialog;
-$('error').onclick=()=>{
-  const n=lastOrigin?.rootLine||Number(lastError.split('|')[0]);
-  dialog(tr('details'),'<p>'+esc($('error').textContent)+'</p><pre>'+esc(lastOrigin?originLabel(lastOrigin)+'\n'+lastOrigin.text+'\n':'')+esc($('editor').value.split('\n')[n-1]||'')+'</pre>'+btn('goError','fix'));
-  $('goError').onclick=()=>{
-    $('dialog').close();switchView('code');
-    const token=lastError.split('|')[2]?.split(' ')[0]||'';
-    const issue=findIssues().find(v=>v.line===n-1);
-    const line=Math.max(0,(n||1)-1),row=sourceLines()[line]||'';
-    if(issue)jumpToken(line,issue.start,issue.length);
-    else jumpToken(line,Math.max(0,row.toUpperCase().indexOf(token.toUpperCase())),token.length||row.length);
-  };
-};
+$('error').onclick=()=>{saveRunError();errorHistory(true)};
 function processLog(){
   const lines=[fileName,$('state').textContent,lastError,...(result?.macros||[]).map(v=>'MACRO '+v.depth+' · '+v.file),result?.macroMessage||''];
   if(result)for(const [i,r] of result.plots.entries()){
@@ -57498,8 +57629,8 @@ function activate(index,keep=true){
   const d=docs[index];
   fileName=d.name;files=d.files;edited=false;recording=d.activeRecording??null;delete d.activeRecording;recordingLabel();
   documentEvent('ENTER');
-  d.pendingView={stage:d.stage,quantity:d.quantity};
-  selectPreset(d.preset||'',d.source);
+  d.pendingView={stage:d.stage??navigation().page,quantity:d.quantity};
+  selectPreset(d.preset||'',d.source,true);
   files=d.files;
   if(d.historyList){historyList=d.historyList;pointer=d.pointer}
   changed=!!d.changed;
@@ -57588,14 +57719,26 @@ async function importRoutes(chosen){
   }catch(e){failProject(e.message)}
 }
 async function openProfile(f){
-  const data=await f.text(),name=f.name.replaceAll('"',''),ref='FILE="'+name+'" ';
+  const owner=docs[active],sourceBefore=draftSource(),session=recording;
+  const data=await f.text();
+  if(owner!==docs[active]||sourceBefore!==draftSource()||recording!==session)return;
+  const name=f.name.replaceAll('"',''),ref='FILE="'+name+'" ';
   let source;
   if(/ICECREM Programmstatus/.test(data.slice(0,500)))source='DATA '+ref+'MODE="Load: Internal status file"';
   else if(/^\s*COMPO(SITE|WER) VERSION/.test(data))source='DATA '+ref+'MODE="Load: COMPOSITE & COMPOWER format" YPOS=0um';
   else{
-    const max=data.split(/\r?\n/).slice(4).reduce((m,l)=>{const v=parseFloat(l);return v>m&&v<1e6?v:m},.01);
+    let max=.01,skip=4;
+    for(const row of data.matchAll(/[^\r\n]*(?:\r\n?|\n|$)/g)){
+      if(skip>0){skip--;continue}
+      const v=parseFloat(row[0].replace(/[dD]/g,'e'));
+      if(v>max&&v<=1e6)max=v;
+    }
     source='GRID DXSI='+fmt(max/300,6)+'um XMAX='+max+'um\nDATA '+ref+'MODE="Load: Experimental profiles"';
   }
+  if(recording&&!confirm(labText('Приостановить запись и открыть профиль в отдельном маршруте?|Pause recording and open the profile in a separate route?|暂停录制并在单独流程中打开剖面？')+'\n'+name)){
+    navLog('PROFILE_CANCEL');return;
+  }
+  navLog('PROFILE_OPEN');
   addRoutes([{name:'profile.ice',source:source+'\nPLOT',files:{[iceKey(name)]:data}}]);
 }
 async function attachFiles(chosen){
@@ -58169,12 +58312,12 @@ function traceDialog(){
     $('traceRows').children[i].scrollIntoView({block:'nearest'});
   }
   for(const el of $('traceRows').children)el.onclick=()=>select(+el.dataset.trace);
-  select(Math.max(0,ops.findIndex(op=>op.line===debugStop?.line)));
+  select(Math.max(0,ops.findIndex(op=>op.line===(debugStop??navigation().point)?.line)));
   function execute(i,out=false){
     const op=ops[i],row=rows[op.line],frame=row.stack.at(-1);
     const limit=out?frame.end:op.end+1;
     $('dialog').close();switchView('visual');
-    run(null,null,{limit,line:out?ops.findLast(o=>o.line<limit).line:op.line,label:(out?tr('leaveMacro')+' · ':'')+row.file+' #'+row.number+' · '+rows[limit-1].line});
+    run(null,null,{limit,line:out?ops.findLast(o=>o.line<limit).line:op.line,out,label:row.file+' #'+row.number+' · '+rows[limit-1].line});
   }
   $('stepThrough').onclick=()=>execute(index);
   $('stepOut').onclick=()=>execute(index,true);
@@ -58420,7 +58563,7 @@ function compatDialog(){
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
-    recReport()+editorReport()+documentReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
+    recReport()+editorReport()+documentReport()+navigationReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
     '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
     section('codes',rows(Object.entries(commandCodes)))+section('addresses',rows(state))+
     section('precision',rows([['№','ICE','Number','Float32','Δ'],...floats]))+

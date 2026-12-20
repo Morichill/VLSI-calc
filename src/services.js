@@ -2,6 +2,10 @@
 let runUntil=null,liveStep=null,recording=null;
 icons.printer='M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1';
 Object.assign(strings,{
+ errorsBack:'История ошибок|Error history|错误历史',olderError:'Раньше|Older|上一条',newerError:'Позже|Newer|下一条',
+ staleError:'Строка изменена или неоднозначна|Line has changed or is ambiguous|行已更改或不唯一',
+ plotKeys:'Page Up / Page Down — сменить этап, Esc — вернуться|Page Up / Page Down to change stage, Esc to return|Page Up / Page Down 切换阶段，Esc 返回',
+ restartRun:'Повторить остановленный расчёт с начала|Restart stopped run from the beginning|从头重新运行已停止的计算',
  configured:'По PARAMS|As configured|按 PARAMS',
  services:'Сервис|Tools|工具',printing:'Печать и предпросмотр|Print and preview|打印与预览',printNow:'Печать|Print|打印',preview:'Предпросмотр|Preview|预览',
  macro:'Макросы и вставка файла|Macros and file insertion|宏与插入文件',beginRec:'Записать команды|Record commands|录制命令',finishRec:'Завершить запись|Finish recording|结束录制',recording:'Идёт запись|Recording|录制中',insert:'Вставить перед выбранной строкой|Insert before selected line|在所选行前插入',macroNote:'Запись сохраняет добавленные и применённые команды. Выберите диапазон для сохранения части сценария. Откройте .mac вместе с .ice при использовании ссылки MACRO FILE.|Recording captures added and applied commands. Select a range to save part of a recipe. For MACRO FILE, open the .mac and .ice files together.|录制新增和应用的命令。选择范围以保存部分脚本。使用 MACRO FILE 时请同时打开 .mac 和 .ice 文件。',
@@ -25,7 +29,7 @@ function beforeStep(txt){
 }
 function serviceMenu(){
   if(edited)$('apply')?.click();
-  const actions={toolbox:()=>{$('dialog').close();$('add').click()},macro:()=>macroDialog(),macroTrace:traceDialog,debuggerLabel:debugDialog,compat:compatDialog,statusIO:stateDialog,
+  const actions={toolbox:()=>{$('dialog').close();$('add').click()},macro:()=>macroDialog(),macroTrace:traceDialog,debuggerLabel:debugDialog,errorsBack:errorHistory,compat:compatDialog,statusIO:stateDialog,
     runTo:()=>{$('dialog').close();run(null,selectedStep()?.end??null)},progress:progressDialog,logbook:logDialog,
     docConfig:()=>commandDialog('DOCUMENT'),printParams:()=>commandDialog('PLOT'),printMask:()=>printColumns(),printing:printSetup,
     info:()=>dialog(tr('info'),'<h3>VLSI Studio · ICECREM 4.3</h3><p>ICECREM for WINDOWS · 22.05.1996 · FhG-IIS-B</p><p>'+tr('guide2')+'</p><p>SHA-256 · icecrem.exe</p><code>40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae</code>')};
@@ -136,18 +140,7 @@ function refreshProgress(){
   $('stopRun').onclick=()=>{$('run').click();refreshProgress()};
 }
 $('state').onclick=progressDialog;
-$('error').onclick=()=>{
-  const n=lastOrigin?.rootLine||Number(lastError.split('|')[0]);
-  dialog(tr('details'),'<p>'+esc($('error').textContent)+'</p><pre>'+esc(lastOrigin?originLabel(lastOrigin)+'\n'+lastOrigin.text+'\n':'')+esc($('editor').value.split('\n')[n-1]||'')+'</pre>'+btn('goError','fix'));
-  $('goError').onclick=()=>{
-    $('dialog').close();switchView('code');
-    const token=lastError.split('|')[2]?.split(' ')[0]||'';
-    const issue=findIssues().find(v=>v.line===n-1);
-    const line=Math.max(0,(n||1)-1),row=sourceLines()[line]||'';
-    if(issue)jumpToken(line,issue.start,issue.length);
-    else jumpToken(line,Math.max(0,row.toUpperCase().indexOf(token.toUpperCase())),token.length||row.length);
-  };
-};
+$('error').onclick=()=>{saveRunError();errorHistory(true)};
 function processLog(){
   const lines=[fileName,$('state').textContent,lastError,...(result?.macros||[]).map(v=>'MACRO '+v.depth+' · '+v.file),result?.macroMessage||''];
   if(result)for(const [i,r] of result.plots.entries()){
