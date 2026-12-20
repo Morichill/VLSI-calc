@@ -47,12 +47,13 @@ function compatDialog(){
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
-    recReport()+editorReport()+documentReport()+navigationReport()+branchReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
+    kernelPanel()+recReport()+editorReport()+documentReport()+navigationReport()+branchReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
     '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
     section('codes',rows(Object.entries(commandCodes)))+section('addresses',rows(state))+
     section('precision',rows([['№','ICE','Number','Float32','Δ'],...floats]))+
     section('resets',rows((result?.resets||[]).map(e=>[e.line,'N '+e.n+' → '+e.newN,'ELEM '+e.elements+' → '+e.newElements,'Si '+fmt(e.oxide)+' → '+fmt(e.newOxide)])))+
     section('checks',rows(compare))+section('branches',rows(coverage)));
+  $('checkKernel').onclick=checkKernel;
   $('iceBench').onclick=iceWorkshop;
   $('strictICE').onchange=e=>{strictICE=e.target.checked;$('services').classList.toggle('strict',strictICE)};
 }

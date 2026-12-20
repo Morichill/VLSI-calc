@@ -4,6 +4,7 @@ with experiment('pearson') as calc:
     a=calc()
     assert abs(a['peak']-a['mean'])>.01
     g=calc(mode='normal')
+    assert abs(g['components'][0]['limit']-1.801)<1e-6
     assert abs(g['peak']-g['mean'])<.001 and g['left']>0
     for q in [a,g,calc(mode='double')]:
         assert math.isclose(q['left']+q['right']+q['retained'],1e15)

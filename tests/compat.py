@@ -28,6 +28,12 @@ with sync_playwright() as pw:
     assert 'ELEM' in p.text_content('#compat-resets')
     assert 'PLOTER' in p.text_content('#compat-checks')
     assert 'OXID2' in p.text_content('#compat-branches')
+    p.click('#kernelPanel summary')
+    for _ in range(2):
+        p.click('#checkKernel')
+        p.wait_for_function("!document.querySelector('#checkKernel').disabled")
+        report=p.inner_text('#kernelResult')
+        assert 'CUMIN × 245' in report and ' = 0' in report and '22-MAI-96' in report,report
     p.check('#strictICE')
     p.click('#close')
     for example in ('ex7','ex9'):
