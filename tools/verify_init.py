@@ -22,12 +22,13 @@ fs.readFileSync(0).copy(b);
 k.io.legacyDate=true;
 k.io.now=new Date(...JSON.parse(process.argv[1]));
 k.io.documentLine=s=>lines.push(s);
+if(process.argv[3])k.I[0x90000/4]=Number(process.argv[3]);
 const run=()=>k.invoke('DOINIT',[0x90000]);
 run();
 if(process.argv[2]==='2')run();
 process.stdout.write(Buffer.concat([b,Buffer.from(lines.join(''),'latin1')]));
 """
-def sample(flag,date,seed,repeat):
+def sample(flag,date,seed,repeat,cold=False):
     m=Machine()
     m.put(0x90000,flag)
     m.m.mem_write(0x697e0,bytes([seed])*(0x90000-0x697e0))
@@ -43,9 +44,10 @@ def sample(flag,date,seed,repeat):
     m.hook('GETTIM',lambda:clock(date[3:]))
     m.hook('ShowDocu_',lambda:m.ret())
     m.hook('DocuOutput_',lambda:(lines.append(bytes(m.m.mem_read(m.r(R[0]),132))),m.ret()))
-    reads,writes=set(),set()
+    reads,writes,initial=set(),set(),set()
     def access(uc,kind,a,size,value,user):
         if a>=0xe0000:return
+        if kind==UC_MEM_READ:initial.update(i for i in range(a,a+size) if i not in writes)
         (reads if kind==UC_MEM_READ else writes).update(range(a,a+size))
     m.m.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,access)
     for _ in range(repeat):
@@ -54,6 +56,11 @@ def sample(flag,date,seed,repeat):
     expected=bytes(m.m.mem_read(start,end-start))+b''.join(lines)
     args=date.copy();args[1]-=1
     actual=check_output(['node','-e',js,json.dumps(args),str(repeat)],input=before)
+    if cold:
+        clean=check_output(['node','-e',js,json.dumps(args),str(repeat),str(flag)],input=b'')
+        diff=[(hex(a),clean[a-start],expected[a-start]) for a in sorted(writes) if start<=a<end and clean[a-start]!=expected[a-start]]
+        assert not diff and clean[end-start:]==expected[end-start:],(len(diff),diff[:10])
+        return dict(flag=flag,initial=spans(initial),touched=len(writes),lines=len(lines))
     if actual!=expected:
         diff=[(hex(start+j),a,b) for j,(a,b) in enumerate(zip(actual,expected)) if a!=b]
         raise AssertionError((flag,len(actual),len(expected),len(diff),diff[:12]))
@@ -69,6 +76,7 @@ def bench():
             print(check_output(['node','--expose-gc','-e',"""
 const k=require(process.argv[1])();
 k.I[0x90000/4]=1;k.io.now=new Date(1996,4,22,14,2,1);
+if(process.argv[3])k.I[0x90000/4]=Number(process.argv[3]);
 const run=()=>k.invoke('DOINIT',[0x90000]);
 for(let j=0;j<500;j++)run();
 global.gc();const t=performance.now();
@@ -84,4 +92,10 @@ if __name__=='__main__':
     if '--write' in sys.argv:path.write_bytes(text.encode())
     else:assert path.read_text()==text
     print([(c['flag'],c['writtenBytes'],c['lines']) for c in cases])
+    cold=[sample(f,[1996,5,22,14,2,1],0,1,True) for f in (0,1,-1)]
+    path=Path('tests/cold_init.json')
+    text=json.dumps(cold,indent=1)+'\n'
+    if '--write' in sys.argv:path.write_bytes(text.encode())
+    else:assert path.read_text()==text
+    print('Fresh kernel vs original, first-read spans', [len(r['initial']) for r in cold])
     if '--bench' in sys.argv:bench()
