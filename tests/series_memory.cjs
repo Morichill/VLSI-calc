@@ -303,3 +303,16 @@ console.log('27 signed integer and REAL*4 extrema matched Watcom');
   assert.equal(io.integerStore(Math.trunc(x)),expected,name+' '+addr.toString(16));
  console.log(cases.length,'Watcom __CHP and integer stores matched');
 }
+
+// Run the generated FSTP/FLD pairs in isolation with a sentinel on either side.
+for(const [offset,x,memory,loaded] of require('./cmp_double.json')){
+ const code=read('kernel').split('\n').filter(line=>line.includes('Float64(esp + 0x'+offset.toString(16)+','));
+ assert.equal(code.length,2);
+ const mem=Buffer.alloc(128,35),stack=new Float64Array([x]);
+ const top=Function('view','esp','s','t',code.join('\n')+'\nreturn t')(new DataView(mem.buffer,mem.byteOffset,mem.length),0,stack,0);
+ assert.equal(top,0);
+ assert.equal(mem.toString('hex',offset-2,offset+10),memory);
+ const out=Buffer.alloc(8);out.writeDoubleLE(stack[0]);
+ assert.equal(out.toString('hex'),loaded);
+}
+console.log('18 CMPWRT double stores, guard bytes and reloads matched');

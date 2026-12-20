@@ -92,6 +92,11 @@ def translate(i):
     m = i.mnemonic
     fp = m.startswith('f') and m not in ('fild','fistp','fist')
     a,b,c = ([operand(x,fp) for x in i.op_str.split(', ')]+['',''])[:3]
+    if 'qword ptr' in i.op_str:
+        assert m in ('fld','fstp') and i.op_str.startswith('qword ptr [esp + ')
+        addr=i.op_str.split('[')[1][:-1]
+        if m=='fld':return 's[--t]=view.getFloat64('+addr+',true)'
+        return 'view.setFloat64('+addr+',s[t++],true)'
     if i.address==0x5024b:
         return ('s[t]=extendedDifference(I[(edx+0x81ea0)>>2],I[(ebx+0x71760)>>2],'
                 'I[(edx+0x81e9c)>>2],I[(ebx+0x7175c)>>2])??(s[t]+'+a+')')

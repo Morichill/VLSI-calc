@@ -28063,9 +28063,9 @@ case 0x32eb6:
   z=edi-(ebx|0);
   if(io.cover)io.cover[208570]|=(z>0?1:2); if(z>0){pc=0x32ed4; continue};
   s[t-1]=F[(ecx + 0x7eaa6)>>2]; t--;
-  F[(esp + 0x30)>>2]=s[t]; t++;
+  view.setFloat64(esp + 0x30,s[t++],true);
 case 0x32ec6:
-  s[t-1]=F[(esp + 0x30)>>2]; t--;
+  s[--t]=view.getFloat64(esp + 0x30,true);
   z=edx=(edx+(1))|0;
   io.call("OutREAL");
   z=edx-(ebx|0);
@@ -28194,9 +28194,9 @@ case 0x330bb:
   z=edi-(ebx|0);
   if(io.cover)io.cover[209087]|=(z>0?1:2); if(z>0){pc=0x330d9; continue};
   s[t-1]=F[(ecx + 0x7eaa6)>>2]; t--;
-  F[(esp + 0x10)>>2]=s[t]; t++;
+  view.setFloat64(esp + 0x10,s[t++],true);
 case 0x330cb:
-  s[t-1]=F[(esp + 0x10)>>2]; t--;
+  s[--t]=view.getFloat64(esp + 0x10,true);
   z=edx=(edx+(1))|0;
   io.call("OutREAL");
   z=edx-(ebx|0);
