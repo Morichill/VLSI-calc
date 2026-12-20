@@ -8,7 +8,7 @@ def save(name,text):
 
 fixtures=json.loads((root.parent/'tests/ice_pairs.json').read_text(encoding='utf8'))
 assert len(fixtures)==20
-last=1990
+last=2070
 proof=['tests/ice_pairs.json','tests/ice_workshop.py','tests/ice_cases.cjs','src/iceWorkshop.js','src/iceWorkshop.js','tests/ice_workshop.py','tests/ice_workshop.py','tests/ice_cases.cjs','tools/ice_cases.py','tests/ice_workshop.py']
 proof=proof*len(fixtures)+['tools/macro_steps.py','src/macroReference.js','tests/macro_session.py',
  'src/macroSession.js','src/macroSession.js','tests/macro_session.py','src/projects.js',
@@ -42,11 +42,15 @@ for suite,source in [('oxid1','tools/oxidation.js'),('oxid2','tools/structured.p
                      ('oxitri','tools/tridiagonal.js'),('epi_kernel','tools/structured.py')]:
     proof+=['REVERSE.md',f'tests/{suite}.json',source,source,f'tests/{suite}.cjs',source,
             f'tools/verify_{suite}.py',f'tests/{suite}.json','REVERSE.md','tools/lift.py']
+for proc in ('RESDEP','SESTRT','UTH','CNIEFF','UMOD','CHASUM','SENSIT','ANPASS'):
+    source='tools/structured.py' if proc in ('RESDEP','UTH','UMOD','ANPASS') else 'tools/electrical.js'
+    proof+=['REVERSE.md','tests/electrical_kernel.json',source,source,'tests/electrical_kernel.cjs',source,
+            'tools/verify_electrical.py','tests/electrical_kernel.json','REVERSE.md','tools/lift.py']
 assert len(proof)==last-1500 and all((root.parent/p).is_file() for p in proof)
 lines=iter((root/'next.txt').read_text(encoding='utf8').splitlines())
 waves,steps,groups=[],[],[]
 md=['# БГУ · предложения 1501–7500','',
-    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Для 1771–1820 проверены документы, RESTTL и файлы макросов. Для 1821–1860 проверены навигация PLOT, перенос точки останова, остановка и история ошибок. Для 1861–1870 проверена загрузка профилей. Для 1871–1900 проверены единицы, ветви OPTIM и граница STEPS. В 1901–1910 перенесена RESTTL. В 1911–1950 перенесены DOINIT, IMPPAR, AMOIMP и CUMIN. В 1951–1990 проверены OXID1, OXID2, OXITRI и EPI. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
+    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Для 1771–1820 проверены документы, RESTTL и файлы макросов. Для 1821–1860 проверены навигация PLOT, перенос точки останова, остановка и история ошибок. Для 1861–1870 проверена загрузка профилей. Для 1871–1900 проверены единицы, ветви OPTIM и граница STEPS. В 1901–1910 перенесена RESTTL. В 1911–1950 перенесены DOINIT, IMPPAR, AMOIMP и CUMIN. В 1951–1990 проверены OXID1, OXID2, OXITRI и EPI. В 1991–2070 перенесены восемь процедур электрофизики, анализа чувствительности и подгонки. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
     'Внутри раздела сравниваются разные объекты по общей методике. '
     'Для закрытия пункта приложите проверяемый результат и ссылку на тест, данные или протокол.','']
 for title in lines:
