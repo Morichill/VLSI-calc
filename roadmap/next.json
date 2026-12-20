@@ -3695,8 +3695,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1911"
  },
  {
   "id": 1912,
@@ -3704,8 +3704,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/doinit.json · ICE 1911"
  },
  {
   "id": 1913,
@@ -3713,8 +3713,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1911"
  },
  {
   "id": 1914,
@@ -3722,8 +3722,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1911"
  },
  {
   "id": 1915,
@@ -3731,8 +3731,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/doinit.cjs · ICE 1911"
  },
  {
   "id": 1916,
@@ -3740,8 +3740,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1911"
  },
  {
   "id": 1917,
@@ -3749,8 +3749,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_init.py · ICE 1911"
  },
  {
   "id": 1918,
@@ -3758,8 +3758,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/doinit.json · ICE 1911"
  },
  {
   "id": 1919,
@@ -3767,8 +3767,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1911"
  },
  {
   "id": 1920,
@@ -3776,8 +3776,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "DOINIT",
   "action": "DOINIT · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1911"
  },
  {
   "id": 1921,
@@ -3785,8 +3785,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1921"
  },
  {
   "id": 1922,
@@ -3794,8 +3794,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/implant_kernel.json · ICE 1921"
  },
  {
   "id": 1923,
@@ -3803,8 +3803,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1921"
  },
  {
   "id": 1924,
@@ -3812,8 +3812,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1921"
  },
  {
   "id": 1925,
@@ -3821,8 +3821,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/implant_kernel.cjs · ICE 1921"
  },
  {
   "id": 1926,
@@ -3830,8 +3830,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1921"
  },
  {
   "id": 1927,
@@ -3839,8 +3839,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_implant.py · ICE 1921"
  },
  {
   "id": 1928,
@@ -3848,8 +3848,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/implant_kernel.json · ICE 1921"
  },
  {
   "id": 1929,
@@ -3857,8 +3857,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1921"
  },
  {
   "id": 1930,
@@ -3866,8 +3866,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "IMPPAR",
   "action": "IMPPAR · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1921"
  },
  {
   "id": 1931,
@@ -3875,8 +3875,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1931"
  },
  {
   "id": 1932,
@@ -3884,8 +3884,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/implant_kernel.json · ICE 1931"
  },
  {
   "id": 1933,
@@ -3893,8 +3893,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1931"
  },
  {
   "id": 1934,
@@ -3902,8 +3902,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1931"
  },
  {
   "id": 1935,
@@ -3911,8 +3911,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/implant_kernel.cjs · ICE 1931"
  },
  {
   "id": 1936,
@@ -3920,8 +3920,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/portable.js · ICE 1931"
  },
  {
   "id": 1937,
@@ -3929,8 +3929,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_implant.py · ICE 1931"
  },
  {
   "id": 1938,
@@ -3938,8 +3938,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/implant_kernel.json · ICE 1931"
  },
  {
   "id": 1939,
@@ -3947,8 +3947,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1931"
  },
  {
   "id": 1940,
@@ -3956,8 +3956,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "AMOIMP",
   "action": "AMOIMP · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1931"
  },
  {
   "id": 1941,
@@ -3965,8 +3965,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1941"
  },
  {
   "id": 1942,
@@ -3974,8 +3974,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cumin.json · ICE 1941"
  },
  {
   "id": 1943,
@@ -3983,8 +3983,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cumin.js · ICE 1941"
  },
  {
   "id": 1944,
@@ -3992,8 +3992,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cumin.js · ICE 1941"
  },
  {
   "id": 1945,
@@ -4001,8 +4001,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cumin.cjs · ICE 1941"
  },
  {
   "id": 1946,
@@ -4010,8 +4010,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cumin.js · ICE 1941"
  },
  {
   "id": 1947,
@@ -4019,8 +4019,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_cumin.py · ICE 1941"
  },
  {
   "id": 1948,
@@ -4028,8 +4028,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cumin.json · ICE 1941"
  },
  {
   "id": 1949,
@@ -4037,8 +4037,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1941"
  },
  {
   "id": 1950,
@@ -4046,8 +4046,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "CUMIN",
   "action": "CUMIN · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1941"
  },
  {
   "id": 1951,
