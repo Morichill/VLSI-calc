@@ -5135,8 +5135,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 2071"
  },
  {
   "id": 2072,
@@ -5144,8 +5144,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.json · ICE 2071"
  },
  {
   "id": 2073,
@@ -5153,8 +5153,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2071"
  },
  {
   "id": 2074,
@@ -5162,8 +5162,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2071"
  },
  {
   "id": 2075,
@@ -5171,8 +5171,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.cjs · ICE 2071"
  },
  {
   "id": 2076,
@@ -5180,8 +5180,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2071"
  },
  {
   "id": 2077,
@@ -5189,8 +5189,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_output.py · ICE 2071"
  },
  {
   "id": 2078,
@@ -5198,8 +5198,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.json · ICE 2071"
  },
  {
   "id": 2079,
@@ -5207,8 +5207,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 2071"
  },
  {
   "id": 2080,
@@ -5216,8 +5216,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PLOTER",
   "action": "PLOTER · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 2071"
  },
  {
   "id": 2081,
@@ -5225,8 +5225,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 2081"
  },
  {
   "id": 2082,
@@ -5234,8 +5234,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.json · ICE 2081"
  },
  {
   "id": 2083,
@@ -5243,8 +5243,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2081"
  },
  {
   "id": 2084,
@@ -5252,8 +5252,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2081"
  },
  {
   "id": 2085,
@@ -5261,8 +5261,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.cjs · ICE 2081"
  },
  {
   "id": 2086,
@@ -5270,8 +5270,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2081"
  },
  {
   "id": 2087,
@@ -5279,8 +5279,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_output.py · ICE 2081"
  },
  {
   "id": 2088,
@@ -5288,8 +5288,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.json · ICE 2081"
  },
  {
   "id": 2089,
@@ -5297,8 +5297,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 2081"
  },
  {
   "id": 2090,
@@ -5306,8 +5306,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EXPFMT",
   "action": "EXPFMT · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 2081"
  },
  {
   "id": 2091,
@@ -5315,8 +5315,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 2091"
  },
  {
   "id": 2092,
@@ -5324,8 +5324,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.json · ICE 2091"
  },
  {
   "id": 2093,
@@ -5333,8 +5333,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2091"
  },
  {
   "id": 2094,
@@ -5342,8 +5342,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2091"
  },
  {
   "id": 2095,
@@ -5351,8 +5351,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.cjs · ICE 2091"
  },
  {
   "id": 2096,
@@ -5360,8 +5360,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 2091"
  },
  {
   "id": 2097,
@@ -5369,8 +5369,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_output.py · ICE 2091"
  },
  {
   "id": 2098,
@@ -5378,8 +5378,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/output_kernel.json · ICE 2091"
  },
  {
   "id": 2099,
@@ -5387,8 +5387,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 2091"
  },
  {
   "id": 2100,
@@ -5396,8 +5396,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "PRIOUT",
   "action": "PRIOUT · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 2091"
  },
  {
   "id": 2101,
@@ -5405,8 +5405,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.json · ICE 2101"
  },
  {
   "id": 2102,
@@ -5414,8 +5414,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_print.py · ICE 2101"
  },
  {
   "id": 2103,
@@ -5423,8 +5423,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2101"
  },
  {
   "id": 2104,
@@ -5432,8 +5432,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/winPrint.js · ICE 2101"
  },
  {
   "id": 2105,
@@ -5441,8 +5441,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2101"
  },
  {
   "id": 2106,
@@ -5450,8 +5450,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/style.css · ICE 2101"
  },
  {
   "id": 2107,
@@ -5459,8 +5459,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2101"
  },
  {
   "id": 2108,
@@ -5468,8 +5468,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2101"
  },
  {
   "id": 2109,
@@ -5477,8 +5477,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2101"
  },
  {
   "id": 2110,
@@ -5486,8 +5486,8 @@
   "section": "Печать и графика Win386",
   "topic": "Кириллица в заголовке",
   "action": "Кириллица в заголовке · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2101"
  },
  {
   "id": 2111,
