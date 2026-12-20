@@ -225,7 +225,8 @@ function listingPreview(file){
   $('printListing').onclick=()=>printSheet('<pre>'+esc(file.text)+'</pre>');
 }
 function winProof(file){
-  const s=printSettings, [w,h]=({A4:[210,297],A3:[297,420],Letter:[215.9,279.4]})[s.size];
+  let s=printSettings;
+  const [w,h]=({A4:[210,297],A3:[297,420],Letter:[215.9,279.4]})[s.size];
   const [width,height]=(s.dir==='portrait'?[w,h]:[h,w]).map(v=>(v-2*s.margin)*72/25.4);
   const initial=Math.min(200,Math.max(3,Math.floor(height/(1.2*s.font))));
   dialog('Win386 · '+file.name,'<div class="actions"><label>'+tr('legacyRows')+' <input id="winRows" type="number" required min="3" max="200" value="'+initial+'"></label>'+
@@ -237,6 +238,9 @@ function winProof(file){
     '<label>DPI <select id="winDpi"><option>96</option><option selected>300</option><option>600</option></select></label>'+
     '<label>'+labText('Масштаб|Zoom|缩放')+' <select id="winZoom"><option>75</option><option selected>100</option><option>200</option><option>400</option></select>%</label>'+
     '<button id="winTest">'+labText('Контрольный лист|Test sheet|测试页')+'</button>'+
+    '<label><input type="checkbox" id="winWrap">'+labText('Перенос после 80 знаков|Wrap at 80 columns|每 80 字符换行')+'</label>'+
+    '<label><input type="checkbox" id="winTractor">'+labText('Перфорация|Tractor feed|连续纸')+' 9½ × 11″ · 12.7 mm</label>'+
+    '<label><input type="checkbox" id="winSample">80+ / OUT / µm</label>'+
     '<button id="winJob">'+labText('Протокол|Test record|测试记录')+' JSON</button>';
   const diff=document.createElement('details');
   diff.innerHTML='<summary>'+labText('Сравнение с PDF · карта расхождений|PDF comparison · difference image|PDF 对比 · 差异图')+'</summary>'+
@@ -272,21 +276,26 @@ function winProof(file){
   }
   function update(){
     const title=$('winTitle').value;
-    const text=calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
+    s=$('winTractor').checked?{...printSettings,size:'Tractor',margin:12.7,dir:'portrait'}:printSettings;
+    const text=$('winSample').checked?winMatrixSample():calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
     layout=winLayout(s,$('winRows').valueAsNumber,Number($('winDpi').value));
-    job=$('winRows').checkValidity()?winPages(text,layout.stepDots*layout.rows,layout.stepDots):null;
+    job=$('winRows').checkValidity()?winPages(text,layout.stepDots*layout.rows,layout.stepDots,0,$('winWrap').checked):null;
     const n=job?.pages.length||0;
     $('winFirst').max=$('winLast').max=n;
     $('winFirst').value=1;$('winLast').value=n;
-    $('winBuffer').disabled=!n||/[^\x01-\x7fА-Яа-яЁё]/.test(text);
-    $('winBuffer').title=$('winBuffer').disabled?labText('Буфер поддерживает русский алфавит и ASCII|Buffer supports Russian and ASCII|缓冲区支持俄文和 ASCII'):'Windows-1251';
+    $('winBuffer').disabled=!n||/[^\x01-\x7fА-Яа-яЁёµμ]/.test(text);
+    $('winBuffer').title=$('winBuffer').disabled?labText('Буфер поддерживает русский алфавит и ASCII|Buffer supports Russian and ASCII|缓冲区支持俄文和 ASCII'):'Windows-1251 · μ → µ';
     $('winCount').textContent=job?tr('legacyCount')+' '+n+' · '+tr('legacyCut')+' '+job.clipped+
       (n!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:''):'';
     if(job)$('winCount').textContent+=' · '+layout.width+' × '+layout.height+' mm · '+labText('Поля|Margins|页边距')+' '+layout.margin+' mm · '+layout.stepDots+' px / '+layout.step.toFixed(3)+' mm';
     range();
   }
   $('winZoom').onchange=zoom;
-  $('winDpi').onchange=$('winTitle').oninput=update;
+  $('winSample').onchange=()=>{
+    $('winTest').disabled=$('winTitle').disabled=$('winSample').checked;
+    update();
+  };
+  $('winWrap').onchange=$('winTractor').onchange=$('winDpi').onchange=$('winTitle').oninput=update;
   $('winTest').onclick=()=>{
     if(!calibration)previousTitle=$('winTitle').value;
     calibration=!calibration;
@@ -296,18 +305,18 @@ function winProof(file){
   };
   $('winJob').onclick=()=>{
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
-    const record={version:1,source:file.name,calibration,layout,first,last,toleranceMm:0.7,
+    const record={version:1,source:$('winSample').checked?'80+ / OUT / µm':file.name,calibration:calibration||$('winSample').checked,wrap:$('winWrap').checked,stock:s.size,clipped:job.clipped,layout,first,last,toleranceMm:0.7,
       pages:job.pages.slice(first-1,last),printer:null,driver:null,measuredOffsetMm:null,accepted:null};
     download(file.name+'.win386.json',JSON.stringify(record,null,2),'application/json');
   };
   $('winRows').oninput=update;$('winFirst').oninput=$('winLast').oninput=range;update();
   $('winBuffer').onclick=()=>download(file.name+'.win386.bin',winBuffer(job),'application/octet-stream');
   $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
-  $('winPrint').onclick=()=>printSheet(markup,true);
+  $('winPrint').onclick=()=>printSheet(markup,true,s);
 }
-function printSheet(html,legacy=false){
-  const s=printSettings;
-  $('pageSize').textContent='@page { size: '+s.size+' '+s.dir+'; margin:'+s.margin+'mm }';
+function printSheet(html,legacy=false,s=printSettings){
+  const size=s.size==='Tractor'?'241.3mm 279.4mm':s.size+' '+s.dir;
+  $('pageSize').textContent='@page { size: '+size+'; margin:'+s.margin+'mm }';
   $('paper').style.fontSize=s.font+'pt';$('paper').style.filter='none';$('paper').classList.toggle('inkOnly',s.gray);
   $('paper').innerHTML=(legacy?'':'<h2>VLSI Studio · '+esc(fileName)+'</h2>')+html;
   $('dialog').close();document.body.classList.add('printSheet');
@@ -345,7 +354,11 @@ function printSetup(){
     Object.assign(s,{size:$('size').value,dir:$('dir').value,margin:$('margin').valueAsNumber,gray:$('gray').checked});
     scientificPrint();
   };
-  $('printData').onclick=()=>printColumns(true);
+  $('printData').onclick=()=>{
+    if(!$('margin').reportValidity()||!$('font').reportValidity())return;
+    Object.assign(s,{size:$('size').value,dir:$('dir').value,margin:$('margin').valueAsNumber,font:$('font').valueAsNumber,gray:$('gray').checked});
+    printColumns(true);
+  };
   $('printNow').onclick=()=>{
     if(!$('margin').reportValidity()||!$('font').reportValidity())return;
     Object.assign(s,{size:$('size').value,dir:$('dir').value,margin:$('margin').valueAsNumber,font:$('font').valueAsNumber,gray:$('gray').checked});

@@ -16,7 +16,7 @@ def original(lines,clip,height,leading):
     m.hook('GLOBALUNLOCK',lambda:m.ret(1,1))
     for i,line in enumerate(lines):
         addr=0x90000
-        m.m.mem_write(addr,line.encode('cp1251')[:80].ljust(80)+b'!')
+        m.m.mem_write(addr,line.encode('cp1251').ljust(80)+b'!')
         m.w(SP,0xefffc)
         m.w(R[0],addr)
         m.run(0x54e8)
@@ -78,3 +78,18 @@ data=json.dumps(jobs,ensure_ascii=False,indent=2)+'\n'
 if '--write' in sys.argv:path.write_bytes(data.encode())
 else:assert path.read_text(encoding='utf8')==data
 print('Cyrillic TextOut jobs',len(jobs))
+
+# Pass the complete overflow sentinel to PrintWndLine_, including byte 81.
+listing='  3   0.001   1.000E+15      4   0.001   1.000E+15      5   0.001   1.000E+15'
+matrix=[]
+for dpi in (96,300,600):
+    for wrap in (False,True):
+        step=int((279.4-25.4-1)*dpi/25.4/50)
+        lines=['1234567890'*8,'81 END'] if wrap else ['1234567890'*8+'81 END']
+        pages=original(lines+[listing,'SiC  0.125 µm'],50*step,step,0)
+        matrix.append(dict(dpi=dpi,rows=50,wrap=wrap,stepDots=step,pages=pages))
+path=Path('tests/print_matrix.json')
+data=json.dumps(matrix,ensure_ascii=False,indent=2)+'\n'
+if '--write' in sys.argv:path.write_bytes(data.encode())
+else:assert path.read_text(encoding='utf8')==data
+print('Matrix TextOut jobs',len(matrix))
