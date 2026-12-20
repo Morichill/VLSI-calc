@@ -34,6 +34,10 @@ def prepare(stage,target):
     dest.mkdir(parents=True,exist_ok=True)
     for name in ['main.cjs','package.json','preload.cjs','studio.png']:shutil.copyfile(app/name,dest/name)
     shutil.copyfile(root/'ICECREM.html',dest/'ICECREM.html')
+    # Keep the HTML self-contained for portable use and replay diagnostics.
+    html=(dest/'ICECREM.html').read_text(encoding='utf8')
+    worker=html.split('<script id="worker" type="text/plain">',1)[1].split('</script>',1)[0]
+    (dest/'solver.js').write_bytes(worker.encode('utf8'))
     for name in ['README.md','REVERSE.md','PRINT-TEST.md','tools/EPIDGL.md','src/vendor/NOTICE.md','preview.png','roadmap/BSU-1500.html', 'roadmap/BSU-7500.html', 'roadmap/1501-7500.md', 'roadmap/next.json','roadmap/1500.md','roadmap/plan.json','roadmap/COMPARISON.md']:
         path=stage/'docs'/name
         path.parent.mkdir(parents=True,exist_ok=True)

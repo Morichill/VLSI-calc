@@ -34,6 +34,20 @@ examples['fit.ice']=['GRID','SUBSTR','DOCUMENT'].map(recipe).join('\n')+'\nDEPOS
 let files=Object.create(null);
 const presets=['ex8','ex7','ex9','lab','fit','new'];
 const compactMode=window.studioDesktop?.compact??(navigator.deviceMemory<=4||navigator.hardwareConcurrency<=2);
+// The desktop package ships the same source as a worker entry point.
+// Portable HTML keeps one immutable URL. No mutable solver state is shared.
+const solverCache={size:0,limit:2*1024*1024,url:null};
+function solverWorker(){
+  if(window.studioDesktop?.externalSolver)return new Worker('./solver.js');
+  if(solverCache.url)return new Worker(solverCache.url);
+  const source=new Blob(Array.from($('worker').childNodes,node=>node.data),{type:'text/javascript'});
+  const url=URL.createObjectURL(source);
+  try{
+    const instance=new Worker(url);
+    if(source.size<=solverCache.limit)Object.assign(solverCache,{size:source.size,url});
+    return instance;
+  }finally{if(!solverCache.url)URL.revokeObjectURL(url)}
+}
 let lang=0, preset='ex8', fileName='ex8.ice', visual=true, changed=false,worker=null,result=null,table=false,log=true;
 let hidden=new Set(), lastError='',progress='', markers=[], labels=[], current=null;
 const tr=k=>strings[k]?.split('|')[lang]??k;
@@ -214,9 +228,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   catch(e){lastError=e.message;if(trace)trace.reason=lastError;saveRunError();statusText();stages();draw();return}
   if(trace)trace.expanded=expanded;
   const payload=record?.source??(debugStop?expanded.lines.slice(0,debugStop.limit).map(row=>row.text).join('\n'):input);
-  const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
-  try{worker=new Worker(url)}catch(e){lastError=tr('failed')+' · '+e.message}
-  URL.revokeObjectURL(url);
+  try{worker=solverWorker()}catch(e){lastError=tr('failed')+' · '+e.message}
   statusText();stages();draw();
   if(!worker){saveRunError();return}
   const running=worker;

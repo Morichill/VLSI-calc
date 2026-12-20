@@ -10,7 +10,12 @@ assert set(checks)=={f'VLSI-Studio-{version}-Setup-{arch}.exe' for arch in ('x64
     f'vlsi-studio_{version}_{arch}.deb' for arch in ('amd64','arm64')}
 seven=shutil.which('7z') or r'C:\Program Files\7-Zip\7z.exe'
 plans=['PRINT-TEST.md','roadmap/BSU-7500.html','roadmap/1501-7500.md','roadmap/next.json']
-resources=('ICECREM.html','package.json','main.cjs','preload.cjs')
+def payload(name):
+    if name=='solver.js':
+        html=(root/'ICECREM.html').read_text(encoding='utf8')
+        return html.split('<script id="worker" type="text/plain">',1)[1].split('</script>',1)[0].encode()
+    return (root/name if name=='ICECREM.html' else root/'desktop'/name).read_bytes()
+resources=('solver.js','ICECREM.html','package.json','main.cjs','preload.cjs')
 for f,sha in checks.items():
     with (dist/f).open('rb') as fp:assert hashlib.file_digest(fp,'sha256').hexdigest()==sha
 for cpu in ('x64','arm64'):
@@ -23,8 +28,7 @@ for cpu in ('x64','arm64'):
         folder=Path(temp)
         for name in plans:assert (folder/'docs'/name).read_bytes()==(root/name).read_bytes()
         for name in resources:
-            source=root/name if name=='ICECREM.html' else root/'desktop'/name
-            assert (folder/'resources/app'/name).read_bytes()==source.read_bytes()
+            assert (folder/'resources/app'/name).read_bytes()==payload(name)
         with (folder/'VLSIStudio.exe').open('rb') as ex:
             ex.seek(60)
             ex.seek(struct.unpack('<I',ex.read(4))[0])
@@ -66,8 +70,7 @@ for arch,machine in [('amd64',62),('arm64',183)]:
                 assert hdr[:4]==b'\x7fELF' and struct.unpack_from('<H',hdr,18)[0]==machine
                 for name in plans:assert tar.extractfile(base+'docs/'+name).read()==(root/name).read_bytes()
                 for name in resources:
-                    source=root/name if name=='ICECREM.html' else root/'desktop'/name
-                    assert tar.extractfile(app+name).read()==source.read_bytes()
+                    assert tar.extractfile(app+name).read()==payload(name)
                 assert b'/opt/vlsi-studio/vlsi-studio %f' in tar.extractfile('./usr/share/applications/vlsi-studio.desktop').read()
         assert not f.read(1)
 print('Checksums, Windows PE machines and resources, Debian metadata, ELF machines, sandbox mode and payloads passed')

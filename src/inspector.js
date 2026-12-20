@@ -74,8 +74,7 @@ function stopMini(){previewWorker?.terminate();previewWorker=null}
 function previewEdit(b){
   stopMini();
   const box=$('miniResult'),code=sourceLines().slice(0,b.line).join('\n')+'\n',snapshot=inspectorText();
-  const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
-  previewWorker=new Worker(url);URL.revokeObjectURL(url);
+  previewWorker=solverWorker();
   const samples=[];
   box.textContent=tr('wait');
   const send=text=>previewWorker.postMessage([code+text,files,null]);

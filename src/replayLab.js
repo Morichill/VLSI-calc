@@ -16,8 +16,7 @@ function replayDifference(expected,actual,path='result'){
 }
 function replayRun(data,signal){
  return new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(new Blob([$('worker').textContent],{type:'text/javascript'}));
-  const w=new Worker(url);URL.revokeObjectURL(url);
+  const w=solverWorker();
   const done=(error,result)=>{clearTimeout(timer);w.terminate();error?reject(Error(error)):resolve(result)};
   const timer=setTimeout(()=>done('Timeout'),180000);
   signal.addEventListener('abort',()=>done('Stop'),{once:true});
