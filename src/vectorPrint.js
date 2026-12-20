@@ -48,9 +48,17 @@ function winCurve(xs,values,a,b,top,n,boundary=-1){
   }
   return commands;
 }
-function winCommands(r){
+// PLCUR at 48567. The control sheet fixes the COMMON origin at (14,16).
+function winLegend(slot,name,outside){
+  const f=Math.fround;
+  const x=outside?2+6*((slot-1)%3):14;
+  const base=outside?18.7-.75*Math.floor((slot-1)/3):16-slot*f(.6);
+  const left=f(x+f(-.8)),y=f(base+3);
+  return [['M',left,y],['L',f(x+f(.8)),y],['M',left,y],['T',x+1,f(base+f(2.8)),name,0]];
+}
+function winCommands(r,outside=false){
   const test=!r,commands=[['M',.25,.25],['L',19.25,.25],['L',19.25,24.25],['L',.25,24.25],['L',.25,.25],
-    ['M',2.125,3.5],['L',16.875,3.5],['L',16.875,19.75],['T',2.125,21,test?'ICECREM':String(r.title||'ICECREM').slice(0,37),0],
+    ['M',2.125,3.5],['L',16.875,3.5],['L',16.875,19.75],['T',2.125,outside?23:21,test?'ICECREM':String(r.title||'ICECREM').slice(0,37),0],
     ['T',1,10,'cm-3',1]];
   const n=test?4:Math.max(1,Math.min(16,r.decades||6));
   let top=18;
@@ -63,6 +71,9 @@ function winCommands(r){
   if(test){
     commands.push(...winCurve([0,1,2,3,4,5,6],[1e15,1e16,-1e16,1e17,1e16,0,1e15],0,6,18,4));
     commands.push(...winCurve([0,1,2,3,4],[1e15,1e16,1e17,1e16,1e15],.5,3.5,18,4));
+    commands.push(['M',14,14],['L',14,19.5]);
+    ['BORON','PHOSPHORUS','ANTIMONY','ARSENIC','GALLIUM','ALUMINIUM'].forEach((name,i)=>
+      commands.push(...winLegend(i+1,name,outside)));
   }
   if(r){
     const [a,b]=r.window||[0,r.x.at(-1)];
@@ -71,9 +82,10 @@ function winCommands(r){
     commands.push(['T',8,1,'x [µm]',0]);
     let i=0;
     for(const c of r.curves){
-      commands.push(['P',++i],['T',2.125+(i-1)*2.4,20,c.symbol,0]);
+      commands.push(['P',++i]);
       commands.push(...winCurve(r.x,c.y,a,b,top,n,r.no));
     }
+    r.curves.forEach((c,j)=>commands.push(['P',j+1],...winLegend(j+1,c.symbol,outside)));
   }
   return commands;
 }

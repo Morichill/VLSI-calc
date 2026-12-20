@@ -32,8 +32,11 @@ with sync_playwright() as pw:
         def record():
             with p.expect_download() as dl:p.click('#vecExport')
             return json.loads(dl.value.path().read_text(encoding='utf8'))
+        p.select_option('#vecLegend','native')
+        assert record()['settings']['legend']=='native'
         screen=record()['job']
         assert screen['viewport']==trace['viewport'] and screen['sx']!=screen['sy']
+        p.select_option('#vecLegend','outside')
         p.select_option('#vecMode','fit')
         p.select_option('#vecPen','0')
         assert record()['job']['thickness']==25.4/dpi
@@ -60,7 +63,7 @@ with sync_playwright() as pw:
         assert len(doc.pages)==1,(key,len(doc.pages))
         page=doc.pages[0]
         text=page.extract_text()
-        assert 'ICECREM' in text and all(str(j) in text for j in range(14,19)),text
+        assert 'BORON' in text and 'ALUMINIUM' in text and 'ICECREM' in text and all(str(j) in text for j in range(14,19)),text
         assert max(abs(float(v)*25.4/72-target) for v,target in zip((page.mediabox.width,page.mediabox.height),(width,height)))<.6
         subprocess.run(['pdftoppm','-singlefile','-r','192','-png',str(pdf),str(out/f'{key}-pdf')],check=True)
         scale=192/25.4

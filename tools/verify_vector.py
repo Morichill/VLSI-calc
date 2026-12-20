@@ -33,6 +33,31 @@ def decade(x,y,dy,exponent):
     m.run(sym['BESCHY'])
     return events
 
+def legend(slot,element):
+    from unicorn.x86_const import UC_X86_REG_ESI,UC_X86_REG_EDI
+    m=Machine()
+    events=[]
+    def xy():
+        return [unpack('<f',m.m.mem_read(m.r(r),4))[0] for r in R[:2]]
+    def plot():
+        events.append(['L' if m.word(m.r(R[2]))==2 else 'M',*xy()])
+        m.ret(0,1)
+    def label():
+        events.append(['T',*xy(),m.string(m.word(m.r(R[2])),10).rstrip(),0])
+        m.ret(0,2)
+    m.hook('UDPLOT',plot)
+    m.hook('USYMBL',label)
+    m.w(SP,0xef000)
+    m.put(0xef034,0x92000)
+    m.put(0x92000,element)
+    m.put(0x6d434,slot)
+    m.m.mem_write(0x6dbf4,pack('<ff',14,16))
+    m.w(UC_X86_REG_ESI,0x92004)
+    m.w(UC_X86_REG_EDI,0x92008)
+    m.put(0x92008,1)
+    m.run(0x48567,0x486bc)
+    return events
+
 def curve(samples,left,right):
     m=Machine()
     ops=[]
@@ -103,6 +128,8 @@ if __name__=='__main__':
         segments=curve(samples,left,right)
         curves.append(dict(samples=samples,left=left,right=right,segments=segments))
         commands.extend(segments)
+    commands.extend([['M',14,14],['L',14,19.5]])
+    for i in range(1,7):commands.extend(legend(i,i))
     data={'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
     for landscape in (False,True):
         for dpi in (96,300,600):

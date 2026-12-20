@@ -10,6 +10,7 @@ function vectorSheet(){
     select('vecDir',tr('orientation'),['portrait','landscape'].map(k=>[k,tr(k)]))+
     '<label>'+tr('margin')+' <input id="vecMargin" type="number" min="0" max="30" step=".5" required></label></div>'+
     '<div class="actions">'+select('vecMode',t('Масштаб|Scale|缩放'),[['fit',t('Вписать в поля|Fit inside margins|适合页边距')],['screen',t('Окно Win386|Win386 viewport|Win386 视口')]])+
+    select('vecLegend',t('Легенда|Legend|图例'),[['outside',t('Над графиком|Above plot|图表上方')],['native','PLCUR · Win386']])+
     select('vecDpi','DPI',choices([96,300,600]))+
     select('vecPen',t('Перо|Pen|画笔'),[[1,'1 · Win386'],[0,t('0 · одна точка|0 · one dot|0 · 单点')],[2,'2'],[4,'4']])+
     select('vecZoom',t('Просмотр, %|Preview, %|预览，%'),choices([50,75,100,200,400]))+
@@ -18,7 +19,7 @@ function vectorSheet(){
     '<div id="vecPreview"></div><details><summary>'+t('Карта отклонений PDF|PDF difference map|PDF 差异图')+'</summary><input type="file" id="vecDiff" accept="image/png"><div id="vecScroll"><img id="vecMap" hidden alt="Δ PDF"></div></details>');
   $('vecDir').value=cfg.dir;$('vecSize').value=cfg.size;$('vecMargin').value=cfg.margin;
   $('vecDpi').value=300;$('vecZoom').value=75;
-  const profile=winCommands(current),control=winCommands();
+  const cache=new Map();
   let job,markup;
   function zoom(){
     for(const elem of [$('vecPreview').firstElementChild,$('vecMap')])if(elem)elem.style.zoom=Number($('vecZoom').value)/100;
@@ -29,7 +30,10 @@ function vectorSheet(){
     if(invalid){$('vecPreview').replaceChildren();$('vecInfo').textContent=tr('margin');return}
     cfg.dir=$('vecDir').value;cfg.size=$('vecSize').value;cfg.margin=$('vecMargin').valueAsNumber;
     const test=$('vecSource').value==='test';
-    job=winVector(test?control:profile,cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
+    cfg.legend=$('vecLegend').value;
+    const key=test+cfg.legend;
+    if(!cache.has(key))cache.set(key,winCommands(test?null:current,cfg.legend==='outside'));
+    job=winVector(cache.get(key),cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
     const {width,height,w,h,dot,margin,thickness,shapes,sx,sy}=job;
     const mm=v=>Number(v.toFixed(5));
     const body=shapes.map(({from,point:[x,y],color,text,rot})=>{
@@ -54,7 +58,7 @@ function vectorSheet(){
     reader.onload=()=>{img.src=reader.result;img.hidden=false;zoom()};
     reader.readAsDataURL(file);
   };
-  for(const id of ['vecSource','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
+  for(const id of ['vecSource','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
   $('vecMargin').oninput=update;$('vecZoom').onchange=zoom;
   $('vecExport').onclick=()=>download('win386-vector.json',JSON.stringify({settings:cfg,source:$('vecSource').value,
     toleranceMm:.7,job,printer:null,driver:null,measuredOffsetMm:null,accepted:null},null,2),'application/json');

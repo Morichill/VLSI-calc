@@ -3,6 +3,9 @@ const assert=require('node:assert/strict');
 const {winVector,winCommands,winCurve}=require('../src/vectorPrint');
 const ref=require('./vector_gdi.json');
 assert.deepEqual(winCommands(),ref.commands);
+const moved=winCommands(null,true).slice(-24);
+assert(moved.every(([,x,y])=>y>20&&y<22&&x<19));
+assert.deepEqual(moved.filter(c=>c[0]==='T').map(c=>c[3]),ref.commands.slice(-24).filter(c=>c[0]==='T').map(c=>c[3]));
 for(const {samples,left,right,segments} of ref.curves)
   assert.deepEqual(winCurve(samples.map((_,i)=>i),samples,left,right,18,4),segments);
 const clipped=winCurve([0,1,2],[1e10,1e20,1e10],0,2,18,4);
