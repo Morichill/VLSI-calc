@@ -25,7 +25,7 @@ function rsSeriesView(r){
  const ok=r.rows.filter(v=>v.state==='ok'),k=r.input.metric,vals=ok.filter(v=>Number.isFinite(v[k]));
  const times={};for(const job of ok)for(const [k,t] of Object.entries(r.profile_ms[job.n]||{}))times[k+' ms']=(times[k+' ms']||0)+t;
  return labMetrics({'✓':ok.length,N:r.rows.length,Workers:r.workers,'↺':ok.filter(v=>v.reused).length,
-  'MiB ≈':32*r.workers})+labMetrics(times)+
+  [labText('Отменено|Cancelled|已取消')]:r.rows.filter(row=>row.state==='cancelled').length,'MiB ≈':32*r.workers})+labMetrics(times)+
   (vals.length===r.rows.length&&r.input.mode!=='zip'?lithoMap(vals.map(v=>v[k]),r.nx,r.ny,k+' · A → B ↓'):
    vals.length>1?depCurve(vals,'n',[k],'#',k):dvSvg(dvLabel(360,90,ok.length+' / '+r.rows.length)))+rsTable(r.rows,256);
 }
@@ -67,18 +67,22 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
   function refresh(){
    const r=result();$('sheetResult').innerHTML=rsSeriesView(r);
    run.disabled=workers.length>0;stop.disabled=!workers.length;
+   abort.disabled=!r.rows.some(v=>v.state==='pending'||v.state==='running');
    start.disabled=retry.disabled=workers.length>0;
   }
   function halt(){
-   for(const w of workers)w.terminate();workers=[];
+   for(const w of workers){
+    w.onmessage=w.onerror=null;
+    w.terminate();
+   }
+   workers=[];
    for(const row of result()?.rows||[])if(row.state==='running')row.state='pending';
-   run.disabled=false;stop.disabled=true;start.disabled=retry.disabled=false;
+   run.disabled=false;stop.disabled=true;start.disabled=retry.disabled=false;abort.disabled=false;
   }
   function launch(failed){
    if(workers.length||$('sheetJSON').disabled)return;
    const r=result(),queue=r.rows.filter(v=>v.state===(failed?'failed':'pending'));
    if(!queue.length)return;
-   const url=URL.createObjectURL(new Blob([$('worker').textContent,'\nonmessage=',rsJob.toString()],{type:'text/javascript'}));
    let active=0,completed=0,lastPaint=0;
    function next(w){
     if(!workers.includes(w))return;
@@ -90,16 +94,28 @@ researchLab({name:'seriesLab',title:'Серии ICECREM|ICECREM sweeps|ICECREM �
       active--;completed++;const {times,...out}=data;Object.assign(row,out);if(times)r.profile_ms[row.n]=times;next(w);
      };
      w.onerror=e=>{e.preventDefault();w.onmessage({data:{state:'failed',message:e.message}})};
-     w.postMessage({line:Math.min(r.input.la,r.input.lb),text:row.text});
+     w.postMessage({sweep:true,line:Math.min(r.input.la,r.input.lb),text:row.text});
     }else if(!active)halt();
     if(completed<=1||!active||performance.now()-lastPaint>=100){refresh();lastPaint=performance.now()}
    }
-   try{workers=trGrid(Math.min(r.workers,queue.length),()=>new Worker(url));workers.forEach(next)}
-   finally{URL.revokeObjectURL(url)}
+   try{
+    for(let j=0;j<Math.min(r.workers,queue.length);j++)workers.push(solverWorker());
+    workers.forEach(next);
+   }catch(error){
+    halt();refresh();
+    $('sheetError').textContent=error.message;
+   }
   }
   const start=rsButton('jobStart','Запуск / продолжить|Start / resume|开始 / 继续',()=>launch(false));
   const retry=rsButton('jobRetry','Повтор ошибок|Retry failed|重试失败项',()=>launch(true));
   const stop=rsButton('jobStop','Пауза|Pause|暂停',()=>{halt();refresh()});stop.disabled=true;
+  const abort=rsButton('jobCancel','Отменить серию|Cancel sweep|取消扫描',()=>{
+   if(!result()||$('sheetJSON').disabled)return;
+   halt();
+   for(const row of result().rows)if(row.state==='pending')row.state='cancelled';
+   refresh();
+  });
+  run.addEventListener('click',()=>{abort.disabled=false});
   rsButton('jobEditor','Из редактора|From editor|从编辑器',()=>{halt();$(id('recipe')).value=$('editor').value;calculate()});
   $('sheetCSV').onclick=()=>matCurveCSV('series.csv',result().rows.map(({text,message,...r})=>r));
   root.addEventListener('input',halt,true);

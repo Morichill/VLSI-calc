@@ -69,6 +69,7 @@
 <style id="pageSize"></style><dialog id="dialog"><div class="head"><h2 id="dialogTitle"></h2><button id="close" data-i="close" data-tip="close"></button></div><div id="content"></div></dialog>
 <script id="worker" type="text/plain">/*CORE*/
 onmessage=e=>{
+  if(e.data?.sweep)return rsJob(e);
   try{
     const [source,files,record,watch,legacyDate,stamp,compact,transfer]=e.data;
     let lastUpdate=-Infinity;
