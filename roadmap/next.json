@@ -39605,8 +39605,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5901"
  },
  {
   "id": 5902,
@@ -39614,8 +39614,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5901"
  },
  {
   "id": 5903,
@@ -39623,8 +39623,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5901"
  },
  {
   "id": 5904,
@@ -39632,8 +39632,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5901"
  },
  {
   "id": 5905,
@@ -39641,8 +39641,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5901"
  },
  {
   "id": 5906,
@@ -39650,8 +39650,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5901"
  },
  {
   "id": 5907,
@@ -39659,8 +39659,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5901"
  },
  {
   "id": 5908,
@@ -39668,8 +39668,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5901"
  },
  {
   "id": 5909,
@@ -39677,8 +39677,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5901"
  },
  {
   "id": 5910,
@@ -39686,8 +39686,8 @@
   "section": "Обратные задачи",
   "topic": "Энергия активации диффузии",
   "action": "Энергия активации диффузии · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5901"
  },
  {
   "id": 5911,
@@ -39695,8 +39695,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5911"
  },
  {
   "id": 5912,
@@ -39704,8 +39704,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5911"
  },
  {
   "id": 5913,
@@ -39713,8 +39713,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5911"
  },
  {
   "id": 5914,
@@ -39722,8 +39722,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5911"
  },
  {
   "id": 5915,
@@ -39731,8 +39731,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5911"
  },
  {
   "id": 5916,
@@ -39740,8 +39740,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5911"
  },
  {
   "id": 5917,
@@ -39749,8 +39749,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5911"
  },
  {
   "id": 5918,
@@ -39758,8 +39758,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5911"
  },
  {
   "id": 5919,
@@ -39767,8 +39767,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5911"
  },
  {
   "id": 5920,
@@ -39776,8 +39776,8 @@
   "section": "Обратные задачи",
   "topic": "Предэкспонента окисления",
   "action": "Предэкспонента окисления · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5911"
  },
  {
   "id": 5921,
@@ -39785,8 +39785,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5921"
  },
  {
   "id": 5922,
@@ -39794,8 +39794,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5921"
  },
  {
   "id": 5923,
@@ -39803,8 +39803,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5921"
  },
  {
   "id": 5924,
@@ -39812,8 +39812,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5921"
  },
  {
   "id": 5925,
@@ -39821,8 +39821,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5921"
  },
  {
   "id": 5926,
@@ -39830,8 +39830,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5921"
  },
  {
   "id": 5927,
@@ -39839,8 +39839,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5921"
  },
  {
   "id": 5928,
@@ -39848,8 +39848,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5921"
  },
  {
   "id": 5929,
@@ -39857,8 +39857,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5921"
  },
  {
   "id": 5930,
@@ -39866,8 +39866,8 @@
   "section": "Обратные задачи",
   "topic": "Длина сегрегации Ge",
   "action": "Длина сегрегации Ge · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5921"
  },
  {
   "id": 5931,
@@ -39875,8 +39875,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5931"
  },
  {
   "id": 5932,
@@ -39884,8 +39884,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5931"
  },
  {
   "id": 5933,
@@ -39893,8 +39893,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5931"
  },
  {
   "id": 5934,
@@ -39902,8 +39902,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5931"
  },
  {
   "id": 5935,
@@ -39911,8 +39911,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5931"
  },
  {
   "id": 5936,
@@ -39920,8 +39920,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5931"
  },
  {
   "id": 5937,
@@ -39929,8 +39929,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5931"
  },
  {
   "id": 5938,
@@ -39938,8 +39938,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5931"
  },
  {
   "id": 5939,
@@ -39947,8 +39947,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5931"
  },
  {
   "id": 5940,
@@ -39956,8 +39956,8 @@
   "section": "Обратные задачи",
   "topic": "Вероятность прилипания",
   "action": "Вероятность прилипания · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5931"
  },
  {
   "id": 5941,
@@ -39965,8 +39965,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5941"
  },
  {
   "id": 5942,
@@ -39974,8 +39974,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5941"
  },
  {
   "id": 5943,
@@ -39983,8 +39983,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5941"
  },
  {
   "id": 5944,
@@ -39992,8 +39992,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5941"
  },
  {
   "id": 5945,
@@ -40001,8 +40001,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5941"
  },
  {
   "id": 5946,
@@ -40010,8 +40010,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5941"
  },
  {
   "id": 5947,
@@ -40019,8 +40019,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5941"
  },
  {
   "id": 5948,
@@ -40028,8 +40028,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5941"
  },
  {
   "id": 5949,
@@ -40037,8 +40037,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5941"
  },
  {
   "id": 5950,
@@ -40046,8 +40046,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент десорбции",
   "action": "Коэффициент десорбции · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5941"
  },
  {
   "id": 5951,
@@ -40055,8 +40055,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5951"
  },
  {
   "id": 5952,
@@ -40064,8 +40064,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5951"
  },
  {
   "id": 5953,
@@ -40073,8 +40073,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5951"
  },
  {
   "id": 5954,
@@ -40082,8 +40082,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5951"
  },
  {
   "id": 5955,
@@ -40091,8 +40091,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5951"
  },
  {
   "id": 5956,
@@ -40100,8 +40100,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5951"
  },
  {
   "id": 5957,
@@ -40109,8 +40109,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5951"
  },
  {
   "id": 5958,
@@ -40118,8 +40118,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5951"
  },
  {
   "id": 5959,
@@ -40127,8 +40127,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5951"
  },
  {
   "id": 5960,
@@ -40136,8 +40136,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость карбидизации",
   "action": "Скорость карбидизации · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5951"
  },
  {
   "id": 5961,
@@ -40145,8 +40145,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5961"
  },
  {
   "id": 5962,
@@ -40154,8 +40154,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5961"
  },
  {
   "id": 5963,
@@ -40163,8 +40163,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5961"
  },
  {
   "id": 5964,
@@ -40172,8 +40172,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5961"
  },
  {
   "id": 5965,
@@ -40181,8 +40181,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5961"
  },
  {
   "id": 5966,
@@ -40190,8 +40190,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5961"
  },
  {
   "id": 5967,
@@ -40199,8 +40199,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5961"
  },
  {
   "id": 5968,
@@ -40208,8 +40208,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5961"
  },
  {
   "id": 5969,
@@ -40217,8 +40217,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5961"
  },
  {
   "id": 5970,
@@ -40226,8 +40226,8 @@
   "section": "Обратные задачи",
   "topic": "Параметр бокового захвата",
   "action": "Параметр бокового захвата · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5961"
  },
  {
   "id": 5971,
@@ -40235,8 +40235,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5971"
  },
  {
   "id": 5972,
@@ -40244,8 +40244,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5971"
  },
  {
   "id": 5973,
@@ -40253,8 +40253,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5971"
  },
  {
   "id": 5974,
@@ -40262,8 +40262,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5971"
  },
  {
   "id": 5975,
@@ -40271,8 +40271,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5971"
  },
  {
   "id": 5976,
@@ -40280,8 +40280,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5971"
  },
  {
   "id": 5977,
@@ -40289,8 +40289,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5971"
  },
  {
   "id": 5978,
@@ -40298,8 +40298,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5971"
  },
  {
   "id": 5979,
@@ -40307,8 +40307,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5971"
  },
  {
   "id": 5980,
@@ -40316,8 +40316,8 @@
   "section": "Обратные задачи",
   "topic": "Длина релаксации дислокаций",
   "action": "Длина релаксации дислокаций · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5971"
  },
  {
   "id": 5981,
@@ -40325,8 +40325,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5981"
  },
  {
   "id": 5982,
@@ -40334,8 +40334,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5981"
  },
  {
   "id": 5983,
@@ -40343,8 +40343,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5981"
  },
  {
   "id": 5984,
@@ -40352,8 +40352,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5981"
  },
  {
   "id": 5985,
@@ -40361,8 +40361,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5981"
  },
  {
   "id": 5986,
@@ -40370,8 +40370,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5981"
  },
  {
   "id": 5987,
@@ -40379,8 +40379,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5981"
  },
  {
   "id": 5988,
@@ -40388,8 +40388,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5981"
  },
  {
   "id": 5989,
@@ -40397,8 +40397,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5981"
  },
  {
   "id": 5990,
@@ -40406,8 +40406,8 @@
   "section": "Обратные задачи",
   "topic": "Анизотропия роста зёрен",
   "action": "Анизотропия роста зёрен · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5981"
  },
  {
   "id": 5991,
@@ -40415,8 +40415,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5991"
  },
  {
   "id": 5992,
@@ -40424,8 +40424,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 5991"
  },
  {
   "id": 5993,
@@ -40433,8 +40433,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5991"
  },
  {
   "id": 5994,
@@ -40442,8 +40442,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5991"
  },
  {
   "id": 5995,
@@ -40451,8 +40451,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5991"
  },
  {
   "id": 5996,
@@ -40460,8 +40460,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5991"
  },
  {
   "id": 5997,
@@ -40469,8 +40469,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5991"
  },
  {
   "id": 5998,
@@ -40478,8 +40478,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 5991"
  },
  {
   "id": 5999,
@@ -40487,8 +40487,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5991"
  },
  {
   "id": 6000,
@@ -40496,8 +40496,8 @@
   "section": "Обратные задачи",
   "topic": "Скорость поверхностной рекомбинации",
   "action": "Скорость поверхностной рекомбинации · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 5991"
  },
  {
   "id": 6001,
@@ -40505,8 +40505,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6001"
  },
  {
   "id": 6002,
@@ -40514,8 +40514,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6001"
  },
  {
   "id": 6003,
@@ -40523,8 +40523,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6001"
  },
  {
   "id": 6004,
@@ -40532,8 +40532,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6001"
  },
  {
   "id": 6005,
@@ -40541,8 +40541,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6001"
  },
  {
   "id": 6006,
@@ -40550,8 +40550,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6001"
  },
  {
   "id": 6007,
@@ -40559,8 +40559,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6001"
  },
  {
   "id": 6008,
@@ -40568,8 +40568,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6001"
  },
  {
   "id": 6009,
@@ -40577,8 +40577,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6001"
  },
  {
   "id": 6010,
@@ -40586,8 +40586,8 @@
   "section": "Обратные задачи",
   "topic": "Время жизни носителей",
   "action": "Время жизни носителей · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6001"
  },
  {
   "id": 6011,
@@ -40595,8 +40595,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6011"
  },
  {
   "id": 6012,
@@ -40604,8 +40604,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6011"
  },
  {
   "id": 6013,
@@ -40613,8 +40613,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6011"
  },
  {
   "id": 6014,
@@ -40622,8 +40622,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6011"
  },
  {
   "id": 6015,
@@ -40631,8 +40631,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6011"
  },
  {
   "id": 6016,
@@ -40640,8 +40640,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6011"
  },
  {
   "id": 6017,
@@ -40649,8 +40649,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6011"
  },
  {
   "id": 6018,
@@ -40658,8 +40658,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6011"
  },
  {
   "id": 6019,
@@ -40667,8 +40667,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6011"
  },
  {
   "id": 6020,
@@ -40676,8 +40676,8 @@
   "section": "Обратные задачи",
   "topic": "Плотность ловушек",
   "action": "Плотность ловушек · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6011"
  },
  {
   "id": 6021,
@@ -40685,8 +40685,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6021"
  },
  {
   "id": 6022,
@@ -40694,8 +40694,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6021"
  },
  {
   "id": 6023,
@@ -40703,8 +40703,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6021"
  },
  {
   "id": 6024,
@@ -40712,8 +40712,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6021"
  },
  {
   "id": 6025,
@@ -40721,8 +40721,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6021"
  },
  {
   "id": 6026,
@@ -40730,8 +40730,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6021"
  },
  {
   "id": 6027,
@@ -40739,8 +40739,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6021"
  },
  {
   "id": 6028,
@@ -40748,8 +40748,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6021"
  },
  {
   "id": 6029,
@@ -40757,8 +40757,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6021"
  },
  {
   "id": 6030,
@@ -40766,8 +40766,8 @@
   "section": "Обратные задачи",
   "topic": "Фиксированный заряд оксида",
   "action": "Фиксированный заряд оксида · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6021"
  },
  {
   "id": 6031,
@@ -40775,8 +40775,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6031"
  },
  {
   "id": 6032,
@@ -40784,8 +40784,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6031"
  },
  {
   "id": 6033,
@@ -40793,8 +40793,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6031"
  },
  {
   "id": 6034,
@@ -40802,8 +40802,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6031"
  },
  {
   "id": 6035,
@@ -40811,8 +40811,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6031"
  },
  {
   "id": 6036,
@@ -40820,8 +40820,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6031"
  },
  {
   "id": 6037,
@@ -40829,8 +40829,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6031"
  },
  {
   "id": 6038,
@@ -40838,8 +40838,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6031"
  },
  {
   "id": 6039,
@@ -40847,8 +40847,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6031"
  },
  {
   "id": 6040,
@@ -40856,8 +40856,8 @@
   "section": "Обратные задачи",
   "topic": "Работа выхода затвора",
   "action": "Работа выхода затвора · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6031"
  },
  {
   "id": 6041,
@@ -40865,8 +40865,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6041"
  },
  {
   "id": 6042,
@@ -40874,8 +40874,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6041"
  },
  {
   "id": 6043,
@@ -40883,8 +40883,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6041"
  },
  {
   "id": 6044,
@@ -40892,8 +40892,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6041"
  },
  {
   "id": 6045,
@@ -40901,8 +40901,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6041"
  },
  {
   "id": 6046,
@@ -40910,8 +40910,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6041"
  },
  {
   "id": 6047,
@@ -40919,8 +40919,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6041"
  },
  {
   "id": 6048,
@@ -40928,8 +40928,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6041"
  },
  {
   "id": 6049,
@@ -40937,8 +40937,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6041"
  },
  {
   "id": 6050,
@@ -40946,8 +40946,8 @@
   "section": "Обратные задачи",
   "topic": "Барьер Шоттки",
   "action": "Барьер Шоттки · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6041"
  },
  {
   "id": 6051,
@@ -40955,8 +40955,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6051"
  },
  {
   "id": 6052,
@@ -40964,8 +40964,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6051"
  },
  {
   "id": 6053,
@@ -40973,8 +40973,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6051"
  },
  {
   "id": 6054,
@@ -40982,8 +40982,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6051"
  },
  {
   "id": 6055,
@@ -40991,8 +40991,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6051"
  },
  {
   "id": 6056,
@@ -41000,8 +41000,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6051"
  },
  {
   "id": 6057,
@@ -41009,8 +41009,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6051"
  },
  {
   "id": 6058,
@@ -41018,8 +41018,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6051"
  },
  {
   "id": 6059,
@@ -41027,8 +41027,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6051"
  },
  {
   "id": 6060,
@@ -41036,8 +41036,8 @@
   "section": "Обратные задачи",
   "topic": "Удельное контактное сопротивление",
   "action": "Удельное контактное сопротивление · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6051"
  },
  {
   "id": 6061,
@@ -41045,8 +41045,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6061"
  },
  {
   "id": 6062,
@@ -41054,8 +41054,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6061"
  },
  {
   "id": 6063,
@@ -41063,8 +41063,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6061"
  },
  {
   "id": 6064,
@@ -41072,8 +41072,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6061"
  },
  {
   "id": 6065,
@@ -41081,8 +41081,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6061"
  },
  {
   "id": 6066,
@@ -41090,8 +41090,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6061"
  },
  {
   "id": 6067,
@@ -41099,8 +41099,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6061"
  },
  {
   "id": 6068,
@@ -41108,8 +41108,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6061"
  },
  {
   "id": 6069,
@@ -41117,8 +41117,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6061"
  },
  {
   "id": 6070,
@@ -41126,8 +41126,8 @@
   "section": "Обратные задачи",
   "topic": "Коэффициент теплоотдачи",
   "action": "Коэффициент теплоотдачи · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6061"
  },
  {
   "id": 6071,
@@ -41135,8 +41135,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6071"
  },
  {
   "id": 6072,
@@ -41144,8 +41144,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6071"
  },
  {
   "id": 6073,
@@ -41153,8 +41153,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6071"
  },
  {
   "id": 6074,
@@ -41162,8 +41162,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6071"
  },
  {
   "id": 6075,
@@ -41171,8 +41171,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6071"
  },
  {
   "id": 6076,
@@ -41180,8 +41180,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6071"
  },
  {
   "id": 6077,
@@ -41189,8 +41189,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6071"
  },
  {
   "id": 6078,
@@ -41198,8 +41198,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6071"
  },
  {
   "id": 6079,
@@ -41207,8 +41207,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6071"
  },
  {
   "id": 6080,
@@ -41216,8 +41216,8 @@
   "section": "Обратные задачи",
   "topic": "Проводимость тепловой границы",
   "action": "Проводимость тепловой границы · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6071"
  },
  {
   "id": 6081,
@@ -41225,8 +41225,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6081"
  },
  {
   "id": 6082,
@@ -41234,8 +41234,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6081"
  },
  {
   "id": 6083,
@@ -41243,8 +41243,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6081"
  },
  {
   "id": 6084,
@@ -41252,8 +41252,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6081"
  },
  {
   "id": 6085,
@@ -41261,8 +41261,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6081"
  },
  {
   "id": 6086,
@@ -41270,8 +41270,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6081"
  },
  {
   "id": 6087,
@@ -41279,8 +41279,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6081"
  },
  {
   "id": 6088,
@@ -41288,8 +41288,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6081"
  },
  {
   "id": 6089,
@@ -41297,8 +41297,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6081"
  },
  {
   "id": 6090,
@@ -41306,8 +41306,8 @@
   "section": "Обратные задачи",
   "topic": "Оптическая толщина",
   "action": "Оптическая толщина · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6081"
  },
  {
   "id": 6091,
@@ -41315,8 +41315,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Указать набор независимых наблюдаемых величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6091"
  },
  {
   "id": 6092,
@@ -41324,8 +41324,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Проверить идентифицируемость при фиксированных соседних параметрах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.py · Inverse 6091"
  },
  {
   "id": 6093,
@@ -41333,8 +41333,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Задать физические границы и масштаб переменной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6091"
  },
  {
   "id": 6094,
@@ -41342,8 +41342,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Реализовать взвешенную функцию потерь",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6091"
  },
  {
   "id": 6095,
@@ -41351,8 +41351,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Сравнить градиент с центральной разностью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6091"
  },
  {
   "id": 6096,
@@ -41360,8 +41360,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Выполнить запуск из нескольких начальных точек",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6091"
  },
  {
   "id": 6097,
@@ -41369,8 +41369,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Построить профиль правдоподобия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6091"
  },
  {
   "id": 6098,
@@ -41378,8 +41378,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Оценить корреляции с мешающими параметрами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/inverseLab.js · Inverse 6091"
  },
  {
   "id": 6099,
@@ -41387,8 +41387,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Выбрать следующий эксперимент по приросту информации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6091"
  },
  {
   "id": 6100,
@@ -41396,8 +41396,8 @@
   "section": "Обратные задачи",
   "topic": "Остаточное напряжение",
   "action": "Остаточное напряжение · Восстановить известное значение на зашумлённом эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/inverse_lab.cjs · Inverse 6091"
  },
  {
   "id": 6101,
