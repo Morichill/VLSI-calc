@@ -29,7 +29,7 @@ BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE 
 ISTRT GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
-portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT'}
+portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT','OXID1'}
 
 def scan(n):
     seen, todo = {}, [sym[n]]
@@ -215,6 +215,7 @@ function invoke(name,args=[]){
     yield 'F[0x68a70>>2]=Math.fround(1e-4)/Math.fround(1e-30); F[0x68a78>>2]=1e-6; F[0x68a80>>2]=22; F[0x68a84>>2]=30; F[0x68a88>>2]=26; F[0x68a8c>>2]=1e-22;'
     yield Path("src/cumin.js").read_text(encoding="utf-8-sig")
     yield Path("tools/portable.js").read_text(encoding="utf-8-sig")
+    yield Path("tools/oxidation.js").read_text(encoding="utf-8-sig")
     for n in names:
         if n not in portable:yield from emit(n)
     yield 'const procedures={'+','.join(names)+'}; return {invoke,F,I,io}}'
