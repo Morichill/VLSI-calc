@@ -11435,8 +11435,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2771"
  },
  {
   "id": 2772,
@@ -11444,8 +11444,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2773,
@@ -11453,8 +11453,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2774,
@@ -11462,8 +11462,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2775,
@@ -11471,8 +11471,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2776,
@@ -11480,8 +11480,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2771"
  },
  {
   "id": 2777,
@@ -11489,8 +11489,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2778,
@@ -11498,8 +11498,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2779,
@@ -11507,8 +11507,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2771"
  },
  {
   "id": 2780,
@@ -11516,8 +11516,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + GeH₄ → SiGe",
   "action": "SiH₄ + GeH₄ → SiGe · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2771"
  },
  {
   "id": 2781,
@@ -11525,8 +11525,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2781"
  },
  {
   "id": 2782,
@@ -11534,8 +11534,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2783,
@@ -11543,8 +11543,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2784,
@@ -11552,8 +11552,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2785,
@@ -11561,8 +11561,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2786,
@@ -11570,8 +11570,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2781"
  },
  {
   "id": 2787,
@@ -11579,8 +11579,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2788,
@@ -11588,8 +11588,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2789,
@@ -11597,8 +11597,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2781"
  },
  {
   "id": 2790,
@@ -11606,8 +11606,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₂Cl₂ + GeH₄ → SiGe",
   "action": "SiH₂Cl₂ + GeH₄ → SiGe · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2781"
  },
  {
   "id": 2791,
@@ -11615,8 +11615,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2791"
  },
  {
   "id": 2792,
@@ -11624,8 +11624,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2793,
@@ -11633,8 +11633,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2794,
@@ -11642,8 +11642,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2795,
@@ -11651,8 +11651,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2796,
@@ -11660,8 +11660,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2791"
  },
  {
   "id": 2797,
@@ -11669,8 +11669,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2798,
@@ -11678,8 +11678,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2799,
@@ -11687,8 +11687,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2791"
  },
  {
   "id": 2800,
@@ -11696,8 +11696,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + NH₃ → SiNₓ",
   "action": "SiH₄ + NH₃ → SiNₓ · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2791"
  },
  {
   "id": 2801,
@@ -11705,8 +11705,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2801"
  },
  {
   "id": 2802,
@@ -11714,8 +11714,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2803,
@@ -11723,8 +11723,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2804,
@@ -11732,8 +11732,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2805,
@@ -11741,8 +11741,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2806,
@@ -11750,8 +11750,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2801"
  },
  {
   "id": 2807,
@@ -11759,8 +11759,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2808,
@@ -11768,8 +11768,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2809,
@@ -11777,8 +11777,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2801"
  },
  {
   "id": 2810,
@@ -11786,8 +11786,8 @@
   "section": "Газофазный рост",
   "topic": "Дихлорсилан + NH₃ → SiNₓ",
   "action": "Дихлорсилан + NH₃ → SiNₓ · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2801"
  },
  {
   "id": 2811,
@@ -11795,8 +11795,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2811"
  },
  {
   "id": 2812,
@@ -11804,8 +11804,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2813,
@@ -11813,8 +11813,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2814,
@@ -11822,8 +11822,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2815,
@@ -11831,8 +11831,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2816,
@@ -11840,8 +11840,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2811"
  },
  {
   "id": 2817,
@@ -11849,8 +11849,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2818,
@@ -11858,8 +11858,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2819,
@@ -11867,8 +11867,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2811"
  },
  {
   "id": 2820,
@@ -11876,8 +11876,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS → SiO₂",
   "action": "TEOS → SiO₂ · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2811"
  },
  {
   "id": 2821,
@@ -11885,8 +11885,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2821"
  },
  {
   "id": 2822,
@@ -11894,8 +11894,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2823,
@@ -11903,8 +11903,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2824,
@@ -11912,8 +11912,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2825,
@@ -11921,8 +11921,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2826,
@@ -11930,8 +11930,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2821"
  },
  {
   "id": 2827,
@@ -11939,8 +11939,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2828,
@@ -11948,8 +11948,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2829,
@@ -11957,8 +11957,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2821"
  },
  {
   "id": 2830,
@@ -11966,8 +11966,8 @@
   "section": "Газофазный рост",
   "topic": "TEOS + O₃ → SiO₂",
   "action": "TEOS + O₃ → SiO₂ · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2821"
  },
  {
   "id": 2831,
@@ -11975,8 +11975,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2831"
  },
  {
   "id": 2832,
@@ -11984,8 +11984,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2833,
@@ -11993,8 +11993,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2834,
@@ -12002,8 +12002,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2835,
@@ -12011,8 +12011,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2836,
@@ -12020,8 +12020,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2831"
  },
  {
   "id": 2837,
@@ -12029,8 +12029,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2838,
@@ -12038,8 +12038,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2839,
@@ -12047,8 +12047,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2831"
  },
  {
   "id": 2840,
@@ -12056,8 +12056,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + N₂O → SiOₓ",
   "action": "SiH₄ + N₂O → SiOₓ · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2831"
  },
  {
   "id": 2841,
@@ -12065,8 +12065,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2841"
  },
  {
   "id": 2842,
@@ -12074,8 +12074,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2843,
@@ -12083,8 +12083,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2844,
@@ -12092,8 +12092,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2845,
@@ -12101,8 +12101,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2846,
@@ -12110,8 +12110,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2841"
  },
  {
   "id": 2847,
@@ -12119,8 +12119,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2848,
@@ -12128,8 +12128,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2849,
@@ -12137,8 +12137,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2841"
  },
  {
   "id": 2850,
@@ -12146,8 +12146,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + H₂ → W",
   "action": "WF₆ + H₂ → W · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2841"
  },
  {
   "id": 2851,
@@ -12155,8 +12155,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2851"
  },
  {
   "id": 2852,
@@ -12164,8 +12164,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2853,
@@ -12173,8 +12173,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2854,
@@ -12182,8 +12182,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2855,
@@ -12191,8 +12191,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2856,
@@ -12200,8 +12200,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2851"
  },
  {
   "id": 2857,
@@ -12209,8 +12209,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2858,
@@ -12218,8 +12218,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2859,
@@ -12227,8 +12227,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2851"
  },
  {
   "id": 2860,
@@ -12236,8 +12236,8 @@
   "section": "Газофазный рост",
   "topic": "WF₆ + SiH₄ → W",
   "action": "WF₆ + SiH₄ → W · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2851"
  },
  {
   "id": 2861,
@@ -12245,8 +12245,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2861"
  },
  {
   "id": 2862,
@@ -12254,8 +12254,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2863,
@@ -12263,8 +12263,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2864,
@@ -12272,8 +12272,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2865,
@@ -12281,8 +12281,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2866,
@@ -12290,8 +12290,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2861"
  },
  {
   "id": 2867,
@@ -12299,8 +12299,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2868,
@@ -12308,8 +12308,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2869,
@@ -12317,8 +12317,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2861"
  },
  {
   "id": 2870,
@@ -12326,8 +12326,8 @@
   "section": "Газофазный рост",
   "topic": "TiCl₄ + NH₃ → TiN",
   "action": "TiCl₄ + NH₃ → TiN · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2861"
  },
  {
   "id": 2871,
@@ -12335,8 +12335,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2871"
  },
  {
   "id": 2872,
@@ -12344,8 +12344,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2873,
@@ -12353,8 +12353,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2874,
@@ -12362,8 +12362,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2875,
@@ -12371,8 +12371,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2876,
@@ -12380,8 +12380,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2871"
  },
  {
   "id": 2877,
@@ -12389,8 +12389,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2878,
@@ -12398,8 +12398,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2879,
@@ -12407,8 +12407,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2871"
  },
  {
   "id": 2880,
@@ -12416,8 +12416,8 @@
   "section": "Газофазный рост",
   "topic": "Метилтрихлорсилан → SiC",
   "action": "Метилтрихлорсилан → SiC · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2871"
  },
  {
   "id": 2881,
@@ -12425,8 +12425,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2881"
  },
  {
   "id": 2882,
@@ -12434,8 +12434,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2883,
@@ -12443,8 +12443,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2884,
@@ -12452,8 +12452,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2885,
@@ -12461,8 +12461,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2886,
@@ -12470,8 +12470,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2881"
  },
  {
   "id": 2887,
@@ -12479,8 +12479,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2888,
@@ -12488,8 +12488,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2889,
@@ -12497,8 +12497,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2881"
  },
  {
   "id": 2890,
@@ -12506,8 +12506,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₃H₈ → SiC",
   "action": "SiH₄ + C₃H₈ → SiC · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2881"
  },
  {
   "id": 2891,
@@ -12515,8 +12515,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Задать стехиометрический граф реакций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/cvdMix.js · CVD 2891"
  },
  {
   "id": 2892,
@@ -12524,8 +12524,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Отделить газовые каналы от поверхностных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2893,
@@ -12533,8 +12533,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Описать конкуренцию реагентов за свободные центры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2894,
@@ -12542,8 +12542,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Рассчитать перенос через пограничный слой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2895,
@@ -12551,8 +12551,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Учесть обеднение потока вдоль реактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2896,
@@ -12560,8 +12560,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Показать карту локальной скорости роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2891"
  },
  {
   "id": 2897,
@@ -12569,8 +12569,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Найти переход к транспортному ограничению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2898,
@@ -12578,8 +12578,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Оценить чувствительность к разбросу температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2899,
@@ -12587,8 +12587,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Проверить атомный баланс продуктов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · CVD 2891"
  },
  {
   "id": 2900,
@@ -12596,8 +12596,8 @@
   "section": "Газофазный рост",
   "topic": "SiH₄ + C₂H₄ → SiC",
   "action": "SiH₄ + C₂H₄ → SiC · Сопоставить профиль толщины с измерениями по пластине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/cvd_mix.py · CVD 2891"
  },
  {
   "id": 2901,
