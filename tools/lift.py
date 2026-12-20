@@ -29,7 +29,7 @@ BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE 
 ISTRT GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
-portable={'DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT'}
+portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT'}
 
 def scan(n):
     seen, todo = {}, [sym[n]]
@@ -200,7 +200,7 @@ function invoke(name,args=[]){
     for(let i=args.length-1;i>=4;i--){esp-=4;I[esp>>2]=args[i]}
     esp-=4;
     procedures[name]();
-    if(esp!==0xf0000 || t!==(['FNI','UMOD','UTH','CNIEFF','ARRHEN'].includes(name)?23:24))throw Error("STACK "+name+" "+esp+" "+t);
+    if(esp!==0xf0000 || t!==(['CUMIN','FNI','UMOD','UTH','CNIEFF','ARRHEN'].includes(name)?23:24))throw Error("STACK "+name+" "+esp+" "+t);
     return name==="ISTRT"||name==="NBLEN"?eax:s[t];
 }
 '''
@@ -213,6 +213,7 @@ function invoke(name,args=[]){
     for start,end in [(0x5e788,0x5e794),(0x5e92d,0x5e92e),(0x600d8,0x60110),(0x6340c,0x635d4),(0x63e6c,0x63ea0)]:
         yield f"new Uint8Array(view.buffer).set(Uint8Array.from(atob('{base64.b64encode(data[start:end]).decode()}'),c=>c.charCodeAt(0)),{start})"
     yield 'F[0x68a70>>2]=Math.fround(1e-4)/Math.fround(1e-30); F[0x68a78>>2]=1e-6; F[0x68a80>>2]=22; F[0x68a84>>2]=30; F[0x68a88>>2]=26; F[0x68a8c>>2]=1e-22;'
+    yield Path("src/cumin.js").read_text(encoding="utf-8-sig")
     yield Path("tools/portable.js").read_text(encoding="utf-8-sig")
     for n in names:
         if n not in portable:yield from emit(n)

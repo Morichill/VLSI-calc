@@ -151,3 +151,98 @@ function DOINIT(){
   if(full)initializeDocument(B,I,F,io);
   esp+=4;
 }
+
+// IMPPAR. Energy is in keV. Each quartet is range, standard deviation
+// (both in micrometres), skewness and kurtosis for oxide, Si, amorphous Si.
+function highEnergyMoments(table,ion,e){
+  const c=a=>table[a/4];
+  const line=a=>c(a)*e+c(a+4);
+  const quad=a=>line(a)*e+c(a+8);
+  const reverse=a=>(c(a+4)-c(a)*e)*e+c(a+8);
+  if(ion===1)return [
+    line(0x58630),line(0x58638),c(0x58644)-c(0x58640)*e,quad(0x58648),
+    line(0x58654),quad(0x5865c),line(0x58668),6500000256,
+    line(0x58670),reverse(0x58678),-4.67,11000000
+  ];
+  return [
+    reverse(0x585d0),quad(0x585dc)*e+c(0x585e8),quad(0x585ec),line(0x585f8),
+    reverse(0x58600),reverse(0x5860c),-2,17.6,
+    reverse(0x58618),reverse(0x58624),-1.471,4e9
+  ];
+}
+function implantMoments(table,ion,e,derivatives){
+  const f=Math.fround,grid=0x61b0c/4;
+  if(ion===7){ion=1;e=f(e/table[0x585c8/4])}
+  if(ion<=2&&e>=table[0x585cc/4])return highEnergyMoments(table,ion,e);
+  let j=0;
+  while(j<24&&e>=table[grid+j+1])j++;
+  const width=f(table[grid+j+1]-table[grid+j]),x=f((e-table[grid+j])/width);
+  const out=[];
+  for(let plane=0;plane<3;plane++){
+    for(let moment=0;moment<4;moment++){
+      const base=0x668f0/4+((plane*6+ion-1)-moment*18)*26;
+      const slopes=derivatives(base);
+      const y=table[base+j],next=table[base+j+1],left=table[slopes+j],right=table[slopes+j+1];
+      let a=left*width,b=3*next-3*y-(2*left+right)*width;
+      let c=2*y-2*next+(left+right)*width;
+      // Watcom spills different coefficients to REAL*4 between AKID calls.
+      if(!plane||moment){a=f(a);b=f(b)}
+      if(moment>=2)c=f(c);
+      out.push(f(((c*x+b)*x+a)*x+y));
+    }
+  }
+  if(ion!==1){
+    const square=out[6]*out[6];
+    const kurt=f((6*Math.pow(square+4,1.5)+(39*square+48))/(32-square));
+    out[7]=ion===2||ion===3||ion===5?4.5+f((kurt-3)*1.5):kurt;
+  }
+  return out;
+}
+// 12 tables per species. Reuse slopes only when the grid and all samples
+// match bit-for-bit, including after a kernel image or project is restored.
+let implantCache;
+function implantSlopes(base){
+  const cache=implantCache??=new Map(),grid=0x61b0c/4,dst=0x7dd30/4;
+  const hit=cache.get(base);
+  if(hit){
+    let i=0;
+    while(i<26&&hit[i]===I[grid+i]&&hit[26+i]===I[base+i])i++;
+    if(i===26){
+      I[0x61b80/4]=I[0x61b88/4]=I[0x61b90/4]=26;
+      for(let k=0;k<26;k++)I[dst+k]=hit[52+k];
+      return dst;
+    }
+  }
+  esp-=4;I[esp/4]=26;
+  eax=esp;edx=0x61b0c;ebx=base*4;ecx=0x7dd30;
+  esp-=4;AKID();esp+=4;
+  const slot=hit||new Int32Array(78);
+  for(let k=0;k<26;k++){
+    slot[k]=I[grid+k];slot[26+k]=I[base+k];slot[52+k]=I[dst+k];
+  }
+  if(hit||cache.size<72)cache.set(base,slot);
+  return dst;
+}
+function IMPPAR(){
+  const first=ebx,second=ecx;
+  const values=implantMoments(F,I[edx/4],F[eax/4],implantSlopes);
+  F[first/4]=values[0];F[second/4]=values[1];
+  for(let i=2;i<12;i++)F[I[esp/4+i-1]/4]=values[i];
+  esp+=44;
+}
+// AMOIMP reads the species and incident energy, not the incident dose.
+const amorphousDose=[1,8e16,6e14,1e14,2e14,2e14,5e14,2e14];
+function amorphisation(ion,energy,threshold,reals,words,dose,percent,mode){
+  const high=energy>=threshold,known=ion>=1&&ion<=7;
+  reals[dose]=!high&&known?amorphousDose[ion]:1;
+  reals[percent]=high?5:0;
+  if(high||known)words[mode]=high?2:1;
+}
+function AMOIMP(){
+  amorphisation(I[eax/4],F[edx/4],F[0x58708/4],F,I,ecx/4,I[esp/4+1]/4,I[esp/4+2]/4);
+  esp+=12;
+}
+function CUMIN(){
+  s[--t]=minimumKurtosis(F[eax>>>2]);
+  esp+=4;
+}
