@@ -241,12 +241,18 @@ function winProof(file){
     '<label><input type="checkbox" id="winWrap">'+labText('Перенос после 80 знаков|Wrap at 80 columns|每 80 字符换行')+'</label>'+
     '<label><input type="checkbox" id="winTractor">'+labText('Перфорация|Tractor feed|连续纸')+' 9½ × 11″ · 12.7 mm</label>'+
     '<label><input type="checkbox" id="winSample">80+ / OUT / µm</label>'+
+    '<label><input type="checkbox" id="winQueueTest">'+labText('Проба · 17 строк|Test · 17 rows|测试 · 17 行')+'</label>'+
     '<button id="winJob">'+labText('Протокол|Test record|测试记录')+' JSON</button>';
+  const queueControls=document.createElement('div');
+  queueControls.className='actions';
+  queueControls.innerHTML='<label>'+labText('Нумерованные копии|Numbered copies|编号副本')+' <input type="number" id="winCopies" min="1" max="99" required value="1"></label>'+
+    '<label><input type="checkbox" id="winActual">'+labText('Фактическое число страниц|Actual page total|实际总页数')+'</label>'+
+    '<span id="winOrder" role="status"></span>';
   const diff=document.createElement('details');
   diff.innerHTML='<summary>'+labText('Сравнение с PDF · карта расхождений|PDF comparison · difference image|PDF 对比 · 差异图')+'</summary>'+
     '<p>'+labText('Откройте PNG из проверки print_title.py. Белые пиксели выходят за допуск 0,7 мм.|Open a PNG from print_title.py. White pixels exceed the 0.7 mm tolerance.|打开 print_title.py 生成的 PNG。白色像素超出 0.7 毫米公差。')+'</p>'+
     '<input id="winDiff" type="file" accept="image/png"><div style="overflow:auto;max-height:38vh"><img id="winMap" hidden style="max-width:none;image-rendering:pixelated" alt="PDF Δ"></div>';
-  $('winCount').before(controls,diff);
+  $('winCount').before(controls,queueControls,diff);
   $('winDiff').onchange=()=>{
     const file=$('winDiff').files[0],image=$('winMap');
     image.hidden=true;
@@ -255,16 +261,20 @@ function winProof(file){
     reader.onload=()=>{image.src=reader.result;image.hidden=false;zoom()};
     reader.readAsDataURL(file);
   };
-  let job,sheets,layout,calibration=false,markup='',previousTitle='';
+  let job,queue,sheets,layout,calibration=false,markup='',previousTitle='';
   function range(){
     $('winPreview').replaceChildren();sheets=[];
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
-    const valid=job&&$('winFirst').checkValidity()&&$('winLast').checkValidity()&&first<=last;
+    const copies=$('winCopies').valueAsNumber;
+    const valid=$('winCopies').checkValidity()&&job&&$('winFirst').checkValidity()&&$('winLast').checkValidity()&&first<=last;
     $('winJob').disabled=$('winPrint').disabled=$('winSave').disabled=!valid;
+    $('winOrder').textContent='';
     if(!valid)return;
+    queue=winQueue(job,first,last,copies,$('winActual').checked);
+    $('winOrder').textContent=labText('Листов|Sheets|张')+' '+queue.length+' · '+labText('Строк на последнем|Rows on last|末页行数')+' '+queue.at(-1).rows;
     const {font,step,inset,contentWidth,margin,width,height}=layout;
     const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
-    sheets=job.pages.slice(first-1,last).map(page=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
+    sheets=queue.map(({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
     const pages=sheets.map(text=>'<pre class="winPage" style="'+style+'">'+esc(text)+'</pre>');
     markup=pages.join('');
     $('winPreview').innerHTML=pages.map(html=>'<div class="winPhysical" style="width:'+width+'mm;height:'+height+'mm;padding:'+margin+'mm"><div class="winBoundary">'+html+'</div></div>').join('');
@@ -277,7 +287,7 @@ function winProof(file){
   function update(){
     const title=$('winTitle').value;
     s=$('winTractor').checked?{...printSettings,size:'Tractor',margin:12.7,dir:'portrait'}:printSettings;
-    const text=$('winSample').checked?winMatrixSample():calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
+    const text=$('winQueueTest').checked?winQueueSample():$('winSample').checked?winMatrixSample():calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
     layout=winLayout(s,$('winRows').valueAsNumber,Number($('winDpi').value));
     job=$('winRows').checkValidity()?winPages(text,layout.stepDots*layout.rows,layout.stepDots,0,$('winWrap').checked):null;
     const n=job?.pages.length||0;
@@ -291,8 +301,17 @@ function winProof(file){
     range();
   }
   $('winZoom').onchange=zoom;
-  $('winSample').onchange=()=>{
-    $('winTest').disabled=$('winTitle').disabled=$('winSample').checked;
+  $('winCopies').oninput=$('winActual').onchange=range;
+  let previousRows;
+  $('winSample').onchange=$('winQueueTest').onchange=e=>{
+    const probe=$('winQueueTest').checked;
+    if(e.target===$('winQueueTest')){
+      if(probe)previousRows=$('winRows').value;
+      $('winRows').value=probe?10:previousRows;
+    }
+    $('winSample').disabled=probe;
+    $('winQueueTest').disabled=$('winSample').checked;
+    $('winTest').disabled=$('winTitle').disabled=probe||$('winSample').checked;
     update();
   };
   $('winWrap').onchange=$('winTractor').onchange=$('winDpi').onchange=$('winTitle').oninput=update;
@@ -305,8 +324,9 @@ function winProof(file){
   };
   $('winJob').onclick=()=>{
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
-    const record={version:1,source:$('winSample').checked?'80+ / OUT / µm':file.name,calibration:calibration||$('winSample').checked,wrap:$('winWrap').checked,stock:s.size,clipped:job.clipped,layout,first,last,toleranceMm:0.7,
-      pages:job.pages.slice(first-1,last),printer:null,driver:null,measuredOffsetMm:null,accepted:null};
+    const record={version:2,source:$('winQueueTest').checked?'PLOT 17':$('winSample').checked?'80+ / OUT / µm':file.name,calibration:calibration||$('winQueueTest').checked||$('winSample').checked,wrap:$('winWrap').checked,stock:s.size,clipped:job.clipped,layout,first,last,toleranceMm:0.7,
+      copies:$('winCopies').valueAsNumber,actualTotal:$('winActual').checked,declared:job.declared,total:job.pages.length,
+      order:queue.map(({number,copy,rows})=>({number,copy,rows})),pages:queue.map(q=>q.page),printer:null,driver:null,measuredOffsetMm:null,accepted:null};
     download(file.name+'.win386.json',JSON.stringify(record,null,2),'application/json');
   };
   $('winRows').oninput=update;$('winFirst').oninput=$('winLast').oninput=range;update();

@@ -93,3 +93,16 @@ data=json.dumps(matrix,ensure_ascii=False,indent=2)+'\n'
 if '--write' in sys.argv:path.write_bytes(data.encode())
 else:assert path.read_text(encoding='utf8')==data
 print('Matrix TextOut jobs',len(matrix))
+
+# Eight data rows per sheet. Capture both sides of each page break.
+queue=[]
+for dpi in (96,300,600):
+    step=int((297-24-1)*dpi/25.4/10)
+    for n in (7,8,9,16,17,18):
+        lines=[f'PLOT {i:02}   Si   1.000E+15' for i in range(1,n+1)]
+        queue.append(dict(dpi=dpi,rows=10,n=n,stepDots=step,pages=original(lines,10*step,step,0)))
+path=Path('tests/print_queue.json')
+data=json.dumps(queue,ensure_ascii=False,indent=1)+'\n'
+if '--write' in sys.argv:path.write_bytes(data.encode())
+else:assert path.read_text(encoding='utf8')==data
+print('PrintPrint page boundaries',len(queue))

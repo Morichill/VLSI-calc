@@ -70,3 +70,25 @@ function winLayout(settings,rows,dpi){
 }
 
 if(typeof module!=='undefined')Object.assign(module.exports,{layout:winLayout,sample:winMatrixSample});
+
+function winQueueSample(n=17){
+ return Array.from({length:n},(_,i)=>'PLOT '+String(i+1).padStart(2,'0')+'   Si   1.000E+15').join('\r\n');
+}
+// A print range retains the source page numbers. Only the headers change.
+// Share data rows across copies, keeping the original 81-byte records intact.
+function winQueue(job,first,last,copies,actual){
+ if(![first,last,copies].every(Number.isInteger)||first<1||last>job.pages.length||
+    last<first||copies<1||copies>99)throw RangeError('Win386 range');
+ const queue=[];
+ for(let copy=1;copy<=copies;copy++){
+  for(let number=first;number<=last;number++){
+   const [header,...rows]=job.pages[number-1];
+   let title=header[2];
+   if(actual)title=title.replace(/ of \d+ ==$/,' of '+job.pages.length+' ==');
+   if(copies>1)title='['+copy+'/'+copies+'] '+title;
+   queue.push({number,copy,rows:rows.length,page:[[header[0],header[1],title],...rows]});
+  }
+ }
+ return queue;
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{queue:winQueue,queueSample:winQueueSample});

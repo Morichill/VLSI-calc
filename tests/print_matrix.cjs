@@ -14,3 +14,18 @@ for(const test of require('./print_matrix.json')){
 assert.equal(print.buffer(print('μ',60,10))[0],181);
 assert.deepEqual(print('a'.repeat(79)+'😀b',30,10,0,true).pages.map(p=>p[1][2]),['a'.repeat(79)+'😀','b']);
 console.log('Win386 matrix jobs and PRIOUT decimal columns passed');
+
+for(const {dpi,rows,n,stepDots,pages} of require('./print_queue.json')){
+  const layout=print.layout({size:'A4',margin:12,font:10,dir:'portrait'},rows,dpi);
+  assert.equal(layout.stepDots,stepDots);
+  const job=print(print.queueSample(n),rows*stepDots,stepDots);
+  assert.deepEqual(job.pages,pages);
+  assert.deepEqual(print.queue(job,1,pages.length,1,false).map(q=>q.page),pages);
+  assert.throws(()=>print.queue(job,2,1,1,false),RangeError);
+  assert.throws(()=>print.queue(job,1,1,1.5,false),RangeError);
+  const tail=print.queue(job,pages.length,pages.length,2,true);
+  assert.equal(tail[1].rows,(n-1)%8+1);
+  assert(tail[1].page[0][2].startsWith('[2/2]'));
+  assert.deepEqual(job.pages,pages);
+}
+console.log('18 native page boundaries and collated ranges passed');
