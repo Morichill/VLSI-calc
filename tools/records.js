@@ -179,6 +179,19 @@ const io=(()=>{
   function integerStore(v){
     return v>=-2147483648&&v<=2147483647?v|0:-2147483648;
   }
+  // FCOM(P) + FNSTSW + SAHF sets CF and ZF together for unordered operands.
+  function fpCompare(a,b){return a===b?0:a-b}
+  function fpBranch(z,op){
+    switch(op){
+      case 'je':return z===0||Number.isNaN(z);
+      case 'jne':return z!==0&&!Number.isNaN(z);
+      case 'jb':return !(z>=0);
+      case 'jbe':return !(z>0);
+      case 'ja':return z>0;
+      case 'jae':return z>=0;
+      default:bad();
+    }
+  }
   function idiv(a,b){
     a|=0;b|=0;
     if(!b||a===-2147483648&&b===-1)bad();
@@ -269,7 +282,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

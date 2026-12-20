@@ -125,6 +125,8 @@ def translate(i):
             return 'pc='+a+'; continue'
         cond = dict(je='==',jne='!=',jg='>',jge='>=',jl='<',jle='<=',ja='>',jae='>=',jb='<',jbe='<=')[m]
         test='z'+cond+'0'
+        if data[i.address-3:i.address]==bytes.fromhex('dfe09e') or i.address in (0x22ec1,0x230a2,0x45fa0):
+            test='io.fpBranch(z,"'+m+'")'
         return f'if(io.cover)io.cover[{i.address}]|=({test}?1:2); if('+test+'){pc='+a+'; continue}'
     if m == 'ret':
         return 'esp+='+str(4+int(a or '0',0))+'; return'
@@ -166,7 +168,7 @@ def translate(i):
     if m == 'fxch':
         return 'v=s[t]; s[t]='+a+'; '+a+'=v'
     if m in ('fcomp','fcompp'):
-        return 'z=s[t]-'+(a+'; t++' if a else 's[t+1]; t+=2')
+        return 'z=io.fpCompare(s[t],'+(a+'); t++' if a else 's[t+1]); t+=2')
     if m[:4] in ('fadd','fsub','fmul','fdiv'):
         left,right = (a,b or 's[t]') if b or m.endswith('p') else ('s[t]',a)
         op = dict(fadd='+',fsub='-',fmul='*',fdiv='/')[m[:4]]

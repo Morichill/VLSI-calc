@@ -327,3 +327,14 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(cases.length,'Watcom IDIV results and arithmetic exceptions matched');
 }
+
+{
+ const {io}=require('../src/kernel')();
+ const cases=require('./watcom_fcompare.json');
+ const value=x=>Number(x.replace('inf','Infinity'));
+ assert.equal(new Set(cases.map(row=>row[1])).size,27);
+ for(const [proc,addr,op,a,b,taken] of cases){
+  assert.equal(io.fpBranch(io.fpCompare(value(a),value(b)),op),taken,proc+' '+addr.toString(16));
+ }
+ console.log(cases.length,'x87 FCOMPP branch decisions matched');
+}

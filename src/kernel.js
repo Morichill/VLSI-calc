@@ -223,6 +223,19 @@ const io=(()=>{
   function integerStore(v){
     return v>=-2147483648&&v<=2147483647?v|0:-2147483648;
   }
+  // FCOM(P) + FNSTSW + SAHF sets CF and ZF together for unordered operands.
+  function fpCompare(a,b){return a===b?0:a-b}
+  function fpBranch(z,op){
+    switch(op){
+      case 'je':return z===0||Number.isNaN(z);
+      case 'jne':return z!==0&&!Number.isNaN(z);
+      case 'jb':return !(z>=0);
+      case 'jbe':return !(z>0);
+      case 'ja':return z>0;
+      case 'jae':return z>=0;
+      default:bad();
+    }
+  }
   function idiv(a,b){
     a|=0;b|=0;
     if(!b||a===-2147483648&&b===-1)bad();
@@ -313,7 +326,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -1308,8 +1321,8 @@ case 0x22e44:
   s[t]=Math.abs(s[t]);
   F[(esp + 0x88)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x88)>>2]; t++;
-  if(io.cover)io.cover[143007]|=(z<=0?1:2); if(z<=0){pc=0x22eaa; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x88)>>2]); t++;
+  if(io.cover)io.cover[143007]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x22eaa; continue};
   eax=I[(esp + 0x8c)>>2]|0;
   pc=0x22eb1; continue;
 case 0x22eaa:
@@ -1319,7 +1332,7 @@ case 0x22eb1:
   s[t-1]=F[(esp + 0x48)>>2]; t--;
   s[t]=s[t]/F[(esp + 0x74)>>2];
   F[(esp + 0x20)>>2]=s[t]; t++;
-  if(io.cover)io.cover[143041]|=(z>=0?1:2); if(z>=0){pc=0x22ecc; continue};
+  if(io.cover)io.cover[143041]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x22ecc; continue};
   eax=I[(esp + 0x8c)>>2]|0;
   pc=0x22ed3; continue;
 case 0x22ecc:
@@ -1340,8 +1353,8 @@ case 0x22ed3:
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   F[(esp + 0x14)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x34)>>2]; t--;
-  z=s[t]-F[(esp + 0x54)>>2]; t++;
-  if(io.cover)io.cover[143139]|=(z<=0?1:2); if(z<=0){pc=0x22f2b; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x54)>>2]); t++;
+  if(io.cover)io.cover[143139]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x22f2b; continue};
   eax=I[(esp + 0x34)>>2]|0;
   pc=0x22f2f; continue;
 case 0x22f2b:
@@ -1352,8 +1365,8 @@ case 0x22f2f:
   s[t]=s[t]/F[(esp + 0x74)>>2];
   F[(esp + 0x1c)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x6c)>>2]; t--;
-  z=s[t]-F[(esp + 0x84)>>2]; t++;
-  if(io.cover)io.cover[143181]|=(z>=0?1:2); if(z>=0){pc=0x22f55; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x84)>>2]); t++;
+  if(io.cover)io.cover[143181]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x22f55; continue};
   eax=I[(esp + 0x6c)>>2]|0;
   pc=0x22f5c; continue;
 case 0x22f55:
@@ -1435,8 +1448,8 @@ case 0x23049:
   F[(esp + 0xa0)>>2]=s[t]; t++;
 case 0x23073:
   s[t-1]=F[(esp + 0xac)>>2]; t--;
-  z=s[t]-F[(esp + 0xa0)>>2]; t++;
-  if(io.cover)io.cover[143492]|=(z>=0?1:2); if(z>=0){pc=0x2308f; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xa0)>>2]); t++;
+  if(io.cover)io.cover[143492]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x2308f; continue};
   eax=I[(esp + 0xac)>>2]|0;
   pc=0x23096; continue;
 case 0x2308f:
@@ -1445,7 +1458,7 @@ case 0x23096:
   I[(esp + 0x58)>>2]=eax|0;
   eax=I[(esp + 0x58)>>2]|0;
   I[(esp + 0x5c)>>2]=eax|0;
-  if(io.cover)io.cover[143522]|=(z<=0?1:2); if(z<=0){pc=0x230ad; continue};
+  if(io.cover)io.cover[143522]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x230ad; continue};
   eax=I[(esp + 0xac)>>2]|0;
   pc=0x230b4; continue;
 case 0x230ad:
@@ -1463,8 +1476,8 @@ case 0x230b4:
   s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[143601]|=(z>=0?1:2); if(z>=0){pc=0x2310d; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[143601]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x2310d; continue};
   z=I[(esp + 0xac)>>2]&0x7fffffff;
   if(io.cover)io.cover[143614]|=(z==0?1:2); if(z==0){pc=0x2310d; continue};
   z=I[(esp + 0xa0)>>2]&0x7fffffff;
@@ -1474,11 +1487,11 @@ case 0x2310d:
   pc=0x231c5; continue;
 case 0x23119:
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x5c)>>2]; t++;
-  if(io.cover)io.cover[143650]|=(z>=0?1:2); if(z>=0){pc=0x2316e; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x5c)>>2]); t++;
+  if(io.cover)io.cover[143650]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x2316e; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx - 4)>>2]; t++;
-  if(io.cover)io.cover[143660]|=(z<=0?1:2); if(z<=0){pc=0x23138; continue};
+  z=io.fpCompare(s[t],F[(edx - 4)>>2]); t++;
+  if(io.cover)io.cover[143660]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x23138; continue};
   I[(esp + 0x78)>>2]=0|0;
   pc=0x2313f; continue;
 case 0x23138:
@@ -1489,8 +1502,8 @@ case 0x2313f:
   s[t]=s[t]*F[(esp + 0x5c)>>2];
   F[(esp + 0x30)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x78)>>2]; t--;
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[143704]|=(z>=0?1:2); if(z>=0){pc=0x23160; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[143704]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x23160; continue};
   eax=I[(esp + 0x78)>>2]|0;
   pc=0x23164; continue;
 case 0x23160:
@@ -1501,8 +1514,8 @@ case 0x23164:
   pc=0x231c2; continue;
 case 0x2316e:
   s[t-1]=0; t--;
-  z=s[t]-F[(edx - 4)>>2]; t++;
-  if(io.cover)io.cover[143734]|=(z>=0?1:2); if(z>=0){pc=0x23185; continue};
+  z=io.fpCompare(s[t],F[(edx - 4)>>2]); t++;
+  if(io.cover)io.cover[143734]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x23185; continue};
   I[(esp + 0x80)>>2]=0|0;
   pc=0x2318f; continue;
 case 0x23185:
@@ -1513,8 +1526,8 @@ case 0x2318f:
   s[t]=s[t]*F[(esp + 0x18)>>2];
   F[(esp + 0x4c)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x80)>>2]; t--;
-  z=s[t]-F[(esp + 0x4c)>>2]; t++;
-  if(io.cover)io.cover[143787]|=(z<=0?1:2); if(z<=0){pc=0x231b6; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x4c)>>2]); t++;
+  if(io.cover)io.cover[143787]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x231b6; continue};
   eax=I[(esp + 0x80)>>2]|0;
   pc=0x231ba; continue;
 case 0x231b6:
@@ -1546,8 +1559,8 @@ case 0x546f0:
   z=esp=(esp-(0x64))|0;
   s[t-1]=I[(0x749a8)>>2]; t--;
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[345859]|=(z!=0?1:2); if(z!=0){pc=0x5482a; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[345859]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x5482a; continue};
   eax=I[(0x69a74)>>2]|0;
   I[(0x74994)>>2]=eax|0;
   s[t-1]=F[(0x74994)>>2]; t--;
@@ -1556,8 +1569,8 @@ case 0x546f0:
   s[t]=s[t]*F[(0x5ff78)>>2];
   F[(esp + 0x3c)>>2]=s[t]; t++;
   s[t-1]=F[(0x69a70)>>2]; t--;
-  z=s[t]-F[(esp + 0x3c)>>2]; t++;
-  if(io.cover)io.cover[345914]|=(z<=0?1:2); if(z<=0){pc=0x54743; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x3c)>>2]); t++;
+  if(io.cover)io.cover[345914]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x54743; continue};
   eax=I[(0x69a70)>>2]|0;
   pc=0x54747; continue;
 case 0x54743:
@@ -1639,8 +1652,8 @@ case 0x5482a:
   s[t]=s[t]*F[(0x5ff78)>>2];
   F[(esp + 0x24)>>2]=s[t]; t++;
   s[t-1]=F[(0x69a70)>>2]; t--;
-  z=s[t]-F[(esp + 0x24)>>2]; t++;
-  if(io.cover)io.cover[346200]|=(z<=0?1:2); if(z<=0){pc=0x54861; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x24)>>2]); t++;
+  if(io.cover)io.cover[346200]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x54861; continue};
   eax=I[(0x69a70)>>2]|0;
   pc=0x54865; continue;
 case 0x54861:
@@ -1732,8 +1745,8 @@ case 0x4bb10:
   z=I[(0x698e0)>>2]-(0|0);
   if(io.cover)io.cover[310044]|=(z==0?1:2); if(z==0){pc=0x4bbee; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a74)>>2]; t++;
-  if(io.cover)io.cover[310061]|=(z>=0?1:2); if(z>=0){pc=0x4bbee; continue};
+  z=io.fpCompare(s[t],F[(0x69a74)>>2]); t++;
+  if(io.cover)io.cover[310061]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4bbee; continue};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(0x74320)>>2]=s[t]; t++;
@@ -1869,10 +1882,10 @@ exit6: {
   s[t-1]=F[(0x7aff0)>>2]; t--;
   s[t]=s[t]-F[(0x69a78)>>2];
   localF[85]=s[t];
-  z=s[t]-F[(0x7d79c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x7d79c)>>2]); t++;
 exit7: {
 exit8: {
-  if(io.cover)io.cover[321588]|=(z>=0?1:2); if(z>=0){break exit8};
+  if(io.cover)io.cover[321588]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit8};
   eax=localI[85]|0;
   break exit7;
 }
@@ -1904,9 +1917,9 @@ repeat10: for(;;){
   eax=I[(edx + 0x749a8)>>2]|0;
   eax=I[(eax*4 + 0x7af9c)>>2]|0;
   I[(esp + 0x110)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x110)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x110)>>2]); t++;
 exit11: {
-  if(io.cover)io.cover[321745]|=(z>=0?1:2); if(z>=0){break exit11};
+  if(io.cover)io.cover[321745]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit11};
   s[t-1]=F[(esp + 0x110)>>2]; t--;
   s[t-1]=F[(0x5fa34)>>2]; t--;
   s[t]=s[t]*s[t+1];
@@ -1964,10 +1977,10 @@ repeat13: for(;;){
   s[t-1]=F[(0x5fa28)>>2]; t--;
   eax=localI[53]|0;
   localI[87]=eax|0;
-  z=s[t]-localF[86]; t++;
+  z=io.fpCompare(s[t],localF[86]); t++;
 exit14: {
 exit15: {
-  if(io.cover)io.cover[322013]|=(z<=0?1:2); if(z<=0){break exit15};
+  if(io.cover)io.cover[322013]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit15};
   I[(esp + 0x18c)>>2]=0x40a00000|0;
   break exit14;
 }
@@ -2221,10 +2234,10 @@ exit31: {
   s[t]=s[t]+F[(0x69a74)>>2];
   F[(esp + 0x14c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69aa4)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x69aa4)>>2]); t++;
 exit32: {
 exit33: {
-  if(io.cover)io.cover[323070]|=(z>=0?1:2); if(z>=0){break exit33};
+  if(io.cover)io.cover[323070]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit33};
   s[t-1]=F[(edx + 0x6dcec)>>2]; t--;
   s[t-1]=F[(0x69aa4)>>2]; t--;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
@@ -2250,17 +2263,17 @@ exit36: {
   if(io.cover)io.cover[323168]|=(z>0?1:2); if(z>0){break exit35};
 }
   s[t-1]=F[(esp + 0xd0)>>2]; t--;
-  z=s[t]-F[(0x5fa18)>>2]; t++;
-  if(io.cover)io.cover[323186]|=(z>=0?1:2); if(z>=0){break exit34};
+  z=io.fpCompare(s[t],F[(0x5fa18)>>2]); t++;
+  if(io.cover)io.cover[323186]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit34};
 }
   edx=Math.imul(I[(0x7af8c)>>2],0xd);
   eax=Math.imul(I[(0x6d630)>>2],0x27);
   s[t-1]=F[(esp + 0x14c)>>2]; t--;
   z=edx=(edx+(eax))|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x6dcd8)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x6dcd8)>>2]); t++;
 exit37: {
-  if(io.cover)io.cover[323227]|=(z<=0?1:2); if(z<=0){break exit37};
+  if(io.cover)io.cover[323227]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit37};
   s[t-1]=F[(esp + 0x14c)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x6dcd8)>>2];
   s[t]=s[t]*F[(edx + 0x6dcdc)>>2];
@@ -2285,10 +2298,10 @@ exit37: {
   s[t-1]=0; t--;
   z=eax=(eax+(edx))|0;
   edx=(eax*4)|0;
-  z=s[t]-F[(esp + 0x128)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x128)>>2]); t++;
 exit38: {
 exit39: {
-  if(io.cover)io.cover[323368]|=(z>=0?1:2); if(z>=0){break exit39};
+  if(io.cover)io.cover[323368]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit39};
   s[t-1]=F[(0x5fa30)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x6dcf4)>>2];
   s[t]=s[t]/F[(esp + 0x14c)>>2];
@@ -2324,13 +2337,13 @@ exit39: {
   F[(0x7d77c)>>2]=s[t]; t++;
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(0x7d778)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x7d778)>>2]); t++;
 exit40: {
 exit41: {
-  if(io.cover)io.cover[323531]|=(z>=0?1:2); if(z>=0){break exit41};
+  if(io.cover)io.cover[323531]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit41};
   s[t-1]=0; t--;
-  z=s[t]-F[(0x7d77c)>>2]; t++;
-  if(io.cover)io.cover[323544]|=(z<0?1:2); if(z<0){break exit40};
+  z=io.fpCompare(s[t],F[(0x7d77c)>>2]); t++;
+  if(io.cover)io.cover[323544]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit40};
 }
   z=I[(0x75410)>>2]-(1|0);
   if(io.cover)io.cover[323553]|=(z>0?1:2); if(z>0){break exit18};
@@ -2397,8 +2410,8 @@ exit44: {
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
   s[t+1]=s[t]-s[t+1]; t++;
   s[t]=Math.abs(s[t]);
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[323806]|=(z<=0?1:2); if(z<=0){break exit28};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[323806]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit28};
   s[t-1]=F[(0x5fa08)>>2]; t--;
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]*s[t+1];
@@ -2420,8 +2433,8 @@ exit45: {
   s[t]=s[t]*F[(0x69a7c)>>2];
   F[(esp + 0x198)>>2]=s[t]; t++;
   s[t-1]=F[(0x74978)>>2]; t--;
-  z=s[t]-F[(esp + 0x198)>>2]; t++;
-  if(io.cover)io.cover[323914]|=(z<0?1:2); if(z<0){break exit45};
+  z=io.fpCompare(s[t],F[(esp + 0x198)>>2]); t++;
+  if(io.cover)io.cover[323914]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit45};
   eax=I[(0x6d630)>>2]|0;
   eax=(eax + eax*2)|0;
   z=eax=(eax+(I[(0x7af8c)>>2]))|0;
@@ -2436,8 +2449,8 @@ exit48: {
   s[t-1]=F[(0x5fa3c)>>2]; t--;
   s[t]=s[t]*F[(0x69a7c)>>2];
   F[(esp + 0x19c)>>2]=s[t]; t++;
-  z=s[t]-F[(esp + 0x19c)>>2]; t++;
-  if(io.cover)io.cover[323992]|=(z<=0?1:2); if(z<=0){break exit46};
+  z=io.fpCompare(s[t],F[(esp + 0x19c)>>2]); t++;
+  if(io.cover)io.cover[323992]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit46};
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0xd4)>>2]=eax|0;
   s[t-1]=F[(esp + 0xd4)>>2]; t--;
@@ -2535,10 +2548,10 @@ exit48: {
 repeat49: for(;;){
   if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(0x74978)>>2]; t--;
-  z=s[t]-F[(esp + 0x308)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x308)>>2]); t++;
 exit50: {
 exit51: {
-  if(io.cover)io.cover[324447]|=(z<=0?1:2); if(z<=0){break exit51};
+  if(io.cover)io.cover[324447]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit51};
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0xd4)>>2]=eax|0;
   break exit50;
@@ -2607,8 +2620,8 @@ exit51: {
   eax=I[(esp + 0x184)>>2]|0;
   I[(0x74978)>>2]=eax|0;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0x318)>>2]; t++;
-  if(io.cover)io.cover[324741]|=(z>0?1:2); if(z>0){continue repeat49};
+  z=io.fpCompare(s[t],F[(esp + 0x318)>>2]); t++;
+  if(io.cover)io.cover[324741]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){continue repeat49};
   break repeat49;
 }
   break exit47;
@@ -2729,10 +2742,10 @@ repeat58: for(;;){
 }
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a84)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x69a84)>>2]); t++;
 exit59: {
 exit60: {
-  if(io.cover)io.cover[325240]|=(z>=0?1:2); if(z>=0){break exit60};
+  if(io.cover)io.cover[325240]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit60};
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d79c)>>2];
   break exit59;
@@ -2749,9 +2762,9 @@ exit60: {
   s[t+1]=s[t]/s[t+1]; t++;
   F[(0x7afc4)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a70)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x69a70)>>2]); t++;
 exit61: {
-  if(io.cover)io.cover[325321]|=(z>=0?1:2); if(z>=0){break exit61};
+  if(io.cover)io.cover[325321]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit61};
   eax=I[(0x69a70)>>2]|0;
   I[(esp + 0x304)>>2]=eax|0;
   s[t-1]=F[(esp + 0x304)>>2]; t--;
@@ -2816,9 +2829,9 @@ exit66: {
   s[t-1]=1; t--;
   eax=I[(ebx + 0x749a8)>>2]|0;
   edx=(eax*4)|0;
-  z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7af9c)>>2]); t++;
 exit67: {
-  if(io.cover)io.cover[325655]|=(z<0?1:2); if(z<0){break exit67};
+  if(io.cover)io.cover[325655]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit67};
   ebx=I[(0x749a4)>>2]|0;
   z=esi-(ebx|0);
   if(io.cover)io.cover[325665]|=(z>0?1:2); if(z>0){break exit65};
@@ -2868,10 +2881,10 @@ repeat69: for(;;){
   s[t-1]=F[(esp + 0xb8)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7175c)>>2];
   localF[64]=s[t];
-  z=s[t]-F[(esi + 0x7e4c0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esi + 0x7e4c0)>>2]); t++;
 exit70: {
 exit71: {
-  if(io.cover)io.cover[325868]|=(z<=0?1:2); if(z<=0){break exit71};
+  if(io.cover)io.cover[325868]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit71};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   s[t-1]=localF[64]; t--;
   s[t-1]=s[t+0]; t--;
@@ -2913,9 +2926,9 @@ exit71: {
   s[t-1]=1; t--;
   eax=I[(ebx + 0x749a8)>>2]|0;
   edx=(eax*4)|0;
-  z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7af9c)>>2]); t++;
 exit72: {
-  if(io.cover)io.cover[326021]|=(z<0?1:2); if(z<0){break exit72};
+  if(io.cover)io.cover[326021]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit72};
   edx=I[(0x749a4)>>2]|0;
   z=esi-(edx|0);
   if(io.cover)io.cover[326031]|=(z>0?1:2); if(z>0){break exit65};
@@ -2960,10 +2973,10 @@ repeat74: for(;;){
   s[t-1]=F[(esp + 0xb8)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7175c)>>2];
   F[(esp + 0x70)>>2]=s[t];
-  z=s[t]-F[(ebx + 0x7e4c0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ebx + 0x7e4c0)>>2]); t++;
 exit75: {
 exit76: {
-  if(io.cover)io.cover[326208]|=(z<=0?1:2); if(z<=0){break exit76};
+  if(io.cover)io.cover[326208]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit76};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   s[t-1]=F[(esp + 0x70)>>2]; t--;
   s[t-1]=s[t+0]; t--;
@@ -3022,8 +3035,8 @@ exit77: {
   z=eax=(eax+(edx))|0;
   s[t-1]=F[(eax*4 + 0x6f1e0)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5fa64)>>2]; t++;
-  if(io.cover)io.cover[326435]|=(z<=0?1:2); if(z<=0){break exit77};
+  z=io.fpCompare(s[t],F[(0x5fa64)>>2]); t++;
+  if(io.cover)io.cover[326435]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit77};
   I[(0x7d80c)>>2]=0|0;
 }
   z=I[(0x7d804)>>2]-(0|0);
@@ -3045,8 +3058,8 @@ exit82: {
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d5ac)>>2];
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[326506]|=(z!=0?1:2); if(z!=0){break exit80};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[326506]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){break exit80};
   break exit81;
 }
   z=I[(0x69a78)>>2]&0x7fffffff;
@@ -3120,9 +3133,9 @@ exit87: {
   if(io.cover)io.cover[326842]|=(z!=0?1:2); if(z!=0){break exit87};
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x7d77c)>>2];
-  z=s[t]-F[(edx + 0x74978)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x74978)>>2]); t++;
 exit88: {
-  if(io.cover)io.cover[326865]|=(z<=0?1:2); if(z<=0){break exit88};
+  if(io.cover)io.cover[326865]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit88};
   s[t-1]=F[(edx + 0x74978)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7d77c)>>2];
   s[t]=s[t]/F[(0x7d79c)>>2];
@@ -3152,12 +3165,12 @@ exit88: {
   s[t-1]=1; t--;
   edx=I[(esp + 0x60)>>2]|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7af9c)>>2]); t++;
 exit89: {
-  if(io.cover)io.cover[327017]|=(z>=0?1:2); if(z>=0){break exit89};
+  if(io.cover)io.cover[327017]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit89};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[327030]|=(z==0?1:2); if(z==0){break exit89};
+  z=io.fpCompare(s[t],F[(edx + 0x7d570)>>2]); t++;
+  if(io.cover)io.cover[327030]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit89};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx + 0x7d570)>>2];
   F[(esp + 0x304)>>2]=s[t]; t++;
@@ -3198,12 +3211,12 @@ exit90: {
 exit91: {
   if(io.cover)io.cover[327223]|=(z==0?1:2); if(z==0){break exit91};
   s[t-1]=1; t--;
-  z=s[t]-F[(ecx + 0x7af9c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ecx + 0x7af9c)>>2]); t++;
 exit92: {
-  if(io.cover)io.cover[327240]|=(z>=0?1:2); if(z>=0){break exit92};
+  if(io.cover)io.cover[327240]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit92};
   s[t-1]=0; t--;
-  z=s[t]-F[(ecx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[327257]|=(z==0?1:2); if(z==0){break exit92};
+  z=io.fpCompare(s[t],F[(ecx + 0x7d570)>>2]); t++;
+  if(io.cover)io.cover[327257]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit92};
   z=esi-(localI[41]|0);
   if(io.cover)io.cover[327270]|=(z<0?1:2); if(z<0){break exit90};
   edi=localI[61]|0;
@@ -3217,10 +3230,10 @@ repeat93: for(;;){
   s[t]=s[t]*F[(esp + 0xc8)>>2];
   localF[63]=s[t];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5fa44)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5fa44)>>2]); t++;
 exit94: {
 exit95: {
-  if(io.cover)io.cover[327331]|=(z>=0?1:2); if(z>=0){break exit95};
+  if(io.cover)io.cover[327331]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit95};
   localI[77]=0x3f800000|0;
   break exit94;
 }
@@ -3264,10 +3277,10 @@ exit95: {
   s[t-1]=localF[79]; t--;
   s[t]=s[t]*F[(esp + 0x7c)>>2];
   localF[67]=s[t];
-  z=s[t]-F[(esi + 0x7e4c0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esi + 0x7e4c0)>>2]); t++;
 exit96: {
 exit97: {
-  if(io.cover)io.cover[327552]|=(z<=0?1:2); if(z<=0){break exit97};
+  if(io.cover)io.cover[327552]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit97};
   s[t-1]=localF[79]; t--;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x7afc8)>>2];
@@ -3297,10 +3310,10 @@ exit97: {
   s[t]=s[t]+F[(ebx + 0x6f1dc)>>2];
   localF[78]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-localF[78]; t++;
+  z=io.fpCompare(s[t],localF[78]); t++;
 exit98: {
 exit99: {
-  if(io.cover)io.cover[327691]|=(z>=0?1:2); if(z>=0){break exit99};
+  if(io.cover)io.cover[327691]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit99};
   s[t-1]=F[(edx + 0x6f1e0)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x6f1dc)>>2];
   s[t]=s[t]*localF[72];
@@ -3363,10 +3376,10 @@ repeat100: for(;;){
   s[t]=s[t]*F[(esp + 0xc8)>>2];
   F[(esp + 0x54)>>2]=s[t];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5fa44)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5fa44)>>2]); t++;
 exit101: {
 exit102: {
-  if(io.cover)io.cover[327988]|=(z>=0?1:2); if(z>=0){break exit102};
+  if(io.cover)io.cover[327988]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit102};
   I[(esp + 0x118)>>2]=0x3f800000|0;
   break exit101;
 }
@@ -3453,12 +3466,12 @@ exit103: {
 }
 }
   s[t-1]=1; t--;
-  z=s[t]-F[(ecx + 0x7af9c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ecx + 0x7af9c)>>2]); t++;
 exit104: {
-  if(io.cover)io.cover[328337]|=(z>=0?1:2); if(z>=0){break exit104};
+  if(io.cover)io.cover[328337]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit104};
   s[t-1]=0; t--;
-  z=s[t]-F[(ecx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[328354]|=(z==0?1:2); if(z==0){break exit104};
+  z=io.fpCompare(s[t],F[(ecx + 0x7d570)>>2]); t++;
+  if(io.cover)io.cover[328354]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit104};
   z=esi-(localI[41]|0);
   if(io.cover)io.cover[328367]|=(z<0?1:2); if(z<0){break exit90};
   ecx=Math.imul(localI[41],0x18);
@@ -3540,10 +3553,10 @@ exit107: {
   s[t]=s[t]*localF[42];
   localF[50]=s[t]; t++;
   s[t-1]=localF[68]; t--;
-  z=s[t]-F[(ebp + 0x7e4c0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ebp + 0x7e4c0)>>2]); t++;
 exit108: {
 exit109: {
-  if(io.cover)io.cover[328766]|=(z<=0?1:2); if(z<=0){break exit109};
+  if(io.cover)io.cover[328766]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit109};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   s[t-1]=localF[68]; t--;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
@@ -3909,10 +3922,10 @@ repeat127: for(;;){
   edx=(edx*4)|0;
   ebx=(ebx*4)|0;
   ecx=(ecx*4)|0;
-  z=s[t]-F[(edx + 0x6f1e0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x6f1e0)>>2]); t++;
 exit128: {
 exit129: {
-  if(io.cover)io.cover[330350]|=(z==0?1:2); if(z==0){break exit129};
+  if(io.cover)io.cover[330350]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit129};
   s[t-1]=F[(edx + 0x71760)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x6f1e0)>>2];
   s[t]=s[t]*F[(ecx + 0x7d69c)>>2];
@@ -4017,10 +4030,10 @@ exit131: {
   s[t]=s[t]*F[(eax*4 + 0x770dc)>>2];
   localF[10]=s[t]; t++;
   s[t-1]=localF[9]; t--;
-  z=s[t]-localF[10]; t++;
+  z=io.fpCompare(s[t],localF[10]); t++;
 exit132: {
 exit133: {
-  if(io.cover)io.cover[330767]|=(z>=0?1:2); if(z>=0){break exit133};
+  if(io.cover)io.cover[330767]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit133};
   eax=localI[9]|0;
   break exit132;
 }
@@ -4028,9 +4041,9 @@ exit133: {
 }
   localI[11]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-localF[11]; t++;
+  z=io.fpCompare(s[t],localF[11]); t++;
 exit134: {
-  if(io.cover)io.cover[330804]|=(z<=0?1:2); if(z<=0){break exit134};
+  if(io.cover)io.cover[330804]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit134};
   s[t-1]=localF[11]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]/F[(esp + 0x100)>>2];
@@ -4058,10 +4071,10 @@ exit134: {
   s[t]=s[t]/F[(esp + 0x10c)>>2];
   localF[12]=s[t]; t++;
   s[t-1]=F[(edx + 0x7a924)>>2]; t--;
-  z=s[t]-localF[12]; t++;
+  z=io.fpCompare(s[t],localF[12]); t++;
 exit135: {
 exit136: {
-  if(io.cover)io.cover[330954]|=(z>=0?1:2); if(z>=0){break exit136};
+  if(io.cover)io.cover[330954]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit136};
   eax=I[(edx + 0x7a924)>>2]|0;
   break exit135;
 }
@@ -4069,9 +4082,9 @@ exit136: {
 }
   localI[13]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-localF[13]; t++;
+  z=io.fpCompare(s[t],localF[13]); t++;
 exit137: {
-  if(io.cover)io.cover[330990]|=(z<=0?1:2); if(z<=0){break exit137};
+  if(io.cover)io.cover[330990]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit137};
   s[t-1]=localF[13]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(esp + 0x10c)>>2];
@@ -4096,10 +4109,10 @@ exit138: {
 repeat139: for(;;){
   if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edx + 0x770d8)>>2]; t--;
-  z=s[t]-F[(edx + 0x7a91c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7a91c)>>2]); t++;
 exit140: {
 exit141: {
-  if(io.cover)io.cover[331114]|=(z>=0?1:2); if(z>=0){break exit141};
+  if(io.cover)io.cover[331114]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit141};
   eax=I[(edx + 0x770d8)>>2]|0;
   break exit140;
 }
@@ -4107,9 +4120,9 @@ exit141: {
 }
   localI[14]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-localF[14]; t++;
+  z=io.fpCompare(s[t],localF[14]); t++;
 exit142: {
-  if(io.cover)io.cover[331149]|=(z<=0?1:2); if(z<=0){break exit142};
+  if(io.cover)io.cover[331149]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit142};
   s[t-1]=localF[14]; t--;
   s[t-1]=F[(edx + 0x770d8)>>2]; t--;
   s[t]=s[t]-s[t+1];
@@ -4217,9 +4230,9 @@ exit146: {
 repeat147: for(;;){
   if(--budget<0)throw Error("LIMIT");
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x77d5c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x77d5c)>>2]); t++;
 exit148: {
-  if(io.cover)io.cover[331609]|=(z<=0?1:2); if(z<=0){break exit148};
+  if(io.cover)io.cover[331609]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit148};
   ecx=1|0;
 }
   z=edx=(edx+(4))|0;
@@ -4237,9 +4250,9 @@ exit148: {
 repeat149: for(;;){
   if(--budget<0)throw Error("LIMIT");
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x77d5c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x77d5c)>>2]); t++;
 exit150: {
-  if(io.cover)io.cover[331656]|=(z>=0?1:2); if(z>=0){break exit150};
+  if(io.cover)io.cover[331656]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit150};
   ecx=1|0;
 }
   z=edx=(edx+(4))|0;
@@ -4271,8 +4284,8 @@ exit155: {
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d5ac)>>2];
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[331743]|=(z==0?1:2); if(z==0){break exit154};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[331743]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit154};
 }
   z=I[(0x749a0)>>2]-(0|0);
   if(io.cover)io.cover[331752]|=(z<=0?1:2); if(z<=0){break exit153};
@@ -4304,9 +4317,9 @@ exit156: {
   localF[15]=s[t]; t++;
   s[t-1]=0; t--;
   I[(esp + 0x4c)>>2]=0|0;
-  z=s[t]-localF[15]; t++;
+  z=io.fpCompare(s[t],localF[15]); t++;
 exit157: {
-  if(io.cover)io.cover[331898]|=(z<=0?1:2); if(z<=0){break exit157};
+  if(io.cover)io.cover[331898]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit157};
   z=I[(0x75410)>>2]-(1|0);
   if(io.cover)io.cover[331911]|=(z>0?1:2); if(z>0){break exit18};
   I[(esp + 0x14)>>2]=0x50|0;
@@ -4499,10 +4512,10 @@ repeat166: for(;;){
   s[t+0]=s[t]; t++;
 }
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x68)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x68)>>2]); t++;
 exit167: {
 exit168: {
-  if(io.cover)io.cover[332649]|=(z<=0?1:2); if(z<=0){break exit168};
+  if(io.cover)io.cover[332649]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit168};
   eax=I[(0x68a8c)>>2]|0;
   break exit167;
 }
@@ -4513,10 +4526,10 @@ exit168: {
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x68)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x40)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x40)>>2]); t++;
 exit169: {
 exit170: {
-  if(io.cover)io.cover[332695]|=(z<=0?1:2); if(z<=0){break exit170};
+  if(io.cover)io.cover[332695]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit170};
   eax=I[(0x68a8c)>>2]|0;
   break exit169;
 }
@@ -4527,10 +4540,10 @@ exit170: {
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x40)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x3c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x3c)>>2]); t++;
 exit171: {
 exit172: {
-  if(io.cover)io.cover[332741]|=(z<=0?1:2); if(z<=0){break exit172};
+  if(io.cover)io.cover[332741]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit172};
   eax=I[(0x68a8c)>>2]|0;
   break exit171;
 }
@@ -4581,8 +4594,8 @@ exit173: {
 exit174: {
   if(io.cover)io.cover[332938]|=(z==0?1:2); if(z==0){break exit174};
   s[t-1]=0; t--;
-  z=s[t]-F[(0x7d7a8)>>2]; t++;
-  if(io.cover)io.cover[332951]|=(z>0?1:2); if(z>0){break exit174};
+  z=io.fpCompare(s[t],F[(0x7d7a8)>>2]); t++;
+  if(io.cover)io.cover[332951]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){break exit174};
   eax=I[(esp + 0x4c)>>2]|0;
   I[(esp + 0x164)>>2]=0|0;
   I[(0x7d7a8)>>2]=eax|0;
@@ -4776,10 +4789,10 @@ exit188: {
   break exit178;
 }
   s[t-1]=F[(esp + 0x4c)>>2]; t--;
-  z=s[t]-F[(0x5fa68)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5fa68)>>2]); t++;
 exit189: {
 exit190: {
-  if(io.cover)io.cover[333917]|=(z<0?1:2); if(z<0){break exit190};
+  if(io.cover)io.cover[333917]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit190};
   z=I[(0x7d79c)>>2]-(0x358637bd|0);
   if(io.cover)io.cover[333929]|=(z!=0?1:2); if(z!=0){break exit189};
 }
@@ -4931,9 +4944,9 @@ exit200: {
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(ebx + 0x7d77c)>>2];
   localF[19]=s[t];
-  z=s[t]-F[(ebx + 0x74978)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ebx + 0x74978)>>2]); t++;
 exit201: {
-  if(io.cover)io.cover[334725]|=(z<=0?1:2); if(z<=0){break exit201};
+  if(io.cover)io.cover[334725]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit201};
   I[(ebx + 0x74978)>>2]=0|0;
   break exit198;
 }
@@ -4987,10 +5000,10 @@ repeat203: for(;;){
   eax=I[(0x7d79c)>>2]|0;
   I[(0x7e4dc)>>2]=eax|0;
   s[t-1]=F[(0x5fa50)>>2]; t--;
-  z=s[t]-F[(esp + 0x4c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x4c)>>2]); t++;
 exit204: {
 exit205: {
-  if(io.cover)io.cover[334936]|=(z<=0?1:2); if(z<=0){break exit205};
+  if(io.cover)io.cover[334936]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit205};
   localI[20]=0x3dcccccd|0;
   break exit204;
 }
@@ -4998,10 +5011,10 @@ exit205: {
   localI[20]=eax|0;
 }
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-localF[20]; t++;
+  z=io.fpCompare(s[t],localF[20]); t++;
 exit206: {
 exit207: {
-  if(io.cover)io.cover[334978]|=(z>=0?1:2); if(z>=0){break exit207};
+  if(io.cover)io.cover[334978]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit207};
   localI[21]=0x41200000|0;
   break exit206;
 }
@@ -5012,10 +5025,10 @@ exit207: {
   s[t]=s[t]/localF[21];
   localF[22]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-localF[22]; t++;
+  z=io.fpCompare(s[t],localF[22]); t++;
 exit208: {
 exit209: {
-  if(io.cover)io.cover[335043]|=(z<=0?1:2); if(z<=0){break exit209};
+  if(io.cover)io.cover[335043]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit209};
   localI[23]=0x358637bd|0;
   break exit208;
 }
@@ -5025,10 +5038,10 @@ exit209: {
   s[t-1]=F[(0x5fa50)>>2]; t--;
   eax=localI[23]|0;
   I[(0x7d5a4)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x4c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x4c)>>2]); t++;
 exit210: {
 exit211: {
-  if(io.cover)io.cover[335097]|=(z<=0?1:2); if(z<=0){break exit211};
+  if(io.cover)io.cover[335097]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit211};
   localI[24]=0x3dcccccd|0;
   break exit210;
 }
@@ -5036,10 +5049,10 @@ exit211: {
   localI[24]=eax|0;
 }
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-localF[24]; t++;
+  z=io.fpCompare(s[t],localF[24]); t++;
 exit212: {
 exit213: {
-  if(io.cover)io.cover[335139]|=(z>=0?1:2); if(z>=0){break exit213};
+  if(io.cover)io.cover[335139]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit213};
   localI[25]=0x41200000|0;
   break exit212;
 }
@@ -5053,10 +5066,10 @@ exit213: {
   s[t]=s[t]-F[(0x69a78)>>2];
   localF[27]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-localF[26]; t++;
+  z=io.fpCompare(s[t],localF[26]); t++;
 exit214: {
 exit215: {
-  if(io.cover)io.cover[335223]|=(z<=0?1:2); if(z<=0){break exit215};
+  if(io.cover)io.cover[335223]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit215};
   localI[28]=0x358637bd|0;
   break exit214;
 }
@@ -5064,10 +5077,10 @@ exit215: {
   localI[28]=eax|0;
 }
   s[t-1]=localF[27]; t--;
-  z=s[t]-localF[28]; t++;
+  z=io.fpCompare(s[t],localF[28]); t++;
 exit216: {
 exit217: {
-  if(io.cover)io.cover[335269]|=(z>=0?1:2); if(z>=0){break exit217};
+  if(io.cover)io.cover[335269]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit217};
   eax=localI[27]|0;
   break exit216;
 }
@@ -5099,8 +5112,8 @@ exit220: {
 exit221: {
   if(io.cover)io.cover[335368]|=(z==0?1:2); if(z==0){break exit221};
   s[t-1]=F[(0x69a78)>>2]; t--;
-  z=s[t]-F[(0x7aff0)>>2]; t++;
-  if(io.cover)io.cover[335385]|=(z>=0?1:2); if(z>=0){break exit19};
+  z=io.fpCompare(s[t],F[(0x7aff0)>>2]); t++;
+  if(io.cover)io.cover[335385]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit19};
 }
   z=esi&esi;
   if(io.cover)io.cover[335393]|=(z!=0?1:2); if(z!=0){break exit19};
@@ -5117,19 +5130,19 @@ exit222: {
   s[t]=s[t]+F[(0x69a74)>>2];
   F[(esp + 0xcc)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0xcc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xcc)>>2]); t++;
 exit223: {
-  if(io.cover)io.cover[335472]|=(z>=0?1:2); if(z>=0){break exit223};
+  if(io.cover)io.cover[335472]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit223};
   s[t-1]=F[(esp + 0xcc)>>2]; t--;
-  z=s[t]-F[(0x5fa6c)>>2]; t++;
-  if(io.cover)io.cover[335490]|=(z<0?1:2); if(z<0){break exit177};
+  z=io.fpCompare(s[t],F[(0x5fa6c)>>2]); t++;
+  if(io.cover)io.cover[335490]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit177};
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0xcc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xcc)>>2]); t++;
 exit224: {
 exit225: {
 exit226: {
-  if(io.cover)io.cover[335508]|=(z<0?1:2); if(z<0){break exit226};
+  if(io.cover)io.cover[335508]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit226};
   z=I[(0x75410)>>2]-(1|0);
   if(io.cover)io.cover[335517]|=(z>0?1:2); if(z>0){break exit226};
   I[(esp + 0x34)>>2]=0x50|0;
@@ -5300,10 +5313,10 @@ exit234: {
   z=esi=(esi^(esi))|0;
 }
   s[t-1]=F[(0x5fa50)>>2]; t--;
-  z=s[t]-F[(esp + 0x4c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x4c)>>2]); t++;
 exit235: {
 exit236: {
-  if(io.cover)io.cover[336390]|=(z<=0?1:2); if(z<=0){break exit236};
+  if(io.cover)io.cover[336390]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit236};
   localI[30]=0x3dcccccd|0;
   break exit235;
 }
@@ -5311,10 +5324,10 @@ exit236: {
   localI[30]=eax|0;
 }
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-localF[30]; t++;
+  z=io.fpCompare(s[t],localF[30]); t++;
 exit237: {
 exit238: {
-  if(io.cover)io.cover[336432]|=(z>=0?1:2); if(z>=0){break exit238};
+  if(io.cover)io.cover[336432]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit238};
   localI[31]=0x41200000|0;
   break exit237;
 }
@@ -5325,10 +5338,10 @@ exit238: {
   s[t]=s[t]/localF[31];
   localF[32]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-localF[32]; t++;
+  z=io.fpCompare(s[t],localF[32]); t++;
 exit239: {
 exit240: {
-  if(io.cover)io.cover[336497]|=(z<=0?1:2); if(z<=0){break exit240};
+  if(io.cover)io.cover[336497]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit240};
   localI[33]=0x358637bd|0;
   break exit239;
 }
@@ -5338,10 +5351,10 @@ exit240: {
   s[t-1]=F[(0x5fa50)>>2]; t--;
   eax=localI[33]|0;
   I[(0x7d5a4)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x4c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x4c)>>2]); t++;
 exit241: {
 exit242: {
-  if(io.cover)io.cover[336551]|=(z<=0?1:2); if(z<=0){break exit242};
+  if(io.cover)io.cover[336551]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit242};
   localI[34]=0x3dcccccd|0;
   break exit241;
 }
@@ -5349,10 +5362,10 @@ exit242: {
   localI[34]=eax|0;
 }
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-localF[34]; t++;
+  z=io.fpCompare(s[t],localF[34]); t++;
 exit243: {
 exit244: {
-  if(io.cover)io.cover[336593]|=(z>=0?1:2); if(z>=0){break exit244};
+  if(io.cover)io.cover[336593]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit244};
   localI[35]=0x41200000|0;
   break exit243;
 }
@@ -5363,10 +5376,10 @@ exit244: {
   s[t]=s[t]/localF[35];
   localF[36]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-localF[36]; t++;
+  z=io.fpCompare(s[t],localF[36]); t++;
 exit245: {
 exit246: {
-  if(io.cover)io.cover[336658]|=(z<=0?1:2); if(z<=0){break exit246};
+  if(io.cover)io.cover[336658]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit246};
   localI[37]=0x358637bd|0;
   break exit245;
 }
@@ -5455,36 +5468,36 @@ repeat253: for(;;){
   eax=I[(esp + 0x78)>>2]|0;
   ebx=I[(eax*4 + 0x749a8)>>2]|0;
   edx=(ebx*4)|0;
-  z=s[t]-F[(edx + 0x7d570)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7d570)>>2]); t++;
 exit254: {
 exit255: {
 exit256: {
 exit257: {
-  if(io.cover)io.cover[337064]|=(z==0?1:2); if(z==0){break exit257};
+  if(io.cover)io.cover[337064]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit257};
   s[t-1]=1; t--;
-  z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[337077]|=(z<0?1:2); if(z<0){break exit256};
+  z=io.fpCompare(s[t],F[(edx + 0x7af9c)>>2]); t++;
+  if(io.cover)io.cover[337077]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit256};
 }
   edx=Math.imul(ebx,6);
   s[t-1]=0; t--;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x7d6a0)>>2]; t++;
-  if(io.cover)io.cover[337100]|=(z<0?1:2); if(z<0){break exit256};
+  z=io.fpCompare(s[t],F[(edx + 0x7d6a0)>>2]); t++;
+  if(io.cover)io.cover[337100]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit256};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d6a4)>>2]; t++;
-  if(io.cover)io.cover[337113]|=(z<0?1:2); if(z<0){break exit256};
+  z=io.fpCompare(s[t],F[(edx + 0x7d6a4)>>2]); t++;
+  if(io.cover)io.cover[337113]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit256};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d6a8)>>2]; t++;
-  if(io.cover)io.cover[337126]|=(z<0?1:2); if(z<0){break exit256};
+  z=io.fpCompare(s[t],F[(edx + 0x7d6a8)>>2]); t++;
+  if(io.cover)io.cover[337126]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit256};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d6ac)>>2]; t++;
-  if(io.cover)io.cover[337139]|=(z<0?1:2); if(z<0){break exit256};
+  z=io.fpCompare(s[t],F[(edx + 0x7d6ac)>>2]); t++;
+  if(io.cover)io.cover[337139]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit256};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d6b0)>>2]; t++;
-  if(io.cover)io.cover[337152]|=(z<0?1:2); if(z<0){break exit256};
+  z=io.fpCompare(s[t],F[(edx + 0x7d6b0)>>2]); t++;
+  if(io.cover)io.cover[337152]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit256};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d6b4)>>2]; t++;
-  if(io.cover)io.cover[337165]|=(z>=0?1:2); if(z>=0){break exit255};
+  z=io.fpCompare(s[t],F[(edx + 0x7d6b4)>>2]); t++;
+  if(io.cover)io.cover[337165]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit255};
 }
   eax=I[(esp + 0x78)>>2]|0;
   I[(eax*4 + 0x6d5bc)>>2]=1|0;
@@ -5523,10 +5536,10 @@ exit257: {
   z=ebx=(ebx+(eax))|0;
   edx=(edx*4)|0;
   ebx=(ebx*4)|0;
-  z=s[t]-F[(ebx + 0x6f1e0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ebx + 0x6f1e0)>>2]); t++;
 exit258: {
 exit259: {
-  if(io.cover)io.cover[337347]|=(z==0?1:2); if(z==0){break exit259};
+  if(io.cover)io.cover[337347]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit259};
   s[t-1]=F[(ebx + 0x71760)>>2]; t--;
   s[t]=s[t]/F[(ebx + 0x6f1e0)>>2];
   eax=I[(edx + 0x749a8)>>2]|0;
@@ -5934,10 +5947,10 @@ repeat14: for(;;){
   edx=0x7d7c0|0;
   esp-=4; ELPOS();
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a98)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x69a98)>>2]); t++;
 exit15: {
 exit16: {
-  if(io.cover)io.cover[347755]|=(z<=0?1:2); if(z<=0){break exit16};
+  if(io.cover)io.cover[347755]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit16};
   edx=I[(0x7d7c0)>>2]|0;
   eax=I[(edx*4 + 0x749a8)>>2]|0;
   s[t-1]=I[(eax*4 + 0x6978c)>>2]; t--;
@@ -6110,16 +6123,16 @@ repeat31: for(;;){
   s[t-1]=0; t--;
   eax=localI[33]|0;
   z=localI[22]=(localI[22]+(eax))|0;
-  z=s[t]-F[(0x7d7a8)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x7d7a8)>>2]); t++;
 exit32: {
 exit33: {
-  if(io.cover)io.cover[348379]|=(z<=0?1:2); if(z<=0){break exit33};
+  if(io.cover)io.cover[348379]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit33};
   localI[33]=1|0;
   break exit32;
 }
   s[t-1]=F[(0x7d7a8)>>2]; t--;
-  z=s[t]-F[(0x5ffb4)>>2]; t++;
-  if(io.cover)io.cover[348409]|=(z>=0?1:2); if(z>=0){break exit32};
+  z=io.fpCompare(s[t],F[(0x5ffb4)>>2]); t++;
+  if(io.cover)io.cover[348409]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit32};
   z=localI[33]=(localI[33]+(1))|0;
 }
   eax=localI[22]|0;
@@ -6333,8 +6346,8 @@ case 0x552e7:
   F[(esp + 0x30)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]*F[(0x5ffc4)>>2];
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[349090]|=(z>=0?1:2); if(z>=0){pc=0x55668; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[349090]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x55668; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
   s[t-1]=F[(esp + 0x18)>>2]; t--;
   s[t]=s[t]-s[t+1];
@@ -6343,8 +6356,8 @@ case 0x552e7:
   s[t+1]=s[t+1]/s[t]; t++;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x5ffbc)>>2];
-  z=s[t]-F[(0x5ffc8)>>2]; t++;
-  if(io.cover)io.cover[349131]|=(z<=0?1:2); if(z<=0){pc=0x55660; continue};
+  z=io.fpCompare(s[t],F[(0x5ffc8)>>2]); t++;
+  if(io.cover)io.cover[349131]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x55660; continue};
 case 0x553d1:
   s[t-1]=F[(esp + 0x48)>>2]; t--;
   s[t]=s[t]*F[(0x5ffb8)>>2];
@@ -6399,8 +6412,8 @@ case 0x553d1:
   F[(esp + 0x30)>>2]=s[t]; t++;
   s[t-1]=F[(0x5ffc4)>>2]; t--;
   s[t]=s[t]*F[(edx)>>2];
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[349328]|=(z>0?1:2); if(z>0){pc=0x55668; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[349328]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x55668; continue};
   s[t-1]=F[(esp + 0x28)>>2]; t--;
   s[t-1]=F[(esp + 0x24)>>2]; t--;
   s[t]=s[t]-s[t+1];
@@ -6409,8 +6422,8 @@ case 0x553d1:
   s[t+1]=s[t+1]/s[t]; t++;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x5ffbc)>>2];
-  z=s[t]-F[(0x5ffc8)>>2]; t++;
-  if(io.cover)io.cover[349369]|=(z>0?1:2); if(z>0){pc=0x553d1; continue};
+  z=io.fpCompare(s[t],F[(0x5ffc8)>>2]); t++;
+  if(io.cover)io.cover[349369]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x553d1; continue};
   s[t-1]=F[(ebx)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x48)>>2];
   F[(ebx)>>2]=s[t]; t++;
@@ -6420,8 +6433,8 @@ case 0x553d1:
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=s[t]-F[(ebx)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5ffcc)>>2]; t++;
-  if(io.cover)io.cover[349406]|=(z<0?1:2); if(z<0){pc=0x55635; continue};
+  z=io.fpCompare(s[t],F[(0x5ffcc)>>2]); t++;
+  if(io.cover)io.cover[349406]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x55635; continue};
 case 0x554e4:
   s[t-1]=F[(0x5ffbc)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x48)>>2];
@@ -6480,8 +6493,8 @@ case 0x554f2:
   F[(esp + 0x30)>>2]=s[t]; t++;
   s[t-1]=F[(0x5ffc4)>>2]; t--;
   s[t]=s[t]*F[(edx)>>2];
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[349617]|=(z>0?1:2); if(z>0){pc=0x55668; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[349617]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x55668; continue};
   s[t-1]=F[(esp + 0x44)>>2]; t--;
   s[t-1]=F[(esp + 0x34)>>2]; t--;
   s[t]=s[t]-s[t+1];
@@ -6491,14 +6504,14 @@ case 0x554f2:
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x5ffbc)>>2];
   F[(esp + 0x2c)>>2]=s[t];
-  z=s[t]-F[(0x5ffc8)>>2]; t++;
-  if(io.cover)io.cover[349662]|=(z>0?1:2); if(z>0){pc=0x554f2; continue};
+  z=io.fpCompare(s[t],F[(0x5ffc8)>>2]); t++;
+  if(io.cover)io.cover[349662]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x554f2; continue};
   s[t-1]=F[(esp + 0x2c)>>2]; t--;
-  z=s[t]-F[(0x5ffd0)>>2]; t++;
-  if(io.cover)io.cover[349681]|=(z>=0?1:2); if(z>=0){pc=0x555fc; continue};
+  z=io.fpCompare(s[t],F[(0x5ffd0)>>2]); t++;
+  if(io.cover)io.cover[349681]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x555fc; continue};
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[349690]|=(z!=0?1:2); if(z!=0){pc=0x55622; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[349690]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x55622; continue};
 case 0x555fc:
   s[t-1]=F[(ebx)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x48)>>2];
@@ -6509,8 +6522,8 @@ case 0x555fc:
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=s[t]-F[(ebx)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5ffcc)>>2]; t++;
-  if(io.cover)io.cover[349723]|=(z<=0?1:2); if(z<=0){pc=0x55635; continue};
+  z=io.fpCompare(s[t],F[(0x5ffcc)>>2]); t++;
+  if(io.cover)io.cover[349723]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x55635; continue};
   pc=0x554e4; continue;
 case 0x55622:
   s[t-1]=F[(0x5ffbc)>>2]; t--;
@@ -6608,8 +6621,8 @@ case 0x45ad0:
   s[t-1]=F[(ebx)>>2]; t--;
   esi=eax|0;
   edi=edx|0;
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[285531]|=(z<=0?1:2); if(z<=0){pc=0x45bf2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[285531]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x45bf2; continue};
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=s[t]-F[(0x74978)>>2];
   eax=I[(ebx)>>2]|0;
@@ -6652,11 +6665,11 @@ case 0x45bf2:
   s[t-1]=F[(esp + 0x30)>>2]; t--;
   s[t]=s[t]-F[(ebx)>>2];
   s[t]=s[t]*F[(0x68a74)>>2];
-  z=s[t]-F[(0x68a7c)>>2]; t++;
-  if(io.cover)io.cover[285703]|=(z>0?1:2); if(z>0){pc=0x45c67; continue};
+  z=io.fpCompare(s[t],F[(0x68a7c)>>2]); t++;
+  if(io.cover)io.cover[285703]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x45c67; continue};
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[285714]|=(z>0?1:2); if(z>0){pc=0x45c67; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[285714]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x45c67; continue};
   eax=I[(esp + 0x78)>>2]|0;
   z=I[(eax)>>2]-(0|0);
   if(io.cover)io.cover[285723]|=(z==0?1:2); if(z==0){pc=0x45c67; continue};
@@ -6911,18 +6924,18 @@ case 0x45f50:
   z=edx=(edx+(I[(esp + 0x54)>>2]))|0;
 case 0x45f87:
   s[t-1]=F[(esp + 0x14)>>2]; t--;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[286608]|=(z>=0?1:2); if(z>=0){pc=0x45fa0; continue};
+  z=io.fpCompare(s[t],F[(ebx)>>2]); t++;
+  if(io.cover)io.cover[286608]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x45fa0; continue};
   eax=I[(esp + 0x4c)>>2]|0;
   ebp=I[(eax)>>2]|0;
   I[(edx - 4)>>2]=ebp|0;
   pc=0x460e6; continue;
 case 0x45fa0:
-  if(io.cover)io.cover[286624]|=(z<0?1:2); if(z<0){pc=0x45fff; continue};
+  if(io.cover)io.cover[286624]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x45fff; continue};
   s[t-1]=F[(esp + 0x14)>>2]; t--;
   eax=I[(esp + 0x3c)>>2]|0;
-  z=s[t]-F[(eax)>>2]; t++;
-  if(io.cover)io.cover[286639]|=(z>=0?1:2); if(z>=0){pc=0x45fff; continue};
+  z=io.fpCompare(s[t],F[(eax)>>2]); t++;
+  if(io.cover)io.cover[286639]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x45fff; continue};
   s[t-1]=F[(esp + 0x14)>>2]; t--;
   s[t]=s[t]-F[(ebx)>>2];
   s[t]=s[t]/F[(ecx)>>2];
@@ -6950,12 +6963,12 @@ case 0x45fd3:
 case 0x45fff:
   s[t-1]=F[(esp + 0x14)>>2]; t--;
   eax=I[(esp + 0x3c)>>2]|0;
-  z=s[t]-F[(eax)>>2]; t++;
-  if(io.cover)io.cover[286732]|=(z<0?1:2); if(z<0){pc=0x46050; continue};
+  z=io.fpCompare(s[t],F[(eax)>>2]); t++;
+  if(io.cover)io.cover[286732]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x46050; continue};
   s[t-1]=F[(esp + 0x14)>>2]; t--;
   eax=I[(esp + 0x40)>>2]|0;
-  z=s[t]-F[(eax)>>2]; t++;
-  if(io.cover)io.cover[286747]|=(z>=0?1:2); if(z>=0){pc=0x46050; continue};
+  z=io.fpCompare(s[t],F[(eax)>>2]); t++;
+  if(io.cover)io.cover[286747]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x46050; continue};
   ebp=I[(esp + 0x50)>>2]|0;
   s[t-1]=F[(ebp)>>2]; t--;
   eax=I[(esi)>>2]|0;
@@ -6974,8 +6987,8 @@ case 0x45fff:
 case 0x46050:
   s[t-1]=F[(esp + 0x14)>>2]; t--;
   eax=I[(esp + 0x38)>>2]|0;
-  z=s[t]-F[(eax)>>2]; t++;
-  if(io.cover)io.cover[286813]|=(z<0?1:2); if(z<0){pc=0x46078; continue};
+  z=io.fpCompare(s[t],F[(eax)>>2]); t++;
+  if(io.cover)io.cover[286813]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x46078; continue};
   eax=I[(esp + 0x48)>>2]|0;
   eax=I[(eax)>>2]|0;
   eax=(eax*4)|0;
@@ -7122,8 +7135,8 @@ case 0x557c8:
   s[t-1]=F[(ebx)>>2]; t--;
   z=edx=(edx+(eax))|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(0x7d748)>>2]; t++;
-  if(io.cover)io.cover[350235]|=(z>0?1:2); if(z>0){pc=0x55847; continue};
+  z=io.fpCompare(s[t],F[(0x7d748)>>2]); t++;
+  if(io.cover)io.cover[350235]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x55847; continue};
   s[t-1]=F[(0x7d69c)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x6db54)>>2];
   F[(esp + 4)>>2]=s[t]; t++;
@@ -7153,8 +7166,8 @@ case 0x5586f:
   s[t-1]=F[(ebx)>>2]; t--;
   z=edx=(edx+(eax))|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(0x7d74c)>>2]; t++;
-  if(io.cover)io.cover[350369]|=(z>=0?1:2); if(z>=0){pc=0x558c1; continue};
+  z=io.fpCompare(s[t],F[(0x7d74c)>>2]); t++;
+  if(io.cover)io.cover[350369]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x558c1; continue};
   s[t-1]=F[(0x7d69c)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x6db5c)>>2];
   F[(esp + 8)>>2]=s[t]; t++;
@@ -7319,11 +7332,11 @@ case 0x55aa7:
   esp-=4; ARRHEN();
   F[(ebx + 0x7d69c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a78)>>2]; t++;
-  if(io.cover)io.cover[351122]|=(z==0?1:2); if(z==0){pc=0x55ba7; continue};
+  z=io.fpCompare(s[t],F[(0x69a78)>>2]); t++;
+  if(io.cover)io.cover[351122]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){pc=0x55ba7; continue};
   s[t-1]=F[(esp + 0x18)>>2]; t--;
-  z=s[t]-F[(ebx + 0x7d69c)>>2]; t++;
-  if(io.cover)io.cover[351137]|=(z==0?1:2); if(z==0){pc=0x55ce4; continue};
+  z=io.fpCompare(s[t],F[(ebx + 0x7d69c)>>2]); t++;
+  if(io.cover)io.cover[351137]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){pc=0x55ce4; continue};
 case 0x55ba7:
   edx=I[(0x749a4)>>2]|0;
   z=edx=(edx-(I[(0x749a0)>>2]))|0;
@@ -7343,8 +7356,8 @@ case 0x55ba7:
   s[t-1]=1; t--;
   edx=I[(esp + 0x50)>>2]|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[351231]|=(z<0?1:2); if(z<0){pc=0x55c55; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7af9c)>>2]); t++;
+  if(io.cover)io.cover[351231]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x55c55; continue};
   s[t-1]=F[(esp + 0x44)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   edi=I[(esi)>>2]|0;
@@ -7414,8 +7427,8 @@ case 0x55ce4:
   ebx=I[(esp + 0x50)>>2]|0;
   edx=(eax*4)|0;
   ebx=(ebx*4)|0;
-  z=s[t]-F[(edx + 0x6f1e0)>>2]; t++;
-  if(io.cover)io.cover[351502]|=(z==0?1:2); if(z==0){pc=0x55d24; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x6f1e0)>>2]); t++;
+  if(io.cover)io.cover[351502]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){pc=0x55d24; continue};
   s[t-1]=F[(edx + 0x71760)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x6f1e0)>>2];
   s[t]=s[t]*F[(ebx + 0x7d69c)>>2];
@@ -7484,8 +7497,8 @@ case 0x55e26:
   esp-=4; ARRHEN();
   F[(ebx + 0x7d69c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx + 0x7d69c)>>2]; t++;
-  if(io.cover)io.cover[351826]|=(z==0?1:2); if(z==0){pc=0x55e68; continue};
+  z=io.fpCompare(s[t],F[(ebx + 0x7d69c)>>2]); t++;
+  if(io.cover)io.cover[351826]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){pc=0x55e68; continue};
   I[(0x7d804)>>2]=0|0;
   I[(edi + 0x7d7e8)>>2]=1|0;
 case 0x55e68:
@@ -7535,8 +7548,8 @@ case 0x55e8b:
   esp-=4; ARRHEN();
   F[(esp + 0x1c)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x1c)>>2]; t++;
-  if(io.cover)io.cover[352052]|=(z>=0?1:2); if(z>=0){pc=0x55f40; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1c)>>2]); t++;
+  if(io.cover)io.cover[352052]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x55f40; continue};
   I[(esp + 0x24)>>2]=0x3f800000|0;
   pc=0x55f48; continue;
 case 0x55f40:
@@ -7556,8 +7569,8 @@ case 0x55f48:
   esp-=4; ARRHEN();
   F[(esp + 0x2c)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x2c)>>2]; t++;
-  if(io.cover)io.cover[352138]|=(z>=0?1:2); if(z>=0){pc=0x55f96; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x2c)>>2]); t++;
+  if(io.cover)io.cover[352138]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x55f96; continue};
   I[(esp + 0x30)>>2]=0x3f800000|0;
   pc=0x55f9e; continue;
 case 0x55f96:
@@ -7577,8 +7590,8 @@ case 0x55f9e:
   esp-=4; ARRHEN();
   F[(esp + 0x28)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[352224]|=(z>=0?1:2); if(z>=0){pc=0x55fec; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[352224]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x55fec; continue};
   I[(esp + 0x38)>>2]=0x3f800000|0;
   pc=0x55ff4; continue;
 case 0x55fec:
@@ -7836,8 +7849,8 @@ case 0x4d6d2:
 case 0x4d6ea:
   s[t-1]=F[(esp + 0x34)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x40)>>2];
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[317177]|=(z<=0?1:2); if(z<=0){pc=0x4d701; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[317177]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4d701; continue};
   eax=I[(esp + 0x24)>>2]|0;
   pc=0x4d705; continue;
 case 0x4d701:
@@ -7867,8 +7880,8 @@ case 0x4d705:
   s[t]=Math.abs(s[t]);
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t]=s[t]*F[(0x5f82c)>>2];
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[317284]|=(z>=0?1:2); if(z>=0){pc=0x4d85d; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[317284]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4d85d; continue};
   s[t-1]=F[(esp + 0x44)>>2]; t--;
   s[t]=s[t]*F[(0x5f828)>>2];
   s[t]=s[t]+F[(esp + 0x10)>>2];
@@ -7905,8 +7918,8 @@ case 0x4d705:
   s[t+2]=s[t]-s[t+2]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=Math.abs(s[t]);
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[317426]|=(z<=0?1:2); if(z<=0){pc=0x4d806; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[317426]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4d806; continue};
   eax=I[(esp + 0x38)>>2]|0;
   esi=1|0;
   I[(esp + 0x40)>>2]=eax|0;
@@ -7922,8 +7935,8 @@ case 0x4d806:
   s[t-1]=F[(0x5f834)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x40)>>2];
   F[(esp + 0x1c)>>2]=s[t];
-  z=s[t]-F[(esp + 8)>>2]; t++;
-  if(io.cover)io.cover[317490]|=(z>=0?1:2); if(z>=0){pc=0x4d83a; continue};
+  z=io.fpCompare(s[t],F[(esp + 8)>>2]); t++;
+  if(io.cover)io.cover[317490]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4d83a; continue};
   eax=I[(esp + 0x1c)>>2]|0;
   pc=0x4d83e; continue;
 case 0x4d83a:
@@ -7934,8 +7947,8 @@ case 0x4d83e:
   I[(esp + 0x40)>>2]=eax|0;
 case 0x4d84a:
   s[t-1]=F[(esp + 0x34)>>2]; t--;
-  z=s[t]-F[(esp + 0x30)>>2]; t++;
-  if(io.cover)io.cover[317525]|=(z!=0?1:2); if(z!=0){pc=0x4d6d2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x30)>>2]); t++;
+  if(io.cover)io.cover[317525]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4d6d2; continue};
   pc=0x4d865; continue;
 case 0x4d85d:
   eax=I[(esp + 0x3c)>>2]|0;
@@ -8170,8 +8183,8 @@ case 0x4db77:
 case 0x4db8f:
   s[t-1]=F[(esp + 0x58)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x60)>>2];
-  z=s[t]-F[(esp + 0x50)>>2]; t++;
-  if(io.cover)io.cover[318366]|=(z<=0?1:2); if(z<=0){pc=0x4dba6; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x50)>>2]); t++;
+  if(io.cover)io.cover[318366]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4dba6; continue};
   eax=I[(esp + 0x44)>>2]|0;
   pc=0x4dbaa; continue;
 case 0x4dba6:
@@ -8215,8 +8228,8 @@ case 0x4dbaa:
   s[t-1]=F[(0x5f840)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x60)>>2];
   F[(esp + 0x54)>>2]=s[t]; t++;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[318515]|=(z>=0?1:2); if(z>=0){pc=0x4dd3e; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[318515]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4dd3e; continue};
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t]=s[t]*F[(0x5f838)>>2];
   F[(esp + 0x30)>>2]=s[t]; t++;
@@ -8263,8 +8276,8 @@ case 0x4dbaa:
   s[t-1]=F[(esp)>>2]; t--;
   s[t]=s[t]-F[(esp + 8)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[318688]|=(z<=0?1:2); if(z<=0){pc=0x4dcfa; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[318688]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4dcfa; continue};
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t]=s[t]*F[(0x5f838)>>2];
   edi=1|0;
@@ -8281,8 +8294,8 @@ case 0x4dcfa:
   z=edi&edi;
   if(io.cover)io.cover[318743]|=(z!=0?1:2); if(z!=0){pc=0x4dd81; continue};
   s[t-1]=F[(esp + 0x54)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[318756]|=(z>=0?1:2); if(z>=0){pc=0x4dd2c; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[318756]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4dd2c; continue};
   eax=I[(esp + 0x54)>>2]|0;
   pc=0x4dd30; continue;
 case 0x4dd2c:
@@ -8303,8 +8316,8 @@ case 0x4dd3e:
   z=edi&edi;
   if(io.cover)io.cover[318812]|=(z!=0?1:2); if(z!=0){pc=0x4dd81; continue};
   s[t-1]=F[(esp + 0x54)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[318825]|=(z>=0?1:2); if(z>=0){pc=0x4dd71; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[318825]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4dd71; continue};
   eax=I[(esp + 0x54)>>2]|0;
   pc=0x4dd75; continue;
 case 0x4dd71:
@@ -8315,8 +8328,8 @@ case 0x4dd75:
   I[(esp + 0x60)>>2]=eax|0;
 case 0x4dd81:
   s[t-1]=F[(esp + 0x58)>>2]; t--;
-  z=s[t]-F[(esp + 0x50)>>2]; t++;
-  if(io.cover)io.cover[318860]|=(z!=0?1:2); if(z!=0){pc=0x4db77; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x50)>>2]); t++;
+  if(io.cover)io.cover[318860]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4db77; continue};
   ebx=I[(esp + 0x14)>>2]|0;
   ebx=(ebx*4)|0;
   eax=I[(esp + 0x18)>>2]|0;
@@ -8397,16 +8410,16 @@ case 0x56450:
   edx=4|0;
 case 0x564a1:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-F[(0x6001c)>>2]; t++;
-  if(io.cover)io.cover[353452]|=(z>=0?1:2); if(z>=0){pc=0x564bb; continue};
+  z=io.fpCompare(s[t],F[(0x6001c)>>2]); t++;
+  if(io.cover)io.cover[353452]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x564bb; continue};
   eax=I[(edi)>>2]|0;
   z=eax=(eax+(ecx))|0;
   s[t-1]=F[(eax*4 + 0x7175c)>>2]; t--;
   pc=0x56501; continue;
 case 0x564bb:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-F[(0x60020)>>2]; t++;
-  if(io.cover)io.cover[353478]|=(z<=0?1:2); if(z<=0){pc=0x564d5; continue};
+  z=io.fpCompare(s[t],F[(0x60020)>>2]); t++;
+  if(io.cover)io.cover[353478]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x564d5; continue};
   eax=I[(edi)>>2]|0;
   z=eax=(eax+(ecx))|0;
   s[t-1]=F[(eax*4 + 0x71760)>>2]; t--;
@@ -8452,8 +8465,8 @@ case 0x5654f:
   s[t]=s[t]*F[(0x7afc8)>>2];
   F[(esp + 0x28)>>2]=s[t];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x60018)>>2]; t++;
-  if(io.cover)io.cover[353640]|=(z>=0?1:2); if(z>=0){pc=0x56574; continue};
+  z=io.fpCompare(s[t],F[(0x60018)>>2]); t++;
+  if(io.cover)io.cover[353640]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x56574; continue};
   I[(esp + 0x10)>>2]=0x3f800000|0;
   pc=0x56584; continue;
 case 0x56574:
@@ -8562,16 +8575,16 @@ case 0x56a60:
   ebp=(eax*4)|0;
 case 0x56aa2:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-F[(0x60048)>>2]; t++;
-  if(io.cover)io.cover[354989]|=(z>=0?1:2); if(z>=0){pc=0x56abc; continue};
+  z=io.fpCompare(s[t],F[(0x60048)>>2]); t++;
+  if(io.cover)io.cover[354989]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x56abc; continue};
   eax=I[(edi)>>2]|0;
   z=eax=(eax+(ecx))|0;
   s[t-1]=F[(eax*4 + 0x7175c)>>2]; t--;
   pc=0x56b02; continue;
 case 0x56abc:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-F[(0x6004c)>>2]; t++;
-  if(io.cover)io.cover[355015]|=(z<=0?1:2); if(z<=0){pc=0x56ad6; continue};
+  z=io.fpCompare(s[t],F[(0x6004c)>>2]); t++;
+  if(io.cover)io.cover[355015]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x56ad6; continue};
   eax=I[(edi)>>2]|0;
   z=eax=(eax+(ecx))|0;
   s[t-1]=F[(eax*4 + 0x71760)>>2]; t--;
@@ -8782,8 +8795,8 @@ case 0x5672b:
   s[t]=-s[t];
   F[(esp + 0x10)>>2]=s[t];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x6002c)>>2]; t++;
-  if(io.cover)io.cover[354124]|=(z>=0?1:2); if(z>=0){pc=0x5675a; continue};
+  z=io.fpCompare(s[t],F[(0x6002c)>>2]); t++;
+  if(io.cover)io.cover[354124]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x5675a; continue};
   eax=I[(esp + 0x5c)>>2]|0;
   I[(eax)>>2]=0x3f800000|0;
   pc=0x5679a; continue;
@@ -8798,8 +8811,8 @@ case 0x5675a:
   s[t-1]=1; t--;
   s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[354172]|=(z>=0?1:2); if(z>=0){pc=0x5678c; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[354172]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x5678c; continue};
   s[t-1]=F[(esp + 0xc)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x10)>>2];
   s[t-1]=1; t--;
@@ -8976,8 +8989,8 @@ case 0x569b4:
   s[t]=F[(esp + 0x34)>>2]-s[t];
   F[(esp + 0x1c)>>2]=s[t]; t++;
   s[t-1]=F[(0x60038)>>2]; t--;
-  z=s[t]-F[(esp + 0x1c)>>2]; t++;
-  if(io.cover)io.cover[354769]|=(z<=0?1:2); if(z<=0){pc=0x569dd; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1c)>>2]); t++;
+  if(io.cover)io.cover[354769]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x569dd; continue};
   I[(esp + 0x20)>>2]=0x26901d7d|0;
   pc=0x569e5; continue;
 case 0x569dd:
@@ -8994,8 +9007,8 @@ case 0x569e5:
   I[(esp + 0x34)>>2]=eax|0;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=Math.abs(s[t]);
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[354828]|=(z>0?1:2); if(z>0){pc=0x567b4; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[354828]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x567b4; continue};
   edx=I[(esp + 0x5c)>>2]|0;
   eax=I[(esp + 0x20)>>2]|0;
   I[(edx)>>2]=eax|0;
@@ -9043,8 +9056,8 @@ case 0x4b300:
   I[(0x63840)>>2]=esi|0;
   z=ebp=(ebp+(I[(esp + 0xc)>>2]))|0;
   z=edi=(edi+(eax))|0;
-  z=s[t]-F[(edx)>>2]; t++;
-  if(io.cover)io.cover[308019]|=(z>=0?1:2); if(z>=0){pc=0x4b477; continue};
+  z=io.fpCompare(s[t],F[(edx)>>2]); t++;
+  if(io.cover)io.cover[308019]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4b477; continue};
   eax=esi|0;
   esi=1|0;
   I[(esp + 8)>>2]=eax|0;
@@ -9062,8 +9075,8 @@ case 0x4b350:
   s[t]=Math.abs(s[t]);
   F[(esp + 0x14)>>2]=s[t];
   ebp=(esi*4)|0;
-  z=s[t]-F[(0x5f088)>>2]; t++;
-  if(io.cover)io.cover[308089]|=(z>0?1:2); if(z>0){pc=0x4b38c; continue};
+  z=io.fpCompare(s[t],F[(0x5f088)>>2]); t++;
+  if(io.cover)io.cover[308089]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x4b38c; continue};
   s[t-1]=F[(ebx - 4)>>2]; t--;
   eax=I[(esp + 0xc)>>2]|0;
   z=eax=(eax+(ebp))|0;
@@ -9073,8 +9086,8 @@ case 0x4b38c:
   s[t-1]=1; t--;
   eax=I[(esp + 0x14)>>2]|0;
   I[(esp + 0x18)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x14)>>2]; t++;
-  if(io.cover)io.cover[308125]|=(z>=0?1:2); if(z>=0){pc=0x4b3e4; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x14)>>2]); t++;
+  if(io.cover)io.cover[308125]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4b3e4; continue};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]*s[t+0];
   s[t-1]=F[(0x5f08c)>>2]; t--;
@@ -9138,8 +9151,8 @@ case 0x4b3e4:
   s[t]=Math.abs(s[t]);
   s[t-1]=F[(esp)>>2]; t--;
   s[t]=s[t]*F[(0x5f088)>>2];
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[308308]|=(z<0?1:2); if(z<0){pc=0x4b3e4; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[308308]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x4b3e4; continue};
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x18)>>2];
   s[t]=Math.abs(s[t]);
@@ -9195,16 +9208,16 @@ case 0x56cd0:
   esi=I[(esp + 0x20)>>2]|0;
   F[(esi)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[355588]|=(z>=0?1:2); if(z>=0){pc=0x56e10; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[355588]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x56e10; continue};
   s[t-1]=F[(esp + 8)>>2]; t--;
-  z=s[t]-F[(0x68a8c)>>2]; t++;
-  if(io.cover)io.cover[355607]|=(z<0?1:2); if(z<0){pc=0x56e10; continue};
+  z=io.fpCompare(s[t],F[(0x68a8c)>>2]); t++;
+  if(io.cover)io.cover[355607]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x56e10; continue};
   s[t-1]=1; t--;
   esi=I[(esp + 8)>>2]|0;
   I[(esp + 0x10)>>2]=esi|0;
-  z=s[t]-F[(esp + 8)>>2]; t++;
-  if(io.cover)io.cover[355630]|=(z>=0?1:2); if(z>=0){pc=0x56d6d; continue};
+  z=io.fpCompare(s[t],F[(esp + 8)>>2]); t++;
+  if(io.cover)io.cover[355630]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x56d6d; continue};
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=s[t]*F[(0x60058)>>2];
   s[t-1]=1; t--;
@@ -9263,8 +9276,8 @@ case 0x56d71:
   s[t-1]=F[(esp)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x10)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[355797]|=(z>0?1:2); if(z>0){pc=0x56d71; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[355797]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x56d71; continue};
   F[(esp + 0xc)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t-1]=F[(edx)>>2]; t--;
@@ -9322,8 +9335,8 @@ case 0x5629f:
   s[t]=s[t]+F[(0x7d79c)>>2];
   F[(esp + 4)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 4)>>2]; t++;
-  if(io.cover)io.cover[352952]|=(z>=0?1:2); if(z>=0){pc=0x562e1; continue};
+  z=io.fpCompare(s[t],F[(esp + 4)>>2]); t++;
+  if(io.cover)io.cover[352952]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x562e1; continue};
   s[t-1]=F[(0x7d77c)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]+F[(0x60008)>>2];
@@ -9470,8 +9483,8 @@ case 0x3a1e1:
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(esp + 0x7c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[238291]|=(z<=0?1:2); if(z<=0){pc=0x3a2df; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[238291]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3a2df; continue};
   I[(esp + 0x70)>>2]=0|0;
   pc=0x3a2e7; continue;
 case 0x3a2df:
@@ -9481,8 +9494,8 @@ case 0x3a2e7:
   s[t-1]=F[(esp + 0x7c)>>2]; t--;
   eax=I[(esp + 0x70)>>2]|0;
   I[(esp + 0x48)>>2]=eax|0;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[238330]|=(z>=0?1:2); if(z>=0){pc=0x3a302; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[238330]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3a302; continue};
   eax=I[(esp + 0x7c)>>2]|0;
   pc=0x3a306; continue;
 case 0x3a302:
@@ -9502,8 +9515,8 @@ case 0x3a306:
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(esp + 0x6c)>>2]=s[t];
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[238417]|=(z<=0?1:2); if(z<=0){pc=0x3a359; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[238417]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3a359; continue};
   eax=I[(esp + 0x6c)>>2]|0;
   pc=0x3a35d; continue;
 case 0x3a359:
@@ -9553,14 +9566,14 @@ case 0x3a407:
   z=I[(esp + 0x3c)>>2]-(0|0);
   if(io.cover)io.cover[238634]|=(z==0?1:2); if(z==0){pc=0x3a43d; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[238647]|=(z<=0?1:2); if(z<=0){pc=0x3a561; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[238647]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3a561; continue};
 case 0x3a43d:
   z=I[(esp + 0x30)>>2]-(0|0);
   if(io.cover)io.cover[238658]|=(z==0?1:2); if(z==0){pc=0x3a455; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[238671]|=(z>=0?1:2); if(z>=0){pc=0x3a561; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[238671]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3a561; continue};
 case 0x3a455:
   z=I[(0x6e540)>>2]-(0|0);
   if(io.cover)io.cover[238684]|=(z==0?1:2); if(z==0){pc=0x3a4d7; continue};
@@ -9645,15 +9658,15 @@ case 0x3a596:
   if(io.cover)io.cover[239003]|=(z==0?1:2); if(z==0){pc=0x3a5b6; continue};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[239024]|=(z<=0?1:2); if(z<=0){pc=0x3a660; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[239024]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3a660; continue};
 case 0x3a5b6:
   z=I[(esp + 0x30)>>2]-(0|0);
   if(io.cover)io.cover[239035]|=(z==0?1:2); if(z==0){pc=0x3a5d6; continue};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[239056]|=(z>=0?1:2); if(z>=0){pc=0x3a660; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[239056]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3a660; continue};
 case 0x3a5d6:
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
@@ -9766,8 +9779,8 @@ case 0x3a702:
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(esp + 0x88)>>2]=s[t];
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[239522]|=(z<=0?1:2); if(z<=0){pc=0x3a7ad; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[239522]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3a7ad; continue};
   eax=I[(esp + 0x88)>>2]|0;
   pc=0x3a7b1; continue;
 case 0x3a7ad:
@@ -9804,15 +9817,15 @@ case 0x3a823:
   if(io.cover)io.cover[239656]|=(z==0?1:2); if(z==0){pc=0x3a843; continue};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[239677]|=(z<=0?1:2); if(z<=0){pc=0x3a8df; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[239677]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3a8df; continue};
 case 0x3a843:
   z=I[(esp + 0x30)>>2]-(0|0);
   if(io.cover)io.cover[239688]|=(z==0?1:2); if(z==0){pc=0x3a863; continue};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[239709]|=(z>=0?1:2); if(z>=0){pc=0x3a8df; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[239709]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3a8df; continue};
 case 0x3a863:
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
@@ -9874,14 +9887,14 @@ case 0x3a93d:
   z=I[(esp + 0x3c)>>2]-(0|0);
   if(io.cover)io.cover[239970]|=(z==0?1:2); if(z==0){pc=0x3a975; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[239983]|=(z<=0?1:2); if(z<=0){pc=0x3aaa2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[239983]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3aaa2; continue};
 case 0x3a975:
   z=I[(esp + 0x30)>>2]-(0|0);
   if(io.cover)io.cover[239994]|=(z==0?1:2); if(z==0){pc=0x3a98d; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[240007]|=(z>=0?1:2); if(z>=0){pc=0x3aaa2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[240007]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3aaa2; continue};
 case 0x3a98d:
   z=I[(0x6e540)>>2]-(0|0);
   if(io.cover)io.cover[240020]|=(z==0?1:2); if(z==0){pc=0x3aa1b; continue};
@@ -10001,8 +10014,8 @@ case 0x3aacd:
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(esp + 0x78)>>2]=s[t];
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[240490]|=(z<=0?1:2); if(z<=0){pc=0x3ab72; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[240490]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3ab72; continue};
   eax=I[(esp + 0x78)>>2]|0;
   pc=0x3ab76; continue;
 case 0x3ab72:
@@ -10039,15 +10052,15 @@ case 0x3abee:
   if(io.cover)io.cover[240627]|=(z==0?1:2); if(z==0){pc=0x3ac0e; continue};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[240648]|=(z<=0?1:2); if(z<=0){pc=0x3acaa; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[240648]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3acaa; continue};
 case 0x3ac0e:
   z=I[(esp + 0x30)>>2]-(0|0);
   if(io.cover)io.cover[240659]|=(z==0?1:2); if(z==0){pc=0x3ac2e; continue};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[240680]|=(z>=0?1:2); if(z>=0){pc=0x3acaa; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[240680]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3acaa; continue};
 case 0x3ac2e:
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
@@ -10093,8 +10106,8 @@ case 0x3acb2:
   s[t-1]=1; t--;
   eax=I[(esp + 0x4c)>>2]|0;
   I[(esp + 0x5c)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x64)>>2]; t++;
-  if(io.cover)io.cover[240866]|=(z<=0?1:2); if(z<=0){pc=0x3acee; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x64)>>2]); t++;
+  if(io.cover)io.cover[240866]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3acee; continue};
   I[(esp + 0x74)>>2]=0x3f800000|0;
   pc=0x3acf6; continue;
 case 0x3acee:
@@ -10151,14 +10164,14 @@ case 0x3adc0:
   z=I[(esp + 0x3c)>>2]-(0|0);
   if(io.cover)io.cover[241125]|=(z==0?1:2); if(z==0){pc=0x3adf8; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[241138]|=(z<=0?1:2); if(z<=0){pc=0x3aeb2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[241138]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3aeb2; continue};
 case 0x3adf8:
   z=I[(esp + 0x30)>>2]-(0|0);
   if(io.cover)io.cover[241149]|=(z==0?1:2); if(z==0){pc=0x3ae10; continue};
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[241162]|=(z>=0?1:2); if(z>=0){pc=0x3aeb2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[241162]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3aeb2; continue};
 case 0x3ae10:
   eax=(esp + 0x30)|0;
   v=eax; esp-=4; I[esp>>2]=v;
@@ -10330,8 +10343,8 @@ case 0x3b021:
   esp+=40; return;
 case 0x3b0d3:
   s[t-1]=F[(esp + 0xdc)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d74b,true); t++;
-  if(io.cover)io.cover[241891]|=(z<0?1:2); if(z<0){pc=0x3b18f; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d74b,true)); t++;
+  if(io.cover)io.cover[241891]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x3b18f; continue};
   eax=0x62c2c|0;
   edx=0x62c74|0;
   s[t-1]=view.getFloat32(0x5d747,true); t--;
@@ -10372,14 +10385,14 @@ case 0x3b18f:
   z=I[(ecx)>>2]&0x7fffffff;
   if(io.cover)io.cover[242069]|=(z!=0?1:2); if(z!=0){pc=0x3b2ec; continue};
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d70b,true); t++;
-  if(io.cover)io.cover[242086]|=(z>=0?1:2); if(z>=0){pc=0x3b2ec; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d70b,true)); t++;
+  if(io.cover)io.cover[242086]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3b2ec; continue};
   eax=0x62c2c|0;
   edx=0x62c6c|0;
   s[t-1]=F[(ebx)>>2]; t--;
   I[(0x7e190)>>2]=2|0;
-  z=s[t]-view.getFloat32(0x5d743,true); t++;
-  if(io.cover)io.cover[242128]|=(z>=0?1:2); if(z>=0){pc=0x3b1f7; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d743,true)); t++;
+  if(io.cover)io.cover[242128]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3b1f7; continue};
   I[(esp + 0x1c)>>2]=5|0;
   edx=0x62c64|0;
   eax=I[(0x62c2c)>>2]|0;
@@ -10453,8 +10466,8 @@ case 0x3b2ec:
   z=I[(ecx)>>2]&0x7fffffff;
   if(io.cover)io.cover[242418]|=(z!=0?1:2); if(z!=0){pc=0x3b425; continue};
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d70b,true); t++;
-  if(io.cover)io.cover[242435]|=(z<=0?1:2); if(z<=0){pc=0x3b425; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d70b,true)); t++;
+  if(io.cover)io.cover[242435]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3b425; continue};
   eax=0x62c2c|0;
   edx=0x62c5c|0;
   s[t-1]=F[(ebx)>>2]; t--;
@@ -10530,18 +10543,18 @@ case 0x3b2ec:
 case 0x3b425:
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-view.getFloat32(0x5d6ff,true); t++;
-  if(io.cover)io.cover[242738]|=(z>=0?1:2); if(z>=0){pc=0x3b8f8; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d6ff,true)); t++;
+  if(io.cover)io.cover[242738]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3b8f8; continue};
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-F[(esp + 0x8c)>>2]; t++;
-  if(io.cover)io.cover[242756]|=(z>=0?1:2); if(z>=0){pc=0x3b8f8; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x8c)>>2]); t++;
+  if(io.cover)io.cover[242756]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3b8f8; continue};
   eax=0x62c2c|0;
   edx=0x62c54|0;
   s[t-1]=1; t--;
   s[t]=s[t]+F[(esp + 0xdc)>>2];
   I[(0x7e190)>>2]=4|0;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[242801]|=(z<=0?1:2); if(z<=0){pc=0x3b4a1; continue};
+  z=io.fpCompare(s[t],F[(ebx)>>2]); t++;
+  if(io.cover)io.cover[242801]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3b4a1; continue};
   I[(esp + 0x24)>>2]=5|0;
   eax=I[(0x62c2c)>>2]|0;
   edx=0x62c64|0;
@@ -10623,8 +10636,8 @@ case 0x3b4e2:
   s[t+1]=s[t+1]*s[t]; t++;
   F[(0x7e184)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e188)>>2]; t--;
-  z=s[t]-F[(0x7e184)>>2]; t++;
-  if(io.cover)io.cover[243128]|=(z<=0?1:2); if(z<=0){pc=0x3b5d4; continue};
+  z=io.fpCompare(s[t],F[(0x7e184)>>2]); t++;
+  if(io.cover)io.cover[243128]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3b5d4; continue};
   s[t-1]=F[(0x7e184)>>2]; t--;
   eax=I[(0x7e188)>>2]|0;
   I[(esp + 0x2c)>>2]=eax|0;
@@ -10641,12 +10654,12 @@ case 0x3b5d4:
   s[t-1]=F[(0x7e1ac)>>2]; t--;
   s[t]=s[t]*F[(esp + 0xd4)>>2];
   F[(esp + 0xb8)>>2]=s[t]; t++;
-  z=s[t]-F[(esp + 0xb8)>>2]; t++;
-  if(io.cover)io.cover[243222]|=(z>0?1:2); if(z>0){pc=0x3b631; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xb8)>>2]); t++;
+  if(io.cover)io.cover[243222]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x3b631; continue};
   s[t-1]=F[(0x7e184)>>2]; t--;
   s[t]=s[t]*F[(esp + 0xd4)>>2];
-  z=s[t]-F[(esp + 0xb8)>>2]; t++;
-  if(io.cover)io.cover[243247]|=(z>=0?1:2); if(z>=0){pc=0x3b687; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xb8)>>2]); t++;
+  if(io.cover)io.cover[243247]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3b687; continue};
 case 0x3b631:
   I[(esp + 0x14)>>2]=5|0;
   eax=I[(0x62c2c)>>2]|0;
@@ -10668,8 +10681,8 @@ case 0x3b687:
   if(io.cover)io.cover[243337]|=(z==0?1:2); if(z==0){pc=0x3b749; continue};
   s[t-1]=F[(esp + 0xe4)>>2]; t--;
   s[t]=s[t]-F[(esp + 0xe8)>>2];
-  z=s[t]-view.getFloat32(0x5d74f,true); t++;
-  if(io.cover)io.cover[243366]|=(z<=0?1:2); if(z<=0){pc=0x3b749; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d74f,true)); t++;
+  if(io.cover)io.cover[243366]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3b749; continue};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x7e194)>>2];
   F[(esp + 0xd0)>>2]=s[t]; t++;
@@ -10678,12 +10691,12 @@ case 0x3b687:
   s[t-1]=F[(0x7e1ac)>>2]; t--;
   s[t]=s[t]*F[(esp + 0xd0)>>2];
   F[(esp + 0xcc)>>2]=s[t]; t++;
-  z=s[t]-F[(esp + 0xcc)>>2]; t++;
-  if(io.cover)io.cover[243430]|=(z>0?1:2); if(z>0){pc=0x3b701; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xcc)>>2]); t++;
+  if(io.cover)io.cover[243430]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x3b701; continue};
   s[t-1]=F[(0x7e184)>>2]; t--;
   s[t]=s[t]*F[(esp + 0xd0)>>2];
-  z=s[t]-F[(esp + 0xcc)>>2]; t++;
-  if(io.cover)io.cover[243455]|=(z>=0?1:2); if(z>=0){pc=0x3b725; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xcc)>>2]); t++;
+  if(io.cover)io.cover[243455]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3b725; continue};
 case 0x3b701:
   s[t-1]=F[(esp + 0xe4)>>2]; t--;
   eax=I[(ebx)>>2]|0;
@@ -10768,8 +10781,8 @@ case 0x3b749:
   s[t+1]=s[t+1]*s[t]; t++;
   F[(0x7e184)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e188)>>2]; t--;
-  z=s[t]-F[(0x7e184)>>2]; t++;
-  if(io.cover)io.cover[243778]|=(z<=0?1:2); if(z<=0){pc=0x3b85e; continue};
+  z=io.fpCompare(s[t],F[(0x7e184)>>2]); t++;
+  if(io.cover)io.cover[243778]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3b85e; continue};
   s[t-1]=F[(0x7e184)>>2]; t--;
   eax=I[(0x7e188)>>2]|0;
   I[(esp + 0x2c)>>2]=eax|0;
@@ -10822,11 +10835,11 @@ case 0x3b85e:
 case 0x3b8f8:
   s[t-1]=F[(ecx)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-view.getFloat32(0x5d6ff,true); t++;
-  if(io.cover)io.cover[243973]|=(z>=0?1:2); if(z>=0){pc=0x3ba3b; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d6ff,true)); t++;
+  if(io.cover)io.cover[243973]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3ba3b; continue};
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-F[(esp + 0x90)>>2]; t++;
-  if(io.cover)io.cover[243991]|=(z!=0?1:2); if(z!=0){pc=0x3ba3b; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x90)>>2]); t++;
+  if(io.cover)io.cover[243991]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x3ba3b; continue};
   eax=0x62c2c|0;
   edx=0x62c4c|0;
   s[t-1]=F[(ebx)>>2]; t--;
@@ -10904,11 +10917,11 @@ case 0x3b8f8:
   esp+=40; return;
 case 0x3ba3b:
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-F[(esp + 0xd8)>>2]; t++;
-  if(io.cover)io.cover[244295]|=(z<0?1:2); if(z<0){pc=0x3ba5f; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xd8)>>2]); t++;
+  if(io.cover)io.cover[244295]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x3ba5f; continue};
   s[t-1]=F[(esp + 0xdc)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5d727,true); t++;
-  if(io.cover)io.cover[244313]|=(z<0?1:2); if(z<0){pc=0x3c0fb; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d727,true)); t++;
+  if(io.cover)io.cover[244313]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x3c0fb; continue};
 case 0x3ba5f:
   eax=0x62c2c|0;
   edx=0x62c44|0;
@@ -10921,8 +10934,8 @@ case 0x3ba5f:
   F[(esp + 0x48)>>2]=s[t]; t++;
   s[t-1]=F[(ebx)>>2]; t--;
   I[(0x7e190)>>2]=6|0;
-  z=s[t]-F[(esp + 0x48)>>2]; t++;
-  if(io.cover)io.cover[244386]|=(z>0?1:2); if(z>0){pc=0x3bacf; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x48)>>2]); t++;
+  if(io.cover)io.cover[244386]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x3bacf; continue};
   I[(esp + 0xc)>>2]=5|0;
   eax=I[(0x62c2c)>>2]|0;
   edx=0x62c64|0;
@@ -11011,8 +11024,8 @@ case 0x3bb32:
   s[t+1]=s[t+1]*s[t]; t++;
   F[(0x7e184)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e188)>>2]; t--;
-  z=s[t]-F[(0x7e184)>>2]; t++;
-  if(io.cover)io.cover[244747]|=(z<=0?1:2); if(z<=0){pc=0x3bc27; continue};
+  z=io.fpCompare(s[t],F[(0x7e184)>>2]); t++;
+  if(io.cover)io.cover[244747]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3bc27; continue};
   s[t-1]=F[(0x7e184)>>2]; t--;
   eax=I[(0x7e188)>>2]|0;
   I[(esp + 0x2c)>>2]=eax|0;
@@ -11044,8 +11057,8 @@ case 0x3bc27:
   z=ebp&ebp;
   if(io.cover)io.cover[244845]|=(z!=0?1:2); if(z!=0){pc=0x3bda1; continue};
   s[t-1]=F[(0x7e180)>>2]; t--;
-  z=s[t]-F[(0x7e17c)>>2]; t++;
-  if(io.cover)io.cover[244866]|=(z>=0?1:2); if(z>=0){pc=0x3bc8b; continue};
+  z=io.fpCompare(s[t],F[(0x7e17c)>>2]); t++;
+  if(io.cover)io.cover[244866]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3bc8b; continue};
   eax=I[(0x7e180)>>2]|0;
   pc=0x3bc90; continue;
 case 0x3bc8b:
@@ -11056,8 +11069,8 @@ case 0x3bc90:
   s[t]=Math.abs(s[t]);
   F[(esp + 0xa0)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e180)>>2]; t--;
-  z=s[t]-F[(0x7e17c)>>2]; t++;
-  if(io.cover)io.cover[244918]|=(z<=0?1:2); if(z<=0){pc=0x3bcbf; continue};
+  z=io.fpCompare(s[t],F[(0x7e17c)>>2]); t++;
+  if(io.cover)io.cover[244918]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3bcbf; continue};
   eax=I[(0x7e180)>>2]|0;
   pc=0x3bcc4; continue;
 case 0x3bcbf:
@@ -11066,8 +11079,8 @@ case 0x3bcc4:
   I[(esp + 0xc8)>>2]=eax|0;
   s[t-1]=F[(esp + 0xc8)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xa0)>>2]; t++;
-  if(io.cover)io.cover[244958]|=(z>0?1:2); if(z>0){pc=0x3bd15; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xa0)>>2]); t++;
+  if(io.cover)io.cover[244958]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x3bd15; continue};
   s[t-1]=F[(0x7e180)>>2]; t--;
   s[t-1]=1; t--;
   s[t+1]=io.realSign(s[t],s[t+1]); t++;
@@ -11077,8 +11090,8 @@ case 0x3bcc4:
   s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xec)>>2];
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[245007]|=(z>=0?1:2); if(z>=0){pc=0x3bda1; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[245007]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3bda1; continue};
 case 0x3bd15:
   I[(esp + 4)>>2]=5|0;
   eax=I[(0x62c2c)>>2]|0;
@@ -11087,8 +11100,8 @@ case 0x3bd15:
   eax=esp|0;
   s[t-1]=F[(esp + 0xdc)>>2]; t--;
   ebp=1|0;
-  z=s[t]-view.getFloat32(0x5d727,true); t++;
-  if(io.cover)io.cover[245062]|=(z<0?1:2); if(z<0){pc=0x3bd70; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d727,true)); t++;
+  if(io.cover)io.cover[245062]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x3bd70; continue};
   s[t-1]=view.getFloat32(0x5d6ff,true); t--;
   eax=I[(ebx)>>2]|0;
   I[(esp + 0xe8)>>2]=eax|0;
@@ -11118,11 +11131,11 @@ case 0x3bda1:
   s[t-1]=view.getFloat32(0x5d74f,true); t--;
   s[t+2]=s[t+2]*s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[245192]|=(z>=0?1:2); if(z>=0){pc=0x3beda; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[245192]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3beda; continue};
   s[t-1]=F[(0x7e180)>>2]; t--;
-  z=s[t]-F[(0x7e17c)>>2]; t++;
-  if(io.cover)io.cover[245213]|=(z>=0?1:2); if(z>=0){pc=0x3bde6; continue};
+  z=io.fpCompare(s[t],F[(0x7e17c)>>2]); t++;
+  if(io.cover)io.cover[245213]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3bde6; continue};
   eax=I[(0x7e180)>>2]|0;
   pc=0x3bdeb; continue;
 case 0x3bde6:
@@ -11133,8 +11146,8 @@ case 0x3bdeb:
   s[t]=Math.abs(s[t]);
   F[(esp + 0x9c)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e180)>>2]; t--;
-  z=s[t]-F[(0x7e17c)>>2]; t++;
-  if(io.cover)io.cover[245265]|=(z<=0?1:2); if(z<=0){pc=0x3be1a; continue};
+  z=io.fpCompare(s[t],F[(0x7e17c)>>2]); t++;
+  if(io.cover)io.cover[245265]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3be1a; continue};
   eax=I[(0x7e180)>>2]|0;
   pc=0x3be1f; continue;
 case 0x3be1a:
@@ -11143,8 +11156,8 @@ case 0x3be1f:
   I[(esp + 0xc0)>>2]=eax|0;
   s[t-1]=F[(esp + 0xc0)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0x9c)>>2]; t++;
-  if(io.cover)io.cover[245305]|=(z>0?1:2); if(z>0){pc=0x3be6c; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x9c)>>2]); t++;
+  if(io.cover)io.cover[245305]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x3be6c; continue};
   s[t-1]=F[(0x7e180)>>2]; t--;
   s[t-1]=1; t--;
   s[t+1]=io.realSign(s[t],s[t+1]); t++;
@@ -11154,8 +11167,8 @@ case 0x3be1f:
   s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xec)>>2];
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[245354]|=(z>=0?1:2); if(z>=0){pc=0x3beb1; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[245354]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3beb1; continue};
 case 0x3be6c:
   eax=I[(ebx)>>2]|0;
   I[(esp + 0xe8)>>2]=eax|0;
@@ -11250,8 +11263,8 @@ case 0x3beda:
   s[t+1]=s[t+1]*s[t]; t++;
   F[(0x7e184)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e188)>>2]; t--;
-  z=s[t]-F[(0x7e184)>>2]; t++;
-  if(io.cover)io.cover[245715]|=(z<=0?1:2); if(z<=0){pc=0x3bfef; continue};
+  z=io.fpCompare(s[t],F[(0x7e184)>>2]); t++;
+  if(io.cover)io.cover[245715]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3bfef; continue};
   s[t-1]=F[(0x7e184)>>2]; t--;
   eax=I[(0x7e188)>>2]|0;
   I[(esp + 0x2c)>>2]=eax|0;
@@ -11284,8 +11297,8 @@ case 0x3bfef:
   edx=I[(eax)>>2]|0;
   I[(0x7e1a0)>>2]=edx|0;
   s[t-1]=0; t--;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[245833]|=(z>=0?1:2); if(z>=0){pc=0x3c0a3; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[245833]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3c0a3; continue};
   eax=I[(esp + 0x98)>>2]|0;
   s[t-1]=F[(eax)>>2]; t--;
   s[t]=s[t]+F[(0x7e184)>>2];
@@ -11329,8 +11342,8 @@ case 0x3c0a3:
   esp+=40; return;
 case 0x3c0fb:
   s[t-1]=F[(ebx)>>2]; t--;
-  z=s[t]-F[(esp + 0xd8)>>2]; t++;
-  if(io.cover)io.cover[246023]|=(z!=0?1:2); if(z!=0){pc=0x3c2ab; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xd8)>>2]); t++;
+  if(io.cover)io.cover[246023]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x3c2ab; continue};
   eax=0x62c2c|0;
   edx=0x62c3c|0;
   s[t-1]=F[(ebx)>>2]; t--;
@@ -11384,8 +11397,8 @@ case 0x3c0fb:
   eax=I[(esp + 0xec)>>2]|0;
   I[(0x7e190)>>2]=7|0;
   I[(0x7e180)>>2]=eax|0;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[246265]|=(z>=0?1:2); if(z>=0){pc=0x3c253; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[246265]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3c253; continue};
   eax=I[(esp + 0x98)>>2]|0;
   s[t-1]=F[(eax)>>2]; t--;
   s[t]=s[t]+F[(0x7e1a8)>>2];
@@ -11541,8 +11554,8 @@ case 0x3c43e:
   s[t]=s[t]/F[(0x7e19c)>>2];
   s[t]=-s[t];
   F[(esp + 0x6c)>>2]=s[t];
-  z=s[t]-view.getFloat32(0x5d703,true); t++;
-  if(io.cover)io.cover[246901]|=(z<=0?1:2); if(z<=0){pc=0x3c7ad; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d703,true)); t++;
+  if(io.cover)io.cover[246901]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c7ad; continue};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]*F[(0x7e1a4)>>2];
   s[t-1]=F[(esp + 0x6c)>>2]; t--;
@@ -11594,8 +11607,8 @@ case 0x3c504:
   s[t]=s[t]+view.getFloat32(0x5d707,true);
   s[t]=Math.abs(s[t]);
   F[(esp + 0x4c)>>2]=s[t];
-  z=s[t]-F[(0x68a8c)>>2]; t++;
-  if(io.cover)io.cover[247075]|=(z<=0?1:2); if(z<=0){pc=0x3c52b; continue};
+  z=io.fpCompare(s[t],F[(0x68a8c)>>2]); t++;
+  if(io.cover)io.cover[247075]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c52b; continue};
   eax=I[(esp + 0x4c)>>2]|0;
   pc=0x3c530; continue;
 case 0x3c52b:
@@ -11609,8 +11622,8 @@ case 0x3c530:
   I[(esp + 0x34)>>2]=eax|0;
   s[t]=Math.abs(s[t]);
   F[(esp + 0x40)>>2]=s[t];
-  z=s[t]-F[(0x68a8c)>>2]; t++;
-  if(io.cover)io.cover[247131]|=(z<=0?1:2); if(z<=0){pc=0x3c563; continue};
+  z=io.fpCompare(s[t],F[(0x68a8c)>>2]); t++;
+  if(io.cover)io.cover[247131]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c563; continue};
   eax=I[(esp + 0x40)>>2]|0;
   pc=0x3c568; continue;
 case 0x3c563:
@@ -11629,8 +11642,8 @@ case 0x3c568:
   s[t]=s[t]*F[(0x7e17c)>>2];
   s[t+1]=s[t+1]+s[t]; t++;
   F[(esp + 0x60)>>2]=s[t];
-  z=s[t]-view.getFloat32(0x5d703,true); t++;
-  if(io.cover)io.cover[247195]|=(z<=0?1:2); if(z<=0){pc=0x3c7ad; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d703,true)); t++;
+  if(io.cover)io.cover[247195]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c7ad; continue};
   s[t-1]=F[(esp + 0x60)>>2]; t--;
   s[t-1]=1; t--;
   s[t-1]=Math.LOG2E; t--;
@@ -11658,8 +11671,8 @@ case 0x3c5c8:
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=Math.abs(s[t]);
   F[(esp + 0x44)>>2]=s[t];
-  z=s[t]-F[(0x68a8c)>>2]; t++;
-  if(io.cover)io.cover[247288]|=(z<=0?1:2); if(z<=0){pc=0x3c600; continue};
+  z=io.fpCompare(s[t],F[(0x68a8c)>>2]); t++;
+  if(io.cover)io.cover[247288]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c600; continue};
   eax=I[(esp + 0x44)>>2]|0;
   pc=0x3c605; continue;
 case 0x3c600:
@@ -11675,8 +11688,8 @@ case 0x3c605:
   s[t]=s[t]/F[(0x7e1ac)>>2];
   s[t+1]=s[t+1]+s[t]; t++;
   F[(esp + 0x68)>>2]=s[t];
-  z=s[t]-view.getFloat32(0x5d703,true); t++;
-  if(io.cover)io.cover[247346]|=(z<=0?1:2); if(z<=0){pc=0x3c7ad; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d703,true)); t++;
+  if(io.cover)io.cover[247346]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c7ad; continue};
   s[t-1]=F[(esp + 0x68)>>2]; t--;
   s[t-1]=1; t--;
   s[t-1]=Math.LOG2E; t--;
@@ -11701,15 +11714,15 @@ case 0x3c65f:
   s[t]=s[t]-F[(0x7e1a8)>>2];
   s[t]=s[t]/F[(0x7e17c)>>2];
   s[t-1]=0; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[247427]|=(z<=0?1:2); if(z<=0){pc=0x3c7ad; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[247427]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c7ad; continue};
   s[t-1]=F[(esp + 0x70)>>2]; t--;
   s[t]=s[t]/F[(0x7e1a8)>>2];
   s[t]=s[t]+view.getFloat32(0x5d707,true);
   s[t]=Math.abs(s[t]);
   F[(esp + 0x38)>>2]=s[t];
-  z=s[t]-F[(0x68a8c)>>2]; t++;
-  if(io.cover)io.cover[247464]|=(z<=0?1:2); if(z<=0){pc=0x3c6b0; continue};
+  z=io.fpCompare(s[t],F[(0x68a8c)>>2]); t++;
+  if(io.cover)io.cover[247464]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c6b0; continue};
   eax=I[(esp + 0x38)>>2]|0;
   pc=0x3c6b5; continue;
 case 0x3c6b0:
@@ -11731,8 +11744,8 @@ case 0x3c6b5:
   s[t+1]=s[t]/s[t+1]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   F[(esp + 0x5c)>>2]=s[t];
-  z=s[t]-view.getFloat32(0x5d703,true); t++;
-  if(io.cover)io.cover[247538]|=(z<=0?1:2); if(z<=0){pc=0x3c7ad; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d703,true)); t++;
+  if(io.cover)io.cover[247538]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c7ad; continue};
   s[t-1]=F[(esp + 0x5c)>>2]; t--;
   s[t-1]=1; t--;
   s[t-1]=Math.LOG2E; t--;
@@ -11779,8 +11792,8 @@ case 0x3c71f:
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(0x7e170)>>2];
   F[(esp + 0x64)>>2]=s[t];
-  z=s[t]-view.getFloat32(0x5d703,true); t++;
-  if(io.cover)io.cover[247684]|=(z<=0?1:2); if(z<=0){pc=0x3c7ad; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5d703,true)); t++;
+  if(io.cover)io.cover[247684]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3c7ad; continue};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
   s[t-1]=1; t--;
   s[t-1]=Math.LOG2E; t--;
@@ -11818,8 +11831,8 @@ case 0x3c7c0:
   esi=edx|0;
   ebp=ecx|0;
   I[(ecx)>>2]=0|0;
-  z=s[t]-F[(edx)>>2]; t++;
-  if(io.cover)io.cover[247769]|=(z>=0?1:2); if(z>=0){pc=0x3cb3d; continue};
+  z=io.fpCompare(s[t],F[(edx)>>2]); t++;
+  if(io.cover)io.cover[247769]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3cb3d; continue};
   s[t-1]=F[(esi)>>2]; t--;
   s[t]=s[t]-F[(edi)>>2];
   s[t]=s[t]*F[(0x5d758)>>2];
@@ -11981,8 +11994,8 @@ case 0x3c8da:
   s[t-1]=F[(esp + 0x6c)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x50)>>2];
   F[(esp + 0x64)>>2]=s[t];
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[248417]|=(z>=0?1:2); if(z>=0){pc=0x3ca69; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[248417]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3ca69; continue};
   eax=I[(esp + 0x64)>>2]|0;
   pc=0x3ca6b; continue;
 case 0x3ca69:
@@ -12250,11 +12263,11 @@ case 0x4b852:
   s[t]=s[t]+F[(edx + 0x7d5dc)>>2];
   F[(esp + 8)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d61c)>>2]; t++;
-  if(io.cover)io.cover[309391]|=(z!=0?1:2); if(z!=0){pc=0x4b8b8; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7d61c)>>2]); t++;
+  if(io.cover)io.cover[309391]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4b8b8; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d5d4)>>2]; t++;
-  if(io.cover)io.cover[309404]|=(z!=0?1:2); if(z!=0){pc=0x4b8b8; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7d5d4)>>2]); t++;
+  if(io.cover)io.cover[309404]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4b8b8; continue};
   I[(esp + 0x10)>>2]=0|0;
   I[(esp + 0x1c)>>2]=0|0;
   I[(esp + 0x14)>>2]=0|0;
@@ -12280,11 +12293,11 @@ case 0x4b902:
   s[t-1]=0; t--;
   edx=(ecx + ecx*2)|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x7d620)>>2]; t++;
-  if(io.cover)io.cover[309527]|=(z!=0?1:2); if(z!=0){pc=0x4b930; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7d620)>>2]); t++;
+  if(io.cover)io.cover[309527]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4b930; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d5d8)>>2]; t++;
-  if(io.cover)io.cover[309540]|=(z!=0?1:2); if(z!=0){pc=0x4b930; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7d5d8)>>2]); t++;
+  if(io.cover)io.cover[309540]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4b930; continue};
   I[(esp + 0x20)>>2]=0|0;
   pc=0x4b94c; continue;
 case 0x4b930:
@@ -12297,11 +12310,11 @@ case 0x4b94c:
   s[t-1]=0; t--;
   edx=(ecx + ecx*2)|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x7d624)>>2]; t++;
-  if(io.cover)io.cover[309601]|=(z!=0?1:2); if(z!=0){pc=0x4b97a; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7d624)>>2]); t++;
+  if(io.cover)io.cover[309601]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4b97a; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7d5dc)>>2]; t++;
-  if(io.cover)io.cover[309614]|=(z!=0?1:2); if(z!=0){pc=0x4b97a; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x7d5dc)>>2]); t++;
+  if(io.cover)io.cover[309614]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4b97a; continue};
   I[(esp + 0x18)>>2]=0|0;
   pc=0x4b996; continue;
 case 0x4b97a:
@@ -12633,8 +12646,8 @@ case 0x458e5:
   I[(esp + 8)>>2]=eax|0;
   eax=I[(0x74994)>>2]|0;
   I[(esp + 4)>>2]=eax|0;
-  z=s[t]-F[(0x68a7c)>>2]; t++;
-  if(io.cover)io.cover[284931]|=(z!=0?1:2); if(z!=0){pc=0x4590f; continue};
+  z=io.fpCompare(s[t],F[(0x68a7c)>>2]); t++;
+  if(io.cover)io.cover[284931]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4590f; continue};
   eax=I[(esp + 0x40)>>2]|0;
   I[(esp + 0x4c)>>2]=eax|0;
   pc=0x45936; continue;
@@ -12676,8 +12689,8 @@ case 0x4598b:
   z=ebx-(0x2bc0|0);
   if(io.cover)io.cover[285079]|=(z!=0?1:2); if(z!=0){pc=0x4596d; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a70)>>2]; t++;
-  if(io.cover)io.cover[285092]|=(z>=0?1:2); if(z>=0){pc=0x45ac5; continue};
+  z=io.fpCompare(s[t],F[(0x69a70)>>2]); t++;
+  if(io.cover)io.cover[285092]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x45ac5; continue};
   s[t-1]=F[(0x69a70)>>2]; t--;
   s[t]=Math.trunc(s[t]);
   I[(esp + 0x1c)>>2]=io.integerStore(s[t]); t++;
@@ -12718,14 +12731,14 @@ case 0x45a3e:
   if(io.cover)io.cover[285257]|=(z<=0?1:2); if(z<=0){pc=0x45a3e; continue};
 case 0x45a4b:
   s[t-1]=F[(esp + 0x48)>>2]; t--;
-  z=s[t]-F[(0x68a7c)>>2]; t++;
-  if(io.cover)io.cover[285272]|=(z!=0?1:2); if(z!=0){pc=0x45ab8; continue};
+  z=io.fpCompare(s[t],F[(0x68a7c)>>2]); t++;
+  if(io.cover)io.cover[285272]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x45ab8; continue};
   s[t-1]=0; t--;
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(edi))|0;
   edx=(eax*4)|0;
-  z=s[t]-F[(edx + 0x6f1e0)>>2]; t++;
-  if(io.cover)io.cover[285299]|=(z!=0?1:2); if(z!=0){pc=0x45a81; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x6f1e0)>>2]); t++;
+  if(io.cover)io.cover[285299]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x45a81; continue};
   s[t-1]=I[(ecx + 0x6978c)>>2]; t--;
   F[(edx + 0x6f1e0)>>2]=s[t]; t++;
 case 0x45a81:
@@ -12849,33 +12862,33 @@ case 0x56381:
   s[t]=Math.abs(s[t]);
   F[(esp + 0x10)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x10)>>2]; t++;
-  if(io.cover)io.cover[353206]|=(z>0?1:2); if(z>0){pc=0x563d5; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x10)>>2]); t++;
+  if(io.cover)io.cover[353206]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x563d5; continue};
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t]=s[t]*F[(0x68a8c)>>2];
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[353225]|=(z<=0?1:2); if(z<=0){pc=0x56424; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[353225]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x56424; continue};
   I[(esp + 0x14)>>2]=0|0;
   pc=0x56430; continue;
 case 0x563d5:
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[353246]|=(z<0?1:2); if(z<0){pc=0x56407; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[353246]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x56407; continue};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x68a8c)>>2];
   F[(esp + 8)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t]=s[t]*F[(esp + 8)>>2];
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[353275]|=(z>0?1:2); if(z>0){pc=0x56424; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[353275]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x56424; continue};
   edx=I[(esp + 8)>>2]|0;
   I[(esp + 0x14)>>2]=edx|0;
   pc=0x56430; continue;
 case 0x56407:
   s[t-1]=F[(esp + 0xc)>>2]; t--;
   s[t]=s[t]*F[(0x68a8c)>>2];
-  z=s[t]-F[(esp + 0x10)>>2]; t++;
-  if(io.cover)io.cover[353304]|=(z<0?1:2); if(z<0){pc=0x56424; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x10)>>2]); t++;
+  if(io.cover)io.cover[353304]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x56424; continue};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x68a8c)>>2];
   pc=0x5642c; continue;
@@ -12967,10 +12980,10 @@ exit5: {
   s[t]=s[t]/F[(0x5ec30)>>2];
   localF[21]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[21]; t++;
+  z=io.fpCompare(s[t],localF[21]); t++;
 exit6: {
 exit7: {
-  if(io.cover)io.cover[279258]|=(z<=0?1:2); if(z<=0){break exit7};
+  if(io.cover)io.cover[279258]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit7};
   eax=I[(0x68a8c)>>2]|0;
   break exit6;
 }
@@ -12993,10 +13006,10 @@ exit7: {
   s[t]=s[t]/F[(0x5ebec)>>2];
   localF[18]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[18]; t++;
+  z=io.fpCompare(s[t],localF[18]); t++;
 exit8: {
 exit9: {
-  if(io.cover)io.cover[279352]|=(z<=0?1:2); if(z<=0){break exit9};
+  if(io.cover)io.cover[279352]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit9};
   eax=I[(0x68a8c)>>2]|0;
   break exit8;
 }
@@ -13028,10 +13041,10 @@ exit11: {
   s[t]=s[t]/F[(0x5ec14)>>2];
   localF[36]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[36]; t++;
+  z=io.fpCompare(s[t],localF[36]); t++;
 exit12: {
 exit13: {
-  if(io.cover)io.cover[279481]|=(z<=0?1:2); if(z<=0){break exit13};
+  if(io.cover)io.cover[279481]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit13};
   eax=I[(0x68a8c)>>2]|0;
   break exit12;
 }
@@ -13060,10 +13073,10 @@ exit15: {
   s[t]=s[t]/F[(0x5ec64)>>2];
   localF[25]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[25]; t++;
+  z=io.fpCompare(s[t],localF[25]); t++;
 exit16: {
 exit17: {
-  if(io.cover)io.cover[279598]|=(z<=0?1:2); if(z<=0){break exit17};
+  if(io.cover)io.cover[279598]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit17};
   eax=I[(0x68a8c)>>2]|0;
   break exit16;
 }
@@ -13102,10 +13115,10 @@ exit20: {
   s[t]=s[t]/F[(0x5ec54)>>2];
   localF[26]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[26]; t++;
+  z=io.fpCompare(s[t],localF[26]); t++;
 exit21: {
 exit22: {
-  if(io.cover)io.cover[279744]|=(z<=0?1:2); if(z<=0){break exit22};
+  if(io.cover)io.cover[279744]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit22};
   eax=I[(0x68a8c)>>2]|0;
   break exit21;
 }
@@ -13130,10 +13143,10 @@ exit22: {
   s[t]=s[t]/F[(0x5ec44)>>2];
   localF[8]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[8]; t++;
+  z=io.fpCompare(s[t],localF[8]); t++;
 exit23: {
 exit24: {
-  if(io.cover)io.cover[279850]|=(z<=0?1:2); if(z<=0){break exit24};
+  if(io.cover)io.cover[279850]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit24};
   eax=I[(0x68a8c)>>2]|0;
   break exit23;
 }
@@ -13168,10 +13181,10 @@ exit26: {
   s[t]=s[t]/F[(0x5ec30)>>2];
   localF[16]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[16]; t++;
+  z=io.fpCompare(s[t],localF[16]); t++;
 exit27: {
 exit28: {
-  if(io.cover)io.cover[279979]|=(z<=0?1:2); if(z<=0){break exit28};
+  if(io.cover)io.cover[279979]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit28};
   eax=I[(0x68a8c)>>2]|0;
   break exit27;
 }
@@ -13186,10 +13199,10 @@ exit28: {
   s[t]=F[(0x5ec38)>>2]/s[t];
   localF[6]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[20]; t++;
+  z=io.fpCompare(s[t],localF[20]); t++;
 exit29: {
 exit30: {
-  if(io.cover)io.cover[280038]|=(z<=0?1:2); if(z<=0){break exit30};
+  if(io.cover)io.cover[280038]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit30};
   eax=I[(0x68a8c)>>2]|0;
   break exit29;
 }
@@ -13216,17 +13229,17 @@ exit31: {
 exit32: {
   if(io.cover)io.cover[280125]|=(z!=0?1:2); if(z!=0){break exit32};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5ec28)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5ec28)>>2]); t++;
 exit33: {
-  if(io.cover)io.cover[280142]|=(z>=0?1:2); if(z>=0){break exit33};
+  if(io.cover)io.cover[280142]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit33};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5ec14)>>2];
   localF[30]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[30]; t++;
+  z=io.fpCompare(s[t],localF[30]); t++;
 exit34: {
 exit35: {
-  if(io.cover)io.cover[280179]|=(z<=0?1:2); if(z<=0){break exit35};
+  if(io.cover)io.cover[280179]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit35};
   eax=I[(0x68a8c)>>2]|0;
   break exit34;
 }
@@ -13249,8 +13262,8 @@ exit35: {
   esp+=4; return;
 }
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5ec00)>>2]; t++;
-  if(io.cover)io.cover[280278]|=(z>0?1:2); if(z>0){s[--t]=-1; esp+=0xc8; return};
+  z=io.fpCompare(s[t],F[(0x5ec00)>>2]); t++;
+  if(io.cover)io.cover[280278]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){s[--t]=-1; esp+=0xc8; return};
   s[t-1]=F[(edx)>>2]; t--;
   s[t-1]=Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -13271,17 +13284,17 @@ exit35: {
 exit36: {
   if(io.cover)io.cover[280351]|=(z!=0?1:2); if(z!=0){break exit36};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5ebfc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5ebfc)>>2]); t++;
 exit37: {
-  if(io.cover)io.cover[280368]|=(z>=0?1:2); if(z>=0){break exit37};
+  if(io.cover)io.cover[280368]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit37};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5ec14)>>2];
   localF[11]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[11]; t++;
+  z=io.fpCompare(s[t],localF[11]); t++;
 exit38: {
 exit39: {
-  if(io.cover)io.cover[280395]|=(z<=0?1:2); if(z<=0){break exit39};
+  if(io.cover)io.cover[280395]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit39};
   eax=I[(0x68a8c)>>2]|0;
   break exit38;
 }
@@ -13304,8 +13317,8 @@ exit39: {
   esp+=4; return;
 }
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5ec00)>>2]; t++;
-  if(io.cover)io.cover[280485]|=(z>0?1:2); if(z>0){s[--t]=-1; esp+=0xc8; return};
+  z=io.fpCompare(s[t],F[(0x5ec00)>>2]); t++;
+  if(io.cover)io.cover[280485]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){s[--t]=-1; esp+=0xc8; return};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5ec04)>>2];
   s[t-1]=F[(0x5ec08)>>2]; t--;
@@ -13323,17 +13336,17 @@ exit39: {
   z=B[ebx]-(0x42|0);
   if(io.cover)io.cover[280552]|=(z!=0?1:2); if(z!=0){break exit2};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5ebdc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5ebdc)>>2]); t++;
 exit40: {
-  if(io.cover)io.cover[280569]|=(z>=0?1:2); if(z>=0){break exit40};
+  if(io.cover)io.cover[280569]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit40};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5ebec)>>2];
   localF[33]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[33]; t++;
+  z=io.fpCompare(s[t],localF[33]); t++;
 exit41: {
 exit42: {
-  if(io.cover)io.cover[280602]|=(z<=0?1:2); if(z<=0){break exit42};
+  if(io.cover)io.cover[280602]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit42};
   eax=I[(0x68a8c)>>2]|0;
   break exit41;
 }
@@ -13353,8 +13366,8 @@ exit42: {
   esp+=4; return;
 }
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5ebe0)>>2]; t++;
-  if(io.cover)io.cover[280691]|=(z>0?1:2); if(z>0){s[--t]=-1; esp+=0xc8; return};
+  z=io.fpCompare(s[t],F[(0x5ebe0)>>2]); t++;
+  if(io.cover)io.cover[280691]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){s[--t]=-1; esp+=0xc8; return};
   s[t-1]=F[(edx)>>2]; t--;
   s[t-1]=Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -13375,8 +13388,8 @@ exit43: {
 exit44: {
   if(io.cover)io.cover[280754]|=(z!=0?1:2); if(z!=0){break exit44};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5eba4)>>2]; t++;
-  if(io.cover)io.cover[280771]|=(z>=0?1:2); if(z>=0){s[--t]=-1; esp+=0xc8; return};
+  z=io.fpCompare(s[t],F[(0x5eba4)>>2]); t++;
+  if(io.cover)io.cover[280771]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){s[--t]=-1; esp+=0xc8; return};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5ebc4)>>2];
   localF[40]=s[t]; t++;
@@ -13384,10 +13397,10 @@ exit44: {
   s[t]=s[t]/F[(0x5ebc8)>>2];
   localF[29]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[40]; t++;
+  z=io.fpCompare(s[t],localF[40]); t++;
 exit45: {
 exit46: {
-  if(io.cover)io.cover[280823]|=(z<=0?1:2); if(z<=0){break exit46};
+  if(io.cover)io.cover[280823]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit46};
   eax=I[(0x68a8c)>>2]|0;
   break exit45;
 }
@@ -13400,10 +13413,10 @@ exit46: {
   s[t]=s[t]*F[(0x5ebcc)>>2];
   localF[3]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[40]; t++;
+  z=io.fpCompare(s[t],localF[40]); t++;
 exit47: {
 exit48: {
-  if(io.cover)io.cover[280890]|=(z<=0?1:2); if(z<=0){break exit48};
+  if(io.cover)io.cover[280890]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit48};
   eax=I[(0x68a8c)>>2]|0;
   break exit47;
 }
@@ -13418,10 +13431,10 @@ exit48: {
   s[t]=localF[3]/s[t];
   localF[4]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[29]; t++;
+  z=io.fpCompare(s[t],localF[29]); t++;
 exit49: {
 exit50: {
-  if(io.cover)io.cover[280959]|=(z<=0?1:2); if(z<=0){break exit50};
+  if(io.cover)io.cover[280959]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit50};
   eax=I[(0x68a8c)>>2]|0;
   break exit49;
 }
@@ -13445,8 +13458,8 @@ exit50: {
 exit51: {
   if(io.cover)io.cover[281044]|=(z!=0?1:2); if(z!=0){break exit51};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5eba4)>>2]; t++;
-  if(io.cover)io.cover[281061]|=(z>=0?1:2); if(z>=0){s[--t]=-1; esp+=0xc8; return};
+  z=io.fpCompare(s[t],F[(0x5eba4)>>2]); t++;
+  if(io.cover)io.cover[281061]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){s[--t]=-1; esp+=0xc8; return};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5eba8)>>2];
   localF[39]=s[t]; t++;
@@ -13454,10 +13467,10 @@ exit51: {
   s[t]=s[t]/F[(0x5ebac)>>2];
   localF[9]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[39]; t++;
+  z=io.fpCompare(s[t],localF[39]); t++;
 exit52: {
 exit53: {
-  if(io.cover)io.cover[281110]|=(z<=0?1:2); if(z<=0){break exit53};
+  if(io.cover)io.cover[281110]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit53};
   eax=I[(0x68a8c)>>2]|0;
   break exit52;
 }
@@ -13470,10 +13483,10 @@ exit53: {
   s[t]=s[t]*F[(0x5ebb4)>>2];
   localF[5]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[39]; t++;
+  z=io.fpCompare(s[t],localF[39]); t++;
 exit54: {
 exit55: {
-  if(io.cover)io.cover[281171]|=(z<=0?1:2); if(z<=0){break exit55};
+  if(io.cover)io.cover[281171]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit55};
   eax=I[(0x68a8c)>>2]|0;
   break exit54;
 }
@@ -13488,10 +13501,10 @@ exit55: {
   s[t]=localF[5]/s[t];
   localF[2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[9]; t++;
+  z=io.fpCompare(s[t],localF[9]); t++;
 exit56: {
 exit57: {
-  if(io.cover)io.cover[281231]|=(z<=0?1:2); if(z<=0){break exit57};
+  if(io.cover)io.cover[281231]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit57};
   eax=I[(0x68a8c)>>2]|0;
   break exit56;
 }
@@ -13514,17 +13527,17 @@ exit57: {
   z=B[ebx]-(0x42|0);
   if(io.cover)io.cover[281307]|=(z!=0?1:2); if(z!=0){break exit2};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5eb80)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5eb80)>>2]); t++;
 exit58: {
-  if(io.cover)io.cover[281324]|=(z>=0?1:2); if(z>=0){break exit58};
+  if(io.cover)io.cover[281324]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit58};
   s[t-1]=F[(edx)>>2]; t--;
   s[t]=s[t]/F[(0x5eb8c)>>2];
   localF[22]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-localF[22]; t++;
+  z=io.fpCompare(s[t],localF[22]); t++;
 exit59: {
 exit60: {
-  if(io.cover)io.cover[281351]|=(z<=0?1:2); if(z<=0){break exit60};
+  if(io.cover)io.cover[281351]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit60};
   eax=I[(0x68a8c)>>2]|0;
   break exit59;
 }
@@ -13543,8 +13556,8 @@ exit60: {
   esp+=4; return;
 }
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(0x5eb84)>>2]; t++;
-  if(io.cover)io.cover[281425]|=(z>=0?1:2); if(z>=0){s[--t]=-1; esp+=0xc8; return};
+  z=io.fpCompare(s[t],F[(0x5eb84)>>2]); t++;
+  if(io.cover)io.cover[281425]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){s[--t]=-1; esp+=0xc8; return};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx)>>2];
   s[t-1]=s[t+0]; t--;
@@ -13655,8 +13668,8 @@ case 0x44d67:
   s[t+1]=s[t+1]+s[t]; t++;
   F[(esp + 0x40)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(edx - 4)>>2]; t++;
-  if(io.cover)io.cover[282012]|=(z>0?1:2); if(z>0){pc=0x44db3; continue};
+  z=io.fpCompare(s[t],F[(edx - 4)>>2]); t++;
+  if(io.cover)io.cover[282012]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x44db3; continue};
   s[t-1]=F[(esp + 0x40)>>2]; t--;
   s[t-1]=Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -14420,8 +14433,8 @@ case 0x45737:
   s[t]=Math.sqrt(s[t]);
   s[t]=s[t]/F[(esp + 0x80)>>2];
   z=I[(esp + 0x48)>>2]=(I[(esp + 0x48)>>2]+(1))|0;
-  z=s[t]-F[(0x5ecc0)>>2]; t++;
-  if(io.cover)io.cover[284517]|=(z>0?1:2); if(z>0){pc=0x45782; continue};
+  z=io.fpCompare(s[t],F[(0x5ecc0)>>2]); t++;
+  if(io.cover)io.cover[284517]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x45782; continue};
   edx=I[(esp + 0xc0)>>2]|0;
   eax=I[(esp + 0x48)>>2]|0;
   I[(edx)>>2]=eax|0;
@@ -14477,10 +14490,10 @@ function solveUTH(I,F,io){
   s[t]=s[t]*view.getFloat32(0x600f1,true);
   localF[4]=s[t]; t++;
   s[t-1]=F[(esp + 8)>>2]; t--;
-  z=s[t]-localF[4]; t++;
+  z=io.fpCompare(s[t],localF[4]); t++;
 exit0: {
 exit1: {
-  if(io.cover)io.cover[356506]|=(z<=0?1:2); if(z<=0){break exit1};
+  if(io.cover)io.cover[356506]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit1};
   eax=I[(esp + 8)>>2]|0;
   break exit0;
 }
@@ -14626,8 +14639,8 @@ exit22: {
   ebx=Math.imul(edx,0x190);
   s[t-1]=F[(eax*4 + 0x7175c)>>2]; t--;
   z=ebx=(ebx+(ebp))|0;
-  z=s[t]-F[(ebx*4 + 0x7175c)>>2]; t++;
-  if(io.cover)io.cover[356924]|=(z<0?1:2); if(z<0){break exit22};
+  z=io.fpCompare(s[t],F[(ebx*4 + 0x7175c)>>2]); t++;
+  if(io.cover)io.cover[356924]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit22};
   eax=I[(0x63e6c)>>2]|0;
   B[eax]=0x50|0;
   break exit20;
@@ -14640,8 +14653,8 @@ exit23: {
   z=ebx=(ebx+(ebp))|0;
   s[t-1]=F[(ebx*4 + 0x7175c)>>2]; t--;
   z=eax=(eax+(ebp))|0;
-  z=s[t]-F[(eax*4 + 0x7175c)>>2]; t++;
-  if(io.cover)io.cover[356976]|=(z<0?1:2); if(z<0){break exit23};
+  z=io.fpCompare(s[t],F[(eax*4 + 0x7175c)>>2]); t++;
+  if(io.cover)io.cover[356976]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit23};
   eax=I[(0x63e6c)>>2]|0;
   B[eax]=0x50|0;
   break exit20;
@@ -14791,10 +14804,10 @@ function solveRESDEP(I,F,io){
   I[(esp + 0x120)>>2]=0|0;
   I[(esp + 0xbc)>>2]=0x1a|0;
   I[(esp + 0xb8)>>2]=0|0;
-  z=s[t]-localF[23]; t++;
+  z=io.fpCompare(s[t],localF[23]); t++;
 exit0: {
 exit1: {
-  if(io.cover)io.cover[270283]|=(z<=0?1:2); if(z<=0){break exit1};
+  if(io.cover)io.cover[270283]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit1};
   eax=I[(esp + 0x114)>>2]|0;
   break exit0;
 }
@@ -14941,8 +14954,8 @@ exit22: {
   eax=Math.imul(edx,0x190);
   s[t-1]=F[(ebx + 0x7175c)>>2]; t--;
   z=eax=(eax+(ebp))|0;
-  z=s[t]-F[(eax*4 + 0x7175c)>>2]; t++;
-  if(io.cover)io.cover[270791]|=(z<0?1:2); if(z<0){break exit22};
+  z=io.fpCompare(s[t],F[(eax*4 + 0x7175c)>>2]); t++;
+  if(io.cover)io.cover[270791]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit22};
   eax=I[(0x6340c)>>2]|0;
   B[eax]=0x50|0;
   break exit20;
@@ -14955,8 +14968,8 @@ exit23: {
   z=ebx=(ebx+(ebp))|0;
   s[t-1]=F[(ebx*4 + 0x7175c)>>2]; t--;
   z=eax=(eax+(ebp))|0;
-  z=s[t]-F[(eax*4 + 0x7175c)>>2]; t++;
-  if(io.cover)io.cover[270846]|=(z<0?1:2); if(z<0){break exit23};
+  z=io.fpCompare(s[t],F[(eax*4 + 0x7175c)>>2]); t++;
+  if(io.cover)io.cover[270846]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit23};
   eax=I[(0x6340c)>>2]|0;
   B[eax]=0x50|0;
   break exit20;
@@ -15263,9 +15276,9 @@ repeat34: for(;;){
   s[t+1]=s[t+1]+s[t]; t++;
   F[(edx + 0x7965c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x770dc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x770dc)>>2]); t++;
 exit35: {
-  if(io.cover)io.cover[272354]|=(z>0?1:2); if(z>0){break exit35};
+  if(io.cover)io.cover[272354]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){break exit35};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx + 0x7965c)>>2];
   F[(edx + 0x7965c)>>2]=s[t]; t++;
@@ -15294,20 +15307,20 @@ exit36: {
 repeat37: for(;;){
   if(--budget<0)throw Error("LIMIT");
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x770d8)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x770d8)>>2]); t++;
 exit38: {
 exit39: {
-  if(io.cover)io.cover[272447]|=(z<=0?1:2); if(z<=0){break exit39};
+  if(io.cover)io.cover[272447]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit39};
   ebx=ebp|0;
   break exit38;
 }
   ebx=edi|0;
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x770dc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x770dc)>>2]); t++;
 exit40: {
 exit41: {
-  if(io.cover)io.cover[272466]|=(z<=0?1:2); if(z<=0){break exit41};
+  if(io.cover)io.cover[272466]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit41};
   eax=ebp|0;
   break exit40;
 }
@@ -15480,10 +15493,10 @@ repeat54: for(;;){
   ebp=I[(0x749a0)>>2]|0;
   z=ebp=(ebp+(1))|0;
   I[(esp + 0x130)>>2]=0|0;
-  z=s[t]-F[(ebp*4 + 0x770dc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ebp*4 + 0x770dc)>>2]); t++;
 exit55: {
 exit56: {
-  if(io.cover)io.cover[273138]|=(z>=0?1:2); if(z>=0){break exit56};
+  if(io.cover)io.cover[273138]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit56};
   edi=0xffffffff|0;
   break exit55;
 }
@@ -15492,17 +15505,17 @@ exit56: {
   edx=(ebp*4)|0;
   s[t-1]=F[(edx + 0x7771c)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xe0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xe0)>>2]); t++;
 exit57: {
 exit58: {
-  if(io.cover)io.cover[273177]|=(z>=0?1:2); if(z>=0){break exit58};
+  if(io.cover)io.cover[273177]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit58};
   I[(esp + 0xcc)>>2]=edi|0;
   break exit57;
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7771c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7771c)>>2]); t++;
 exit59: {
-  if(io.cover)io.cover[273199]|=(z<=0?1:2); if(z<=0){break exit59};
+  if(io.cover)io.cover[273199]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit59};
   I[(esp + 0xcc)>>2]=0xffffffff|0;
   break exit57;
 }
@@ -15552,10 +15565,10 @@ repeat63: for(;;){
   I[(esp + 0x100)>>2]=0|0;
   I[(esp + 0x124)>>2]=0|0;
   I[(esp + 0x118)>>2]=eax|0;
-  z=s[t]-F[(eax*4 + 0x770dc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(eax*4 + 0x770dc)>>2]); t++;
 exit64: {
 exit65: {
-  if(io.cover)io.cover[273461]|=(z>=0?1:2); if(z>=0){break exit65};
+  if(io.cover)io.cover[273461]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit65};
   I[(esp + 0x90)>>2]=0xffffffff|0;
   break exit64;
 }
@@ -15563,18 +15576,18 @@ exit65: {
 }
   s[t-1]=F[(esi + 0x7771c)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xe0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xe0)>>2]); t++;
 exit66: {
 exit67: {
-  if(io.cover)io.cover[273505]|=(z>=0?1:2); if(z>=0){break exit67};
+  if(io.cover)io.cover[273505]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit67};
   eax=I[(esp + 0x90)>>2]|0;
   I[(esp + 0xdc)>>2]=eax|0;
   break exit66;
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(esi + 0x7771c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esi + 0x7771c)>>2]); t++;
 exit68: {
-  if(io.cover)io.cover[273534]|=(z<=0?1:2); if(z<=0){break exit68};
+  if(io.cover)io.cover[273534]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit68};
   I[(esp + 0xdc)>>2]=0xffffffff|0;
   break exit66;
 }
@@ -15608,10 +15621,10 @@ repeat72: for(;;){
   s[t]=Math.abs(s[t]);
   F[(esp + 0x154)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x154)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x154)>>2]); t++;
 exit73: {
 exit74: {
-  if(io.cover)io.cover[273710]|=(z<=0?1:2); if(z<=0){break exit74};
+  if(io.cover)io.cover[273710]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit74};
   eax=I[(0x68a8c)>>2]|0;
   break exit73;
 }
@@ -15624,10 +15637,10 @@ exit74: {
   s[t]=Math.abs(s[t]);
   F[(esp + 0x15c)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x15c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x15c)>>2]); t++;
 exit75: {
 exit76: {
-  if(io.cover)io.cover[273778]|=(z<=0?1:2); if(z<=0){break exit76};
+  if(io.cover)io.cover[273778]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit76};
   eax=I[(0x68a8c)>>2]|0;
   break exit75;
 }
@@ -15654,10 +15667,10 @@ exit76: {
 }
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0xb4)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xb4)>>2]); t++;
 exit77: {
 exit78: {
-  if(io.cover)io.cover[273899]|=(z>=0?1:2); if(z>=0){break exit78};
+  if(io.cover)io.cover[273899]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit78};
   eax=0xffffffff|0;
   break exit77;
 }
@@ -15684,10 +15697,10 @@ exit80: {
   s[t-1]=F[(0x5eb24)>>2]; t--;
   s[t]=s[t]/F[(esp + 0x114)>>2];
   F[(esp + 0x168)>>2]=s[t];
-  z=s[t]-F[(0x5eb28)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x5eb28)>>2]); t++;
 exit81: {
 exit82: {
-  if(io.cover)io.cover[274023]|=(z<=0?1:2); if(z<=0){break exit82};
+  if(io.cover)io.cover[274023]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit82};
   eax=I[(esp + 0x168)>>2]|0;
   I[(esp + 0x16c)>>2]=eax|0;
   break exit81;
@@ -15697,8 +15710,8 @@ exit82: {
   if(io.junctionStep)io.junctionStep(ebp,I[0x749a0>>2],F[(esp+0x114)>>2],F[(esp+0xa4)>>2],F[(esp+0xf4)>>2],F[(esp+0x98)>>2],F[(esp+0x16c)>>2]);
   s[t-1]=F[(esp + 0xf4)>>2]; t--;
   s[t]=s[t]-F[(esp + 0xa4)>>2];
-  z=s[t]-F[(esp + 0x16c)>>2]; t++;
-  if(io.cover)io.cover[274076]|=(z>0?1:2); if(z>0){continue repeat70};
+  z=io.fpCompare(s[t],F[(esp + 0x16c)>>2]); t++;
+  if(io.cover)io.cover[274076]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){continue repeat70};
   break repeat70;
 }
   eax=I[(esp + 0xec)>>2]|0;
@@ -15743,13 +15756,13 @@ exit87: {
   s[t-1]=F[(0x5eb2c)>>2]; t--;
   edx=I[(esp + 0x118)>>2]|0;
   edx=(edx*4)|0;
-  z=s[t]-F[(edx + 0x789dc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x789dc)>>2]); t++;
 exit88: {
 exit89: {
-  if(io.cover)io.cover[274304]|=(z==0?1:2); if(z==0){break exit89};
+  if(io.cover)io.cover[274304]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit89};
   s[t-1]=F[(0x5eb2c)>>2]; t--;
-  z=s[t]-F[(edx + 0x7901c)>>2]; t++;
-  if(io.cover)io.cover[274321]|=(z!=0?1:2); if(z!=0){break exit88};
+  z=io.fpCompare(s[t],F[(edx + 0x7901c)>>2]); t++;
+  if(io.cover)io.cover[274321]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){break exit88};
 }
   I[(esp + 0x120)>>2]=1|0;
 }
@@ -15833,13 +15846,13 @@ exit96: {
   if(io.cover)io.cover[274694]|=(z<=0?1:2); if(z<=0){break exit96};
   s[t-1]=F[(esi + 0x7771c)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xe0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xe0)>>2]); t++;
 exit97: {
-  if(io.cover)io.cover[274718]|=(z>=0?1:2); if(z>=0){break exit97};
+  if(io.cover)io.cover[274718]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit97};
   s[t-1]=F[(esi + 0x77718)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xe0)>>2]; t++;
-  if(io.cover)io.cover[274738]|=(z>=0?1:2); if(z>=0){break exit97};
+  z=io.fpCompare(s[t],F[(esp + 0xe0)>>2]); t++;
+  if(io.cover)io.cover[274738]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit97};
   eax=localI[12]|0;
   I[(esp + 0x134)>>2]=eax|0;
   break exit94;
@@ -15867,13 +15880,13 @@ exit97: {
 }
   s[t-1]=F[(esi + 0x7771c)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xe0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xe0)>>2]); t++;
 exit98: {
-  if(io.cover)io.cover[274892]|=(z>=0?1:2); if(z>=0){break exit98};
+  if(io.cover)io.cover[274892]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit98};
   s[t-1]=F[(esi + 0x77718)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(esp + 0xe0)>>2]; t++;
-  if(io.cover)io.cover[274912]|=(z>=0?1:2); if(z>=0){break exit98};
+  z=io.fpCompare(s[t],F[(esp + 0xe0)>>2]); t++;
+  if(io.cover)io.cover[274912]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit98};
   eax=localI[13]|0;
   I[(esp + 0x134)>>2]=eax|0;
   break exit94;
@@ -15981,10 +15994,10 @@ exit102: {
   s[t-1]=F[(0x5eb28)>>2]; t--;
   eax=I[(esp + 0x118)>>2]|0;
   s[t]=s[t]*F[(eax*4 + 0x7a2dc)>>2];
-  z=s[t]-F[(esp + 0xe8)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xe8)>>2]); t++;
 exit103: {
 exit104: {
-  if(io.cover)io.cover[275458]|=(z>=0?1:2); if(z>=0){break exit104};
+  if(io.cover)io.cover[275458]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit104};
   eax=I[(esp + 0xe8)>>2]|0;
   I[(esp + 0x88)>>2]=ebp|0;
   I[(esp + 0x84)>>2]=eax|0;
@@ -15992,9 +16005,9 @@ exit104: {
 }
   s[t-1]=F[(0x5eb28)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7a2dc)>>2];
-  z=s[t]-F[(esp + 0xfc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xfc)>>2]); t++;
 exit105: {
-  if(io.cover)io.cover[275505]|=(z>=0?1:2); if(z>=0){break exit105};
+  if(io.cover)io.cover[275505]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit105};
   eax=(ebp - 1)|0;
   I[(esp + 0x88)>>2]=eax|0;
   eax=I[(esp + 0xfc)>>2]|0;
@@ -16045,9 +16058,9 @@ exit111: {
   s[t]=s[t]*F[(edx + 0x7a2dc)>>2];
   localF[1]=s[t]; t++;
   s[t-1]=F[(esp + 0x110)>>2]; t--;
-  z=s[t]-localF[1]; t++;
+  z=io.fpCompare(s[t],localF[1]); t++;
 exit112: {
-  if(io.cover)io.cover[275733]|=(z>=0?1:2); if(z>=0){break exit112};
+  if(io.cover)io.cover[275733]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit112};
   s[t-1]=F[(esp + 0x110)>>2]; t--;
   s[t-1]=localF[20]; t--;
   s[t]=s[t]-s[t+1];
@@ -16131,9 +16144,9 @@ exit118: {
   s[t]=s[t]*F[(edx + 0x7a2dc)>>2];
   localF[2]=s[t]; t++;
   s[t-1]=localF[19]; t--;
-  z=s[t]-localF[2]; t++;
+  z=io.fpCompare(s[t],localF[2]); t++;
 exit119: {
-  if(io.cover)io.cover[276115]|=(z>=0?1:2); if(z>=0){break exit119};
+  if(io.cover)io.cover[276115]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit119};
   s[t-1]=localF[21]; t--;
   s[t-1]=localF[19]; t--;
   s[t]=s[t]-s[t+1];
@@ -16186,10 +16199,10 @@ exit120: {
   I[(esp + 0x80)>>2]=eax|0;
 }
   s[t-1]=F[(esp + 0xc4)>>2]; t--;
-  z=s[t]-F[(esp + 0xc0)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0xc0)>>2]); t++;
 exit121: {
 exit122: {
-  if(io.cover)io.cover[276365]|=(z>=0?1:2); if(z>=0){break exit122};
+  if(io.cover)io.cover[276365]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit122};
   eax=I[(esp + 0xc4)>>2]|0;
   break exit121;
 }
@@ -16199,10 +16212,10 @@ exit122: {
   s[t-1]=F[(esp + 0xc4)>>2]; t--;
   eax=localI[3]|0;
   I[(esp + 0xc0)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x80)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x80)>>2]); t++;
 exit123: {
 exit124: {
-  if(io.cover)io.cover[276421]|=(z<=0?1:2); if(z<=0){break exit124};
+  if(io.cover)io.cover[276421]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit124};
   eax=I[(esp + 0xc4)>>2]|0;
   break exit123;
 }
@@ -16216,13 +16229,13 @@ exit124: {
   edx=I[(esp + 0x118)>>2]|0;
   edx=(edx*4)|0;
   I[(esp + 0x120)>>2]=0|0;
-  z=s[t]-F[(edx + 0x789dc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x789dc)>>2]); t++;
 exit125: {
 exit126: {
-  if(io.cover)io.cover[276500]|=(z==0?1:2); if(z==0){break exit126};
+  if(io.cover)io.cover[276500]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){break exit126};
   s[t-1]=F[(0x5eb2c)>>2]; t--;
-  z=s[t]-F[(edx + 0x7901c)>>2]; t++;
-  if(io.cover)io.cover[276517]|=(z!=0?1:2); if(z!=0){break exit125};
+  z=io.fpCompare(s[t],F[(edx + 0x7901c)>>2]); t++;
+  if(io.cover)io.cover[276517]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){break exit125};
 }
   I[(esp + 0x120)>>2]=1|0;
 }
@@ -16722,8 +16735,8 @@ case 0x53140:
   s[t-1]=F[(0x76a10)>>2]; t--;
   I[(esp + 0x18)>>2]=eax|0;
   esi=edx|0;
-  z=s[t]-view.getFloat32(0x5fcba,true); t++;
-  if(io.cover)io.cover[340316]|=(z<=0?1:2); if(z<=0){pc=0x53167; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5fcba,true)); t++;
+  if(io.cover)io.cover[340316]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x53167; continue};
   I[(esp)>>2]=0x7149f2ca|0;
   pc=0x53178; continue;
 case 0x53167:
@@ -16780,14 +16793,14 @@ case 0x53205:
   z=I[(0x76ca8)>>2]-(0|0);
   if(io.cover)io.cover[340558]|=(z==0?1:2); if(z==0){pc=0x53261; continue};
   s[t-1]=F[(0x769c0)>>2]; t--;
-  z=s[t]-F[(0x76a14)>>2]; t++;
-  if(io.cover)io.cover[340575]|=(z<0?1:2); if(z<0){pc=0x5327b; continue};
+  z=io.fpCompare(s[t],F[(0x76a14)>>2]); t++;
+  if(io.cover)io.cover[340575]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x5327b; continue};
 case 0x53261:
   z=I[(0x76cf8)>>2]-(0|0);
   if(io.cover)io.cover[340584]|=(z==0?1:2); if(z==0){pc=0x53281; continue};
   s[t-1]=F[(0x769c0)>>2]; t--;
-  z=s[t]-F[(0x76a64)>>2]; t++;
-  if(io.cover)io.cover[340601]|=(z<=0?1:2); if(z<=0){pc=0x53281; continue};
+  z=io.fpCompare(s[t],F[(0x76a64)>>2]); t++;
+  if(io.cover)io.cover[340601]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x53281; continue};
 case 0x5327b:
   I[(esi)>>2]=1|0;
 case 0x53281:
@@ -16808,8 +16821,8 @@ case 0x532ab:
   z=I[(0x76ca0)>>2]-(0|0);
   if(io.cover)io.cover[340668]|=(z!=0?1:2); if(z!=0){pc=0x5388a; continue};
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[340686]|=(z>=0?1:2); if(z>=0){pc=0x532d5; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[340686]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x532d5; continue};
   eax=I[(esp)>>2]|0;
   pc=0x532da; continue;
 case 0x532d5:
@@ -16838,8 +16851,8 @@ case 0x532da:
   s[t-1]=F[(esp)>>2]; t--;
   t++;
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[340843]|=(z>=0?1:2); if(z>=0){pc=0x53372; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[340843]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x53372; continue};
   eax=I[(esp)>>2]|0;
   pc=0x53377; continue;
 case 0x53372:
@@ -16863,11 +16876,11 @@ case 0x533ab:
   z=I[(0x76ca0)>>2]-(0|0);
   if(io.cover)io.cover[340914]|=(z!=0?1:2); if(z!=0){pc=0x535ae; continue};
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5fcba,true); t++;
-  if(io.cover)io.cover[340932]|=(z<=0?1:2); if(z<=0){pc=0x53452; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5fcba,true)); t++;
+  if(io.cover)io.cover[340932]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x53452; continue};
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[340950]|=(z>=0?1:2); if(z>=0){pc=0x533dd; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[340950]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x533dd; continue};
   eax=I[(esp)>>2]|0;
   pc=0x533e2; continue;
 case 0x533dd:
@@ -16893,13 +16906,13 @@ case 0x533e2:
   pc=0x53594; continue;
 case 0x53452:
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[341086]|=(z>=0?1:2); if(z>=0){pc=0x534d7; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[341086]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x534d7; continue};
   s[t-1]=F[(esp)>>2]; t--;
   s[t]=s[t]-F[(0x7e500)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x69a78)>>2]; t++;
-  if(io.cover)io.cover[341108]|=(z<=0?1:2); if(z<=0){pc=0x534d7; continue};
+  z=io.fpCompare(s[t],F[(0x69a78)>>2]); t++;
+  if(io.cover)io.cover[341108]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x534d7; continue};
   v=0x63cdc; esp-=4; I[esp>>2]=v;
   eax=(esp + 4)|0;
   edx=0x63cbc|0;
@@ -16917,8 +16930,8 @@ case 0x53452:
   pc=0x53594; continue;
 case 0x534d7:
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[341219]|=(z>=0?1:2); if(z>=0){pc=0x534ea; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[341219]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x534ea; continue};
   eax=I[(esp)>>2]|0;
   pc=0x534ef; continue;
 case 0x534ea:
@@ -16947,8 +16960,8 @@ case 0x534ef:
   s[t-1]=F[(esp)>>2]; t--;
   t++;
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[341376]|=(z>=0?1:2); if(z>=0){pc=0x53587; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[341376]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x53587; continue};
   eax=I[(esp)>>2]|0;
   pc=0x5358c; continue;
 case 0x53587:
@@ -16963,13 +16976,13 @@ case 0x53594:
   io.timeLine(eax,edx);
 case 0x535ae:
   s[t-1]=F[(esp)>>2]; t--;
-  z=s[t]-F[(0x7e500)>>2]; t++;
-  if(io.cover)io.cover[341434]|=(z>=0?1:2); if(z>=0){pc=0x5365f; continue};
+  z=io.fpCompare(s[t],F[(0x7e500)>>2]); t++;
+  if(io.cover)io.cover[341434]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x5365f; continue};
   s[t-1]=F[(esp)>>2]; t--;
   s[t]=s[t]-F[(0x7e500)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x69a78)>>2]; t++;
-  if(io.cover)io.cover[341460]|=(z<=0?1:2); if(z<=0){pc=0x5365f; continue};
+  z=io.fpCompare(s[t],F[(0x69a78)>>2]); t++;
+  if(io.cover)io.cover[341460]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x5365f; continue};
   I[(0x7e558)>>2]=0|0;
   eax=I[(esp)>>2]|0;
   ebx=I[(0x75414)>>2]|0;
@@ -17023,8 +17036,8 @@ case 0x536a7:
   z=I[(0x69838)>>2]-(0|0);
   if(io.cover)io.cover[341691]|=(z<=0?1:2); if(z<=0){pc=0x536d2; continue};
   s[t-1]=I[(0x755b0)>>2]; t--;
-  z=s[t]-F[(0x69a7c)>>2]; t++;
-  if(io.cover)io.cover[341708]|=(z>=0?1:2); if(z>=0){pc=0x5389c; continue};
+  z=io.fpCompare(s[t],F[(0x69a7c)>>2]); t++;
+  if(io.cover)io.cover[341708]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x5389c; continue};
 case 0x536d2:
   eax=I[(0x7e5b0)>>2]|0;
   z=eax-(I[(0x75414)>>2]|0);
@@ -17047,14 +17060,14 @@ case 0x53717:
   z=I[(edx + 0x76ca4)>>2]-(0|0);
   if(io.cover)io.cover[341814]|=(z==0?1:2); if(z==0){pc=0x53749; continue};
   s[t-1]=F[(edx + 0x769bc)>>2]; t--;
-  z=s[t]-F[(edx + 0x76a10)>>2]; t++;
-  if(io.cover)io.cover[341831]|=(z<0?1:2); if(z<0){pc=0x53763; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x76a10)>>2]); t++;
+  if(io.cover)io.cover[341831]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x53763; continue};
 case 0x53749:
   z=I[(edx + 0x76cf4)>>2]-(0|0);
   if(io.cover)io.cover[341840]|=(z==0?1:2); if(z==0){pc=0x53769; continue};
   s[t-1]=F[(edx + 0x769bc)>>2]; t--;
-  z=s[t]-F[(edx + 0x76a60)>>2]; t++;
-  if(io.cover)io.cover[341857]|=(z<=0?1:2); if(z<=0){pc=0x53769; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x76a60)>>2]); t++;
+  if(io.cover)io.cover[341857]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x53769; continue};
 case 0x53763:
   I[(esi)>>2]=1|0;
 case 0x53769:
@@ -17065,8 +17078,8 @@ case 0x53769:
   pc=0x53717; continue;
 case 0x53779:
   s[t-1]=F[(0x7e500)>>2]; t--;
-  z=s[t]-F[(0x69a70)>>2]; t++;
-  if(io.cover)io.cover[341896]|=(z<=0?1:2); if(z<=0){pc=0x5389c; continue};
+  z=io.fpCompare(s[t],F[(0x69a70)>>2]); t++;
+  if(io.cover)io.cover[341896]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x5389c; continue};
   z=I[(0x7e5ac)>>2]-(0|0);
   if(io.cover)io.cover[341909]|=(z!=0?1:2); if(z!=0){pc=0x537aa; continue};
   z=I[(0x7e558)>>2]=(I[(0x7e558)>>2]+(1))|0;
@@ -17106,14 +17119,14 @@ case 0x5382e:
   z=I[(edx + 0x76ca4)>>2]-(0|0);
   if(io.cover)io.cover[342093]|=(z==0?1:2); if(z==0){pc=0x53860; continue};
   s[t-1]=F[(edx + 0x769bc)>>2]; t--;
-  z=s[t]-F[(edx + 0x76a10)>>2]; t++;
-  if(io.cover)io.cover[342110]|=(z<0?1:2); if(z<0){pc=0x5387a; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x76a10)>>2]); t++;
+  if(io.cover)io.cover[342110]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x5387a; continue};
 case 0x53860:
   z=I[(edx + 0x76cf4)>>2]-(0|0);
   if(io.cover)io.cover[342119]|=(z==0?1:2); if(z==0){pc=0x53880; continue};
   s[t-1]=F[(edx + 0x769bc)>>2]; t--;
-  z=s[t]-F[(edx + 0x76a60)>>2]; t++;
-  if(io.cover)io.cover[342136]|=(z<=0?1:2); if(z<=0){pc=0x53880; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x76a60)>>2]); t++;
+  if(io.cover)io.cover[342136]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x53880; continue};
 case 0x5387a:
   I[(esi)>>2]=1|0;
 case 0x53880:
@@ -17180,8 +17193,8 @@ case 0x53915:
   s[t]=Math.abs(s[t]);
   s[t-1]=F[(edx - 4)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[342314]|=(z<=0?1:2); if(z<=0){pc=0x5392f; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[342314]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x5392f; continue};
   z=edi=(edi+(1))|0;
   pc=0x53936; continue;
 case 0x5392f:
@@ -17226,8 +17239,8 @@ case 0x53990:
   z=edx=(edx+(I[(esp + 4)>>2]))|0;
 case 0x539a8:
   s[t-1]=0; t--;
-  z=s[t]-F[(edx - 4)>>2]; t++;
-  if(io.cover)io.cover[342448]|=(z==0?1:2); if(z==0){pc=0x539bb; continue};
+  z=io.fpCompare(s[t],F[(edx - 4)>>2]); t++;
+  if(io.cover)io.cover[342448]|=(io.fpBranch(z,"je")?1:2); if(io.fpBranch(z,"je")){pc=0x539bb; continue};
   I[(edx - 4)>>2]=0|0;
   pc=0x539c3; continue;
 case 0x539bb:
@@ -17277,8 +17290,8 @@ case 0x53a20:
 case 0x53a35:
   s[t-1]=0; t--;
   ecx=Math.imul(edx,0x14);
-  z=s[t]-F[(ebx + 0x872b0)>>2]; t++;
-  if(io.cover)io.cover[342595]|=(z!=0?1:2); if(z!=0){pc=0x53a54; continue};
+  z=io.fpCompare(s[t],F[(ebx + 0x872b0)>>2]); t++;
+  if(io.cover)io.cover[342595]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x53a54; continue};
   z=edi=(edi+(1))|0;
   eax=(edi + ecx)|0;
   I[(eax*4 + 0x872ac)>>2]=0x3f800000|0;
@@ -17757,10 +17770,10 @@ exit9: {
   s[t]=s[t]*view.getFloat32(0x5edab,true);
   F[(esp + 0x7c)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x4c)>>2]; t--;
-  z=s[t]-F[(esp + 0x7c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(esp + 0x7c)>>2]); t++;
 exit10: {
 exit11: {
-  if(io.cover)io.cover[287432]|=(z<=0?1:2); if(z<=0){break exit11};
+  if(io.cover)io.cover[287432]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit11};
   eax=I[(esp + 0x4c)>>2]|0;
   break exit10;
 }
@@ -17934,9 +17947,9 @@ repeat22: for(;;){
   s[t+1]=s[t+1]+s[t]; t++;
   F[(edx + 0x7901c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(edx + 0x7771c)>>2]; t++;
+  z=io.fpCompare(s[t],F[(edx + 0x7771c)>>2]); t++;
 exit23: {
-  if(io.cover)io.cover[288080]|=(z>0?1:2); if(z>0){break exit23};
+  if(io.cover)io.cover[288080]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){break exit23};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx + 0x7901c)>>2];
   F[(edx + 0x7901c)>>2]=s[t]; t++;
@@ -18114,9 +18127,9 @@ exit34: {
   esp-=4; PLOMAX();
 }
   s[t-1]=0; t--;
-  z=s[t]-F[(0x6dbfc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x6dbfc)>>2]); t++;
 exit35: {
-  if(io.cover)io.cover[288750]|=(z>=0?1:2); if(z>=0){break exit35};
+  if(io.cover)io.cover[288750]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit35};
   s[t-1]=F[(0x6dbfc)>>2]; t--;
   s[t-1]=Math.LOG10E*Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -18128,18 +18141,18 @@ exit35: {
   s[t-1]=Math.LOG10E*Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t+1]*=Math.log2(s[t]); t++;
-  z=s[t]-s[t+1]; t+=2;
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
 exit36: {
 exit37: {
-  if(io.cover)io.cover[288804]|=(z!=0?1:2); if(z!=0){break exit37};
+  if(io.cover)io.cover[288804]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){break exit37};
   s[t-1]=F[(0x6dbfc)>>2]; t--;
   s[t]=s[t]*view.getFloat32(0x5edaf,true);
   localF[1]=s[t]; t++;
   s[t-1]=F[(esp + 0x3c)>>2]; t--;
-  z=s[t]-localF[1]; t++;
+  z=io.fpCompare(s[t],localF[1]); t++;
 exit38: {
 exit39: {
-  if(io.cover)io.cover[288839]|=(z<=0?1:2); if(z<=0){break exit39};
+  if(io.cover)io.cover[288839]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit39};
   eax=I[(esp + 0x3c)>>2]|0;
   break exit38;
 }
@@ -18150,10 +18163,10 @@ exit39: {
   break exit36;
 }
   s[t-1]=F[(esp + 0x3c)>>2]; t--;
-  z=s[t]-F[(0x6dbfc)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x6dbfc)>>2]); t++;
 exit40: {
 exit41: {
-  if(io.cover)io.cover[288883]|=(z<=0?1:2); if(z<=0){break exit41};
+  if(io.cover)io.cover[288883]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit41};
   eax=I[(esp + 0x3c)>>2]|0;
   break exit40;
 }
@@ -18168,10 +18181,10 @@ exit41: {
 exit42: {
   if(io.cover)io.cover[288921]|=(z!=0?1:2); if(z!=0){break exit42};
   s[t-1]=F[(esp + 0x3c)>>2]; t--;
-  z=s[t]-F[(0x69b10)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x69b10)>>2]); t++;
 exit43: {
 exit44: {
-  if(io.cover)io.cover[288936]|=(z<=0?1:2); if(z<=0){break exit44};
+  if(io.cover)io.cover[288936]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit44};
   eax=I[(esp + 0x3c)>>2]|0;
   break exit43;
 }
@@ -18659,12 +18672,12 @@ exit79: {
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(esp + 0x44)>>2]=s[t];
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
 exit80: {
-  if(io.cover)io.cover[290962]|=(z<=0?1:2); if(z<=0){break exit80};
+  if(io.cover)io.cover[290962]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit80};
   s[t-1]=F[(esp + 0x44)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[290981]|=(z>=0?1:2); if(z>=0){break exit80};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[290981]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit80};
   eax=I[(esp + 0x24)>>2]|0;
   z=I[(eax*4 + 0x6d5e0)>>2]-(0|0);
 exit81: {
@@ -18683,14 +18696,14 @@ exit81: {
   s[t]=s[t]-F[(0x6a7b8)>>2];
   s[t]=s[t]/F[(0x6a160)>>2];
   F[(esp + 0x64)>>2]=s[t];
-  z=s[t]-view.getFloat32(0x5eda7,true); t++;
+  z=io.fpCompare(s[t],view.getFloat32(0x5eda7,true)); t++;
 exit82: {
 exit83: {
 exit84: {
-  if(io.cover)io.cover[291074]|=(z<=0?1:2); if(z<=0){break exit84};
+  if(io.cover)io.cover[291074]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit84};
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x64)>>2]; t++;
-  if(io.cover)io.cover[291085]|=(z<=0?1:2); if(z<=0){break exit84};
+  z=io.fpCompare(s[t],F[(esp + 0x64)>>2]); t++;
+  if(io.cover)io.cover[291085]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit84};
   s[t-1]=F[(0x6a15c)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x64)>>2];
   s[t]=s[t]+view.getFloat32(0x5edd3,true);
@@ -18702,8 +18715,8 @@ exit84: {
   break exit83;
 }
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x64)>>2]; t++;
-  if(io.cover)io.cover[291150]|=(z>=0?1:2); if(z>=0){break exit82};
+  z=io.fpCompare(s[t],F[(esp + 0x64)>>2]); t++;
+  if(io.cover)io.cover[291150]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit82};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
   s[t]=s[t]*view.getFloat32(0x5eda7,true);
   s[t]=s[t]+F[(0x6a15c)>>2];
@@ -18778,11 +18791,11 @@ exit84: {
 exit85: {
   if(io.cover)io.cover[291538]|=(z!=0?1:2); if(z!=0){break exit85};
   s[t-1]=F[(0x74978)>>2]; t--;
-  z=s[t]-F[(0x68a7c)>>2]; t++;
-  if(io.cover)io.cover[291559]|=(z<=0?1:2); if(z<=0){break exit85};
+  z=io.fpCompare(s[t],F[(0x68a7c)>>2]); t++;
+  if(io.cover)io.cover[291559]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit85};
   s[t-1]=F[(0x6dbf4)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5edd7,true); t++;
-  if(io.cover)io.cover[291580]|=(z<0?1:2); if(z<0){break exit85};
+  z=io.fpCompare(s[t],view.getFloat32(0x5edd7,true)); t++;
+  if(io.cover)io.cover[291580]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit85};
   s[t-1]=F[(0x6dbf4)>>2]; t--;
   s[t]=s[t]+view.getFloat32(0x5eddb,true);
   F[(esp + 0x94)>>2]=s[t]; t++;
@@ -19333,16 +19346,16 @@ case 0x47c7d:
   eax=I[(esp + 0x3c)>>2]|0;
   s[t-1]=F[(eax)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5ee14)>>2]; t++;
-  if(io.cover)io.cover[294069]|=(z>=0?1:2); if(z>=0){pc=0x47cbf; continue};
+  z=io.fpCompare(s[t],F[(0x5ee14)>>2]); t++;
+  if(io.cover)io.cover[294069]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x47cbf; continue};
   I[(esp + 0x40)>>2]=0|0;
 case 0x47cbf:
   eax=I[(esp + 0x3c)>>2]|0;
   s[t-1]=F[(eax)>>2]; t--;
   s[t]=s[t]+F[(0x5ee18)>>2];
   s[t]=Math.abs(s[t]);
-  z=s[t]-F[(0x5ee14)>>2]; t++;
-  if(io.cover)io.cover[294102]|=(z>=0?1:2); if(z>=0){pc=0x47ce0; continue};
+  z=io.fpCompare(s[t],F[(0x5ee14)>>2]); t++;
+  if(io.cover)io.cover[294102]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x47ce0; continue};
   I[(esp + 0x40)>>2]=1|0;
 case 0x47ce0:
   eax=I[(esp + 0x78)>>2]|0;
@@ -19405,8 +19418,8 @@ case 0x47dab:
   s[t]=s[t]+F[(eax)>>2];
   F[(esp + 0x34)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x14)>>2]; t--;
-  z=s[t]-F[(esp + 0x34)>>2]; t++;
-  if(io.cover)io.cover[294342]|=(z>=0?1:2); if(z>=0){pc=0x47ded; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x34)>>2]); t++;
+  if(io.cover)io.cover[294342]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x47ded; continue};
   eax=I[(esp + 0x34)>>2]|0;
   I[(esp + 0x64)>>2]=2|0;
   edx=0x6a7b0|0;
@@ -19459,8 +19472,8 @@ case 0x47e47:
   s[t-1]=1; t--;
   eax=I[(0x6a7b0)>>2]|0;
   I[(esp + 4)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x58)>>2]; t++;
-  if(io.cover)io.cover[294560]|=(z<=0?1:2); if(z<=0){pc=0x47eab; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x58)>>2]); t++;
+  if(io.cover)io.cover[294560]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x47eab; continue};
   I[(esp)>>2]=0x3e4ccccd|0;
   pc=0x47eb2; continue;
 case 0x47eab:
@@ -19524,8 +19537,8 @@ case 0x47ef0:
   eax=I[(esp + 0x50)>>2]|0;
   s[t-1]=F[(eax)>>2]; t--;
   s[t]=s[t]*F[(0x5ee28)>>2];
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[294802]|=(z<=0?1:2); if(z<=0){pc=0x47fab; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[294802]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x47fab; continue};
   s[t-1]=F[(esp + 4)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x58)>>2];
   z=ebp=(ebp+(1))|0;
@@ -19579,8 +19592,8 @@ case 0x48010:
   if(io.cover)io.cover[294958]|=(z!=0?1:2); if(z!=0){pc=0x48260; continue};
 case 0x48034:
   s[t-1]=F[(edi)>>2]; t--;
-  z=s[t]-F[(0x5ee38)>>2]; t++;
-  if(io.cover)io.cover[294975]|=(z>0?1:2); if(z>0){pc=0x48260; continue};
+  z=io.fpCompare(s[t],F[(0x5ee38)>>2]); t++;
+  if(io.cover)io.cover[294975]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x48260; continue};
   eax=I[(esp + 0x34)>>2]|0;
   s[t-1]=F[(eax)>>2]; t--;
   s[t]=s[t]+F[(0x5ee3c)>>2];
@@ -19752,15 +19765,15 @@ case 0x4829e:
 case 0x482cd:
   s[t-1]=F[(esi - 4)>>2]; t--;
   edx=(edi*4)|0;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[295648]|=(z>0?1:2); if(z>0){pc=0x48353; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[295648]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x48353; continue};
   s[t-1]=F[(esi - 4)>>2]; t--;
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[295662]|=(z<0?1:2); if(z<0){pc=0x48353; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[295662]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x48353; continue};
   z=edx=(edx+(I[(esp + 8)>>2]))|0;
   s[t-1]=F[(edx - 4)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[295678]|=(z<0?1:2); if(z<0){pc=0x48353; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[295678]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x48353; continue};
   s[t-1]=F[(esi - 4)>>2]; t--;
   s[t]=s[t]-F[(0x6a7b8)>>2];
   s[t]=s[t]/F[(0x6a160)>>2];
@@ -20033,18 +20046,18 @@ case 0x48761:
   s[t]=s[t]*F[(esp + 0x5c)>>2];
   s[t]=s[t]+F[(esp + 0x18)>>2];
   F[(esp + 0x64)>>2]=s[t];
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[296826]|=(z<0?1:2); if(z<0){pc=0x487ba; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[296826]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x487ba; continue};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[296841]|=(z>0?1:2); if(z>0){pc=0x487ba; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[296841]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x487ba; continue};
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t]=s[t]*F[(ebx - 4)>>2];
   s[t]=Math.abs(s[t]);
   F[(esp + 0x38)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(esp + 0x38)>>2]; t++;
-  if(io.cover)io.cover[296867]|=(z<=0?1:2); if(z<=0){pc=0x487a9; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x38)>>2]); t++;
+  if(io.cover)io.cover[296867]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x487a9; continue};
   eax=I[(edx)>>2]|0;
   pc=0x487ad; continue;
 case 0x487a9:
@@ -20055,18 +20068,18 @@ case 0x487ad:
   pc=0x4890b; continue;
 case 0x487ba:
   s[t-1]=F[(esp + 0x64)>>2]; t--;
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[296903]|=(z>=0?1:2); if(z>=0){pc=0x48868; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[296903]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48868; continue};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x5c)>>2];
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[296926]|=(z<0?1:2); if(z<0){pc=0x48868; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[296926]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x48868; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx - 4)>>2]; t++;
-  if(io.cover)io.cover[296940]|=(z>=0?1:2); if(z>=0){pc=0x4890d; continue};
+  z=io.fpCompare(s[t],F[(ebx - 4)>>2]); t++;
+  if(io.cover)io.cover[296940]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4890d; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[296953]|=(z>=0?1:2); if(z>=0){pc=0x4890d; continue};
+  z=io.fpCompare(s[t],F[(ebx)>>2]); t++;
+  if(io.cover)io.cover[296953]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4890d; continue};
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(ebx - 4)>>2];
@@ -20097,8 +20110,8 @@ case 0x487ba:
   s[t+1]=s[t]; t++;
   F[(esp + 0x28)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[297041]|=(z<=0?1:2); if(z<=0){pc=0x48857; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[297041]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48857; continue};
   eax=I[(edx)>>2]|0;
   pc=0x4885b; continue;
 case 0x48857:
@@ -20109,18 +20122,18 @@ case 0x4885b:
   pc=0x4890b; continue;
 case 0x48868:
   s[t-1]=F[(esp + 0x64)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[297077]|=(z<=0?1:2); if(z<=0){pc=0x4890d; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[297077]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4890d; continue};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x5c)>>2];
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[297100]|=(z>0?1:2); if(z>0){pc=0x4890d; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[297100]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x4890d; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx - 4)>>2]; t++;
-  if(io.cover)io.cover[297114]|=(z>=0?1:2); if(z>=0){pc=0x4890d; continue};
+  z=io.fpCompare(s[t],F[(ebx - 4)>>2]); t++;
+  if(io.cover)io.cover[297114]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4890d; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx - 8)>>2]; t++;
-  if(io.cover)io.cover[297124]|=(z>=0?1:2); if(z>=0){pc=0x4890d; continue};
+  z=io.fpCompare(s[t],F[(ebx - 8)>>2]); t++;
+  if(io.cover)io.cover[297124]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4890d; continue};
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(ebx - 4)>>2];
@@ -20151,8 +20164,8 @@ case 0x48868:
   s[t+1]=s[t]; t++;
   F[(esp + 0x48)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(esp + 0x48)>>2]; t++;
-  if(io.cover)io.cover[297209]|=(z<=0?1:2); if(z<=0){pc=0x488ff; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x48)>>2]); t++;
+  if(io.cover)io.cover[297209]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x488ff; continue};
   eax=I[(edx)>>2]|0;
   pc=0x48903; continue;
 case 0x488ff:
@@ -20187,17 +20200,17 @@ case 0x4894d:
   s[t]=s[t]*F[(esp + 0x58)>>2];
   s[t]=s[t]+F[(esp + 0x1c)>>2];
   F[(esp + 0x60)>>2]=s[t];
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[297318]|=(z<0?1:2); if(z<0){pc=0x489a0; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[297318]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x489a0; continue};
   s[t-1]=F[(esp + 0x60)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[297333]|=(z>0?1:2); if(z>0){pc=0x489a0; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[297333]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x489a0; continue};
   s[t-1]=F[(ebx - 4)>>2]; t--;
   s[t]=Math.abs(s[t]);
   F[(esp + 0x44)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(esp + 0x44)>>2]; t++;
-  if(io.cover)io.cover[297353]|=(z<=0?1:2); if(z<=0){pc=0x4898f; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x44)>>2]); t++;
+  if(io.cover)io.cover[297353]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4898f; continue};
   eax=I[(edx)>>2]|0;
   pc=0x48993; continue;
 case 0x4898f:
@@ -20208,18 +20221,18 @@ case 0x48993:
   pc=0x48add; continue;
 case 0x489a0:
   s[t-1]=F[(esp + 0x60)>>2]; t--;
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[297389]|=(z>=0?1:2); if(z>=0){pc=0x48a44; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[297389]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48a44; continue};
   s[t-1]=F[(esp + 0x60)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x58)>>2];
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[297412]|=(z<0?1:2); if(z<0){pc=0x48a44; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[297412]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x48a44; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx - 4)>>2]; t++;
-  if(io.cover)io.cover[297426]|=(z>=0?1:2); if(z>=0){pc=0x48adf; continue};
+  z=io.fpCompare(s[t],F[(ebx - 4)>>2]); t++;
+  if(io.cover)io.cover[297426]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48adf; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx)>>2]; t++;
-  if(io.cover)io.cover[297439]|=(z>=0?1:2); if(z>=0){pc=0x48adf; continue};
+  z=io.fpCompare(s[t],F[(ebx)>>2]); t++;
+  if(io.cover)io.cover[297439]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48adf; continue};
   s[t-1]=F[(ebx - 4)>>2]; t--;
   s[t]=Math.abs(s[t]);
   s[t-1]=Math.LN2; t--;
@@ -20247,8 +20260,8 @@ case 0x489a0:
   s[t+1]=s[t]; t++;
   F[(esp + 0x2c)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(esp + 0x2c)>>2]; t++;
-  if(io.cover)io.cover[297517]|=(z<=0?1:2); if(z<=0){pc=0x48a33; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x2c)>>2]); t++;
+  if(io.cover)io.cover[297517]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48a33; continue};
   eax=I[(edx)>>2]|0;
   pc=0x48a37; continue;
 case 0x48a33:
@@ -20259,18 +20272,18 @@ case 0x48a37:
   pc=0x48add; continue;
 case 0x48a44:
   s[t-1]=F[(esp + 0x60)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[297553]|=(z<=0?1:2); if(z<=0){pc=0x48adf; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[297553]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48adf; continue};
   s[t-1]=F[(esp + 0x60)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x58)>>2];
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[297576]|=(z>0?1:2); if(z>0){pc=0x48adf; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[297576]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x48adf; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx - 4)>>2]; t++;
-  if(io.cover)io.cover[297590]|=(z>=0?1:2); if(z>=0){pc=0x48adf; continue};
+  z=io.fpCompare(s[t],F[(ebx - 4)>>2]); t++;
+  if(io.cover)io.cover[297590]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48adf; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(ebx - 8)>>2]; t++;
-  if(io.cover)io.cover[297600]|=(z>=0?1:2); if(z>=0){pc=0x48adf; continue};
+  z=io.fpCompare(s[t],F[(ebx - 8)>>2]); t++;
+  if(io.cover)io.cover[297600]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48adf; continue};
   s[t-1]=F[(ebx - 4)>>2]; t--;
   s[t]=Math.abs(s[t]);
   s[t-1]=Math.LN2; t--;
@@ -20298,8 +20311,8 @@ case 0x48a44:
   s[t+1]=s[t]; t++;
   F[(esp + 0x4c)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(esp + 0x4c)>>2]; t++;
-  if(io.cover)io.cover[297675]|=(z<=0?1:2); if(z<=0){pc=0x48ad1; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x4c)>>2]); t++;
+  if(io.cover)io.cover[297675]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48ad1; continue};
   eax=I[(edx)>>2]|0;
   pc=0x48ad5; continue;
 case 0x48ad1:
@@ -20437,11 +20450,11 @@ case 0x48ca8:
   s[t]=s[t]-F[(0x6a7b8)>>2];
   s[t]=s[t]/F[(0x6a160)>>2];
   F[(esp + 0x58)>>2]=s[t];
-  z=s[t]-F[(0x5ef3c)>>2]; t++;
-  if(io.cover)io.cover[298202]|=(z<=0?1:2); if(z<=0){pc=0x48d2d; continue};
+  z=io.fpCompare(s[t],F[(0x5ef3c)>>2]); t++;
+  if(io.cover)io.cover[298202]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48d2d; continue};
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x58)>>2]; t++;
-  if(io.cover)io.cover[298213]|=(z<=0?1:2); if(z<=0){pc=0x48d2d; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x58)>>2]); t++;
+  if(io.cover)io.cover[298213]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48d2d; continue};
   s[t-1]=F[(0x6a15c)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x58)>>2];
   s[t]=s[t]+F[(0x5ef48)>>2];
@@ -20459,8 +20472,8 @@ case 0x48ca8:
   pc=0x48d82; continue;
 case 0x48d2d:
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x58)>>2]; t++;
-  if(io.cover)io.cover[298294]|=(z>=0?1:2); if(z>=0){pc=0x48d91; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x58)>>2]); t++;
+  if(io.cover)io.cover[298294]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48d91; continue};
   s[t-1]=F[(esp + 0x58)>>2]; t--;
   s[t]=s[t]*F[(0x5ef3c)>>2];
   s[t]=s[t]+F[(0x6a15c)>>2];
@@ -20489,11 +20502,11 @@ case 0x48d91:
   s[t-1]=F[(eax*4 + 0x6a7f4)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x38)>>2];
   F[(esp + 0x3c)>>2]=s[t];
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[298425]|=(z<=0?1:2); if(z<=0){pc=0x48e90; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[298425]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x48e90; continue};
   s[t-1]=F[(esp + 0x3c)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[298444]|=(z>=0?1:2); if(z>=0){pc=0x48e90; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[298444]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x48e90; continue};
   I[(esp + 0x28)>>2]=2|0;
   edx=(esp + 0x28)|0;
   eax=edi|0;
@@ -21596,8 +21609,8 @@ case 0x49d06:
   eax=I[(edi)>>2]|0;
   s[t]=s[t]*F[(eax*4 + 0x6375c)>>2];
   F[(esp + 0x1c)>>2]=s[t];
-  z=s[t]-F[(esp + 0x20)>>2]; t++;
-  if(io.cover)io.cover[302430]|=(z>=0?1:2); if(z>=0){pc=0x49d66; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x20)>>2]); t++;
+  if(io.cover)io.cover[302430]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x49d66; continue};
   eax=I[(esp + 0x1c)>>2]|0;
   pc=0x49d6a; continue;
 case 0x49d66:
@@ -21693,8 +21706,8 @@ case 0x49e79:
   edx=I[(edi)>>2]|0;
   edx=(edx*4)|0;
   s[t]=s[t]*F[(edx + 0x6375c)>>2];
-  z=s[t]-F[(esp + 0x18)>>2]; t++;
-  if(io.cover)io.cover[302768]|=(z!=0?1:2); if(z!=0){pc=0x49ed7; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x18)>>2]); t++;
+  if(io.cover)io.cover[302768]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x49ed7; continue};
   z=ebx=(ebx+(1))|0;
   I[(0x7e3e4)>>2]=ebx|0;
   z=ebx-(I[(0x7e3e0)>>2]|0);
@@ -21884,8 +21897,8 @@ case 0x4a1c0:
   pc=0x4a39c; continue;
 case 0x4a24d:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5efc2,true); t++;
-  if(io.cover)io.cover[303704]|=(z>=0?1:2); if(z>=0){pc=0x4a293; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5efc2,true)); t++;
+  if(io.cover)io.cover[303704]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a293; continue};
   eax=0x6378c|0;
   edx=1|0;
   io.call("SetIntl");
@@ -21900,8 +21913,8 @@ case 0x4a24d:
   pc=0x4a39c; continue;
 case 0x4a293:
   s[t-1]=1; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[303770]|=(z<=0?1:2); if(z<=0){pc=0x4a2c6; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[303770]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4a2c6; continue};
   eax=0x6378c|0;
   edx=1|0;
   io.call("SetIntl");
@@ -21913,8 +21926,8 @@ case 0x4a293:
   pc=0x4a397; continue;
 case 0x4a2c6:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5efc6,true); t++;
-  if(io.cover)io.cover[303825]|=(z>=0?1:2); if(z>=0){pc=0x4a2fd; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5efc6,true)); t++;
+  if(io.cover)io.cover[303825]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a2fd; continue};
   eax=0x6378c|0;
   edx=1|0;
   io.call("SetIntl");
@@ -21926,8 +21939,8 @@ case 0x4a2c6:
   pc=0x4a397; continue;
 case 0x4a2fd:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5efca,true); t++;
-  if(io.cover)io.cover[303880]|=(z>=0?1:2); if(z>=0){pc=0x4a331; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5efca,true)); t++;
+  if(io.cover)io.cover[303880]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a331; continue};
   eax=0x6378c|0;
   edx=1|0;
   io.call("SetIntl");
@@ -21939,8 +21952,8 @@ case 0x4a2fd:
   pc=0x4a397; continue;
 case 0x4a331:
   s[t-1]=F[(esi)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5efce,true); t++;
-  if(io.cover)io.cover[303932]|=(z>=0?1:2); if(z>=0){pc=0x4a365; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5efce,true)); t++;
+  if(io.cover)io.cover[303932]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a365; continue};
   eax=0x6378c|0;
   edx=1|0;
   io.call("SetIntl");
@@ -22114,19 +22127,19 @@ case 0x4a586:
   s[t-1]=F[(edi)>>2]; t--;
   s[t]=s[t]+F[(esp + 0x30)>>2];
   F[(esp + 0x64)>>2]=s[t];
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[304567]|=(z>0?1:2); if(z>0){pc=0x4aa62; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[304567]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x4aa62; continue};
   s[t-1]=F[(ebp)>>2]; t--;
   edx=I[(esp + 0x74)>>2]|0;
   edx=(edx*4)|0;
   z=edx=(edx+(I[(esp + 0x24)>>2]))|0;
   s[t]=s[t]*F[(edx - 4)>>2];
   F[(esp + 0x54)>>2]=s[t];
-  z=s[t]-F[(esp + 0x38)>>2]; t++;
-  if(io.cover)io.cover[304605]|=(z<=0?1:2); if(z<=0){pc=0x4a8fb; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x38)>>2]); t++;
+  if(io.cover)io.cover[304605]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4a8fb; continue};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
-  z=s[t]-F[(0x6a7b8)>>2]; t++;
-  if(io.cover)io.cover[304624]|=(z<0?1:2); if(z<0){pc=0x4a8fb; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b8)>>2]); t++;
+  if(io.cover)io.cover[304624]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x4a8fb; continue};
   s[t-1]=F[(esp + 0x64)>>2]; t--;
   s[t]=s[t]-F[(0x6a7b8)>>2];
   s[t-1]=1; t--;
@@ -22154,8 +22167,8 @@ case 0x4a586:
   s[t]=s[t]*F[(edx - 8)>>2];
   F[(esp + 0x58)>>2]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x58)>>2]; t++;
-  if(io.cover)io.cover[304746]|=(z>=0?1:2); if(z>=0){pc=0x4a747; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x58)>>2]); t++;
+  if(io.cover)io.cover[304746]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a747; continue};
   eax=I[(esp + 0x74)>>2]|0;
   z=eax=(eax-(1))|0;
   I[(esp + 0x14)>>2]=eax|0;
@@ -22175,8 +22188,8 @@ case 0x4a586:
   s[t]=s[t]+F[(0x6a7b0)>>2];
   F[(esp + 0x68)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x6c)>>2]; t--;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[304830]|=(z!=0?1:2); if(z!=0){pc=0x4a6c9; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[304830]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4a6c9; continue};
   eax=I[(esp + 0x6c)>>2]|0;
   pc=0x4a74b; continue;
 case 0x4a6c9:
@@ -22198,11 +22211,11 @@ case 0x4a6c9:
   F[(esp)>>2]=s[t];
   eax=I[(0x6a15c)>>2]|0;
   I[(esp + 4)>>2]=eax|0;
-  z=s[t]-F[(0x6a7b0)>>2]; t++;
-  if(io.cover)io.cover[304912]|=(z>=0?1:2); if(z>=0){pc=0x4a757; continue};
+  z=io.fpCompare(s[t],F[(0x6a7b0)>>2]); t++;
+  if(io.cover)io.cover[304912]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a757; continue};
   s[t-1]=F[(esp + 8)>>2]; t--;
-  z=s[t]-F[(esp + 0x68)>>2]; t++;
-  if(io.cover)io.cover[304925]|=(z<=0?1:2); if(z<=0){pc=0x4a8fb; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x68)>>2]); t++;
+  if(io.cover)io.cover[304925]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4a8fb; continue};
   s[t-1]=F[(0x6a7b0)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x68)>>2];
   s[t]=s[t]/F[(esp + 0x40)>>2];
@@ -22263,11 +22276,11 @@ case 0x4a7f6:
   eax=I[(esp + 0x5c)>>2]|0;
   s[t]=s[t]*F[(eax - 4)>>2];
   F[(esp + 0x60)>>2]=s[t];
-  z=s[t]-F[(esp + 0x38)>>2]; t++;
-  if(io.cover)io.cover[305191]|=(z>0?1:2); if(z>0){pc=0x4a90b; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x38)>>2]); t++;
+  if(io.cover)io.cover[305191]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x4a90b; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x60)>>2]; t++;
-  if(io.cover)io.cover[305206]|=(z>=0?1:2); if(z>=0){pc=0x4a8bb; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x60)>>2]); t++;
+  if(io.cover)io.cover[305206]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4a8bb; continue};
   s[t-1]=I[(esp + 0x74)>>2]; t--;
   s[t]=s[t]*F[(esi)>>2];
   s[t]=s[t]+F[(edi)>>2];
@@ -22287,8 +22300,8 @@ case 0x4a7f6:
   s[t]=s[t]/F[(0x6a7b4)>>2];
   s[t]=s[t]+F[(0x6a7b0)>>2];
   F[(esp + 8)>>2]=s[t];
-  z=s[t]-F[(esp + 0x20)>>2]; t++;
-  if(io.cover)io.cover[305297]|=(z<=0?1:2); if(z<=0){pc=0x4a8bb; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x20)>>2]); t++;
+  if(io.cover)io.cover[305297]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4a8bb; continue};
   s[t-1]=F[(esp + 0x20)>>2]; t--;
   s[t-1]=F[(0x6a7b0)>>2]; t--;
   s[t]=s[t]-s[t+1];
@@ -22332,8 +22345,8 @@ case 0x4a90b:
   s[t]=s[t]-F[(0x6a7b8)>>2];
   F[(esp + 0x3c)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x50)>>2]; t--;
-  z=s[t]-F[(0x6a7bc)>>2]; t++;
-  if(io.cover)io.cover[305470]|=(z<=0?1:2); if(z<=0){pc=0x4a9f7; continue};
+  z=io.fpCompare(s[t],F[(0x6a7bc)>>2]); t++;
+  if(io.cover)io.cover[305470]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x4a9f7; continue};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x6a160)>>2];
   s[t-1]=F[(esp + 0x3c)>>2]; t--;
@@ -22474,8 +22487,8 @@ case 0x4aaf0:
   s[t-1]=0; t--;
   edi=I[(esp + 0x68)>>2]|0;
   ebp=I[(esp + 0x6c)>>2]|0;
-  z=s[t]-F[(esp + 0xc)>>2]; t++;
-  if(io.cover)io.cover[305947]|=(z>0?1:2); if(z>0){pc=0x4ab33; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xc)>>2]); t++;
+  if(io.cover)io.cover[305947]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x4ab33; continue};
   s[t-1]=F[(esp + 0xc)>>2]; t--;
   s[t]=Math.trunc(s[t]);
   s[t-1]=F[(0x5f018)>>2]; t--;
@@ -22542,8 +22555,8 @@ case 0x4abe8:
   s[t]=Math.trunc(s[t]);
   I[(esp + 0x4c)>>2]=io.integerStore(s[t]);
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[306184]|=(z!=0?1:2); if(z!=0){pc=0x4ac0e; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[306184]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4ac0e; continue};
   z=I[(esp + 0x4c)>>2]=(I[(esp + 0x4c)>>2]-(1))|0;
 case 0x4ac0e:
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
@@ -22569,8 +22582,8 @@ case 0x4ac0e:
   s[t+1]=s[t+1]-s[t]; t++;
   F[(esp + 0x38)>>2]=s[t];
   I[(esp + 0x20)>>2]=1|0;
-  z=s[t]-F[(esp + 0x44)>>2]; t++;
-  if(io.cover)io.cover[306291]|=(z>=0?1:2); if(z>=0){pc=0x4aca3; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x44)>>2]); t++;
+  if(io.cover)io.cover[306291]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4aca3; continue};
   s[t-1]=F[(esi)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
   s[t-1]=1; t--;
@@ -22604,8 +22617,8 @@ case 0x4accc:
   s[t]=Math.trunc(s[t]);
   I[(esp + 0x50)>>2]=io.integerStore(s[t]);
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[306412]|=(z!=0?1:2); if(z!=0){pc=0x4acf2; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[306412]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x4acf2; continue};
   z=I[(esp + 0x50)>>2]=(I[(esp + 0x50)>>2]-(1))|0;
 case 0x4acf2:
   s[t-1]=F[(esp + 0x10)>>2]; t--;
@@ -22630,8 +22643,8 @@ case 0x4acf2:
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
   s[t+1]=s[t+1]-s[t]; t++;
   F[(esp + 0x3c)>>2]=s[t];
-  z=s[t]-F[(esp + 0x44)>>2]; t++;
-  if(io.cover)io.cover[306509]|=(z>=0?1:2); if(z>=0){pc=0x4ad7d; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x44)>>2]); t++;
+  if(io.cover)io.cover[306509]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x4ad7d; continue};
   s[t-1]=F[(esi)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
   s[t-1]=1; t--;
@@ -25453,8 +25466,8 @@ case 0x2b7ce:
   z=esi=(esi^(esi))|0;
 case 0x2b7d0:
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a70)>>2]; t++;
-  if(io.cover)io.cover[178139]|=(z<=0?1:2); if(z<=0){pc=0x2b80e; continue};
+  z=io.fpCompare(s[t],F[(0x69a70)>>2]); t++;
+  if(io.cover)io.cover[178139]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x2b80e; continue};
   I[(esp + 0xc)>>2]=0x50|0;
   edx=0x76dc0|0;
   eax=(ebx*4)|0;
@@ -25469,8 +25482,8 @@ case 0x2b7d0:
   pc=0x2b84b; continue;
 case 0x2b80e:
   s[t-1]=F[(0x69a70)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5b2c3,true); t++;
-  if(io.cover)io.cover[178205]|=(z<0?1:2); if(z<0){pc=0x2b850; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5b2c3,true)); t++;
+  if(io.cover)io.cover[178205]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x2b850; continue};
   I[(esp + 4)>>2]=0x50|0;
   edx=0x76dc0|0;
   eax=(ebx*4)|0;
@@ -25488,8 +25501,8 @@ case 0x2b850:
   z=I[(0x69830)>>2]-(0|0);
   if(io.cover)io.cover[178263]|=(z<=0?1:2); if(z<=0){pc=0x2b8e9; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(0x69a74)>>2]; t++;
-  if(io.cover)io.cover[178280]|=(z<0?1:2); if(z<0){pc=0x2b89b; continue};
+  z=io.fpCompare(s[t],F[(0x69a74)>>2]); t++;
+  if(io.cover)io.cover[178280]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x2b89b; continue};
   I[(esp + 0x54)>>2]=0x50|0;
   edx=0x76dc0|0;
   eax=(ebx*4)|0;
@@ -25506,8 +25519,8 @@ case 0x2b89b:
   z=I[(0x69830)>>2]-(0|0);
   if(io.cover)io.cover[178338]|=(z<=0?1:2); if(z<=0){pc=0x2b8e9; continue};
   s[t-1]=F[(0x69a74)>>2]; t--;
-  z=s[t]-view.getFloat32(0x5b2c3,true); t++;
-  if(io.cover)io.cover[178355]|=(z<0?1:2); if(z<0){pc=0x2b8e9; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5b2c3,true)); t++;
+  if(io.cover)io.cover[178355]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x2b8e9; continue};
   I[(esp + 0x4c)>>2]=0x50|0;
   edx=0x76dc0|0;
   eax=(ebx*4)|0;
@@ -25528,8 +25541,8 @@ case 0x2b8e9:
   if(io.cover)io.cover[178429]|=(z<=0?1:2); if(z<=0){pc=0x2b986; continue};
   s[t-1]=F[(0x69a74)>>2]; t--;
   s[t]=s[t]-F[(0x69a70)>>2];
-  z=s[t]-view.getFloat32(0x5b2c7,true); t++;
-  if(io.cover)io.cover[178456]|=(z>=0?1:2); if(z>=0){pc=0x2b986; continue};
+  z=io.fpCompare(s[t],view.getFloat32(0x5b2c7,true)); t++;
+  if(io.cover)io.cover[178456]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x2b986; continue};
   I[(esp + 0x3c)>>2]=0x50|0;
   eax=(ebx*4)|0;
   edx=0x76dc0|0;
@@ -25936,9 +25949,9 @@ function solveANPASS(I,F,io){
   s[t-1]=F[(eax)>>2]; t--;
   ecx=eax|0;
   I[(ebp - 0x12)>>2]=edx|0;
-  z=s[t]-view.getFloat32(0x5f076,true); t++;
+  z=io.fpCompare(s[t],view.getFloat32(0x5f076,true)); t++;
 exit0: {
-  if(io.cover)io.cover[306627]|=(z>0?1:2); if(z>0){break exit0};
+  if(io.cover)io.cover[306627]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){break exit0};
   s[t-1]=view.getFloat32(0x5f07a,true); t--;
   s[t-1]=I[(0x749a0)>>2]; t--;
   s[t]=s[t]+s[t+1];
@@ -26103,10 +26116,10 @@ repeat16: for(;;){
   s[t-1]=1; t--;
   eax=I[(ebx + 0x69b10)>>2]|0;
   localI[31]=eax|0;
-  z=s[t]-F[(ebx + 0x6a164)>>2]; t++;
+  z=io.fpCompare(s[t],F[(ebx + 0x6a164)>>2]); t++;
 exit17: {
 exit18: {
-  if(io.cover)io.cover[307161]|=(z<=0?1:2); if(z<=0){break exit18};
+  if(io.cover)io.cover[307161]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit18};
   localI[14]=0x3f800000|0;
   break exit17;
 }
@@ -26132,13 +26145,13 @@ repeat21: for(;;){
   s[t]=s[t]+localF[26];
   localF[30]=s[t]; t++;
   s[t-1]=localF[31]; t--;
-  z=s[t]-localF[30]; t++;
+  z=io.fpCompare(s[t],localF[30]); t++;
 exit22: {
-  if(io.cover)io.cover[307237]|=(z<0?1:2); if(z<0){break exit22};
+  if(io.cover)io.cover[307237]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit22};
   s[t-1]=localF[30]; t--;
   s[t]=s[t]+localF[27];
-  z=s[t]-localF[31]; t++;
-  if(io.cover)io.cover[307255]|=(z<=0?1:2); if(z<=0){break exit22};
+  z=io.fpCompare(s[t],localF[31]); t++;
+  if(io.cover)io.cover[307255]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit22};
   s[t-1]=F[(0x68a74)>>2]; t--;
   eax=I[(ebp - 0x16)>>2]|0;
   z=eax=(eax+(esi))|0;
@@ -26146,10 +26159,10 @@ exit22: {
   s[t]=Math.abs(s[t]);
   localF[16]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[16]; t++;
+  z=io.fpCompare(s[t],localF[16]); t++;
 exit23: {
 exit24: {
-  if(io.cover)io.cover[307292]|=(z<=0?1:2); if(z<=0){break exit24};
+  if(io.cover)io.cover[307292]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit24};
   localI[7]=0x3f800000|0;
   break exit23;
 }
@@ -26172,10 +26185,10 @@ exit26: {
   s[t]=Math.abs(s[t]);
   localF[12]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[12]; t++;
+  z=io.fpCompare(s[t],localF[12]); t++;
 exit27: {
 exit28: {
-  if(io.cover)io.cover[307360]|=(z<=0?1:2); if(z<=0){break exit28};
+  if(io.cover)io.cover[307360]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit28};
   localI[19]=0x3f800000|0;
   break exit27;
 }
@@ -26191,10 +26204,10 @@ exit28: {
   s[t]=Math.abs(s[t]);
   localF[15]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[15]; t++;
+  z=io.fpCompare(s[t],localF[15]); t++;
 exit29: {
 exit30: {
-  if(io.cover)io.cover[307410]|=(z<=0?1:2); if(z<=0){break exit30};
+  if(io.cover)io.cover[307410]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit30};
   localI[9]=0x3f800000|0;
   break exit29;
 }
@@ -26251,13 +26264,13 @@ repeat31: for(;;){
   s[t]=s[t]+localF[25];
   localF[29]=s[t]; t++;
   s[t-1]=localF[31]; t--;
-  z=s[t]-localF[29]; t++;
+  z=io.fpCompare(s[t],localF[29]); t++;
 exit32: {
-  if(io.cover)io.cover[307552]|=(z<0?1:2); if(z<0){break exit32};
+  if(io.cover)io.cover[307552]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){break exit32};
   s[t-1]=localF[29]; t--;
   s[t]=s[t]+localF[28];
-  z=s[t]-localF[31]; t++;
-  if(io.cover)io.cover[307570]|=(z<=0?1:2); if(z<=0){break exit32};
+  z=io.fpCompare(s[t],localF[31]); t++;
+  if(io.cover)io.cover[307570]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit32};
   eax=I[(ebp - 0x1a)>>2]|0;
   z=eax=(eax+(esi))|0;
   eax=(eax*4)|0;
@@ -26270,10 +26283,10 @@ exit35: {
   s[t]=Math.abs(s[t]);
   localF[5]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[5]; t++;
+  z=io.fpCompare(s[t],localF[5]); t++;
 exit36: {
 exit37: {
-  if(io.cover)io.cover[307620]|=(z<=0?1:2); if(z<=0){break exit37};
+  if(io.cover)io.cover[307620]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit37};
   localI[8]=0x3f800000|0;
   break exit36;
 }
@@ -26298,10 +26311,10 @@ exit38: {
   s[t]=Math.abs(s[t]);
   localF[18]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[18]; t++;
+  z=io.fpCompare(s[t],localF[18]); t++;
 exit39: {
 exit40: {
-  if(io.cover)io.cover[307693]|=(z<=0?1:2); if(z<=0){break exit40};
+  if(io.cover)io.cover[307693]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit40};
   localI[17]=0x3f800000|0;
   break exit39;
 }
@@ -26315,10 +26328,10 @@ exit40: {
   s[t]=Math.abs(s[t]);
   localF[6]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[6]; t++;
+  z=io.fpCompare(s[t],localF[6]); t++;
 exit41: {
 exit42: {
-  if(io.cover)io.cover[307737]|=(z<=0?1:2); if(z<=0){break exit42};
+  if(io.cover)io.cover[307737]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit42};
   localI[21]=0x3f800000|0;
   break exit41;
 }
@@ -26343,10 +26356,10 @@ exit43: {
   s[t]=Math.abs(s[t]);
   localF[13]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-localF[13]; t++;
+  z=io.fpCompare(s[t],localF[13]); t++;
 exit44: {
 exit45: {
-  if(io.cover)io.cover[307807]|=(z<=0?1:2); if(z<=0){break exit45};
+  if(io.cover)io.cover[307807]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit45};
   localI[10]=0x3f800000|0;
   break exit44;
 }
@@ -28856,8 +28869,8 @@ case 0x33a46:
   esi=(esi*4)|0;
 case 0x33a90:
   s[t-1]=F[(esp + 0xf8)>>2]; t--;
-  z=s[t]-F[(esp + 0xa4)>>2]; t++;
-  if(io.cover)io.cover[211617]|=(z>0?1:2); if(z>0){pc=0x33ab0; continue};
+  z=io.fpCompare(s[t],F[(esp + 0xa4)>>2]); t++;
+  if(io.cover)io.cover[211617]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x33ab0; continue};
   s[t-1]=F[(esi + 0x6f1dc)>>2]; t--;
   s[t]=Math.abs(s[t]);
   pc=0x33b51; continue;
@@ -28993,8 +29006,8 @@ case 0x33c93:
   s[t-1]=I[(esp + 0xd0)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x3c)>>2];
   F[(esp + 0xe0)>>2]=s[t];
-  z=s[t]-F[(esp + 0x38)>>2]; t++;
-  if(io.cover)io.cover[212140]|=(z<0?1:2); if(z<0){pc=0x33cc2; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x38)>>2]); t++;
+  if(io.cover)io.cover[212140]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x33cc2; continue};
   s[t-1]=F[(ecx*4 + 0x6f1e0)>>2]; t--;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x68a74)>>2];
@@ -29492,8 +29505,8 @@ case 0x34478:
   z=I[(0x69848)>>2]-(3|0);
   if(io.cover)io.cover[214172]|=(z!=0?1:2); if(z!=0){pc=0x344fe; continue};
   s[t-1]=F[(0x69a8c)>>2]; t--;
-  z=s[t]-F[(esp + 0x160)>>2]; t++;
-  if(io.cover)io.cover[214190]|=(z>=0?1:2); if(z>=0){pc=0x344b7; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x160)>>2]); t++;
+  if(io.cover)io.cover[214190]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x344b7; continue};
   eax=I[(0x69a8c)>>2]|0;
   pc=0x344be; continue;
 case 0x344b7:
@@ -29501,8 +29514,8 @@ case 0x344b7:
 case 0x344be:
   I[(esp + 0x1fc)>>2]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x1fc)>>2]; t++;
-  if(io.cover)io.cover[214225]|=(z<=0?1:2); if(z<=0){pc=0x344e0; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1fc)>>2]); t++;
+  if(io.cover)io.cover[214225]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x344e0; continue};
   I[(esp + 0x200)>>2]=0|0;
   pc=0x344ee; continue;
 case 0x344e0:
@@ -29803,14 +29816,14 @@ case 0x349b8:
   z=edi-(1|0);
   if(io.cover)io.cover[215487]|=(z!=0?1:2); if(z!=0){pc=0x349d7; continue};
   s[t-1]=F[(edx + 0x7e0ec)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[215505]|=(z>0?1:2); if(z>0){pc=0x34aec; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[215505]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x34aec; continue};
 case 0x349d7:
   z=edi-(1|0);
   if(io.cover)io.cover[215514]|=(z<=0?1:2); if(z<=0){pc=0x349f2; continue};
   s[t-1]=F[(edx + 0x7e0ec)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[215532]|=(z>=0?1:2); if(z>=0){pc=0x34aec; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[215532]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x34aec; continue};
 case 0x349f2:
   z=ecx=(ecx+(1))|0;
   z=edx=(edx+(4))|0;
@@ -29989,14 +30002,14 @@ case 0x34c88:
   z=esi-(1|0);
   if(io.cover)io.cover[216207]|=(z!=0?1:2); if(z!=0){pc=0x34ca7; continue};
   s[t-1]=F[(edx + 0x7e0ec)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[216225]|=(z>0?1:2); if(z>0){pc=0x34dc5; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[216225]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x34dc5; continue};
 case 0x34ca7:
   z=esi-(1|0);
   if(io.cover)io.cover[216234]|=(z<=0?1:2); if(z<=0){pc=0x34cc2; continue};
   s[t-1]=F[(edx + 0x7e0ec)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[216252]|=(z>=0?1:2); if(z>=0){pc=0x34dc5; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[216252]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x34dc5; continue};
 case 0x34cc2:
   z=ecx=(ecx+(1))|0;
   z=edx=(edx+(4))|0;
@@ -30379,8 +30392,8 @@ case 0x352ce:
   s[t]=s[t]*F[(0x68a74)>>2];
   F[(esp + 0x204)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a7c)>>2]; t--;
-  z=s[t]-F[(esp + 0x204)>>2]; t++;
-  if(io.cover)io.cover[217897]|=(z<=0?1:2); if(z<=0){pc=0x35332; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x204)>>2]); t++;
+  if(io.cover)io.cover[217897]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x35332; continue};
   eax=I[(0x68a7c)>>2]|0;
   pc=0x35339; continue;
 case 0x35332:
@@ -30392,8 +30405,8 @@ case 0x35339:
   F[(esp + 0x20c)>>2]=s[t];
   eax=I[(esp + 0x208)>>2]|0;
   I[(0x74978)>>2]=eax|0;
-  z=s[t]-F[(0x74994)>>2]; t++;
-  if(io.cover)io.cover[217962]|=(z<=0?1:2); if(z<=0){pc=0x35375; continue};
+  z=io.fpCompare(s[t],F[(0x74994)>>2]); t++;
+  if(io.cover)io.cover[217962]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x35375; continue};
   eax=I[(esp + 0x20c)>>2]|0;
   pc=0x3537a; continue;
 case 0x35375:
@@ -30467,8 +30480,8 @@ case 0x354a0:
 case 0x354aa:
   s[t-1]=F[(0x6dc00)>>2]; t--;
   I[(0x749a0)>>2]=eax|0;
-  z=s[t]-F[(0x74994)>>2]; t++;
-  if(io.cover)io.cover[218302]|=(z<=0?1:2); if(z<=0){pc=0x354c7; continue};
+  z=io.fpCompare(s[t],F[(0x74994)>>2]); t++;
+  if(io.cover)io.cover[218302]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x354c7; continue};
   eax=I[(0x6dc00)>>2]|0;
   pc=0x354cc; continue;
 case 0x354c7:
@@ -30781,18 +30794,18 @@ case 0x3596b:
   z=esp=(esp+(0x14))|0;
   F[(esp + 0x16c)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x148)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[219621]|=(z<0?1:2); if(z<0){pc=0x359fa; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[219621]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x359fa; continue};
   s[t-1]=F[(esp + 0x16c)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[219640]|=(z<0?1:2); if(z<0){pc=0x35a25; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[219640]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x35a25; continue};
 case 0x359fa:
   s[t-1]=F[(esp + 0x148)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[219659]|=(z<0?1:2); if(z<0){pc=0x35a76; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[219659]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x35a76; continue};
   s[t-1]=F[(esp + 0x16c)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[219678]|=(z>0?1:2); if(z>0){pc=0x35a76; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[219678]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x35a76; continue};
   z=ebp-(2|0);
   if(io.cover)io.cover[219683]|=(z!=0?1:2); if(z!=0){pc=0x35a76; continue};
 case 0x35a25:
@@ -30953,8 +30966,8 @@ case 0x35cb6:
   z=I[(esp + 0x170)>>2]-(1|0);
   if(io.cover)io.cover[220364]|=(z<=0?1:2); if(z<=0){pc=0x361ec; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x17c)>>2]; t++;
-  if(io.cover)io.cover[220382]|=(z>=0?1:2); if(z>=0){pc=0x361ec; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x17c)>>2]); t++;
+  if(io.cover)io.cover[220382]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x361ec; continue};
   eax=I[(0x69654)>>2]|0;
   io.call("SetUnit");
   eax=0x5d17d|0;
@@ -31081,18 +31094,18 @@ case 0x35e9b:
   z=esp=(esp+(0x14))|0;
   F[(esp + 0x374)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x348)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[220949]|=(z<0?1:2); if(z<0){pc=0x35f2a; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[220949]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x35f2a; continue};
   s[t-1]=F[(esp + 0x374)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[220968]|=(z<0?1:2); if(z<0){pc=0x35f55; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[220968]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x35f55; continue};
 case 0x35f2a:
   s[t-1]=F[(esp + 0x348)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[220987]|=(z<0?1:2); if(z<0){pc=0x35fa6; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[220987]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x35fa6; continue};
   s[t-1]=F[(esp + 0x374)>>2]; t--;
-  z=s[t]-F[(esp + 0x1b4)>>2]; t++;
-  if(io.cover)io.cover[221006]|=(z>0?1:2); if(z>0){pc=0x35fa6; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x1b4)>>2]); t++;
+  if(io.cover)io.cover[221006]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x35fa6; continue};
   z=ebp-(2|0);
   if(io.cover)io.cover[221011]|=(z!=0?1:2); if(z!=0){pc=0x35fa6; continue};
 case 0x35f55:
@@ -31810,8 +31823,8 @@ case 0x36b7d:
   eax=(esp + 0x1b8)|0;
   esp-=4; CMPEXT();
   s[t-1]=F[(esp + 0x13c)>>2]; t--;
-  z=s[t]-F[(esp + 0x198)>>2]; t++;
-  if(io.cover)io.cover[224173]|=(z>=0?1:2); if(z>=0){pc=0x36bc4; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x198)>>2]); t++;
+  if(io.cover)io.cover[224173]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x36bc4; continue};
   eax=I[(esp + 0x13c)>>2]|0;
   I[(esp + 0x140)>>2]=esi|0;
   I[(esp + 0x198)>>2]=eax|0;
@@ -31870,8 +31883,8 @@ case 0x36cc9:
   z=I[(esp + 0x170)>>2]-(1|0);
   if(io.cover)io.cover[224479]|=(z<=0?1:2); if(z<=0){pc=0x37322; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x17c)>>2]; t++;
-  if(io.cover)io.cover[224497]|=(z>=0?1:2); if(z>=0){pc=0x37322; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x17c)>>2]); t++;
+  if(io.cover)io.cover[224497]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x37322; continue};
   edx=I[(0x7e018)>>2]|0;
   edx=Math.imul(edx,I[(0x7e004)>>2]);
   eax=I[(esp + 0x194)>>2]|0;
@@ -32141,8 +32154,8 @@ case 0x371d1:
   eax=(esp + 0x1b8)|0;
   esp-=4; CMPEXT();
   s[t-1]=F[(esp + 0x13c)>>2]; t--;
-  z=s[t]-F[(esp + 0x198)>>2]; t++;
-  if(io.cover)io.cover[225793]|=(z>=0?1:2); if(z>=0){pc=0x37218; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x198)>>2]); t++;
+  if(io.cover)io.cover[225793]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x37218; continue};
   eax=I[(esp + 0x13c)>>2]|0;
   I[(esp + 0x390)>>2]=esi|0;
   I[(esp + 0x198)>>2]=eax|0;
@@ -33066,8 +33079,8 @@ case 0x3810d:
   eax=(esp + 0x1b8)|0;
   esp-=4; CMPEXT();
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x138)>>2]; t++;
-  if(io.cover)io.cover[229693]|=(z<=0?1:2); if(z<=0){pc=0x38184; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x138)>>2]); t++;
+  if(io.cover)io.cover[229693]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x38184; continue};
   z=esi-(I[(esp + 0x194)>>2]|0);
   if(io.cover)io.cover[229702]|=(z!=0?1:2); if(z!=0){pc=0x38184; continue};
   s[t-1]=F[(esp + 0x184)>>2]; t--;
@@ -33075,21 +33088,21 @@ case 0x3810d:
   s[t]=s[t]*view.getFloat32(0x5d3b7,true);
   s[t-1]=F[(esp + 0x184)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x138)>>2];
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[229743]|=(z>=0?1:2); if(z>=0){pc=0x38184; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[229743]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x38184; continue};
   eax=I[(esp + 0x138)>>2]|0;
   I[(esp + 0x184)>>2]=eax|0;
   pc=0x382dc; continue;
 case 0x38184:
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x13c)>>2]; t++;
-  if(io.cover)io.cover[229781]|=(z>=0?1:2); if(z>=0){pc=0x3819c; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x13c)>>2]); t++;
+  if(io.cover)io.cover[229781]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x3819c; continue};
   z=esi-(1|0);
   if(io.cover)io.cover[229786]|=(z>0?1:2); if(z>0){pc=0x381c0; continue};
 case 0x3819c:
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x138)>>2]; t++;
-  if(io.cover)io.cover[229805]|=(z<=0?1:2); if(z<=0){pc=0x3829a; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x138)>>2]); t++;
+  if(io.cover)io.cover[229805]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3829a; continue};
   z=esi-(I[(esp + 0x194)>>2]|0);
   if(io.cover)io.cover[229818]|=(z!=0?1:2); if(z!=0){pc=0x3829a; continue};
 case 0x381c0:
@@ -33132,15 +33145,15 @@ case 0x381c0:
   pc=0x38d6b; continue;
 case 0x3829a:
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x13c)>>2]; t++;
-  if(io.cover)io.cover[230059]|=(z>=0?1:2); if(z>=0){pc=0x382bd; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x13c)>>2]); t++;
+  if(io.cover)io.cover[230059]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x382bd; continue};
   eax=I[(esp + 0x13c)>>2]|0;
   I[(esp + 0x184)>>2]=eax|0;
   pc=0x382dc; continue;
 case 0x382bd:
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x138)>>2]; t++;
-  if(io.cover)io.cover[230094]|=(z<=0?1:2); if(z<=0){pc=0x382dc; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x138)>>2]); t++;
+  if(io.cover)io.cover[230094]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x382dc; continue};
   z=ebp=(ebp+(0x10))|0;
   z=edi=(edi+(0x10))|0;
   z=esi=(esi+(1))|0;
@@ -33193,8 +33206,8 @@ case 0x383a4:
   z=I[(esp + 0x170)>>2]-(1|0);
   if(io.cover)io.cover[230356]|=(z<=0?1:2); if(z<=0){pc=0x389c5; continue};
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x17c)>>2]; t++;
-  if(io.cover)io.cover[230374]|=(z>=0?1:2); if(z>=0){pc=0x389c5; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x17c)>>2]); t++;
+  if(io.cover)io.cover[230374]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x389c5; continue};
   eax=0xd|0;
   z=eax=(eax+(I[(esp + 0x268)>>2]))|0;
   I[(esp + 0x324)>>2]=eax|0;
@@ -33368,11 +33381,11 @@ case 0x386e1:
   eax=(esp + 0x1b8)|0;
   esp-=4; CMPEXT();
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x13c)>>2]; t++;
-  if(io.cover)io.cover[231185]|=(z<0?1:2); if(z<0){pc=0x38737; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x13c)>>2]); t++;
+  if(io.cover)io.cover[231185]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x38737; continue};
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x138)>>2]; t++;
-  if(io.cover)io.cover[231204]|=(z<=0?1:2); if(z<=0){pc=0x38811; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x138)>>2]); t++;
+  if(io.cover)io.cover[231204]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x38811; continue};
   z=esi-(I[(esp + 0x330)>>2]|0);
   if(io.cover)io.cover[231217]|=(z!=0?1:2); if(z!=0){pc=0x38811; continue};
 case 0x38737:
@@ -33415,8 +33428,8 @@ case 0x38737:
   pc=0x38d6b; continue;
 case 0x38811:
   s[t-1]=F[(esp + 0x184)>>2]; t--;
-  z=s[t]-F[(esp + 0x138)>>2]; t++;
-  if(io.cover)io.cover[231458]|=(z<=0?1:2); if(z<=0){pc=0x38830; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x138)>>2]); t++;
+  if(io.cover)io.cover[231458]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x38830; continue};
   z=edi=(edi+(0x10))|0;
   z=esi=(esi+(0x10))|0;
   z=ebp=(ebp+(1))|0;
@@ -33465,8 +33478,8 @@ case 0x388f8:
   s[t-1]=0; t--;
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(I[(esp + 0x33c)>>2]))|0;
-  z=s[t]-F[(eax*4 + 0x6f1e0)>>2]; t++;
-  if(io.cover)io.cover[231709]|=(z!=0?1:2); if(z!=0){pc=0x38939; continue};
+  z=io.fpCompare(s[t],F[(eax*4 + 0x6f1e0)>>2]); t++;
+  if(io.cover)io.cover[231709]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x38939; continue};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   eax=I[(esp + 0x340)>>2]|0;
@@ -33476,8 +33489,8 @@ case 0x38939:
   s[t-1]=F[(esp + 0x168)>>2]; t--;
   s[t]=Math.abs(s[t]);
   s[t-1]=1; t--;
-  z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[231753]|=(z<=0?1:2); if(z<=0){pc=0x3898b; continue};
+  z=io.fpCompare(s[t],s[t+1]); t+=2;
+  if(io.cover)io.cover[231753]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3898b; continue};
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(I[(esp + 0x33c)>>2]))|0;
   edx=(eax*4)|0;
@@ -33962,8 +33975,8 @@ case 0x3210d:
   s[t]=Math.abs(s[t]);
   F[(esp + 0x50)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x50)>>2]; t++;
-  if(io.cover)io.cover[205090]|=(z<=0?1:2); if(z<=0){pc=0x3212e; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x50)>>2]); t++;
+  if(io.cover)io.cover[205090]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3212e; continue};
   I[(esp + 0x54)>>2]=0x3f800000|0;
   pc=0x32136; continue;
 case 0x3212e:
@@ -34065,8 +34078,8 @@ case 0x32290:
   s[t]=Math.abs(s[t]);
   F[(esp + 0x3c)>>2]=s[t]; t++;
   s[t-1]=1; t--;
-  z=s[t]-F[(esp + 0x3c)>>2]; t++;
-  if(io.cover)io.cover[205477]|=(z<=0?1:2); if(z<=0){pc=0x322b1; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x3c)>>2]); t++;
+  if(io.cover)io.cover[205477]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x322b1; continue};
   I[(esp + 0x40)>>2]=0x3f800000|0;
   pc=0x322b9; continue;
 case 0x322b1:
@@ -34164,8 +34177,8 @@ case 0x3234e:
   ebx=(eax*4)|0;
 case 0x3240d:
   s[t-1]=1; t--;
-  z=s[t]-F[(edx + 0x770dc)>>2]; t++;
-  if(io.cover)io.cover[205848]|=(z<=0?1:2); if(z<=0){pc=0x32424; continue};
+  z=io.fpCompare(s[t],F[(edx + 0x770dc)>>2]); t++;
+  if(io.cover)io.cover[205848]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x32424; continue};
   I[(esp + 0x38)>>2]=0x3f800000|0;
   pc=0x3242e; continue;
 case 0x32424:
@@ -34331,8 +34344,8 @@ case 0x39b6c:
   s[t-1]=F[(ebx - 0x10)>>2]; t--;
   s[t]=Math.abs(s[t]);
   F[(esp + 0x40)>>2]=s[t];
-  z=s[t]-F[(esp + 0x38)>>2]; t++;
-  if(io.cover)io.cover[236412]|=(z<=0?1:2); if(z<=0){pc=0x39b88; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x38)>>2]); t++;
+  if(io.cover)io.cover[236412]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x39b88; continue};
   eax=I[(esp + 0x40)>>2]|0;
   ecx=edx|0;
   I[(esp + 0x38)>>2]=eax|0;
@@ -34485,8 +34498,8 @@ case 0x39750:
   esi=eax|0;
   I[(ecx)>>2]=0xbf800000|0;
   I[(edi)>>2]=0xbf800000|0;
-  z=s[t]-F[(edx + 4)>>2]; t++;
-  if(io.cover)io.cover[235375]|=(z>=0?1:2); if(z>=0){pc=0x39775; continue};
+  z=io.fpCompare(s[t],F[(edx + 4)>>2]); t++;
+  if(io.cover)io.cover[235375]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x39775; continue};
   eax=I[(edx)>>2]|0;
   pc=0x39778; continue;
 case 0x39775:
@@ -34494,11 +34507,11 @@ case 0x39775:
 case 0x39778:
   I[(esp + 0xc)>>2]=eax|0;
   s[t-1]=F[(esp + 0xc)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235397]|=(z>0?1:2); if(z>0){pc=0x397d9; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235397]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x397d9; continue};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(edx + 4)>>2]; t++;
-  if(io.cover)io.cover[235407]|=(z<=0?1:2); if(z<=0){pc=0x39795; continue};
+  z=io.fpCompare(s[t],F[(edx + 4)>>2]); t++;
+  if(io.cover)io.cover[235407]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x39795; continue};
   eax=I[(edx)>>2]|0;
   pc=0x39798; continue;
 case 0x39795:
@@ -34506,11 +34519,11 @@ case 0x39795:
 case 0x39798:
   I[(esp + 0x38)>>2]=eax|0;
   s[t-1]=F[(esp + 0x38)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235429]|=(z<0?1:2); if(z<0){pc=0x397d9; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235429]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x397d9; continue};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(edx + 4)>>2]; t++;
-  if(io.cover)io.cover[235439]|=(z!=0?1:2); if(z!=0){pc=0x397b9; continue};
+  z=io.fpCompare(s[t],F[(edx + 4)>>2]); t++;
+  if(io.cover)io.cover[235439]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x397b9; continue};
   eax=I[(ebx)>>2]|0;
   I[(esp + 0x20)>>2]=eax|0;
   pc=0x397d1; continue;
@@ -34531,8 +34544,8 @@ case 0x397d1:
   I[(edi)>>2]=eax|0;
 case 0x397d9:
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(edx + 8)>>2]; t++;
-  if(io.cover)io.cover[235489]|=(z>=0?1:2); if(z>=0){pc=0x397e7; continue};
+  z=io.fpCompare(s[t],F[(edx + 8)>>2]); t++;
+  if(io.cover)io.cover[235489]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x397e7; continue};
   eax=I[(edx)>>2]|0;
   pc=0x397ea; continue;
 case 0x397e7:
@@ -34540,11 +34553,11 @@ case 0x397e7:
 case 0x397ea:
   I[(esp + 0x34)>>2]=eax|0;
   s[t-1]=F[(esp + 0x34)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235511]|=(z>0?1:2); if(z>0){pc=0x39894; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235511]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x39894; continue};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(edx + 8)>>2]; t++;
-  if(io.cover)io.cover[235525]|=(z<=0?1:2); if(z<=0){pc=0x3980b; continue};
+  z=io.fpCompare(s[t],F[(edx + 8)>>2]); t++;
+  if(io.cover)io.cover[235525]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3980b; continue};
   eax=I[(edx)>>2]|0;
   pc=0x3980e; continue;
 case 0x3980b:
@@ -34552,11 +34565,11 @@ case 0x3980b:
 case 0x3980e:
   I[(esp + 0x14)>>2]=eax|0;
   s[t-1]=F[(esp + 0x14)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235547]|=(z<0?1:2); if(z<0){pc=0x39894; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235547]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x39894; continue};
   s[t-1]=F[(edx)>>2]; t--;
-  z=s[t]-F[(edx + 8)>>2]; t++;
-  if(io.cover)io.cover[235561]|=(z!=0?1:2); if(z!=0){pc=0x39833; continue};
+  z=io.fpCompare(s[t],F[(edx + 8)>>2]); t++;
+  if(io.cover)io.cover[235561]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x39833; continue};
   eax=I[(ebx)>>2]|0;
   I[(esp + 0x28)>>2]=eax|0;
   pc=0x3984b; continue;
@@ -34573,11 +34586,11 @@ case 0x39833:
   F[(esp + 0x28)>>2]=s[t]; t++;
 case 0x3984b:
   s[t-1]=0; t--;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[235602]|=(z>0?1:2); if(z>0){pc=0x39871; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[235602]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x39871; continue};
   s[t-1]=F[(ecx)>>2]; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[235613]|=(z>=0?1:2); if(z>=0){pc=0x39863; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[235613]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x39863; continue};
   eax=I[(ecx)>>2]|0;
   pc=0x39867; continue;
 case 0x39863:
@@ -34591,8 +34604,8 @@ case 0x39871:
 case 0x39875:
   I[(ecx)>>2]=eax|0;
   s[t-1]=F[(edi)>>2]; t--;
-  z=s[t]-F[(esp + 0x28)>>2]; t++;
-  if(io.cover)io.cover[235648]|=(z<=0?1:2); if(z<=0){pc=0x39886; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x28)>>2]); t++;
+  if(io.cover)io.cover[235648]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x39886; continue};
   eax=I[(edi)>>2]|0;
   pc=0x3988a; continue;
 case 0x39886:
@@ -34603,8 +34616,8 @@ case 0x3988a:
   I[(edi)>>2]=eax|0;
 case 0x39894:
   s[t-1]=F[(edx + 4)>>2]; t--;
-  z=s[t]-F[(edx + 0xc)>>2]; t++;
-  if(io.cover)io.cover[235677]|=(z>=0?1:2); if(z>=0){pc=0x398a4; continue};
+  z=io.fpCompare(s[t],F[(edx + 0xc)>>2]); t++;
+  if(io.cover)io.cover[235677]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x398a4; continue};
   eax=I[(edx + 4)>>2]|0;
   pc=0x398a7; continue;
 case 0x398a4:
@@ -34612,11 +34625,11 @@ case 0x398a4:
 case 0x398a7:
   I[(esp + 0x1c)>>2]=eax|0;
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235700]|=(z>0?1:2); if(z>0){pc=0x39957; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235700]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x39957; continue};
   s[t-1]=F[(edx + 4)>>2]; t--;
-  z=s[t]-F[(edx + 0xc)>>2]; t++;
-  if(io.cover)io.cover[235715]|=(z<=0?1:2); if(z<=0){pc=0x398ca; continue};
+  z=io.fpCompare(s[t],F[(edx + 0xc)>>2]); t++;
+  if(io.cover)io.cover[235715]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x398ca; continue};
   eax=I[(edx + 4)>>2]|0;
   pc=0x398cd; continue;
 case 0x398ca:
@@ -34624,11 +34637,11 @@ case 0x398ca:
 case 0x398cd:
   I[(esp + 0x44)>>2]=eax|0;
   s[t-1]=F[(esp + 0x44)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235738]|=(z<0?1:2); if(z<0){pc=0x39957; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235738]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x39957; continue};
   s[t-1]=F[(edx + 4)>>2]; t--;
-  z=s[t]-F[(edx + 0xc)>>2]; t++;
-  if(io.cover)io.cover[235753]|=(z!=0?1:2); if(z!=0){pc=0x398f4; continue};
+  z=io.fpCompare(s[t],F[(edx + 0xc)>>2]); t++;
+  if(io.cover)io.cover[235753]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x398f4; continue};
   eax=I[(ebx + 4)>>2]|0;
   I[(esp + 0x24)>>2]=eax|0;
   pc=0x39910; continue;
@@ -34645,11 +34658,11 @@ case 0x398f4:
   F[(esp + 0x24)>>2]=s[t]; t++;
 case 0x39910:
   s[t-1]=0; t--;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[235799]|=(z>0?1:2); if(z>0){pc=0x39934; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[235799]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x39934; continue};
   s[t-1]=F[(ecx)>>2]; t--;
-  z=s[t]-F[(esp + 0x24)>>2]; t++;
-  if(io.cover)io.cover[235810]|=(z>=0?1:2); if(z>=0){pc=0x39928; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x24)>>2]); t++;
+  if(io.cover)io.cover[235810]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x39928; continue};
   eax=I[(ecx)>>2]|0;
   pc=0x3992c; continue;
 case 0x39928:
@@ -34663,8 +34676,8 @@ case 0x39934:
 case 0x39938:
   I[(ecx)>>2]=eax|0;
   s[t-1]=F[(edi)>>2]; t--;
-  z=s[t]-F[(esp + 0x24)>>2]; t++;
-  if(io.cover)io.cover[235843]|=(z<=0?1:2); if(z<=0){pc=0x39949; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x24)>>2]); t++;
+  if(io.cover)io.cover[235843]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x39949; continue};
   eax=I[(edi)>>2]|0;
   pc=0x3994d; continue;
 case 0x39949:
@@ -34675,8 +34688,8 @@ case 0x3994d:
   I[(edi)>>2]=eax|0;
 case 0x39957:
   s[t-1]=F[(edx + 8)>>2]; t--;
-  z=s[t]-F[(edx + 0xc)>>2]; t++;
-  if(io.cover)io.cover[235872]|=(z>=0?1:2); if(z>=0){pc=0x39967; continue};
+  z=io.fpCompare(s[t],F[(edx + 0xc)>>2]); t++;
+  if(io.cover)io.cover[235872]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x39967; continue};
   eax=I[(edx + 8)>>2]|0;
   pc=0x3996a; continue;
 case 0x39967:
@@ -34684,11 +34697,11 @@ case 0x39967:
 case 0x3996a:
   I[(esp + 4)>>2]=eax|0;
   s[t-1]=F[(esp + 4)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235895]|=(z>0?1:2); if(z>0){pc=0x39a1c; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235895]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x39a1c; continue};
   s[t-1]=F[(edx + 8)>>2]; t--;
-  z=s[t]-F[(edx + 0xc)>>2]; t++;
-  if(io.cover)io.cover[235910]|=(z<=0?1:2); if(z<=0){pc=0x3998d; continue};
+  z=io.fpCompare(s[t],F[(edx + 0xc)>>2]); t++;
+  if(io.cover)io.cover[235910]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x3998d; continue};
   eax=I[(edx + 8)>>2]|0;
   pc=0x39990; continue;
 case 0x3998d:
@@ -34696,11 +34709,11 @@ case 0x3998d:
 case 0x39990:
   I[(esp + 8)>>2]=eax|0;
   s[t-1]=F[(esp + 8)>>2]; t--;
-  z=s[t]-F[(esi)>>2]; t++;
-  if(io.cover)io.cover[235933]|=(z<0?1:2); if(z<0){pc=0x39a1c; continue};
+  z=io.fpCompare(s[t],F[(esi)>>2]); t++;
+  if(io.cover)io.cover[235933]|=(io.fpBranch(z,"jb")?1:2); if(io.fpBranch(z,"jb")){pc=0x39a1c; continue};
   s[t-1]=F[(edx + 8)>>2]; t--;
-  z=s[t]-F[(edx + 0xc)>>2]; t++;
-  if(io.cover)io.cover[235948]|=(z!=0?1:2); if(z!=0){pc=0x399b7; continue};
+  z=io.fpCompare(s[t],F[(edx + 0xc)>>2]); t++;
+  if(io.cover)io.cover[235948]|=(io.fpBranch(z,"jne")?1:2); if(io.fpBranch(z,"jne")){pc=0x399b7; continue};
   eax=I[(ebx + 8)>>2]|0;
   I[(esp + 0x2c)>>2]=eax|0;
   pc=0x399d3; continue;
@@ -34717,11 +34730,11 @@ case 0x399b7:
   F[(esp + 0x2c)>>2]=s[t]; t++;
 case 0x399d3:
   s[t-1]=0; t--;
-  z=s[t]-F[(ecx)>>2]; t++;
-  if(io.cover)io.cover[235994]|=(z>0?1:2); if(z>0){pc=0x399f9; continue};
+  z=io.fpCompare(s[t],F[(ecx)>>2]); t++;
+  if(io.cover)io.cover[235994]|=(io.fpBranch(z,"ja")?1:2); if(io.fpBranch(z,"ja")){pc=0x399f9; continue};
   s[t-1]=F[(ecx)>>2]; t--;
-  z=s[t]-F[(esp + 0x2c)>>2]; t++;
-  if(io.cover)io.cover[236005]|=(z>=0?1:2); if(z>=0){pc=0x399eb; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x2c)>>2]); t++;
+  if(io.cover)io.cover[236005]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){pc=0x399eb; continue};
   eax=I[(ecx)>>2]|0;
   pc=0x399ef; continue;
 case 0x399eb:
@@ -34735,8 +34748,8 @@ case 0x399f9:
 case 0x399fd:
   I[(ecx)>>2]=eax|0;
   s[t-1]=F[(edi)>>2]; t--;
-  z=s[t]-F[(esp + 0x2c)>>2]; t++;
-  if(io.cover)io.cover[236040]|=(z<=0?1:2); if(z<=0){pc=0x39a0e; continue};
+  z=io.fpCompare(s[t],F[(esp + 0x2c)>>2]); t++;
+  if(io.cover)io.cover[236040]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){pc=0x39a0e; continue};
   eax=I[(edi)>>2]|0;
   pc=0x39a12; continue;
 case 0x39a0e:
