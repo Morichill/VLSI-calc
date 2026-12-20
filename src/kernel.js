@@ -251,6 +251,16 @@ const io=(()=>{
   }
   // Watcom IF@DPOW dispatches exceptional operands to 16A58.
   // 16A58 returns +0 on overflow with a negative exponent.
+  function runtimeError(code){
+    const text={
+      0x0f00:'EX-01 zero**J where J <= 0 is not allowed',
+      0x0f01:'EX-02 X**Y where X < 0.0, Y is not of type INTEGER, is not allowed',
+      0x1801:'KO-02 floating-point overflow'
+    }[code];
+    if(!text)throw RangeError('RTErr');
+    const flags=I[0x7e6c4>>2]|=0x20;
+    return {code,line:'*ERR* '+text,resume:!!(flags&0x80)};
+  }
   function dpow(x,y){
     const value=Math.pow(x,y);
     const code=x===0?0:x<0&&!Number.isInteger(y)?1:!Number.isFinite(value)?2:null;
@@ -261,7 +271,10 @@ const io=(()=>{
       const math=code===0?(y===0?0x4047:0x8047):code===1?0x2047:x<0?0x1107:0x8107;
       const runtime=[0x0f00,0x0f01,0x1801][code];
       if(io.trace)io.trace.push(['RTErr',math,runtime]);
+      const diagnostic=runtimeError(runtime);
+      io.lastRuntimeError=diagnostic;
       if(io.onRuntimeError)io.onRuntimeError(runtime,math,x,y);
+      if(io.runtimeStop&&!diagnostic.resume)io.runtimeStop(diagnostic.line);
     }
     return value;
   }
@@ -350,7 +363,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

@@ -365,3 +365,19 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.equal(io.dpow(-0,3),0);
  console.log(cases.length,'Watcom DPOW results and special dispatches matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')();
+ const cases=require('./watcom_rterr.json');
+ for(const [code,flags,line,after,resume] of cases){
+  I[0x7e6c4>>2]=flags;
+  assert.deepEqual(io.runtimeError(code),{code,line,resume});
+  assert.equal(I[0x7e6c4>>2],after);
+ }
+ I[0x7e6c4>>2]=0;
+ io.runtimeStop=s=>{throw Error(s)};
+ assert.throws(()=>io.dpow(0,0),/EX-01/);
+ assert.throws(()=>io.dpow(-2,.5),/EX-02/);
+ assert.throws(()=>io.dpow(1e200,2),/KO-02/);
+ console.log(cases.length,'Watcom RTErr messages and flags matched');
+}

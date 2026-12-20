@@ -21,6 +21,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   }
   const steps=[], plots=[], saved=[], cache=new Map();
   let plotStyle={},report={},line=1, p={}, title='', reference='', decades=4, metadata=[], mode='TOTAL', grid=null;
+  if(io)io.runtimeStop=message=>fail('MODEL',message);
   function fail(code,info=''){throw Error([line,code,info].join('|'))}
   function element(s){
     const key=String(s).toLowerCase().replace('aluminum','aluminium');
