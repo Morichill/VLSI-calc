@@ -53,7 +53,7 @@ function render(){
   if(delivered(r.id)){
    const evidence=document.createElement('small');
    evidence.style.display='block';
-   evidence.textContent='✓ Реализовано · '+proof[r.id-1501]+' · ICE '+(1501+10*Math.floor((r.id-1501)/10));
+   evidence.textContent='✓ Реализовано · '+proof[r.id-1501]+(r.id>=2501?' · МЛЭ ':' · ICE ')+(1501+10*Math.floor((r.id-1501)/10));
    description.append(evidence);
   }
   if(pendingHardware.has(r.id)){

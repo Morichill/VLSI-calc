@@ -4,12 +4,15 @@ from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]/'roadmap'
 def save(name,text):
-    (root/name).write_bytes(text.encode('utf8'))
+    path=root/name
+    data=text.encode('utf8')
+    if not path.exists() or path.read_bytes()!=data:
+        path.write_bytes(data)
 
 fixtures=json.loads((root.parent/'tests/ice_pairs.json').read_text(encoding='utf8'))
 assert len(fixtures)==20
-last=2500
-hardware_pending=set(range(2309,last+1,10))
+last=2560
+hardware_pending=set(range(2309,2501,10))
 proof=['tests/ice_pairs.json','tests/ice_workshop.py','tests/ice_cases.cjs','src/iceWorkshop.js','src/iceWorkshop.js','tests/ice_workshop.py','tests/ice_workshop.py','tests/ice_cases.cjs','tools/ice_cases.py','tests/ice_workshop.py']
 proof=proof*len(fixtures)+['tools/macro_steps.py','src/macroReference.js','tests/macro_session.py',
  'src/macroSession.js','src/macroSession.js','tests/macro_session.py','src/projects.js',
@@ -84,11 +87,14 @@ for source in ['src/simsSrp.js','src/maskLayout.js','src/projects.js','src/ui.js
 for source in ['src/mesh3.js','src/tradeoff.js','src/labBook.js','src/macros.js','src/materials.js','src/ui.js']:
     proof+=['tests/compute_cases.cjs','tests/startup.py','tests/compute.json','tests/compute.json',
             source,source,'tests/startup.py','tests/compute_cases.cjs','PERFORMANCE.md','tests/startup.py']
+proof+=['src/mbeFront.js','tests/growth.cjs','tests/growth.cjs','src/mbeFront.js',
+        'tests/growth.cjs','src/mbeFront.js','tests/growth.cjs','tests/mbe_front.py',
+        'tests/growth.cjs','tests/growth.cjs']*6
 assert len(proof)==last-1500 and all((root.parent/p).is_file() for p in proof)
 lines=iter((root/'next.txt').read_text(encoding='utf8').splitlines())
 waves,steps,groups=[],[],[]
 md=['# БГУ · предложения 1501–7500','',
-    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Для 1771–1820 проверены документы, RESTTL и файлы макросов. Для 1821–1860 проверены навигация PLOT, перенос точки останова, остановка и история ошибок. Для 1861–1870 проверена загрузка профилей. Для 1871–1900 проверены единицы, ветви OPTIM и граница STEPS. В 1901–1910 перенесена RESTTL. В 1911–1950 перенесены DOINIT, IMPPAR, AMOIMP и CUMIN. В 1951–1990 проверены OXID1, OXID2, OXITRI и EPI. В 1991–2070 перенесены восемь процедур электрофизики, анализа чувствительности и подгонки. В 2071–2100 проверены PLOTER, EXPFMT и PRIOUT. В 2101–2110 проверен кириллический заголовок через виртуальную очередь. В 2111–2170 сверены масштаб, ориентация, перья, логарифмические подписи, разрывы и обрезка. В 2171–2220 проверены легенда, перенос строк, поля перфорированной бумаги, десятичная точка и знак µ. В 2221–2300 проверены наложение PLOT, очередь, штрихи, координаты HPGL, текстовые поля и отмена задания. В 2301–2500 проведены испытания с ограничениями Windows Job Object. На физическом двухъядерном ПК с 4 ГБ остаются открыты 2309, 2319, 2329, 2339, 2349, 2359, 2369, 2379, 2389, 2399, 2409, 2419, 2429, 2439, 2449, 2459, 2469, 2479, 2489 и 2499. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
+    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Для 1771–1820 проверены документы, RESTTL и файлы макросов. Для 1821–1860 проверены навигация PLOT, перенос точки останова, остановка и история ошибок. Для 1861–1870 проверена загрузка профилей. Для 1871–1900 проверены единицы, ветви OPTIM и граница STEPS. В 1901–1910 перенесена RESTTL. В 1911–1950 перенесены DOINIT, IMPPAR, AMOIMP и CUMIN. В 1951–1990 проверены OXID1, OXID2, OXITRI и EPI. В 1991–2070 перенесены восемь процедур электрофизики, анализа чувствительности и подгонки. В 2071–2100 проверены PLOTER, EXPFMT и PRIOUT. В 2101–2110 проверен кириллический заголовок через виртуальную очередь. В 2111–2170 сверены масштаб, ориентация, перья, логарифмические подписи, разрывы и обрезка. В 2171–2220 проверены легенда, перенос строк, поля перфорированной бумаги, десятичная точка и знак µ. В 2221–2300 проверены наложение PLOT, очередь, штрихи, координаты HPGL, текстовые поля и отмена задания. В 2301–2500 проведены испытания с ограничениями Windows Job Object. На физическом двухъядерном ПК с 4 ГБ остаются открыты 2309, 2319, 2329, 2339, 2349, 2359, 2369, 2379, 2389, 2399, 2409, 2419, 2429, 2439, 2449, 2459, 2469, 2479, 2489 и 2499. В 2501–2560 реализованы шесть учебных систем МЛЭ. Сопоставление с XRR проверено на синтетических данных. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
     'Внутри раздела сравниваются разные объекты по общей методике. '
     'Для закрытия пункта приложите проверяемый результат и ссылку на тест, данные или протокол.','']
 for title in lines:
@@ -106,7 +112,7 @@ for title in lines:
         for action in actions:
             number=1501+len(steps)
             done=number<=last and number not in hardware_pending
-            evidence=proof[number-1501]+' · ICE '+str(1501+10*((number-1501)//10)) if done else ''
+            evidence=proof[number-1501]+(' · МЛЭ ' if number>=2501 else ' · ICE ')+str(1501+10*((number-1501)//10)) if done else ''
             steps.append(dict(id=number,wave=wave,section=title,topic=topic,action=f"{topic} · {action}",status='completed' if done else 'proposed',evidence=evidence))
             md.append(f'- [x] {number} {action} · {evidence}' if done else f'- [ ] {number} {action}')
         md.append('')
