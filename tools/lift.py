@@ -29,7 +29,7 @@ BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE 
 ISTRT GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
-portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT','OXID1'}
+portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT','OXID1','OXITRI'}
 
 def scan(n):
     seen, todo = {}, [sym[n]]
@@ -216,6 +216,7 @@ function invoke(name,args=[]){
     yield Path("src/cumin.js").read_text(encoding="utf-8-sig")
     yield Path("tools/portable.js").read_text(encoding="utf-8-sig")
     yield Path("tools/oxidation.js").read_text(encoding="utf-8-sig")
+    yield Path("tools/tridiagonal.js").read_text(encoding="utf-8-sig")
     from structured import structured
     for n in names:
         if n=='OXID2':yield from structured(n,scan(n),translate)
