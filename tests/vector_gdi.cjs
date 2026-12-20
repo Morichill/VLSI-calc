@@ -23,3 +23,15 @@ for(const row of ref.captures){
   for(const {point:[x,y]} of fit.shapes)assert(x>=0&&y>=0&&x<=fit.w*fit.dot&&y<=fit.h*fit.dot);
 }
 console.log('Six viewport traces, seven pens and logarithmic labels passed');
+
+const pair=require('../src/vectorPrint').winOverlaySample();
+const overlay=winCommands(pair[0],true,pair[1]);
+assert.deepEqual(ref.overlay.counters,[3,0]);
+const pens=overlay.flatMap(([op],i)=>op==='P'?[i]:[]);
+const strokes=ref.overlay.layers.flatMap((layer,i)=>{
+  const lines=overlay.slice(pens[i]+1,pens[i+1]);
+  assert.deepEqual(lines,layer);
+  return lines;
+});
+const cfg={size:'A4',margin:12,dir:'portrait'};
+for(const dpi of [96,300,600])assert.deepEqual(winVector(strokes,cfg,dpi,'fit',1).primitives,ref.overlay.primitives);

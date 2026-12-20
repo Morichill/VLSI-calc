@@ -4,8 +4,10 @@ function vectorSheet(){
   const cfg={...printSettings};
   const select=(id,label,values)=>'<label>'+label+' <select id="'+id+'">'+values.map(([v,s])=>opt(v,s)).join('')+'</select></label>';
   const choices=values=>values.map(v=>[v,v]);
+  const others=result.plots.flatMap((r,i)=>i===current.i?[]:[[i,'PLOT '+(i+1)+' · '+(r.title||'')]]);
   dialog('Win386 · '+t('Графический лист|Vector sheet|矢量图纸'),
-    '<div class="actions">'+select('vecSource',t('Источник|Source|来源'),[['plot',tr('printPlot')],['test',t('Контрольный лист|Test sheet|测试页')]])+
+    '<div class="actions">'+select('vecSource',t('Источник|Source|来源'),[['plot',tr('printPlot')],['test',t('Контрольный лист|Test sheet|测试页')],['pair','A + B · PLOT']])+
+    select('vecOverlay',t('Наложить B|Overlay B|叠加 B'),[['','—'],...others])+
     select('vecSize',tr('paperSize'),choices(['A4','A3','Letter']))+
     select('vecDir',tr('orientation'),['portrait','landscape'].map(k=>[k,tr(k)]))+
     '<label>'+tr('margin')+' <input id="vecMargin" type="number" min="0" max="30" step=".5" required></label></div>'+
@@ -19,7 +21,9 @@ function vectorSheet(){
     '<div id="vecPreview"></div><details><summary>'+t('Карта отклонений PDF|PDF difference map|PDF 差异图')+'</summary><input type="file" id="vecDiff" accept="image/png"><div id="vecScroll"><img id="vecMap" hidden alt="Δ PDF"></div></details>');
   $('vecDir').value=cfg.dir;$('vecSize').value=cfg.size;$('vecMargin').value=cfg.margin;
   $('vecDpi').value=300;$('vecZoom').value=75;
-  const cache=new Map();
+  const previous=selected().at(-2);
+  if(previous&&!current.output?.fresh)$('vecOverlay').value=previous.i;
+  let lastKey,commands;
   let job,markup;
   function zoom(){
     for(const elem of [$('vecPreview').firstElementChild,$('vecMap')])if(elem)elem.style.zoom=Number($('vecZoom').value)/100;
@@ -29,11 +33,18 @@ function vectorSheet(){
     $('vecPrint').disabled=$('vecExport').disabled=invalid;
     if(invalid){$('vecPreview').replaceChildren();$('vecInfo').textContent=tr('margin');return}
     cfg.dir=$('vecDir').value;cfg.size=$('vecSize').value;cfg.margin=$('vecMargin').valueAsNumber;
-    const test=$('vecSource').value==='test';
+    const source=$('vecSource').value;
+    $('vecOverlay').disabled=source!=='plot'||!others.length;
+    cfg.primary=source==='plot'?current.i+1:null;
+    cfg.secondary=source==='plot'&&$('vecOverlay').value!==''?Number($('vecOverlay').value)+1:null;
     cfg.legend=$('vecLegend').value;
-    const key=test+cfg.legend;
-    if(!cache.has(key))cache.set(key,winCommands(test?null:current,cfg.legend==='outside'));
-    job=winVector(cache.get(key),cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
+    const key=[source,cfg.secondary,cfg.legend].join('/');
+    if(lastKey!==key){
+      const [a,b]=source==='pair'?winOverlaySample():[source==='test'?null:current,cfg.secondary?result.plots[cfg.secondary-1]:null];
+      commands=winCommands(a,cfg.legend==='outside',b);
+      lastKey=key;
+    }
+    job=winVector(commands,cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
     const {width,height,w,h,dot,margin,thickness,shapes,sx,sy}=job;
     const mm=v=>Number(v.toFixed(5));
     const body=shapes.map(({from,point:[x,y],color,text,rot})=>{
@@ -58,7 +69,7 @@ function vectorSheet(){
     reader.onload=()=>{img.src=reader.result;img.hidden=false;zoom()};
     reader.readAsDataURL(file);
   };
-  for(const id of ['vecSource','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
+  for(const id of ['vecSource','vecOverlay','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
   $('vecMargin').oninput=update;$('vecZoom').onchange=zoom;
   $('vecExport').onclick=()=>download('win386-vector.json',JSON.stringify({settings:cfg,source:$('vecSource').value,
     toleranceMm:.7,job,printer:null,driver:null,measuredOffsetMm:null,accepted:null},null,2),'application/json');

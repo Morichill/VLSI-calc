@@ -56,7 +56,12 @@ function winLegend(slot,name,outside){
   const left=f(x+f(-.8)),y=f(base+3);
   return [['M',left,y],['L',f(x+f(.8)),y],['M',left,y],['T',x+1,f(base+f(2.8)),name,0]];
 }
-function winCommands(r,outside=false){
+function winOverlaySample(){
+  const sample=y=>({x:[0,1,2,3,4],curves:[{symbol:'B',y}],title:'ICECREM',decades:4,plotStyle:{REPMAX:1e18}});
+  return [sample([1e15,1e16,1e17,1e16,1e15]),sample([1e17,1e16,1e15,1e16,1e17])];
+}
+function winCommands(r,outside=false,second=null){
+  const layers=second?[r,second]:[r];
   const test=!r,commands=[['M',.25,.25],['L',19.25,.25],['L',19.25,24.25],['L',.25,24.25],['L',.25,.25],
     ['M',2.125,3.5],['L',16.875,3.5],['L',16.875,19.75],['T',2.125,outside?23:21,test?'ICECREM':String(r.title||'ICECREM').slice(0,37),0],
     ['T',1,10,'cm-3',1]];
@@ -64,7 +69,7 @@ function winCommands(r,outside=false){
   let top=18;
   if(r){
     let peak=1;
-    for(const c of r.curves)for(const v of c.y)peak=Math.max(v,peak);
+    for(const layer of layers)for(const c of layer.curves)for(const v of c.y)peak=Math.max(v,peak);
     top=Math.ceil(Math.log10(r.plotStyle?.REPMAX||peak));
   }
   for(let j=0;j<=n;j++)commands.push(...winDecade(2.125,3.5+16*j/n,16/n<1?.2:.4,top-n+j));
@@ -80,12 +85,21 @@ function winCommands(r,outside=false){
     commands.push(['M',2.125,3.5],['L',2.125,19.75],['L',16.875,19.75]);
     for(let j=0;j<=4;j++)commands.push(['T',1.75+14.75*j/4,2.3,Number((a+(b-a)*j/4).toPrecision(3)).toString(),0]);
     commands.push(['T',8,1,'x [µm]',0]);
+    const labels=[];
     let i=0;
-    for(const c of r.curves){
+    for(const layer of layers)for(const c of layer.curves){
+      labels.push((second?(layer===r?'A ':'B '):'')+c.symbol);
       commands.push(['P',++i]);
-      commands.push(...winCurve(r.x,c.y,a,b,top,n,r.no));
+      commands.push(...winCurve(layer.x,c.y,a,b,top,n,layer.no));
     }
-    r.curves.forEach((c,j)=>commands.push(['P',j+1],...winLegend(j+1,c.symbol,outside)));
+    labels.forEach((name,j)=>{
+      let legend;
+      if(outside&&labels.length>6){
+        const x=.7+3*(j%6),y=21.7-.75*Math.floor(j/6);
+        legend=[['M',x,y],['L',x+.85,y],['M',x,y],['T',x+1,y-.2,name,0]];
+      }else legend=winLegend(j+1,name,outside);
+      commands.push(['P',j+1],...legend);
+    });
   }
   return commands;
 }
@@ -135,4 +149,4 @@ function winVector(commands,settings,dpi,mode,pen){
   }
   return {width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
 }
-if(typeof module!=='undefined')module.exports={winCurve,winCommands,winVector,winDecade};
+if(typeof module!=='undefined')module.exports={winOverlaySample,winCurve,winCommands,winVector,winDecade};

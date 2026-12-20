@@ -77,6 +77,20 @@ def curve(samples,left,right):
     m.run(sym['PLCUR1'])
     return ops
 
+def overlay():
+    counters=[]
+    for fresh in (0,1):
+        m=Machine()
+        m.put(0x6d434,3)
+        m.put(0x670d0,fresh)
+        m.run(sym['PLOTER'],0x46165)
+        counters.append(m.word(0x6d434))
+    layers=[]
+    for samples in ([1e15,1e16,1e17,1e16,1e15],[1e17,1e16,1e15,1e16,1e17]):
+        layers.append(curve(samples,0,4))
+    commands=layers[0]+layers[1]
+    return dict(counters=counters,layers=layers,primitives=capture(702,1031,commands)['primitives'])
+
 def capture(width,height,commands,zero=False):
     m=Machine()
     ops=[]
@@ -130,7 +144,7 @@ if __name__=='__main__':
         commands.extend(segments)
     commands.extend([['M',14,14],['L',14,19.5]])
     for i in range(1,7):commands.extend(legend(i,i))
-    data={'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
+    data={'overlay':overlay(),'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
     for landscape in (False,True):
         for dpi in (96,300,600):
             w,h=(297,210) if landscape else (210,297)

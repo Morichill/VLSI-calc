@@ -16,16 +16,17 @@ with sync_playwright() as pw:
     p.add_init_script("window.print=()=>window.queued=true")
     errors=[]
     p.on('pageerror',lambda e:print(e) or errors.append(str(e)))
-    for trace in traces['captures']:
+    for trace in traces['captures']+[dict(t,pair=True) for t in traces['captures'][:3]]:
         dpi=trace['dpi']
         orientation='landscape' if trace['landscape'] else 'portrait'
-        key=f'{orientation}-{dpi}'
+        pair=trace.get('pair',False)
+        key=f'{orientation}-{dpi}'+('-overlay' if pair else '')
         p.goto(Path('ICECREM.html').resolve().as_uri())
         p.wait_for_selector('#canvas svg')
         p.click('#printing')
         p.click('#vecOpen')
         assert p.locator('#vecPreview path').count()>4
-        p.select_option('#vecSource','test')
+        p.select_option('#vecSource','pair' if pair else 'test')
         p.select_option('#vecDir',orientation)
         p.select_option('#vecDpi',str(dpi))
         p.select_option('#vecMode','screen')
@@ -63,7 +64,7 @@ with sync_playwright() as pw:
         assert len(doc.pages)==1,(key,len(doc.pages))
         page=doc.pages[0]
         text=page.extract_text()
-        assert 'BORON' in text and 'ALUMINIUM' in text and 'ICECREM' in text and all(str(j) in text for j in range(14,19)),text
+        assert all(s in text for s in (['A B','B B'] if pair else ['BORON','ALUMINIUM'])) and 'ICECREM' in text and all(str(j) in text for j in range(14,19)),text
         assert max(abs(float(v)*25.4/72-target) for v,target in zip((page.mediabox.width,page.mediabox.height),(width,height)))<.6
         subprocess.run(['pdftoppm','-singlefile','-r','192','-png',str(pdf),str(out/f'{key}-pdf')],check=True)
         scale=192/25.4
