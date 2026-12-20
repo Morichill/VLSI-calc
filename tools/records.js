@@ -27,6 +27,22 @@ const io=(()=>{
     x.set(y.subarray(0,x.length));
     if(y.length<x.length)x.fill(32,y.length);
   }
+  // Cat writes a fixed field. TCat stores the computed length in a temporary.
+  function concatString(dest,args,temp){
+    const start=at(dest),limit=temp?Math.min(8192,B.length-start):characters(dest).length;
+    if(limit<0)bad();
+    let used=0;
+    for(const ptr of args){
+      if(!temp&&used===limit)break;
+      const src=characters(ptr);
+      if(temp&&src.length>limit-used)bad();
+      const n=Math.min(src.length,limit-used);
+      B.set(src.subarray(0,n),start+used);
+      used+=n;
+    }
+    if(temp)view.setUint32(dest+4,used,true);
+    else B.fill(32,start+used,start+limit);
+  }
   const get=a=>string(at(a),at(a+4));
   function put(a,str){
     const n=at(a+4),ptr=at(a);
@@ -167,7 +183,7 @@ const io=(()=>{
       case 'XMIN0':eax=Math.min(...I.subarray(sp+1,sp+count+1));break;
       case 'XAMAX1':case 'XAMIN1':s[--t]=(op==='XAMAX1'?Math.max:Math.min)(...F.subarray(sp+1,sp+count+1));break;
       case 'Move':moveString(eax,edx);break;
-      case 'TCat':case 'Cat':put(I[sp+1],Array.from(I.subarray(sp+2,sp+count+2),get).join(''));break;
+      case 'TCat':case 'Cat':concatString(I[sp+1],I.subarray(sp+2,sp+count+2),op==='TCat');break;
       case 'LexCmp':eax=lexCmp(eax,edx);break
       case 'IOClose':eax=io.closeUnit?.(io.unit)??0;break;
       case 'SetUnit':io.unit=eax;break;
@@ -227,7 +243,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

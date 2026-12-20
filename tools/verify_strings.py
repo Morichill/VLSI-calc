@@ -26,3 +26,27 @@ text=json.dumps(cases)+'\n'
 if '--write' in sys.argv:path.write_bytes(text.encode())
 else:assert path.read_text()==text
 print(len(cases),set(v for a,b,v,c in cases),cases[:9])
+
+def concatenate(name,width,parts):
+    m=Machine()
+    m.m.mem_write(0x90000,b'#'*24)
+    sp=0xeff00
+    m.w(SP,sp)
+    m.put(sp,0xffff0)
+    m.put(sp+4,len(parts))
+    for i,text in enumerate(['']+parts):
+        addr=0x90000+i*256
+        if text:m.m.mem_write(addr,text.encode('latin1'))
+        m.put(addr+128,addr)
+        m.put(addr+132,len(text) if i else width)
+        m.put(sp+8+4*i,addr+128)
+    m.run(sym['RT@'+name])
+    return [name,width,parts,m.word(0x90084),bytes(m.m.mem_read(0x90000,24)).decode('latin1')]
+
+cases=[concatenate(name,w,parts) for name in ['Cat','TCat'] for w in [0,1,3,5,10,16]
+       for parts in [[],[''],['A','B '],['A\0B','\xff'],['','\t','C','D'],['ABC',' DEF ',' G']]]
+path=Path('tests/watcom_concat.json')
+text=json.dumps(cases)+'\n'
+if '--write' in sys.argv:path.write_bytes(text.encode())
+else:assert path.read_text()==text
+print(len(cases),'concatenations')

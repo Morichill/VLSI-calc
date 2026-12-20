@@ -263,3 +263,18 @@ for(const [a,b,expected,copy] of require('./watcom_strings.json')){
  assert.equal(buf.toString('latin1',0x90000,0x90000+a.length),copy);
 }
 console.log('100 Watcom string comparisons and moves matched');
+
+for(const [op,width,parts,len,bytes] of require('./watcom_concat.json')){
+ const {I,io}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ buf.fill(35,0x90000,0x90018);
+ const [dest,...args]=['',...parts].map((text,i)=>{
+  const a=0x90000+i*256;
+  buf.write(text,a,'latin1');
+  buf.writeUInt32LE(a,a+128);buf.writeUInt32LE(i?text.length:width,a+132);
+  return a+128;
+ });
+ io.concatString(dest,args,op==='TCat');
+ assert.equal(buf.readUInt32LE(dest+4),len);
+ assert.equal(buf.toString('latin1',0x90000,0x90018),bytes);
+}
+console.log('72 Watcom Cat/TCat fields and descriptor lengths matched');
