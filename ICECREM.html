@@ -57133,14 +57133,15 @@ Object.assign(strings,{
  clearHistory:'Очистить историю|Clear history|清除历史',draft:'Автосохранение на этом компьютере|Autosave on this computer|在此设备自动保存',discardDraft:'Удалить черновик|Delete draft|删除草稿',projectName:'Имя проекта|Project name|项目名',sourceFolder:'Папка ссылки|Linked directory|关联目录',linked:'Привязано файлов|Files linked|已关联文件',
 });
 const draftKey='vlsi.session.1',recentKey='vlsi.recent.1',autoKey='vlsi.autosave.1';
-const bytesOf=s=>new TextEncoder().encode(s).length;
+const recentLimit=900000;
+const bytesOf=s=>new Blob([s]).size;
 const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount');
 let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,automatic=true,recovery=null,recent=[];
 try{
   automatic=localStorage.getItem(autoKey)!=='off';
   recovery=localStorage.getItem(draftKey);
   recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
-  if(!Array.isArray(recent))recent=[];
+  if(!Array.isArray(recent)||recent.length>5||recent.reduce((n,v)=>n+(v?.raw?.length??Infinity),0)>recentLimit)recent=[];
 }catch{automatic=false}
 function builtinFiles(source){
   return Object.fromEntries(iceDependencies(source,examples).filter(d=>!d.missing).map(d=>[d.key,examples[d.key]]));
@@ -57165,7 +57166,17 @@ function scheduleDraft(){
 }
 function saveDraft(){
   if(!automatic||recovery||!docs.length)return;
-  try{localStorage.setItem(draftKey,JSON.stringify(projectState()));$('draftNote').textContent=''}
+  try{
+    const state=projectState();
+    // Skip serializing known oversized drafts. Keep the last recoverable copy.
+    let chars=0;
+    for(const route of state.routes){
+      chars+=route.source.length;
+      for(const text of Object.values(route.files))chars+=text.length;
+      if(chars>5*1024*1024)throw RangeError('draft');
+    }
+    localStorage.setItem(draftKey,JSON.stringify(state));$('draftNote').textContent='';
+  }
   catch{$('draftNote').textContent=tr('draftError')}
 }
 window.addEventListener('pagehide',saveDraft);
@@ -57225,17 +57236,33 @@ function hydrate(raw){
   return true;
 }
 function failProject(info=''){dialog(tr('project'),'<p>'+tr('projectError')+'</p><p>'+esc(info)+'</p>')}
+let projectReadMs=0;
 async function importProject(file){
-  try{const raw=await file.text();if(hydrate(raw))keepVersion(raw)}
-  catch{failProject(file.name)}
+  const start=performance.now();
+  try{
+    const raw=await file.text();
+    projectReadMs=performance.now()-start;
+    acceptProject(file.name,raw);
+  }catch{failProject(file.name)}
+}
+function acceptProject(name,raw){
+  try{if(hydrate(raw))keepVersion(raw)}
+  catch{failProject(name)}
 }
 function keepVersion(raw){
-  const list=[{raw,date:Date.now(),name:projectName},...recent.filter(x=>x.raw!==raw)].slice(0,5);
+  if(raw.length>recentLimit)return;
+  const list=[{raw,date:Date.now(),name:projectName}];
+  let chars=raw.length;
+  for(const item of recent){
+    if(item.raw===raw)continue;
+    if(list.length===5||chars+item.raw.length>recentLimit)break;
+    list.push(item);chars+=item.raw.length;
+  }
   recent=list;
   if(!automatic)return;
   try{
     const cache=list.slice();
-    while(cache.length&&JSON.stringify(cache).length>900000)cache.pop();
+    while(cache.length&&JSON.stringify(cache).length>recentLimit)cache.pop();
     localStorage.setItem(recentKey,JSON.stringify(cache));
   }catch{$('draftNote').textContent=tr('draftError')}
 }
@@ -57324,7 +57351,7 @@ function projectDialog(note=''){
   dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
     btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+'</div>'+
     '<p>'+tr('dataHint')+'</p><div class="actions"><input id="routeName" value="'+esc(fileName)+'">'+btn('renameTab','rename')+btn('closeTab','closeTab')+'</div>'+
-    '<h3>'+tr('dependency')+' · '+sizeOf($('editor').value+Object.values(files).join(''))+'</h3><div id="deps"><b>'+esc(fileName)+'</b> · '+sizeOf($('editor').value)+list(deps)+
+    '<h3>'+tr('dependency')+' · '+(bytesOf($('editor').value)+Object.values(files).reduce((s,v)=>s+bytesOf(v),0)).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount')+'</h3><div id="deps"><b>'+esc(fileName)+'</b> · '+sizeOf($('editor').value)+list(deps)+
     Object.keys(files).filter(k=>!all.some(d=>d.key===k)).map(k=>'<div>'+esc(k)+' · '+sizeOf(files[k])+'</div>').join('')+'</div>'+
     '<div class="actions">'+btn('attach','addFiles')+'<select aria-label="'+tr('sourceFolder')+'" id="refPath">'+(folders.length?folders:['']).map(p=>opt(p,p||'./')).join('')+'</select>'+btn('rebind','relink')+'</div><p>'+esc(note)+'</p>'+
     '<input type="file" id="folderInput" webkitdirectory multiple hidden><input type="file" id="projectInput" accept=".vlsi" hidden><input type="file" id="dataInput" multiple hidden>'+
@@ -57385,7 +57412,7 @@ document.addEventListener('keydown',e=>{
   if(!$('dialog').open&&e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();projectDialog();$('writeProject').click()}
 });
 
-window.studioDesktop?.onProject((name,text)=>importProject(new File([text],name)));
+window.studioDesktop?.onProject(acceptProject);
 
 'use strict';
 Object.assign(strings,{
