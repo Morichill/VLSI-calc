@@ -1062,10 +1062,18 @@ io.endAbortDialog=function(slot,host=()=>{}){
 };
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
 // WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
-io.paintAbort=function(dialog,host){
+io.setPercent=function(value,host=io.dialogHost){
+  I[0x7ddd0>>2]=value;
+  io.onPercent?.(value);
+  if(!host)return;
+  const dialog=()=>view.getUint16(0x7ddae+2*I[0x7ddd4>>2],true);
+  host('SETDLGITEMINT',dialog(),500,value&65535,0);
+  io.paintAbort(dialog(),host,value);
+};
+io.paintAbort=function(dialog,host,explicit){
   const item=host('GETDLGITEM',dialog&65535,506)&65535;
   host('INVALIDATERECT',item,0,1);
-  const percent=I[0x7ddd0>>2];
+  const percent=explicit??I[0x7ddd0>>2];
   host('UPDATEWINDOW',item);
   const dc=host('GETDC',item)&65535;
   const [x,y,right,bottom]=host('GETCLIENTRECT',item);
@@ -2101,6 +2109,7 @@ exit6: {
   eax=eax&255;
   z=eax=(eax+(1))|0;
   I[(0x7af94)>>2]=eax|0;
+  if(io.dialogHost)io.startDialog(eax,io.dialogHost);
 }
   s[t-1]=F[(0x7aff0)>>2]; t--;
   s[t]=s[t]-F[(0x69a78)>>2];
@@ -2585,6 +2594,7 @@ exit43: {
   if(io.cover)io.cover[323624]|=(z>0?1:2); if(z>0){break exit42};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -2937,6 +2947,7 @@ exit56: {
   if(io.cover)io.cover[325144]|=(z>0?1:2); if(z>0){break exit55};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -4562,6 +4573,7 @@ exit159: {
   if(io.cover)io.cover[332012]|=(z>0?1:2); if(z>0){break exit158};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -4862,6 +4874,7 @@ exit182: {
   if(io.cover)io.cover[333131]|=(z>0?1:2); if(z>0){break exit181};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -4991,6 +5004,7 @@ exit188: {
   t++;
   eax=localI[81]|0;
   edx=I[(0x63a34)>>2]|0;
+  io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=io.cancelTest(eax);
@@ -5137,6 +5151,7 @@ exit195: {
   t++;
   eax=localI[82]|0;
   edx=I[(0x63a34)>>2]|0;
+  io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
 }
   if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);
@@ -5385,6 +5400,7 @@ exit228: {
   if(io.cover)io.cover[335617]|=(z>0?1:2); if(z>0){break exit227};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
   throw Error("MODEL");
@@ -5516,6 +5532,7 @@ exit234: {
   t++;
   eax=I[(esp + 0x104)>>2]|0;
   edx=I[(0x63a34)>>2]|0;
+  io.setPercent(eax);
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=io.cancelTest(eax);
@@ -5627,6 +5644,7 @@ exit248: {
   if(io.cover)io.cover[336782]|=(z>0?1:2); if(z>0){break exit247};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   z=I[(0x75410)>>2]-(1|0);
 exit249: {
@@ -6008,6 +6026,7 @@ exit4: {
   if(io.cover)io.cover[347204]|=(z>0?1:2); if(z>0){break exit3};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.startDialog(eax,io.dialogHost);
 }
   eax=I[(0x749a4)>>2]|0;
   ecx=I[(0x749a0)>>2]|0;
@@ -6444,6 +6463,7 @@ exit41: {
   if(io.cover)io.cover[348762]|=(z>0?1:2); if(z>0){break exit40};
 }
   eax=I[(0x7af94)>>2]|0;
+  if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   z=esp=(esp+(0x8c))|0;
   ebp=I[esp>>2]; esp+=4;
@@ -35836,7 +35856,15 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       case 'PDMODEL':defects();continue;
       case 'XMODEL':oxidationModel();continue;
       case 'IMPLANT':implant();break;
-      case 'OXIDIZE':case 'EPITAXY':thermal(step.cmd==='EPITAXY');break;
+      case 'OXIDIZE':case 'EPITAXY':{
+        let last=-1;
+        io.onPercent=percent=>{
+          if(percent!==last)progress(index,steps.length,step.cmd,{percent});
+          last=percent;
+        };
+        try{thermal(step.cmd==='EPITAXY')}finally{io.onPercent=null}
+        break;
+      }
       case 'DEPOSIT':
         check('OXTHI NOELEM ELEM1 CONC1 ELEM2 CONC2 ELEM3 CONC3 ELEM4 CONC4 ELEM5 CONC5 ELEM6 CONC6');
         sources(false);fp(arg+4,num('OXTHI','um',mesh().ox,1e5));call('DEPOS');break;
@@ -45979,7 +46007,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     if(running!==worker)return;
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
-      liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
+      liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd)+(data.detail?.percent!=null?' · '+data.detail.percent+'%':'');statusText();refreshProgress();return}
     if(!data.error&&!record&&!watch&&payload.length<=65536&&Object.keys(files).length===0)restSolver();
     else cancel();
     lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
@@ -51077,7 +51105,7 @@ function growthStack(r,base=[]){
  }
  const layers=[];
  let depth=0;
- for(const {name,h,x=0} of r.layers.slice().reverse()){
+ for(const {name,h,x=0} of [...(r.template||[]),...r.layers].reverse()){
   if(h<=0)continue;
   labCheck(h>=1e-6,'Слой тоньше 10⁻⁶ нм|Layer below 10⁻⁶ nm|层厚低于10⁻⁶ nm');
   layers.push({name,a:depth,b:depth+h,x0:x,x1:x,sigma:0});
@@ -51270,6 +51298,7 @@ function mbeKinetics(p){
 
 // A schematic reconstruction, not a spatial solution of the diffusion equation.
 function mbeMap(row,share){
+ share=row.localShare??share;
  const cells=[],nx=48,ny=24;
  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
   const edge=((x+Math.round(1.5*Math.sin(y*.45)))%12+12)%12/12;
@@ -51382,11 +51411,11 @@ function mbeAdvance(pool,c,F,dt,capture=c.step+c.island){
  pool.error=pool.incident-pool.rejected-pool.mobile-pool.film-pool.des;
  return film;
 }
-function mbeSchedule(p){
+function mbeSchedule(p,boundaries=[]){
  const open=p.stop-p.delay,mode=p.mode;
  labCheck(open>=.001&&open*p.flux<=160&&Number.isInteger(p.pairs),
   'Экспозиция ≥ 1 мс, F·Δt ≤ 160, целое число пар.|Exposure ≥ 1 ms, F·Δt ≤ 160, integer pair count.|曝光时间 ≥ 1 ms，F·Δt ≤ 160，周期数为整数。');
- const edges=[p.delay,p.stop];
+ const edges=[p.delay,p.stop,...boundaries];
  if(mode==='multi')for(let i=0;i<p.pairs;i++){
   if(i)edges.push(p.delay+open*i/p.pairs);
   edges.push(p.delay+open*(i+p.duty)/p.pairs);
@@ -51406,13 +51435,18 @@ function mbeSchedule(p){
  if(p.hold)for(let i=1;i<=64;i++)times.push(p.stop+p.hold*(i/64)**2);
  return times;
 }
-function mbeProgram(p){
- const preset=mbePrograms.find(v=>v[0]===p.mode);
+function mbeProgram(p,recipe=null){
+ const preset=recipe?[p.mode,recipe.label]:mbePrograms.find(v=>v[0]===p.mode);
  labCheck(preset);
  const [mode,label,dopant]=preset;
- const times=mbeSchedule(p),open=p.stop-p.delay,base=mode==='antimony'?1:0;
+ const times=mbeSchedule(p,recipe?.edges),open=p.stop-p.delay,base=recipe?.base??(mode==='antimony'?1:0);
  const sites=mbeGeometry(p,base,base).sites;
  const Si=mbeChannel(p,sites,'Si',p.flux),Ge=mbeChannel(p,sites,'Ge',p.flux);
+ const stages=recipe?.stages.map(stage=>{
+  const params={...p,T:stage.T,coherent:stage.coherent};
+  return {...stage,params,Si:mbeChannel(params,sites,'Si',p.flux),Ge:mbeChannel(params,sites,'Ge',p.flux)};
+ });
+ let arrivals=0,migrationSum=0;
  let impurity=null;
  if(dopant){
   const table=labNumericLines(p.constants,6);
@@ -51432,9 +51466,15 @@ function mbeProgram(p){
  for(let i=0;i<times.length;i++){
   const t=times[i],dt=i?t-times[i-1]:0,mid=t-dt/2;
   const u=(mid-p.delay)/open,beam=u>=0&&u<1?p.flux:0;
-  const x=beam?composition(u):0;
-  const a=mbeAdvance(s,Si,beam*(1-x),dt),b=mbeAdvance(g,Ge,beam*x,dt);
-  const atoms=a+b,geom=mbeGeometry(p,atoms?b/atoms:base,base);
+  const phase=recipe?recipe.edges.filter(edge=>mid>=edge).length:0;
+  const stage=stages?.[phase],si=stage?.Si??Si,ge=stage?.Ge??Ge;
+  const x=beam?(stage?.x??composition(u)):0;
+  const a=mbeAdvance(s,si,beam*(1-x),dt),b=mbeAdvance(g,ge,beam*x,dt);
+  const atoms=a+b,geom=mbeGeometry(stage?.params??p,atoms?b/atoms:base,base);
+  if(stage){
+   const nSi=beam*(1-x)*dt*si.sticking,nGe=beam*x*dt*ge.sticking;
+   arrivals+=nSi+nGe;migrationSum+=nSi*si.migration+nGe*ge.migration;
+  }
   const du=atoms*sites/geom.sites,dh=du*geom.unit;
   h+=dh;units+=du;
   const pulse=mode!=='delta'||(mid>=p.delay+p.pulse&&mid<p.delay+p.pulse+p.length);
@@ -51445,9 +51485,10 @@ function mbeProgram(p){
    dx=mbeAdvance(d,impurity,fluxX,dt,bury*trap/(bury+trap));
   }
   const step=s.step+g.step,film=s.film+g.film;
+  const localShare=atoms?(a*si.step/(si.step+si.island)+b*ge.step/(ge.step+ge.island))/atoms:0;
   const slice=mode==='multi'?2*Math.floor(u*p.pairs)+x:Math.floor(48*u);
   if(dh>0){
-   const key=beam?slice:Infinity;
+   const key=recipe?phase:beam?slice:Infinity;
    if(!bins.has(key))bins.set(key,{h:0,Ge:0,host:0,X:0});
    const bin=bins.get(key);
    bin.h+=dh;bin.Ge+=b;bin.host+=atoms;bin.X+=dx;
@@ -51455,6 +51496,7 @@ function mbeProgram(p){
   maxMobile=Math.max(maxMobile,s.mobile+g.mobile);
   residual=Math.max(residual,Math.abs(s.error),Math.abs(g.error),Math.abs(d.error));
   rows.push({t,beam,xBeam:x,fluxX,units,h,theta:units%1,step,island:film-step,
+   ...(stage?{phase:phase+1,localShare,T:stage.T,sSi:si.sticking,sGe:ge.sticking,normal:geom.normal}:{}),
    Si:s.film,Ge:g.film,mobile:s.mobile+g.mobile,rejected:s.rejected+g.rejected,
    des:s.des+g.des,incident:s.incident+g.incident,errorSi:s.error,errorGe:g.error,
    xGe:atoms?b/atoms:0,incidentX:d.incident,mobileX:d.mobile,desX:d.des,rejectedX:d.rejected,
@@ -51463,7 +51505,7 @@ function mbeProgram(p){
  }
  const final=rows.at(-1),host=final.Si+final.Ge,xGe=final.Ge/host;
  const stepShare=final.step/host,unit=h/units;
- const migration=(s.incident*Si.sticking*Si.migration+g.incident*Ge.sticking*Ge.migration)/
+ const migration=stages?migrationSum/arrivals:(s.incident*Si.sticking*Si.migration+g.incident*Ge.sticking*Ge.migration)/
   (s.incident*Si.sticking+g.incident*Ge.sticking);
  for(const r of rows){
   r.depth_nm=h-r.h;
@@ -51482,6 +51524,7 @@ function mbeProgram(p){
  const used=p.observed||period,hPeriod=used?open*unit/used:null,xrr=p.xrr||null;
  const layers=mbeSliceStack([...bins.values()],dopant,base);
  return {label,Si,Ge,sites,unit,stepShare,migration,rows,final,maxMobile,residual,
+  ...(stages?{stages:stages.map(({params,...stage},i)=>({...stage,h:bins.get(i)?.h??0}))}:{}),
   misfit:mbeGeometry(p,xGe,base).misfit,normal:mbeGeometry(p,xGe,base).normal,
   period,used,hPeriod,xrr,peaks,periodError:xrr&&used?hPeriod-xrr:null,modelError:xrr?h-xrr:null,
   layers,xGe,dopant,impurity,inventory:{Si:s,Ge:g,X:d},open};
@@ -51543,6 +51586,136 @@ growthLab({
   showApplicable();
  },
  run:mbeProgram,view:mbeProgramView
+});
+
+'use strict';
+const mbeStructures=[
+ ['buffer','Ge/Si · буфер|Ge/Si · buffer|Ge/Si · 缓冲层'],
+ ['well','Ge · квантовая яма|Ge · quantum well|Ge · 量子阱'],
+ ['soi','Si / SOI'],['vicinal','Si · ступени|Si · vicinal|Si · 台阶'],
+ ['si28','²⁸Si'],['si30','³⁰Si']
+];
+function mbeStructure(p){
+ const label=mbeStructures.find(([id])=>id===p.mode)?.[1];
+ labCheck(label&&p.stop-p.delay>=.001);
+ const open=p.stop-p.delay,edges=[],stages=[];
+ let base=0,mass=null,width=p.width,DScale=1;
+ const stage=(x,T=p.T,coherent=p.coherent)=>stages.push({x,T,coherent});
+ switch(p.mode){
+  case 'buffer':
+   labCheck(p.seedT<=p.T,'T₁ ≤ T₂');
+   edges.push(p.delay+open*p.seedPart);
+   stage(1,p.seedT,p.seedCoherence);
+   stage(1);
+   break;
+  case 'well':
+   base=p.barrier;
+   edges.push(p.delay+open*(1-p.wellPart)/2,p.stop-open*(1-p.wellPart)/2);
+   stage(base);stage(1);stage(base);
+   break;
+  case 'vicinal':
+   width=.5431/4*Number(p.risers)/Math.tan(p.angle*Math.PI/180);
+   stage(0);
+   break;
+  case 'si28':case 'si30':
+   mass=p.mode==='si28'?27.97692653465:29.973770136;
+   DScale=(27.97692653465/mass)**p.massPower;
+   stage(0);
+   break;
+  default:stage(0);
+ }
+ const r=mbeProgram({...p,pairs:1,width,DSi:p.DSi*DScale},{label,base,edges,stages});
+ const atoms=r.final.Si*r.sites*1e14;
+ r.width=width;
+ r.edges=edges;
+ if(p.mode==='buffer'){
+  r.normal=mbeGeometry(p,1,0).normal;
+  for(const layer of r.layers)layer.name='Ge';
+ }else if(p.mode==='well'){
+  // The width is a growth interval, not an electronic confinement length.
+  r.wellHeight=r.stages[1].h;
+  r.peakGe=Math.max(...r.rows.map(row=>row.xGe));
+ }else{
+  for(const layer of r.layers)layer.name=mass?label:'Si';
+ }
+ if(p.mode==='soi'){
+  r.boxDepth=p.cap+r.final.h;
+  if(p.includeSOI==='yes')r.template=[{name:'SiO2',h:p.box},{name:'Si',h:p.cap}];
+  for(const row of r.rows)row.toBOX_nm=p.cap+row.h;
+ }
+ if(mass){
+  r.mass=mass;r.DScale=DScale;
+  r.atoms_cm2=atoms;
+  r.ng_cm2=atoms*mass/depNA*1e9;
+  for(const row of r.rows){
+   row.atoms_cm2=row.Si*r.sites*1e14;
+   row.ng_cm2=row.atoms_cm2*mass/depNA*1e9;
+  }
+ }
+ return r;
+}
+function mbeStructureView(r){
+ const text=labText,p=r.input;
+ const summary=r.stages.map((stage,i)=>({
+  '#':i+1,'T, K':stage.T,'x Ge':stage.x,'Δt, s':(r.edges[i]??p.stop)-(r.edges[i-1]??p.delay),
+  'h, nm':stage.h,'s Si':stage.Si.sticking,'s Ge':stage.Ge.sticking,
+  'L Si, nm':stage.Si.migration,'L Ge, nm':stage.Ge.migration
+ }));
+ let info='';
+ if(p.mode==='well'){
+  info=labMetrics({'Ge, nm':r.wellHeight,'max x Ge':r.peakGe})+
+   '<small>'+text('Ширина относится к интервалу подачи Ge. Энергетические уровни здесь не рассчитываются.|Width covers the Ge exposure interval. Energy levels are outside this model.|宽度指锗沉积区间。此处不计算能级。')+'</small>'+
+   depCurve(r.rows,'depth_nm',['xBeam','xGe'],'z, nm','Ge');
+ }else if(p.mode==='buffer'){
+  info=depCurve(r.rows,'t',['T'],'t, s','K')+depCurve(r.rows,'t',['h'],'t, s','nm');
+ }else if(p.mode==='soi'){
+  info=labMetrics({'Si + epi, nm':r.boxDepth,'BOX, nm':p.box})+
+   '<small>'+text('Для XRR укажите толщину прироста без шаблона. BOX не меняет заданную температуру поверхности.|Enter the added film alone for XRR. BOX does not change the specified surface temperature.|XRR 仅输入新增薄膜厚度。埋氧层不改变设定表面温度。')+'</small>'+
+   depCurve(r.rows,'t',['toBOX_nm'],'t, s','nm');
+ }else if(p.mode==='vicinal'){
+  info=labMetrics({'W, nm':r.width,'L / W':r.migration/r.width,'Δz, nm':.5431/4*Number(p.risers)});
+ }else{
+  info=labMetrics({'m, u':r.mass,'D / D₂₈':r.DScale,'N, cm⁻²':r.atoms_cm2,'ng/cm²':r.ng_cm2})+
+   depCurve(r.rows,'t',['ng_cm2'],'t, s','ng/cm²');
+ }
+ return '<h3>'+text(r.label)+'</h3>'+info+rsTable(summary)+
+  '<small>'+text('Последняя стадия включает прирост за выдержку. Доли Ge в таблице относятся к потоку.|Last stage includes growth during hold. Table lists Ge beam fractions.|最后阶段含停留期间的生长量。表中为 Ge 束流比例。')+'</small>'+
+  mbeView({...r,label:text(r.label)});
+}
+growthLab({
+ name:'mbeStructure',title:'МЛЭ · структуры и изотопы|MBE · structures and isotopes|分子束外延 · 结构与同位素',
+ hint:'Поток в слоях подложки (001) за секунду. T — температура основной стадии. Для ямы заданы равные времена барьеров. Для изотопов показатель α задаёт гипотезу D ∝ m⁻ᵅ. Ноль отключает поправку. Измерения XRR и RHEED необязательны.|Flux in (001) substrate layers per second. T is the main temperature. Equal barrier times for the well. Isotope hypothesis D ∝ m⁻ᵅ, zero disables scaling. XRR and RHEED measurements are optional.|通量单位为 (001) 衬底层/秒。T 为主阶段温度。量子阱两侧势垒时间相同。同位素假设 D ∝ m⁻ᵅ，零表示关闭。XRR 与 RHEED 测量可选。',
+ fields:[['mode','Структура|Structure|结构',mbeStructures],
+  ...mbeBaseSheet.fields.filter(([k])=>['T','flux','delay','stop','hold','width','coherent'].includes(k)),
+  ['seedT','T₁, K',600,350,1200],['seedPart','Δt₁ / Δt',.2,.01,.99],
+  ['seedCoherence','Когерентность 1|Coherency 1|相干比例 1',1,0,1],
+  ['barrier','x Ge · барьер|x Ge · barrier|x Ge · 势垒',.8,0,.99],
+  ['wellPart','Δt Ge / Δt',.4,.01,.99],
+  ['cap','Si SOI, nm',20,.1,1e5],['box','SiO₂ BOX, nm',145,.1,1e5],
+  ['includeSOI','В стек|To stack|加入叠层',[['no','Только прирост|Film only|仅新增薄膜'],['yes','С шаблоном SOI|Include SOI|含 SOI 模板']]],
+  ['angle','Разориентация, °|Miscut, °|偏切角, °',.2,.005,5],
+  ['risers','Ступень|Step|台阶',[['1','a/4'],['2','a/2']]],
+  ['massPower','α · D(m)',0,0,1],
+  ...mbeBaseSheet.fields.filter(([k])=>!['face','T','flux','delay','stop','hold','width','coherent'].includes(k))],
+ setup(ctx){
+  mbeBaseSheet.setup(ctx);
+  const selector=$(ctx.id('mode'));
+  function refresh(){
+   const mode=selector.value;
+   const groups={buffer:['seedT','seedPart','seedCoherence'],well:['barrier','wellPart'],
+    soi:['cap','box','includeSOI'],vicinal:['angle','risers']};
+   const allowed=new Set(groups[mode]||['massPower']);
+   if(mode!=='vicinal')allowed.add('width');
+   if(mode==='buffer'||mode==='well')allowed.add('coherent');
+   for(const k of [...Object.values(groups).flat(),'massPower','width','coherent']){
+    const el=$(ctx.id(k));
+    el.parentElement.style.display=allowed.has(k)?'':'none';
+    if(!allowed.has(k)&&el.type==='number'&&!el.validity.valid)el.value=el.defaultValue;
+   }
+  }
+  selector.onchange=refresh;refresh();
+ },
+ run:mbeStructure,view:mbeStructureView
 });
 
 'use strict';
@@ -55800,7 +55973,7 @@ function replayRun(data,signal){
  });
 }
 async function replayEnvironment(){
- return {version:'VLSI Studio 0.34.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
+ return {version:'VLSI Studio 0.35.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
   constants:await replayHash(JSON.stringify([impGrid,oxidationRef,thermalRef,epiRef])),
   platform:window.studioDesktop?.platform||navigator.userAgentData?.platform||'browser',
   arch:window.studioDesktop?.architecture||'?',lang:['ru','en','zh'][lang]};
@@ -57674,7 +57847,10 @@ function refreshProgress(){
   if(!$('stepLabel')||!$('dialog').open)return;
   const d=liveStep;
   $('stepLabel').textContent=lastError||(!worker?tr(result?'done':'changed'):progress||tr('wait'));
-  if(d){$('barProgress').max=d.n;$('barProgress').value=worker?d.i+1:result?d.n:0}
+  if(d){
+    const fractional=d.detail?.percent==null?1:Math.min(1,Math.max(0,d.detail.percent/100));
+    $('barProgress').max=d.n;$('barProgress').value=worker?d.i+fractional:result?d.n:0;
+  }
   $('liveError').textContent=d?.detail?.error!=null?tr('error')+' '+fmt(d.detail.error,5)+' · '+tr('best')+' '+fmt(d.detail.best,5):'';
   $('stopRun').disabled=!worker;
   $('stopRun').onclick=()=>{$('run').click();refreshProgress()};
