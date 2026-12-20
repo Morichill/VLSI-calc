@@ -223,6 +223,11 @@ const io=(()=>{
   function integerStore(v){
     return v>=-2147483648&&v<=2147483647?v|0:-2147483648;
   }
+  function idiv(a,b){
+    a|=0;b|=0;
+    if(!b||a===-2147483648&&b===-1)bad();
+    return [(a/b)|0,(a%b)|0];
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
     return integerStore(r);
@@ -308,7 +313,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -21617,7 +21622,7 @@ case 0x49d6a:
   edx=eax|0;
   ebx=2|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   s[t]=s[t]-F[(0x7e3e8)>>2];
   s[t]=s[t]*F[(esp + 0x24)>>2];
   s[t+1]=s[t+1]*s[t]; t++;
@@ -21643,7 +21648,7 @@ case 0x49df2:
   z=edx=(edx-(1))|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   ebp=1|0;
   I[(esp + 0x28)>>2]=eax|0;
   z=eax-(ebp|0);
@@ -21724,7 +21729,7 @@ case 0x49f22:
   edx=eax|0;
   ebx=9|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   eax=I[(edx*4 + 0x63768)>>2]|0;
   I[(0x6375c)>>2]=eax|0;
 case 0x49f3c:
@@ -23728,7 +23733,7 @@ repeat2: for(;;){
   localI[7]=eax|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%esi; eax=Math.trunc(eax/esi);
+  [eax,edx]=io.idiv(eax,esi);
   ebp=I[(0x749a4)>>2]|0;
   z=ebp=(ebp-(I[(0x749a0)>>2]))|0;
   edx=(ebp + 2)|0;
@@ -23742,13 +23747,13 @@ repeat2: for(;;){
   edi=eax|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%esi; eax=Math.trunc(eax/esi);
+  [eax,edx]=io.idiv(eax,esi);
   esi=eax|0;
   edx=(ebp + 3)|0;
   ebp=3|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ebp; eax=Math.trunc(eax/ebp);
+  [eax,edx]=io.idiv(eax,ebp);
   localF[3]=s[t]; t++;
   s[t-1]=localI[7]; t--;
   s[t]=s[t]*localF[6];
@@ -23860,7 +23865,7 @@ exit19: {
   ecx=3|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ecx; eax=Math.trunc(eax/ecx);
+  [eax,edx]=io.idiv(eax,ecx);
   z=ebx=(ebx+(4))|0;
   z=ebx=(ebx+(eax))|0;
   eax=I[(0x749a4)>>2]|0;
@@ -23900,7 +23905,7 @@ exit23: {
   ecx=3|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ecx; eax=Math.trunc(eax/ecx);
+  [eax,edx]=io.idiv(eax,ecx);
   z=ebx=(ebx+(3))|0;
 }
   z=ebx=(ebx+(eax))|0;
@@ -29895,7 +29900,7 @@ case 0x34b39:
   ecx=9|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ecx; eax=Math.trunc(eax/ecx);
+  [eax,edx]=io.idiv(eax,ecx);
   esi=1|0;
   ebp=eax|0;
   z=eax-(esi|0);
@@ -30191,7 +30196,7 @@ case 0x35015:
   ebx=9|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   z=ecx=(ecx^(ecx))|0;
   ebp=1|0;
   I[(0x7e110)>>2]=ecx|0;
@@ -30246,7 +30251,7 @@ case 0x350d4:
   ebx=9|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   edi=1|0;
   ebp=eax|0;
   z=eax-(edi|0);
@@ -30867,7 +30872,7 @@ case 0x35b37:
   ebx=9|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   ecx=1|0;
   esi=eax|0;
   z=eax-(ecx|0);
@@ -31167,7 +31172,7 @@ case 0x36067:
   ebx=9|0;
   eax=edx|0;
   edx>>=0x1f;
-  edx=eax%ebx; eax=Math.trunc(eax/ebx);
+  [eax,edx]=io.idiv(eax,ebx);
   ecx=1|0;
   esi=eax|0;
   z=eax-(ecx|0);

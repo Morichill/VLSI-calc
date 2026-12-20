@@ -179,6 +179,11 @@ const io=(()=>{
   function integerStore(v){
     return v>=-2147483648&&v<=2147483647?v|0:-2147483648;
   }
+  function idiv(a,b){
+    a|=0;b|=0;
+    if(!b||a===-2147483648&&b===-1)bad();
+    return [(a/b)|0,(a%b)|0];
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
     return integerStore(r);
@@ -264,7 +269,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

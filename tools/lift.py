@@ -119,7 +119,7 @@ def translate(i):
     if m=='sar':
         return a+'>>='+b
     if m=='idiv':
-        return 'edx=eax%'+a+'; eax=Math.trunc(eax/'+a+')'
+        return '[eax,edx]=io.idiv(eax,'+a+')'
     if m.startswith('j'):
         if m == 'jmp':
             return 'pc='+a+'; continue'

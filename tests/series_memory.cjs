@@ -316,3 +316,14 @@ for(const [offset,x,memory,loaded] of require('./cmp_double.json')){
  assert.equal(out.toString('hex'),loaded);
 }
 console.log('18 CMPWRT double stores, guard bytes and reloads matched');
+
+{
+ const {io}=require('../src/kernel')();
+ const cases=require('./watcom_idiv.json');
+ assert.equal(new Set(cases.map(v=>v[1])).size,13);
+ for(const [proc,address,a,b,expected] of cases){
+  if(expected===null)assert.throws(()=>io.idiv(a,b),/PROFILE/);
+  else assert.deepEqual(io.idiv(a,b),expected,proc+' '+address.toString(16));
+ }
+ console.log(cases.length,'Watcom IDIV results and arithmetic exceptions matched');
+}
