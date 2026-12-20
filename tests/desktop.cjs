@@ -131,6 +131,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#devicePhysics');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#pulseHeatLab');
+    assert.equal(await page.locator('#pulseHeat_mode option').count(),20);
+    assert(await page.isEnabled('#sheetCSV'));
+    assert.equal(await page.locator('#sheetResult svg').count(),4);
     await page.click('#electroMapLab');
     assert.equal(await page.locator('#electroMap_pair option').count(),20);
     assert(await page.isVisible('#emMap'));
