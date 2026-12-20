@@ -30605,8 +30605,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4901"
  },
  {
   "id": 4902,
@@ -30614,8 +30614,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4901"
  },
  {
   "id": 4903,
@@ -30623,8 +30623,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4901"
  },
  {
   "id": 4904,
@@ -30632,8 +30632,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4901"
  },
  {
   "id": 4905,
@@ -30641,8 +30641,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4901"
  },
  {
   "id": 4906,
@@ -30650,8 +30650,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4901"
  },
  {
   "id": 4907,
@@ -30659,8 +30659,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4901"
  },
  {
   "id": 4908,
@@ -30668,8 +30668,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4901"
  },
  {
   "id": 4909,
@@ -30677,8 +30677,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4901"
  },
  {
   "id": 4910,
@@ -30686,8 +30686,8 @@
   "section": "Надёжность",
   "topic": "Пробой затворного SiO₂",
   "action": "Пробой затворного SiO₂ · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4901"
  },
  {
   "id": 4911,
@@ -30695,8 +30695,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4911"
  },
  {
   "id": 4912,
@@ -30704,8 +30704,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4911"
  },
  {
   "id": 4913,
@@ -30713,8 +30713,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4911"
  },
  {
   "id": 4914,
@@ -30722,8 +30722,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4911"
  },
  {
   "id": 4915,
@@ -30731,8 +30731,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4911"
  },
  {
   "id": 4916,
@@ -30740,8 +30740,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4911"
  },
  {
   "id": 4917,
@@ -30749,8 +30749,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4911"
  },
  {
   "id": 4918,
@@ -30758,8 +30758,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4911"
  },
  {
   "id": 4919,
@@ -30767,8 +30767,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4911"
  },
  {
   "id": 4920,
@@ -30776,8 +30776,8 @@
   "section": "Надёжность",
   "topic": "Пробой HfO₂",
   "action": "Пробой HfO₂ · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4911"
  },
  {
   "id": 4921,
@@ -30785,8 +30785,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4921"
  },
  {
   "id": 4922,
@@ -30794,8 +30794,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4921"
  },
  {
   "id": 4923,
@@ -30803,8 +30803,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4921"
  },
  {
   "id": 4924,
@@ -30812,8 +30812,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4921"
  },
  {
   "id": 4925,
@@ -30821,8 +30821,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4921"
  },
  {
   "id": 4926,
@@ -30830,8 +30830,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4921"
  },
  {
   "id": 4927,
@@ -30839,8 +30839,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4921"
  },
  {
   "id": 4928,
@@ -30848,8 +30848,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4921"
  },
  {
   "id": 4929,
@@ -30857,8 +30857,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4921"
  },
  {
   "id": 4930,
@@ -30866,8 +30866,8 @@
   "section": "Надёжность",
   "topic": "Отрицательная BTI",
   "action": "Отрицательная BTI · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4921"
  },
  {
   "id": 4931,
@@ -30875,8 +30875,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4931"
  },
  {
   "id": 4932,
@@ -30884,8 +30884,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4931"
  },
  {
   "id": 4933,
@@ -30893,8 +30893,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4931"
  },
  {
   "id": 4934,
@@ -30902,8 +30902,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4931"
  },
  {
   "id": 4935,
@@ -30911,8 +30911,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4931"
  },
  {
   "id": 4936,
@@ -30920,8 +30920,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4931"
  },
  {
   "id": 4937,
@@ -30929,8 +30929,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4931"
  },
  {
   "id": 4938,
@@ -30938,8 +30938,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4931"
  },
  {
   "id": 4939,
@@ -30947,8 +30947,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4931"
  },
  {
   "id": 4940,
@@ -30956,8 +30956,8 @@
   "section": "Надёжность",
   "topic": "Положительная BTI",
   "action": "Положительная BTI · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4931"
  },
  {
   "id": 4941,
@@ -30965,8 +30965,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4941"
  },
  {
   "id": 4942,
@@ -30974,8 +30974,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4941"
  },
  {
   "id": 4943,
@@ -30983,8 +30983,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4941"
  },
  {
   "id": 4944,
@@ -30992,8 +30992,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4941"
  },
  {
   "id": 4945,
@@ -31001,8 +31001,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4941"
  },
  {
   "id": 4946,
@@ -31010,8 +31010,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4941"
  },
  {
   "id": 4947,
@@ -31019,8 +31019,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4941"
  },
  {
   "id": 4948,
@@ -31028,8 +31028,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4941"
  },
  {
   "id": 4949,
@@ -31037,8 +31037,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4941"
  },
  {
   "id": 4950,
@@ -31046,8 +31046,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители nMOS",
   "action": "Горячие носители nMOS · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4941"
  },
  {
   "id": 4951,
@@ -31055,8 +31055,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4951"
  },
  {
   "id": 4952,
@@ -31064,8 +31064,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4951"
  },
  {
   "id": 4953,
@@ -31073,8 +31073,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4951"
  },
  {
   "id": 4954,
@@ -31082,8 +31082,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4951"
  },
  {
   "id": 4955,
@@ -31091,8 +31091,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4951"
  },
  {
   "id": 4956,
@@ -31100,8 +31100,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4951"
  },
  {
   "id": 4957,
@@ -31109,8 +31109,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4951"
  },
  {
   "id": 4958,
@@ -31118,8 +31118,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4951"
  },
  {
   "id": 4959,
@@ -31127,8 +31127,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4951"
  },
  {
   "id": 4960,
@@ -31136,8 +31136,8 @@
   "section": "Надёжность",
   "topic": "Горячие носители pMOS",
   "action": "Горячие носители pMOS · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4951"
  },
  {
   "id": 4961,
@@ -31145,8 +31145,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4961"
  },
  {
   "id": 4962,
@@ -31154,8 +31154,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4961"
  },
  {
   "id": 4963,
@@ -31163,8 +31163,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4961"
  },
  {
   "id": 4964,
@@ -31172,8 +31172,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4961"
  },
  {
   "id": 4965,
@@ -31181,8 +31181,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4961"
  },
  {
   "id": 4966,
@@ -31190,8 +31190,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4961"
  },
  {
   "id": 4967,
@@ -31199,8 +31199,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4961"
  },
  {
   "id": 4968,
@@ -31208,8 +31208,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4961"
  },
  {
   "id": 4969,
@@ -31217,8 +31217,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4961"
  },
  {
   "id": 4970,
@@ -31226,8 +31226,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Al",
   "action": "Электромиграция Al · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4961"
  },
  {
   "id": 4971,
@@ -31235,8 +31235,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4971"
  },
  {
   "id": 4972,
@@ -31244,8 +31244,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4971"
  },
  {
   "id": 4973,
@@ -31253,8 +31253,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4971"
  },
  {
   "id": 4974,
@@ -31262,8 +31262,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4971"
  },
  {
   "id": 4975,
@@ -31271,8 +31271,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4971"
  },
  {
   "id": 4976,
@@ -31280,8 +31280,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4971"
  },
  {
   "id": 4977,
@@ -31289,8 +31289,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4971"
  },
  {
   "id": 4978,
@@ -31298,8 +31298,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4971"
  },
  {
   "id": 4979,
@@ -31307,8 +31307,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4971"
  },
  {
   "id": 4980,
@@ -31316,8 +31316,8 @@
   "section": "Надёжность",
   "topic": "Электромиграция Cu",
   "action": "Электромиграция Cu · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4971"
  },
  {
   "id": 4981,
@@ -31325,8 +31325,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4981"
  },
  {
   "id": 4982,
@@ -31334,8 +31334,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4981"
  },
  {
   "id": 4983,
@@ -31343,8 +31343,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4981"
  },
  {
   "id": 4984,
@@ -31352,8 +31352,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4981"
  },
  {
   "id": 4985,
@@ -31361,8 +31361,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4981"
  },
  {
   "id": 4986,
@@ -31370,8 +31370,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4981"
  },
  {
   "id": 4987,
@@ -31379,8 +31379,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4981"
  },
  {
   "id": 4988,
@@ -31388,8 +31388,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4981"
  },
  {
   "id": 4989,
@@ -31397,8 +31397,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4981"
  },
  {
   "id": 4990,
@@ -31406,8 +31406,8 @@
   "section": "Надёжность",
   "topic": "Вакансионные пустоты переходов",
   "action": "Вакансионные пустоты переходов · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4981"
  },
  {
   "id": 4991,
@@ -31415,8 +31415,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4991"
  },
  {
   "id": 4992,
@@ -31424,8 +31424,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4991"
  },
  {
   "id": 4993,
@@ -31433,8 +31433,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4991"
  },
  {
   "id": 4994,
@@ -31442,8 +31442,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4991"
  },
  {
   "id": 4995,
@@ -31451,8 +31451,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4991"
  },
  {
   "id": 4996,
@@ -31460,8 +31460,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4991"
  },
  {
   "id": 4997,
@@ -31469,8 +31469,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4991"
  },
  {
   "id": 4998,
@@ -31478,8 +31478,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 4991"
  },
  {
   "id": 4999,
@@ -31487,8 +31487,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 4991"
  },
  {
   "id": 5000,
@@ -31496,8 +31496,8 @@
   "section": "Надёжность",
   "topic": "Миграция под напряжением в металле",
   "action": "Миграция под напряжением в металле · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 4991"
  },
  {
   "id": 5001,
@@ -31505,8 +31505,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5001"
  },
  {
   "id": 5002,
@@ -31514,8 +31514,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5001"
  },
  {
   "id": 5003,
@@ -31523,8 +31523,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5001"
  },
  {
   "id": 5004,
@@ -31532,8 +31532,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5001"
  },
  {
   "id": 5005,
@@ -31541,8 +31541,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5001"
  },
  {
   "id": 5006,
@@ -31550,8 +31550,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5001"
  },
  {
   "id": 5007,
@@ -31559,8 +31559,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5001"
  },
  {
   "id": 5008,
@@ -31568,8 +31568,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5001"
  },
  {
   "id": 5009,
@@ -31577,8 +31577,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5001"
  },
  {
   "id": 5010,
@@ -31586,8 +31586,8 @@
   "section": "Надёжность",
   "topic": "Циклическая усталость контактов",
   "action": "Циклическая усталость контактов · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5001"
  },
  {
   "id": 5011,
@@ -31595,8 +31595,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5011"
  },
  {
   "id": 5012,
@@ -31604,8 +31604,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5011"
  },
  {
   "id": 5013,
@@ -31613,8 +31613,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5011"
  },
  {
   "id": 5014,
@@ -31622,8 +31622,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5011"
  },
  {
   "id": 5015,
@@ -31631,8 +31631,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5011"
  },
  {
   "id": 5016,
@@ -31640,8 +31640,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5011"
  },
  {
   "id": 5017,
@@ -31649,8 +31649,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5011"
  },
  {
   "id": 5018,
@@ -31658,8 +31658,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5011"
  },
  {
   "id": 5019,
@@ -31667,8 +31667,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5011"
  },
  {
   "id": 5020,
@@ -31676,8 +31676,8 @@
   "section": "Надёжность",
   "topic": "Деламинация пассивации",
   "action": "Деламинация пассивации · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5011"
  },
  {
   "id": 5021,
@@ -31685,8 +31685,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5021"
  },
  {
   "id": 5022,
@@ -31694,8 +31694,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5021"
  },
  {
   "id": 5023,
@@ -31703,8 +31703,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5021"
  },
  {
   "id": 5024,
@@ -31712,8 +31712,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5021"
  },
  {
   "id": 5025,
@@ -31721,8 +31721,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5021"
  },
  {
   "id": 5026,
@@ -31730,8 +31730,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5021"
  },
  {
   "id": 5027,
@@ -31739,8 +31739,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5021"
  },
  {
   "id": 5028,
@@ -31748,8 +31748,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5021"
  },
  {
   "id": 5029,
@@ -31757,8 +31757,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5021"
  },
  {
   "id": 5030,
@@ -31766,8 +31766,8 @@
   "section": "Надёжность",
   "topic": "Растрескивание нитрида",
   "action": "Растрескивание нитрида · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5021"
  },
  {
   "id": 5031,
@@ -31775,8 +31775,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5031"
  },
  {
   "id": 5032,
@@ -31784,8 +31784,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5031"
  },
  {
   "id": 5033,
@@ -31793,8 +31793,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5031"
  },
  {
   "id": 5034,
@@ -31802,8 +31802,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5031"
  },
  {
   "id": 5035,
@@ -31811,8 +31811,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5031"
  },
  {
   "id": 5036,
@@ -31820,8 +31820,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5031"
  },
  {
   "id": 5037,
@@ -31829,8 +31829,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5031"
  },
  {
   "id": 5038,
@@ -31838,8 +31838,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5031"
  },
  {
   "id": 5039,
@@ -31847,8 +31847,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5031"
  },
  {
   "id": 5040,
@@ -31856,8 +31856,8 @@
   "section": "Надёжность",
   "topic": "Утечка перехода после облучения",
   "action": "Утечка перехода после облучения · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5031"
  },
  {
   "id": 5041,
@@ -31865,8 +31865,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5041"
  },
  {
   "id": 5042,
@@ -31874,8 +31874,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5041"
  },
  {
   "id": 5043,
@@ -31883,8 +31883,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5041"
  },
  {
   "id": 5044,
@@ -31892,8 +31892,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5041"
  },
  {
   "id": 5045,
@@ -31901,8 +31901,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5041"
  },
  {
   "id": 5046,
@@ -31910,8 +31910,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5041"
  },
  {
   "id": 5047,
@@ -31919,8 +31919,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5041"
  },
  {
   "id": 5048,
@@ -31928,8 +31928,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5041"
  },
  {
   "id": 5049,
@@ -31937,8 +31937,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5041"
  },
  {
   "id": 5050,
@@ -31946,8 +31946,8 @@
   "section": "Надёжность",
   "topic": "Захват заряда в BOX",
   "action": "Захват заряда в BOX · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5041"
  },
  {
   "id": 5051,
@@ -31955,8 +31955,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5051"
  },
  {
   "id": 5052,
@@ -31964,8 +31964,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5051"
  },
  {
   "id": 5053,
@@ -31973,8 +31973,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5051"
  },
  {
   "id": 5054,
@@ -31982,8 +31982,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5051"
  },
  {
   "id": 5055,
@@ -31991,8 +31991,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5051"
  },
  {
   "id": 5056,
@@ -32000,8 +32000,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5051"
  },
  {
   "id": 5057,
@@ -32009,8 +32009,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5051"
  },
  {
   "id": 5058,
@@ -32018,8 +32018,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5051"
  },
  {
   "id": 5059,
@@ -32027,8 +32027,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5051"
  },
  {
   "id": 5060,
@@ -32036,8 +32036,8 @@
   "section": "Надёжность",
   "topic": "Деградация контакта SiC",
   "action": "Деградация контакта SiC · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5051"
  },
  {
   "id": 5061,
@@ -32045,8 +32045,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5061"
  },
  {
   "id": 5062,
@@ -32054,8 +32054,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5061"
  },
  {
   "id": 5063,
@@ -32063,8 +32063,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5061"
  },
  {
   "id": 5064,
@@ -32072,8 +32072,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5061"
  },
  {
   "id": 5065,
@@ -32081,8 +32081,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5061"
  },
  {
   "id": 5066,
@@ -32090,8 +32090,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5061"
  },
  {
   "id": 5067,
@@ -32099,8 +32099,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5061"
  },
  {
   "id": 5068,
@@ -32108,8 +32108,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5061"
  },
  {
   "id": 5069,
@@ -32117,8 +32117,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5061"
  },
  {
   "id": 5070,
@@ -32126,8 +32126,8 @@
   "section": "Надёжность",
   "topic": "Коллапс тока GaN",
   "action": "Коллапс тока GaN · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5061"
  },
  {
   "id": 5071,
@@ -32135,8 +32135,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5071"
  },
  {
   "id": 5072,
@@ -32144,8 +32144,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5071"
  },
  {
   "id": 5073,
@@ -32153,8 +32153,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5071"
  },
  {
   "id": 5074,
@@ -32162,8 +32162,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5071"
  },
  {
   "id": 5075,
@@ -32171,8 +32171,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5071"
  },
  {
   "id": 5076,
@@ -32180,8 +32180,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5071"
  },
  {
   "id": 5077,
@@ -32189,8 +32189,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5071"
  },
  {
   "id": 5078,
@@ -32198,8 +32198,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5071"
  },
  {
   "id": 5079,
@@ -32207,8 +32207,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5071"
  },
  {
   "id": 5080,
@@ -32216,8 +32216,8 @@
   "section": "Надёжность",
   "topic": "Саморазогрев SOI",
   "action": "Саморазогрев SOI · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5071"
  },
  {
   "id": 5081,
@@ -32225,8 +32225,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5081"
  },
  {
   "id": 5082,
@@ -32234,8 +32234,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5081"
  },
  {
   "id": 5083,
@@ -32243,8 +32243,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5081"
  },
  {
   "id": 5084,
@@ -32252,8 +32252,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5081"
  },
  {
   "id": 5085,
@@ -32261,8 +32261,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5081"
  },
  {
   "id": 5086,
@@ -32270,8 +32270,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5081"
  },
  {
   "id": 5087,
@@ -32279,8 +32279,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5081"
  },
  {
   "id": 5088,
@@ -32288,8 +32288,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5081"
  },
  {
   "id": 5089,
@@ -32297,8 +32297,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5081"
  },
  {
   "id": 5090,
@@ -32306,8 +32306,8 @@
   "section": "Надёжность",
   "topic": "Дрейф сопротивления поликремния",
   "action": "Дрейф сопротивления поликремния · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5081"
  },
  {
   "id": 5091,
@@ -32315,8 +32315,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Определить наблюдаемый критерий отказа",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5091"
  },
  {
   "id": 5092,
@@ -32324,8 +32324,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Разделить стрессовый и измерительный интервалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5091"
  },
  {
   "id": 5093,
@@ -32333,8 +32333,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Добавить модель накопления повреждения во времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5091"
  },
  {
   "id": 5094,
@@ -32342,8 +32342,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Проверить восстановление при снятии нагрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5091"
  },
  {
   "id": 5095,
@@ -32351,8 +32351,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Сформировать выборку с правым цензурированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5091"
  },
  {
   "id": 5096,
@@ -32360,8 +32360,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Сопоставить распределения Вейбулла и логнормальное",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5091"
  },
  {
   "id": 5097,
@@ -32369,8 +32369,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Оценить коэффициент ускорения по двум режимам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5091"
  },
  {
   "id": 5098,
@@ -32378,8 +32378,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Показать доверительную полосу функции выживания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reliability.js · Life 5091"
  },
  {
   "id": 5099,
@@ -32387,8 +32387,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Проверить прогноз на третьем режиме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.cjs · Life 5091"
  },
  {
   "id": 5100,
@@ -32396,8 +32396,8 @@
   "section": "Надёжность",
   "topic": "Потеря заряда памяти",
   "action": "Потеря заряда памяти · Предупредить при выходе за диапазон испытаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reliability.py · Life 5091"
  },
  {
   "id": 5101,
