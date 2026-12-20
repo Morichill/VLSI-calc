@@ -156,6 +156,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#nano');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#reliabilityLab');
+    assert.equal(await page.locator('#reliability_mode option').count(),20);
+    assert.equal(await page.locator('.lifePlot').count(),3);
     await page.click('#yeeFilmLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#photoCellLab');
