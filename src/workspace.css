@@ -1,0 +1,85 @@
+/* Desktop workspace shared visual conventions with RFE Studio */
+@media screen {
+ header{height:48px;gap:6px}
+ header .brand{display:flex;align-items:center;gap:4px;letter-spacing:.15px}
+ .brand img{margin-right:3px}
+ #fileGroup{position:relative;margin-left:7px}
+ #fileToggle:after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:5px}
+ #fileMenu{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;background:white;border:1px solid var(--line);padding:5px;min-width:200px;border-radius:7px;box-shadow:0 8px 25px #071f4233}
+ #fileMenu button{width:100%;background:white;color:#133256;border:0;justify-content:start;padding:7px 14px}
+ #fileMenu button:hover,#fileMenu button:focus-visible{background:#e6f3fb;color:#075c98}
+ nav{margin-left:0;scrollbar-width:thin}
+ nav button{padding:0 10px}
+ nav button.on{box-shadow:inset 0 -3px #34dfce}
+ #palette:after{content:"Ctrl K";font-size:11px;color:#caf0ff}
+ .toolbar{height:44px;padding:0 12px;background:#f3f7fc}
+ button,select,input:not([type=checkbox]){border-radius:4px}
+ .toolbar button,.toolbar select{min-height:30px}
+ #run{padding:6px 18px}
+ #documents{background:#e7eff9}
+ #toolShelf,#studioTools{display:flex;align-items:center;min-width:0}
+ #toolShelf{padding:3px 8px;gap:4px;background:#fff;border-bottom:1px solid #bdcede}
+ #studioTools{overflow:auto;scrollbar-width:none;flex:1;gap:2px}
+ #studioTools::-webkit-scrollbar{display:none}
+ #studioTools .divider{flex:0 0 1px;margin:0 6px;height:17px;background:var(--line)}
+ #toolShelf button{flex:none;border:0;min-height:28px;font-weight:500;color:#1d456e;background:transparent;padding:4px 9px}
+ #toolShelf button:hover{color:#005d62;background:#e0f4f3}
+ #toolShelf button:focus-visible{outline-offset:-2px}
+ #shelfPrev svg,#shelfNext svg{transform:rotate(-90deg)}
+ #toolShelf :is(#shelfPrev,#shelfNext){padding:3px;color:#007d7c}
+ #scene{height:var(--sceneHeight,48%);border:0;min-height:150px}
+ #modelBar{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding:4px 8px;flex:none;background:#0c2038;gap:3px}
+ #modelBar button{min-width:max-content;padding:4px 9px;border-color:transparent;background:transparent;color:#cadcf3}
+ #modelBar button:hover{background:#234568}
+ #modelBar button.active,#focusScene[aria-pressed=true]{background:#214660;color:#69fae7;box-shadow:inset 0 -2px #38d6c4}
+ #sceneTitle{white-space:nowrap;font-variant-numeric:tabular-nums;color:#b6cee7}
+ #sceneSplit{height:7px;background:#dce6f3;flex:none;cursor:row-resize;touch-action:none;display:grid;place-items:center}
+ #sceneSplit:after{content:"";width:42px;height:3px;background:#889eb7;border-radius:4px}
+ #sceneSplit:hover,#sceneSplit:focus-visible{background:#8ad8d2;outline:0}
+ #scene[hidden]+#sceneSplit,.sceneFocus main>aside,.sceneFocus #secondDoc{display:none}
+ #properties{padding:0 13px}
+ #properties .head,#processTree>.head{height:39px;min-height:39px}
+ #flow button.op{padding:6px 8px;border-radius:4px;background:transparent}
+ #flow button.op:hover{background:#e5effc}
+ #flow button.op.selected{background:#d7f4f0;box-shadow:inset 3px 0 #009c96}
+ #flow button.op small{font-variant-numeric:tabular-nums}
+ #inspector .actions:has(#apply){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #inspector .actions:has(#apply) button{padding:5px;white-space:normal;line-height:1.2}
+ #metrics{gap:10px;font-variant-numeric:tabular-nums}
+ #dialog:has(.scienceLab){width:min(1180px,96vw);max-height:92dvh;padding:0;overflow:auto}
+ #dialog:has(.scienceLab)>.head{position:sticky;top:0;z-index:5;padding:8px 16px;color:white;background:#0b1c38}
+ #dialog:has(.scienceLab)>.head #close{background:#1b3759;color:white;border-color:#395371}
+ #dialog:has(.scienceLab) #content{margin:0;padding:18px 20px}
+ #dialog:has(.scienceLab .labMenu) #content{padding-left:282px}
+ .scienceLab .labMenu{position:absolute;top:50px;left:0;width:264px;height:calc(92dvh - 54px);padding:10px;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;background:#f2f6fc;border-right:1px solid var(--line);margin:0}
+ #dialog:has(.scienceLab .labMenu){height:92dvh;overflow:hidden}
+ #dialog:has(.scienceLab .labMenu) #content{height:calc(100% - 49px);overflow:auto}
+ .labMenu input{width:100%;flex:none}
+ .labList{display:flex;flex-direction:column;gap:2px;overflow:auto;position:relative;min-height:0;scrollbar-width:thin}
+ .labList button{flex:none;justify-content:flex-start;text-align:left;white-space:normal;border:0;background:transparent;padding:7px 9px;line-height:1.3}
+ .labList button:hover{background:#dceaf7}
+ .labList button[aria-current=page]{background:#d2f0ed;box-shadow:inset 3px 0 #007d7c;color:#005651;font-weight:650}
+ .labList button:focus-visible{outline-offset:-2px}
+ .scienceLab>small:first-of-type{display:block;color:#435e7c;font-size:13px}
+ .scienceLab .labGrid{padding:12px 0;border-block:1px solid var(--line);gap:9px 16px}
+ .scienceLab .labGrid label{gap:7px;font-weight:500;min-width:0}
+ .scienceLab .labGrid input{font-variant-numeric:tabular-nums}
+ #sheetRun{background:#007d7c;color:white;border-color:#006c71;padding-inline:18px}
+ #sheetRun:hover{background:#005e63}
+ .scienceLab>.measureTools:has(#sheetRun){position:sticky;top:-18px;z-index:2;background:white;padding-block:7px;border-bottom:1px solid var(--line)}
+ .contrast #flow button.op.selected,.contrast .labList button[aria-current=page]{background:#fff2a6;color:black}
+ .contrast #toolShelf{background:black}
+ .contrast #toolShelf button{color:white}
+ @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,color .12s,box-shadow .12s}}
+}
+@media screen and (max-width:1250px){#palette:after{display:none}nav button{padding:0 8px}}
+@media screen and (max-width:920px){
+ header,.toolbar{height:auto}
+ #toolShelf{flex:none}
+ #dialog:has(.scienceLab .labMenu) #content{padding:10px 12px}
+ .scienceLab .labMenu{position:static;height:auto;width:100%;padding:4px;border:0;margin-bottom:8px}
+ .labList{max-height:128px}
+ .scienceLab>.measureTools:has(#sheetRun){top:-10px}
+ #fileMenu{max-width:72vw;left:-60px}
+}
+@media print{#toolShelf,#sceneSplit{display:none}}

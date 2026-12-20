@@ -71,6 +71,9 @@ function palette(){
       replace({line:i,end:i-1},[recipe(cmd)]);
     }});
   }
+  for(const [id,sheet] of Object.entries(coatingSheets)){
+    actions.push({name:tr('coatings')+' / '+labText(sheet.title),alt:sheet.title+' '+id,invoke:()=>labSheet(sheet)});
+  }
   const seen=new Set();
   for(const cmd of commands)for(const k in fieldSpec(cmd)){
     if(seen.has(k))continue;seen.add(k);

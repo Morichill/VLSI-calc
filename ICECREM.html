@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ICECREM · VLSI Studio</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTI0IiByeD0iMjkiIGZpbGw9IiMwYjFjMzkiLz4KPHBhdGggZmlsbD0iI2YzZmJmZiIgZD0iTTEyIDg1IDI1IDYxUTMzIDE4IDY3IDE4UTg1IDE4IDk0IDM3UTEwNiA0MCAxMjIgNTZMODkgNTMgNzMgNjAgNjggNzIgOTIgMTEwIDQyIDEwMCAxOSAxMTEgMzMgODQgMTUgOTQgMjYgNzRaIi8+CjxwYXRoIGZpbGw9IiMyNThhZmYiIGQ9Ik0xMiA4NSAyNSA2MVEzNCAyNSA2MCAyMkwzOSA0MyA1NyAzNyAzMSA2NSA0NSA2MCAxOSA5OSAzMCA3N1oiLz4KPHBhdGggZmlsbD0iIzBiMWMzOSIgZD0ibTU1IDM4IDI1IDQtOSAxMFE2MSA1MiA1NSAzOE04NiA0NmwzMyA5LTMzLTQtMTAgNVoiLz4KPGNpcmNsZSBjeD0iNjgiIGN5PSI0NCIgcj0iMyIgZmlsbD0iIzNhZjZkZiIvPgo8cGF0aCBkPSJNMTQgOTJINDBMNDggNzggNTkgMTAzIDcyIDY5IDg0IDkySDExNCIgc3Ryb2tlPSIjMGIxYzM5IiBzdHJva2Utd2lkdGg9IjE0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNCA5Mkg0MEw0OCA3OCA1OSAxMDMgNzIgNjkgODQgOTJIMTE0IiBzdHJva2U9IiMyOWVmZDEiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="><title>ICECREM · VLSI Studio</title>
 <style>*{box-sizing:border-box}
 :root{font:13px "Segoe UI",Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#10264a;--line:#d8e2f2;--blue:#1268ff;--muted:#5d7496;--teal:#007d7c}
 body,h1,h2,p{margin:0}
@@ -373,12 +373,99 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 .labMetrics b{font-variant-numeric:tabular-nums;color:#123e61}
 #sheetRoot small{font-size:13px;line-height:1.45}
 #sheetRoot #sheetFile{max-width:100%;grid-column:1/-1}
+/* Desktop workspace shared visual conventions with RFE Studio */
+@media screen {
+ header{height:48px;gap:6px}
+ header .brand{display:flex;align-items:center;gap:4px;letter-spacing:.15px}
+ .brand img{margin-right:3px}
+ #fileGroup{position:relative;margin-left:7px}
+ #fileToggle:after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:5px}
+ #fileMenu{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;background:white;border:1px solid var(--line);padding:5px;min-width:200px;border-radius:7px;box-shadow:0 8px 25px #071f4233}
+ #fileMenu button{width:100%;background:white;color:#133256;border:0;justify-content:start;padding:7px 14px}
+ #fileMenu button:hover,#fileMenu button:focus-visible{background:#e6f3fb;color:#075c98}
+ nav{margin-left:0;scrollbar-width:thin}
+ nav button{padding:0 10px}
+ nav button.on{box-shadow:inset 0 -3px #34dfce}
+ #palette:after{content:"Ctrl K";font-size:11px;color:#caf0ff}
+ .toolbar{height:44px;padding:0 12px;background:#f3f7fc}
+ button,select,input:not([type=checkbox]){border-radius:4px}
+ .toolbar button,.toolbar select{min-height:30px}
+ #run{padding:6px 18px}
+ #documents{background:#e7eff9}
+ #toolShelf,#studioTools{display:flex;align-items:center;min-width:0}
+ #toolShelf{padding:3px 8px;gap:4px;background:#fff;border-bottom:1px solid #bdcede}
+ #studioTools{overflow:auto;scrollbar-width:none;flex:1;gap:2px}
+ #studioTools::-webkit-scrollbar{display:none}
+ #studioTools .divider{flex:0 0 1px;margin:0 6px;height:17px;background:var(--line)}
+ #toolShelf button{flex:none;border:0;min-height:28px;font-weight:500;color:#1d456e;background:transparent;padding:4px 9px}
+ #toolShelf button:hover{color:#005d62;background:#e0f4f3}
+ #toolShelf button:focus-visible{outline-offset:-2px}
+ #shelfPrev svg,#shelfNext svg{transform:rotate(-90deg)}
+ #toolShelf :is(#shelfPrev,#shelfNext){padding:3px;color:#007d7c}
+ #scene{height:var(--sceneHeight,48%);border:0;min-height:150px}
+ #modelBar{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding:4px 8px;flex:none;background:#0c2038;gap:3px}
+ #modelBar button{min-width:max-content;padding:4px 9px;border-color:transparent;background:transparent;color:#cadcf3}
+ #modelBar button:hover{background:#234568}
+ #modelBar button.active,#focusScene[aria-pressed=true]{background:#214660;color:#69fae7;box-shadow:inset 0 -2px #38d6c4}
+ #sceneTitle{white-space:nowrap;font-variant-numeric:tabular-nums;color:#b6cee7}
+ #sceneSplit{height:7px;background:#dce6f3;flex:none;cursor:row-resize;touch-action:none;display:grid;place-items:center}
+ #sceneSplit:after{content:"";width:42px;height:3px;background:#889eb7;border-radius:4px}
+ #sceneSplit:hover,#sceneSplit:focus-visible{background:#8ad8d2;outline:0}
+ #scene[hidden]+#sceneSplit,.sceneFocus main>aside,.sceneFocus #secondDoc{display:none}
+ #properties{padding:0 13px}
+ #properties .head,#processTree>.head{height:39px;min-height:39px}
+ #flow button.op{padding:6px 8px;border-radius:4px;background:transparent}
+ #flow button.op:hover{background:#e5effc}
+ #flow button.op.selected{background:#d7f4f0;box-shadow:inset 3px 0 #009c96}
+ #flow button.op small{font-variant-numeric:tabular-nums}
+ #inspector .actions:has(#apply){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #inspector .actions:has(#apply) button{padding:5px;white-space:normal;line-height:1.2}
+ #metrics{gap:10px;font-variant-numeric:tabular-nums}
+ #dialog:has(.scienceLab){width:min(1180px,96vw);max-height:92dvh;padding:0;overflow:auto}
+ #dialog:has(.scienceLab)>.head{position:sticky;top:0;z-index:5;padding:8px 16px;color:white;background:#0b1c38}
+ #dialog:has(.scienceLab)>.head #close{background:#1b3759;color:white;border-color:#395371}
+ #dialog:has(.scienceLab) #content{margin:0;padding:18px 20px}
+ #dialog:has(.scienceLab .labMenu) #content{padding-left:282px}
+ .scienceLab .labMenu{position:absolute;top:50px;left:0;width:264px;height:calc(92dvh - 54px);padding:10px;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;background:#f2f6fc;border-right:1px solid var(--line);margin:0}
+ #dialog:has(.scienceLab .labMenu){height:92dvh;overflow:hidden}
+ #dialog:has(.scienceLab .labMenu) #content{height:calc(100% - 49px);overflow:auto}
+ .labMenu input{width:100%;flex:none}
+ .labList{display:flex;flex-direction:column;gap:2px;overflow:auto;position:relative;min-height:0;scrollbar-width:thin}
+ .labList button{flex:none;justify-content:flex-start;text-align:left;white-space:normal;border:0;background:transparent;padding:7px 9px;line-height:1.3}
+ .labList button:hover{background:#dceaf7}
+ .labList button[aria-current=page]{background:#d2f0ed;box-shadow:inset 3px 0 #007d7c;color:#005651;font-weight:650}
+ .labList button:focus-visible{outline-offset:-2px}
+ .scienceLab>small:first-of-type{display:block;color:#435e7c;font-size:13px}
+ .scienceLab .labGrid{padding:12px 0;border-block:1px solid var(--line);gap:9px 16px}
+ .scienceLab .labGrid label{gap:7px;font-weight:500;min-width:0}
+ .scienceLab .labGrid input{font-variant-numeric:tabular-nums}
+ #sheetRun{background:#007d7c;color:white;border-color:#006c71;padding-inline:18px}
+ #sheetRun:hover{background:#005e63}
+ .scienceLab>.measureTools:has(#sheetRun){position:sticky;top:-18px;z-index:2;background:white;padding-block:7px;border-bottom:1px solid var(--line)}
+ .contrast #flow button.op.selected,.contrast .labList button[aria-current=page]{background:#fff2a6;color:black}
+ .contrast #toolShelf{background:black}
+ .contrast #toolShelf button{color:white}
+ @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,color .12s,box-shadow .12s}}
+}
+@media screen and (max-width:1250px){#palette:after{display:none}nav button{padding:0 8px}}
+@media screen and (max-width:920px){
+ header,.toolbar{height:auto}
+ #toolShelf{flex:none}
+ #dialog:has(.scienceLab .labMenu) #content{padding:10px 12px}
+ .scienceLab .labMenu{position:static;height:auto;width:100%;padding:4px;border:0;margin-bottom:8px}
+ .labList{max-height:128px}
+ .scienceLab>.measureTools:has(#sheetRun){top:-10px}
+ #fileMenu{max-width:72vw;left:-60px}
+}
+@media print{#toolShelf,#sceneSplit{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true"><path d="M3 19l16 8 16-8M3 25l16 8 16-8" stroke="#32e0d4" stroke-width="2.5" fill="none"/><path d="M3 13L19 5l16 8-16 8z" fill="white"/><path d="M13 13l6-3 6 3-6 3z" fill="#088a9a"/></svg>
-  <b class="brand">VLSI <em>Studio</em></b><span class="version">4.3</span>
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+CjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxMjQiIGhlaWdodD0iMTI0IiByeD0iMjkiIGZpbGw9IiMwYjFjMzkiLz4KPHBhdGggZmlsbD0iI2YzZmJmZiIgZD0iTTEyIDg1IDI1IDYxUTMzIDE4IDY3IDE4UTg1IDE4IDk0IDM3UTEwNiA0MCAxMjIgNTZMODkgNTMgNzMgNjAgNjggNzIgOTIgMTEwIDQyIDEwMCAxOSAxMTEgMzMgODQgMTUgOTQgMjYgNzRaIi8+CjxwYXRoIGZpbGw9IiMyNThhZmYiIGQ9Ik0xMiA4NSAyNSA2MVEzNCAyNSA2MCAyMkwzOSA0MyA1NyAzNyAzMSA2NSA0NSA2MCAxOSA5OSAzMCA3N1oiLz4KPHBhdGggZmlsbD0iIzBiMWMzOSIgZD0ibTU1IDM4IDI1IDQtOSAxMFE2MSA1MiA1NSAzOE04NiA0NmwzMyA5LTMzLTQtMTAgNVoiLz4KPGNpcmNsZSBjeD0iNjgiIGN5PSI0NCIgcj0iMyIgZmlsbD0iIzNhZjZkZiIvPgo8cGF0aCBkPSJNMTQgOTJINDBMNDggNzggNTkgMTAzIDcyIDY5IDg0IDkySDExNCIgc3Ryb2tlPSIjMGIxYzM5IiBzdHJva2Utd2lkdGg9IjE0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNCA5Mkg0MEw0OCA3OCA1OSAxMDMgNzIgNjkgODQgOTJIMTE0IiBzdHJva2U9IiMyOWVmZDEiIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" width="32" height="32" alt="">VLSI <em>Studio</em></div>
+  <div id="fileGroup"><button id="fileToggle" data-t="studioFile" aria-expanded="false" aria-controls="fileMenu"></button>
+    <div id="fileMenu" hidden></div>
+  </div>
   <nav><button id="visual" data-t="model"></button><button id="profiles" data-t="charts"></button><button id="electro" data-t="electro"></button><button id="sensitivity" data-t="SENSITIV"></button><button id="optimization" data-t="OPTIMIZE"></button><button id="code" data-i="code" data-t="code"></button></nav>
   <span class="space"></span>
   <select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="zh">简体中文</option></select>
@@ -399,6 +486,11 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
   <span class="space"></span><button id="routes" data-i="steps" data-t="routes"></button>
   <button id="layout" data-i="GRID" data-t="layout"></button>
 </div>
+<div id="toolShelf" role="toolbar">
+  <button id="shelfPrev" data-i="up" data-tip="shelfPrev"></button>
+  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
+  <button id="shelfNext" data-i="down" data-tip="shelfNext"></button>
+</div>
 <main>
   <aside id="processTree">
     <div class="head"><h2 data-t="recipe"></h2><button id="add" data-i="plus" data-tip="add"></button></div>
@@ -414,7 +506,8 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
       <div id="hints"></div><div id="issues"></div>
     </div>
     <div id="dashboard" hidden></div>
-    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><button id="lithography" data-t="lithography"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button><button id="layerLab" data-t="layersView"></button><button id="fieldMap" data-t="fieldMap"></button><button id="volumeView" data-t="volumeView"></button><button id="evolve" data-t="evolve"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span></div><div id="wafer"></div></div>
+    <div id="scene"><div id="modelBar"><button id="slice" data-t="slice"></button><button id="layerLab" data-t="layersView"></button><button id="fieldMap" data-t="fieldMap"></button><button id="volumeView" data-t="volumeView"></button><button id="evolve" data-t="evolve"></button><button id="ramp" data-t="ramp"></button><span class="space"></span><span id="sceneTitle"></span><button id="focusScene" data-i="GRID" data-tip="focusScene" aria-pressed="false"></button></div><div id="wafer"></div></div>
+    <div id="sceneSplit" role="separator" aria-orientation="horizontal" tabindex="0" aria-valuemin="30" aria-valuemax="65"></div>
     <div id="graphs">
       <div class="bar"><h1 data-t="profiles"></h1><span class="space"></span><select id="stage"></select><select id="quantity"></select>
       <label id="compare"><input type="checkbox" id="refs" checked><span data-t="refs"></span></label>
@@ -490,6 +583,25 @@ const io=(()=>{
     if(n>8192||a+n>B.length)bad();
     return String.fromCharCode(...B.subarray(a,a+n)).replace(/\0/g,' ');
   };
+  // Character descriptors are byte strings. Only 0x20 is padding.
+  function characters(a){
+    const ptr=at(a),n=at(a+4);
+    if(n>8192||ptr+n>B.length)bad();
+    return B.subarray(ptr,ptr+n);
+  }
+  function lexCmp(a,b){
+    const x=characters(a),y=characters(b);
+    for(let j=0;j<Math.max(x.length,y.length);j++){
+      const diff=(x[j]??32)-(y[j]??32);
+      if(diff)return Math.sign(diff);
+    }
+    return 0;
+  }
+  function moveString(a,b){
+    const x=characters(a),y=characters(b);
+    x.set(y.subarray(0,x.length));
+    if(y.length<x.length)x.fill(32,y.length);
+  }
   const get=a=>string(at(a),at(a+4));
   function put(a,str){
     const n=at(a+4),ptr=at(a);
@@ -629,9 +741,9 @@ const io=(()=>{
     switch(op){
       case 'XMIN0':eax=Math.min(...I.subarray(sp+1,sp+count+1));break;
       case 'XAMAX1':case 'XAMIN1':s[--t]=(op==='XAMAX1'?Math.max:Math.min)(...F.subarray(sp+1,sp+count+1));break;
-      case 'Move':put(eax,get(edx));break;
+      case 'Move':moveString(eax,edx);break;
       case 'TCat':case 'Cat':put(I[sp+1],Array.from(I.subarray(sp+2,sp+count+2),get).join(''));break;
-      case 'LexCmp':{const x=get(eax).trimEnd(),y=get(edx).trimEnd();eax=x===y?0:x<y?-1:1;break}
+      case 'LexCmp':eax=lexCmp(eax,edx);break
       case 'IOClose':eax=io.closeUnit?.(io.unit)??0;break;
       case 'SetUnit':io.unit=eax;break;
       case 'SetStat':case 'SetErr':case 'SetEnd':break;
@@ -690,7 +802,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -49425,7 +49537,35 @@ function labMenu(target,items){
   for(const [id,build] of Object.entries(items)){
     const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
   }
+  const search=document.createElement('input'),list=document.createElement('div');
+  search.type='search';search.placeholder=labText('Найти инструмент|Find tool|查找工具');
+  search.setAttribute('aria-label',search.placeholder);
+  list.className='labList';
+  list.append(...menu.children);menu.append(search,list);
+  const buttons=[...list.children];
+  search.oninput=e=>{
+    e.stopPropagation();
+    const term=search.value.trim().toLowerCase();
+    for(const b of buttons)b.hidden=!(items[b.id].title+' '+b.id).toLowerCase().includes(term);
+  };
+  search.onkeydown=e=>{
+    if(e.key==='Escape'&&search.value){e.preventDefault();e.stopPropagation();search.value='';search.dispatchEvent(new Event('input'))}
+    const first=buttons.find(b=>!b.hidden);
+    if(e.key==='Enter'){e.preventDefault();first?.click()}
+    if(e.key==='ArrowDown'){e.preventDefault();first?.focus()}
+  };
+  list.onkeydown=e=>{
+    const dir=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+    if(!dir)return;
+    e.preventDefault();
+    const visible=buttons.filter(b=>!b.hidden);
+    (visible[visible.indexOf(e.target)+dir]||search).focus();
+  };
   target.prepend(menu);
+  requestAnimationFrame(()=>{
+    const active=list.querySelector('[aria-current=page]');
+    if(active&&active.isConnected)list.scrollTop=Math.max(0,active.offsetTop-list.clientHeight/2);
+  });
 }
 
 'use strict';
@@ -60515,6 +60655,9 @@ function palette(){
       replace({line:i,end:i-1},[recipe(cmd)]);
     }});
   }
+  for(const [id,sheet] of Object.entries(coatingSheets)){
+    actions.push({name:tr('coatings')+' / '+labText(sheet.title),alt:sheet.title+' '+id,invoke:()=>labSheet(sheet)});
+  }
   const seen=new Set();
   for(const cmd of commands)for(const k in fieldSpec(cmd)){
     if(seen.has(k))continue;seen.add(k);
@@ -60567,6 +60710,89 @@ function setupAccess(){
   document.addEventListener('scroll',()=>{if(access.focus)focusNumbers()},true);
   applyAccess();
 }
+
+'use strict';
+// Shared desktop conventions with RFE Studio. Keep command handlers and project
+// serialization in the application. This shell only routes existing actions.
+Object.assign(strings,{
+ studioFile:'Файл|File|文件',focusScene:'Развернуть рабочую область|Expand workspace|展开工作区',
+ shelfPrev:'Предыдущие инструменты|Previous tools|上一组工具',shelfNext:'Следующие инструменты|More tools|更多工具',
+ splitScene:'Высота модели|Model height|模型高度'
+});
+function setupWorkspace(){
+ const toggle=$('fileToggle'),menu=$('fileMenu'),shelf=$('studioTools'),split=$('sceneSplit');
+ function close(){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}
+ toggle.onclick=()=>{
+  if(!menu.hidden)return close();
+  menu.replaceChildren();
+  for(const [id,key] of [['newTab','newTab'],['open','open'],['save','save'],['project','project'],['export','export'],['printing','printing']]){
+   const command=document.createElement('button');
+   command.textContent=tr(key);command.disabled=$(id).disabled;
+   command.onclick=()=>{close();$(id).click()};
+   menu.append(command);
+  }
+  menu.hidden=false;toggle.setAttribute('aria-expanded','true');menu.firstChild.focus();
+ };
+ document.addEventListener('pointerdown',e=>{if(!$('fileGroup').contains(e.target))close()});
+ $('fileGroup').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget)&&e.relatedTarget)close()};
+ $('fileGroup').onkeydown=e=>{
+  if(menu.hidden)return;
+  const dir=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+  if(dir){
+   e.preventDefault();
+   const all=[...menu.children].filter(b=>!b.disabled);
+   all[(all.indexOf(e.target)+dir+all.length)%all.length]?.focus();
+  }
+  if(e.key==='Escape'){e.stopPropagation();close();toggle.focus()}
+ };
+ const update=()=>{
+  const overflow=shelf.scrollWidth>shelf.clientWidth+1;
+  $('shelfPrev').disabled=!overflow||shelf.scrollLeft<1;
+  $('shelfNext').disabled=!overflow||shelf.scrollLeft+shelf.clientWidth>=shelf.scrollWidth-1;
+ };
+ $('shelfPrev').onclick=()=>shelf.scrollBy(-shelf.clientWidth*.7,0);
+ $('shelfNext').onclick=()=>shelf.scrollBy(shelf.clientWidth*.7,0);
+ shelf.onscroll=update;
+ new ResizeObserver(update).observe(shelf);
+ new MutationObserver(update).observe(shelf,{subtree:true,childList:true});
+ const scene=$('scene'),focus=$('focusScene');
+ function expand(on){
+  document.body.classList.toggle('sceneFocus',on);
+  focus.setAttribute('aria-pressed',String(on));requestAnimationFrame(draw);
+ }
+ focus.onclick=()=>expand(!document.body.classList.contains('sceneFocus'));
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('sceneFocus'))expand(false);
+ });
+ new MutationObserver(()=>{if(scene.hidden)expand(false)}).observe(scene,{attributes:true,attributeFilter:['hidden']});
+ let ratio=48;
+ try{ratio=Number(localStorage.getItem('vlsi.scene.height'))||48}catch{}
+ function adjust(v,save){
+  ratio=Math.round(Math.max(30,Math.min(65,v)));
+  scene.style.setProperty('--sceneHeight',ratio+'%');
+  split.setAttribute('aria-valuenow',ratio);
+  split.setAttribute('aria-label',tr('splitScene'));
+  split.title=tr('splitScene')+' · '+ratio+'%';
+  if(save)try{localStorage.setItem('vlsi.scene.height',String(ratio))}catch{}
+ }
+ adjust(ratio,false);
+ new MutationObserver(()=>adjust(ratio,false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ split.onpointerdown=e=>{if(!e.button)split.setPointerCapture(e.pointerId)};
+ split.onpointermove=e=>{
+  if(!split.hasPointerCapture(e.pointerId))return;
+  const box=scene.parentElement.getBoundingClientRect();
+  adjust(100*(e.clientY-box.top)/box.height,false);
+ };
+ split.onlostpointercapture=()=>adjust(ratio,true);
+ split.ondblclick=()=>adjust(48,true);
+ split.onkeydown=e=>{
+  if(['ArrowUp','ArrowDown','Home','End','Enter'].includes(e.key)){
+   e.preventDefault();
+   adjust(({Home:30,End:65,Enter:48})[e.key]??ratio+(e.key==='ArrowUp'?-3:3),true);
+  }
+ };
+}
+setupWorkspace();
 
 'use strict';
 Object.assign(strings,{

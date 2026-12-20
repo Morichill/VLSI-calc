@@ -92,5 +92,33 @@ function labMenu(target,items){
   for(const [id,build] of Object.entries(items)){
     const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
   }
+  const search=document.createElement('input'),list=document.createElement('div');
+  search.type='search';search.placeholder=labText('Найти инструмент|Find tool|查找工具');
+  search.setAttribute('aria-label',search.placeholder);
+  list.className='labList';
+  list.append(...menu.children);menu.append(search,list);
+  const buttons=[...list.children];
+  search.oninput=e=>{
+    e.stopPropagation();
+    const term=search.value.trim().toLowerCase();
+    for(const b of buttons)b.hidden=!(items[b.id].title+' '+b.id).toLowerCase().includes(term);
+  };
+  search.onkeydown=e=>{
+    if(e.key==='Escape'&&search.value){e.preventDefault();e.stopPropagation();search.value='';search.dispatchEvent(new Event('input'))}
+    const first=buttons.find(b=>!b.hidden);
+    if(e.key==='Enter'){e.preventDefault();first?.click()}
+    if(e.key==='ArrowDown'){e.preventDefault();first?.focus()}
+  };
+  list.onkeydown=e=>{
+    const dir=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+    if(!dir)return;
+    e.preventDefault();
+    const visible=buttons.filter(b=>!b.hidden);
+    (visible[visible.indexOf(e.target)+dir]||search).focus();
+  };
   target.prepend(menu);
+  requestAnimationFrame(()=>{
+    const active=list.querySelector('[aria-current=page]');
+    if(active&&active.isConnected)list.scrollTop=Math.max(0,active.offsetTop-list.clientHeight/2);
+  });
 }
