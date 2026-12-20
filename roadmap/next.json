@@ -25205,8 +25205,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4302,
@@ -25214,8 +25214,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4303,
@@ -25223,8 +25223,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4304,
@@ -25232,8 +25232,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4305,
@@ -25241,8 +25241,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4306,
@@ -25250,8 +25250,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4307,
@@ -25259,8 +25259,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4308,
@@ -25268,8 +25268,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4301"
  },
  {
   "id": 4309,
@@ -25277,8 +25277,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4301"
  },
  {
   "id": 4310,
@@ -25286,8 +25286,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в KOH",
   "action": "Si в KOH · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4301"
  },
  {
   "id": 4311,
@@ -25295,8 +25295,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4312,
@@ -25304,8 +25304,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4313,
@@ -25313,8 +25313,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4314,
@@ -25322,8 +25322,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4315,
@@ -25331,8 +25331,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4316,
@@ -25340,8 +25340,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4317,
@@ -25349,8 +25349,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4318,
@@ -25358,8 +25358,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4311"
  },
  {
   "id": 4319,
@@ -25367,8 +25367,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4311"
  },
  {
   "id": 4320,
@@ -25376,8 +25376,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в TMAH",
   "action": "Si в TMAH · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4311"
  },
  {
   "id": 4321,
@@ -25385,8 +25385,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4322,
@@ -25394,8 +25394,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4323,
@@ -25403,8 +25403,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4324,
@@ -25412,8 +25412,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4325,
@@ -25421,8 +25421,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4326,
@@ -25430,8 +25430,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4327,
@@ -25439,8 +25439,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4328,
@@ -25448,8 +25448,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4321"
  },
  {
   "id": 4329,
@@ -25457,8 +25457,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4321"
  },
  {
   "id": 4330,
@@ -25466,8 +25466,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в XeF₂",
   "action": "Si в XeF₂ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4321"
  },
  {
   "id": 4331,
@@ -25475,8 +25475,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4332,
@@ -25484,8 +25484,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4333,
@@ -25493,8 +25493,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4334,
@@ -25502,8 +25502,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4335,
@@ -25511,8 +25511,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4336,
@@ -25520,8 +25520,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4337,
@@ -25529,8 +25529,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4338,
@@ -25538,8 +25538,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4331"
  },
  {
   "id": 4339,
@@ -25547,8 +25547,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4331"
  },
  {
   "id": 4340,
@@ -25556,8 +25556,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в SF₆",
   "action": "Si в SF₆ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4331"
  },
  {
   "id": 4341,
@@ -25565,8 +25565,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4342,
@@ -25574,8 +25574,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4343,
@@ -25583,8 +25583,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4344,
@@ -25592,8 +25592,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4345,
@@ -25601,8 +25601,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4346,
@@ -25610,8 +25610,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4347,
@@ -25619,8 +25619,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4348,
@@ -25628,8 +25628,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4341"
  },
  {
   "id": 4349,
@@ -25637,8 +25637,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4341"
  },
  {
   "id": 4350,
@@ -25646,8 +25646,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в HBr",
   "action": "Si в HBr · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4341"
  },
  {
   "id": 4351,
@@ -25655,8 +25655,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4352,
@@ -25664,8 +25664,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4353,
@@ -25673,8 +25673,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4354,
@@ -25682,8 +25682,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4355,
@@ -25691,8 +25691,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4356,
@@ -25700,8 +25700,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4357,
@@ -25709,8 +25709,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4358,
@@ -25718,8 +25718,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4351"
  },
  {
   "id": 4359,
@@ -25727,8 +25727,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4351"
  },
  {
   "id": 4360,
@@ -25736,8 +25736,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si в Cl₂",
   "action": "Si в Cl₂ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4351"
  },
  {
   "id": 4361,
@@ -25745,8 +25745,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4362,
@@ -25754,8 +25754,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4363,
@@ -25763,8 +25763,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4364,
@@ -25772,8 +25772,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4365,
@@ -25781,8 +25781,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4366,
@@ -25790,8 +25790,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4367,
@@ -25799,8 +25799,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4368,
@@ -25808,8 +25808,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4361"
  },
  {
   "id": 4369,
@@ -25817,8 +25817,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4361"
  },
  {
   "id": 4370,
@@ -25826,8 +25826,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в HF",
   "action": "SiO₂ в HF · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4361"
  },
  {
   "id": 4371,
@@ -25835,8 +25835,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4372,
@@ -25844,8 +25844,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4373,
@@ -25853,8 +25853,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4374,
@@ -25862,8 +25862,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4375,
@@ -25871,8 +25871,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4376,
@@ -25880,8 +25880,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4377,
@@ -25889,8 +25889,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4378,
@@ -25898,8 +25898,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4371"
  },
  {
   "id": 4379,
@@ -25907,8 +25907,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4371"
  },
  {
   "id": 4380,
@@ -25916,8 +25916,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiO₂ в CHF₃",
   "action": "SiO₂ в CHF₃ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4371"
  },
  {
   "id": 4381,
@@ -25925,8 +25925,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4382,
@@ -25934,8 +25934,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4383,
@@ -25943,8 +25943,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4384,
@@ -25952,8 +25952,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4385,
@@ -25961,8 +25961,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4386,
@@ -25970,8 +25970,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4387,
@@ -25979,8 +25979,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4388,
@@ -25988,8 +25988,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4381"
  },
  {
   "id": 4389,
@@ -25997,8 +25997,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4381"
  },
  {
   "id": 4390,
@@ -26006,8 +26006,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в H₃PO₄",
   "action": "Si₃N₄ в H₃PO₄ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4381"
  },
  {
   "id": 4391,
@@ -26015,8 +26015,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4392,
@@ -26024,8 +26024,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4393,
@@ -26033,8 +26033,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4394,
@@ -26042,8 +26042,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4395,
@@ -26051,8 +26051,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4396,
@@ -26060,8 +26060,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4397,
@@ -26069,8 +26069,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4398,
@@ -26078,8 +26078,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4391"
  },
  {
   "id": 4399,
@@ -26087,8 +26087,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4391"
  },
  {
   "id": 4400,
@@ -26096,8 +26096,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Si₃N₄ в CF₄",
   "action": "Si₃N₄ в CF₄ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4391"
  },
  {
   "id": 4401,
@@ -26105,8 +26105,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4402,
@@ -26114,8 +26114,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4403,
@@ -26123,8 +26123,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4404,
@@ -26132,8 +26132,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4405,
@@ -26141,8 +26141,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4406,
@@ -26150,8 +26150,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4407,
@@ -26159,8 +26159,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4408,
@@ -26168,8 +26168,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4401"
  },
  {
   "id": 4409,
@@ -26177,8 +26177,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4401"
  },
  {
   "id": 4410,
@@ -26186,8 +26186,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Al в Cl₂",
   "action": "Al в Cl₂ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4401"
  },
  {
   "id": 4411,
@@ -26195,8 +26195,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4412,
@@ -26204,8 +26204,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4413,
@@ -26213,8 +26213,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4414,
@@ -26222,8 +26222,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4415,
@@ -26231,8 +26231,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4416,
@@ -26240,8 +26240,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4417,
@@ -26249,8 +26249,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4418,
@@ -26258,8 +26258,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4411"
  },
  {
   "id": 4419,
@@ -26267,8 +26267,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4411"
  },
  {
   "id": 4420,
@@ -26276,8 +26276,8 @@
   "section": "Травление и перенос топологии",
   "topic": "TiN в BCl₃",
   "action": "TiN в BCl₃ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4411"
  },
  {
   "id": 4421,
@@ -26285,8 +26285,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4422,
@@ -26294,8 +26294,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4423,
@@ -26303,8 +26303,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4424,
@@ -26312,8 +26312,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4425,
@@ -26321,8 +26321,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4426,
@@ -26330,8 +26330,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4427,
@@ -26339,8 +26339,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4428,
@@ -26348,8 +26348,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4421"
  },
  {
   "id": 4429,
@@ -26357,8 +26357,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4421"
  },
  {
   "id": 4430,
@@ -26366,8 +26366,8 @@
   "section": "Травление и перенос топологии",
   "topic": "W в SF₆",
   "action": "W в SF₆ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4421"
  },
  {
   "id": 4431,
@@ -26375,8 +26375,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4432,
@@ -26384,8 +26384,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4433,
@@ -26393,8 +26393,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4434,
@@ -26402,8 +26402,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4435,
@@ -26411,8 +26411,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4436,
@@ -26420,8 +26420,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4437,
@@ -26429,8 +26429,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4438,
@@ -26438,8 +26438,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4431"
  },
  {
   "id": 4439,
@@ -26447,8 +26447,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4431"
  },
  {
   "id": 4440,
@@ -26456,8 +26456,8 @@
   "section": "Травление и перенос топологии",
   "topic": "GaN в Cl₂",
   "action": "GaN в Cl₂ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4431"
  },
  {
   "id": 4441,
@@ -26465,8 +26465,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4442,
@@ -26474,8 +26474,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4443,
@@ -26483,8 +26483,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4444,
@@ -26492,8 +26492,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4445,
@@ -26501,8 +26501,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4446,
@@ -26510,8 +26510,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4447,
@@ -26519,8 +26519,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4448,
@@ -26528,8 +26528,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4441"
  },
  {
   "id": 4449,
@@ -26537,8 +26537,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4441"
  },
  {
   "id": 4450,
@@ -26546,8 +26546,8 @@
   "section": "Травление и перенос топологии",
   "topic": "SiC в SF₆/O₂",
   "action": "SiC в SF₆/O₂ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4441"
  },
  {
   "id": 4451,
@@ -26555,8 +26555,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4452,
@@ -26564,8 +26564,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4453,
@@ -26573,8 +26573,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4454,
@@ -26582,8 +26582,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4455,
@@ -26591,8 +26591,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4456,
@@ -26600,8 +26600,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4457,
@@ -26609,8 +26609,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4458,
@@ -26618,8 +26618,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4451"
  },
  {
   "id": 4459,
@@ -26627,8 +26627,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4451"
  },
  {
   "id": 4460,
@@ -26636,8 +26636,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Полимер в O₂",
   "action": "Полимер в O₂ · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4451"
  },
  {
   "id": 4461,
@@ -26645,8 +26645,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4462,
@@ -26654,8 +26654,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4463,
@@ -26663,8 +26663,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4464,
@@ -26672,8 +26672,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4465,
@@ -26681,8 +26681,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4466,
@@ -26690,8 +26690,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4467,
@@ -26699,8 +26699,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4468,
@@ -26708,8 +26708,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4461"
  },
  {
   "id": 4469,
@@ -26717,8 +26717,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4461"
  },
  {
   "id": 4470,
@@ -26726,8 +26726,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Глубокая траншея Bosch",
   "action": "Глубокая траншея Bosch · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4461"
  },
  {
   "id": 4471,
@@ -26735,8 +26735,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4472,
@@ -26744,8 +26744,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4473,
@@ -26753,8 +26753,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4474,
@@ -26762,8 +26762,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4475,
@@ -26771,8 +26771,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4476,
@@ -26780,8 +26780,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4477,
@@ -26789,8 +26789,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4478,
@@ -26798,8 +26798,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4471"
  },
  {
   "id": 4479,
@@ -26807,8 +26807,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4471"
  },
  {
   "id": 4480,
@@ -26816,8 +26816,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Криогенное травление Si",
   "action": "Криогенное травление Si · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4471"
  },
  {
   "id": 4481,
@@ -26825,8 +26825,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4482,
@@ -26834,8 +26834,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4483,
@@ -26843,8 +26843,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4484,
@@ -26852,8 +26852,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4485,
@@ -26861,8 +26861,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4486,
@@ -26870,8 +26870,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4487,
@@ -26879,8 +26879,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4488,
@@ -26888,8 +26888,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4481"
  },
  {
   "id": 4489,
@@ -26897,8 +26897,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4481"
  },
  {
   "id": 4490,
@@ -26906,8 +26906,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Удаление жертвенного оксида",
   "action": "Удаление жертвенного оксида · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4481"
  },
  {
   "id": 4491,
@@ -26915,8 +26915,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Задать кинетику нормальной скорости фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4492,
@@ -26924,8 +26924,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Учесть зависимость скорости от ориентации поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4493,
@@ -26933,8 +26933,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Включить ограничение доставки реагента в полость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4494,
@@ -26942,8 +26942,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Описать расход защитной маски",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4495,
@@ -26951,8 +26951,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Рассчитать момент вскрытия нижнего материала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4496,
@@ -26960,8 +26960,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Показать изменение критического размера по высоте",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4497,
@@ -26969,8 +26969,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Измерить боковой подтрав в контрольном сечении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4498,
@@ -26978,8 +26978,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Оценить влияние плотности рисунка на глубину",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/etchFront.js · Etch 4491"
  },
  {
   "id": 4499,
@@ -26987,8 +26987,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Проверить устойчивость при измельчении сетки фронта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.cjs · Etch 4491"
  },
  {
   "id": 4500,
@@ -26996,8 +26996,8 @@
   "section": "Травление и перенос топологии",
   "topic": "Селективное удаление SiGe",
   "action": "Селективное удаление SiGe · Сравнить контур с профилем электронной микроскопии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/etch_front.py · Etch 4491"
  },
  {
   "id": 4501,
