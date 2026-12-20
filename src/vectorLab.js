@@ -1,0 +1,69 @@
+'use strict';
+function vectorSheet(){
+  const t=labText;
+  const cfg={...printSettings};
+  const select=(id,label,values)=>'<label>'+label+' <select id="'+id+'">'+values.map(([v,s])=>opt(v,s)).join('')+'</select></label>';
+  const choices=values=>values.map(v=>[v,v]);
+  dialog('Win386 · '+t('Графический лист|Vector sheet|矢量图纸'),
+    '<div class="actions">'+select('vecSource',t('Источник|Source|来源'),[['plot',tr('printPlot')],['test',t('Контрольный лист|Test sheet|测试页')]])+
+    select('vecSize',tr('paperSize'),choices(['A4','A3','Letter']))+
+    select('vecDir',tr('orientation'),['portrait','landscape'].map(k=>[k,tr(k)]))+
+    '<label>'+tr('margin')+' <input id="vecMargin" type="number" min="0" max="30" step=".5" required></label></div>'+
+    '<div class="actions">'+select('vecMode',t('Масштаб|Scale|缩放'),[['fit',t('Вписать в поля|Fit inside margins|适合页边距')],['screen',t('Окно Win386|Win386 viewport|Win386 视口')]])+
+    select('vecDpi','DPI',choices([96,300,600]))+
+    select('vecPen',t('Перо|Pen|画笔'),[[1,'1 · Win386'],[0,t('0 · одна точка|0 · one dot|0 · 单点')],[2,'2'],[4,'4']])+
+    select('vecZoom',t('Просмотр, %|Preview, %|预览，%'),choices([50,75,100,200,400]))+
+    '<button id="vecExport">JSON</button>'+btn('vecPrint','printNow',true)+'</div>'+
+    '<div id="vecInfo" role="status"></div><small>'+t('Пунктир показывает поля. В режиме окна Win386 рисунок может выходить за них. Установите масштаб печати 100 % и отключите колонтитулы.|Dashed lines mark margins. Win386 viewport mode can crop the plot. Print at 100% without headers or footers.|虚线表示页边距。Win386 视口可能裁剪图形。请采用 100% 缩放并禁用页眉页脚。')+'</small>'+
+    '<div id="vecPreview"></div><details><summary>'+t('Карта отклонений PDF|PDF difference map|PDF 差异图')+'</summary><input type="file" id="vecDiff" accept="image/png"><div id="vecScroll"><img id="vecMap" hidden alt="Δ PDF"></div></details>');
+  $('vecDir').value=cfg.dir;$('vecSize').value=cfg.size;$('vecMargin').value=cfg.margin;
+  $('vecDpi').value=300;$('vecZoom').value=75;
+  const profile=winCommands(current),control=winCommands();
+  let job,markup;
+  function zoom(){
+    for(const elem of [$('vecPreview').firstElementChild,$('vecMap')])if(elem)elem.style.zoom=Number($('vecZoom').value)/100;
+  }
+  function update(){
+    const invalid=!$('vecMargin').checkValidity();
+    $('vecPrint').disabled=$('vecExport').disabled=invalid;
+    if(invalid){$('vecPreview').replaceChildren();$('vecInfo').textContent=tr('margin');return}
+    cfg.dir=$('vecDir').value;cfg.size=$('vecSize').value;cfg.margin=$('vecMargin').valueAsNumber;
+    const test=$('vecSource').value==='test';
+    job=winVector(test?control:profile,cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
+    const {width,height,w,h,dot,margin,thickness,shapes,sx,sy}=job;
+    const mm=v=>Number(v.toFixed(5));
+    const body=shapes.map(({from,point:[x,y],color,text,rot})=>{
+      const ink=cfg.gray?'black':'rgb('+[color&255,(color>>8)&255,(color>>16)&255]+')';
+      if(from)return '<path d="M'+mm(from[0])+' '+mm(from[1])+'L'+mm(x)+' '+mm(y)+'" fill="none" stroke="'+ink+'" stroke-width="'+mm(thickness)+'"/>';
+      return '<text transform="translate('+mm(x)+' '+mm(y)+') rotate('+(rot?-90:0)+')" font-size="'+mm(36*sy*dot)+'" fill="'+ink+'" dominant-baseline="hanging">'+esc(text)+'</text>';
+    }).join('');
+    // One SVG user unit is one mm in both the preview and the PDF.
+    const layer='<svg x="'+margin+'" y="'+margin+'" width="'+mm(w*dot)+'" height="'+mm(h*dot)+'" overflow="hidden">'+body+'</svg>';
+    const guide='<rect x="'+margin+'" y="'+margin+'" width="'+(width-2*margin)+'" height="'+(height-2*margin)+'" stroke="#008d8b" fill="none" stroke-dasharray="2 1" stroke-width=".22"/>';
+    const sheet=guides=>'<svg class="vectorPage" xmlns="http://www.w3.org/2000/svg" style="display:block;background:white;width:'+width+'mm;height:'+height+'mm" viewBox="0 0 '+width+' '+height+'" font-family="Consolas,monospace">'+layer+(guides?guide:'')+'</svg>';
+    markup=sheet(false);
+    $('vecPreview').innerHTML=sheet(true);
+    $('vecInfo').textContent=width+' × '+height+' mm · '+w+' × '+h+' px · X × '+(sx*dot*10).toFixed(3)+' · Y × '+(sy*dot*10).toFixed(3)+' · '+tr('penWidth')+' '+thickness.toFixed(4);
+    zoom();
+  }
+  $('vecDiff').onchange=()=>{
+    const file=$('vecDiff').files[0],img=$('vecMap');
+    img.hidden=true;
+    if(file?.type!=='image/png')return;
+    const reader=new FileReader();
+    reader.onload=()=>{img.src=reader.result;img.hidden=false;zoom()};
+    reader.readAsDataURL(file);
+  };
+  for(const id of ['vecSource','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
+  $('vecMargin').oninput=update;$('vecZoom').onchange=zoom;
+  $('vecExport').onclick=()=>download('win386-vector.json',JSON.stringify({settings:cfg,source:$('vecSource').value,
+    toleranceMm:.7,job,printer:null,driver:null,measuredOffsetMm:null,accepted:null},null,2),'application/json');
+  $('vecPrint').onclick=()=>{
+    $('pageSize').textContent='@page {size:'+cfg.size+' '+cfg.dir+';margin:0} #paper{margin:0;padding:0}';
+    $('paper').style.filter='none';$('paper').classList.remove('inkOnly');
+    $('paper').innerHTML=markup;
+    $('dialog').close();document.body.classList.add('printSheet');
+    window.print();
+  };
+  update();
+}

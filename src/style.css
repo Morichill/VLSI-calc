@@ -145,3 +145,11 @@ th{background:#eef3fb;position:sticky;top:0}
 #winPreview .winPage,#paper .winPage{white-space:pre;overflow-wrap:normal;font-family:Consolas,'Liberation Mono',monospace;letter-spacing:0}
 #paper .winPage{margin:0;padding:0 0 0 5pt;color:black;border:none}
 #paper .winPage+.winPage{break-before:page}
+
+#vecPreview,#vecScroll{overflow:auto;max-height:57vh;background:#c6cbd1}
+#vecPreview{padding:12px}
+#vecPreview .vectorPage{margin:auto;max-width:none;box-shadow:0 1px 5px #27364d38}
+#vecMap{max-width:none;image-rendering:pixelated}
+#vecInfo{font-variant-numeric:tabular-nums;padding:6px 0;color:#247572}
+#vecMargin{width:6em}
+#paper .vectorPage{max-width:none;max-height:none}
