@@ -40,6 +40,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
     await page.click('#transport');
+    await page.click('#annealSeriesLab');
+    assert.equal(await page.locator('#annealSeries_pair option').count(),20);
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#dealLab');
     assert(await page.isEnabled('#sheetJSON'));
     await page.click('#regrowLab');
