@@ -9,10 +9,12 @@ examples={p.name:p.read_text(encoding='ascii') for p in sorted((root/'Icecrem').
 html=read('index.html').replace('/*CSS*/',read('style.css')+read('projects.css'))
 html=html.replace('/*PARSER*/',base64.b64encode((root/'src/vendor/layout-engine.bin').read_bytes()).decode())
 html=html.replace('/*CLIP*/',read('vendor/clipper.js')+'\n/*\n'+read('vendor/NOTICE.md').replace('*/','* /')+'\n*/')
-html=html.replace('/*CORE*/',read('kernel.js')+read('paths.js')+read('macros.js')+read('engine.js')+'\n'+read('thermalCases.js'))
+html=html.replace('/*CORE*/',read('kernel.js')+read('paths.js')+read('macros.js')+read('engine.js')+'\n'+read('thermalCases.js')+'\n'+read('electricalCases.js'))
 html=html.replace('/*DATA*/',json.dumps(examples).replace('<',r'\u003c'))
 fixtures={key:json.loads((root/'tests'/name).read_text(encoding='utf8'))['vectors']
           for key,name in [('implant','implant_kernel.json'),('cumin','cumin.json')]}
+electrical=json.loads((root/'tests/electrical_kernel.json').read_text(encoding='utf8'))
+fixtures['electrical']={proc:[row['outputs'] for row in rows] for proc,rows in electrical.items()}
 fixtures['thermal']={}
 for proc,file in [('OXID1','oxid1'),('OXID2','oxid2'),('OXITRI','oxitri'),('EPI','epi_kernel')]:
     rows=json.loads((root/'tests'/(file+'.json')).read_text(encoding='utf8'))

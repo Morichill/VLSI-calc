@@ -39,10 +39,20 @@ function checkPortableKernel(fixtures){
    compare(proc,name,expected,actual);
   }
  }
+ for(const [proc,rows] of Object.entries(fixtures.electrical)){
+  counts[proc]=0;
+  const {cases,setup}=electricalCases(proc,iceKernel,processFlow);
+  for(const [index,row] of cases.entries()){
+   const {run,I}=setup(row);
+   run();
+   const words=rows[index];
+   compare(proc,row.join(' / '),Object.values(words),Object.keys(words).map(a=>I[Number(a)/4]));
+  }
+ }
  return {header,counts,errors};
 }
 function kernelPanel(){
- return '<details id="kernelPanel"><summary>DOINIT · IMPPAR · AMOIMP · CUMIN · OXID1 · OXID2 · OXITRI · EPI</summary><p>'+
+ return '<details id="kernelPanel"><summary>DOINIT · IMPPAR · AMOIMP · CUMIN · OXID1 · OXID2 · OXITRI · EPI · RESDEP · SESTRT · UTH · CNIEFF · UMOD · CHASUM</summary><p>'+
  labText('Сравните результаты этого компьютера с образцами Win386. Для CUMIN при неопределённом выходе использован нулевой стек.|Compare this device with Win386 samples. Undefined CUMIN outputs use a zeroed stack.|与 Win386 样本比较。CUMIN 未定义的结果使用清零的堆栈。')+
  '</p><button id="checkKernel">'+labText('Проверить ядро|Check kernel|检查内核')+'</button><pre id="kernelResult" role="status"></pre></details>';
 }
