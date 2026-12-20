@@ -174,9 +174,14 @@ const io=(()=>{
   function realSign(x,y){
     return (Math.fround(y)<0?-1:1)*Math.abs(Math.fround(x));
   }
+  // All lifted FIST(P) stores follow Watcom __CHP. Masked x87 overflow
+  // writes integer indefinite, whereas Int32Array alone wraps modulo 2^32.
+  function integerStore(v){
+    return v>=-2147483648&&v<=2147483647?v|0:-2147483648;
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
-    return r>=-2147483648&&r<=2147483647?r|0:-2147483648;
+    return integerStore(r);
   }
   // x87 comparisons preserve the first operand on equality, including ±0.
   function extreme(op,values){
@@ -259,7 +264,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

@@ -294,3 +294,12 @@ console.log('27 signed integer and REAL*4 extrema matched Watcom');
  }
  console.log('80 Watcom SIGN and NINT calls matched');
 }
+
+{
+ const {io}=require('../src/kernel')();
+ const cases=require('./watcom_chop.json');
+ assert.equal(new Set(cases.map(v=>v[1])).size,66);
+ for(const [name,addr,x,expected] of cases)
+  assert.equal(io.integerStore(Math.trunc(x)),expected,name+' '+addr.toString(16));
+ console.log(cases.length,'Watcom __CHP and integer stores matched');
+}

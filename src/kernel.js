@@ -218,9 +218,14 @@ const io=(()=>{
   function realSign(x,y){
     return (Math.fround(y)<0?-1:1)*Math.abs(Math.fround(x));
   }
+  // All lifted FIST(P) stores follow Watcom __CHP. Masked x87 overflow
+  // writes integer indefinite, whereas Int32Array alone wraps modulo 2^32.
+  function integerStore(v){
+    return v>=-2147483648&&v<=2147483647?v|0:-2147483648;
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
-    return r>=-2147483648&&r<=2147483647?r|0:-2147483648;
+    return integerStore(r);
   }
   // x87 comparisons preserve the first operand on equality, including ±0.
   function extreme(op,values){
@@ -303,7 +308,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -1559,7 +1564,7 @@ case 0x54747:
   s[t]=s[t]/F[(esp + 0x48)>>2];
   s[t]=s[t]+F[(0x5ff7c)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x28)>>2]=s[t]; t++;
+  I[(esp + 0x28)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x48)>>2]|0;
   I[(esp + 0x14)>>2]=eax|0;
   z=I[(esp + 0x28)>>2]-(0xa|0);
@@ -1582,7 +1587,7 @@ case 0x54797:
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(0x5ff80)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x38)>>2]=s[t]; t++;
+  I[(esp + 0x38)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x38)>>2]-(0x190|0);
   if(io.cover)io.cover[346044]|=(z<=0?1:2); if(z<=0){pc=0x547c8; continue};
   I[(esp + 0x44)>>2]=0x190|0;
@@ -1600,7 +1605,7 @@ case 0x547d0:
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(0x5ff7c)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x34)>>2]=s[t]; t++;
+  I[(esp + 0x34)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x44)>>2]|0;
   I[(0x749a4)>>2]=eax|0;
   z=I[(esp + 0x34)>>2]-(0xa|0);
@@ -1642,7 +1647,7 @@ case 0x54865:
   s[t]=s[t]/F[(esp + 0x4c)>>2];
   s[t]=s[t]+F[(0x5ff7c)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x30)>>2]=s[t]; t++;
+  I[(esp + 0x30)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x4c)>>2]|0;
   I[(esp + 0x18)>>2]=eax|0;
   z=I[(esp + 0x30)>>2]-(0xa|0);
@@ -1665,7 +1670,7 @@ case 0x548b5:
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(0x5ff80)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x1c)>>2]=s[t]; t++;
+  I[(esp + 0x1c)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x1c)>>2]-(0x190|0);
   if(io.cover)io.cover[346330]|=(z<=0?1:2); if(z<=0){pc=0x548e6; continue};
   I[(esp + 0x50)>>2]=0x190|0;
@@ -1683,7 +1688,7 @@ case 0x548ee:
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(0x5ff7c)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x20)>>2]=s[t]; t++;
+  I[(esp + 0x20)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x50)>>2]|0;
   I[(esp)>>2]=eax|0;
   z=I[(esp + 0x20)>>2]-(0xa|0);
@@ -2746,7 +2751,7 @@ exit61: {
   I[(esp + 0x304)>>2]=eax|0;
   s[t-1]=F[(esp + 0x304)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x178)>>2]=s[t]; t++;
+  I[(esp + 0x178)>>2]=io.integerStore(s[t]); t++;
   ecx=1|0;
   z=ecx-(I[(esp + 0x178)>>2]|0);
   if(io.cover)io.cover[325370]|=(z>0?1:2); if(z>0){break exit61};
@@ -4647,7 +4652,7 @@ exit187: {
   s[t-1]=localF[49]; t--;
   s[t]=s[t]/F[(0x7d5a8)>>2];
   s[t]=Math.trunc(s[t]);
-  localI[81]=s[t]; t++;
+  localI[81]=io.integerStore(s[t]); t++;
   v=0x63b64; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63b2c|0;
@@ -4676,7 +4681,7 @@ exit188: {
   s[t-1]=localF[49]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   s[t]=Math.trunc(s[t]);
-  localI[81]=s[t]; t++;
+  localI[81]=io.integerStore(s[t]); t++;
   v=0x63b64; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63b14|0;
@@ -4711,7 +4716,7 @@ exit188: {
   s[t]=s[t]*F[(0x5fa4c)>>2];
   s[t+1]=s[t]/s[t+1]; t++;
   s[t]=Math.trunc(s[t]);
-  localI[81]=s[t]; t++;
+  localI[81]=io.integerStore(s[t]); t++;
   s[t+1]=s[t]/s[t+1]; t++;
   F[(esp + 0x134)>>2]=s[t]; t++;
   v=0x63b64; esp-=4; I[esp>>2]=v;
@@ -4795,7 +4800,7 @@ exit194: {
   s[t-1]=localF[48]; t--;
   s[t]=s[t]/F[(0x7d5a8)>>2];
   s[t]=Math.trunc(s[t]);
-  localI[82]=s[t]; t++;
+  localI[82]=io.integerStore(s[t]); t++;
   v=0x63b4c; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63adc|0;
@@ -4824,7 +4829,7 @@ exit195: {
   s[t-1]=localF[48]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   s[t]=Math.trunc(s[t]);
-  localI[82]=s[t]; t++;
+  localI[82]=io.integerStore(s[t]); t++;
   v=0x63b4c; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63ac4|0;
@@ -4859,7 +4864,7 @@ exit195: {
   s[t]=s[t]*F[(0x5fa4c)>>2];
   s[t+1]=s[t]/s[t+1]; t++;
   s[t]=Math.trunc(s[t]);
-  localI[82]=s[t]; t++;
+  localI[82]=io.integerStore(s[t]); t++;
   s[t+1]=s[t]/s[t+1]; t++;
   F[(esp + 0x134)>>2]=s[t]; t++;
   v=0x63b4c; esp-=4; I[esp>>2]=v;
@@ -5177,7 +5182,7 @@ exit233: {
   s[t-1]=localF[47]; t--;
   s[t]=s[t]/F[(0x7d5a8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x104)>>2]=s[t]; t++;
+  I[(esp + 0x104)>>2]=io.integerStore(s[t]); t++;
   v=0x63b34; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63a8c|0;
@@ -5206,7 +5211,7 @@ exit234: {
   s[t-1]=localF[47]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x104)>>2]=s[t]; t++;
+  I[(esp + 0x104)>>2]=io.integerStore(s[t]); t++;
   v=0x63b34; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63a74|0;
@@ -5241,7 +5246,7 @@ exit234: {
   s[t]=s[t]*F[(0x5fa4c)>>2];
   s[t+1]=s[t]/s[t+1]; t++;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x104)>>2]=s[t]; t++;
+  I[(esp + 0x104)>>2]=io.integerStore(s[t]); t++;
   s[t+1]=s[t]/s[t+1]; t++;
   F[(esp + 0x134)>>2]=s[t]; t++;
   v=0x63b34; esp-=4; I[esp>>2]=v;
@@ -5792,7 +5797,7 @@ exit4: {
   localF[2]=s[t];
   s[t]=s[t]/localF[13];
   s[t]=Math.trunc(s[t]);
-  localI[3]=s[t]; t++;
+  localI[3]=io.integerStore(s[t]); t++;
   I[(0x749a0)>>2]=0|0;
   I[(0x749a4)>>2]=eax|0;
   z=localI[3]-(1|0);
@@ -5857,7 +5862,7 @@ repeat10: for(;;){
   s[t]=s[t]/localF[27];
   s[t-1]=s[t+0]; t--;
   s[t]=Math.trunc(s[t]);
-  localI[34]=s[t]; t++;
+  localI[34]=io.integerStore(s[t]); t++;
   ebx=localI[34]|0;
   z=ebx=(ebx+(ecx))|0;
   edi=ebx|0;
@@ -6618,7 +6623,7 @@ case 0x45ad0:
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]/F[(esp + 0x28)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x64)>>2]=s[t]; t++;
+  I[(esp + 0x64)>>2]=io.integerStore(s[t]); t++;
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(I[(esp + 0x64)>>2]))|0;
   z=eax=(eax+(1))|0;
@@ -6917,7 +6922,7 @@ case 0x45fa0:
   s[t]=s[t]-F[(ebx)>>2];
   s[t]=s[t]/F[(ecx)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x18)>>2]=s[t]; t++;
+  I[(esp + 0x18)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x18)>>2]|0;
   z=eax=(eax+(1))|0;
   z=eax-(0x18f|0);
@@ -6979,7 +6984,7 @@ case 0x46078:
   s[t]=s[t]-F[(eax)>>2];
   s[t]=s[t]/F[(edi)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x18)>>2]=s[t]; t++;
+  I[(esp + 0x18)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esi)>>2]|0;
   z=eax=(eax+(I[(esp + 0x18)>>2]))|0;
   z=eax=(eax+(1))|0;
@@ -11815,7 +11820,7 @@ case 0x3c7c0:
   s[t]=s[t]*F[(0x5d758)>>2];
   s[t]=s[t]/F[(ebx)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x3c)>>2]=s[t]; t++;
+  I[(esp + 0x3c)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x3c)>>2]|0;
   z=eax=(eax+(1))|0;
   z=eax-(0x2710|0);
@@ -12432,7 +12437,7 @@ case 0x54970:
   s[t]=s[t]/F[(esp + 0x20)>>2];
   s[t]=s[t]+F[(0x5ff94)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x24)>>2]=s[t]; t++;
+  I[(esp + 0x24)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x3c)>>2]|0;
   I[(esp + 0x18)>>2]=eax|0;
   z=I[(esp + 0x24)>>2]-(0xa|0);
@@ -12455,7 +12460,7 @@ case 0x54a1a:
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(0x5ff90)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x28)>>2]=s[t]; t++;
+  I[(esp + 0x28)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x28)>>2]-(0x190|0);
   if(io.cover)io.cover[346687]|=(z<=0?1:2); if(z<=0){pc=0x54a4b; continue};
   I[(esp + 0x34)>>2]=0x190|0;
@@ -12473,7 +12478,7 @@ case 0x54a53:
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(0x5ff94)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x30)>>2]=s[t]; t++;
+  I[(esp + 0x30)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x34)>>2]|0;
   I[(esp + 0xc)>>2]=eax|0;
   z=I[(esp + 0x30)>>2]-(0xa|0);
@@ -12505,7 +12510,7 @@ case 0x54aa4:
   s[t]=s[t]+F[(0x5ff8c)>>2];
   s[t]=Math.trunc(s[t]);
   I[(esp + 4)>>2]=0xa|0;
-  I[(esp + 0xc)>>2]=s[t]; t++;
+  I[(esp + 0xc)>>2]=io.integerStore(s[t]); t++;
 case 0x54aea:
   I[(esp + 0x10)>>2]=1|0;
   edx=(esp + 0xc)|0;
@@ -12562,7 +12567,7 @@ case 0x457b0:
   s[t]=s[t]/F[(esp + 0x38)>>2];
   s[t]=s[t]+F[(0x5eccc)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x24)>>2]=s[t]; t++;
+  I[(esp + 0x24)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x24)>>2]-(0xa|0);
   if(io.cover)io.cover[284728]|=(z>=0?1:2); if(z>=0){pc=0x45841; continue};
   eax=0xa|0;
@@ -12583,7 +12588,7 @@ case 0x45858:
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(0x5ecc8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x20)>>2]=s[t]; t++;
+  I[(esp + 0x20)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x20)>>2]-(0x190|0);
   if(io.cover)io.cover[284797]|=(z<=0?1:2); if(z<=0){pc=0x45889; continue};
   I[(esp + 0x3c)>>2]=0x190|0;
@@ -12601,7 +12606,7 @@ case 0x45891:
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(0x5eccc)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x30)>>2]=s[t]; t++;
+  I[(esp + 0x30)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x3c)>>2]|0;
   I[(esp + 0xc)>>2]=eax|0;
   z=I[(esp + 0x30)>>2]-(0xa|0);
@@ -12637,7 +12642,7 @@ case 0x4590f:
   s[t]=-s[t];
   s[t]=s[t]+F[(0x5ecc8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x4c)>>2]=s[t]; t++;
+  I[(esp + 0x4c)>>2]=io.integerStore(s[t]); t++;
 case 0x45936:
   I[(esp + 0x58)>>2]=1|0;
   eax=(esp + 0x58)|0;
@@ -12670,7 +12675,7 @@ case 0x4598b:
   if(io.cover)io.cover[285092]|=(z>=0?1:2); if(z>=0){pc=0x45ac5; continue};
   s[t-1]=F[(0x69a70)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x1c)>>2]=s[t]; t++;
+  I[(esp + 0x1c)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x1c)>>2]-(1|0);
   if(io.cover)io.cover[285118]|=(z<0?1:2); if(z<0){pc=0x45ac5; continue};
   eax=I[(esp + 0x1c)>>2]|0;
@@ -14480,7 +14485,7 @@ exit1: {
   s[t-1]=localF[6]; t--;
   s[t]=s[t]/localF[2];
   s[t]=Math.trunc(s[t]);
-  localI[5]=s[t]; t++;
+  localI[5]=io.integerStore(s[t]); t++;
   z=localI[5]-(1|0);
 exit2: {
 exit3: {
@@ -14794,7 +14799,7 @@ exit1: {
   s[t-1]=F[(esp + 0x108)>>2]; t--;
   s[t]=s[t]/F[(esp + 0x138)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x13c)>>2]=s[t]; t++;
+  I[(esp + 0x13c)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x13c)>>2]-(1|0);
 exit2: {
 exit3: {
@@ -17760,7 +17765,7 @@ exit11: {
   s[t-1]=F[(esp + 0x48)>>2]; t--;
   s[t]=s[t]/F[(esp + 0x80)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x84)>>2]=s[t]; t++;
+  I[(esp + 0x84)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x84)>>2]-(1|0);
 exit12: {
 exit13: {
@@ -18428,7 +18433,7 @@ exit71: {
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=Math.trunc(s[t]);
-  localI[0]=s[t]; t++;
+  localI[0]=io.integerStore(s[t]); t++;
   eax=localI[0]|0;
   z=eax=(eax-(I[(0x6d628)>>2]))|0;
   localI[0]=eax|0;
@@ -19434,7 +19439,7 @@ case 0x47e47:
   if(io.cover)io.cover[294489]|=(z!=0?1:2); if(z!=0){pc=0x48005; continue};
   s[t-1]=F[(ebp)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 8)>>2]=s[t]; t++;
+  I[(esp + 8)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=1; t--;
   eax=I[(esp + 0x4c)>>2]|0;
   s[t]=s[t]/F[(eax)>>2];
@@ -19445,7 +19450,7 @@ case 0x47e47:
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x38)>>2]=s[t]; t++;
+  I[(esp + 0x38)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=1; t--;
   eax=I[(0x6a7b0)>>2]|0;
   I[(esp + 4)>>2]=eax|0;
@@ -21949,7 +21954,7 @@ case 0x4a365:
   io.call("IOWrite");
   s[t-1]=F[(esi)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 8)>>2]=s[t]; t++;
+  I[(esp + 8)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 8)>>2]|0;
   io.call("OutINT4");
 case 0x4a397:
@@ -22494,7 +22499,7 @@ case 0x4ab4d:
   s[t]=s[t]*F[(0x5f01c)>>2];
   s[t]=s[t]/F[(0x68a90)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp)>>2]=s[t]; t++;
+  I[(esp)>>2]=io.integerStore(s[t]); t++;
   edx=I[(esp)>>2]|0;
   z=edx=(edx+(1))|0;
   z=edx-(0xa|0);
@@ -22530,7 +22535,7 @@ case 0x4abe8:
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]/F[(edx + 0x637c8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x4c)>>2]=s[t];
+  I[(esp + 0x4c)>>2]=io.integerStore(s[t]);
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
   z=s[t]-s[t+1]; t+=2;
   if(io.cover)io.cover[306184]|=(z!=0?1:2); if(z!=0){pc=0x4ac0e; continue};
@@ -22539,7 +22544,7 @@ case 0x4ac0e:
   s[t-1]=F[(esp + 0x1c)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x637c8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x40)>>2]=s[t]; t++;
+  I[(esp + 0x40)>>2]=io.integerStore(s[t]); t++;
   ebx=I[(esp + 0x40)>>2]|0;
   z=ebx=(ebx-(I[(esp + 0x4c)>>2]))|0;
   z=ebx-(I[(esp + 0x14)>>2]|0);
@@ -22592,7 +22597,7 @@ case 0x4accc:
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]/F[(edx + 0x637c8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x50)>>2]=s[t];
+  I[(esp + 0x50)>>2]=io.integerStore(s[t]);
   s[t]=s[t]*F[(edx + 0x637c8)>>2];
   z=s[t]-s[t+1]; t+=2;
   if(io.cover)io.cover[306412]|=(z!=0?1:2); if(z!=0){pc=0x4acf2; continue};
@@ -22601,7 +22606,7 @@ case 0x4acf2:
   s[t-1]=F[(esp + 0x10)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x637c8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x34)>>2]=s[t]; t++;
+  I[(esp + 0x34)>>2]=io.integerStore(s[t]); t++;
   ebx=I[(esp + 0x34)>>2]|0;
   z=ebx=(ebx-(I[(esp + 0x50)>>2]))|0;
   z=ebx-(2|0);
@@ -22802,12 +22807,12 @@ case 0x53fd0:
   s[t]=s[t]*F[(eax)>>2];
   s[t]=s[t]/F[(0x63d10)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x18)>>2]=s[t]; t++;
+  I[(esp + 0x18)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=I[(0x63d14)>>2]; t--;
   s[t]=s[t]*F[(edx)>>2];
   s[t]=s[t]/F[(0x63d0c)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x14)>>2]=s[t]; t++;
+  I[(esp + 0x14)>>2]=io.integerStore(s[t]); t++;
   eax=I[(0x69660)>>2]|0;
   io.call("SetUnit");
   eax=0x5fd26|0;
@@ -22872,12 +22877,12 @@ case 0x540f0:
   s[t]=s[t]*F[(eax)>>2];
   s[t]=s[t]/F[(0x63d38)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x18)>>2]=s[t]; t++;
+  I[(esp + 0x18)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=I[(0x63d3c)>>2]; t--;
   s[t]=s[t]*F[(edx)>>2];
   s[t]=s[t]/F[(0x63d34)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x14)>>2]=s[t]; t++;
+  I[(esp + 0x14)>>2]=io.integerStore(s[t]); t++;
   eax=I[(0x69660)>>2]|0;
   io.call("SetUnit");
   eax=0x5fd8a|0;
@@ -27445,16 +27450,16 @@ case 0x32500:
   z=esp=(esp-(0xfc))|0;
   s[t-1]=F[(0x69a70)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x58)>>2]=s[t]; t++;
+  I[(esp + 0x58)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=F[(0x69a7c)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x70)>>2]=s[t]; t++;
+  I[(esp + 0x70)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=F[(0x69a84)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x50)>>2]=s[t]; t++;
+  I[(esp + 0x50)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=F[(0x69a88)>>2]; t--;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x4c)>>2]=s[t]; t++;
+  I[(esp + 0x4c)>>2]=io.integerStore(s[t]); t++;
   s[t-1]=I[(0x749a0)>>2]; t--;
   s[t]=s[t]+F[(0x5c988)>>2];
   s[t-1]=I[(0x749a4)>>2]; t--;
@@ -28860,7 +28865,7 @@ case 0x33ab0:
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x5c)>>2]=s[t]; t++;
+  I[(esp + 0x5c)>>2]=io.integerStore(s[t]); t++;
   eax=I[(0x749a4)>>2]|0;
   z=eax=(eax-(I[(esp + 0x5c)>>2]))|0;
   z=eax=(eax-(1))|0;
@@ -28993,7 +28998,7 @@ case 0x33cc2:
   s[t-1]=F[(esp + 0xe0)>>2]; t--;
   s[t]=s[t]/F[(esp + 0x44)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0xe4)>>2]=s[t]; t++;
+  I[(esp + 0xe4)>>2]=io.integerStore(s[t]); t++;
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax-(I[(esp + 0xe4)>>2]))|0;
   z=eax=(eax+(ecx))|0;
@@ -30395,7 +30400,7 @@ case 0x3537a:
   s[t]=s[t]/F[(esp + 0x188)>>2];
   s[t]=s[t]+view.getFloat32(0x5d3b3,true);
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x214)>>2]=s[t]; t++;
+  I[(esp + 0x214)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x210)>>2]|0;
   I[(0x74994)>>2]=eax|0;
   z=I[(esp + 0x214)>>2]-(0xa|0);
@@ -30420,7 +30425,7 @@ case 0x353fd:
   s[t]=s[t]+F[(esp + 0x218)>>2];
   s[t]=s[t]+view.getFloat32(0x5d3af,true);
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x220)>>2]=s[t]; t++;
+  I[(esp + 0x220)>>2]=io.integerStore(s[t]); t++;
   z=I[(esp + 0x220)>>2]-(0x190|0);
   if(io.cover)io.cover[218152]|=(z<=0?1:2); if(z<=0){pc=0x35437; continue};
   I[(esp + 0x224)>>2]=0x190|0;
@@ -30441,7 +30446,7 @@ case 0x35445:
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+view.getFloat32(0x5d3b3,true);
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x228)>>2]=s[t]; t++;
+  I[(esp + 0x228)>>2]=io.integerStore(s[t]); t++;
   eax=I[(esp + 0x224)>>2]|0;
   I[(0x749a4)>>2]=eax|0;
   z=I[(esp + 0x228)>>2]-(0xa|0);

@@ -153,7 +153,10 @@ def translate(i):
     if m in ('fld','fild','fld1','fldz','fldl2e','fldln2','fldlg2'):
         source = dict(fld1='1',fldz='0',fldl2e='Math.LOG2E',fldln2='Math.LN2',fldlg2='Math.LOG10E*Math.LN2').get(m,a)
         return 's[t-1]='+source+'; t--'
-    if m in ('fst','fstp','fistp','fist'):
+    if m in ('fistp','fist'):
+        assert i.op_str.startswith('dword ptr')
+        return a+'=io.integerStore(s[t])'+('; t++' if m.endswith('p') else '')
+    if m in ('fst','fstp'):
         return a+'=s[t]'+('; t++' if m.endswith('p') else '')
     if m == 'fxch':
         return 'v=s[t]; s[t]='+a+'; '+a+'=v'
