@@ -22,11 +22,11 @@ function mbeAdvance(pool,c,F,dt,capture=c.step+c.island){
  pool.error=pool.incident-pool.rejected-pool.mobile-pool.film-pool.des;
  return film;
 }
-function mbeSchedule(p){
+function mbeSchedule(p,boundaries=[]){
  const open=p.stop-p.delay,mode=p.mode;
  labCheck(open>=.001&&open*p.flux<=160&&Number.isInteger(p.pairs),
   'Экспозиция ≥ 1 мс, F·Δt ≤ 160, целое число пар.|Exposure ≥ 1 ms, F·Δt ≤ 160, integer pair count.|曝光时间 ≥ 1 ms，F·Δt ≤ 160，周期数为整数。');
- const edges=[p.delay,p.stop];
+ const edges=[p.delay,p.stop,...boundaries];
  if(mode==='multi')for(let i=0;i<p.pairs;i++){
   if(i)edges.push(p.delay+open*i/p.pairs);
   edges.push(p.delay+open*(i+p.duty)/p.pairs);
@@ -46,13 +46,18 @@ function mbeSchedule(p){
  if(p.hold)for(let i=1;i<=64;i++)times.push(p.stop+p.hold*(i/64)**2);
  return times;
 }
-function mbeProgram(p){
- const preset=mbePrograms.find(v=>v[0]===p.mode);
+function mbeProgram(p,recipe=null){
+ const preset=recipe?[p.mode,recipe.label]:mbePrograms.find(v=>v[0]===p.mode);
  labCheck(preset);
  const [mode,label,dopant]=preset;
- const times=mbeSchedule(p),open=p.stop-p.delay,base=mode==='antimony'?1:0;
+ const times=mbeSchedule(p,recipe?.edges),open=p.stop-p.delay,base=recipe?.base??(mode==='antimony'?1:0);
  const sites=mbeGeometry(p,base,base).sites;
  const Si=mbeChannel(p,sites,'Si',p.flux),Ge=mbeChannel(p,sites,'Ge',p.flux);
+ const stages=recipe?.stages.map(stage=>{
+  const params={...p,T:stage.T,coherent:stage.coherent};
+  return {...stage,params,Si:mbeChannel(params,sites,'Si',p.flux),Ge:mbeChannel(params,sites,'Ge',p.flux)};
+ });
+ let arrivals=0,migrationSum=0;
  let impurity=null;
  if(dopant){
   const table=labNumericLines(p.constants,6);
@@ -72,9 +77,15 @@ function mbeProgram(p){
  for(let i=0;i<times.length;i++){
   const t=times[i],dt=i?t-times[i-1]:0,mid=t-dt/2;
   const u=(mid-p.delay)/open,beam=u>=0&&u<1?p.flux:0;
-  const x=beam?composition(u):0;
-  const a=mbeAdvance(s,Si,beam*(1-x),dt),b=mbeAdvance(g,Ge,beam*x,dt);
-  const atoms=a+b,geom=mbeGeometry(p,atoms?b/atoms:base,base);
+  const phase=recipe?recipe.edges.filter(edge=>mid>=edge).length:0;
+  const stage=stages?.[phase],si=stage?.Si??Si,ge=stage?.Ge??Ge;
+  const x=beam?(stage?.x??composition(u)):0;
+  const a=mbeAdvance(s,si,beam*(1-x),dt),b=mbeAdvance(g,ge,beam*x,dt);
+  const atoms=a+b,geom=mbeGeometry(stage?.params??p,atoms?b/atoms:base,base);
+  if(stage){
+   const nSi=beam*(1-x)*dt*si.sticking,nGe=beam*x*dt*ge.sticking;
+   arrivals+=nSi+nGe;migrationSum+=nSi*si.migration+nGe*ge.migration;
+  }
   const du=atoms*sites/geom.sites,dh=du*geom.unit;
   h+=dh;units+=du;
   const pulse=mode!=='delta'||(mid>=p.delay+p.pulse&&mid<p.delay+p.pulse+p.length);
@@ -85,9 +96,10 @@ function mbeProgram(p){
    dx=mbeAdvance(d,impurity,fluxX,dt,bury*trap/(bury+trap));
   }
   const step=s.step+g.step,film=s.film+g.film;
+  const localShare=atoms?(a*si.step/(si.step+si.island)+b*ge.step/(ge.step+ge.island))/atoms:0;
   const slice=mode==='multi'?2*Math.floor(u*p.pairs)+x:Math.floor(48*u);
   if(dh>0){
-   const key=beam?slice:Infinity;
+   const key=recipe?phase:beam?slice:Infinity;
    if(!bins.has(key))bins.set(key,{h:0,Ge:0,host:0,X:0});
    const bin=bins.get(key);
    bin.h+=dh;bin.Ge+=b;bin.host+=atoms;bin.X+=dx;
@@ -95,6 +107,7 @@ function mbeProgram(p){
   maxMobile=Math.max(maxMobile,s.mobile+g.mobile);
   residual=Math.max(residual,Math.abs(s.error),Math.abs(g.error),Math.abs(d.error));
   rows.push({t,beam,xBeam:x,fluxX,units,h,theta:units%1,step,island:film-step,
+   ...(stage?{phase:phase+1,localShare,T:stage.T,sSi:si.sticking,sGe:ge.sticking,normal:geom.normal}:{}),
    Si:s.film,Ge:g.film,mobile:s.mobile+g.mobile,rejected:s.rejected+g.rejected,
    des:s.des+g.des,incident:s.incident+g.incident,errorSi:s.error,errorGe:g.error,
    xGe:atoms?b/atoms:0,incidentX:d.incident,mobileX:d.mobile,desX:d.des,rejectedX:d.rejected,
@@ -103,7 +116,7 @@ function mbeProgram(p){
  }
  const final=rows.at(-1),host=final.Si+final.Ge,xGe=final.Ge/host;
  const stepShare=final.step/host,unit=h/units;
- const migration=(s.incident*Si.sticking*Si.migration+g.incident*Ge.sticking*Ge.migration)/
+ const migration=stages?migrationSum/arrivals:(s.incident*Si.sticking*Si.migration+g.incident*Ge.sticking*Ge.migration)/
   (s.incident*Si.sticking+g.incident*Ge.sticking);
  for(const r of rows){
   r.depth_nm=h-r.h;
@@ -122,6 +135,7 @@ function mbeProgram(p){
  const used=p.observed||period,hPeriod=used?open*unit/used:null,xrr=p.xrr||null;
  const layers=mbeSliceStack([...bins.values()],dopant,base);
  return {label,Si,Ge,sites,unit,stepShare,migration,rows,final,maxMobile,residual,
+  ...(stages?{stages:stages.map(({params,...stage},i)=>({...stage,h:bins.get(i)?.h??0}))}:{}),
   misfit:mbeGeometry(p,xGe,base).misfit,normal:mbeGeometry(p,xGe,base).normal,
   period,used,hPeriod,xrr,peaks,periodError:xrr&&used?hPeriod-xrr:null,modelError:xrr?h-xrr:null,
   layers,xGe,dopant,impurity,inventory:{Si:s,Ge:g,X:d},open};

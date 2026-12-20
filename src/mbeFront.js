@@ -71,6 +71,7 @@ function mbeKinetics(p){
 
 // A schematic reconstruction, not a spatial solution of the diffusion equation.
 function mbeMap(row,share){
+ share=row.localShare??share;
  const cells=[],nx=48,ny=24;
  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
   const edge=((x+Math.round(1.5*Math.sin(y*.45)))%12+12)%12/12;

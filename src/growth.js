@@ -26,7 +26,7 @@ function growthStack(r,base=[]){
  }
  const layers=[];
  let depth=0;
- for(const {name,h,x=0} of r.layers.slice().reverse()){
+ for(const {name,h,x=0} of [...(r.template||[]),...r.layers].reverse()){
   if(h<=0)continue;
   labCheck(h>=1e-6,'Слой тоньше 10⁻⁶ нм|Layer below 10⁻⁶ nm|层厚低于10⁻⁶ nm');
   layers.push({name,a:depth,b:depth+h,x0:x,x1:x,sigma:0});
