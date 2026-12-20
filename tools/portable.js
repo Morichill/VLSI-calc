@@ -373,3 +373,11 @@ io.cancelTest=function(slot){
   }
   return view.getInt16(0x7ddc6+2*slot,true);
 };
+
+// Win386 SetSensiInfo_ sends two signed 16-bit controls to dialog 3.
+io.setSensiInfo=function(first,second,host=io.dialogHost){
+  if(!host)return;
+  const handle=()=>view.getUint16(0x7ddb4,true);
+  host('SETDLGITEMINT',handle(),0x280b,first&65535,1);
+  host('SETDLGITEMINT',handle(),0x280c,second&65535,1);
+};

@@ -23,6 +23,10 @@ function SESTRT(){
     esp=entry-0x28; RESDEP();
     I[0x75410/4]=2;
     I[0x755b0/4]=1; I[0x76d50/4]=0; I[0x76d4c/4]=1;
+    if(!I[0x76ca0/4]&&io.dialogHost){
+      io.startDialog(3,io.dialogHost);
+      io.setSensiInfo(1,I[0x75414/4]+1);
+    }
   }finally{
     [ebx,ecx,edx,esi]=saved;
     esp=entry+4;
@@ -106,8 +110,14 @@ function SENSIT(){
       esp=entry-0x30; RESDEP();
       I[0x75410/4]=2;
     }
-    if(column<count && !I[0x76d50/4])I[0x755b0/4]++;
-    else{I[status]=0; I[0x75410/4]=7}
+    if(column<count && !I[0x76d50/4]){
+      I[0x755b0/4]++;
+      if(!I[0x76ca0/4])io.setSensiInfo(column+1,count+1);
+    }else{
+      I[status]=0;
+      io.setSensiInfo(count+1,count+1);
+      I[0x75410/4]=7;
+    }
     I[0x76d4c/4]=1;
   }finally{
     [ebx,ecx,edx,esi,edi,ebp]=saved;

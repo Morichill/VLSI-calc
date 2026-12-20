@@ -164,3 +164,26 @@ for(const [slot,row,count,expected] of require('./timeline.json')){
  assert.equal(view.getUint8(0x92000+58),0);
 }
 console.log('Win386 SetTimeLine matched 28 traces');
+
+for(const [handle,a,b,expected] of require('./sensi_info.json')){
+ const k=require('../src/kernel')(),calls=[];
+ new DataView(k.I.buffer).setUint16(0x7ddb4,handle,true);
+ k.io.setSensiInfo(a,b,(op,...args)=>{
+  assert.equal(op,'SETDLGITEMINT');
+  calls.push(args);
+ });
+ assert.deepEqual(calls,expected);
+}
+console.log('Win386 SetSensiInfo matched 15 pairs of signed controls');
+
+{
+ const k=require('../src/kernel')(),events=[];
+ k.io.dialogHost=(...args)=>events.push(args);
+ k.I[0x75414/4]=2;
+ k.I[0x755b0/4]=1;
+ for(let i=0;i<2;i++){
+  k.I[0x90000/4]=1;
+  k.invoke('SENSIT',[0x90000]);
+ }
+ assert.deepEqual(events.map(e=>e.slice(2)),[[10251,2,1],[10252,3,1],[10251,3,1],[10252,3,1]]);
+}
