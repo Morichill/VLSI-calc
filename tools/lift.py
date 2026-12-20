@@ -75,7 +75,7 @@ runtime = {
     'IF@SIGN':'s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++',
     'IF@XAMIN1':'s[--t]=Math.min(F[(esp+4)>>2],F[(esp+8)>>2],F[(esp+12)>>2])',
     'PrintWndLine_':'io.printLine(eax)', 'OpenPrintWnd_':'', 'InitPrintWnd_':'',
-    'CancelTest_':'eax=0',
+    'CancelTest_':'eax=io.cancelTest(eax)',
     'StartErrDialog_':'throw Error("MODEL")',
     'RT@OutREAL':'t++',
     'RT@OutINT4':'', 'ISTRT':'', 'NBLEN':'throw Error("PROFILE")', 'SetSensiInfo_':'', 'SENOUT':'',

@@ -34,3 +34,21 @@ try{
 }finally{global.ArrayBuffer=Native}
 console.log('100 parameter sweep jobs, kernel images',count,'ms',Math.round(performance.now()-start));
 assert.equal(count,1);
+
+for(const mode of [2,5]){
+ const k=require('../src/kernel')();
+ const counter=(mode===2?0x7ddc0:0x7ddc4)>>2;
+ k.I[counter]=23;
+ const memory=new DataView(k.I.buffer);
+ for(const [msg,command,...expected] of require('./study_abort.json')[mode]){
+  assert.equal(k.io.studyDialog(mode,msg,command),Number(msg===0x110));
+  const values=[k.I[counter],memory.getUint16(mode===2?0x7ddcc:0x7ddce,true)];
+  for(const [study,lock,slot] of [[mode,0,1],[mode,0,2],[mode,1,1],[7-mode,0,1]]){
+    k.I[0x75410>>2]=study;
+    k.I[0x76ca0>>2]=lock;
+    values.push(k.io.cancelTest(slot));
+  }
+  assert.deepEqual(values,expected);
+ }
+}
+console.log('Win386 study cancellation and reinitialization matched');

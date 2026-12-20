@@ -246,3 +246,24 @@ function CUMIN(){
   s[--t]=minimumKurtosis(F[eax>>>2]);
   esp+=4;
 }
+
+// OPTIABORTDLGPROC and SENSABORTDLGPROC. The two flags are adjacent
+// 16-bit words, not a shared 32-bit cancellation state.
+io.studyDialog=function(mode,message,command=0){
+  if(mode!==2&&mode!==5)throw RangeError('study mode');
+  const flag=mode===2?0x7ddcc:0x7ddce;
+  if(message===0x110){
+    I[(mode===2?0x7ddc0:0x7ddc4)>>2]=0;
+    view.setUint16(flag,0,true);
+    return 1;
+  }
+  if(message===0x111&&command===2)view.setUint16(flag,1,true);
+  return 0;
+};
+io.cancelTest=function(slot){
+  const mode=I[0x75410>>2];
+  if((slot===1||slot===2)&&!I[0x76ca0>>2]&&(mode===2||mode===5)){
+    if(view.getUint16(mode===2?0x7ddcc:0x7ddce,true))return 1;
+  }
+  return view.getInt16(0x7ddc6+2*slot,true);
+};
