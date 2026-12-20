@@ -37,6 +37,8 @@ def structured(name,ins,translate):
     # the last descriptor and before the call scratch area are private.
     if name=='OXID2':
         yield '  const localI=new Int32Array(88), localF=new Float32Array(localI.buffer);'
+    elif name=='EPI':
+        yield '  const localI=new Int32Array(35), localF=new Float32Array(localI.buffer);'
     stack=[]
     delta=0
     for i in ins:
@@ -77,6 +79,14 @@ def structured(name,ins,translate):
                 if i.mnemonic=='call':
                     delta+={'CLBER':4,'EPIDGL':32,'OXITRI':28}.get(line[8:-2],0)
                 if i.mnemonic.startswith('j'):assert delta==0,(hex(here),delta)
+        elif name=='EPI':
+            # No pointers to the EPI frame are passed to other procedures.
+            assert not (i.mnemonic=='lea' and 'esp' in i.op_str)
+            def slot(m):
+                offset=int(m[2] or '0',0)
+                assert offset%4==0 and offset<0x8c
+                return 'local'+m[1]+'['+str(offset//4)+']'
+            line=re.sub(r'([IF])\[\(esp(?: \+ (\w+))?\)>>2\]',slot,line)
         if line:yield '  '+line+';'
     assert not stack and not delta
     yield '}'

@@ -219,7 +219,7 @@ function invoke(name,args=[]){
     yield Path("tools/tridiagonal.js").read_text(encoding="utf-8-sig")
     from structured import structured
     for n in names:
-        if n=='OXID2':yield from structured(n,scan(n),translate)
+        if n in ('OXID2','EPI'):yield from structured(n,scan(n),translate)
         elif n not in portable:yield from emit(n)
     yield 'const procedures={'+','.join(names)+'}; return {invoke,F,I,io}}'
     yield 'if(typeof module!=="undefined")module.exports=iceKernel;'
