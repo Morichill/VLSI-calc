@@ -19805,8 +19805,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3702,
@@ -19814,8 +19814,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3703,
@@ -19823,8 +19823,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3704,
@@ -19832,8 +19832,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3705,
@@ -19841,8 +19841,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3706,
@@ -19850,8 +19850,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3707,
@@ -19859,8 +19859,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3701"
  },
  {
   "id": 3708,
@@ -19868,8 +19868,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3701"
  },
  {
   "id": 3709,
@@ -19877,8 +19877,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3701"
  },
  {
   "id": 3710,
@@ -19886,8 +19886,8 @@
   "section": "Свойства материалов",
   "topic": "Кристаллический Si",
   "action": "Кристаллический Si · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3701"
  },
  {
   "id": 3711,
@@ -19895,8 +19895,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3712,
@@ -19904,8 +19904,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3713,
@@ -19913,8 +19913,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3714,
@@ -19922,8 +19922,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3715,
@@ -19931,8 +19931,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3716,
@@ -19940,8 +19940,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3717,
@@ -19949,8 +19949,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3711"
  },
  {
   "id": 3718,
@@ -19958,8 +19958,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3711"
  },
  {
   "id": 3719,
@@ -19967,8 +19967,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3711"
  },
  {
   "id": 3720,
@@ -19976,8 +19976,8 @@
   "section": "Свойства материалов",
   "topic": "Аморфный Si",
   "action": "Аморфный Si · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3711"
  },
  {
   "id": 3721,
@@ -19985,8 +19985,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3722,
@@ -19994,8 +19994,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3723,
@@ -20003,8 +20003,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3724,
@@ -20012,8 +20012,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3725,
@@ -20021,8 +20021,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3726,
@@ -20030,8 +20030,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3727,
@@ -20039,8 +20039,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3721"
  },
  {
   "id": 3728,
@@ -20048,8 +20048,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3721"
  },
  {
   "id": 3729,
@@ -20057,8 +20057,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3721"
  },
  {
   "id": 3730,
@@ -20066,8 +20066,8 @@
   "section": "Свойства материалов",
   "topic": "Поликристаллический Si",
   "action": "Поликристаллический Si · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3721"
  },
  {
   "id": 3731,
@@ -20075,8 +20075,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3732,
@@ -20084,8 +20084,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3733,
@@ -20093,8 +20093,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3734,
@@ -20102,8 +20102,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3735,
@@ -20111,8 +20111,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3736,
@@ -20120,8 +20120,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3737,
@@ -20129,8 +20129,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3731"
  },
  {
   "id": 3738,
@@ -20138,8 +20138,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3731"
  },
  {
   "id": 3739,
@@ -20147,8 +20147,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3731"
  },
  {
   "id": 3740,
@@ -20156,8 +20156,8 @@
   "section": "Свойства материалов",
   "topic": "Ge",
   "action": "Ge · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3731"
  },
  {
   "id": 3741,
@@ -20165,8 +20165,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3742,
@@ -20174,8 +20174,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3743,
@@ -20183,8 +20183,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3744,
@@ -20192,8 +20192,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3745,
@@ -20201,8 +20201,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3746,
@@ -20210,8 +20210,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3747,
@@ -20219,8 +20219,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3741"
  },
  {
   "id": 3748,
@@ -20228,8 +20228,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3741"
  },
  {
   "id": 3749,
@@ -20237,8 +20237,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3741"
  },
  {
   "id": 3750,
@@ -20246,8 +20246,8 @@
   "section": "Свойства материалов",
   "topic": "SiGe",
   "action": "SiGe · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3741"
  },
  {
   "id": 3751,
@@ -20255,8 +20255,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3752,
@@ -20264,8 +20264,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3753,
@@ -20273,8 +20273,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3754,
@@ -20282,8 +20282,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3755,
@@ -20291,8 +20291,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3756,
@@ -20300,8 +20300,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3757,
@@ -20309,8 +20309,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3751"
  },
  {
   "id": 3758,
@@ -20318,8 +20318,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3751"
  },
  {
   "id": 3759,
@@ -20327,8 +20327,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3751"
  },
  {
   "id": 3760,
@@ -20336,8 +20336,8 @@
   "section": "Свойства материалов",
   "topic": "3C-SiC",
   "action": "3C-SiC · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3751"
  },
  {
   "id": 3761,
@@ -20345,8 +20345,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3762,
@@ -20354,8 +20354,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3763,
@@ -20363,8 +20363,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3764,
@@ -20372,8 +20372,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3765,
@@ -20381,8 +20381,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3766,
@@ -20390,8 +20390,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3767,
@@ -20399,8 +20399,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3761"
  },
  {
   "id": 3768,
@@ -20408,8 +20408,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3761"
  },
  {
   "id": 3769,
@@ -20417,8 +20417,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3761"
  },
  {
   "id": 3770,
@@ -20426,8 +20426,8 @@
   "section": "Свойства материалов",
   "topic": "4H-SiC",
   "action": "4H-SiC · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3761"
  },
  {
   "id": 3771,
@@ -20435,8 +20435,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3772,
@@ -20444,8 +20444,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3773,
@@ -20453,8 +20453,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3774,
@@ -20462,8 +20462,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3775,
@@ -20471,8 +20471,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3776,
@@ -20480,8 +20480,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3777,
@@ -20489,8 +20489,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3771"
  },
  {
   "id": 3778,
@@ -20498,8 +20498,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3771"
  },
  {
   "id": 3779,
@@ -20507,8 +20507,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3771"
  },
  {
   "id": 3780,
@@ -20516,8 +20516,8 @@
   "section": "Свойства материалов",
   "topic": "6H-SiC",
   "action": "6H-SiC · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3771"
  },
  {
   "id": 3781,
@@ -20525,8 +20525,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3782,
@@ -20534,8 +20534,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3783,
@@ -20543,8 +20543,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3784,
@@ -20552,8 +20552,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3785,
@@ -20561,8 +20561,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3786,
@@ -20570,8 +20570,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3787,
@@ -20579,8 +20579,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3781"
  },
  {
   "id": 3788,
@@ -20588,8 +20588,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3781"
  },
  {
   "id": 3789,
@@ -20597,8 +20597,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3781"
  },
  {
   "id": 3790,
@@ -20606,8 +20606,8 @@
   "section": "Свойства материалов",
   "topic": "GaAs",
   "action": "GaAs · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3781"
  },
  {
   "id": 3791,
@@ -20615,8 +20615,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3792,
@@ -20624,8 +20624,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3793,
@@ -20633,8 +20633,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3794,
@@ -20642,8 +20642,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3795,
@@ -20651,8 +20651,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3796,
@@ -20660,8 +20660,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3797,
@@ -20669,8 +20669,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3791"
  },
  {
   "id": 3798,
@@ -20678,8 +20678,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3791"
  },
  {
   "id": 3799,
@@ -20687,8 +20687,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3791"
  },
  {
   "id": 3800,
@@ -20696,8 +20696,8 @@
   "section": "Свойства материалов",
   "topic": "GaN",
   "action": "GaN · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3791"
  },
  {
   "id": 3801,
@@ -20705,8 +20705,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3802,
@@ -20714,8 +20714,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3803,
@@ -20723,8 +20723,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3804,
@@ -20732,8 +20732,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3805,
@@ -20741,8 +20741,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3806,
@@ -20750,8 +20750,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3807,
@@ -20759,8 +20759,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3801"
  },
  {
   "id": 3808,
@@ -20768,8 +20768,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3801"
  },
  {
   "id": 3809,
@@ -20777,8 +20777,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3801"
  },
  {
   "id": 3810,
@@ -20786,8 +20786,8 @@
   "section": "Свойства материалов",
   "topic": "AlN",
   "action": "AlN · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3801"
  },
  {
   "id": 3811,
@@ -20795,8 +20795,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3812,
@@ -20804,8 +20804,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3813,
@@ -20813,8 +20813,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3814,
@@ -20822,8 +20822,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3815,
@@ -20831,8 +20831,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3816,
@@ -20840,8 +20840,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3817,
@@ -20849,8 +20849,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3811"
  },
  {
   "id": 3818,
@@ -20858,8 +20858,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3811"
  },
  {
   "id": 3819,
@@ -20867,8 +20867,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3811"
  },
  {
   "id": 3820,
@@ -20876,8 +20876,8 @@
   "section": "Свойства материалов",
   "topic": "InP",
   "action": "InP · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3811"
  },
  {
   "id": 3821,
@@ -20885,8 +20885,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3822,
@@ -20894,8 +20894,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3823,
@@ -20903,8 +20903,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3824,
@@ -20912,8 +20912,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3825,
@@ -20921,8 +20921,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3826,
@@ -20930,8 +20930,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3827,
@@ -20939,8 +20939,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3821"
  },
  {
   "id": 3828,
@@ -20948,8 +20948,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3821"
  },
  {
   "id": 3829,
@@ -20957,8 +20957,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3821"
  },
  {
   "id": 3830,
@@ -20966,8 +20966,8 @@
   "section": "Свойства материалов",
   "topic": "SiO₂",
   "action": "SiO₂ · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3821"
  },
  {
   "id": 3831,
@@ -20975,8 +20975,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3832,
@@ -20984,8 +20984,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3833,
@@ -20993,8 +20993,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3834,
@@ -21002,8 +21002,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3835,
@@ -21011,8 +21011,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3836,
@@ -21020,8 +21020,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3837,
@@ -21029,8 +21029,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3831"
  },
  {
   "id": 3838,
@@ -21038,8 +21038,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3831"
  },
  {
   "id": 3839,
@@ -21047,8 +21047,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3831"
  },
  {
   "id": 3840,
@@ -21056,8 +21056,8 @@
   "section": "Свойства материалов",
   "topic": "Si₃N₄",
   "action": "Si₃N₄ · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3831"
  },
  {
   "id": 3841,
@@ -21065,8 +21065,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3842,
@@ -21074,8 +21074,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3843,
@@ -21083,8 +21083,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3844,
@@ -21092,8 +21092,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3845,
@@ -21101,8 +21101,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3846,
@@ -21110,8 +21110,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3847,
@@ -21119,8 +21119,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3841"
  },
  {
   "id": 3848,
@@ -21128,8 +21128,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3841"
  },
  {
   "id": 3849,
@@ -21137,8 +21137,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3841"
  },
  {
   "id": 3850,
@@ -21146,8 +21146,8 @@
   "section": "Свойства материалов",
   "topic": "HfO₂",
   "action": "HfO₂ · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3841"
  },
  {
   "id": 3851,
@@ -21155,8 +21155,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3852,
@@ -21164,8 +21164,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3853,
@@ -21173,8 +21173,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3854,
@@ -21182,8 +21182,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3855,
@@ -21191,8 +21191,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3856,
@@ -21200,8 +21200,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3857,
@@ -21209,8 +21209,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3851"
  },
  {
   "id": 3858,
@@ -21218,8 +21218,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3851"
  },
  {
   "id": 3859,
@@ -21227,8 +21227,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3851"
  },
  {
   "id": 3860,
@@ -21236,8 +21236,8 @@
   "section": "Свойства материалов",
   "topic": "Al₂O₃",
   "action": "Al₂O₃ · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3851"
  },
  {
   "id": 3861,
@@ -21245,8 +21245,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3862,
@@ -21254,8 +21254,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3863,
@@ -21263,8 +21263,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3864,
@@ -21272,8 +21272,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3865,
@@ -21281,8 +21281,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3866,
@@ -21290,8 +21290,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3867,
@@ -21299,8 +21299,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3861"
  },
  {
   "id": 3868,
@@ -21308,8 +21308,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3861"
  },
  {
   "id": 3869,
@@ -21317,8 +21317,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3861"
  },
  {
   "id": 3870,
@@ -21326,8 +21326,8 @@
   "section": "Свойства материалов",
   "topic": "TiN",
   "action": "TiN · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3861"
  },
  {
   "id": 3871,
@@ -21335,8 +21335,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3872,
@@ -21344,8 +21344,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3873,
@@ -21353,8 +21353,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3874,
@@ -21362,8 +21362,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3875,
@@ -21371,8 +21371,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3876,
@@ -21380,8 +21380,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3877,
@@ -21389,8 +21389,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3871"
  },
  {
   "id": 3878,
@@ -21398,8 +21398,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3871"
  },
  {
   "id": 3879,
@@ -21407,8 +21407,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3871"
  },
  {
   "id": 3880,
@@ -21416,8 +21416,8 @@
   "section": "Свойства материалов",
   "topic": "Медь",
   "action": "Медь · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3871"
  },
  {
   "id": 3881,
@@ -21425,8 +21425,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3882,
@@ -21434,8 +21434,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3883,
@@ -21443,8 +21443,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3884,
@@ -21452,8 +21452,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3885,
@@ -21461,8 +21461,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3886,
@@ -21470,8 +21470,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3887,
@@ -21479,8 +21479,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3881"
  },
  {
   "id": 3888,
@@ -21488,8 +21488,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3881"
  },
  {
   "id": 3889,
@@ -21497,8 +21497,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3881"
  },
  {
   "id": 3890,
@@ -21506,8 +21506,8 @@
   "section": "Свойства материалов",
   "topic": "Вольфрам",
   "action": "Вольфрам · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3881"
  },
  {
   "id": 3891,
@@ -21515,8 +21515,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Добавить паспорт образца с фазой и способом получения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3892,
@@ -21524,8 +21524,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Загрузить зависимость плотности от температуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3893,
@@ -21533,8 +21533,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Описать температурное расширение в осях образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3894,
@@ -21542,8 +21542,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Ввести тензор упругости с проверкой устойчивости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3895,
@@ -21551,8 +21551,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Задать теплоёмкость по измеренным точкам",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3896,
@@ -21560,8 +21560,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Разделить теплопроводность вдоль и поперёк плёнки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3897,
@@ -21569,8 +21569,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Согласовать оптические n и k с диапазоном длин волн",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/specimen.js · MAT 3891"
  },
  {
   "id": 3898,
@@ -21578,8 +21578,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Показать доверительные интервалы интерполяции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3891"
  },
  {
   "id": 3899,
@@ -21587,8 +21587,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Блокировать скрытую экстраполяцию за границы таблицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.cjs · MAT 3891"
  },
  {
   "id": 3900,
@@ -21596,8 +21596,8 @@
   "section": "Свойства материалов",
   "topic": "Алюминий",
   "action": "Алюминий · Сравнить два источника данных с указанием цитирования",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/specimen.py · MAT 3891"
  },
  {
   "id": 3901,
