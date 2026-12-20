@@ -253,6 +253,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
       statusText();draw();return;
     }
     result=data.result;
+    if(data.values)restoreThermalFrames(result,data.values);
     if(result)result.runLabel=runLabel(payload,files);
     if(result){docs[active].stale=false;if(!edited)flow()}
     const style=result?.plots.at(-1)?.plotStyle||{};
@@ -265,7 +266,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     draw();
   };
   worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');saveRunError();statusText();draw()};
-  worker.postMessage([payload,files,record,watch,strictICE,null,compactMode]);
+  worker.postMessage([payload,solverInputs(payload,files),record,watch,strictICE,null,compactMode,true]);
 }
 $('run').onclick=()=>{
   if(worker)return interruptRun();

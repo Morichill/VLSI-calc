@@ -39,3 +39,21 @@ try{
 }finally{Int32Array.prototype.slice=slice}
 assert(bytes<1024*1024);
 console.log('100 runs, Int32Array.slice MiB',bytes/1048576,'max RSS KiB',process.resourceUsage().maxRSS);
+
+const {solverInputs,packThermalFrames,restoreThermalFrames}=require('../src/solverWire');
+const attachments={'route.mac':src,'unused.txt':'x'.repeat(4096)};
+for(const name of ['DATA FILE=a','PARAMS REFFIL=b','MACRO FILE=route.mac','{{arg}}'])
+  assert.equal(solverInputs(name,attachments),attachments);
+assert.deepEqual(solverInputs(src,attachments),{});
+const long=src+'\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=5'.repeat(110)+'\nPLOT';
+for(const compact of [true,false]){
+  const report=simulate(long,{},undefined,make,null,null,compact);
+  const expected=structuredClone(report);
+  const packed=packThermalFrames(report);
+  assert(packed&&packed.byteLength<=1600000);
+  const copy=structuredClone({report,packed},{transfer:[packed.buffer]});
+  assert.equal(packed.byteLength,0);
+  restoreThermalFrames(copy.report,copy.packed);
+  assert.deepEqual(copy.report,expected);
+}
+console.log('Lossless thermal frame transfer and attachment selection passed');

@@ -102,6 +102,9 @@ function enhanceRoute(rows){
     tree.insertBefore(el,at(i)||null);
     el.onclick=()=>{commitFields();const a=sourceLines();for(let j=start;j<=last;j++)a[j]=a[j].slice(6);rewriteLines(a,start)};
   }
+  // The container survives flow() rebuilds. Drop its old closures before
+  // installing fresh handlers. Only child buttons wrap file-drop listeners.
+  tree.ondrop=tree.ondragover=tree.ondragleave=null;
   if(rows.length)target(tree,lines.length);
 }
 function compareText(before,after){

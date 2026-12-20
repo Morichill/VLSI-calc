@@ -70,7 +70,7 @@
 <script id="worker" type="text/plain">/*CORE*/
 onmessage=e=>{
   try{
-    const [source,files,record,watch,legacyDate,stamp,compact]=e.data;
+    const [source,files,record,watch,legacyDate,stamp,compact,transfer]=e.data;
     let lastUpdate=-Infinity;
     function progress(i,n,cmd,detail){
       const now=performance.now();
@@ -79,7 +79,11 @@ onmessage=e=>{
     }
     const result=simulate(source,files,progress,()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch,compact);
     if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
-    else postMessage({result});
+    else{
+      const values=transfer&&packThermalFrames(result);
+      if(values)postMessage({result,values},[values.buffer]);
+      else postMessage({result});
+    }
   }catch(error){postMessage({error:error.message})}
 };
 </script>

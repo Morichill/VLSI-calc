@@ -34971,6 +34971,54 @@ function expandICE(source,files,pathKey,root='main.ice'){
 }
 if(typeof module!=='undefined')module.exports=expandICE;
 'use strict';
+// The worker and renderer share this wire format, never mutable kernel state.
+// A recipe without any file-bearing field cannot read attachments. Keep the
+// entire virtual directory for macros, templates and file operations.
+function solverInputs(source,attachments){
+  return /FILE|REFFIL|MACRO|\{\{/i.test(source)?attachments:{};
+}
+function packThermalFrames(result){
+  const frames=result.frames;
+  if(!frames||frames.length<512)return null;
+  const count=frames.reduce((n,f)=>n+(f.kind==='OXID2'),0);
+  if(count<512||count>50000)return null;
+  const values=new Float64Array(count*4);
+  let offset=0,write=0,group;
+  for(const frame of frames){
+    if(frame.kind!=='OXID2'||frame.plots){
+      frames[write++]=frame;
+      group=null;
+      continue;
+    }
+    if(!group||frame.gas!==group.gas||frame.line!==group.line||frame.experiment!==group.experiment){
+      const {gas,line,experiment}=frame;
+      group={gas,line,experiment,thermalRows:0};
+      frames[write++]=group;
+    }
+    group.thermalRows++;
+    values[offset++]=frame.time;
+    values[offset++]=frame.oxide;
+    values[offset++]=frame.front;
+    values[offset++]=frame.temperature;
+  }
+  frames.length=write;
+  return values;
+}
+function restoreThermalFrames(result,values){
+  let offset=0;
+  const frames=[];
+  for(const row of result.frames){
+    if(!row.thermalRows){frames.push(row);continue}
+    const {gas,line,experiment}=row;
+    for(let i=0;i<row.thermalRows;i++){
+      frames.push({time:values[offset++],oxide:values[offset++],front:values[offset++],
+        temperature:values[offset++],gas,line,experiment,kind:'OXID2'});
+    }
+  }
+  result.frames=frames;
+}
+if(typeof module!=='undefined')module.exports={solverInputs,packThermalFrames,restoreThermalFrames};
+'use strict';
 const inputPath=typeof module!=='undefined'?require('./paths').iceKey:iceKey;
 // Addresses below refer to the flat Win386 load image, in bytes.
 function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null,frameLimit=50000){
@@ -36132,7 +36180,7 @@ if(typeof module!=='undefined')module.exports=electricalCases;
 
 onmessage=e=>{
   try{
-    const [source,files,record,watch,legacyDate,stamp,compact]=e.data;
+    const [source,files,record,watch,legacyDate,stamp,compact,transfer]=e.data;
     let lastUpdate=-Infinity;
     function progress(i,n,cmd,detail){
       const now=performance.now();
@@ -36141,7 +36189,11 @@ onmessage=e=>{
     }
     const result=simulate(source,files,progress,()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch,compact);
     if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
-    else postMessage({result});
+    else{
+      const values=transfer&&packThermalFrames(result);
+      if(values)postMessage({result,values},[values.buffer]);
+      else postMessage({result});
+    }
   }catch(error){postMessage({error:error.message})}
 };
 </script>
@@ -44197,6 +44249,55 @@ function expandICE(source,files,pathKey,root='main.ice'){
 }
 if(typeof module!=='undefined')module.exports=expandICE;
 
+'use strict';
+// The worker and renderer share this wire format, never mutable kernel state.
+// A recipe without any file-bearing field cannot read attachments. Keep the
+// entire virtual directory for macros, templates and file operations.
+function solverInputs(source,attachments){
+  return /FILE|REFFIL|MACRO|\{\{/i.test(source)?attachments:{};
+}
+function packThermalFrames(result){
+  const frames=result.frames;
+  if(!frames||frames.length<512)return null;
+  const count=frames.reduce((n,f)=>n+(f.kind==='OXID2'),0);
+  if(count<512||count>50000)return null;
+  const values=new Float64Array(count*4);
+  let offset=0,write=0,group;
+  for(const frame of frames){
+    if(frame.kind!=='OXID2'||frame.plots){
+      frames[write++]=frame;
+      group=null;
+      continue;
+    }
+    if(!group||frame.gas!==group.gas||frame.line!==group.line||frame.experiment!==group.experiment){
+      const {gas,line,experiment}=frame;
+      group={gas,line,experiment,thermalRows:0};
+      frames[write++]=group;
+    }
+    group.thermalRows++;
+    values[offset++]=frame.time;
+    values[offset++]=frame.oxide;
+    values[offset++]=frame.front;
+    values[offset++]=frame.temperature;
+  }
+  frames.length=write;
+  return values;
+}
+function restoreThermalFrames(result,values){
+  let offset=0;
+  const frames=[];
+  for(const row of result.frames){
+    if(!row.thermalRows){frames.push(row);continue}
+    const {gas,line,experiment}=row;
+    for(let i=0;i<row.thermalRows;i++){
+      frames.push({time:values[offset++],oxide:values[offset++],front:values[offset++],
+        temperature:values[offset++],gas,line,experiment,kind:'OXID2'});
+    }
+  }
+  result.frames=frames;
+}
+if(typeof module!=='undefined')module.exports={solverInputs,packThermalFrames,restoreThermalFrames};
+
 // Generated by tools/catalog.py from ICECREM 4.3
 const iceCatalog={
  "COMMENT": [
@@ -45723,6 +45824,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
       statusText();draw();return;
     }
     result=data.result;
+    if(data.values)restoreThermalFrames(result,data.values);
     if(result)result.runLabel=runLabel(payload,files);
     if(result){docs[active].stale=false;if(!edited)flow()}
     const style=result?.plots.at(-1)?.plotStyle||{};
@@ -45735,7 +45837,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     draw();
   };
   worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');saveRunError();statusText();draw()};
-  worker.postMessage([payload,files,record,watch,strictICE,null,compactMode]);
+  worker.postMessage([payload,solverInputs(payload,files),record,watch,strictICE,null,compactMode,true]);
 }
 $('run').onclick=()=>{
   if(worker)return interruptRun();
@@ -57633,6 +57735,9 @@ function enhanceRoute(rows){
     tree.insertBefore(el,at(i)||null);
     el.onclick=()=>{commitFields();const a=sourceLines();for(let j=start;j<=last;j++)a[j]=a[j].slice(6);rewriteLines(a,start)};
   }
+  // The container survives flow() rebuilds. Drop its old closures before
+  // installing fresh handlers. Only child buttons wrap file-drop listeners.
+  tree.ondrop=tree.ondragover=tree.ondragleave=null;
   if(rows.length)target(tree,lines.length);
 }
 function compareText(before,after){
