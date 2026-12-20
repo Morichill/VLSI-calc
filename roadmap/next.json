@@ -41405,8 +41405,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6102,
@@ -41414,8 +41414,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6103,
@@ -41423,8 +41423,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6104,
@@ -41432,8 +41432,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6105,
@@ -41441,8 +41441,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6106,
@@ -41450,8 +41450,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6107,
@@ -41459,8 +41459,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6101"
  },
  {
   "id": 6108,
@@ -41468,8 +41468,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6101"
  },
  {
   "id": 6109,
@@ -41477,8 +41477,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6101"
  },
  {
   "id": 6110,
@@ -41486,8 +41486,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация бора",
   "action": "Концентрация бора · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6101"
  },
  {
   "id": 6111,
@@ -41495,8 +41495,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6112,
@@ -41504,8 +41504,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6113,
@@ -41513,8 +41513,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6114,
@@ -41522,8 +41522,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6115,
@@ -41531,8 +41531,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6116,
@@ -41540,8 +41540,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6117,
@@ -41549,8 +41549,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6111"
  },
  {
   "id": 6118,
@@ -41558,8 +41558,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6111"
  },
  {
   "id": 6119,
@@ -41567,8 +41567,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6111"
  },
  {
   "id": 6120,
@@ -41576,8 +41576,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация фосфора",
   "action": "Концентрация фосфора · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6111"
  },
  {
   "id": 6121,
@@ -41585,8 +41585,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6122,
@@ -41594,8 +41594,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6123,
@@ -41603,8 +41603,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6124,
@@ -41612,8 +41612,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6125,
@@ -41621,8 +41621,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6126,
@@ -41630,8 +41630,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6127,
@@ -41639,8 +41639,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6121"
  },
  {
   "id": 6128,
@@ -41648,8 +41648,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6121"
  },
  {
   "id": 6129,
@@ -41657,8 +41657,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6121"
  },
  {
   "id": 6130,
@@ -41666,8 +41666,8 @@
   "section": "Пространственное представление",
   "topic": "Активная примесь",
   "action": "Активная примесь · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6121"
  },
  {
   "id": 6131,
@@ -41675,8 +41675,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6132,
@@ -41684,8 +41684,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6133,
@@ -41693,8 +41693,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6134,
@@ -41702,8 +41702,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6135,
@@ -41711,8 +41711,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6136,
@@ -41720,8 +41720,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6137,
@@ -41729,8 +41729,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6131"
  },
  {
   "id": 6138,
@@ -41738,8 +41738,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6131"
  },
  {
   "id": 6139,
@@ -41747,8 +41747,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6131"
  },
  {
   "id": 6140,
@@ -41756,8 +41756,8 @@
   "section": "Пространственное представление",
   "topic": "Концентрация вакансий",
   "action": "Концентрация вакансий · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6131"
  },
  {
   "id": 6141,
@@ -41765,8 +41765,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6142,
@@ -41774,8 +41774,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6143,
@@ -41783,8 +41783,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6144,
@@ -41792,8 +41792,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6145,
@@ -41801,8 +41801,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6146,
@@ -41810,8 +41810,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6147,
@@ -41819,8 +41819,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6141"
  },
  {
   "id": 6148,
@@ -41828,8 +41828,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6141"
  },
  {
   "id": 6149,
@@ -41837,8 +41837,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6141"
  },
  {
   "id": 6150,
@@ -41846,8 +41846,8 @@
   "section": "Пространственное представление",
   "topic": "Доля Ge",
   "action": "Доля Ge · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6141"
  },
  {
   "id": 6151,
@@ -41855,8 +41855,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6152,
@@ -41864,8 +41864,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6153,
@@ -41873,8 +41873,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6154,
@@ -41882,8 +41882,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6155,
@@ -41891,8 +41891,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6156,
@@ -41900,8 +41900,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6157,
@@ -41909,8 +41909,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6151"
  },
  {
   "id": 6158,
@@ -41918,8 +41918,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6151"
  },
  {
   "id": 6159,
@@ -41927,8 +41927,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6151"
  },
  {
   "id": 6160,
@@ -41936,8 +41936,8 @@
   "section": "Пространственное представление",
   "topic": "Доля пор",
   "action": "Доля пор · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6151"
  },
  {
   "id": 6161,
@@ -41945,8 +41945,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6162,
@@ -41954,8 +41954,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6163,
@@ -41963,8 +41963,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6164,
@@ -41972,8 +41972,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6165,
@@ -41981,8 +41981,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6166,
@@ -41990,8 +41990,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6167,
@@ -41999,8 +41999,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6161"
  },
  {
   "id": 6168,
@@ -42008,8 +42008,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6161"
  },
  {
   "id": 6169,
@@ -42017,8 +42017,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6161"
  },
  {
   "id": 6170,
@@ -42026,8 +42026,8 @@
   "section": "Пространственное представление",
   "topic": "Поле ориентаций",
   "action": "Поле ориентаций · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6161"
  },
  {
   "id": 6171,
@@ -42035,8 +42035,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6172,
@@ -42044,8 +42044,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6173,
@@ -42053,8 +42053,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6174,
@@ -42062,8 +42062,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6175,
@@ -42071,8 +42071,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6176,
@@ -42080,8 +42080,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6177,
@@ -42089,8 +42089,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6171"
  },
  {
   "id": 6178,
@@ -42098,8 +42098,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6171"
  },
  {
   "id": 6179,
@@ -42107,8 +42107,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6171"
  },
  {
   "id": 6180,
@@ -42116,8 +42116,8 @@
   "section": "Пространственное представление",
   "topic": "Локальная деформация",
   "action": "Локальная деформация · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6171"
  },
  {
   "id": 6181,
@@ -42125,8 +42125,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6182,
@@ -42134,8 +42134,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6183,
@@ -42143,8 +42143,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6184,
@@ -42152,8 +42152,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6185,
@@ -42161,8 +42161,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6186,
@@ -42170,8 +42170,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6187,
@@ -42179,8 +42179,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6181"
  },
  {
   "id": 6188,
@@ -42188,8 +42188,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6181"
  },
  {
   "id": 6189,
@@ -42197,8 +42197,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6181"
  },
  {
   "id": 6190,
@@ -42206,8 +42206,8 @@
   "section": "Пространственное представление",
   "topic": "Гидростатическое напряжение",
   "action": "Гидростатическое напряжение · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6181"
  },
  {
   "id": 6191,
@@ -42215,8 +42215,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6192,
@@ -42224,8 +42224,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6193,
@@ -42233,8 +42233,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6194,
@@ -42242,8 +42242,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6195,
@@ -42251,8 +42251,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6196,
@@ -42260,8 +42260,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6197,
@@ -42269,8 +42269,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6191"
  },
  {
   "id": 6198,
@@ -42278,8 +42278,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6191"
  },
  {
   "id": 6199,
@@ -42287,8 +42287,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6191"
  },
  {
   "id": 6200,
@@ -42296,8 +42296,8 @@
   "section": "Пространственное представление",
   "topic": "Температура",
   "action": "Температура · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6191"
  },
  {
   "id": 6201,
@@ -42305,8 +42305,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6202,
@@ -42314,8 +42314,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6203,
@@ -42323,8 +42323,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6204,
@@ -42332,8 +42332,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6205,
@@ -42341,8 +42341,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6206,
@@ -42350,8 +42350,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6207,
@@ -42359,8 +42359,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6201"
  },
  {
   "id": 6208,
@@ -42368,8 +42368,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6201"
  },
  {
   "id": 6209,
@@ -42377,8 +42377,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6201"
  },
  {
   "id": 6210,
@@ -42386,8 +42386,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тепловой мощности",
   "action": "Плотность тепловой мощности · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6201"
  },
  {
   "id": 6211,
@@ -42395,8 +42395,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6212,
@@ -42404,8 +42404,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6213,
@@ -42413,8 +42413,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6214,
@@ -42422,8 +42422,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6215,
@@ -42431,8 +42431,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6216,
@@ -42440,8 +42440,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6217,
@@ -42449,8 +42449,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6211"
  },
  {
   "id": 6218,
@@ -42458,8 +42458,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6211"
  },
  {
   "id": 6219,
@@ -42467,8 +42467,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6211"
  },
  {
   "id": 6220,
@@ -42476,8 +42476,8 @@
   "section": "Пространственное представление",
   "topic": "Электростатический потенциал",
   "action": "Электростатический потенциал · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6211"
  },
  {
   "id": 6221,
@@ -42485,8 +42485,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6222,
@@ -42494,8 +42494,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6223,
@@ -42503,8 +42503,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6224,
@@ -42512,8 +42512,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6225,
@@ -42521,8 +42521,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6226,
@@ -42530,8 +42530,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6227,
@@ -42539,8 +42539,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6221"
  },
  {
   "id": 6228,
@@ -42548,8 +42548,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6221"
  },
  {
   "id": 6229,
@@ -42557,8 +42557,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6221"
  },
  {
   "id": 6230,
@@ -42566,8 +42566,8 @@
   "section": "Пространственное представление",
   "topic": "Напряжённость поля",
   "action": "Напряжённость поля · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6221"
  },
  {
   "id": 6231,
@@ -42575,8 +42575,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6232,
@@ -42584,8 +42584,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6233,
@@ -42593,8 +42593,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6234,
@@ -42602,8 +42602,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6235,
@@ -42611,8 +42611,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6236,
@@ -42620,8 +42620,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6237,
@@ -42629,8 +42629,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6231"
  },
  {
   "id": 6238,
@@ -42638,8 +42638,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6231"
  },
  {
   "id": 6239,
@@ -42647,8 +42647,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6231"
  },
  {
   "id": 6240,
@@ -42656,8 +42656,8 @@
   "section": "Пространственное представление",
   "topic": "Плотность тока",
   "action": "Плотность тока · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6231"
  },
  {
   "id": 6241,
@@ -42665,8 +42665,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6242,
@@ -42674,8 +42674,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6243,
@@ -42683,8 +42683,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6244,
@@ -42692,8 +42692,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6245,
@@ -42701,8 +42701,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6246,
@@ -42710,8 +42710,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6247,
@@ -42719,8 +42719,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6241"
  },
  {
   "id": 6248,
@@ -42728,8 +42728,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6241"
  },
  {
   "id": 6249,
@@ -42737,8 +42737,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6241"
  },
  {
   "id": 6250,
@@ -42746,8 +42746,8 @@
   "section": "Пространственное представление",
   "topic": "Генерация носителей",
   "action": "Генерация носителей · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6241"
  },
  {
   "id": 6251,
@@ -42755,8 +42755,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6252,
@@ -42764,8 +42764,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6253,
@@ -42773,8 +42773,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6254,
@@ -42782,8 +42782,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6255,
@@ -42791,8 +42791,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6256,
@@ -42800,8 +42800,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6257,
@@ -42809,8 +42809,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6251"
  },
  {
   "id": 6258,
@@ -42818,8 +42818,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6251"
  },
  {
   "id": 6259,
@@ -42827,8 +42827,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6251"
  },
  {
   "id": 6260,
@@ -42836,8 +42836,8 @@
   "section": "Пространственное представление",
   "topic": "Дырочная концентрация",
   "action": "Дырочная концентрация · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6251"
  },
  {
   "id": 6261,
@@ -42845,8 +42845,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6262,
@@ -42854,8 +42854,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6263,
@@ -42863,8 +42863,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6264,
@@ -42872,8 +42872,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6265,
@@ -42881,8 +42881,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6266,
@@ -42890,8 +42890,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6267,
@@ -42899,8 +42899,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6261"
  },
  {
   "id": 6268,
@@ -42908,8 +42908,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6261"
  },
  {
   "id": 6269,
@@ -42917,8 +42917,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6261"
  },
  {
   "id": 6270,
@@ -42926,8 +42926,8 @@
   "section": "Пространственное представление",
   "topic": "Электронная концентрация",
   "action": "Электронная концентрация · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6261"
  },
  {
   "id": 6271,
@@ -42935,8 +42935,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6272,
@@ -42944,8 +42944,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6273,
@@ -42953,8 +42953,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6274,
@@ -42962,8 +42962,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6275,
@@ -42971,8 +42971,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6276,
@@ -42980,8 +42980,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6277,
@@ -42989,8 +42989,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6271"
  },
  {
   "id": 6278,
@@ -42998,8 +42998,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6271"
  },
  {
   "id": 6279,
@@ -43007,8 +43007,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6271"
  },
  {
   "id": 6280,
@@ -43016,8 +43016,8 @@
   "section": "Пространственное представление",
   "topic": "Относительная проницаемость",
   "action": "Относительная проницаемость · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6271"
  },
  {
   "id": 6281,
@@ -43025,8 +43025,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6282,
@@ -43034,8 +43034,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6283,
@@ -43043,8 +43043,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6284,
@@ -43052,8 +43052,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6285,
@@ -43061,8 +43061,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6286,
@@ -43070,8 +43070,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6287,
@@ -43079,8 +43079,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6281"
  },
  {
   "id": 6288,
@@ -43088,8 +43088,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6281"
  },
  {
   "id": 6289,
@@ -43097,8 +43097,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6281"
  },
  {
   "id": 6290,
@@ -43106,8 +43106,8 @@
   "section": "Пространственное представление",
   "topic": "Показатель преломления",
   "action": "Показатель преломления · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6281"
  },
  {
   "id": 6291,
@@ -43115,8 +43115,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Согласовать шкалу с физической единицей поля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6292,
@@ -43124,8 +43124,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Добавить срез по произвольной плоскости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6293,
@@ -43133,8 +43133,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Реализовать профиль вдоль ломаной",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6294,
@@ -43142,8 +43142,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Привязать числовой курсор к ближайшему узлу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6295,
@@ -43151,8 +43151,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Отмечать разрывы и области без данных",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6296,
@@ -43160,8 +43160,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Синхронизировать масштаб двух вариантов расчёта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6297,
@@ -43169,8 +43169,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Построить карту разностей на общей области",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/spaceLab.js · Field 6291"
  },
  {
   "id": 6298,
@@ -43178,8 +43178,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Добавить воспроизведение по физическому времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6291"
  },
  {
   "id": 6299,
@@ -43187,8 +43187,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Экспортировать рисунок с линейкой и легендой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.py · Field 6291"
  },
  {
   "id": 6300,
@@ -43196,8 +43196,8 @@
   "section": "Пространственное представление",
   "topic": "Невязка уравнения",
   "action": "Невязка уравнения · Проверить совпадение показаний с таблицей узлов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/space_lab.cjs · Field 6291"
  },
  {
   "id": 6301,
