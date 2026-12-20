@@ -286,3 +286,11 @@ for(const [op,words,expected] of require('./watcom_extrema.json')){
  assert.equal(new Uint32Array(answer.buffer)[0],expected);
 }
 console.log('27 signed integer and REAL*4 extrema matched Watcom');
+
+{
+ const {io}=require('../src/kernel')();
+ for(const [op,x,y,expected] of require('./watcom_rounding.json')){
+  assert.equal(op==='SIGN'?io.realSign(x,y):io.nint(x),expected,op+' '+x+' '+y);
+ }
+ console.log('80 Watcom SIGN and NINT calls matched');
+}

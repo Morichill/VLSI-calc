@@ -215,6 +215,13 @@ const io=(()=>{
     if(!Number.isFinite(v)||type===5&&!Number.isInteger(v))bad();
     return v;
   }
+  function realSign(x,y){
+    return (Math.fround(y)<0?-1:1)*Math.abs(Math.fround(x));
+  }
+  function nint(x){
+    const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
+    return r>=-2147483648&&r<=2147483647?r|0:-2147483648;
+  }
   // x87 comparisons preserve the first operand on equality, including ±0.
   function extreme(op,values){
     if(!values.length)bad();
@@ -296,7 +303,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -1314,12 +1321,12 @@ case 0x22ed3:
   F[(esp + 0xb0)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x7c)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   F[(esp + 0xb0)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0xa4)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   F[(esp + 0x14)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x34)>>2]; t--;
@@ -1348,12 +1355,12 @@ case 0x22f5c:
   F[(esp + 0xb0)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x70)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   F[(esp + 0xb0)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0xa8)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   s[t]=s[t]+F[(esp + 0x14)>>2];
 case 0x22fa1:
@@ -1439,11 +1446,11 @@ case 0x230b4:
   s[t-1]=1; t--;
   eax=I[(esp + 0x3c)>>2]|0;
   I[(esp + 0x18)>>2]=eax|0;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp + 0xb0)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0xa0)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
   s[t-1]=0; t--;
   z=s[t]-s[t+1]; t+=2;
@@ -3070,7 +3077,7 @@ repeat84: for(;;){
   z=eax=(eax+(edx))|0;
   s[t-1]=F[(eax*4 + 0x71760)>>2]; t--;
   s[t-1]=F[(0x7afc8)>>2]; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp + 0xc8)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x8c)>>2]; t--;
   s[t-1]=s[t+0]; t--;
@@ -8779,7 +8786,7 @@ case 0x5675a:
   F[(esp + 0xc)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x14)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t-1]=0; t--;
   z=s[t]-s[t+1]; t+=2;
   if(io.cover)io.cover[354172]|=(z>=0?1:2); if(z>=0){pc=0x5678c; continue};
@@ -9038,7 +9045,7 @@ case 0x4b300:
 case 0x4b350:
   s[t-1]=F[(ebx - 4)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp + 0x10)>>2]=s[t]; t++;
   s[t-1]=F[(ebx - 4)>>2]; t--;
   s[t]=s[t]/F[(ecx)>>2];
@@ -9165,7 +9172,7 @@ case 0x56cd0:
   s[t-1]=F[(eax)>>2]; t--;
   s[t-1]=1; t--;
   esi=eax|0;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp + 4)>>2]=s[t]; t++;
   s[t-1]=F[(esi)>>2]; t--;
   s[t]=s[t]/F[(edx)>>2];
@@ -11053,11 +11060,11 @@ case 0x3bcc4:
   if(io.cover)io.cover[244958]|=(z>0?1:2); if(z>0){pc=0x3bd15; continue};
   s[t-1]=F[(0x7e180)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp + 0xec)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e17c)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xec)>>2];
   s[t-1]=0; t--;
   z=s[t]-s[t+1]; t+=2;
@@ -11130,11 +11137,11 @@ case 0x3be1f:
   if(io.cover)io.cover[245305]|=(z>0?1:2); if(z>0){pc=0x3be6c; continue};
   s[t-1]=F[(0x7e180)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp + 0xec)>>2]=s[t]; t++;
   s[t-1]=F[(0x7e17c)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0xec)>>2];
   s[t-1]=0; t--;
   z=s[t]-s[t+1]; t+=2;
@@ -12818,11 +12825,11 @@ case 0x56360:
 case 0x56381:
   s[t-1]=F[(ecx)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   F[(esp)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp)>>2];
   F[(esp + 4)>>2]=s[t]; t++;
   s[t-1]=F[(ecx)>>2]; t--;
@@ -18104,7 +18111,7 @@ exit35: {
   s[t-1]=Math.LOG10E*Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t+1]*=Math.log2(s[t]); t++;
-  eax=Math.sign(s[t])*Math.floor(Math.abs(Math.fround(s[t++]))+.5);
+  eax=io.nint(s[t++]);
   localI[0]=eax|0;
   s[t-1]=localI[0]; t--;
   s[t-1]=F[(0x6dbfc)>>2]; t--;
@@ -34063,7 +34070,7 @@ case 0x322b9:
   F[(esp + 0x24)>>2]=s[t]; t++;
   s[t-1]=F[(edx + 0x770dc)>>2]; t--;
   s[t-1]=1; t--;
-  s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++;
+  s[t+1]=io.realSign(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x24)>>2];
   z=edx=(edx-(4))|0;
   z=ebx=(ebx-(1))|0;

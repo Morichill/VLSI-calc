@@ -171,6 +171,13 @@ const io=(()=>{
     if(!Number.isFinite(v)||type===5&&!Number.isInteger(v))bad();
     return v;
   }
+  function realSign(x,y){
+    return (Math.fround(y)<0?-1:1)*Math.abs(Math.fround(x));
+  }
+  function nint(x){
+    const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
+    return r>=-2147483648&&r<=2147483647?r|0:-2147483648;
+  }
   // x87 comparisons preserve the first operand on equality, including ±0.
   function extreme(op,values){
     if(!values.length)bad();
@@ -252,7 +259,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

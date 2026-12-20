@@ -68,11 +68,11 @@ def operand(x, fp):
     return x
 
 runtime = {
-    'IF@NINT':'eax=Math.sign(s[t])*Math.floor(Math.abs(Math.fround(s[t++]))+.5)',
+    'IF@NINT':'eax=io.nint(s[t++])',
     'FLUSHUNIT':'s[--t]=0', 'OPPLOF':'I[edx>>2]=0',
     '__CHP':'s[t]=Math.trunc(s[t])',
     'IF@DPOW':'s[t+1]=Math.pow(s[t],s[t+1]); t++',
-    'IF@SIGN':'s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++',
+    'IF@SIGN':'s[t+1]=io.realSign(s[t],s[t+1]); t++',
     'IF@XAMIN1':'io.call("XAMIN1")',
     'PrintWndLine_':'io.printLine(eax)', 'OpenPrintWnd_':'io.openPrintWnd()', 'InitPrintWnd_':'io.initPrintWnd(eax)',
     'CancelTest_':'eax=io.cancelTest(eax)',
