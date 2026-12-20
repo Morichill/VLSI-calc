@@ -209,6 +209,7 @@ const io=(()=>{
   // 16A58 returns +0 on overflow with a negative exponent.
   function runtimeError(code){
     const text={
+      0x0600:'CP-01 program abnormally terminated',
       0x0f00:'EX-01 zero**J where J <= 0 is not allowed',
       0x0f01:'EX-02 X**Y where X < 0.0, Y is not of type INTEGER, is not allowed',
       0x1801:'KO-02 floating-point overflow'
@@ -230,7 +231,15 @@ const io=(()=>{
       const diagnostic=runtimeError(runtime);
       io.lastRuntimeError=diagnostic;
       if(io.onRuntimeError)io.onRuntimeError(runtime,math,x,y);
-      if(io.runtimeStop&&!diagnostic.resume)io.runtimeStop(diagnostic.line);
+      if(io.runtimeMessage)io.runtimeMessage(diagnostic.line);
+      if(diagnostic.resume){
+        // __math2err_ falls through to a second RTErr at 19CCF.
+        io.lastRuntimeError=runtimeError(0x0600);
+        if(io.runtimeMessage)io.runtimeMessage(io.lastRuntimeError.line);
+        if(io.trace)io.trace.push(['RTErr',math,0x0600]);
+        return 0;
+      }
+      if(io.runtimeStop)io.runtimeStop(diagnostic.line);
     }
     return value;
   }

@@ -381,3 +381,18 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.dpow(1e200,2),/KO-02/);
  console.log(cases.length,'Watcom RTErr messages and flags matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')();
+ const cases=require('./watcom_resume.json');
+ io.runtimeStop=()=>assert.fail('unexpected fatal exit');
+ for(const [x,y,flags,expected,after,value] of cases){
+  I[0x7e6c4>>2]=flags;
+  const lines=[];
+  io.runtimeMessage=line=>lines.push(line);
+  assert.equal(io.dpow(x,y),value);
+  assert.deepEqual(lines,expected);
+  assert.equal(I[0x7e6c4>>2],after);
+ }
+ console.log(cases.length,'resumed Watcom IF@DPOW returns matched');
+}
