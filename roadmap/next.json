@@ -5495,8 +5495,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2111"
  },
  {
   "id": 2112,
@@ -5504,8 +5504,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2111"
  },
  {
   "id": 2113,
@@ -5513,8 +5513,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2111"
  },
  {
   "id": 2114,
@@ -5522,8 +5522,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2111"
  },
  {
   "id": 2115,
@@ -5531,8 +5531,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2111"
  },
  {
   "id": 2116,
@@ -5540,8 +5540,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2111"
  },
  {
   "id": 2117,
@@ -5549,8 +5549,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2111"
  },
  {
   "id": 2118,
@@ -5558,8 +5558,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2111"
  },
  {
   "id": 2119,
@@ -5567,8 +5567,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2111"
  },
  {
   "id": 2120,
@@ -5576,8 +5576,8 @@
   "section": "Печать и графика Win386",
   "topic": "Масштаб по полю листа",
   "action": "Масштаб по полю листа · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2111"
  },
  {
   "id": 2121,
@@ -5585,8 +5585,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2121"
  },
  {
   "id": 2122,
@@ -5594,8 +5594,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2121"
  },
  {
   "id": 2123,
@@ -5603,8 +5603,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2121"
  },
  {
   "id": 2124,
@@ -5612,8 +5612,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2121"
  },
  {
   "id": 2125,
@@ -5621,8 +5621,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2121"
  },
  {
   "id": 2126,
@@ -5630,8 +5630,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2121"
  },
  {
   "id": 2127,
@@ -5639,8 +5639,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2121"
  },
  {
   "id": 2128,
@@ -5648,8 +5648,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2121"
  },
  {
   "id": 2129,
@@ -5657,8 +5657,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2121"
  },
  {
   "id": 2130,
@@ -5666,8 +5666,8 @@
   "section": "Печать и графика Win386",
   "topic": "Ориентация страницы",
   "action": "Ориентация страницы · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2121"
  },
  {
   "id": 2131,
@@ -5675,8 +5675,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2131"
  },
  {
   "id": 2132,
@@ -5684,8 +5684,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2131"
  },
  {
   "id": 2133,
@@ -5693,8 +5693,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2131"
  },
  {
   "id": 2134,
@@ -5702,8 +5702,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2131"
  },
  {
   "id": 2135,
@@ -5711,8 +5711,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2131"
  },
  {
   "id": 2136,
@@ -5720,8 +5720,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2131"
  },
  {
   "id": 2137,
@@ -5729,8 +5729,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2131"
  },
  {
   "id": 2138,
@@ -5738,8 +5738,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2131"
  },
  {
   "id": 2139,
@@ -5747,8 +5747,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2131"
  },
  {
   "id": 2140,
@@ -5756,8 +5756,8 @@
   "section": "Печать и графика Win386",
   "topic": "Нулевая ширина пера",
   "action": "Нулевая ширина пера · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2131"
  },
  {
   "id": 2141,
@@ -5765,8 +5765,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2141"
  },
  {
   "id": 2142,
@@ -5774,8 +5774,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2141"
  },
  {
   "id": 2143,
@@ -5783,8 +5783,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2141"
  },
  {
   "id": 2144,
@@ -5792,8 +5792,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2141"
  },
  {
   "id": 2145,
@@ -5801,8 +5801,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2141"
  },
  {
   "id": 2146,
@@ -5810,8 +5810,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2141"
  },
  {
   "id": 2147,
@@ -5819,8 +5819,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2141"
  },
  {
   "id": 2148,
@@ -5828,8 +5828,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2141"
  },
  {
   "id": 2149,
@@ -5837,8 +5837,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2141"
  },
  {
   "id": 2150,
@@ -5846,8 +5846,8 @@
   "section": "Печать и графика Win386",
   "topic": "Подписи логарифмической оси",
   "action": "Подписи логарифмической оси · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2141"
  },
  {
   "id": 2151,
@@ -5855,8 +5855,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2151"
  },
  {
   "id": 2152,
@@ -5864,8 +5864,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2151"
  },
  {
   "id": 2153,
@@ -5873,8 +5873,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2151"
  },
  {
   "id": 2154,
@@ -5882,8 +5882,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2151"
  },
  {
   "id": 2155,
@@ -5891,8 +5891,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2151"
  },
  {
   "id": 2156,
@@ -5900,8 +5900,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2151"
  },
  {
   "id": 2157,
@@ -5909,8 +5909,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2151"
  },
  {
   "id": 2158,
@@ -5918,8 +5918,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2151"
  },
  {
   "id": 2159,
@@ -5927,8 +5927,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2151"
  },
  {
   "id": 2160,
@@ -5936,8 +5936,8 @@
   "section": "Печать и графика Win386",
   "topic": "Разрывы отрицательной кривой",
   "action": "Разрывы отрицательной кривой · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2151"
  },
  {
   "id": 2161,
@@ -5945,8 +5945,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2161"
  },
  {
   "id": 2162,
@@ -5954,8 +5954,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2161"
  },
  {
   "id": 2163,
@@ -5963,8 +5963,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2161"
  },
  {
   "id": 2164,
@@ -5972,8 +5972,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2161"
  },
  {
   "id": 2165,
@@ -5981,8 +5981,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2161"
  },
  {
   "id": 2166,
@@ -5990,8 +5990,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2161"
  },
  {
   "id": 2167,
@@ -5999,8 +5999,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2161"
  },
  {
   "id": 2168,
@@ -6008,8 +6008,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2161"
  },
  {
   "id": 2169,
@@ -6017,8 +6017,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2161"
  },
  {
   "id": 2170,
@@ -6026,8 +6026,8 @@
   "section": "Печать и графика Win386",
   "topic": "Обрезка у рамки",
   "action": "Обрезка у рамки · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2161"
  },
  {
   "id": 2171,
