@@ -41,6 +41,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#sectionStatsLab');
+    assert.equal(await page.locator('#sectionStats_metric option').count(),20);
+    await page.selectOption('#sectionStats_metric','grain');
+    await page.click('#sheetRun');
+    assert(await page.isVisible('#sectionScale'));
+    assert(await page.isEnabled('#sheetCSV'));
     for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','sicPairs','magFilm','ebeamFilm','pvdTrace']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
