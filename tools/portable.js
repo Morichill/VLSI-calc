@@ -260,7 +260,32 @@ io.studyDialog=function(mode,message,command=0){
   if(message===0x111&&command===2)view.setUint16(flag,1,true);
   return 0;
 };
+// ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
+io.abortDialog=function(slot,message,command=0){
+  if(slot!==1&&slot!==2)throw RangeError('abort slot');
+  I[0x7ddd4>>2]=slot;
+  if(message===0x110){
+    I[0x7ddd0>>2]=I[(0x7ddb4>>2)+slot]=0;
+    view.setUint16(0x7ddc6+2*slot,0,true);
+    return 1;
+  }
+  if(message===0x111&&(command&65535)===2)view.setUint16(0x7ddc6+2*slot,1,true);
+  return 0;
+};
+// ABORTPROC drains the host's pending messages before testing cancellation.
 io.cancelTest=function(slot){
+  const host=io.messageHost;
+  if(host){
+    let event;
+    pending:while((event=host.peek())!=null){
+      for(let p=0x7ddb0;p<=0x7ddb6;p+=2){
+        const handle=view.getUint16(p,true);
+        if(handle&&host.dialog(handle,event))continue pending;
+      }
+      host.translate(event);
+      host.dispatch(event);
+    }
+  }
   const mode=I[0x75410>>2];
   if((slot===1||slot===2)&&!I[0x76ca0>>2]&&(mode===2||mode===5)){
     if(view.getUint16(mode===2?0x7ddcc:0x7ddce,true))return 1;

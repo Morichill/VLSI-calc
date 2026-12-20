@@ -52,3 +52,23 @@ for(const mode of [2,5]){
  }
 }
 console.log('Win386 study cancellation and reinitialization matched');
+
+require('./abort_queue.json').forEach((rows,index)=>{
+ const slot=index+1,k=require('../src/kernel')();
+ k.I[0x7ddd0>>2]=97;
+ k.I[(0x7ddb4>>2)+slot]=31;
+ for(const [msg,cmd,...expected] of rows){
+  const reply=k.io.abortDialog(slot,msg,cmd);
+  k.I[0x7ddb0>>2]=12<<16|11;
+  k.I[0x7ddb4>>2]=14<<16|13;
+  const calls=[],events=[11,13,14,25];
+  k.io.messageHost={
+   peek:()=>events.shift(),
+   dialog:(handle,event)=>{calls.push([event,handle]);return handle===event},
+   translate:event=>calls.push([event,'translate']),
+   dispatch:event=>calls.push([event,'dispatch'])
+  };
+  assert.deepEqual([reply,k.I[0x7ddd0>>2],k.I[(0x7ddb4>>2)+slot],k.io.cancelTest(slot),calls],expected);
+ }
+});
+console.log('Win386 abort slots, dialog priority and message fallback matched');
