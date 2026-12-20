@@ -10265,8 +10265,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2641"
  },
  {
   "id": 2642,
@@ -10274,8 +10274,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2641"
  },
  {
   "id": 2643,
@@ -10283,8 +10283,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2641"
  },
  {
   "id": 2644,
@@ -10292,8 +10292,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2641"
  },
  {
   "id": 2645,
@@ -10301,8 +10301,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2641"
  },
  {
   "id": 2646,
@@ -10310,8 +10310,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeStructure.js · МЛЭ 2641"
  },
  {
   "id": 2647,
@@ -10319,8 +10319,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2641"
  },
  {
   "id": 2648,
@@ -10328,8 +10328,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_structure.py · МЛЭ 2641"
  },
  {
   "id": 2649,
@@ -10337,8 +10337,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2641"
  },
  {
   "id": 2650,
@@ -10346,8 +10346,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Буфер Ge/Si",
   "action": "Буфер Ge/Si · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2641"
  },
  {
   "id": 2651,
@@ -10355,8 +10355,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2651"
  },
  {
   "id": 2652,
@@ -10364,8 +10364,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2651"
  },
  {
   "id": 2653,
@@ -10373,8 +10373,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2651"
  },
  {
   "id": 2654,
@@ -10382,8 +10382,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2651"
  },
  {
   "id": 2655,
@@ -10391,8 +10391,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2651"
  },
  {
   "id": 2656,
@@ -10400,8 +10400,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeStructure.js · МЛЭ 2651"
  },
  {
   "id": 2657,
@@ -10409,8 +10409,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2651"
  },
  {
   "id": 2658,
@@ -10418,8 +10418,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_structure.py · МЛЭ 2651"
  },
  {
   "id": 2659,
@@ -10427,8 +10427,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2651"
  },
  {
   "id": 2660,
@@ -10436,8 +10436,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Квантовая яма Ge",
   "action": "Квантовая яма Ge · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2651"
  },
  {
   "id": 2661,
@@ -10445,8 +10445,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2661"
  },
  {
   "id": 2662,
@@ -10454,8 +10454,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2661"
  },
  {
   "id": 2663,
@@ -10463,8 +10463,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2661"
  },
  {
   "id": 2664,
@@ -10472,8 +10472,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2661"
  },
  {
   "id": 2665,
@@ -10481,8 +10481,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2661"
  },
  {
   "id": 2666,
@@ -10490,8 +10490,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeStructure.js · МЛЭ 2661"
  },
  {
   "id": 2667,
@@ -10499,8 +10499,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2661"
  },
  {
   "id": 2668,
@@ -10508,8 +10508,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_structure.py · МЛЭ 2661"
  },
  {
   "id": 2669,
@@ -10517,8 +10517,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2661"
  },
  {
   "id": 2670,
@@ -10526,8 +10526,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Шаблон SOI",
   "action": "Шаблон SOI · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2661"
  },
  {
   "id": 2671,
@@ -10535,8 +10535,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2671"
  },
  {
   "id": 2672,
@@ -10544,8 +10544,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2671"
  },
  {
   "id": 2673,
@@ -10553,8 +10553,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2671"
  },
  {
   "id": 2674,
@@ -10562,8 +10562,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2671"
  },
  {
   "id": 2675,
@@ -10571,8 +10571,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2671"
  },
  {
   "id": 2676,
@@ -10580,8 +10580,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeStructure.js · МЛЭ 2671"
  },
  {
   "id": 2677,
@@ -10589,8 +10589,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2671"
  },
  {
   "id": 2678,
@@ -10598,8 +10598,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_structure.py · МЛЭ 2671"
  },
  {
   "id": 2679,
@@ -10607,8 +10607,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2671"
  },
  {
   "id": 2680,
@@ -10616,8 +10616,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ступенчатая поверхность Si",
   "action": "Ступенчатая поверхность Si · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2671"
  },
  {
   "id": 2681,
@@ -10625,8 +10625,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2681"
  },
  {
   "id": 2682,
@@ -10634,8 +10634,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2681"
  },
  {
   "id": 2683,
@@ -10643,8 +10643,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2681"
  },
  {
   "id": 2684,
@@ -10652,8 +10652,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2681"
  },
  {
   "id": 2685,
@@ -10661,8 +10661,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2681"
  },
  {
   "id": 2686,
@@ -10670,8 +10670,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeStructure.js · МЛЭ 2681"
  },
  {
   "id": 2687,
@@ -10679,8 +10679,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2681"
  },
  {
   "id": 2688,
@@ -10688,8 +10688,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_structure.py · МЛЭ 2681"
  },
  {
   "id": 2689,
@@ -10697,8 +10697,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2681"
  },
  {
   "id": 2690,
@@ -10706,8 +10706,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ²⁸Si",
   "action": "Изотопный ²⁸Si · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2681"
  },
  {
   "id": 2691,
@@ -10715,8 +10715,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2691"
  },
  {
   "id": 2692,
@@ -10724,8 +10724,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2691"
  },
  {
   "id": 2693,
@@ -10733,8 +10733,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2691"
  },
  {
   "id": 2694,
@@ -10742,8 +10742,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2691"
  },
  {
   "id": 2695,
@@ -10751,8 +10751,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2691"
  },
  {
   "id": 2696,
@@ -10760,8 +10760,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeStructure.js · МЛЭ 2691"
  },
  {
   "id": 2697,
@@ -10769,8 +10769,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2691"
  },
  {
   "id": 2698,
@@ -10778,8 +10778,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_structure.py · МЛЭ 2691"
  },
  {
   "id": 2699,
@@ -10787,8 +10787,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2691"
  },
  {
   "id": 2700,
@@ -10796,8 +10796,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Изотопный ³⁰Si",
   "action": "Изотопный ³⁰Si · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2691"
  },
  {
   "id": 2701,
