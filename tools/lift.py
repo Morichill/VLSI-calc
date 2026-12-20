@@ -216,8 +216,10 @@ function invoke(name,args=[]){
     yield Path("src/cumin.js").read_text(encoding="utf-8-sig")
     yield Path("tools/portable.js").read_text(encoding="utf-8-sig")
     yield Path("tools/oxidation.js").read_text(encoding="utf-8-sig")
+    from structured import structured
     for n in names:
-        if n not in portable:yield from emit(n)
+        if n=='OXID2':yield from structured(n,scan(n),translate)
+        elif n not in portable:yield from emit(n)
     yield 'const procedures={'+','.join(names)+'}; return {invoke,F,I,io}}'
     yield 'if(typeof module!=="undefined")module.exports=iceKernel;'
 

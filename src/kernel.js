@@ -1338,9 +1338,9 @@ case 0x528ec:
   ebx=I[esp>>2]; esp+=4;
   esp+=4; return;
 default: throw Error("BRANCH")}}}
-function OXID2(){let pc=0x4e730; for(;;){
-if(--budget<0)throw Error("LIMIT"); switch(pc){
-case 0x4e730:
+function OXID2(){return solveOXID2(I,F,io)}
+function solveOXID2(I,F,io){
+  const localI=new Int32Array(88), localF=new Float32Array(localI.buffer);
   v=ebx; esp-=4; I[esp>>2]=v;
   v=ecx; esp-=4; I[esp>>2]=v;
   v=esi; esp-=4; I[esp>>2]=v;
@@ -1352,14 +1352,18 @@ case 0x4e730:
   I[(0x7e4c0)>>2]=0|0;
   I[(esp + 0x38)>>2]=eax|0;
   z=I[(0x7d7e0)>>2]-(0|0);
-  if(io.cover)io.cover[321382]|=(z==0?1:2); if(z==0){pc=0x4e775; continue};
+exit0: {
+exit1: {
+  if(io.cover)io.cover[321382]|=(z==0?1:2); if(z==0){break exit1};
   I[(esp + 0x13c)>>2]=0x3ca3d70a|0;
-  pc=0x4e780; continue;
-case 0x4e775:
+  break exit0;
+}
   I[(esp + 0x13c)>>2]=0x3dcccccd|0;
-case 0x4e780:
+}
   z=I[(0x698f4)>>2]-(4|0);
-  if(io.cover)io.cover[321415]|=(z!=0?1:2); if(z!=0){pc=0x4e7bb; continue};
+exit2: {
+exit3: {
+  if(io.cover)io.cover[321415]|=(z!=0?1:2); if(z!=0){break exit3};
   s[t-1]=F[(esp + 0x13c)>>2]; t--;
   s[t]=s[t]*F[(0x5fa04)>>2];
   F[(esp + 0x13c)>>2]=s[t]; t++;
@@ -1367,40 +1371,45 @@ case 0x4e780:
   edx=(esp + 0x124)|0;
   esp-=4; ELPOS();
   I[(esp + 0x168)>>2]=1|0;
-  pc=0x4e7c6; continue;
-case 0x4e7bb:
+  break exit2;
+}
   I[(esp + 0x168)>>2]=0|0;
-case 0x4e7c6:
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[321485]|=(z!=0?1:2); if(z!=0){pc=0x4e7db; continue};
+exit4: {
+exit5: {
+  if(io.cover)io.cover[321485]|=(z!=0?1:2); if(z!=0){break exit5};
   eax=I[(0x7d5a4)>>2]|0;
   I[(0x7d79c)>>2]=eax|0;
-  pc=0x4e818; continue;
-case 0x4e7db:
+  break exit4;
+}
   I[(0x7d79c)>>2]=0x358637bd|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[321516]|=(z==0?1:2); if(z==0){pc=0x4e818; continue};
+  if(io.cover)io.cover[321516]|=(z==0?1:2); if(z==0){break exit4};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[321525]|=(z==0?1:2); if(z==0){pc=0x4e800; continue};
+exit6: {
+  if(io.cover)io.cover[321525]|=(z==0?1:2); if(z==0){break exit6};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[321534]|=(z>0?1:2); if(z>0){pc=0x4e818; continue};
-case 0x4e800:
+  if(io.cover)io.cover[321534]|=(z>0?1:2); if(z>0){break exit4};
+}
   z=I[(0x69834)>>2]-(0|0);
   eax=(eax&~255)|Number(z==0);
   eax=eax&255;
   z=eax=(eax+(1))|0;
   I[(0x7af94)>>2]=eax|0;
-case 0x4e818:
+}
   s[t-1]=F[(0x7aff0)>>2]; t--;
   s[t]=s[t]-F[(0x69a78)>>2];
-  F[(esp + 0x2f4)>>2]=s[t];
+  localF[85]=s[t];
   z=s[t]-F[(0x7d79c)>>2]; t++;
-  if(io.cover)io.cover[321588]|=(z>=0?1:2); if(z>=0){pc=0x4e83f; continue};
-  eax=I[(esp + 0x2f4)>>2]|0;
-  pc=0x4e844; continue;
-case 0x4e83f:
+exit7: {
+exit8: {
+  if(io.cover)io.cover[321588]|=(z>=0?1:2); if(z>=0){break exit8};
+  eax=localI[85]|0;
+  break exit7;
+}
   eax=I[(0x7d79c)>>2]|0;
-case 0x4e844:
+}
   I[(esp + 0x180)>>2]=eax|0;
   s[t-1]=F[(esp + 0x180)>>2]; t--;
   s[t]=s[t]*F[(0x5fa08)>>2];
@@ -1414,8 +1423,10 @@ case 0x4e844:
   esi=eax|0;
   F[(esp + 0xe4)>>2]=s[t]; t++;
   z=eax-(1|0);
-  if(io.cover)io.cover[321680]|=(z<0?1:2); if(z<0){pc=0x4ea38; continue};
-case 0x4e896:
+exit9: {
+  if(io.cover)io.cover[321680]|=(z<0?1:2); if(z<0){break exit9};
+repeat10: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=(esp + 0x78)|0;
   edx=(esp + 0xe4)|0;
   esp-=4; OXDIFT();
@@ -1426,7 +1437,8 @@ case 0x4e896:
   eax=I[(eax*4 + 0x7af9c)>>2]|0;
   I[(esp + 0x110)>>2]=eax|0;
   z=s[t]-F[(esp + 0x110)>>2]; t++;
-  if(io.cover)io.cover[321745]|=(z>=0?1:2); if(z>=0){pc=0x4e901; continue};
+exit11: {
+  if(io.cover)io.cover[321745]|=(z>=0?1:2); if(z>=0){break exit11};
   s[t-1]=F[(esp + 0x110)>>2]; t--;
   s[t-1]=F[(0x5fa34)>>2]; t--;
   s[t]=s[t]*s[t+1];
@@ -1438,7 +1450,7 @@ case 0x4e896:
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
   F[(edx + 0x7e4c0)>>2]=s[t]; t++;
-case 0x4e901:
+}
   eax=I[(0x7af70)>>2]|0;
   z=eax=(eax+(1))|0;
   I[(esp + 0x184)>>2]=eax|0;
@@ -1464,7 +1476,8 @@ case 0x4e901:
   esp-=4; CLBER();
   ecx=I[(0x749a4)>>2]|0;
   z=ecx-(1|0);
-  if(io.cover)io.cover[321906]|=(z<0?1:2); if(z<0){pc=0x4ea2a; continue};
+exit12: {
+  if(io.cover)io.cover[321906]|=(z<0?1:2); if(z<0){break exit12};
   edx=Math.imul(I[(esp + 0x78)>>2],0x190);
   eax=I[(esp + 0x78)>>2]|0;
   eax=I[(eax*4 + 0x749a8)>>2]|0;
@@ -1474,51 +1487,64 @@ case 0x4e901:
   eax=(ecx*4)|0;
   z=ebx=(ebx+(edx))|0;
   z=edx=(edx+(eax))|0;
-  F[(esp + 0x274)>>2]=s[t]; t++;
-case 0x4e9b0:
+  localF[53]=s[t]; t++;
+repeat13: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(ebx + 0x6f1dc)>>2]; t--;
   s[t]=Math.abs(s[t]);
-  F[(esp + 0x2f8)>>2]=s[t]; t++;
+  localF[86]=s[t]; t++;
   s[t-1]=F[(0x5fa28)>>2]; t--;
-  eax=I[(esp + 0x274)>>2]|0;
-  I[(esp + 0x2fc)>>2]=eax|0;
-  z=s[t]-F[(esp + 0x2f8)>>2]; t++;
-  if(io.cover)io.cover[322013]|=(z<=0?1:2); if(z<=0){pc=0x4e9ec; continue};
+  eax=localI[53]|0;
+  localI[87]=eax|0;
+  z=s[t]-localF[86]; t++;
+exit14: {
+exit15: {
+  if(io.cover)io.cover[322013]|=(z<=0?1:2); if(z<=0){break exit15};
   I[(esp + 0x18c)>>2]=0x40a00000|0;
-  pc=0x4e9fa; continue;
-case 0x4e9ec:
-  eax=I[(esp + 0x2f8)>>2]|0;
+  break exit14;
+}
+  eax=localI[86]|0;
   I[(esp + 0x18c)>>2]=eax|0;
-case 0x4e9fa:
+}
   s[t-1]=F[(esp + 0x18c)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x2fc)>>2];
+  s[t]=s[t]*localF[87];
   F[(ebx + 0x6f1dc)>>2]=s[t]; t++;
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[322069]|=(z<=0?1:2); if(z<=0){pc=0x4ea23; continue};
+exit16: {
+  if(io.cover)io.cover[322069]|=(z<=0?1:2); if(z<=0){break exit16};
   eax=I[(ebx + 0x6f1dc)>>2]|0;
   I[(ebx + 0x7a9b0)>>2]=eax|0;
-case 0x4ea23:
+}
   z=ebx=(ebx+(4))|0;
   z=ebx-(edx|0);
-  if(io.cover)io.cover[322088]|=(z<=0?1:2); if(z<=0){pc=0x4e9b0; continue};
-case 0x4ea2a:
+  if(io.cover)io.cover[322088]|=(z<=0?1:2); if(z<=0){continue repeat13};
+  break repeat13;
+}
+}
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   z=esi-(I[(esp + 0x78)>>2]|0);
-  if(io.cover)io.cover[322098]|=(z>=0?1:2); if(z>=0){pc=0x4e896; continue};
-case 0x4ea38:
+  if(io.cover)io.cover[322098]|=(z>=0?1:2); if(z>=0){continue repeat10};
+  break repeat10;
+}
+}
   s[t-1]=F[(0x5fa10)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]/F[(0x5fa14)>>2];
-  F[(esp + 0x26c)>>2]=s[t]; t++;
+  localF[51]=s[t]; t++;
   s[t]=s[t]/F[(0x5fa18)>>2];
   eax=I[(0x749a4)>>2]|0;
   I[(esp + 0xb0)>>2]=0|0;
   I[(esp + 0x74)>>2]=0|0;
   I[(eax*4 + 0x7a920)>>2]=0|0;
-  F[(esp + 0x27c)>>2]=s[t]; t++;
-case 0x4ea7d:
+  localF[55]=s[t]; t++;
+exit17: {
+exit18: {
+exit19: {
+repeat20: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[322180]|=(z!=0?1:2); if(z!=0){pc=0x4eb95; continue};
+exit21: {
+  if(io.cover)io.cover[322180]|=(z!=0?1:2); if(z!=0){break exit21};
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]*F[(0x5fa1c)>>2];
   v=0x7d7d0; esp-=4; I[esp>>2]=v;
@@ -1541,16 +1567,19 @@ case 0x4ea7d:
   v=0x7d7bc; esp-=4; I[esp>>2]=v;
   esp-=4; EPIDGL();
   z=I[(0x69a78)>>2]&0x7fffffff;
-  if(io.cover)io.cover[322304]|=(z!=0?1:2); if(z!=0){pc=0x4eb63; continue};
+exit22: {
+exit23: {
+  if(io.cover)io.cover[322304]|=(z!=0?1:2); if(z!=0){break exit23};
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   z=eax-(1|0);
-  if(io.cover)io.cover[322322]|=(z<0?1:2); if(z<0){pc=0x4eb95; continue};
+  if(io.cover)io.cover[322322]|=(z<0?1:2); if(z<0){break exit21};
   edx=0x640|0;
   ebx=4|0;
   ecx=(eax*4)|0;
   s[t-1]=F[(0x5fa2c)>>2]; t--;
-case 0x4eb2f:
+repeat24: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=I[(ebx + 0x749a8)>>2]|0;
   s[t-1]=I[(eax*4 + 0x6978c)>>2]; t--;
   s[t]=s[t]*F[(ebx + 0x7e4dc)>>2];
@@ -1561,9 +1590,11 @@ case 0x4eb2f:
   z=ebx=(ebx+(4))|0;
   F[(edx + 0x7a374)>>2]=s[t]; t++;
   z=ebx-(ecx|0);
-  if(io.cover)io.cover[322399]|=(z>0?1:2); if(z>0){pc=0x4eb93; continue};
-  pc=0x4eb2f; continue;
-case 0x4eb63:
+  if(io.cover)io.cover[322399]|=(z>0?1:2); if(z>0){break exit22};
+  continue repeat24;
+  break repeat24;
+}
+}
   edx=I[(0x7d7c0)>>2]|0;
   ebx=I[(edx*4 + 0x749a8)>>2]|0;
   s[t-1]=I[(ebx*4 + 0x6978c)>>2]; t--;
@@ -1571,24 +1602,27 @@ case 0x4eb63:
   s[t]=s[t]*F[(0x5fa2c)>>2];
   eax=Math.imul(edx,0x190);
   F[(eax*4 + 0x6f1e0)>>2]=s[t]; t++;
-  pc=0x4eb95; continue;
-case 0x4eb93:
+  break exit21;
+}
   s[t+0]=s[t]; t++;
-case 0x4eb95:
+}
   z=I[(0x7d7e8)>>2]-(0|0);
-  if(io.cover)io.cover[322460]|=(z==0?1:2); if(z==0){pc=0x4f578; continue};
+exit25: {
+  if(io.cover)io.cover[322460]|=(z==0?1:2); if(z==0){break exit25};
   eax=I[(0x68a8c)>>2]|0;
   I[(esp + 0x128)>>2]=0|0;
   I[(esp + 0xd0)>>2]=eax|0;
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   z=eax-(1|0);
-  if(io.cover)io.cover[322505]|=(z<0?1:2); if(z<0){pc=0x4ec22; continue};
+exit26: {
+  if(io.cover)io.cover[322505]|=(z<0?1:2); if(z<0){break exit26};
   s[t-1]=F[(esp + 0x128)>>2]; t--;
   ebx=0x190|0;
   ecx=Math.imul(eax,0x190);
   s[t-1]=F[(esp + 0xd0)>>2]; t--;
-case 0x4ebe4:
+repeat27: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(ebx))|0;
   edx=(eax*4)|0;
@@ -1601,15 +1635,19 @@ case 0x4ebe4:
   z=ebx=(ebx+(0x190))|0;
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   z=ebx-(ecx|0);
-  if(io.cover)io.cover[322578]|=(z<=0?1:2); if(z<=0){pc=0x4ebe4; continue};
+  if(io.cover)io.cover[322578]|=(z<=0?1:2); if(z<=0){continue repeat27};
+  break repeat27;
+}
   F[(esp + 0xd0)>>2]=s[t]; t++;
   F[(esp + 0x128)>>2]=s[t]; t++;
-case 0x4ec22:
+}
   ebx=1|0;
-case 0x4ec27:
+exit28: {
+repeat29: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=(ebx - 1)|0;
-  I[(esp + 0x1a0)>>2]=eax|0;
-  s[t-1]=I[(esp + 0x1a0)>>2]; t--;
+  localI[0]=eax|0;
+  s[t-1]=localI[0]; t--;
   s[t]=s[t]*F[(0x7d79c)>>2];
   s[t]=s[t]+F[(0x69a78)>>2];
   s[t]=s[t]*F[(0x69a84)>>2];
@@ -1624,7 +1662,9 @@ case 0x4ec27:
   eax=(eax + eax*2)|0;
   z=eax=(eax+(I[(0x7af8c)>>2]))|0;
   z=I[(eax*4 + 0x6d624)>>2]-(1|0);
-  if(io.cover)io.cover[322705]|=(z!=0?1:2); if(z!=0){pc=0x4ed99; continue};
+exit30: {
+exit31: {
+  if(io.cover)io.cover[322705]|=(z!=0?1:2); if(z!=0){break exit31};
   s[t-1]=F[(esp + 0xd0)>>2]; t--;
   s[t]=s[t]*F[(0x7afc0)>>2];
   s[t-1]=F[(0x7d750)>>2]; t--;
@@ -1632,7 +1672,7 @@ case 0x4ec27:
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0x17c)>>2]=eax|0;
   eax=I[(0x7afd0)>>2]|0;
-  I[(esp + 0x2ec)>>2]=eax|0;
+  localI[83]=eax|0;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
   s[t-1]=F[(0x7d754)>>2]; t--;
   s[t-1]=s[t+0]; t--;
@@ -1669,7 +1709,7 @@ case 0x4ec27:
   F[(esp + 0x184)>>2]=s[t]; t++;
   s[t-1]=F[(0x7d698)>>2]; t--;
   s[t-1]=s[t+0]; t--;
-  s[t]=s[t]*F[(esp + 0x2ec)>>2];
+  s[t]=s[t]*localF[83];
   s[t-1]=F[(esp + 0x184)>>2]; t--;
   s[t]=s[t]+s[t+1];
   s[t]=s[t]*s[t+0];
@@ -1686,7 +1726,7 @@ case 0x4ec27:
   s[t]=s[t]*F[(esp + 0x184)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t]=s[t]*F[(esp + 0x2ec)>>2];
+  s[t]=s[t]*localF[83];
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
   s[t]=s[t]*F[(esp + 0x17c)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
@@ -1694,8 +1734,8 @@ case 0x4ec27:
   F[(esp + 0x300)>>2]=s[t]; t++;
   eax=I[(esp + 0x300)>>2]|0;
   I[(0x74978)>>2]=eax|0;
-  pc=0x4f091; continue;
-case 0x4ed99:
+  break exit30;
+}
   edx=Math.imul(I[(0x7af8c)>>2],0xd);
   eax=Math.imul(I[(0x6d630)>>2],0x27);
   s[t-1]=F[(0x7d69c)>>2]; t--;
@@ -1714,7 +1754,9 @@ case 0x4ed99:
   F[(esp + 0x14c)>>2]=s[t]; t++;
   s[t-1]=0; t--;
   z=s[t]-F[(0x69aa4)>>2]; t++;
-  if(io.cover)io.cover[323070]|=(z>=0?1:2); if(z>=0){pc=0x4ee50; continue};
+exit32: {
+exit33: {
+  if(io.cover)io.cover[323070]|=(z>=0?1:2); if(z>=0){break exit33};
   s[t-1]=F[(edx + 0x6dcec)>>2]; t--;
   s[t-1]=F[(0x69aa4)>>2]; t--;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
@@ -1729,111 +1771,121 @@ case 0x4ed99:
   I[(0x7d778)>>2]=eax|0;
   eax=I[(0x7d7a4)>>2]|0;
   I[(0x7d77c)>>2]=eax|0;
-  pc=0x4efc0; continue;
-case 0x4ee50:
+  break exit32;
+}
   z=I[(0x69834)>>2]-(0|0);
-  if(io.cover)io.cover[323159]|=(z<=0?1:2); if(z<=0){pc=0x4ee62; continue};
+exit34: {
+exit35: {
+exit36: {
+  if(io.cover)io.cover[323159]|=(z<=0?1:2); if(z<=0){break exit36};
   z=I[(0x69838)>>2]-(0|0);
-  if(io.cover)io.cover[323168]|=(z>0?1:2); if(z>0){pc=0x4ee74; continue};
-case 0x4ee62:
+  if(io.cover)io.cover[323168]|=(z>0?1:2); if(z>0){break exit35};
+}
   s[t-1]=F[(esp + 0xd0)>>2]; t--;
   z=s[t]-F[(0x5fa18)>>2]; t++;
-  if(io.cover)io.cover[323186]|=(z>=0?1:2); if(z>=0){pc=0x4eed5; continue};
-case 0x4ee74:
+  if(io.cover)io.cover[323186]|=(z>=0?1:2); if(z>=0){break exit34};
+}
   edx=Math.imul(I[(0x7af8c)>>2],0xd);
   eax=Math.imul(I[(0x6d630)>>2],0x27);
   s[t-1]=F[(esp + 0x14c)>>2]; t--;
   z=edx=(edx+(eax))|0;
   edx=(edx*4)|0;
   z=s[t]-F[(edx + 0x6dcd8)>>2]; t++;
-  if(io.cover)io.cover[323227]|=(z<=0?1:2); if(z<=0){pc=0x4eebc; continue};
+exit37: {
+  if(io.cover)io.cover[323227]|=(z<=0?1:2); if(z<=0){break exit37};
   s[t-1]=F[(esp + 0x14c)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x6dcd8)>>2];
   s[t]=s[t]*F[(edx + 0x6dcdc)>>2];
   s[t]=s[t]+F[(0x7d7a4)>>2];
   F[(0x7d7a4)>>2]=s[t]; t++;
-case 0x4eebc:
+}
   eax=I[(0x7d7a0)>>2]|0;
   I[(0x7d778)>>2]=eax|0;
   eax=I[(0x7d7a4)>>2]|0;
   I[(0x7d77c)>>2]=eax|0;
-  pc=0x4efc0; continue;
-case 0x4eed5:
+  break exit32;
+}
   s[t-1]=F[(esp + 0x14c)>>2]; t--;
   s[t]=s[t]*F[(0x5fa20)>>2];
-  F[(esp + 0x23c)>>2]=s[t]; t++;
+  localF[39]=s[t]; t++;
   s[t-1]=F[(esp + 0xd0)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x23c)>>2];
-  s[t]=s[t]*F[(esp + 0x27c)>>2];
+  s[t]=s[t]*localF[39];
+  s[t]=s[t]*localF[55];
   eax=Math.imul(I[(0x6d630)>>2],0x27);
   edx=Math.imul(I[(0x7af8c)>>2],0xd);
-  F[(esp + 0x270)>>2]=s[t]; t++;
+  localF[52]=s[t]; t++;
   s[t-1]=0; t--;
   z=eax=(eax+(edx))|0;
   edx=(eax*4)|0;
   z=s[t]-F[(esp + 0x128)>>2]; t++;
-  if(io.cover)io.cover[323368]|=(z>=0?1:2); if(z>=0){pc=0x4ef70; continue};
+exit38: {
+exit39: {
+  if(io.cover)io.cover[323368]|=(z>=0?1:2); if(z>=0){break exit39};
   s[t-1]=F[(0x5fa30)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x6dcf4)>>2];
   s[t]=s[t]/F[(esp + 0x14c)>>2];
   s[t]=s[t]*F[(esp + 0xd0)>>2];
-  s[t]=s[t]*F[(esp + 0x27c)>>2];
+  s[t]=s[t]*localF[55];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]*F[(0x7d7a0)>>2];
   F[(0x7d778)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x270)>>2]; t--;
+  s[t-1]=localF[52]; t--;
   s[t-1]=Math.LOG10E*Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t+1]*=Math.log2(s[t]); t++;
   s[t]=s[t]*F[(edx + 0x6dcfc)>>2];
-  pc=0x4efb4; continue;
-case 0x4ef70:
+  break exit38;
+}
   s[t-1]=F[(0x5fa30)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x6dcf0)>>2];
   s[t]=s[t]/F[(esp + 0x14c)>>2];
   s[t]=s[t]*F[(esp + 0xd0)>>2];
-  s[t]=s[t]*F[(esp + 0x27c)>>2];
+  s[t]=s[t]*localF[55];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]*F[(0x7d7a0)>>2];
   F[(0x7d778)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x270)>>2]; t--;
+  s[t-1]=localF[52]; t--;
   s[t-1]=Math.LOG10E*Math.LN2; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t+1]*=Math.log2(s[t]); t++;
   s[t]=s[t]*F[(edx + 0x6dcf8)>>2];
-case 0x4efb4:
+}
   s[t]=s[t]+F[(0x7d7a4)>>2];
   F[(0x7d77c)>>2]=s[t]; t++;
-case 0x4efc0:
+}
   s[t-1]=0; t--;
   z=s[t]-F[(0x7d778)>>2]; t++;
-  if(io.cover)io.cover[323531]|=(z>=0?1:2); if(z>=0){pc=0x4efda; continue};
+exit40: {
+exit41: {
+  if(io.cover)io.cover[323531]|=(z>=0?1:2); if(z>=0){break exit41};
   s[t-1]=0; t--;
   z=s[t]-F[(0x7d77c)>>2]; t++;
-  if(io.cover)io.cover[323544]|=(z<0?1:2); if(z<0){pc=0x4f043; continue};
-case 0x4efda:
+  if(io.cover)io.cover[323544]|=(z<0?1:2); if(z<0){break exit40};
+}
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[323553]|=(z>0?1:2); if(z>0){pc=0x528ae; continue};
+  if(io.cover)io.cover[323553]|=(z>0?1:2); if(z>0){break exit18};
   I[(esp + 0x24)>>2]=0x50|0;
   I[(esp + 0x20)>>2]=0x76dc0|0;
   eax=(esp + 0x20)|0;
   edx=0x63b8c|0;
   I[(0x76db0)>>2]=1|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[323606]|=(z==0?1:2); if(z==0){pc=0x4f034; continue};
+exit42: {
+  if(io.cover)io.cover[323606]|=(z==0?1:2); if(z==0){break exit42};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[323615]|=(z==0?1:2); if(z==0){pc=0x4f02a; continue};
+exit43: {
+  if(io.cover)io.cover[323615]|=(z==0?1:2); if(z==0){break exit43};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[323624]|=(z>0?1:2); if(z>0){pc=0x4f034; continue};
-case 0x4f02a:
+  if(io.cover)io.cover[323624]|=(z>0?1:2); if(z>0){break exit42};
+}
   eax=I[(0x7af94)>>2]|0;
-case 0x4f034:
+}
   eax=2|0;
   throw Error("MODEL");
-  pc=0x528ae; continue;
-case 0x4f043:
+  break exit18;
+}
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t-1]=F[(0x7afd0)>>2]; t--;
   s[t]=s[t]/s[t+1];
@@ -1856,14 +1908,15 @@ case 0x4f043:
   s[t+1]=s[t+1]*s[t]; t++;
   s[t+1]=s[t+1]*s[t]; t++;
   F[(0x74978)>>2]=s[t]; t++;
-case 0x4f091:
+}
   z=ebx-(1|0);
-  if(io.cover)io.cover[323732]|=(z!=0?1:2); if(z!=0){pc=0x4f0ac; continue};
+exit44: {
+  if(io.cover)io.cover[323732]|=(z!=0?1:2); if(z!=0){break exit44};
   eax=I[(0x74978)>>2]|0;
   ebx=2|0;
   I[(esp + 0x11c)>>2]=eax|0;
-  pc=0x4ec27; continue;
-case 0x4f0ac:
+  continue repeat29;
+}
   s[t-1]=F[(esp + 0x11c)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t-1]=F[(0x74978)>>2]; t--;
@@ -1876,7 +1929,7 @@ case 0x4f0ac:
   s[t+1]=s[t]-s[t+1]; t++;
   s[t]=Math.abs(s[t]);
   z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[323806]|=(z<=0?1:2); if(z<=0){pc=0x4f107; continue};
+  if(io.cover)io.cover[323806]|=(z<=0?1:2); if(z<=0){break exit28};
   s[t-1]=F[(0x5fa08)>>2]; t--;
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]*s[t+1];
@@ -1884,24 +1937,30 @@ case 0x4f0ac:
   s[t+1]=s[t+1]*s[t]; t++;
   ebx=1|0;
   F[(esp + 0xd8)>>2]=s[t]; t++;
-  pc=0x4ec27; continue;
-case 0x4f107:
+  continue repeat29;
+  break repeat29;
+}
+}
   s[t-1]=F[(esp + 0x194)>>2]; t--;
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(0x74978)>>2]=s[t]; t++;
   z=I[(0x69834)>>2]-(0|0);
-  if(io.cover)io.cover[323873]|=(z!=0?1:2); if(z!=0){pc=0x4f4de; continue};
+exit45: {
+  if(io.cover)io.cover[323873]|=(z!=0?1:2); if(z!=0){break exit45};
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t]=s[t]*F[(0x69a7c)>>2];
   F[(esp + 0x198)>>2]=s[t]; t++;
   s[t-1]=F[(0x74978)>>2]; t--;
   z=s[t]-F[(esp + 0x198)>>2]; t++;
-  if(io.cover)io.cover[323914]|=(z<0?1:2); if(z<0){pc=0x4f4de; continue};
+  if(io.cover)io.cover[323914]|=(z<0?1:2); if(z<0){break exit45};
   eax=I[(0x6d630)>>2]|0;
   eax=(eax + eax*2)|0;
   z=eax=(eax+(I[(0x7af8c)>>2]))|0;
   z=I[(eax*4 + 0x6d624)>>2]-(1|0);
-  if(io.cover)io.cover[323942]|=(z!=0?1:2); if(z!=0){pc=0x4f48d; continue};
+exit46: {
+exit47: {
+exit48: {
+  if(io.cover)io.cover[323942]|=(z!=0?1:2); if(z!=0){break exit48};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]-F[(esp + 0x198)>>2];
   s[t]=Math.abs(s[t]);
@@ -1909,7 +1968,7 @@ case 0x4f107:
   s[t]=s[t]*F[(0x69a7c)>>2];
   F[(esp + 0x19c)>>2]=s[t]; t++;
   z=s[t]-F[(esp + 0x19c)>>2]; t++;
-  if(io.cover)io.cover[323992]|=(z<=0?1:2); if(z<=0){pc=0x4f4cb; continue};
+  if(io.cover)io.cover[323992]|=(z<=0?1:2); if(z<=0){break exit46};
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0xd4)>>2]=eax|0;
   s[t-1]=F[(esp + 0xd4)>>2]; t--;
@@ -1922,7 +1981,7 @@ case 0x4f107:
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0x17c)>>2]=eax|0;
   eax=I[(0x7afd0)>>2]|0;
-  I[(esp + 0x2ec)>>2]=eax|0;
+  localI[83]=eax|0;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
   F[(esp + 0x304)>>2]=s[t]; t++;
   s[t-1]=F[(0x7d754)>>2]; t--;
@@ -1930,7 +1989,7 @@ case 0x4f107:
   s[t-1]=F[(0x7afc4)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
-  F[(esp + 0x1a0)>>2]=s[t];
+  localF[0]=s[t];
   s[t]=-s[t];
   s[t-1]=1; t--;
   s[t-1]=Math.LOG2E; t--;
@@ -1962,16 +2021,16 @@ case 0x4f107:
   F[(esp + 0x300)>>2]=s[t]; t++;
   s[t-1]=F[(0x7d698)>>2]; t--;
   s[t-1]=s[t+0]; t--;
-  s[t]=s[t]*F[(esp + 0x2ec)>>2];
+  s[t]=s[t]*localF[83];
   s[t-1]=F[(esp + 0x300)>>2]; t--;
   s[t]=s[t]+s[t+1];
   s[t]=s[t]*s[t+0];
   s[t-1]=F[(0x5fa34)>>2]; t--;
   s[t+3]=s[t+3]*s[t+0];
   v=s[t]; s[t]=s[t+3]; s[t+3]=v;
-  F[(esp + 0x1a4)>>2]=s[t]; t++;
+  localF[1]=s[t]; t++;
   s[t-1]=F[(esp + 0x17c)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x1a4)>>2];
+  s[t]=s[t]*localF[1];
   s[t+1]=s[t+1]+s[t]; t++;
   eax=I[(esp + 0x300)>>2]|0;
   I[(esp + 0x190)>>2]=eax|0;
@@ -1981,7 +2040,7 @@ case 0x4f107:
   s[t]=s[t]*F[(esp + 0x300)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t]=s[t]*F[(esp + 0x2ec)>>2];
+  s[t]=s[t]*localF[83];
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
   s[t]=s[t]*F[(esp + 0x17c)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
@@ -1991,30 +2050,33 @@ case 0x4f107:
   I[(0x74978)>>2]=eax|0;
   eax=I[(esp + 0x304)>>2]|0;
   I[(esp + 0x310)>>2]=eax|0;
-  eax=I[(esp + 0x1a0)>>2]|0;
+  eax=localI[0]|0;
   I[(esp + 0x30c)>>2]=eax|0;
   eax=I[(esp + 0x31c)>>2]|0;
   I[(esp + 0x314)>>2]=eax|0;
-  eax=I[(esp + 0x1a4)>>2]|0;
-  I[(esp + 0x1a8)>>2]=eax|0;
+  eax=localI[1]|0;
+  localI[2]=eax|0;
   eax=I[(esp + 0x198)>>2]|0;
-  I[(esp + 0x1ac)>>2]=eax|0;
+  localI[3]=eax|0;
   eax=I[(esp + 0x19c)>>2]|0;
   I[(esp + 0x318)>>2]=eax|0;
   eax=I[(esp + 0x198)>>2]|0;
   I[(esp + 0xbc)>>2]=0|0;
   I[(esp + 0x308)>>2]=eax|0;
-case 0x4f34f:
+repeat49: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(0x74978)>>2]; t--;
   z=s[t]-F[(esp + 0x308)>>2]; t++;
-  if(io.cover)io.cover[324447]|=(z<=0?1:2); if(z<=0){pc=0x4f36f; continue};
+exit50: {
+exit51: {
+  if(io.cover)io.cover[324447]|=(z<=0?1:2); if(z<=0){break exit51};
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0xd4)>>2]=eax|0;
-  pc=0x4f37b; continue;
-case 0x4f36f:
+  break exit50;
+}
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0xbc)>>2]=eax|0;
-case 0x4f37b:
+}
   s[t-1]=F[(esp + 0xbc)>>2]; t--;
   s[t]=s[t]+F[(esp + 0xd4)>>2];
   s[t]=s[t]*F[(0x5fa08)>>2];
@@ -2024,7 +2086,7 @@ case 0x4f37b:
   eax=I[(0x7d79c)>>2]|0;
   I[(esp + 0x17c)>>2]=eax|0;
   eax=I[(0x7afd0)>>2]|0;
-  I[(esp + 0x2ec)>>2]=eax|0;
+  localI[83]=eax|0;
   s[t-1]=1; t--;
   s[t-1]=Math.LOG2E; t--;
   s[t]=s[t]*s[t+2];
@@ -2050,12 +2112,12 @@ case 0x4f37b:
   s[t]=F[(0x7afb8)>>2]/s[t];
   F[(esp + 0x300)>>2]=s[t]; t++;
   s[t-1]=F[(0x7d698)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x2ec)>>2];
+  s[t]=s[t]*localF[83];
   s[t-1]=F[(esp + 0x300)>>2]; t--;
   s[t]=s[t]+s[t+1];
   s[t]=s[t]*s[t+0];
   s[t-1]=F[(esp + 0x17c)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x1a8)>>2];
+  s[t]=s[t]*localF[2];
   s[t+1]=s[t+1]+s[t]; t++;
   eax=I[(esp + 0x300)>>2]|0;
   I[(esp + 0x190)>>2]=eax|0;
@@ -2066,20 +2128,22 @@ case 0x4f37b:
   s[t]=s[t]*F[(esp + 0x300)>>2];
   s[t+3]=s[t+3]+s[t]; t++;
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
-  s[t]=s[t]*F[(esp + 0x2ec)>>2];
+  s[t]=s[t]*localF[83];
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
   s[t]=s[t]*F[(esp + 0x17c)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
   s[t+1]=s[t+1]/s[t]; t++;
   F[(esp + 0x184)>>2]=s[t];
-  s[t]=s[t]-F[(esp + 0x1ac)>>2];
+  s[t]=s[t]-localF[3];
   eax=I[(esp + 0x184)>>2]|0;
   I[(0x74978)>>2]=eax|0;
   s[t]=Math.abs(s[t]);
   z=s[t]-F[(esp + 0x318)>>2]; t++;
-  if(io.cover)io.cover[324741]|=(z>0?1:2); if(z>0){pc=0x4f34f; continue};
-  pc=0x4f4c0; continue;
-case 0x4f48d:
+  if(io.cover)io.cover[324741]|=(z>0?1:2); if(z>0){continue repeat49};
+  break repeat49;
+}
+  break exit47;
+}
   s[t-1]=F[(0x69a7c)>>2]; t--;
   s[t]=s[t]/F[(0x7d778)>>2];
   s[t-1]=1; t--;
@@ -2090,13 +2154,13 @@ case 0x4f48d:
   eax=I[(esp + 0x198)>>2]|0;
   I[(0x74978)>>2]=eax|0;
   F[(0x7d79c)>>2]=s[t]; t++;
-case 0x4f4c0:
+}
   I[(esp + 0x160)>>2]=1|0;
-case 0x4f4cb:
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(esp + 0xd8)>>2]=s[t]; t++;
-case 0x4f4de:
+}
   eax=I[(0x74978)>>2]|0;
   I[(0x7afcc)>>2]=eax|0;
   s[t-1]=F[(0x7afd0)>>2]; t--;
@@ -2105,10 +2169,12 @@ case 0x4f4de:
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(0x7afd4)>>2]=s[t]; t++;
   s[t]=F[(0x7afcc)>>2]-s[t];
-  F[(esp + 0x240)>>2]=s[t]; t++;
+  localF[40]=s[t]; t++;
   z=I[(0x7d7e0)>>2]-(0|0);
-  if(io.cover)io.cover[324886]|=(z==0?1:2); if(z==0){pc=0x4f54c; continue};
-  s[t-1]=F[(esp + 0x240)>>2]; t--;
+exit52: {
+exit53: {
+  if(io.cover)io.cover[324886]|=(z==0?1:2); if(z==0){break exit53};
+  s[t-1]=localF[40]; t--;
   s[t-1]=s[t+0]; t--;
   s[t-1]=F[(0x7afd0)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -2122,10 +2188,10 @@ case 0x4f4de:
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t+2]=s[t+2]/s[t]; t++;
   s[t+1]=s[t+1]*s[t]; t++;
-  pc=0x4f574; continue;
-case 0x4f54c:
+  break exit52;
+}
   s[t-1]=F[(0x5fa24)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x240)>>2];
+  s[t]=s[t]*localF[40];
   s[t-1]=s[t+0]; t--;
   s[t-1]=F[(0x7afd4)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -2133,67 +2199,76 @@ case 0x4f54c:
   F[(esp + 0xb0)>>2]=s[t]; t++;
   s[t]=F[(0x74994)>>2]-s[t];
   s[t+1]=s[t+1]/s[t]; t++;
-case 0x4f574:
+}
   F[(esp + 0x74)>>2]=s[t]; t++;
-case 0x4f578:
+}
   z=I[(0x7d7e8)>>2]-(0|0);
-  if(io.cover)io.cover[324991]|=(z==0?1:2); if(z==0){pc=0x4f633; continue};
+exit54: {
+  if(io.cover)io.cover[324991]|=(z==0?1:2); if(z==0){break exit54};
   eax=I[(0x6d630)>>2]|0;
   eax=(eax + eax*2)|0;
   z=eax=(eax+(I[(0x7af8c)>>2]))|0;
   z=I[(eax*4 + 0x6d624)>>2]-(1|0);
-  if(io.cover)io.cover[325019]|=(z!=0?1:2); if(z!=0){pc=0x4f633; continue};
+  if(io.cover)io.cover[325019]|=(z!=0?1:2); if(z!=0){break exit54};
   z=I[(0x69834)>>2]-(0|0);
-  if(io.cover)io.cover[325032]|=(z!=0?1:2); if(z!=0){pc=0x4f633; continue};
+  if(io.cover)io.cover[325032]|=(z!=0?1:2); if(z!=0){break exit54};
   z=I[(0x7afb8)>>2]&0x7fffffff;
-  if(io.cover)io.cover[325048]|=(z!=0?1:2); if(z!=0){pc=0x4f633; continue};
+  if(io.cover)io.cover[325048]|=(z!=0?1:2); if(z!=0){break exit54};
   z=I[(0x7d694)>>2]&0x7fffffff;
-  if(io.cover)io.cover[325064]|=(z!=0?1:2); if(z!=0){pc=0x4f633; continue};
+  if(io.cover)io.cover[325064]|=(z!=0?1:2); if(z!=0){break exit54};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[325073]|=(z>0?1:2); if(z>0){pc=0x528ae; continue};
+  if(io.cover)io.cover[325073]|=(z>0?1:2); if(z>0){break exit18};
   I[(esp + 0x1c)>>2]=0x50|0;
   I[(esp + 0x18)>>2]=0x76dc0|0;
   eax=(esp + 0x18)|0;
   edx=0x63b8c|0;
   I[(0x76db0)>>2]=1|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[325126]|=(z==0?1:2); if(z==0){pc=0x4f624; continue};
+exit55: {
+  if(io.cover)io.cover[325126]|=(z==0?1:2); if(z==0){break exit55};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[325135]|=(z==0?1:2); if(z==0){pc=0x4f61a; continue};
+exit56: {
+  if(io.cover)io.cover[325135]|=(z==0?1:2); if(z==0){break exit56};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[325144]|=(z>0?1:2); if(z>0){pc=0x4f624; continue};
-case 0x4f61a:
+  if(io.cover)io.cover[325144]|=(z>0?1:2); if(z>0){break exit55};
+}
   eax=I[(0x7af94)>>2]|0;
-case 0x4f624:
+}
   eax=2|0;
   throw Error("MODEL");
-  pc=0x528ae; continue;
-case 0x4f633:
+  break exit18;
+}
   z=I[(0x7d804)>>2]-(0|0);
-  if(io.cover)io.cover[325178]|=(z==0?1:2); if(z==0){pc=0x4f66d; continue};
+exit57: {
+  if(io.cover)io.cover[325178]|=(z==0?1:2); if(z==0){break exit57};
   edx=I[(0x749a0)>>2]|0;
   ebx=I[(0x749a4)>>2]|0;
   z=edx=(edx+(1))|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[325195]|=(z>0?1:2); if(z>0){pc=0x4f66d; continue};
+  if(io.cover)io.cover[325195]|=(z>0?1:2); if(z>0){break exit57};
   eax=(edx*4)|0;
   ebx=(ebx*4)|0;
-case 0x4f65b:
+repeat58: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   z=eax=(eax+(4))|0;
   z=edx=(edx+(1))|0;
   I[(eax + 0x81e98)>>2]=0|0;
   z=eax-(ebx|0);
-  if(io.cover)io.cover[325227]|=(z<=0?1:2); if(z<=0){pc=0x4f65b; continue};
-case 0x4f66d:
+  if(io.cover)io.cover[325227]|=(z<=0?1:2); if(z<=0){continue repeat58};
+  break repeat58;
+}
+}
   s[t-1]=0; t--;
   z=s[t]-F[(0x69a84)>>2]; t++;
-  if(io.cover)io.cover[325240]|=(z>=0?1:2); if(z>=0){pc=0x4f688; continue};
+exit59: {
+exit60: {
+  if(io.cover)io.cover[325240]|=(z>=0?1:2); if(z>=0){break exit60};
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d79c)>>2];
-  pc=0x4f68e; continue;
-case 0x4f688:
+  break exit59;
+}
   s[t-1]=F[(0x69a78)>>2]; t--;
-case 0x4f68e:
+}
   s[t]=s[t]*F[(0x69a84)>>2];
   s[t]=s[t]+F[(0x69a74)>>2];
   s[t]=s[t]+F[(0x5fa0c)>>2];
@@ -2205,7 +2280,8 @@ case 0x4f68e:
   F[(0x7afc4)>>2]=s[t]; t++;
   s[t-1]=0; t--;
   z=s[t]-F[(0x69a70)>>2]; t++;
-  if(io.cover)io.cover[325321]|=(z>=0?1:2); if(z>=0){pc=0x4f79a; continue};
+exit61: {
+  if(io.cover)io.cover[325321]|=(z>=0?1:2); if(z>=0){break exit61};
   eax=I[(0x69a70)>>2]|0;
   I[(esp + 0x304)>>2]=eax|0;
   s[t-1]=F[(esp + 0x304)>>2]; t--;
@@ -2213,10 +2289,11 @@ case 0x4f68e:
   I[(esp + 0x178)>>2]=s[t]; t++;
   ecx=1|0;
   z=ecx-(I[(esp + 0x178)>>2]|0);
-  if(io.cover)io.cover[325370]|=(z>0?1:2); if(z>0){pc=0x4f79a; continue};
+  if(io.cover)io.cover[325370]|=(z>0?1:2); if(z>0){break exit61};
   esi=0x1c|0;
   z=esi=(esi+(0x69a70))|0;
-case 0x4f70b:
+repeat62: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=I[(ecx*4 + 0x698d8)>>2]|0;
   edx=(esp + 0x80)|0;
   I[(esp + 0xf0)>>2]=eax|0;
@@ -2239,14 +2316,18 @@ case 0x4f70b:
   z=ecx=(ecx+(1))|0;
   z=esi=(esi+(4))|0;
   z=ecx-(I[(esp + 0x178)>>2]|0);
-  if(io.cover)io.cover[325524]|=(z<=0?1:2); if(z<=0){pc=0x4f70b; continue};
-case 0x4f79a:
+  if(io.cover)io.cover[325524]|=(z<=0?1:2); if(z<=0){continue repeat62};
+  break repeat62;
+}
+}
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   I[(esp + 0x174)>>2]=eax|0;
   z=eax-(1|0);
-  if(io.cover)io.cover[325553]|=(z<0?1:2); if(z<0){pc=0x4fab2; continue};
-case 0x4f7b7:
+exit63: {
+  if(io.cover)io.cover[325553]|=(z<0?1:2); if(z<0){break exit63};
+repeat64: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=(esp + 0x78)|0;
   edx=(esp + 0xe4)|0;
   esp-=4; OXDIFT();
@@ -2259,19 +2340,23 @@ case 0x4f7b7:
   ebx=(ebx*4)|0;
   ecx=(edi + ebp)|0;
   z=I[(0x7d804)>>2]-(0|0);
-  if(io.cover)io.cover[325625]|=(z==0?1:2); if(z==0){pc=0x4f96d; continue};
+exit65: {
+exit66: {
+  if(io.cover)io.cover[325625]|=(z==0?1:2); if(z==0){break exit66};
   s[t-1]=1; t--;
   eax=I[(ebx + 0x749a8)>>2]|0;
   edx=(eax*4)|0;
   z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[325655]|=(z<0?1:2); if(z<0){pc=0x4f860; continue};
+exit67: {
+  if(io.cover)io.cover[325655]|=(z<0?1:2); if(z<0){break exit67};
   ebx=I[(0x749a4)>>2]|0;
   z=esi-(ebx|0);
-  if(io.cover)io.cover[325665]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
+  if(io.cover)io.cover[325665]|=(z>0?1:2); if(z>0){break exit65};
   edx=edi|0;
   eax=ecx|0;
   ebx=(ebx*4)|0;
-case 0x4f832:
+repeat68: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   ecx=I[(eax + 0x6f1dc)>>2]|0;
   I[(eax + 0x7175c)>>2]=ecx|0;
   s[t-1]=F[(edx + 0x81e9c)>>2]; t--;
@@ -2280,9 +2365,11 @@ case 0x4f832:
   z=eax=(eax+(4))|0;
   F[(edx + 0x81e98)>>2]=s[t]; t++;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[325720]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
-  pc=0x4f832; continue;
-case 0x4f860:
+  if(io.cover)io.cover[325720]|=(z>0?1:2); if(z>0){break exit65};
+  continue repeat68;
+  break repeat68;
+}
+}
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx + 0x7d570)>>2];
   F[(esp + 0xb8)>>2]=s[t]; t++;
@@ -2299,21 +2386,24 @@ case 0x4f860:
   s[t]=s[t]*F[(edx + 0x7af9c)>>2];
   s[t]=s[t]*F[(esp + 0xec)>>2];
   eax=I[(0x749a4)>>2]|0;
-  F[(esp + 0x2b4)>>2]=s[t]; t++;
+  localF[69]=s[t]; t++;
   z=esi-(eax|0);
-  if(io.cover)io.cover[325820]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
+  if(io.cover)io.cover[325820]|=(z>0?1:2); if(z>0){break exit65};
   esi=ebx|0;
   edx=ecx|0;
   ebx=edi|0;
   edi=(eax*4)|0;
-case 0x4f8cf:
+repeat69: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(esp + 0xb8)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7175c)>>2];
-  F[(esp + 0x2a0)>>2]=s[t];
+  localF[64]=s[t];
   z=s[t]-F[(esi + 0x7e4c0)>>2]; t++;
-  if(io.cover)io.cover[325868]|=(z<=0?1:2); if(z<=0){pc=0x4f939; continue};
+exit70: {
+exit71: {
+  if(io.cover)io.cover[325868]|=(z<=0?1:2); if(z<=0){break exit71};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
-  s[t-1]=F[(esp + 0x2a0)>>2]; t--;
+  s[t-1]=localF[64]; t--;
   s[t-1]=s[t+0]; t--;
   s[t-1]=s[t+2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -2326,18 +2416,18 @@ case 0x4f8cf:
   s[t+1]=s[t]/s[t+1]; t++;
   s[t-1]=F[(edx + 0x6f1dc)>>2]; t--;
   s[t]=s[t]*s[t+1];
-  s[t-1]=F[(esp + 0x2b4)>>2]; t--;
+  s[t-1]=localF[69]; t--;
   s[t+3]=s[t+3]*s[t]; t++;
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
   s[t+3]=s[t+3]*s[t]; t++;
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   F[(edx + 0x7175c)>>2]=s[t]; t++;
-  pc=0x4f945; continue;
-case 0x4f939:
+  break exit70;
+}
   eax=I[(edx + 0x6f1dc)>>2]|0;
   I[(edx + 0x7175c)>>2]=eax|0;
-case 0x4f945:
+}
   s[t-1]=F[(ebx + 0x81e9c)>>2]; t--;
   s[t]=s[t]+F[(ecx + 0x7175c)>>2];
   F[(ebx + 0x81e9c)>>2]=s[t]; t++;
@@ -2345,28 +2435,34 @@ case 0x4f945:
   z=ebx=(ebx+(4))|0;
   z=ecx=(ecx+(4))|0;
   z=ebx-(edi|0);
-  if(io.cover)io.cover[325986]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
-  pc=0x4f8cf; continue;
-case 0x4f96d:
+  if(io.cover)io.cover[325986]|=(z>0?1:2); if(z>0){break exit65};
+  continue repeat69;
+  break repeat69;
+}
+}
   s[t-1]=1; t--;
   eax=I[(ebx + 0x749a8)>>2]|0;
   edx=(eax*4)|0;
   z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[326021]|=(z<0?1:2); if(z<0){pc=0x4f9b9; continue};
+exit72: {
+  if(io.cover)io.cover[326021]|=(z<0?1:2); if(z<0){break exit72};
   edx=I[(0x749a4)>>2]|0;
   z=esi-(edx|0);
-  if(io.cover)io.cover[326031]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
+  if(io.cover)io.cover[326031]|=(z>0?1:2); if(z>0){break exit65};
   edx=(edx*4)|0;
   eax=ecx|0;
   z=edx=(edx+(ebp))|0;
-case 0x4f9a0:
+repeat73: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   ebx=I[(eax + 0x6f1dc)>>2]|0;
   I[(eax + 0x7175c)>>2]=ebx|0;
   z=eax=(eax+(4))|0;
   z=eax-(edx|0);
-  if(io.cover)io.cover[326065]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
-  pc=0x4f9a0; continue;
-case 0x4f9b9:
+  if(io.cover)io.cover[326065]|=(z>0?1:2); if(z>0){break exit65};
+  continue repeat73;
+  break repeat73;
+}
+}
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx + 0x7d570)>>2];
   F[(esp + 0xb8)>>2]=s[t]; t++;
@@ -2385,16 +2481,19 @@ case 0x4f9b9:
   eax=I[(0x749a4)>>2]|0;
   F[(esp + 0x9c)>>2]=s[t]; t++;
   z=esi-(eax|0);
-  if(io.cover)io.cover[326165]|=(z>0?1:2); if(z>0){pc=0x4fa9d; continue};
+  if(io.cover)io.cover[326165]|=(z>0?1:2); if(z>0){break exit65};
   edx=ecx|0;
   ecx=(eax*4)|0;
   z=ecx=(ecx+(ebp))|0;
-case 0x4fa26:
+repeat74: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(esp + 0xb8)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7175c)>>2];
   F[(esp + 0x70)>>2]=s[t];
   z=s[t]-F[(ebx + 0x7e4c0)>>2]; t++;
-  if(io.cover)io.cover[326208]|=(z<=0?1:2); if(z<=0){pc=0x4fa8a; continue};
+exit75: {
+exit76: {
+  if(io.cover)io.cover[326208]|=(z<=0?1:2); if(z<=0){break exit76};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   s[t-1]=F[(esp + 0x70)>>2]; t--;
   s[t-1]=s[t+0]; t--;
@@ -2416,20 +2515,24 @@ case 0x4fa26:
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   F[(edx + 0x7175c)>>2]=s[t]; t++;
-  pc=0x4fa96; continue;
-case 0x4fa8a:
+  break exit75;
+}
   eax=I[(edx + 0x6f1dc)>>2]|0;
   I[(edx + 0x7175c)>>2]=eax|0;
-case 0x4fa96:
+}
   z=edx=(edx+(4))|0;
   z=edx-(ecx|0);
-  if(io.cover)io.cover[326299]|=(z<=0?1:2); if(z<=0){pc=0x4fa26; continue};
-case 0x4fa9d:
+  if(io.cover)io.cover[326299]|=(z<=0?1:2); if(z<=0){continue repeat74};
+  break repeat74;
+}
+}
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   eax=I[(esp + 0x78)>>2]|0;
   z=eax-(I[(esp + 0x174)>>2]|0);
-  if(io.cover)io.cover[326316]|=(z<=0?1:2); if(z<=0){pc=0x4f7b7; continue};
-case 0x4fab2:
+  if(io.cover)io.cover[326316]|=(z<=0?1:2); if(z<=0){continue repeat64};
+  break repeat64;
+}
+}
   I[(esp + 0x300)>>2]=0xffffffff|0;
   eax=(esp + 0x300)|0;
   edx=(esp + 0xe4)|0;
@@ -2442,42 +2545,48 @@ case 0x4fab2:
   esp-=4; OED();
   I[(0x7d80c)>>2]=1|0;
   z=I[(0x7af90)>>2]-(0|0);
-  if(io.cover)io.cover[326398]|=(z<=0?1:2); if(z<=0){pc=0x4fb2f; continue};
+exit77: {
+  if(io.cover)io.cover[326398]|=(z<=0?1:2); if(z<=0){break exit77};
   edx=Math.imul(I[(0x7af90)>>2],0x190);
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(edx))|0;
   s[t-1]=F[(eax*4 + 0x6f1e0)>>2]; t--;
   s[t]=Math.abs(s[t]);
   z=s[t]-F[(0x5fa64)>>2]; t++;
-  if(io.cover)io.cover[326435]|=(z<=0?1:2); if(z<=0){pc=0x4fb2f; continue};
+  if(io.cover)io.cover[326435]|=(z<=0?1:2); if(z<=0){break exit77};
   I[(0x7d80c)>>2]=0|0;
-case 0x4fb2f:
+}
   z=I[(0x7d804)>>2]-(0|0);
-  if(io.cover)io.cover[326454]|=(z==0?1:2); if(z==0){pc=0x4fb3f; continue};
+exit78: {
+exit79: {
+  if(io.cover)io.cover[326454]|=(z==0?1:2); if(z==0){break exit79};
   esp-=4; PDCON1();
-  pc=0x4fb4e; continue;
-case 0x4fb3f:
+  break exit78;
+}
   eax=0x81860|0;
   edx=0x82560|0;
   esp-=4; PDCON2();
-case 0x4fb4e:
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[326485]|=(z!=0?1:2); if(z!=0){pc=0x4fb6e; continue};
+exit80: {
+exit81: {
+exit82: {
+  if(io.cover)io.cover[326485]|=(z!=0?1:2); if(z!=0){break exit82};
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d5ac)>>2];
   s[t-1]=0; t--;
   z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[326506]|=(z!=0?1:2); if(z!=0){pc=0x4fb96; continue};
-  pc=0x4fb7a; continue;
-case 0x4fb6e:
+  if(io.cover)io.cover[326506]|=(z!=0?1:2); if(z!=0){break exit80};
+  break exit81;
+}
   z=I[(0x69a78)>>2]&0x7fffffff;
-  if(io.cover)io.cover[326520]|=(z!=0?1:2); if(z!=0){pc=0x4fb96; continue};
-case 0x4fb7a:
+  if(io.cover)io.cover[326520]|=(z!=0?1:2); if(z!=0){break exit80};
+}
   I[(esp + 0x300)>>2]=1|0;
   eax=(esp + 0x300)|0;
   edx=0x69a74|0;
   esp-=4; SETDOC();
-case 0x4fb96:
+}
   s[t-1]=I[(0x7af70)>>2]; t--;
   s[t]=s[t]+F[(0x5fa08)>>2];
   s[t-1]=F[(0x74994)>>2]; t--;
@@ -2490,14 +2599,16 @@ case 0x4fb96:
   I[(esp + 0x170)>>2]=eax|0;
   F[(esp + 0x8c)>>2]=s[t]; t++;
   z=eax-(1|0);
-  if(io.cover)io.cover[326615]|=(z<0?1:2); if(z<0){pc=0x50eeb; continue};
+exit83: {
+  if(io.cover)io.cover[326615]|=(z<0?1:2); if(z<0){break exit83};
   s[t-1]=F[(0x5fa08)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(esp + 0x74)>>2];
-  F[(esp + 0x1c0)>>2]=s[t]; t++;
+  localF[8]=s[t]; t++;
   s[t]=s[t]*F[(esp + 0xb0)>>2];
-  F[(esp + 0x1bc)>>2]=s[t]; t++;
-case 0x4fbfe:
+  localF[7]=s[t]; t++;
+repeat84: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   edx=Math.imul(I[(esp + 0x78)>>2],0x190);
   eax=I[(esp + 0x78)>>2]|0;
   eax=I[(eax*4 + 0x749a8)>>2]|0;
@@ -2533,24 +2644,28 @@ case 0x4fbfe:
   s[t]=s[t]*F[(eax*4 + 0x7d624)>>2];
   F[(esp + 0x15c)>>2]=s[t]; t++;
   z=I[(edx + 0x6d604)>>2]-(1|0);
-  if(io.cover)io.cover[326842]|=(z!=0?1:2); if(z!=0){pc=0x4fd03; continue};
+exit85: {
+exit86: {
+exit87: {
+  if(io.cover)io.cover[326842]|=(z!=0?1:2); if(z!=0){break exit87};
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x7d77c)>>2];
   z=s[t]-F[(edx + 0x74978)>>2]; t++;
-  if(io.cover)io.cover[326865]|=(z<=0?1:2); if(z<=0){pc=0x4fcf4; continue};
+exit88: {
+  if(io.cover)io.cover[326865]|=(z<=0?1:2); if(z<=0){break exit88};
   s[t-1]=F[(edx + 0x74978)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7d77c)>>2];
   s[t]=s[t]/F[(0x7d79c)>>2];
   s[t]=s[t]*F[(edx + 0x7d754)>>2];
   s[t]=s[t]*F[(esp + 0x8c)>>2];
-  pc=0x4fd4c; continue;
-case 0x4fcf4:
+  break exit86;
+}
   s[t-1]=F[(esp + 0x8c)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7d754)>>2];
-  pc=0x4fd4c; continue;
-case 0x4fd03:
+  break exit86;
+}
   z=I[(edx + 0x6d604)>>2]-(2|0);
-  if(io.cover)io.cover[326922]|=(z!=0?1:2); if(z!=0){pc=0x4fd53; continue};
+  if(io.cover)io.cover[326922]|=(z!=0?1:2); if(z!=0){break exit85};
   s[t-1]=F[(esp + 0x8c)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x7d754)>>2];
   s[t]=s[t]*F[(edx + 0x74978)>>2];
@@ -2561,17 +2676,18 @@ case 0x4fd03:
   eax=(esp + 0x300)|0;
   edx=(esp + 0x190)|0;
   esp-=4; ARRHEN();
-case 0x4fd4c:
+}
   F[(esp + 0x108)>>2]=s[t]; t++;
-case 0x4fd53:
+}
   s[t-1]=1; t--;
   edx=I[(esp + 0x60)>>2]|0;
   edx=(edx*4)|0;
   z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[327017]|=(z>=0?1:2); if(z>=0){pc=0x4fdd2; continue};
+exit89: {
+  if(io.cover)io.cover[327017]|=(z>=0?1:2); if(z>=0){break exit89};
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[327030]|=(z==0?1:2); if(z==0){pc=0x4fdd2; continue};
+  if(io.cover)io.cover[327030]|=(z==0?1:2); if(z==0){break exit89};
   s[t-1]=1; t--;
   s[t]=s[t]/F[(edx + 0x7d570)>>2];
   F[(esp + 0x304)>>2]=s[t]; t++;
@@ -2589,7 +2705,7 @@ case 0x4fd53:
   eax=I[(esp + 0x304)>>2]|0;
   I[(esp + 0xb8)>>2]=eax|0;
   F[(esp + 0x138)>>2]=s[t]; t++;
-case 0x4fdd2:
+}
   ebx=Math.imul(I[(esp + 0x78)>>2],0x190);
   ecx=I[(esp + 0x60)>>2]|0;
   edx=I[(esp + 0x78)>>2]|0;
@@ -2597,185 +2713,200 @@ case 0x4fdd2:
   esi=I[(0x749a4)>>2]|0;
   z=eax=(eax+(1))|0;
   z=esi=(esi-(1))|0;
-  I[(esp + 0x244)>>2]=eax|0;
+  localI[41]=eax|0;
   eax=(esi*4)|0;
   ecx=(ecx*4)|0;
-  I[(esp + 0x294)>>2]=eax|0;
-  eax=I[(esp + 0x244)>>2]|0;
+  localI[61]=eax|0;
+  eax=localI[41]|0;
   edx=(edx*4)|0;
   eax=(eax*4)|0;
   ebx=(ebx*4)|0;
-  I[(esp + 0x298)>>2]=eax|0;
+  localI[62]=eax|0;
   z=ebx=(ebx+(eax))|0;
   z=I[(0x7d804)>>2]-(0|0);
-  if(io.cover)io.cover[327223]|=(z==0?1:2); if(z==0){pc=0x50286; continue};
+exit90: {
+exit91: {
+  if(io.cover)io.cover[327223]|=(z==0?1:2); if(z==0){break exit91};
   s[t-1]=1; t--;
   z=s[t]-F[(ecx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[327240]|=(z>=0?1:2); if(z>=0){pc=0x500db; continue};
+exit92: {
+  if(io.cover)io.cover[327240]|=(z>=0?1:2); if(z>=0){break exit92};
   s[t-1]=0; t--;
   z=s[t]-F[(ecx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[327257]|=(z==0?1:2); if(z==0){pc=0x500db; continue};
-  z=esi-(I[(esp + 0x244)>>2]|0);
-  if(io.cover)io.cover[327270]|=(z<0?1:2); if(z<0){pc=0x5078f; continue};
-  edi=I[(esp + 0x294)>>2]|0;
+  if(io.cover)io.cover[327257]|=(z==0?1:2); if(z==0){break exit92};
+  z=esi-(localI[41]|0);
+  if(io.cover)io.cover[327270]|=(z<0?1:2); if(z<0){break exit90};
+  edi=localI[61]|0;
   esi=edx|0;
   ecx=ebx|0;
-  edx=I[(esp + 0x298)>>2]|0;
-case 0x4fe7e:
+  edx=localI[62]|0;
+repeat93: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edx + 0x81e9c)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x81ea0)>>2];
   s[t]=s[t]*F[(esp + 0xc8)>>2];
-  F[(esp + 0x29c)>>2]=s[t];
+  localF[63]=s[t];
   s[t]=Math.abs(s[t]);
   z=s[t]-F[(0x5fa44)>>2]; t++;
-  if(io.cover)io.cover[327331]|=(z>=0?1:2); if(z>=0){pc=0x4feb2; continue};
-  I[(esp + 0x2d4)>>2]=0x3f800000|0;
-  pc=0x4fec8; continue;
-case 0x4feb2:
-  s[t-1]=F[(esp + 0x29c)>>2]; t--;
+exit94: {
+exit95: {
+  if(io.cover)io.cover[327331]|=(z>=0?1:2); if(z>=0){break exit95};
+  localI[77]=0x3f800000|0;
+  break exit94;
+}
+  s[t-1]=localF[63]; t--;
   s[t+0]=s[t+0]*s[t+0];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=Math.sqrt(s[t]);
-  F[(esp + 0x2d4)>>2]=s[t]; t++;
-case 0x4fec8:
+  localF[77]=s[t]; t++;
+}
   s[t-1]=F[(ecx + 0x7175c)>>2]; t--;
   s[t]=s[t]+F[(ecx + 0x71760)>>2];
-  F[(esp + 0x2dc)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x29c)>>2]; t--;
-  s[t]=s[t]+F[(esp + 0x2d4)>>2];
+  localF[79]=s[t]; t++;
+  s[t-1]=localF[63]; t--;
+  s[t]=s[t]+localF[77];
   s[t-1]=F[(esp + 0xe0)>>2]; t--;
   s[t]=s[t]*s[t+1];
   s[t]=s[t]+F[(esp + 0x12c)>>2];
   s[t]=s[t]*s[t+1];
   s[t]=s[t]+F[(esp + 0x5c)>>2];
-  F[(esp + 0x2c0)>>2]=s[t]; t++;
+  localF[72]=s[t]; t++;
   s[t-1]=F[(esp + 0x15c)>>2]; t--;
   s[t]=s[t]*s[t+1];
   s[t]=s[t]+F[(esp + 0x58)>>2];
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(esp + 0x144)>>2];
-  F[(esp + 0x2b8)>>2]=s[t]; t++;
+  localF[70]=s[t]; t++;
   s[t-1]=F[(edx + 0x6f1dc)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x6f1e0)>>2];
-  s[t]=s[t]*F[(esp + 0x2c0)>>2];
+  s[t]=s[t]*localF[72];
   s[t-1]=F[(0x5fa08)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
   s[t-1]=F[(edx + 0x74334)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x74338)>>2];
-  s[t]=s[t]*F[(esp + 0x2b8)>>2];
+  s[t]=s[t]*localF[70];
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(esp + 0x108)>>2];
-  F[(esp + 0x2c8)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x2dc)>>2]; t--;
+  localF[74]=s[t]; t++;
+  s[t-1]=localF[79]; t--;
   s[t]=s[t]*F[(esp + 0x7c)>>2];
-  F[(esp + 0x2ac)>>2]=s[t];
+  localF[67]=s[t];
   z=s[t]-F[(esi + 0x7e4c0)>>2]; t++;
-  if(io.cover)io.cover[327552]|=(z<=0?1:2); if(z<=0){pc=0x4ffc5; continue};
-  s[t-1]=F[(esp + 0x2dc)>>2]; t--;
+exit96: {
+exit97: {
+  if(io.cover)io.cover[327552]|=(z<=0?1:2); if(z<=0){break exit97};
+  s[t-1]=localF[79]; t--;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x7afc8)>>2];
-  s[t]=s[t]/F[(esp + 0x2d4)>>2];
+  s[t]=s[t]/localF[77];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x2c8)>>2];
+  s[t]=s[t]*localF[74];
   s[t-1]=F[(esp + 0xec)>>2]; t--;
-  s[t-1]=F[(esp + 0x2ac)>>2]; t--;
+  s[t-1]=localF[67]; t--;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x138)>>2];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t+1]=s[t+1]/s[t]; t++;
-  pc=0x4ffe6; continue;
-case 0x4ffc5:
-  s[t-1]=F[(esp + 0x2dc)>>2]; t--;
+  break exit96;
+}
+  s[t-1]=localF[79]; t--;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x7afc8)>>2];
-  s[t]=s[t]/F[(esp + 0x2d4)>>2];
+  s[t]=s[t]/localF[77];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x2c8)>>2];
-case 0x4ffe6:
+  s[t]=s[t]*localF[74];
+}
   F[(edx + 0x7a920)>>2]=s[t]; t++;
   s[t-1]=F[(ebx + 0x6f1e0)>>2]; t--;
   s[t]=s[t]+F[(ebx + 0x6f1dc)>>2];
-  F[(esp + 0x2d8)>>2]=s[t]; t++;
+  localF[78]=s[t]; t++;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x2d8)>>2]; t++;
-  if(io.cover)io.cover[327691]|=(z>=0?1:2); if(z>=0){pc=0x500bb; continue};
+  z=s[t]-localF[78]; t++;
+exit98: {
+exit99: {
+  if(io.cover)io.cover[327691]|=(z>=0?1:2); if(z>=0){break exit99};
   s[t-1]=F[(edx + 0x6f1e0)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x6f1dc)>>2];
-  s[t]=s[t]*F[(esp + 0x2c0)>>2];
+  s[t]=s[t]*localF[72];
   s[t-1]=F[(0x5fa08)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
   s[t-1]=F[(edx + 0x74338)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x74334)>>2];
-  s[t]=s[t]*F[(esp + 0x2b8)>>2];
+  s[t]=s[t]*localF[70];
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x2dc)>>2];
+  s[t]=s[t]*localF[79];
   s[t-1]=1; t--;
-  s[t]=s[t]/F[(esp + 0x2d8)>>2];
-  F[(esp + 0x254)>>2]=s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x254)>>2];
+  s[t]=s[t]/localF[78];
+  localF[45]=s[t]; t++;
+  s[t]=s[t]*localF[45];
   F[(edx + 0x770dc)>>2]=s[t]; t++;
   z=I[(0x749a8)>>2]-(1|0);
-  if(io.cover)io.cover[327792]|=(z<=0?1:2); if(z<=0){pc=0x500c5; continue};
+  if(io.cover)io.cover[327792]|=(z<=0?1:2); if(z<=0){break exit98};
   s[t-1]=F[(edx + 0x81ea0)>>2]; t--;
   s[t]=s[t]-F[(ebx + 0x71760)>>2];
   s[t]=s[t]-F[(edx + 0x81e9c)>>2];
   s[t]=s[t]+F[(ebx + 0x7175c)>>2];
   s[t]=s[t]*F[(esp + 0xc8)>>2];
-  s[t]=s[t]/F[(esp + 0x2d4)>>2];
-  s[t]=s[t]*F[(esp + 0x2c8)>>2];
-  s[t]=s[t]*F[(esp + 0x2dc)>>2];
-  s[t]=s[t]*F[(esp + 0x254)>>2];
+  s[t]=s[t]/localF[77];
+  s[t]=s[t]*localF[74];
+  s[t]=s[t]*localF[79];
+  s[t]=s[t]*localF[45];
   s[t]=s[t]+F[(edx + 0x770dc)>>2];
   F[(edx + 0x770dc)>>2]=s[t]; t++;
-  pc=0x500c5; continue;
-case 0x500bb:
+  break exit98;
+}
   I[(edx + 0x770dc)>>2]=0|0;
-case 0x500c5:
+}
   z=ecx=(ecx+(4))|0;
   z=edx=(edx+(4))|0;
   z=ebx=(ebx+(4))|0;
   z=edx-(edi|0);
-  if(io.cover)io.cover[327888]|=(z>0?1:2); if(z>0){pc=0x5078f; continue};
-  pc=0x4fe7e; continue;
-case 0x500db:
+  if(io.cover)io.cover[327888]|=(z>0?1:2); if(z>0){break exit90};
+  continue repeat93;
+  break repeat93;
+}
+}
   esi=I[(0x749a4)>>2]|0;
   ecx=I[(0x749a0)>>2]|0;
   z=esi=(esi-(1))|0;
   z=ecx=(ecx+(1))|0;
   z=ecx-(esi|0);
-  if(io.cover)io.cover[327915]|=(z>0?1:2); if(z>0){pc=0x5078f; continue};
+  if(io.cover)io.cover[327915]|=(z>0?1:2); if(z>0){break exit90};
   ebx=Math.imul(I[(esp + 0x78)>>2],0x190);
   eax=(ecx*4)|0;
   esi=(esi*4)|0;
   ebx=(ebx*4)|0;
   edx=eax|0;
   z=ebx=(ebx+(eax))|0;
-case 0x50112:
+repeat100: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edx + 0x81e9c)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x81ea0)>>2];
   s[t]=s[t]*F[(esp + 0xc8)>>2];
   F[(esp + 0x54)>>2]=s[t];
   s[t]=Math.abs(s[t]);
   z=s[t]-F[(0x5fa44)>>2]; t++;
-  if(io.cover)io.cover[327988]|=(z>=0?1:2); if(z>=0){pc=0x50143; continue};
+exit101: {
+exit102: {
+  if(io.cover)io.cover[327988]|=(z>=0?1:2); if(z>=0){break exit102};
   I[(esp + 0x118)>>2]=0x3f800000|0;
-  pc=0x50156; continue;
-case 0x50143:
+  break exit101;
+}
   s[t-1]=F[(esp + 0x54)>>2]; t--;
   s[t+0]=s[t+0]*s[t+0];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x118)>>2]=s[t]; t++;
-case 0x50156:
+}
   s[t-1]=F[(ebx + 0x7175c)>>2]; t--;
   s[t]=s[t]+F[(ebx + 0x71760)>>2];
   s[t-1]=F[(esp + 0x118)>>2]; t--;
@@ -2804,19 +2935,19 @@ case 0x50156:
   s[t]=s[t]*s[t+2];
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(esp + 0x108)>>2];
-  F[(esp + 0x2cc)>>2]=s[t]; t++;
+  localF[75]=s[t]; t++;
   v=s[t]; s[t]=s[t+4]; s[t+4]=v;
   s[t]=Math.abs(s[t]);
   s[t]=s[t]*F[(0x7afc8)>>2];
   s[t-1]=1; t--;
   s[t+4]=s[t]/s[t+4]; t++;
   v=s[t]; s[t]=s[t+3]; s[t+3]=v;
-  F[(esp + 0x250)>>2]=s[t]; t++;
+  localF[44]=s[t]; t++;
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
-  s[t]=s[t]*F[(esp + 0x250)>>2];
+  s[t]=s[t]*localF[44];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x2cc)>>2];
+  s[t]=s[t]*localF[75];
   F[(edx + 0x7a920)>>2]=s[t]; t++;
   s[t-1]=F[(edx + 0x6f1e0)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x6f1dc)>>2];
@@ -2830,148 +2961,159 @@ case 0x50156:
   s[t+1]=s[t+1]+s[t]; t++;
   F[(edx + 0x770dc)>>2]=s[t]; t++;
   z=I[(0x749a8)>>2]-(1|0);
-  if(io.cover)io.cover[328247]|=(z<=0?1:2); if(z<=0){pc=0x50272; continue};
+exit103: {
+  if(io.cover)io.cover[328247]|=(z<=0?1:2); if(z<=0){break exit103};
   s[t-1]=F[(edx + 0x81ea0)>>2]; t--;
   s[t]=s[t]-F[(ebx + 0x71760)>>2];
   s[t]=s[t]-F[(edx + 0x81e9c)>>2];
   s[t]=extendedDifference(I[(edx+0x81ea0)>>2],I[(ebx+0x71760)>>2],I[(edx+0x81e9c)>>2],I[(ebx+0x7175c)>>2])??(s[t]+F[(ebx + 0x7175c)>>2]);
   s[t]=s[t]*F[(esp + 0xc8)>>2];
-  s[t]=s[t]*F[(esp + 0x250)>>2];
-  s[t]=s[t]*F[(esp + 0x2cc)>>2];
+  s[t]=s[t]*localF[44];
+  s[t]=s[t]*localF[75];
   s[t]=s[t]+F[(edx + 0x770dc)>>2];
   F[(edx + 0x770dc)>>2]=s[t]; t++;
-case 0x50272:
+}
   z=edx=(edx+(4))|0;
   z=ebx=(ebx+(4))|0;
   z=ecx=(ecx+(1))|0;
   z=edx-(esi|0);
-  if(io.cover)io.cover[328315]|=(z>0?1:2); if(z>0){pc=0x5078f; continue};
-  pc=0x50112; continue;
-case 0x50286:
+  if(io.cover)io.cover[328315]|=(z>0?1:2); if(z>0){break exit90};
+  continue repeat100;
+  break repeat100;
+}
+}
   s[t-1]=1; t--;
   z=s[t]-F[(ecx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[328337]|=(z>=0?1:2); if(z>=0){pc=0x50591; continue};
+exit104: {
+  if(io.cover)io.cover[328337]|=(z>=0?1:2); if(z>=0){break exit104};
   s[t-1]=0; t--;
   z=s[t]-F[(ecx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[328354]|=(z==0?1:2); if(z==0){pc=0x50591; continue};
-  z=esi-(I[(esp + 0x244)>>2]|0);
-  if(io.cover)io.cover[328367]|=(z<0?1:2); if(z<0){pc=0x5078f; continue};
-  ecx=Math.imul(I[(esp + 0x244)>>2],0x18);
+  if(io.cover)io.cover[328354]|=(z==0?1:2); if(z==0){break exit104};
+  z=esi-(localI[41]|0);
+  if(io.cover)io.cover[328367]|=(z<0?1:2); if(z<0){break exit90};
+  ecx=Math.imul(localI[41],0x18);
   s[t-1]=F[(0x5fa34)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x138)>>2];
-  eax=I[(esp + 0x294)>>2]|0;
+  eax=localI[61]|0;
   ebp=edx|0;
   edi=ebx|0;
   esi=ebx|0;
   z=ecx=(ecx+(0x18))|0;
-  I[(esp + 0x280)>>2]=eax|0;
+  localI[56]=eax|0;
   z=ecx=(ecx+(edx))|0;
-  edx=I[(esp + 0x298)>>2]|0;
-  F[(esp + 0x1b0)>>2]=s[t]; t++;
-case 0x502f1:
+  edx=localI[62]|0;
+  localF[4]=s[t]; t++;
+repeat105: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edi + 0x7175c)>>2]; t--;
   s[t]=s[t]+F[(edi + 0x71760)>>2];
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(esp + 0x148)>>2]=s[t]; t++;
   z=I[(esp + 0x158)>>2]-(0|0);
-  if(io.cover)io.cover[328466]|=(z>=0?1:2); if(z>=0){pc=0x50328; continue};
+exit106: {
+exit107: {
+  if(io.cover)io.cover[328466]|=(z>=0?1:2); if(z>=0){break exit107};
   s[t-1]=F[(edx + 0x8185c)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x81860)>>2];
   s[t]=s[t]*F[(0x5fa08)>>2];
-  pc=0x5033a; continue;
-case 0x50328:
+  break exit106;
+}
   s[t-1]=F[(edx + 0x8185c)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x81860)>>2];
   s[t]=F[(0x5fa34)>>2]/s[t];
-case 0x5033a:
-  F[(esp + 0x2e0)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x2e0)>>2]; t--;
+}
+  localF[80]=s[t]; t++;
+  s[t-1]=localF[80]; t--;
   s[t-1]=F[(esp + 0xe0)>>2]; t--;
   s[t]=s[t]*s[t+1];
   s[t]=s[t]+F[(esp + 0x12c)>>2];
   s[t]=s[t]*s[t+1];
   s[t]=s[t]+F[(esp + 0x5c)>>2];
-  F[(esp + 0x2c4)>>2]=s[t]; t++;
+  localF[73]=s[t]; t++;
   s[t-1]=F[(esp + 0x15c)>>2]; t--;
   s[t]=s[t]*s[t+1];
   s[t]=s[t]+F[(esp + 0x58)>>2];
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(esp + 0x144)>>2];
-  F[(esp + 0x2bc)>>2]=s[t]; t++;
+  localF[71]=s[t]; t++;
   s[t-1]=F[(edx + 0x6f1dc)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x6f1e0)>>2];
-  s[t]=s[t]*F[(esp + 0x2c4)>>2];
+  s[t]=s[t]*localF[73];
   s[t-1]=F[(0x5fa08)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
   s[t-1]=F[(edx + 0x74334)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x74338)>>2];
-  s[t]=s[t]*F[(esp + 0x2bc)>>2];
+  s[t]=s[t]*localF[71];
   s[t]=s[t]*s[t+2];
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]+F[(esp + 0x108)>>2];
-  F[(esp + 0x2d0)>>2]=s[t]; t++;
+  localF[76]=s[t]; t++;
   s[t-1]=F[(ecx + 0x8252c)>>2]; t--;
   s[t]=s[t]+F[(ecx + 0x82544)>>2];
   s[t]=s[t]*s[t+1];
-  F[(esp + 0x2a8)>>2]=s[t]; t++;
+  localF[66]=s[t]; t++;
   s[t-1]=F[(esi + 0x7175c)>>2]; t--;
   s[t]=s[t]+F[(esi + 0x71760)>>2];
   s[t-1]=I[(esp + 0x158)>>2]; t--;
   s[t+1]=s[t+1]*s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x2a8)>>2];
+  s[t]=s[t]*localF[66];
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=-s[t];
   s[t-1]=F[(esp + 0x148)>>2]; t--;
   s[t]=s[t]*F[(esp + 0xb8)>>2];
-  F[(esp + 0x2b0)>>2]=s[t]; t++;
+  localF[68]=s[t]; t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
-  F[(esp + 0x248)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x2d0)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x248)>>2];
-  F[(esp + 0x268)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x2b0)>>2]; t--;
+  localF[42]=s[t]; t++;
+  s[t-1]=localF[76]; t--;
+  s[t]=s[t]*localF[42];
+  localF[50]=s[t]; t++;
+  s[t-1]=localF[68]; t--;
   z=s[t]-F[(ebp + 0x7e4c0)>>2]; t++;
-  if(io.cover)io.cover[328766]|=(z<=0?1:2); if(z<=0){pc=0x5046d; continue};
+exit108: {
+exit109: {
+  if(io.cover)io.cover[328766]|=(z<=0?1:2); if(z<=0){break exit109};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
-  s[t-1]=F[(esp + 0x2b0)>>2]; t--;
+  s[t-1]=localF[68]; t--;
   s[t+1]=Math.pow(s[t],s[t+1]); t++;
-  s[t]=s[t]*F[(esp + 0x1b0)>>2];
+  s[t]=s[t]*localF[4];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]=F[(esp + 0x268)>>2]/s[t];
+  s[t]=localF[50]/s[t];
   F[(edx + 0x7a920)>>2]=s[t]; t++;
-  pc=0x5047a; continue;
-case 0x5046d:
-  eax=I[(esp + 0x268)>>2]|0;
+  break exit108;
+}
+  eax=localI[50]|0;
   I[(edx + 0x7a920)>>2]=eax|0;
-case 0x5047a:
+}
   s[t-1]=F[(ebx + 0x6f1e0)>>2]; t--;
   s[t]=s[t]+F[(ebx + 0x6f1dc)>>2];
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(esp + 0x130)>>2]=s[t]; t++;
   z=I[(esp + 0x130)>>2]&0x7fffffff;
-  if(io.cover)io.cover[328862]|=(z==0?1:2); if(z==0){pc=0x50566; continue};
+exit110: {
+exit111: {
+  if(io.cover)io.cover[328862]|=(z==0?1:2); if(z==0){break exit111};
   s[t-1]=F[(edx + 0x6f1e0)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x6f1dc)>>2];
-  s[t]=s[t]*F[(esp + 0x2c4)>>2];
+  s[t]=s[t]*localF[73];
   s[t-1]=F[(0x5fa08)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
   s[t-1]=F[(edx + 0x74338)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x74334)>>2];
-  s[t]=s[t]*F[(esp + 0x2bc)>>2];
+  s[t]=s[t]*localF[71];
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=s[t]*F[(esp + 0x148)>>2];
   s[t-1]=1; t--;
   s[t]=s[t]/F[(esp + 0x130)>>2];
-  F[(esp + 0x24c)>>2]=s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x24c)>>2];
+  localF[43]=s[t]; t++;
+  s[t]=s[t]*localF[43];
   F[(edx + 0x770dc)>>2]=s[t]; t++;
   z=I[(0x749a8)>>2]-(1|0);
-  if(io.cover)io.cover[328963]|=(z<=0?1:2); if(z<=0){pc=0x50570; continue};
+  if(io.cover)io.cover[328963]|=(z<=0?1:2); if(z<=0){break exit110};
   s[t-1]=F[(edx + 0x81860)>>2]; t--;
   s[t]=s[t]-F[(edx + 0x8185c)>>2];
   s[t-1]=F[(edx + 0x81860)>>2]; t--;
@@ -2979,35 +3121,37 @@ case 0x5047a:
   s[t+1]=s[t+1]/s[t]; t++;
   s[t-1]=F[(ebx + 0x71760)>>2]; t--;
   s[t]=s[t]-F[(ebx + 0x7175c)>>2];
-  s[t]=s[t]*F[(esp + 0x2a8)>>2];
+  s[t]=s[t]*localF[66];
   s[t]=s[t]*F[(0x5fa08)>>2];
   s[t+1]=s[t+1]-s[t]; t++;
   s[t-1]=I[(esp + 0x158)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x2d0)>>2];
+  s[t]=s[t]*localF[76];
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]*F[(esp + 0x148)>>2];
-  s[t]=s[t]*F[(esp + 0x24c)>>2];
+  s[t]=s[t]*localF[43];
   s[t]=F[(edx + 0x770dc)>>2]-s[t];
   F[(edx + 0x770dc)>>2]=s[t]; t++;
-  pc=0x50570; continue;
-case 0x50566:
+  break exit110;
+}
   I[(edx + 0x770dc)>>2]=0|0;
-case 0x50570:
+}
   z=edi=(edi+(4))|0;
   z=esi=(esi+(4))|0;
   z=ecx=(ecx+(0x18))|0;
   z=edx=(edx+(4))|0;
   z=ebx=(ebx+(4))|0;
-  z=edx-(I[(esp + 0x280)>>2]|0);
-  if(io.cover)io.cover[329094]|=(z>0?1:2); if(z>0){pc=0x5078f; continue};
-  pc=0x502f1; continue;
-case 0x50591:
+  z=edx-(localI[56]|0);
+  if(io.cover)io.cover[329094]|=(z>0?1:2); if(z>0){break exit90};
+  continue repeat105;
+  break repeat105;
+}
+}
   edi=I[(0x749a4)>>2]|0;
   ecx=I[(0x749a0)>>2]|0;
   z=edi=(edi-(1))|0;
   z=ecx=(ecx+(1))|0;
   z=ecx-(edi|0);
-  if(io.cover)io.cover[329121]|=(z>0?1:2); if(z>0){pc=0x5078f; continue};
+  if(io.cover)io.cover[329121]|=(z>0?1:2); if(z>0){break exit90};
   edx=Math.imul(I[(esp + 0x78)>>2],0x190);
   ebx=Math.imul(ecx,0x18);
   esi=I[(esp + 0x78)>>2]|0;
@@ -3018,18 +3162,21 @@ case 0x50591:
   z=edx=(edx+(eax))|0;
   z=ebx=(ebx+(esi))|0;
   esi=(edi*4)|0;
-case 0x505d9:
+repeat112: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   z=I[(esp + 0x158)>>2]-(0|0);
-  if(io.cover)io.cover[329185]|=(z>=0?1:2); if(z>=0){pc=0x505f7; continue};
+exit113: {
+exit114: {
+  if(io.cover)io.cover[329185]|=(z>=0?1:2); if(z>=0){break exit114};
   s[t-1]=F[(eax + 0x8185c)>>2]; t--;
   s[t]=s[t]+F[(eax + 0x81860)>>2];
   s[t]=s[t]*F[(0x5fa08)>>2];
-  pc=0x50609; continue;
-case 0x505f7:
+  break exit113;
+}
   s[t-1]=F[(eax + 0x8185c)>>2]; t--;
   s[t]=s[t]+F[(eax + 0x81860)>>2];
   s[t]=F[(0x5fa34)>>2]/s[t];
-case 0x50609:
+}
   F[(esp + 0x154)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x154)>>2]; t--;
   s[t-1]=F[(esp + 0xe0)>>2]; t--;
@@ -3064,8 +3211,8 @@ case 0x50609:
   s[t-1]=F[(edx + 0x7175c)>>2]; t--;
   s[t]=s[t]+F[(edx + 0x71760)>>2];
   s[t-1]=I[(esp + 0x158)>>2]; t--;
-  F[(esp + 0x1b4)>>2]=s[t]; t++;
-  s[t]=s[t]*F[(esp + 0x1b4)>>2];
+  localF[5]=s[t]; t++;
+  s[t]=s[t]*localF[5];
   s[t]=s[t]*F[(esp + 0x94)>>2];
   s[t]=s[t]*s[t+1];
   s[t]=-s[t];
@@ -3085,7 +3232,8 @@ case 0x50609:
   s[t+1]=s[t+1]+s[t]; t++;
   F[(eax + 0x770dc)>>2]=s[t]; t++;
   z=I[(0x749a8)>>2]-(1|0);
-  if(io.cover)io.cover[329514]|=(z<=0?1:2); if(z<=0){pc=0x5077d; continue};
+exit115: {
+  if(io.cover)io.cover[329514]|=(z<=0?1:2); if(z<=0){break exit115};
   s[t-1]=F[(eax + 0x81860)>>2]; t--;
   s[t]=s[t]-F[(eax + 0x8185c)>>2];
   s[t-1]=F[(eax + 0x81860)>>2]; t--;
@@ -3097,18 +3245,20 @@ case 0x50609:
   s[t]=s[t]*F[(0x5fa08)>>2];
   s[t+1]=s[t+1]-s[t]; t++;
   s[t-1]=F[(esp + 0xdc)>>2]; t--;
-  s[t]=s[t]*F[(esp + 0x1b4)>>2];
+  s[t]=s[t]*localF[5];
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=F[(eax + 0x770dc)>>2]-s[t];
   F[(eax + 0x770dc)>>2]=s[t]; t++;
-case 0x5077d:
+}
   z=edx=(edx+(4))|0;
   z=ebx=(ebx+(0x18))|0;
   z=eax=(eax+(4))|0;
   z=ecx=(ecx+(1))|0;
   z=eax-(esi|0);
-  if(io.cover)io.cover[329609]|=(z<=0?1:2); if(z<=0){pc=0x505d9; continue};
-case 0x5078f:
+  if(io.cover)io.cover[329609]|=(z<=0?1:2); if(z<=0){continue repeat112};
+  break repeat112;
+}
+}
   edx=I[(0x749a0)>>2]|0;
   ebx=I[(edx*4 + 0x770e0)>>2]|0;
   eax=I[(edx*4 + 0x7a924)>>2]|0;
@@ -3118,10 +3268,12 @@ case 0x5078f:
   z=ebx=(ebx-(1))|0;
   I[(esp + 0x114)>>2]=eax|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[329659]|=(z>0?1:2); if(z>0){pc=0x50806; continue};
+exit116: {
+  if(io.cover)io.cover[329659]|=(z>0?1:2); if(z>0){break exit116};
   eax=(edx*4)|0;
   ebx=(ebx*4)|0;
-case 0x507cb:
+repeat117: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   ecx=I[(eax + 0x770dc)>>2]|0;
   I[(esp + 0x304)>>2]=ecx|0;
   s[t-1]=F[(esp + 0x304)>>2]; t--;
@@ -3133,8 +3285,10 @@ case 0x507cb:
   z=eax=(eax+(4))|0;
   z=edx=(edx+(1))|0;
   z=eax-(ebx|0);
-  if(io.cover)io.cover[329732]|=(z<=0?1:2); if(z<=0){pc=0x507cb; continue};
-case 0x50806:
+  if(io.cover)io.cover[329732]|=(z<=0?1:2); if(z<=0){continue repeat117};
+  break repeat117;
+}
+}
   edx=I[(0x749a4)>>2]|0;
   s[t-1]=F[(edx*4 + 0x770d8)>>2]; t--;
   I[(edx*4 + 0x770dc)>>2]=0|0;
@@ -3143,25 +3297,31 @@ case 0x50806:
   edx=I[(0x749a0)>>2]|0;
   z=edx=(edx+(1))|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[329777]|=(z>0?1:2); if(z>0){pc=0x5085b; continue};
+exit118: {
+  if(io.cover)io.cover[329777]|=(z>0?1:2); if(z>0){break exit118};
   eax=(edx*4)|0;
   ebx=(ebx*4)|0;
-case 0x50841:
+repeat119: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(eax + 0x7a924)>>2]; t--;
   s[t]=s[t]+F[(eax + 0x770dc)>>2];
   F[(eax + 0x77720)>>2]=s[t]; t++;
   z=eax=(eax+(4))|0;
   z=edx=(edx+(1))|0;
   z=eax-(ebx|0);
-  if(io.cover)io.cover[329817]|=(z<=0?1:2); if(z<=0){pc=0x50841; continue};
-case 0x5085b:
+  if(io.cover)io.cover[329817]|=(z<=0?1:2); if(z<=0){continue repeat119};
+  break repeat119;
+}
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[329826]|=(z!=0?1:2); if(z!=0){pc=0x5087f; continue};
+exit120: {
+exit121: {
+  if(io.cover)io.cover[329826]|=(z!=0?1:2); if(z!=0){break exit121};
   s[t-1]=F[(0x7a924)>>2]; t--;
   I[(0x7a920)>>2]=0|0;
   F[(0x77720)>>2]=s[t]; t++;
-  pc=0x50e61; continue;
-case 0x5087f:
+  break exit120;
+}
   s[t-1]=I[(0x749a0)>>2]; t--;
   s[t]=s[t]+F[(0x5fa08)>>2];
   s[t]=s[t]/F[(0x7afd4)>>2];
@@ -3172,41 +3332,48 @@ case 0x5087f:
   ebx=I[(0x749a0)>>2]|0;
   F[(esp + 0xc0)>>2]=s[t]; t++;
   z=ebx-(1|0);
-  if(io.cover)io.cover[329909]|=(z<0?1:2); if(z<0){pc=0x508fe; continue};
+exit122: {
+  if(io.cover)io.cover[329909]|=(z<0?1:2); if(z<0){break exit122};
   s[t-1]=F[(0x5fa34)>>2]; t--;
   s[t]=s[t]*F[(esp + 0xc0)>>2];
   eax=4|0;
   edx=(ebx*4)|0;
-  F[(esp + 0x1b8)>>2]=s[t]; t++;
-case 0x508d7:
+  localF[6]=s[t]; t++;
+repeat123: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   ebx=I[(esp + 0xc0)>>2]|0;
   I[(eax + 0x7a91c)>>2]=ebx|0;
   I[(eax + 0x770dc)>>2]=ebx|0;
-  ebx=I[(esp + 0x1b8)>>2]|0;
+  ebx=localI[6]|0;
   I[(eax + 0x7771c)>>2]=ebx|0;
   z=eax=(eax+(4))|0;
   z=eax-(edx|0);
-  if(io.cover)io.cover[329980]|=(z<=0?1:2); if(z<=0){pc=0x508d7; continue};
-case 0x508fe:
+  if(io.cover)io.cover[329980]|=(z<=0?1:2); if(z<=0){continue repeat123};
+  break repeat123;
+}
+}
   eax=I[(esp + 0xc0)>>2]|0;
   I[(0x7a920)>>2]=0|0;
   I[(0x77720)>>2]=eax|0;
   z=I[(0x7d7e8)>>2]-(0|0);
-  if(io.cover)io.cover[330011]|=(z==0?1:2); if(z==0){pc=0x50a37; continue};
+exit124: {
+  if(io.cover)io.cover[330011]|=(z==0?1:2); if(z==0){break exit124};
   s[t-1]=F[(0x770e0)>>2]; t--;
-  s[t]=s[t]+F[(esp + 0x1bc)>>2];
+  s[t]=s[t]+localF[7];
   F[(0x770e0)>>2]=s[t];
   eax=I[(0x749a0)>>2]|0;
-  I[(esp + 0x2a4)>>2]=2|0;
+  localI[65]=2|0;
   edx=eax|0;
   F[(0x77720)>>2]=s[t]; t++;
   z=eax-(2|0);
-  if(io.cover)io.cover[330063]|=(z<0?1:2); if(z<0){pc=0x5099f; continue};
+exit125: {
+  if(io.cover)io.cover[330063]|=(z<0?1:2); if(z<0){break exit125};
   s[t-1]=F[(esp + 0xb0)>>2]; t--;
   eax=8|0;
   s[t-1]=F[(0x5fa48)>>2]; t--;
-case 0x50963:
-  s[t-1]=I[(esp + 0x2a4)>>2]; t--;
+repeat126: for(;;){
+  if(--budget<0)throw Error("LIMIT");
+  s[t-1]=localI[65]; t--;
   s[t]=s[t]+s[t+1];
   s[t]=s[t]*s[t+2];
   s[t-1]=F[(eax + 0x7a91c)>>2]; t--;
@@ -3214,15 +3381,17 @@ case 0x50963:
   F[(eax + 0x7a91c)>>2]=s[t]; t++;
   s[t]=s[t]+F[(eax + 0x770dc)>>2];
   F[(eax + 0x770dc)>>2]=s[t]; t++;
-  z=I[(esp + 0x2a4)>>2]=(I[(esp + 0x2a4)>>2]+(1))|0;
+  z=localI[65]=(localI[65]+(1))|0;
   z=eax=(eax+(4))|0;
-  z=edx-(I[(esp + 0x2a4)>>2]|0);
-  if(io.cover)io.cover[330137]|=(z>=0?1:2); if(z>=0){pc=0x50963; continue};
+  z=edx-(localI[65]|0);
+  if(io.cover)io.cover[330137]|=(z>=0?1:2); if(z>=0){continue repeat126};
+  break repeat126;
+}
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
-case 0x5099f:
+}
   ecx=I[(0x749a4)>>2]|0;
-  s[t-1]=F[(esp + 0x1c0)>>2]; t--;
+  s[t-1]=localF[8]; t--;
   s[t-1]=F[(ecx*4 + 0x7a91c)>>2]; t--;
   s[t]=s[t]-s[t+1];
   F[(ecx*4 + 0x7a91c)>>2]=s[t]; t++;
@@ -3232,17 +3401,18 @@ case 0x5099f:
   edx=(ecx - 1)|0;
   F[(ecx*4 + 0x7771c)>>2]=s[t]; t++;
   z=edx-(esi|0);
-  if(io.cover)io.cover[330200]|=(z<0?1:2); if(z<0){pc=0x50a37; continue};
+  if(io.cover)io.cover[330200]|=(z<0?1:2); if(z<0){break exit124};
   s[t-1]=F[(esp + 0x74)>>2]; t--;
   ebx=edx|0;
   ebx=-ebx;
   z=ebx=(ebx+(ecx))|0;
   eax=(edx*4)|0;
-  I[(esp + 0x284)>>2]=ebx|0;
+  localI[57]=ebx|0;
   ebx=(esi*4)|0;
   s[t-1]=F[(0x5fa08)>>2]; t--;
-case 0x509ff:
-  s[t-1]=I[(esp + 0x284)>>2]; t--;
+repeat127: for(;;){
+  if(--budget<0)throw Error("LIMIT");
+  s[t-1]=localI[57]; t--;
   s[t]=s[t]+s[t+1];
   s[t]=s[t]*s[t+2];
   s[t-1]=F[(eax + 0x7a91c)>>2]; t--;
@@ -3250,14 +3420,16 @@ case 0x509ff:
   F[(eax + 0x7a91c)>>2]=s[t]; t++;
   s[t]=s[t]+F[(eax + 0x770dc)>>2];
   F[(eax + 0x770dc)>>2]=s[t]; t++;
-  z=I[(esp + 0x284)>>2]=(I[(esp + 0x284)>>2]+(1))|0;
+  z=localI[57]=(localI[57]+(1))|0;
   z=eax=(eax-(4))|0;
   z=edx=(edx-(1))|0;
   z=eax-(ebx|0);
-  if(io.cover)io.cover[330289]|=(z>=0?1:2); if(z>=0){pc=0x509ff; continue};
+  if(io.cover)io.cover[330289]|=(z>=0?1:2); if(z>=0){continue repeat127};
+  break repeat127;
+}
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
-case 0x50a37:
+}
   edx=Math.imul(I[(esp + 0x78)>>2],0x190);
   s[t-1]=0; t--;
   eax=I[(0x749a0)>>2]|0;
@@ -3268,35 +3440,39 @@ case 0x50a37:
   ebx=(ebx*4)|0;
   ecx=(ecx*4)|0;
   z=s[t]-F[(edx + 0x6f1e0)>>2]; t++;
-  if(io.cover)io.cover[330350]|=(z==0?1:2); if(z==0){pc=0x50a8a; continue};
+exit128: {
+exit129: {
+  if(io.cover)io.cover[330350]|=(z==0?1:2); if(z==0){break exit129};
   s[t-1]=F[(edx + 0x71760)>>2]; t--;
   s[t]=s[t]/F[(edx + 0x6f1e0)>>2];
   s[t]=s[t]*F[(ecx + 0x7d69c)>>2];
   F[(ebx + 0x7431c)>>2]=s[t]; t++;
-  pc=0x50a96; continue;
-case 0x50a8a:
+  break exit128;
+}
   eax=I[(ecx + 0x7d69c)>>2]|0;
   I[(ebx + 0x7431c)>>2]=eax|0;
-case 0x50a96:
+}
   eax=I[(esp + 0x78)>>2]|0;
   eax=(eax*4)|0;
   z=I[(0x7d7e0)>>2]-(0|0);
-  if(io.cover)io.cover[330408]|=(z==0?1:2); if(z==0){pc=0x50ac4; continue};
+exit130: {
+exit131: {
+  if(io.cover)io.cover[330408]|=(z==0?1:2); if(z==0){break exit131};
   s[t-1]=F[(0x5fa08)>>2]; t--;
   s[t-1]=I[(0x749a0)>>2]; t--;
   s[t]=s[t]+s[t+1];
   s[t-1]=1; t--;
   s[t+1]=s[t]/s[t+1]; t++;
   s[t-1]=F[(0x7afd0)>>2]; t--;
-  pc=0x50adc; continue;
-case 0x50ac4:
+  break exit130;
+}
   s[t-1]=F[(0x5fa08)>>2]; t--;
   s[t-1]=I[(0x749a0)>>2]; t--;
   s[t]=s[t]+s[t+1];
   s[t-1]=1; t--;
   s[t+1]=s[t]/s[t+1]; t++;
   s[t-1]=F[(0x7afd4)>>2]; t--;
-case 0x50adc:
+}
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*s[t+2];
   s[t]=s[t]*F[(eax + 0x7431c)>>2];
@@ -3367,22 +3543,25 @@ case 0x50adc:
   F[(eax*4 + 0x770e0)>>2]=s[t]; t++;
   s[t-1]=F[(eax*4 + 0x7a920)>>2]; t--;
   s[t]=s[t]*F[(edx*4 + 0x7431c)>>2];
-  F[(esp + 0x1c4)>>2]=s[t]; t++;
+  localF[9]=s[t]; t++;
   s[t]=s[t]*F[(eax*4 + 0x770dc)>>2];
-  F[(esp + 0x1c8)>>2]=s[t]; t++;
-  s[t-1]=F[(esp + 0x1c4)>>2]; t--;
-  z=s[t]-F[(esp + 0x1c8)>>2]; t++;
-  if(io.cover)io.cover[330767]|=(z>=0?1:2); if(z>=0){pc=0x50c1a; continue};
-  eax=I[(esp + 0x1c4)>>2]|0;
-  pc=0x50c21; continue;
-case 0x50c1a:
-  eax=I[(esp + 0x1c8)>>2]|0;
-case 0x50c21:
-  I[(esp + 0x1cc)>>2]=eax|0;
+  localF[10]=s[t]; t++;
+  s[t-1]=localF[9]; t--;
+  z=s[t]-localF[10]; t++;
+exit132: {
+exit133: {
+  if(io.cover)io.cover[330767]|=(z>=0?1:2); if(z>=0){break exit133};
+  eax=localI[9]|0;
+  break exit132;
+}
+  eax=localI[10]|0;
+}
+  localI[11]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x1cc)>>2]; t++;
-  if(io.cover)io.cover[330804]|=(z<=0?1:2); if(z<=0){pc=0x50c9a; continue};
-  s[t-1]=F[(esp + 0x1cc)>>2]; t--;
+  z=s[t]-localF[11]; t++;
+exit134: {
+  if(io.cover)io.cover[330804]|=(z<=0?1:2); if(z<=0){break exit134};
+  s[t-1]=localF[11]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]/F[(esp + 0x100)>>2];
   s[t-1]=1; t--;
@@ -3402,25 +3581,28 @@ case 0x50c21:
   F[(eax*4 + 0x7a920)>>2]=s[t]; t++;
   s[t]=F[(eax*4 + 0x77720)>>2]-s[t];
   F[(eax*4 + 0x77720)>>2]=s[t]; t++;
-case 0x50c9a:
+}
   eax=I[(0x749a0)>>2]|0;
   edx=(eax*4)|0;
   s[t-1]=F[(edx + 0x770e0)>>2]; t--;
   s[t]=s[t]/F[(esp + 0x10c)>>2];
-  F[(esp + 0x1d0)>>2]=s[t]; t++;
+  localF[12]=s[t]; t++;
   s[t-1]=F[(edx + 0x7a924)>>2]; t--;
-  z=s[t]-F[(esp + 0x1d0)>>2]; t++;
-  if(io.cover)io.cover[330954]|=(z>=0?1:2); if(z>=0){pc=0x50cd4; continue};
+  z=s[t]-localF[12]; t++;
+exit135: {
+exit136: {
+  if(io.cover)io.cover[330954]|=(z>=0?1:2); if(z>=0){break exit136};
   eax=I[(edx + 0x7a924)>>2]|0;
-  pc=0x50cdb; continue;
-case 0x50cd4:
-  eax=I[(esp + 0x1d0)>>2]|0;
-case 0x50cdb:
-  I[(esp + 0x1d4)>>2]=eax|0;
+  break exit135;
+}
+  eax=localI[12]|0;
+}
+  localI[13]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x1d4)>>2]; t++;
-  if(io.cover)io.cover[330990]|=(z<=0?1:2); if(z<=0){pc=0x50d41; continue};
-  s[t-1]=F[(esp + 0x1d4)>>2]; t--;
+  z=s[t]-localF[13]; t++;
+exit137: {
+  if(io.cover)io.cover[330990]|=(z<=0?1:2); if(z<=0){break exit137};
+  s[t-1]=localF[13]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(esp + 0x10c)>>2];
   eax=I[(0x749a0)>>2]|0;
@@ -3434,26 +3616,31 @@ case 0x50cdb:
   F[(eax*4 + 0x7a924)>>2]=s[t]; t++;
   s[t]=F[(eax*4 + 0x77724)>>2]-s[t];
   F[(eax*4 + 0x77724)>>2]=s[t]; t++;
-case 0x50d41:
+}
   eax=I[(0x749a4)>>2]|0;
   z=eax-(2|0);
-  if(io.cover)io.cover[331081]|=(z<0?1:2); if(z<0){pc=0x50dd3; continue};
+exit138: {
+  if(io.cover)io.cover[331081]|=(z<0?1:2); if(z<0){break exit138};
   edx=8|0;
   ebx=(eax*4)|0;
-case 0x50d5b:
+repeat139: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edx + 0x770d8)>>2]; t--;
   z=s[t]-F[(edx + 0x7a91c)>>2]; t++;
-  if(io.cover)io.cover[331114]|=(z>=0?1:2); if(z>=0){pc=0x50d74; continue};
+exit140: {
+exit141: {
+  if(io.cover)io.cover[331114]|=(z>=0?1:2); if(z>=0){break exit141};
   eax=I[(edx + 0x770d8)>>2]|0;
-  pc=0x50d7a; continue;
-case 0x50d74:
+  break exit140;
+}
   eax=I[(edx + 0x7a91c)>>2]|0;
-case 0x50d7a:
-  I[(esp + 0x1d8)>>2]=eax|0;
+}
+  localI[14]=eax|0;
   s[t-1]=0; t--;
-  z=s[t]-F[(esp + 0x1d8)>>2]; t++;
-  if(io.cover)io.cover[331149]|=(z<=0?1:2); if(z<=0){pc=0x50dcc; continue};
-  s[t-1]=F[(esp + 0x1d8)>>2]; t--;
+  z=s[t]-localF[14]; t++;
+exit142: {
+  if(io.cover)io.cover[331149]|=(z<=0?1:2); if(z<=0){break exit142};
+  s[t-1]=localF[14]; t--;
   s[t-1]=F[(edx + 0x770d8)>>2]; t--;
   s[t]=s[t]-s[t+1];
   F[(edx + 0x770d8)>>2]=s[t]; t++;
@@ -3465,11 +3652,13 @@ case 0x50d7a:
   F[(edx + 0x77718)>>2]=s[t]; t++;
   s[t]=F[(edx + 0x7771c)>>2]-s[t];
   F[(edx + 0x7771c)>>2]=s[t]; t++;
-case 0x50dcc:
+}
   z=edx=(edx+(4))|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[331217]|=(z<=0?1:2); if(z<=0){pc=0x50d5b; continue};
-case 0x50dd3:
+  if(io.cover)io.cover[331217]|=(z<=0?1:2); if(z<=0){continue repeat139};
+  break repeat139;
+}
+}
   s[t-1]=I[(0x749a0)>>2]; t--;
   s[t]=s[t]+F[(0x5fa08)>>2];
   s[t-1]=F[(esp + 0xd8)>>2]; t--;
@@ -3496,10 +3685,10 @@ case 0x50dd3:
   eax=I[(esp + 0x78)>>2]|0;
   F[(esp + 0x120)>>2]=s[t]; t++;
   z=I[(eax*4 + 0x7af70)>>2]-(1|0);
-  if(io.cover)io.cover[331339]|=(z!=0?1:2); if(z!=0){pc=0x50e61; continue};
+  if(io.cover)io.cover[331339]|=(z!=0?1:2); if(z!=0){break exit120};
   I[(0x77720)>>2]=0|0;
   I[(0x770e0)>>2]=0|0;
-case 0x50e61:
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   eax=Math.imul(I[(esp + 0x78)>>2],0x190);
@@ -3526,87 +3715,109 @@ case 0x50e61:
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   eax=I[(esp + 0x78)>>2]|0;
   z=eax-(I[(esp + 0x170)>>2]|0);
-  if(io.cover)io.cover[331493]|=(z<=0?1:2); if(z<=0){pc=0x4fbfe; continue};
-case 0x50eeb:
+  if(io.cover)io.cover[331493]|=(z<=0?1:2); if(z<=0){continue repeat84};
+  break repeat84;
+}
+}
   I[(esp + 0x78)>>2]=1|0;
   edx=I[(0x749a8)>>2]|0;
   z=ecx=(ecx^(ecx))|0;
   z=edx-(1|0);
-  if(io.cover)io.cover[331518]|=(z<0?1:2); if(z<0){pc=0x50fb0; continue};
+exit143: {
+  if(io.cover)io.cover[331518]|=(z<0?1:2); if(z<0){break exit143};
   ebp=0x190|0;
   edx=(edx*4)|0;
   edi=4|0;
-  I[(esp + 0x288)>>2]=edx|0;
-case 0x50f1c:
+  localI[58]=edx|0;
+repeat144: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   edx=4|0;
   esi=(ebp*4)|0;
   eax=I[(edi + 0x749a8)>>2]|0;
   z=edx=(edx+(esi))|0;
   z=I[(eax*4 + 0x6978c)>>2]-(0|0);
-  if(io.cover)io.cover[331576]|=(z<=0?1:2); if(z<=0){pc=0x50f69; continue};
+exit145: {
+exit146: {
+  if(io.cover)io.cover[331576]|=(z<=0?1:2); if(z<=0){break exit146};
   ebx=I[(0x749a4)>>2]|0;
   z=ebx-(1|0);
-  if(io.cover)io.cover[331587]|=(z<0?1:2); if(z<0){pc=0x50f96; continue};
+  if(io.cover)io.cover[331587]|=(z<0?1:2); if(z<0){break exit145};
   ebx=(ebx*4)|0;
   z=ebx=(ebx+(esi))|0;
-case 0x50f4e:
+repeat147: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x77d5c)>>2]; t++;
-  if(io.cover)io.cover[331609]|=(z<=0?1:2); if(z<=0){pc=0x50f60; continue};
+exit148: {
+  if(io.cover)io.cover[331609]|=(z<=0?1:2); if(z<=0){break exit148};
   ecx=1|0;
-case 0x50f60:
+}
   z=edx=(edx+(4))|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[331621]|=(z>0?1:2); if(z>0){pc=0x50f96; continue};
-  pc=0x50f4e; continue;
-case 0x50f69:
+  if(io.cover)io.cover[331621]|=(z>0?1:2); if(z>0){break exit145};
+  continue repeat147;
+  break repeat147;
+}
+}
   ebx=I[(0x749a4)>>2]|0;
   z=ebx-(1|0);
-  if(io.cover)io.cover[331634]|=(z<0?1:2); if(z<0){pc=0x50f96; continue};
+  if(io.cover)io.cover[331634]|=(z<0?1:2); if(z<0){break exit145};
   ebx=(ebx*4)|0;
   z=ebx=(ebx+(esi))|0;
-case 0x50f7d:
+repeat149: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x77d5c)>>2]; t++;
-  if(io.cover)io.cover[331656]|=(z>=0?1:2); if(z>=0){pc=0x50f8f; continue};
+exit150: {
+  if(io.cover)io.cover[331656]|=(z>=0?1:2); if(z>=0){break exit150};
   ecx=1|0;
-case 0x50f8f:
+}
   z=edx=(edx+(4))|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[331668]|=(z<=0?1:2); if(z<=0){pc=0x50f7d; continue};
-case 0x50f96:
+  if(io.cover)io.cover[331668]|=(z<=0?1:2); if(z<=0){continue repeat149};
+  break repeat149;
+}
+}
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   z=edi=(edi+(4))|0;
   z=ebp=(ebp+(0x190))|0;
-  z=edi-(I[(esp + 0x288)>>2]|0);
-  if(io.cover)io.cover[331690]|=(z<=0?1:2); if(z<=0){pc=0x50f1c; continue};
-case 0x50fb0:
+  z=edi-(localI[58]|0);
+  if(io.cover)io.cover[331690]|=(z<=0?1:2); if(z<=0){continue repeat144};
+  break repeat144;
+}
+}
   z=ecx&ecx;
-  if(io.cover)io.cover[331698]|=(z==0?1:2); if(z==0){pc=0x50fc3; continue};
+exit151: {
+exit152: {
+  if(io.cover)io.cover[331698]|=(z==0?1:2); if(z==0){break exit152};
   I[(0x7d7a8)>>2]=0xbf800000|0;
-  pc=0x51482; continue;
-case 0x50fc3:
+  break exit151;
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[331722]|=(z!=0?1:2); if(z!=0){pc=0x50fe1; continue};
+exit153: {
+exit154: {
+exit155: {
+  if(io.cover)io.cover[331722]|=(z!=0?1:2); if(z!=0){break exit155};
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d5ac)>>2];
   s[t-1]=0; t--;
   z=s[t]-s[t+1]; t+=2;
-  if(io.cover)io.cover[331743]|=(z==0?1:2); if(z==0){pc=0x50ff6; continue};
-case 0x50fe1:
+  if(io.cover)io.cover[331743]|=(z==0?1:2); if(z==0){break exit154};
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[331752]|=(z<=0?1:2); if(z<=0){pc=0x51003; continue};
+  if(io.cover)io.cover[331752]|=(z<=0?1:2); if(z<=0){break exit153};
   z=I[(0x69a78)>>2]&0x7fffffff;
-  if(io.cover)io.cover[331764]|=(z!=0?1:2); if(z!=0){pc=0x51003; continue};
-case 0x50ff6:
+  if(io.cover)io.cover[331764]|=(z!=0?1:2); if(z!=0){break exit153};
+}
   I[(esp + 0x4c)>>2]=0x3f800000|0;
-  pc=0x51482; continue;
-case 0x51003:
+  break exit151;
+}
   z=I[(0x749a8)>>2]-(0|0);
-  if(io.cover)io.cover[331786]|=(z!=0?1:2); if(z!=0){pc=0x51019; continue};
+exit156: {
+  if(io.cover)io.cover[331786]|=(z!=0?1:2); if(z!=0){break exit156};
   I[(esp + 0x4c)>>2]=0x3dcccccd|0;
-  pc=0x51482; continue;
-case 0x51019:
+  break exit151;
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(0x7e4dc)>>2];
   F[(esp + 0x140)>>2]=s[t]; t++;
@@ -3620,13 +3831,14 @@ case 0x51019:
   s[t]=s[t+1]/s[t];
   F[(esp + 0xe8)>>2]=s[t]; t++;
   s[t]=F[(0x74994)>>2]-s[t];
-  F[(esp + 0x1dc)>>2]=s[t]; t++;
+  localF[15]=s[t]; t++;
   s[t-1]=0; t--;
   I[(esp + 0x4c)>>2]=0|0;
-  z=s[t]-F[(esp + 0x1dc)>>2]; t++;
-  if(io.cover)io.cover[331898]|=(z<=0?1:2); if(z<=0){pc=0x51107; continue};
+  z=s[t]-localF[15]; t++;
+exit157: {
+  if(io.cover)io.cover[331898]|=(z<=0?1:2); if(z<=0){break exit157};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[331911]|=(z>0?1:2); if(z>0){pc=0x528ae; continue};
+  if(io.cover)io.cover[331911]|=(z>0?1:2); if(z>0){break exit18};
   I[(esp + 0x14)>>2]=0x50|0;
   I[(esp + 0x10)>>2]=0x76dc0|0;
   eax=(esp + 0x10)|0;
@@ -3637,22 +3849,24 @@ case 0x51019:
   eax=(esp + 8)|0;
   edx=0x63b7c|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[331994]|=(z==0?1:2); if(z==0){pc=0x510f8; continue};
+exit158: {
+  if(io.cover)io.cover[331994]|=(z==0?1:2); if(z==0){break exit158};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[332003]|=(z==0?1:2); if(z==0){pc=0x510ee; continue};
+exit159: {
+  if(io.cover)io.cover[332003]|=(z==0?1:2); if(z==0){break exit159};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[332012]|=(z>0?1:2); if(z>0){pc=0x510f8; continue};
-case 0x510ee:
+  if(io.cover)io.cover[332012]|=(z>0?1:2); if(z>0){break exit158};
+}
   eax=I[(0x7af94)>>2]|0;
-case 0x510f8:
+}
   eax=2|0;
   throw Error("MODEL");
-  pc=0x528ae; continue;
-case 0x51107:
+  break exit18;
+}
   s[t-1]=F[(0x5fa08)>>2]; t--;
   s[t-1]=I[(0x7af70)>>2]; t--;
   s[t]=s[t]+s[t+1];
-  s[t]=F[(esp + 0x1dc)>>2]/s[t];
+  s[t]=localF[15]/s[t];
   s[t-1]=F[(esp + 0xe8)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=Math.sqrt(s[t]);
@@ -3668,8 +3882,10 @@ case 0x51107:
   ebp=eax|0;
   F[(esp + 0xfc)>>2]=s[t]; t++;
   z=eax-(1|0);
-  if(io.cover)io.cover[332117]|=(z<0?1:2); if(z<0){pc=0x51478; continue};
-case 0x5115b:
+exit160: {
+  if(io.cover)io.cover[332117]|=(z<0?1:2); if(z<0){break exit160};
+repeat161: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   edi=Math.imul(I[(esp + 0x78)>>2],0x190);
   I[(esp + 0x40)>>2]=0|0;
   I[(esp + 0x68)>>2]=0|0;
@@ -3682,12 +3898,14 @@ case 0x5115b:
   z=edx=(edx+(ebx))|0;
   eax=esi|0;
   z=esi-(edx|0);
-  if(io.cover)io.cover[332188]|=(z>0?1:2); if(z>0){pc=0x5121e; continue};
-  s[t-1]=F[(esp + 0x26c)>>2]; t--;
+exit162: {
+  if(io.cover)io.cover[332188]|=(z>0?1:2); if(z>0){break exit162};
+  s[t-1]=localF[51]; t--;
   s[t-1]=F[(esp + 0x48)>>2]; t--;
   s[t-1]=F[(esp + 0x140)>>2]; t--;
   s[t-1]=F[(esp + 0x84)>>2]; t--;
-case 0x511bb:
+repeat163: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(eax + 0x77d5c)>>2]; t--;
   s[t]=s[t]-F[(eax + 0x6f1dc)>>2];
   s[t]=s[t]*s[t+3];
@@ -3714,14 +3932,17 @@ case 0x511bb:
   F[(esp + 0x3c)>>2]=s[t]; t++;
   z=eax=(eax+(4))|0;
   z=eax-(edx|0);
-  if(io.cover)io.cover[332308]|=(z<=0?1:2); if(z<=0){pc=0x511bb; continue};
+  if(io.cover)io.cover[332308]|=(z<=0?1:2); if(z<=0){continue repeat163};
+  break repeat163;
+}
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
-case 0x5121e:
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[332325]|=(z<=0?1:2); if(z<=0){pc=0x512a4; continue};
+exit164: {
+  if(io.cover)io.cover[332325]|=(z<=0?1:2); if(z<=0){break exit164};
   eax=I[(0x749a0)>>2]|0;
   z=eax=(eax+(edi))|0;
   s[t-1]=F[(eax*4 + 0x77d60)>>2]; t--;
@@ -3729,7 +3950,7 @@ case 0x5121e:
   s[t-1]=F[(esp + 0x188)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
-  s[t-1]=F[(esp + 0x26c)>>2]; t--;
+  s[t-1]=localF[51]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]*s[t+1];
   s[t]=s[t]*s[t+0];
@@ -3752,14 +3973,15 @@ case 0x5121e:
   s[t]=s[t]*s[t+0];
   s[t]=s[t]+F[(esp + 0x3c)>>2];
   F[(esp + 0x3c)>>2]=s[t]; t++;
-case 0x512a4:
+}
   edx=I[(0x749a0)>>2]|0;
   ebx=I[(0x749a4)>>2]|0;
   z=edx=(edx+(2))|0;
   z=edx-(ebx|0);
-  if(io.cover)io.cover[332469]|=(z>0?1:2); if(z>0){pc=0x5135c; continue};
+exit165: {
+  if(io.cover)io.cover[332469]|=(z>0?1:2); if(z>0){break exit165};
   esi=Math.imul(I[(esp + 0x78)>>2],0x190);
-  s[t-1]=F[(esp + 0x26c)>>2]; t--;
+  s[t-1]=localF[51]; t--;
   s[t-1]=F[(esp + 0xfc)>>2]; t--;
   s[t-1]=F[(esp + 0x140)>>2]; t--;
   eax=(edx*4)|0;
@@ -3768,7 +3990,8 @@ case 0x512a4:
   z=eax=(eax+(esi))|0;
   z=ebx=(ebx+(esi))|0;
   s[t-1]=F[(esp + 0x84)>>2]; t--;
-case 0x512f8:
+repeat166: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(eax + 0x77d5c)>>2]; t--;
   s[t]=s[t]-F[(eax + 0x6f1dc)>>2];
   s[t]=s[t]*s[t+3];
@@ -3796,46 +4019,54 @@ case 0x512f8:
   z=eax=(eax+(4))|0;
   z=edx=(edx+(1))|0;
   z=eax-(ebx|0);
-  if(io.cover)io.cover[332626]|=(z<=0?1:2); if(z<=0){pc=0x512f8; continue};
+  if(io.cover)io.cover[332626]|=(z<=0?1:2); if(z<=0){continue repeat166};
+  break repeat166;
+}
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
   s[t+0]=s[t]; t++;
-case 0x5135c:
+}
   s[t-1]=F[(0x68a8c)>>2]; t--;
   z=s[t]-F[(esp + 0x68)>>2]; t++;
-  if(io.cover)io.cover[332649]|=(z<=0?1:2); if(z<=0){pc=0x51372; continue};
+exit167: {
+exit168: {
+  if(io.cover)io.cover[332649]|=(z<=0?1:2); if(z<=0){break exit168};
   eax=I[(0x68a8c)>>2]|0;
-  pc=0x51376; continue;
-case 0x51372:
+  break exit167;
+}
   eax=I[(esp + 0x68)>>2]|0;
-case 0x51376:
-  I[(esp + 0x1e0)>>2]=eax|0;
-  s[t-1]=F[(esp + 0x1e0)>>2]; t--;
+}
+  localI[16]=eax|0;
+  s[t-1]=localF[16]; t--;
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x68)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
   z=s[t]-F[(esp + 0x40)>>2]; t++;
-  if(io.cover)io.cover[332695]|=(z<=0?1:2); if(z<=0){pc=0x513a0; continue};
+exit169: {
+exit170: {
+  if(io.cover)io.cover[332695]|=(z<=0?1:2); if(z<=0){break exit170};
   eax=I[(0x68a8c)>>2]|0;
-  pc=0x513a4; continue;
-case 0x513a0:
+  break exit169;
+}
   eax=I[(esp + 0x40)>>2]|0;
-case 0x513a4:
-  I[(esp + 0x1e4)>>2]=eax|0;
-  s[t-1]=F[(esp + 0x1e4)>>2]; t--;
+}
+  localI[17]=eax|0;
+  s[t-1]=localF[17]; t--;
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x40)>>2]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
   z=s[t]-F[(esp + 0x3c)>>2]; t++;
-  if(io.cover)io.cover[332741]|=(z<=0?1:2); if(z<=0){pc=0x513ce; continue};
+exit171: {
+exit172: {
+  if(io.cover)io.cover[332741]|=(z<=0?1:2); if(z<=0){break exit172};
   eax=I[(0x68a8c)>>2]|0;
-  pc=0x513d2; continue;
-case 0x513ce:
+  break exit171;
+}
   eax=I[(esp + 0x3c)>>2]|0;
-case 0x513d2:
-  I[(esp + 0x1e8)>>2]=eax|0;
-  s[t-1]=F[(esp + 0x1e8)>>2]; t--;
+}
+  localI[18]=eax|0;
+  s[t-1]=localF[18]; t--;
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x3c)>>2]=s[t]; t++;
   I[(esp + 0x300)>>2]=0|0;
@@ -3866,78 +4097,95 @@ case 0x513d2:
   F[(esp + 0x4c)>>2]=s[t]; t++;
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   z=ebp-(I[(esp + 0x78)>>2]|0);
-  if(io.cover)io.cover[332914]|=(z>=0?1:2); if(z>=0){pc=0x5115b; continue};
-case 0x51478:
+  if(io.cover)io.cover[332914]|=(z>=0?1:2); if(z>=0){continue repeat161};
+  break repeat161;
+}
+}
   s[t-1]=F[(esp + 0x4c)>>2]; t--;
   s[t]=Math.sqrt(s[t]);
   F[(esp + 0x4c)>>2]=s[t]; t++;
-case 0x51482:
+}
   z=I[(esp + 0x164)>>2]-(0|0);
-  if(io.cover)io.cover[332938]|=(z==0?1:2); if(z==0){pc=0x514af; continue};
+exit173: {
+exit174: {
+  if(io.cover)io.cover[332938]|=(z==0?1:2); if(z==0){break exit174};
   s[t-1]=0; t--;
   z=s[t]-F[(0x7d7a8)>>2]; t++;
-  if(io.cover)io.cover[332951]|=(z>0?1:2); if(z>0){pc=0x514af; continue};
+  if(io.cover)io.cover[332951]|=(z>0?1:2); if(z>0){break exit174};
   eax=I[(esp + 0x4c)>>2]|0;
   I[(esp + 0x164)>>2]=0|0;
   I[(0x7d7a8)>>2]=eax|0;
-  pc=0x514b9; continue;
-case 0x514af:
+  break exit173;
+}
   I[(0x7d7a8)>>2]=0x3f800000|0;
-case 0x514b9:
+}
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]+F[(0x7d79c)>>2];
-  F[(esp + 0x258)>>2]=s[t]; t++;
+  localF[46]=s[t]; t++;
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[333011]|=(z!=0?1:2); if(z!=0){pc=0x514e8; continue};
+exit175: {
+exit176: {
+  if(io.cover)io.cover[333011]|=(z!=0?1:2); if(z!=0){break exit176};
   s[t-1]=F[(0x7d5ac)>>2]; t--;
-  s[t]=s[t]+F[(esp + 0x258)>>2];
+  s[t]=s[t]+localF[46];
   F[(esp + 0x44)>>2]=s[t]; t++;
-  pc=0x514f3; continue;
-case 0x514e8:
-  eax=I[(esp + 0x258)>>2]|0;
+  break exit175;
+}
+  eax=localI[46]|0;
   I[(esp + 0x44)>>2]=eax|0;
-case 0x514f3:
+}
   z=ecx&ecx;
-  if(io.cover)io.cover[333045]|=(z==0?1:2); if(z==0){pc=0x51850; continue};
+exit177: {
+exit178: {
+exit179: {
+  if(io.cover)io.cover[333045]|=(z==0?1:2); if(z==0){break exit179};
   z=I[(0x7e4c0)>>2]=(I[(0x7e4c0)>>2]+(1))|0;
   z=I[(0x7e4c0)>>2]-(0xa|0);
-  if(io.cover)io.cover[333064]|=(z<=0?1:2); if(z<=0){pc=0x51566; continue};
+exit180: {
+  if(io.cover)io.cover[333064]|=(z<=0?1:2); if(z<=0){break exit180};
   I[(esp + 0x2c)>>2]=0x50|0;
   I[(esp + 0x28)>>2]=0x76dc0|0;
   eax=(esp + 0x28)|0;
   edx=0x63b74|0;
   I[(0x76db0)>>2]=1|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[333113]|=(z==0?1:2); if(z==0){pc=0x51557; continue};
+exit181: {
+  if(io.cover)io.cover[333113]|=(z==0?1:2); if(z==0){break exit181};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[333122]|=(z==0?1:2); if(z==0){pc=0x5154d; continue};
+exit182: {
+  if(io.cover)io.cover[333122]|=(z==0?1:2); if(z==0){break exit182};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[333131]|=(z>0?1:2); if(z>0){pc=0x51557; continue};
-case 0x5154d:
+  if(io.cover)io.cover[333131]|=(z>0?1:2); if(z>0){break exit181};
+}
   eax=I[(0x7af94)>>2]|0;
-case 0x51557:
+}
   eax=2|0;
   throw Error("MODEL");
-  pc=0x528ae; continue;
-case 0x51566:
+  break exit18;
+}
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[333165]|=(z==0?1:2); if(z==0){pc=0x51831; continue};
+exit183: {
+exit184: {
+  if(io.cover)io.cover[333165]|=(z==0?1:2); if(z==0){break exit184};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[333178]|=(z==0?1:2); if(z==0){pc=0x51589; continue};
+exit185: {
+  if(io.cover)io.cover[333178]|=(z==0?1:2); if(z==0){break exit185};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[333187]|=(z>0?1:2); if(z>0){pc=0x51831; continue};
-case 0x51589:
+  if(io.cover)io.cover[333187]|=(z>0?1:2); if(z>0){break exit184};
+}
   eax=0x63a34|0;
   edx=0x63b6c|0;
   s[t-1]=F[(0x5fa4c)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x44)>>2];
-  F[(esp + 0x264)>>2]=s[t]; t++;
+  localF[49]=s[t]; t++;
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[333232]|=(z!=0?1:2); if(z!=0){pc=0x51654; continue};
-  s[t-1]=F[(esp + 0x264)>>2]; t--;
+exit186: {
+exit187: {
+  if(io.cover)io.cover[333232]|=(z!=0?1:2); if(z!=0){break exit187};
+  s[t-1]=localF[49]; t--;
   s[t]=s[t]/F[(0x7d5a8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x2e4)>>2]=s[t]; t++;
+  localI[81]=s[t]; t++;
   v=0x63b64; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63b2c|0;
@@ -3958,14 +4206,15 @@ case 0x51589:
   z=esp=(esp+(0x24))|0;
   eax=0x63a1c|0;
   edx=1|0;
-  pc=0x517e5; continue;
-case 0x51654:
+  break exit186;
+}
   z=I[(0x7af94)>>2]-(1|0);
-  if(io.cover)io.cover[333403]|=(z!=0?1:2); if(z!=0){pc=0x516ff; continue};
-  s[t-1]=F[(esp + 0x264)>>2]; t--;
+exit188: {
+  if(io.cover)io.cover[333403]|=(z!=0?1:2); if(z!=0){break exit188};
+  s[t-1]=localF[49]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x2e4)>>2]=s[t]; t++;
+  localI[81]=s[t]; t++;
   v=0x63b64; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63b14|0;
@@ -3986,8 +4235,8 @@ case 0x51654:
   z=esp=(esp+(0x24))|0;
   eax=0x63a1c|0;
   edx=1|0;
-  pc=0x517e5; continue;
-case 0x516ff:
+  break exit186;
+}
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(0x69a7c)>>2];
@@ -4000,7 +4249,7 @@ case 0x516ff:
   s[t]=s[t]*F[(0x5fa4c)>>2];
   s[t+1]=s[t]/s[t+1]; t++;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x2e4)>>2]=s[t]; t++;
+  localI[81]=s[t]; t++;
   s[t+1]=s[t]/s[t+1]; t++;
   F[(esp + 0x134)>>2]=s[t]; t++;
   v=0x63b64; esp-=4; I[esp>>2]=v;
@@ -4029,54 +4278,60 @@ case 0x516ff:
   edx=1|0;
   s[t-1]=F[(esp + 0x134)>>2]; t--;
   t++;
-case 0x517e5:
+}
   s[t-1]=F[(esp + 0x44)>>2]; t--;
   t++;
   s[t-1]=F[(0x7d79c)>>2]; t--;
   t++;
   s[t-1]=F[(esp + 0x4c)>>2]; t--;
   t++;
-  eax=I[(esp + 0x2e4)>>2]|0;
+  eax=localI[81]|0;
   edx=I[(0x63a34)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
   eax=0;
   esi=eax|0;
-  pc=0x51833; continue;
-case 0x51831:
+  break exit183;
+}
   z=esi=(esi^(esi))|0;
-case 0x51833:
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(0x7d79c)>>2]=s[t];
   F[(0x7d5a4)>>2]=s[t]; t++;
-  pc=0x52350; continue;
-case 0x51850:
+  break exit178;
+}
   s[t-1]=F[(esp + 0x4c)>>2]; t--;
   z=s[t]-F[(0x5fa68)>>2]; t++;
-  if(io.cover)io.cover[333917]|=(z<0?1:2); if(z<0){pc=0x5186f; continue};
+exit189: {
+exit190: {
+  if(io.cover)io.cover[333917]|=(z<0?1:2); if(z<0){break exit190};
   z=I[(0x7d79c)>>2]-(0x358637bd|0);
-  if(io.cover)io.cover[333929]|=(z!=0?1:2); if(z!=0){pc=0x51f1c; continue};
-case 0x5186f:
+  if(io.cover)io.cover[333929]|=(z!=0?1:2); if(z!=0){break exit189};
+}
   I[(0x7e4c0)>>2]=0|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[333952]|=(z==0?1:2); if(z==0){pc=0x51b36; continue};
+exit191: {
+  if(io.cover)io.cover[333952]|=(z==0?1:2); if(z==0){break exit191};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[333965]|=(z==0?1:2); if(z==0){pc=0x5189c; continue};
+exit192: {
+  if(io.cover)io.cover[333965]|=(z==0?1:2); if(z==0){break exit192};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[333974]|=(z>0?1:2); if(z>0){pc=0x51b36; continue};
-case 0x5189c:
+  if(io.cover)io.cover[333974]|=(z>0?1:2); if(z>0){break exit191};
+}
   eax=0x63a34|0;
   edx=0x63b6c|0;
   s[t-1]=F[(0x5fa4c)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x44)>>2];
-  F[(esp + 0x260)>>2]=s[t]; t++;
+  localF[48]=s[t]; t++;
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[334019]|=(z!=0?1:2); if(z!=0){pc=0x51967; continue};
-  s[t-1]=F[(esp + 0x260)>>2]; t--;
+exit193: {
+exit194: {
+  if(io.cover)io.cover[334019]|=(z!=0?1:2); if(z!=0){break exit194};
+  s[t-1]=localF[48]; t--;
   s[t]=s[t]/F[(0x7d5a8)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x2e8)>>2]=s[t]; t++;
+  localI[82]=s[t]; t++;
   v=0x63b4c; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63adc|0;
@@ -4097,14 +4352,15 @@ case 0x5189c:
   z=esp=(esp+(0x24))|0;
   eax=0x63a1c|0;
   edx=1|0;
-  pc=0x51af8; continue;
-case 0x51967:
+  break exit193;
+}
   z=I[(0x7af94)>>2]-(1|0);
-  if(io.cover)io.cover[334190]|=(z!=0?1:2); if(z!=0){pc=0x51a12; continue};
-  s[t-1]=F[(esp + 0x260)>>2]; t--;
+exit195: {
+  if(io.cover)io.cover[334190]|=(z!=0?1:2); if(z!=0){break exit195};
+  s[t-1]=localF[48]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x2e8)>>2]=s[t]; t++;
+  localI[82]=s[t]; t++;
   v=0x63b4c; esp-=4; I[esp>>2]=v;
   eax=(esp + 0x50)|0;
   edx=0x63ac4|0;
@@ -4125,8 +4381,8 @@ case 0x51967:
   z=esp=(esp+(0x24))|0;
   eax=0x63a1c|0;
   edx=1|0;
-  pc=0x51af8; continue;
-case 0x51a12:
+  break exit193;
+}
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(0x69a7c)>>2];
@@ -4139,7 +4395,7 @@ case 0x51a12:
   s[t]=s[t]*F[(0x5fa4c)>>2];
   s[t+1]=s[t]/s[t+1]; t++;
   s[t]=Math.trunc(s[t]);
-  I[(esp + 0x2e8)>>2]=s[t]; t++;
+  localI[82]=s[t]; t++;
   s[t+1]=s[t]/s[t+1]; t++;
   F[(esp + 0x134)>>2]=s[t]; t++;
   v=0x63b4c; esp-=4; I[esp>>2]=v;
@@ -4168,43 +4424,49 @@ case 0x51a12:
   edx=1|0;
   s[t-1]=F[(esp + 0x134)>>2]; t--;
   t++;
-case 0x51af8:
+}
   s[t-1]=F[(esp + 0x44)>>2]; t--;
   t++;
   s[t-1]=F[(0x7d79c)>>2]; t--;
   t++;
   s[t-1]=F[(esp + 0x4c)>>2]; t--;
   t++;
-  eax=I[(esp + 0x2e8)>>2]|0;
+  eax=localI[82]|0;
   edx=I[(0x63a34)>>2]|0;
   eax=I[(0x7af94)>>2]|0;
-case 0x51b36:
+}
   if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   ecx=eax|0;
   z=eax-(1|0);
-  if(io.cover)io.cover[334664]|=(z<0?1:2); if(z<0){pc=0x51c2f; continue};
-case 0x51b4e:
+exit196: {
+  if(io.cover)io.cover[334664]|=(z<0?1:2); if(z<0){break exit196};
+repeat197: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=I[(esp + 0x78)>>2]|0;
   ebx=I[(eax*4 + 0x749a8)>>2]|0;
   ebx=(ebx*4)|0;
   z=I[(ebx + 0x6d604)>>2]-(1|0);
-  if(io.cover)io.cover[334695]|=(z!=0?1:2); if(z!=0){pc=0x51ba2; continue};
+exit198: {
+exit199: {
+exit200: {
+  if(io.cover)io.cover[334695]|=(z!=0?1:2); if(z!=0){break exit200};
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(ebx + 0x7d77c)>>2];
-  F[(esp + 0x1ec)>>2]=s[t];
+  localF[19]=s[t];
   z=s[t]-F[(ebx + 0x74978)>>2]; t++;
-  if(io.cover)io.cover[334725]|=(z<=0?1:2); if(z<=0){pc=0x51b93; continue};
+exit201: {
+  if(io.cover)io.cover[334725]|=(z<=0?1:2); if(z<=0){break exit201};
   I[(ebx + 0x74978)>>2]=0|0;
-  pc=0x51bd8; continue;
-case 0x51b93:
+  break exit198;
+}
   s[t-1]=F[(ebx + 0x74978)>>2]; t--;
-  s[t]=s[t]-F[(esp + 0x1ec)>>2];
-  pc=0x51bd2; continue;
-case 0x51ba2:
+  s[t]=s[t]-localF[19];
+  break exit199;
+}
   z=I[(ebx + 0x6d604)>>2]-(2|0);
-  if(io.cover)io.cover[334761]|=(z!=0?1:2); if(z!=0){pc=0x51bd8; continue};
+  if(io.cover)io.cover[334761]|=(z!=0?1:2); if(z!=0){break exit198};
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]/F[(ebx + 0x7d77c)>>2];
   F[(esp + 0x300)>>2]=s[t]; t++;
@@ -4212,31 +4474,37 @@ case 0x51ba2:
   edx=(esp + 0x300)|0;
   z=eax=(eax+(0x7497c))|0;
   esp-=4; ARRHEN();
-case 0x51bd2:
+}
   F[(ebx + 0x74978)>>2]=s[t]; t++;
-case 0x51bd8:
+}
   edx=I[(0x749a4)>>2]|0;
   z=edx-(1|0);
-  if(io.cover)io.cover[334817]|=(z<0?1:2); if(z<0){pc=0x51c21; continue};
+exit202: {
+  if(io.cover)io.cover[334817]|=(z<0?1:2); if(z<0){break exit202};
   ebx=Math.imul(I[(esp + 0x78)>>2],0x190);
   eax=4|0;
   ebx=(ebx*4)|0;
   edx=(edx*4)|0;
   z=eax=(eax+(ebx))|0;
   z=edx=(edx+(ebx))|0;
-case 0x51c02:
+repeat203: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   ebx=I[(eax + 0x6f1dc)>>2]|0;
   I[(eax + 0x7a9b0)>>2]=ebx|0;
   ebx=I[(eax + 0x77d5c)>>2]|0;
   I[(eax + 0x6f1dc)>>2]=ebx|0;
   z=eax=(eax+(4))|0;
   z=eax-(edx|0);
-  if(io.cover)io.cover[334879]|=(z<=0?1:2); if(z<=0){pc=0x51c02; continue};
-case 0x51c21:
+  if(io.cover)io.cover[334879]|=(z<=0?1:2); if(z<=0){continue repeat203};
+  break repeat203;
+}
+}
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   z=ecx-(I[(esp + 0x78)>>2]|0);
-  if(io.cover)io.cover[334889]|=(z>=0?1:2); if(z>=0){pc=0x51b4e; continue};
-case 0x51c2f:
+  if(io.cover)io.cover[334889]|=(z>=0?1:2); if(z>=0){continue repeat197};
+  break repeat197;
+}
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]+F[(0x69a78)>>2];
   F[(0x69a78)>>2]=s[t]; t++;
@@ -4244,172 +4512,202 @@ case 0x51c2f:
   I[(0x7e4dc)>>2]=eax|0;
   s[t-1]=F[(0x5fa50)>>2]; t--;
   z=s[t]-F[(esp + 0x4c)>>2]; t++;
-  if(io.cover)io.cover[334936]|=(z<=0?1:2); if(z<=0){pc=0x51c67; continue};
-  I[(esp + 0x1f0)>>2]=0x3dcccccd|0;
-  pc=0x51c72; continue;
-case 0x51c67:
+exit204: {
+exit205: {
+  if(io.cover)io.cover[334936]|=(z<=0?1:2); if(z<=0){break exit205};
+  localI[20]=0x3dcccccd|0;
+  break exit204;
+}
   eax=I[(esp + 0x4c)>>2]|0;
-  I[(esp + 0x1f0)>>2]=eax|0;
-case 0x51c72:
+  localI[20]=eax|0;
+}
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-F[(esp + 0x1f0)>>2]; t++;
-  if(io.cover)io.cover[334978]|=(z>=0?1:2); if(z>=0){pc=0x51c91; continue};
-  I[(esp + 0x1f4)>>2]=0x41200000|0;
-  pc=0x51c9f; continue;
-case 0x51c91:
-  eax=I[(esp + 0x1f0)>>2]|0;
-  I[(esp + 0x1f4)>>2]=eax|0;
-case 0x51c9f:
+  z=s[t]-localF[20]; t++;
+exit206: {
+exit207: {
+  if(io.cover)io.cover[334978]|=(z>=0?1:2); if(z>=0){break exit207};
+  localI[21]=0x41200000|0;
+  break exit206;
+}
+  eax=localI[20]|0;
+  localI[21]=eax|0;
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x1f4)>>2];
-  F[(esp + 0x1f8)>>2]=s[t]; t++;
+  s[t]=s[t]/localF[21];
+  localF[22]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-F[(esp + 0x1f8)>>2]; t++;
-  if(io.cover)io.cover[335043]|=(z<=0?1:2); if(z<=0){pc=0x51cd2; continue};
-  I[(esp + 0x1fc)>>2]=0x358637bd|0;
-  pc=0x51ce0; continue;
-case 0x51cd2:
-  eax=I[(esp + 0x1f8)>>2]|0;
-  I[(esp + 0x1fc)>>2]=eax|0;
-case 0x51ce0:
+  z=s[t]-localF[22]; t++;
+exit208: {
+exit209: {
+  if(io.cover)io.cover[335043]|=(z<=0?1:2); if(z<=0){break exit209};
+  localI[23]=0x358637bd|0;
+  break exit208;
+}
+  eax=localI[22]|0;
+  localI[23]=eax|0;
+}
   s[t-1]=F[(0x5fa50)>>2]; t--;
-  eax=I[(esp + 0x1fc)>>2]|0;
+  eax=localI[23]|0;
   I[(0x7d5a4)>>2]=eax|0;
   z=s[t]-F[(esp + 0x4c)>>2]; t++;
-  if(io.cover)io.cover[335097]|=(z<=0?1:2); if(z<=0){pc=0x51d08; continue};
-  I[(esp + 0x200)>>2]=0x3dcccccd|0;
-  pc=0x51d13; continue;
-case 0x51d08:
+exit210: {
+exit211: {
+  if(io.cover)io.cover[335097]|=(z<=0?1:2); if(z<=0){break exit211};
+  localI[24]=0x3dcccccd|0;
+  break exit210;
+}
   eax=I[(esp + 0x4c)>>2]|0;
-  I[(esp + 0x200)>>2]=eax|0;
-case 0x51d13:
+  localI[24]=eax|0;
+}
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-F[(esp + 0x200)>>2]; t++;
-  if(io.cover)io.cover[335139]|=(z>=0?1:2); if(z>=0){pc=0x51d32; continue};
-  I[(esp + 0x204)>>2]=0x41200000|0;
-  pc=0x51d40; continue;
-case 0x51d32:
-  eax=I[(esp + 0x200)>>2]|0;
-  I[(esp + 0x204)>>2]=eax|0;
-case 0x51d40:
+  z=s[t]-localF[24]; t++;
+exit212: {
+exit213: {
+  if(io.cover)io.cover[335139]|=(z>=0?1:2); if(z>=0){break exit213};
+  localI[25]=0x41200000|0;
+  break exit212;
+}
+  eax=localI[24]|0;
+  localI[25]=eax|0;
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x204)>>2];
-  F[(esp + 0x208)>>2]=s[t]; t++;
+  s[t]=s[t]/localF[25];
+  localF[26]=s[t]; t++;
   s[t-1]=F[(0x7aff0)>>2]; t--;
   s[t]=s[t]-F[(0x69a78)>>2];
-  F[(esp + 0x20c)>>2]=s[t]; t++;
+  localF[27]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-F[(esp + 0x208)>>2]; t++;
-  if(io.cover)io.cover[335223]|=(z<=0?1:2); if(z<=0){pc=0x51d86; continue};
-  I[(esp + 0x210)>>2]=0x358637bd|0;
-  pc=0x51d94; continue;
-case 0x51d86:
-  eax=I[(esp + 0x208)>>2]|0;
-  I[(esp + 0x210)>>2]=eax|0;
-case 0x51d94:
-  s[t-1]=F[(esp + 0x20c)>>2]; t--;
-  z=s[t]-F[(esp + 0x210)>>2]; t++;
-  if(io.cover)io.cover[335269]|=(z>=0?1:2); if(z>=0){pc=0x51db0; continue};
-  eax=I[(esp + 0x20c)>>2]|0;
-  pc=0x51db7; continue;
-case 0x51db0:
-  eax=I[(esp + 0x210)>>2]|0;
-case 0x51db7:
-  I[(esp + 0x214)>>2]=eax|0;
+  z=s[t]-localF[26]; t++;
+exit214: {
+exit215: {
+  if(io.cover)io.cover[335223]|=(z<=0?1:2); if(z<=0){break exit215};
+  localI[28]=0x358637bd|0;
+  break exit214;
+}
+  eax=localI[26]|0;
+  localI[28]=eax|0;
+}
+  s[t-1]=localF[27]; t--;
+  z=s[t]-localF[28]; t++;
+exit216: {
+exit217: {
+  if(io.cover)io.cover[335269]|=(z>=0?1:2); if(z>=0){break exit217};
+  eax=localI[27]|0;
+  break exit216;
+}
+  eax=localI[28]|0;
+}
+  localI[29]=eax|0;
   s[t-1]=F[(0x7afcc)>>2]; t--;
-  eax=I[(esp + 0x214)>>2]|0;
+  eax=localI[29]|0;
   I[(0x7d79c)>>2]=eax|0;
   F[(0x7afd0)>>2]=s[t]; t++;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[335325]|=(z==0?1:2); if(z==0){pc=0x51dff; continue};
+exit218: {
+exit219: {
+  if(io.cover)io.cover[335325]|=(z==0?1:2); if(z==0){break exit219};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[335334]|=(z==0?1:2); if(z==0){pc=0x51df1; continue};
+exit220: {
+  if(io.cover)io.cover[335334]|=(z==0?1:2); if(z==0){break exit220};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[335343]|=(z>0?1:2); if(z>0){pc=0x51dff; continue};
-case 0x51df1:
+  if(io.cover)io.cover[335343]|=(z>0?1:2); if(z>0){break exit219};
+}
   eax=I[(0x7af94)>>2]|0;
   eax=0;
   esi=eax|0;
-  pc=0x51e01; continue;
-case 0x51dff:
+  break exit218;
+}
   z=esi=(esi^(esi))|0;
-case 0x51e01:
+}
   z=I[(0x69834)>>2]-(0|0);
-  if(io.cover)io.cover[335368]|=(z==0?1:2); if(z==0){pc=0x51e1f; continue};
+exit221: {
+  if(io.cover)io.cover[335368]|=(z==0?1:2); if(z==0){break exit221};
   s[t-1]=F[(0x69a78)>>2]; t--;
   z=s[t]-F[(0x7aff0)>>2]; t++;
-  if(io.cover)io.cover[335385]|=(z>=0?1:2); if(z>=0){pc=0x5236c; continue};
-case 0x51e1f:
+  if(io.cover)io.cover[335385]|=(z>=0?1:2); if(z>=0){break exit19};
+}
   z=esi&esi;
-  if(io.cover)io.cover[335393]|=(z!=0?1:2); if(z!=0){pc=0x5236c; continue};
+  if(io.cover)io.cover[335393]|=(z!=0?1:2); if(z!=0){break exit19};
   z=I[(esp + 0x160)>>2]-(0|0);
-  if(io.cover)io.cover[335407]|=(z==0?1:2); if(z==0){pc=0x51e3e; continue};
+exit222: {
+  if(io.cover)io.cover[335407]|=(z==0?1:2); if(z==0){break exit222};
   z=I[(0x69834)>>2]-(0|0);
-  if(io.cover)io.cover[335416]|=(z==0?1:2); if(z==0){pc=0x5236c; continue};
-case 0x51e3e:
+  if(io.cover)io.cover[335416]|=(z==0?1:2); if(z==0){break exit19};
+}
   z=I[(0x69840)>>2]-(0|0);
-  if(io.cover)io.cover[335429]|=(z<=0?1:2); if(z<=0){pc=0x52354; continue};
+  if(io.cover)io.cover[335429]|=(z<=0?1:2); if(z<=0){break exit177};
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]*F[(0x69a84)>>2];
   s[t]=s[t]+F[(0x69a74)>>2];
   F[(esp + 0xcc)>>2]=s[t]; t++;
   s[t-1]=0; t--;
   z=s[t]-F[(esp + 0xcc)>>2]; t++;
-  if(io.cover)io.cover[335472]|=(z>=0?1:2); if(z>=0){pc=0x51e88; continue};
+exit223: {
+  if(io.cover)io.cover[335472]|=(z>=0?1:2); if(z>=0){break exit223};
   s[t-1]=F[(esp + 0xcc)>>2]; t--;
   z=s[t]-F[(0x5fa6c)>>2]; t++;
-  if(io.cover)io.cover[335490]|=(z<0?1:2); if(z<0){pc=0x52354; continue};
-case 0x51e88:
+  if(io.cover)io.cover[335490]|=(z<0?1:2); if(z<0){break exit177};
+}
   s[t-1]=0; t--;
   z=s[t]-F[(esp + 0xcc)>>2]; t++;
-  if(io.cover)io.cover[335508]|=(z<0?1:2); if(z<0){pc=0x51eba; continue};
+exit224: {
+exit225: {
+exit226: {
+  if(io.cover)io.cover[335508]|=(z<0?1:2); if(z<0){break exit226};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[335517]|=(z>0?1:2); if(z>0){pc=0x51eba; continue};
+  if(io.cover)io.cover[335517]|=(z>0?1:2); if(z>0){break exit226};
   I[(esp + 0x34)>>2]=0x50|0;
   I[(esp + 0x30)>>2]=0x76dc0|0;
   eax=(esp + 0x30)|0;
   edx=0x63b44|0;
-  pc=0x51ed9; continue;
-case 0x51eba:
+  break exit225;
+}
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[335553]|=(z>0?1:2); if(z>0){pc=0x51ede; continue};
+  if(io.cover)io.cover[335553]|=(z>0?1:2); if(z>0){break exit224};
   I[(esp + 4)>>2]=0x50|0;
   I[(esp)>>2]=0x76dc0|0;
   eax=esp|0;
   edx=0x63b3c|0;
-case 0x51ed9:
-case 0x51ede:
+}
+}
   I[(0x76db0)>>2]=1|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[335599]|=(z==0?1:2); if(z==0){pc=0x51f0d; continue};
+exit227: {
+  if(io.cover)io.cover[335599]|=(z==0?1:2); if(z==0){break exit227};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[335608]|=(z==0?1:2); if(z==0){pc=0x51f03; continue};
+exit228: {
+  if(io.cover)io.cover[335608]|=(z==0?1:2); if(z==0){break exit228};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[335617]|=(z>0?1:2); if(z>0){pc=0x51f0d; continue};
-case 0x51f03:
+  if(io.cover)io.cover[335617]|=(z>0?1:2); if(z>0){break exit227};
+}
   eax=I[(0x7af94)>>2]|0;
-case 0x51f0d:
+}
   eax=2|0;
   throw Error("MODEL");
-  pc=0x528ae; continue;
-case 0x51f1c:
+  break exit18;
+}
   I[(0x7d7a8)>>2]=0xbf800000|0;
   I[(0x7e4c0)>>2]=ecx|0;
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[335667]|=(z==0?1:2); if(z==0){pc=0x521f7; continue};
+exit229: {
+exit230: {
+  if(io.cover)io.cover[335667]|=(z==0?1:2); if(z==0){break exit230};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[335680]|=(z==0?1:2); if(z==0){pc=0x51f4f; continue};
+exit231: {
+  if(io.cover)io.cover[335680]|=(z==0?1:2); if(z==0){break exit231};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[335689]|=(z>0?1:2); if(z>0){pc=0x521f7; continue};
-case 0x51f4f:
+  if(io.cover)io.cover[335689]|=(z>0?1:2); if(z>0){break exit230};
+}
   eax=0x63a34|0;
   edx=0x63b6c|0;
   s[t-1]=F[(0x5fa4c)>>2]; t--;
   s[t]=s[t]*F[(esp + 0x44)>>2];
-  F[(esp + 0x25c)>>2]=s[t]; t++;
+  localF[47]=s[t]; t++;
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[335734]|=(z!=0?1:2); if(z!=0){pc=0x5201a; continue};
-  s[t-1]=F[(esp + 0x25c)>>2]; t--;
+exit232: {
+exit233: {
+  if(io.cover)io.cover[335734]|=(z!=0?1:2); if(z!=0){break exit233};
+  s[t-1]=localF[47]; t--;
   s[t]=s[t]/F[(0x7d5a8)>>2];
   s[t]=Math.trunc(s[t]);
   I[(esp + 0x104)>>2]=s[t]; t++;
@@ -4433,11 +4731,12 @@ case 0x51f4f:
   z=esp=(esp+(0x24))|0;
   eax=0x63a1c|0;
   edx=1|0;
-  pc=0x521ab; continue;
-case 0x5201a:
+  break exit232;
+}
   z=I[(0x7af94)>>2]-(1|0);
-  if(io.cover)io.cover[335905]|=(z!=0?1:2); if(z!=0){pc=0x520c5; continue};
-  s[t-1]=F[(esp + 0x25c)>>2]; t--;
+exit234: {
+  if(io.cover)io.cover[335905]|=(z!=0?1:2); if(z!=0){break exit234};
+  s[t-1]=localF[47]; t--;
   s[t]=s[t]/F[(0x7aff0)>>2];
   s[t]=Math.trunc(s[t]);
   I[(esp + 0x104)>>2]=s[t]; t++;
@@ -4461,8 +4760,8 @@ case 0x5201a:
   z=esp=(esp+(0x24))|0;
   eax=0x63a1c|0;
   edx=1|0;
-  pc=0x521ab; continue;
-case 0x520c5:
+  break exit232;
+}
   s[t-1]=F[(0x68a74)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]*F[(0x69a7c)>>2];
@@ -4504,7 +4803,7 @@ case 0x520c5:
   edx=1|0;
   s[t-1]=F[(esp + 0x134)>>2]; t--;
   t++;
-case 0x521ab:
+}
   s[t-1]=F[(esp + 0x44)>>2]; t--;
   t++;
   s[t-1]=F[(0x7d79c)>>2]; t--;
@@ -4517,110 +4816,128 @@ case 0x521ab:
   eax=I[(0x7af94)>>2]|0;
   eax=0;
   esi=eax|0;
-  pc=0x521f9; continue;
-case 0x521f7:
+  break exit229;
+}
   z=esi=(esi^(esi))|0;
-case 0x521f9:
+}
   s[t-1]=F[(0x5fa50)>>2]; t--;
   z=s[t]-F[(esp + 0x4c)>>2]; t++;
-  if(io.cover)io.cover[336390]|=(z<=0?1:2); if(z<=0){pc=0x52215; continue};
-  I[(esp + 0x218)>>2]=0x3dcccccd|0;
-  pc=0x52220; continue;
-case 0x52215:
+exit235: {
+exit236: {
+  if(io.cover)io.cover[336390]|=(z<=0?1:2); if(z<=0){break exit236};
+  localI[30]=0x3dcccccd|0;
+  break exit235;
+}
   eax=I[(esp + 0x4c)>>2]|0;
-  I[(esp + 0x218)>>2]=eax|0;
-case 0x52220:
+  localI[30]=eax|0;
+}
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-F[(esp + 0x218)>>2]; t++;
-  if(io.cover)io.cover[336432]|=(z>=0?1:2); if(z>=0){pc=0x5223f; continue};
-  I[(esp + 0x21c)>>2]=0x41200000|0;
-  pc=0x5224d; continue;
-case 0x5223f:
-  eax=I[(esp + 0x218)>>2]|0;
-  I[(esp + 0x21c)>>2]=eax|0;
-case 0x5224d:
+  z=s[t]-localF[30]; t++;
+exit237: {
+exit238: {
+  if(io.cover)io.cover[336432]|=(z>=0?1:2); if(z>=0){break exit238};
+  localI[31]=0x41200000|0;
+  break exit237;
+}
+  eax=localI[30]|0;
+  localI[31]=eax|0;
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x21c)>>2];
-  F[(esp + 0x220)>>2]=s[t]; t++;
+  s[t]=s[t]/localF[31];
+  localF[32]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-F[(esp + 0x220)>>2]; t++;
-  if(io.cover)io.cover[336497]|=(z<=0?1:2); if(z<=0){pc=0x52280; continue};
-  I[(esp + 0x224)>>2]=0x358637bd|0;
-  pc=0x5228e; continue;
-case 0x52280:
-  eax=I[(esp + 0x220)>>2]|0;
-  I[(esp + 0x224)>>2]=eax|0;
-case 0x5228e:
+  z=s[t]-localF[32]; t++;
+exit239: {
+exit240: {
+  if(io.cover)io.cover[336497]|=(z<=0?1:2); if(z<=0){break exit240};
+  localI[33]=0x358637bd|0;
+  break exit239;
+}
+  eax=localI[32]|0;
+  localI[33]=eax|0;
+}
   s[t-1]=F[(0x5fa50)>>2]; t--;
-  eax=I[(esp + 0x224)>>2]|0;
+  eax=localI[33]|0;
   I[(0x7d5a4)>>2]=eax|0;
   z=s[t]-F[(esp + 0x4c)>>2]; t++;
-  if(io.cover)io.cover[336551]|=(z<=0?1:2); if(z<=0){pc=0x522b6; continue};
-  I[(esp + 0x228)>>2]=0x3dcccccd|0;
-  pc=0x522c1; continue;
-case 0x522b6:
+exit241: {
+exit242: {
+  if(io.cover)io.cover[336551]|=(z<=0?1:2); if(z<=0){break exit242};
+  localI[34]=0x3dcccccd|0;
+  break exit241;
+}
   eax=I[(esp + 0x4c)>>2]|0;
-  I[(esp + 0x228)>>2]=eax|0;
-case 0x522c1:
+  localI[34]=eax|0;
+}
   s[t-1]=F[(0x5fa54)>>2]; t--;
-  z=s[t]-F[(esp + 0x228)>>2]; t++;
-  if(io.cover)io.cover[336593]|=(z>=0?1:2); if(z>=0){pc=0x522e0; continue};
-  I[(esp + 0x22c)>>2]=0x41200000|0;
-  pc=0x522ee; continue;
-case 0x522e0:
-  eax=I[(esp + 0x228)>>2]|0;
-  I[(esp + 0x22c)>>2]=eax|0;
-case 0x522ee:
+  z=s[t]-localF[34]; t++;
+exit243: {
+exit244: {
+  if(io.cover)io.cover[336593]|=(z>=0?1:2); if(z>=0){break exit244};
+  localI[35]=0x41200000|0;
+  break exit243;
+}
+  eax=localI[34]|0;
+  localI[35]=eax|0;
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
-  s[t]=s[t]/F[(esp + 0x22c)>>2];
-  F[(esp + 0x230)>>2]=s[t]; t++;
+  s[t]=s[t]/localF[35];
+  localF[36]=s[t]; t++;
   s[t-1]=F[(0x5fa58)>>2]; t--;
-  z=s[t]-F[(esp + 0x230)>>2]; t++;
-  if(io.cover)io.cover[336658]|=(z<=0?1:2); if(z<=0){pc=0x52321; continue};
-  I[(esp + 0x234)>>2]=0x358637bd|0;
-  pc=0x5232f; continue;
-case 0x52321:
-  eax=I[(esp + 0x230)>>2]|0;
-  I[(esp + 0x234)>>2]=eax|0;
-case 0x5232f:
-  eax=I[(esp + 0x234)>>2]|0;
+  z=s[t]-localF[36]; t++;
+exit245: {
+exit246: {
+  if(io.cover)io.cover[336658]|=(z<=0?1:2); if(z<=0){break exit246};
+  localI[37]=0x358637bd|0;
+  break exit245;
+}
+  eax=localI[36]|0;
+  localI[37]=eax|0;
+}
+  eax=localI[37]|0;
   I[(0x7d79c)>>2]=eax|0;
   eax=I[(esp + 0x88)>>2]|0;
   I[(0x7d7c8)>>2]=eax|0;
   eax=I[(esp + 0x6c)>>2]|0;
   I[(0x7d7cc)>>2]=eax|0;
-case 0x52350:
+}
   z=esi&esi;
-  if(io.cover)io.cover[336722]|=(z!=0?1:2); if(z!=0){pc=0x5236c; continue};
-case 0x52354:
+  if(io.cover)io.cover[336722]|=(z!=0?1:2); if(z!=0){break exit19};
+}
   s[t-1]=F[(0x7d79c)>>2]; t--;
   s[t]=s[t]*F[(0x5fa08)>>2];
   F[(esp + 0xd8)>>2]=s[t]; t++;
-  pc=0x4ea7d; continue;
-case 0x5236c:
+  continue repeat20;
+  break repeat20;
+}
+}
   z=I[(0x749a0)>>2]-(0|0);
-  if(io.cover)io.cover[336755]|=(z<=0?1:2); if(z<=0){pc=0x5239a; continue};
+exit247: {
+  if(io.cover)io.cover[336755]|=(z<=0?1:2); if(z<=0){break exit247};
   z=I[(0x7d7e4)>>2]-(0|0);
-  if(io.cover)io.cover[336764]|=(z==0?1:2); if(z==0){pc=0x5239a; continue};
+  if(io.cover)io.cover[336764]|=(z==0?1:2); if(z==0){break exit247};
   z=I[(0x76ca0)>>2]-(0|0);
-  if(io.cover)io.cover[336773]|=(z==0?1:2); if(z==0){pc=0x52390; continue};
+exit248: {
+  if(io.cover)io.cover[336773]|=(z==0?1:2); if(z==0){break exit248};
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[336782]|=(z>0?1:2); if(z>0){pc=0x5239a; continue};
-case 0x52390:
+  if(io.cover)io.cover[336782]|=(z>0?1:2); if(z>0){break exit247};
+}
   eax=I[(0x7af94)>>2]|0;
-case 0x5239a:
+}
   z=I[(0x75410)>>2]-(1|0);
-  if(io.cover)io.cover[336801]|=(z!=0?1:2); if(z!=0){pc=0x5241d; continue};
+exit249: {
+  if(io.cover)io.cover[336801]|=(z!=0?1:2); if(z!=0){break exit249};
   z=I[(0x69834)>>2]-(0|0);
-  if(io.cover)io.cover[336814]|=(z!=0?1:2); if(z!=0){pc=0x523d9; continue};
+exit250: {
+  if(io.cover)io.cover[336814]|=(z!=0?1:2); if(z!=0){break exit250};
   I[(esp + 0x300)>>2]=3|0;
   I[(esp + 0x190)>>2]=3|0;
   eax=(esp + 0x300)|0;
   edx=(esp + 0x190)|0;
   esp-=4; SENINP();
-case 0x523d9:
+}
   z=I[(0x69838)>>2]-(0|0);
-  if(io.cover)io.cover[336864]|=(z!=0?1:2); if(z!=0){pc=0x5241d; continue};
+  if(io.cover)io.cover[336864]|=(z!=0?1:2); if(z!=0){break exit249};
   s[t-1]=F[(0x74978)>>2]; t--;
   s[t]=s[t]/F[(0x68a74)>>2];
   F[(0x69a7c)>>2]=s[t]; t++;
@@ -4629,25 +4946,28 @@ case 0x523d9:
   eax=(esp + 0x300)|0;
   edx=(esp + 0x190)|0;
   esp-=4; SENINP();
-case 0x5241d:
+}
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]*F[(0x69a84)>>2];
   s[t]=s[t]+F[(0x69a74)>>2];
   s[t]=s[t]+F[(0x5fa0c)>>2];
   F[(esp + 0xe4)>>2]=s[t]; t++;
   z=I[(0x7d7e8)>>2]-(0|0);
-  if(io.cover)io.cover[336963]|=(z==0?1:2); if(z==0){pc=0x52463; continue};
+exit251: {
+  if(io.cover)io.cover[336963]|=(z==0?1:2); if(z==0){break exit251};
   I[(esp + 0x300)>>2]=0|0;
   eax=(esp + 0x300)|0;
   edx=(esp + 0xe4)|0;
   esp-=4; OXDIFT();
-case 0x52463:
+}
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   edi=eax|0;
   z=eax-(1|0);
-  if(io.cover)io.cover[337013]|=(z<0?1:2); if(z<0){pc=0x52607; continue};
-case 0x5247b:
+exit252: {
+  if(io.cover)io.cover[337013]|=(z<0?1:2); if(z<0){break exit252};
+repeat253: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=(esp + 0x78)|0;
   edx=(esp + 0xe4)|0;
   esp-=4; OXDIFT();
@@ -4656,39 +4976,43 @@ case 0x5247b:
   ebx=I[(eax*4 + 0x749a8)>>2]|0;
   edx=(ebx*4)|0;
   z=s[t]-F[(edx + 0x7d570)>>2]; t++;
-  if(io.cover)io.cover[337064]|=(z==0?1:2); if(z==0){pc=0x524b7; continue};
+exit254: {
+exit255: {
+exit256: {
+exit257: {
+  if(io.cover)io.cover[337064]|=(z==0?1:2); if(z==0){break exit257};
   s[t-1]=1; t--;
   z=s[t]-F[(edx + 0x7af9c)>>2]; t++;
-  if(io.cover)io.cover[337077]|=(z<0?1:2); if(z<0){pc=0x5250f; continue};
-case 0x524b7:
+  if(io.cover)io.cover[337077]|=(z<0?1:2); if(z<0){break exit256};
+}
   edx=Math.imul(ebx,6);
   s[t-1]=0; t--;
   edx=(edx*4)|0;
   z=s[t]-F[(edx + 0x7d6a0)>>2]; t++;
-  if(io.cover)io.cover[337100]|=(z<0?1:2); if(z<0){pc=0x5250f; continue};
+  if(io.cover)io.cover[337100]|=(z<0?1:2); if(z<0){break exit256};
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x7d6a4)>>2]; t++;
-  if(io.cover)io.cover[337113]|=(z<0?1:2); if(z<0){pc=0x5250f; continue};
+  if(io.cover)io.cover[337113]|=(z<0?1:2); if(z<0){break exit256};
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x7d6a8)>>2]; t++;
-  if(io.cover)io.cover[337126]|=(z<0?1:2); if(z<0){pc=0x5250f; continue};
+  if(io.cover)io.cover[337126]|=(z<0?1:2); if(z<0){break exit256};
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x7d6ac)>>2]; t++;
-  if(io.cover)io.cover[337139]|=(z<0?1:2); if(z<0){pc=0x5250f; continue};
+  if(io.cover)io.cover[337139]|=(z<0?1:2); if(z<0){break exit256};
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x7d6b0)>>2]; t++;
-  if(io.cover)io.cover[337152]|=(z<0?1:2); if(z<0){pc=0x5250f; continue};
+  if(io.cover)io.cover[337152]|=(z<0?1:2); if(z<0){break exit256};
   s[t-1]=0; t--;
   z=s[t]-F[(edx + 0x7d6b4)>>2]; t++;
-  if(io.cover)io.cover[337165]|=(z>=0?1:2); if(z>=0){pc=0x52520; continue};
-case 0x5250f:
+  if(io.cover)io.cover[337165]|=(z>=0?1:2); if(z>=0){break exit255};
+}
   eax=I[(esp + 0x78)>>2]|0;
   I[(eax*4 + 0x6d5bc)>>2]=1|0;
-  pc=0x5252f; continue;
-case 0x52520:
+  break exit254;
+}
   eax=I[(esp + 0x78)>>2]|0;
   I[(eax*4 + 0x6d5bc)>>2]=0|0;
-case 0x5252f:
+}
   eax=I[(0x7af70)>>2]|0;
   z=eax=(eax+(1))|0;
   I[(esp + 0x300)>>2]=eax|0;
@@ -4720,22 +5044,26 @@ case 0x5252f:
   edx=(edx*4)|0;
   ebx=(ebx*4)|0;
   z=s[t]-F[(ebx + 0x6f1e0)>>2]; t++;
-  if(io.cover)io.cover[337347]|=(z==0?1:2); if(z==0){pc=0x525e6; continue};
+exit258: {
+exit259: {
+  if(io.cover)io.cover[337347]|=(z==0?1:2); if(z==0){break exit259};
   s[t-1]=F[(ebx + 0x71760)>>2]; t--;
   s[t]=s[t]/F[(ebx + 0x6f1e0)>>2];
   eax=I[(edx + 0x749a8)>>2]|0;
   s[t]=s[t]*F[(eax*4 + 0x7d69c)>>2];
   F[(edx + 0x7431c)>>2]=s[t]; t++;
-  pc=0x525f9; continue;
-case 0x525e6:
+  break exit258;
+}
   eax=I[(edx + 0x749a8)>>2]|0;
   ebx=I[(eax*4 + 0x7d69c)>>2]|0;
   I[(edx + 0x7431c)>>2]=ebx|0;
-case 0x525f9:
+}
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
   z=edi-(I[(esp + 0x78)>>2]|0);
-  if(io.cover)io.cover[337409]|=(z>=0?1:2); if(z>=0){pc=0x5247b; continue};
-case 0x52607:
+  if(io.cover)io.cover[337409]|=(z>=0?1:2); if(z>=0){continue repeat253};
+  break repeat253;
+}
+}
   I[(esp + 0x300)>>2]=0xffffffff|0;
   eax=(esp + 0x300)|0;
   edx=(esp + 0xe4)|0;
@@ -4747,49 +5075,56 @@ case 0x52607:
   z=eax=(eax+(0x6f1e0))|0;
   esp-=4; OED();
   z=I[(0x7d804)>>2]-(0|0);
-  if(io.cover)io.cover[337481]|=(z==0?1:2); if(z==0){pc=0x52652; continue};
+exit260: {
+exit261: {
+  if(io.cover)io.cover[337481]|=(z==0?1:2); if(z==0){break exit261};
   esp-=4; PDCON1();
-  pc=0x52661; continue;
-case 0x52652:
+  break exit260;
+}
   eax=0x81860|0;
   edx=0x82560|0;
   esp-=4; PDCON2();
-case 0x52661:
+}
   eax=I[(0x749a8)>>2]|0;
   I[(esp + 0x78)>>2]=1|0;
   z=eax-(1|0);
-  if(io.cover)io.cover[337521]|=(z<0?1:2); if(z<0){pc=0x52873; continue};
+exit262: {
+  if(io.cover)io.cover[337521]|=(z<0?1:2); if(z<0){break exit262};
   edi=4|0;
-  I[(esp + 0x28c)>>2]=0x190|0;
+  localI[59]=0x190|0;
   edx=I[(0x749a0)>>2]|0;
   ebp=I[(0x749a4)>>2]|0;
   eax=(eax*4)|0;
   z=edx=(edx+(1))|0;
-  I[(esp + 0x290)>>2]=eax|0;
-  I[(esp + 0x278)>>2]=edx|0;
-case 0x526a9:
+  localI[60]=eax|0;
+  localI[54]=edx|0;
+repeat263: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   eax=I[(edi + 0x749a8)>>2]|0;
   edx=(eax*4)|0;
   z=I[(edx + 0x7d7e8)>>2]-(0|0);
-  if(io.cover)io.cover[337597]|=(z==0?1:2); if(z==0){pc=0x52854; continue};
+exit264: {
+  if(io.cover)io.cover[337597]|=(z==0?1:2); if(z==0){break exit264};
   eax=Math.imul(eax,6);
-  ebx=I[(esp + 0x28c)>>2]|0;
+  ebx=localI[59]|0;
   ecx=(eax*4)|0;
-  eax=I[(esp + 0x278)>>2]|0;
+  eax=localI[54]|0;
   ebx=(ebx*4)|0;
   eax=(eax*4)|0;
   z=ebx=(ebx+(eax))|0;
   z=I[(edx + 0x6978c)>>2]-(0|0);
-  if(io.cover)io.cover[337650]|=(z<=0?1:2); if(z<=0){pc=0x527b4; continue};
+exit265: {
+  if(io.cover)io.cover[337650]|=(z<=0?1:2); if(z<=0){break exit265};
   edx=I[(0x749a4)>>2]|0;
-  I[(esp + 0x238)>>2]=edx|0;
-  edx=I[(esp + 0x278)>>2]|0;
-  z=edx-(I[(esp + 0x238)>>2]|0);
-  if(io.cover)io.cover[337683]|=(z>0?1:2); if(z>0){pc=0x52854; continue};
+  localI[38]=edx|0;
+  edx=localI[54]|0;
+  z=edx-(localI[38]|0);
+  if(io.cover)io.cover[337683]|=(z>0?1:2); if(z>0){break exit264};
   edx=ecx|0;
-  ecx=I[(esp + 0x238)>>2]|0;
+  ecx=localI[38]|0;
   ecx=(ecx*4)|0;
-case 0x52729:
+repeat266: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edx + 0x7d6a0)>>2]; t--;
   s[t]=s[t]*F[(eax + 0x74334)>>2];
   s[t-1]=F[(edx + 0x7d6a4)>>2]; t--;
@@ -4823,14 +5158,17 @@ case 0x52729:
   z=eax=(eax+(4))|0;
   F[(ebx + 0x71758)>>2]=s[t]; t++;
   z=eax-(ecx|0);
-  if(io.cover)io.cover[337833]|=(z>0?1:2); if(z>0){pc=0x52854; continue};
-  pc=0x52729; continue;
-case 0x527b4:
-  z=ebp-(I[(esp + 0x278)>>2]|0);
-  if(io.cover)io.cover[337851]|=(z<0?1:2); if(z<0){pc=0x52854; continue};
+  if(io.cover)io.cover[337833]|=(z>0?1:2); if(z>0){break exit264};
+  continue repeat266;
+  break repeat266;
+}
+}
+  z=ebp-(localI[54]|0);
+  if(io.cover)io.cover[337851]|=(z<0?1:2); if(z<0){break exit264};
   edx=ecx|0;
   ecx=(ebp*4)|0;
-case 0x527ca:
+repeat267: for(;;){
+  if(--budget<0)throw Error("LIMIT");
   s[t-1]=F[(edx + 0x7d6a0)>>2]; t--;
   s[t]=s[t]*F[(eax + 0x74334)>>2];
   s[t-1]=F[(edx + 0x7d6a4)>>2]; t--;
@@ -4862,14 +5200,18 @@ case 0x527ca:
   z=eax=(eax+(4))|0;
   F[(ebx + 0x71758)>>2]=s[t]; t++;
   z=eax-(ecx|0);
-  if(io.cover)io.cover[337998]|=(z<=0?1:2); if(z<=0){pc=0x527ca; continue};
-case 0x52854:
-  z=I[(esp + 0x28c)>>2]=(I[(esp + 0x28c)>>2]+(0x190))|0;
+  if(io.cover)io.cover[337998]|=(z<=0?1:2); if(z<=0){continue repeat267};
+  break repeat267;
+}
+}
+  z=localI[59]=(localI[59]+(0x190))|0;
   z=edi=(edi+(4))|0;
   z=I[(esp + 0x78)>>2]=(I[(esp + 0x78)>>2]+(1))|0;
-  z=edi-(I[(esp + 0x290)>>2]|0);
-  if(io.cover)io.cover[338029]|=(z<=0?1:2); if(z<=0){pc=0x526a9; continue};
-case 0x52873:
+  z=edi-(localI[60]|0);
+  if(io.cover)io.cover[338029]|=(z<=0?1:2); if(z<=0){continue repeat263};
+  break repeat263;
+}
+}
   s[t-1]=F[(0x69a78)>>2]; t--;
   s[t]=s[t]*F[(0x69a84)>>2];
   s[t]=s[t]+F[(0x69a74)>>2];
@@ -4879,11 +5221,11 @@ case 0x52873:
   edx=(esp + 0x190)|0;
   esp-=4; SETDOC();
   z=esi&esi;
-  if(io.cover)io.cover[338092]|=(z==0?1:2); if(z==0){pc=0x528b8; continue};
-case 0x528ae:
+  if(io.cover)io.cover[338092]|=(z==0?1:2); if(z==0){break exit17};
+}
   eax=I[(esp + 0x38)>>2]|0;
   I[(eax)>>2]=1|0;
-case 0x528b8:
+}
   z=esp=(esp+(0x320))|0;
   ebp=I[esp>>2]; esp+=4;
   edi=I[esp>>2]; esp+=4;
@@ -4891,7 +5233,7 @@ case 0x528b8:
   ecx=I[esp>>2]; esp+=4;
   ebx=I[esp>>2]; esp+=4;
   esp+=4; return;
-default: throw Error("BRANCH")}}}
+}
 function EPI(){let pc=0x54b20; for(;;){
 if(--budget<0)throw Error("LIMIT"); switch(pc){
 case 0x54b20:
