@@ -66,6 +66,7 @@ if __name__=='__main__':
     reports=[]
     scenarios=('cancel','history','wafer','section','profiles') if '--views' in sys.argv else ('start','project','oxidation','active')
     if '--io' in sys.argv:scenarios=('sims','gds','draft','language','csv')
+    if '--compute' in sys.argv:scenarios=('mesh','search','report','macro','materials','warm')
     for scenario in scenarios:
         if '--repeat' in sys.argv and scenario in ('start','project'):continue
         group=[]

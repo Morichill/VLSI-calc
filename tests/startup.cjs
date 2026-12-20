@@ -5,7 +5,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const [exe,dir,mode,scenario]=process.argv.slice(2);
 async function trial(){
   const io=require('./io_cases.cjs');
-  const views=io.names.includes(scenario)?io:require('./view_cases.cjs');
+  const compute=require('./compute_cases.cjs');
+  const views=compute.names.includes(scenario)?compute:io.names.includes(scenario)?io:require('./view_cases.cjs');
   const interactive=views.names.includes(scenario);
   const heavy=scenario!=='start';
   const repeat=interactive||scenario==='oxidation'||scenario==='active';
@@ -65,7 +66,7 @@ async function trial(){
       await p.click('#project');
       await p.waitForSelector('#projectInput',{state:'attached'});
       await p.click('#close');
-      samples.push({inputMs:operation?.inputMs,cancelMs:operation?.cancelMs,readyMs,lagMs:await p.evaluate(()=>Math.round(window.maxLag||0)),fileReadMs:operation?.readMs??await p.evaluate(()=>typeof projectReadMs==='number'?projectReadMs:null),heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,
+      samples.push({fileRoundTripMs:operation?.fileMs,inputMs:operation?.inputMs,cancelMs:operation?.cancelMs,readyMs,lagMs:await p.evaluate(()=>Math.round(window.maxLag||0)),fileReadMs:operation?.readMs??await p.evaluate(()=>typeof projectReadMs==='number'?projectReadMs:null),heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,
         documents:dom.documents,clickMs:Math.round(performance.now()-t)});
     }
     const result=await p.evaluate(async()=>{
