@@ -152,9 +152,10 @@ function studioDraw(){
     const cells=xs=>xs.map(v=>'<td>'+fmt(v,6)+'</td>').join('');
     const body=sens?s.metrics.map(m=>'<tr><td>'+m.name+'</td><td>'+fmt(m.value,6)+'</td>'+m.coeff.map(x=>'<td style="background:rgba('+(x<0?'255,140,50,':'13,179,164,')+Math.min(.46,.45*Math.abs(x))+')">'+fmt(x,5)+'</td>').join('')+'</tr>').join(''):
       s.history.map((m,i)=>'<tr '+(m.error===s.best.error?'class="best"':'')+'><td>'+i+'</td><td>'+fmt(m.error,6)+'</td>'+cells(m.x)+'</tr>').join('');
-    return '<h3>'+tr('line')+' '+s.line+'</h3>'+(sens?'':convergence(s)+'<p><b>'+tr('best')+' · '+fmt(s.best.error,6)+'</b> &nbsp; '+s.params.map((v,i)=>esc(v.key)+' = '+fmt(s.best.x[i],6)+' '+esc(v.unit)).join(', ')+'</p><button class="primary" data-best="'+k+'">'+tr('use')+'</button>')+
+    return '<h3>'+tr('line')+' '+s.line+'</h3>'+(sens?'':convergence(s)+'<p><b>'+tr('best')+' · '+fmt(s.best.error,6)+'</b> &nbsp; '+s.params.map((v,i)=>esc(v.key)+' = '+fmt(s.best.x[i],6)+' '+esc(v.unit)).join(', ')+'</p><button class="primary" data-best="'+k+'">'+tr('use')+'</button>'+branchControls(s,k))+
       '<div class="gridScroll"><table><thead><tr><th>#</th><th>'+tr(sens?'baseline':'error')+'</th>'+th+'</tr></thead><tbody>'+body+'</tbody></table></div>';
   }).join('')+(studies.length?'':'<button id="startStudy" class="primary">'+tr('params')+'</button>');
+  if(!sens)bindBranches(panel,studies);
   panel.querySelectorAll('[data-best]').forEach(el=>el.onclick=()=>{
     $('editor').value=studies[+el.dataset.best].source;mark();switchView('visual');run();
   });

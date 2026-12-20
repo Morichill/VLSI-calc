@@ -77,7 +77,7 @@ function saveRunError(){
  if(Object.keys(item).every(k=>entries.at(-1)?.[k]===item[k]))return;
  delete navigation().cursor;
  entries.push(item);if(entries.length>16)entries.shift();
- navLog('RUN_ERROR');
+ navLog(lastError.endsWith('|LIMIT|STEPS 1000')?'STEPS_LIMIT':'RUN_ERROR');
 }
 function errorMessage(error){
  const [l,key,info]=error.split('|');
@@ -102,6 +102,7 @@ function errorHistory(latest=false){
   $('olderError').disabled=!i;$('newerError').disabled=i===list.length-1;
   $('olderError').onclick=()=>{i--;navLog('ERROR_BACK');show()};
   $('newerError').onclick=()=>{i++;navLog('ERROR_NEXT');show()};
+  if(i===list.length-1&&lastError===e.error)bindLimit(e);
   $('goError').disabled=line<0;
   $('goError').onclick=()=>{
    $('dialog').close();switchView('code');

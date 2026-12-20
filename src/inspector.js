@@ -130,19 +130,24 @@ function decorateFields(b,keys){
       selector.id='unit'+j;selector.ariaLabel=tr('fieldUnit')+' '+k;
       selector.innerHTML=choices.map(u=>opt(u,u)).join('');controls.append(selector);
       const sync=()=>{selector.value=canonicalUnit(splitValue(el.value)?.[2]||kind)};
-      el.addEventListener('input',sync);sync();
+      let anchor=el.value,converting=false;
+      el.addEventListener('input',()=>{if(!converting)anchor=el.value;sync()});sync();
       selector.onchange=()=>{
-        const m=splitValue(el.value);if(!m)return;
+        const m=splitValue(anchor);if(!m)return sync();
         const current=canonicalUnit(m[2]||kind),unit=selector.value;
         if(!choices.includes(current))return sync();
         const val=Number(m[1].replace(/[dD]/,'e'))*(unitScale[current]||1)/(unitScale[unit]||1);
-        el.value=fmt(val,13)+unit+(m[3]||'');el.dispatchEvent(new Event('input',{bubbles:true}));
+        if(!Number.isFinite(val)||(!val&&Number(m[1].replace(/[dD]/,'e'))))return sync();
+        converting=true;
+        el.value=current===unit?anchor:fmt(val,16)+unit+(m[3]||'');
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+        converting=false;navLog('UNIT_CHANGE');
       };
     }
     row.querySelector('span').insertAdjacentHTML('beforeend','<button type="button" class="termHelp" title="'+tr('help')+'">?</button>');
     row.querySelector('.termHelp').onclick=e=>{e.preventDefault();termDialog(b.cmd,k)};
     const reset=document.createElement('button');reset.type='button';reset.innerHTML=icon('undo');reset.id='resetField'+j;reset.title=reset.ariaLabel=tr('restoreOne');
-    reset.onclick=e=>{e.preventDefault();el.value=b.p[k];el.dispatchEvent(new Event('input',{bubbles:true}))};controls.append(reset);
+    reset.onclick=e=>{e.preventDefault();if(choices)navLog('UNIT_RESET');el.value=b.p[k];el.dispatchEvent(new Event('input',{bubbles:true}))};controls.append(reset);
   }
   const update=()=>{
     const hidden=disabledFields(b.cmd,formValues(b,keys));

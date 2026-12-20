@@ -173,7 +173,7 @@ function cancel(){
   worker?.terminate();worker=null;progress='';
 }
 function mark(){
-  invalidateNavigation();
+  invalidateNavigation();delete recState().trial;
   debugStop=null;docs[active].stale=true;remember();cancel();scheduleDraft();changed=true;lastError='';result=null;statusText();stages();draw();
 }
 $('editor').oninput=()=>{mark();flow()};

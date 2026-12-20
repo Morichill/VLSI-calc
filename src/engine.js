@@ -52,6 +52,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       if(!rest||/^[#!*]/.test(rest))return;
       const cmd=rest.match(/^([A-Za-z][-A-Za-z0-9/]*)\b(?!\s*=)/);
       if(cmd){
+        if(steps.length===1000)fail('LIMIT','STEPS 1000');
         steps.push({line,cmd:cmd[1].toUpperCase(),p:{}});
         rest=rest.slice(cmd[0].length).trim();
       }
@@ -66,7 +67,6 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
         rest=rest.slice(kv[0].length);
       }
     });
-    if(steps.length>500)fail('LIMIT');
   }
   function profile(file){
     const key=inputPath(String(file));
@@ -870,7 +870,7 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
       const val=(key,def,unit='')=>{
         if(!(key in p))return def;
         const raw=p[key].replace(/[µμ]/g,'u');
-        const v=unit==='um'&&/nm$/i.test(raw)?Number(raw.slice(0,-2))/1000:
+        const v=unit==='um'&&/nm$/i.test(raw)?Number(raw.slice(0,-2).replace(/[dD]/,'e'))/1000:
           Number(raw.replace(new RegExp(unit+'$','i'),'').replace(/[dD]/,'e'));
         if(!Number.isFinite(v))fail('VALUE',key);
         return v;
@@ -914,7 +914,10 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
       }
       const opt=kernelFactory(),f=opt.F,i=opt.I;
       i[0x75414/4]=n;i[0x76ca0/4]=1;i[0x69838/4]=3;
-      f.set(start,0x755c0/4);f[0x69a70/4]=accuracy;f[0x69a78/4]=signif;f[0x69a7c/4]=limit;
+      // OPTIM stores its directions in REAL*4. Scale before rounding, just
+      // as the flat ICE export does. Keep the UI vectors in the input units.
+      const factors=selected.map(({unit})=>({nm:.001,ev:.001,s:1/60,h:60}[unit.toLowerCase()]??1));
+      f.set(start.map((v,k)=>v*factors[k]),0x755c0/4);f[0x69a70/4]=accuracy;f[0x69a78/4]=signif;f[0x69a7c/4]=limit;
       study.accuracy=accuracy;study.history=[];
       let x=start;
       for(let j=0;j<=limit;j++){
@@ -943,7 +946,7 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
           step:Array.from({length:n},(_,k)=>f[0x85330/4+20*(k+1)+direction]),
           stop:i[0x90000/4],bounds:i[0x90004/4]};
         if(i[0x90000/4]||error<=accuracy)break;
-        x=Array.from(f.slice(0x769c0/4,0x769c0/4+n));
+        x=Array.from(f.subarray(0x769c0/4,0x769c0/4+n),(v,k)=>v/factors[k]);
       }
       study.source=render(study.best.x,rows.length,true);
     }
