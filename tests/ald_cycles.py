@@ -44,7 +44,8 @@ with studio() as p:
     p.click('#growthStack')
     p.click('#useStack')
     state=p.evaluate('projectState()')
-    assert [q['name'] for q in state['routes'][state['active']]['films']]==['Al2O3','HfO2']*4
+    # Depth increases from the surface, so the last deposited layer comes first.
+    assert [q['name'] for q in state['routes'][state['active']]['films']]==['HfO2','Al2O3']*4
     p.evaluate('s=>hydrate(s)',json.dumps(state))
     p.wait_for_selector('#canvas svg')
     p.click('#coatings')
