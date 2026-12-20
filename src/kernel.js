@@ -42,6 +42,7 @@ function extendedDifference(a,b,c,d){
   return Number(diff)*2**-149;
 }
 
+const watcomMessages={"1536":"CP-01 program abnormally terminated","3840":"EX-01 zero**J where J <= 0 is not allowed","3841":"EX-02 X**Y where X < 0.0, Y is not of type INTEGER, is not allowed","3842":"EX-03 (0,0)**Y where Y is not real is not allowed","4352":"FM-01 missing delimiter in format string, comma assumed","4353":"FM-02 missing or invalid constant","4354":"FM-03 Ew.dDe format code is not FORTRAN 77 standard","4355":"FM-04 missing decimal point","4356":"FM-05 missing or invalid edit descriptor in format string","4357":"FM-06 unrecognizable edit descriptor in format string","4358":"FM-07 invalid repeat specification","4359":"FM-08 $ or \\ format code is not FORTRAN 77 standard","4360":"FM-09 invalid field modifier","4362":"FM-11 repeat specification not allowed for this format code","4364":"FM-13 no closing quote on apostrophe edit descriptor","4365":"FM-14 field count greater than 256 is invalid","4366":"FM-15 invalid field width specification","4367":"FM-16 Z format code is not FORTRAN 77 standard","4368":"FM-17 FORMAT statement exceeds allotted storage size","4369":"FM-18 format specification not allowed on input","4370":"FM-19 FORMAT missing repeatable edit descriptor","4371":"FM-20 missing constant before X edit descriptor, 1 assumed","5888":"IO-01 BACKSPACE statement requires sequential access mode","5889":"IO-02 input/output is already active","5890":"IO-03 ENDFILE statement requires sequential access mode","5891":"IO-04 formatted connection requires formatted input/output statements","5892":"IO-05 unformatted connection requires unformatted input/output statements","5893":"IO-06 REWIND statement requires sequential access","5894":"IO-07 bad character in input field","5895":"IO-08 BLANK specifier requires FORM specifier to be 'FORMATTED'","5896":"IO-09 system file error - %s1","5897":"IO-10 format specification does not match data type","5898":"IO-11 input item does not match the data type of list variable","5899":"IO-12 internal file is full","5900":"IO-13 RECL specifier is invalid","5901":"IO-14 invalid STATUS specifier in CLOSE statement","5902":"IO-15 unit specified is not connected","5903":"IO-16 attempt to perform data transfer past end of file","5904":"IO-17 invalid RECL specifier/ACCESS specifier combination","5905":"IO-18 REC specifier required in direct access input/output statements","5906":"IO-19 REC specifier not allowed in sequential access input/output statements","5907":"IO-20 %s1 specifier may not change in a subsequent OPEN statement","5908":"IO-21 invalid STATUS specifier for given file","5909":"IO-22 invalid STATUS specifier/FILE specifier combination","5910":"IO-23 record size exceeded during unformatted input/output","5911":"IO-24 unit specified does not exist","5912":"IO-25 REC specifier is invalid","5913":"IO-26 UNIT specifier is invalid","5914":"IO-27 formatted record or format edit descriptor is too large for record size","5915":"IO-28 illegal '%s1=' specifier","5916":"IO-29 invalid CARRIAGECONTROL specifier/FORM specifier combination","5917":"IO-30 i/o operation not consistent with file attributes","5918":"IO-31 symbol %s1 not found in NAMELIST","5919":"IO-32 syntax error during NAMELIST-directed input","5920":"IO-33 subscripting error during NAMELIST-directed i/o","5921":"IO-34 substring error during NAMELIST-directed i/o","5922":"IO-35 BLOCKSIZE specifier is invalid","5923":"IO-36 invalid operation for files with no record structure","6144":"KO-01 floating-point divide by zero","6145":"KO-02 floating-point overflow","6146":"KO-03 floating-point underflow","6147":"KO-04 integer divide by zero","6148":"KO-05 program interrupted from keyboard","6149":"KO-06 integer overflow","6400":"LI-01 argument must be greater than zero","6401":"LI-02 absolute value of argument to arcsine, arccosine must not exceed one","6402":"LI-03 argument must not be negative","6403":"LI-04 argument(s) must not be zero","6404":"LI-05 argument of CHAR must be in the range zero to 255","6408":"LI-09 length of ICHAR argument greater than one","6913":"MO-02 dynamic memory exhausted","6915":"MO-04 attempt to deallocate an unallocated array","6916":"MO-05 attempt to allocate an already allocated array","7169":"PC-02 missing or misplaced opening parenthesis","7171":"PC-04 unmatched parentheses","9218":"SS-03 subscript expression out of range; %s1 does not exist","9219":"SS-04 substring expression (%i1:%i2) is out of range","9730":"SV-03 invalid subscript expression","9736":"SV-09 limit of 65535 elements per dimension has been exceeded"};
 // Watcom formatted sequential I/O for the lifted interchange routines.
 // Logical units live entirely in memory, never on the host file system.
 const io=(()=>{
@@ -251,14 +252,15 @@ const io=(()=>{
   }
   // Watcom IF@DPOW dispatches exceptional operands to 16A58.
   // 16A58 returns +0 on overflow with a negative exponent.
-  function runtimeError(code){
-    const text={
-      0x0600:'CP-01 program abnormally terminated',
-      0x0f00:'EX-01 zero**J where J <= 0 is not allowed',
-      0x0f01:'EX-02 X**Y where X < 0.0, Y is not of type INTEGER, is not allowed',
-      0x1801:'KO-02 floating-point overflow'
-    }[code];
-    if(!text)throw RangeError('RTErr');
+  function runtimeError(code,...args){
+    const template=watcomMessages[code];
+    if(!Number.isInteger(code)||!template)throw RangeError('RTErr');
+    const text=template.replace(/%([si])([12])/g,(_,type,index)=>{
+      const value=args[index-1];
+      if(type==='i'&&Number.isInteger(value))return String(value>>>0);
+      if(type==='s'&&typeof value==='string')return value.split('\0')[0];
+      throw RangeError('RTErr argument');
+    });
     const flags=I[0x7e6c4>>2]|=0x20;
     return {code,line:'*ERR* '+text,resume:!!(flags&0x80)};
   }

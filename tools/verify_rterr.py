@@ -1,6 +1,7 @@
 """Exercise the Watcom diagnostics without writing to a host stream."""
 from win386 import Machine,SP,PC,END,R
-from lift import sym
+from lift import sym,data
+from watcom_errors import messages
 import json,sys
 from pathlib import Path
 
@@ -18,15 +19,20 @@ m.hook('StdWriteNL_',capture)
 m.hook('StdFlush_',lambda:m.ret())
 m.hook('Suicide_',m.m.emu_stop)
 cases=[]
-for code in (0xf00,0xf01,0x1801,0x600):
+m.m.mem_write(0x91000,b'SAMPLE\0')
+for code,template in messages(data).items():
     for flags in (0,0x80,0x81):
         m.put(0x7e6c4,flags)
         m.w(SP,0xe0000)
         m.put(0xe0000,END)
         m.put(0xe0004,code)
+        m.put(0xe0008,0x91000 if '%s1' in template else -12)
+        m.put(0xe000c,37)
         lines.clear()
         m.m.emu_start(sym['RTErr_'],END,count=40000)
         assert m.r(PC) in (sym['Suicide_'],END) and len(lines)==1,hex(m.r(PC))
+        expected=template.replace('%s1','SAMPLE').replace('%i1',str(-12 & 0xffffffff)).replace('%i2','37')
+        assert lines[0]=='*ERR* '+expected,(code,lines,expected)
         cases.append([code,flags,lines[0],m.word(0x7e6c4),m.r(PC)==END])
 path=Path('tests/watcom_rterr.json')
 text=json.dumps(cases)+'\n'
@@ -52,6 +58,8 @@ for row in json.loads(Path('tests/watcom_dpow.json').read_text()):
     if len(row)!=6:continue
     for flags in (0x80,0x81):
         m.put(0x7e6c4,flags)
+        m.put(0xe0008,0x91000 if '%s1' in template else -12)
+        m.put(0xe000c,37)
         lines.clear()
         result=power(*row[:2])
         resumed.append([*row[:2],flags,list(lines),m.word(0x7e6c4),result])

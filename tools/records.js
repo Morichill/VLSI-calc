@@ -207,14 +207,15 @@ const io=(()=>{
   }
   // Watcom IF@DPOW dispatches exceptional operands to 16A58.
   // 16A58 returns +0 on overflow with a negative exponent.
-  function runtimeError(code){
-    const text={
-      0x0600:'CP-01 program abnormally terminated',
-      0x0f00:'EX-01 zero**J where J <= 0 is not allowed',
-      0x0f01:'EX-02 X**Y where X < 0.0, Y is not of type INTEGER, is not allowed',
-      0x1801:'KO-02 floating-point overflow'
-    }[code];
-    if(!text)throw RangeError('RTErr');
+  function runtimeError(code,...args){
+    const template=watcomMessages[code];
+    if(!Number.isInteger(code)||!template)throw RangeError('RTErr');
+    const text=template.replace(/%([si])([12])/g,(_,type,index)=>{
+      const value=args[index-1];
+      if(type==='i'&&Number.isInteger(value))return String(value>>>0);
+      if(type==='s'&&typeof value==='string')return value.split('\0')[0];
+      throw RangeError('RTErr argument');
+    });
     const flags=I[0x7e6c4>>2]|=0x20;
     return {code,line:'*ERR* '+text,resume:!!(flags&0x80)};
   }

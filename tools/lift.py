@@ -220,6 +220,9 @@ function invoke(name,args=[]){
 }
 '''
     yield Path("tools/extended.js").read_text(encoding="utf-8-sig")
+    import json
+    from watcom_errors import messages
+    yield 'const watcomMessages='+json.dumps(messages(data),separators=(',',':'))+';'
     yield Path("tools/records.js").read_text(encoding="utf-8-sig")
     # Only the constant pools and model tables, no executable instructions.
     yield '''function loadCommon(offset,encoded){

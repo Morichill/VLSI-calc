@@ -371,7 +371,8 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  const cases=require('./watcom_rterr.json');
  for(const [code,flags,line,after,resume] of cases){
   I[0x7e6c4>>2]=flags;
-  assert.deepEqual(io.runtimeError(code),{code,line,resume});
+  const args=code===0x2403?[-12,37]:['SAMPLE'];
+  assert.deepEqual(io.runtimeError(code,...args),{code,line,resume});
   assert.equal(I[0x7e6c4>>2],after);
  }
  I[0x7e6c4>>2]=0;
@@ -379,6 +380,9 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.dpow(0,0),/EX-01/);
  assert.throws(()=>io.dpow(-2,.5),/EX-02/);
  assert.throws(()=>io.dpow(1e200,2),/KO-02/);
+ assert.equal(cases.length,237);
+ assert.throws(()=>io.runtimeError(0x1109),RangeError);
+ assert.throws(()=>io.runtimeError(0x2403,1),RangeError);
  console.log(cases.length,'Watcom RTErr messages and flags matched');
 }
 
