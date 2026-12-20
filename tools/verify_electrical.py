@@ -45,6 +45,10 @@ def compare(header,before,actual,descriptor):
         return spans({i for a,n in events for i in range(a,a+n)})
     addresses=[0x90400] if scalar else [0x90204,0x90208,0x9020c] if name=='CHASUM' else [
         0x75410,0x75414,0x75418,0x7546c,0x76ca4,0x76a10,0x755b4,*range(0x75610,0x756b0,4)]
+    if name=='ANPASS':addresses=[0x90000,0x90004]
+    if name=='SENSIT':
+        addresses.extend([0x755b0,0x76d50,0x90000])
+        addresses.extend(0x75700+80*i+4*j for i in range(40) for j in range(2))
     if name in ('RESDEP','SESTRT','UTH'):
         node=m.word(0x749a0)
         addresses.extend(a+4*node for a in (0x770e0,0x77720,0x783a0,0x789e0,0x79020))
@@ -73,4 +77,5 @@ if __name__=='__main__':
             old=Path(tmp)/'old.cjs'
             old.write_bytes(check_output(['git','show','e6da54e:src/kernel.js']))
             for version in (old,Path('src/kernel.js').resolve()):
-                run(['node','--expose-gc',test,'bench',str(version)],check=True)
+                for name in rows:
+                    run(['node','--expose-gc',test,'bench',str(version),name],check=True)

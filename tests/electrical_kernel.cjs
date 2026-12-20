@@ -5,12 +5,15 @@ const kernel=require(mode==='bench'?path:'../src/kernel');
 const simulate=require('../src/engine'),suite=require('../src/electricalCases');
 const expected=mode?null:require('./electrical_kernel.json');
 const image=I=>Buffer.from(I.buffer,0x67000,0x31000);
-for(const proc of ['RESDEP','SESTRT','UTH','CNIEFF','UMOD','CHASUM']){
+for(const proc of ['RESDEP','SESTRT','UTH','CNIEFF','UMOD','CHASUM','SENSIT','ANPASS']){
+  if(mode==='bench' && process.argv[4]!==proc)continue;
   const {cases,setup}=suite(proc,kernel,simulate);
   if(mode==='bench'){
     const {I,run}=setup(cases[1]),b=image(I),initial=Buffer.from(b);
-    const n=['RESDEP','SESTRT','UTH'].includes(proc)?300:100000;
-    const repeat=count=>{for(let i=0;i<count;i++){if(n===300)initial.copy(b);run()}};
+    const n=['RESDEP','SESTRT','UTH','SENSIT'].includes(proc)?300:100000;
+    const repeat=count=>{for(let i=0;i<count;i++){if(n===300)initial.copy(b);
+      if(proc==='ANPASS')b.writeFloatLE(-1,0x90000-0x67000);
+      run()}};
     repeat(n/5);global.gc();const t=performance.now();repeat(n);
     console.log(proc,n,Math.round((performance.now()-t)*10)/10,process.resourceUsage().maxRSS);
     continue;

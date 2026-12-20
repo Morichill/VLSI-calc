@@ -2,7 +2,9 @@
 function electricalCases(proc,kernel,simulate){
   const species=['B','P','As'];
   const profiles=species.flatMap(element=>[1e14,1e18].flatMap(conc=>[false,true].map(implant=>[element,conc,implant])));
-  const cases=proc==='CNIEFF'?[200,300,600,1200].flatMap(t=>[0,1,1e15,1e17,1e21].map(c=>[t,c])):
+  const cases=proc==='SENSIT'?['first','last','skip','normalize','abort','reset'].map(x=>['B',1e16,true,x]):
+    proc==='ANPASS'?['equal','mismatch','active','edge','skip'].map(x=>['B',1e15,false,x]):
+    proc==='CNIEFF'?[200,300,600,1200].flatMap(t=>[0,1,1e15,1e17,1e21].map(c=>[t,c])):
     proc==='UMOD'?['B','P','A'].flatMap(tag=>(tag==='B'?[1,3,4,6,7]:[1,2,4,5,6,7])
       .flatMap(model=>[1e12,1e17,1e21].map(c=>[tag,model,c]))):
     proc==='SESTRT'?[...profiles,['off'],['reset']]:profiles;
@@ -33,6 +35,29 @@ function electricalCases(proc,kernel,simulate){
       }catch(e){if(e!==stop)throw e}
       // electrical() restores the pre-plot image in finally, including flags.
       I[0x670c4/4]=1; I[0x670c8/4]=0; I[0x670cc/4]=1; I[0x75414/4]=1;
+      if(proc==='SENSIT'){
+        const stage=row[3];
+        args.push(0x90000);
+        I[0x75414/4]=2;k.invoke('SESTRT');
+        I[0x755b0/4]=stage==='last'?2:1;
+        I[0x90000/4]=+(stage==='skip');
+        if(['normalize','abort','reset'].includes(stage)){
+          I[0x75410/4]=7;I[0x76d50/4]=+(stage==='abort');
+          I[0x670c8/4]=+(stage==='reset');
+          for(let i=0;i<40;i++){
+            F[0x75700/4+20*i]=F[0x75610/4+i]*1.05;
+            F[0x75704/4+20*i]=F[0x75610/4+i]*0.95;
+          }
+        }
+      }
+      if(proc==='ANPASS'){
+        const variant=row[3];
+        args.push(0x90000,0x90004);
+        I[0x6d438/4]=1; I[0x6d3e0/4]=variant==='active'?-1:1;
+        F.set(variant==='edge'?[.001,.01,.99]:[.1,.2,.3],0x69b14/4);
+        F.set(variant==='mismatch'?[1e14,1e16,1e15]:[1e15,1e15,1e15],0x6a168/4);
+        I[0x6d408/4]=3; F[0x90000/4]=variant==='skip'?1e30:-1; I[0x90004/4]=0;
+      }
       if(proc==='RESDEP')I[0x75410/4]=3;
       if(proc==='UTH')scalar=true;
       if(proc==='CHASUM'){

@@ -29,7 +29,7 @@ BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE 
 ISTRT GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
-portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT','OXID1','OXITRI','SESTRT','CHASUM','CNIEFF'}
+portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT','OXID1','OXITRI','SESTRT','CHASUM','CNIEFF','SENSIT'}
 
 def scan(n):
     seen, todo = {}, [sym[n]]
@@ -220,7 +220,7 @@ function invoke(name,args=[]){
     yield Path("tools/electrical.js").read_text(encoding="utf-8-sig")
     from structured import structured
     for n in names:
-        if n in ('OXID2','EPI','RESDEP','UTH','UMOD'):yield from structured(n,scan(n),translate)
+        if n in ('OXID2','EPI','RESDEP','UTH','UMOD','ANPASS'):yield from structured(n,scan(n),translate)
         elif n not in portable:yield from emit(n)
     yield 'const procedures={'+','.join(names)+'}; return {invoke,F,I,io}}'
     yield 'if(typeof module!=="undefined")module.exports=iceKernel;'

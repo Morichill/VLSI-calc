@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         p.wait_for_function("!document.querySelector('#checkKernel').disabled")
         report=p.inner_text('#kernelResult')
         assert all(check in report for check in ['OXID1 × 25','OXID2 × 9','OXITRI × 9','EPI × 6']),report
-        assert all(check in report for check in ['RESDEP × 12','SESTRT × 14','UTH × 12','CNIEFF × 20','UMOD × 51','CHASUM × 12']),report
+        assert all(check in report for check in ['RESDEP × 12','SESTRT × 14','UTH × 12','CNIEFF × 20','UMOD × 51','CHASUM × 12','SENSIT × 6','ANPASS × 5']),report
         assert 'CUMIN × 245' in report and ' = 0' in report and '22-MAI-96' in report,report
     p.check('#strictICE')
     p.click('#close')

@@ -58,6 +58,8 @@ def structured(name,ins,translate):
             yield '  const localI=mobilityI, localF=mobilityF;'
         else:
             yield f'  const localI=new Int32Array({(hi-lo)//4}), localF=new Float32Array(localI.buffer);'
+    if name=='ANPASS':
+        yield '  const localI=new Int32Array(32), localF=new Float32Array(localI.buffer);'
     stack=[]
     delta=0
     for i in ins:
@@ -128,6 +130,14 @@ def structured(name,ins,translate):
                 if i.mnemonic=='add' and i.op_str.startswith('esp,'):delta+=int(i.op_str[5:],0)
                 if line=='esp-=4; POISSO()':delta+=36
                 if i.mnemonic.startswith('j'):assert delta==0
+        elif name=='ANPASS':
+            # EBP points two bytes before the aligned numeric region.
+            # String descriptors at negative displacements stay addressable.
+            def fit_slot(m):
+                offset=int(m[2],0)-2
+                assert offset%4==0 and 0<=offset<128
+                return 'local'+m[1]+'['+str(offset//4)+']'
+            line=re.sub(r'([IF])\[\(ebp \+ (\w+)\)>>2\]',fit_slot,line)
         if line:yield '  '+line+';'
     assert not stack and not delta
     yield '}'

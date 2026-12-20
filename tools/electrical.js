@@ -67,3 +67,50 @@ function CNIEFF(){
   s[--t]=effectiveIntrinsic(F[eax/4],F[edx/4],F);
   esp+=4;
 }
+// SENSIT 4bdd0. Columns are input parameters (1..20), rows are the
+// same 40 outputs as SESTRT. ICECREM uses a relative perturbation of 1/20.
+function SENSIT(){
+  const status=eax/4,entry=esp,saved=[ebx,ecx,edx,esi,edi,ebp];
+  try{
+    const count=I[0x75414/4],column=I[0x755b0/4];
+    const matrix=0x756ac/4+20;
+    if(I[0x75410/4]===7){
+      if(!I[0x76d50/4]){
+        for(let row=0;row<40;row++){
+          const reference=F[0x75610/4+row];
+          if(reference===0)continue;
+          for(let j=1;j<=count;j++){
+            const idx=matrix+20*row+j;
+            F[idx]=(F[idx]-reference)*20/reference;
+          }
+        }
+      }
+      if(I[0x670c8/4]){
+        I[0x75410/4]=I[0x75414/4]=I[0x76ca4/4]=0;
+      }else I[0x75410/4]=1;
+      return;
+    }
+    if(!I[status]){
+      I[0x76d50/4+column]=0;
+      const base=matrix+column;
+      for(let row=0;row<40;row++)F[base+20*row]=0;
+      for(let slot=1;slot<=I[0x749a8/4];slot++){
+        const first=400*(slot-1)+I[0x749a0/4],out=base+80*(slot-1);
+        const {total,oxide,active}=integrateDose(slot,I,F);
+        F[out]=Math.abs(F[0x6f820/4+first]);
+        F[out+20]=Math.abs(F[0x71da0/4+first]);
+        F[out+40]=total-oxide; F[out+60]=active;
+      }
+      F[0x75e7c/4+column]=F[0x74978/4]/F[0x68a74/4];
+      I[0x75410/4]=4;
+      esp=entry-0x30; RESDEP();
+      I[0x75410/4]=2;
+    }
+    if(column<count && !I[0x76d50/4])I[0x755b0/4]++;
+    else{I[status]=0; I[0x75410/4]=7}
+    I[0x76d4c/4]=1;
+  }finally{
+    [ebx,ecx,edx,esi,edi,ebp]=saved;
+    esp=entry+4;
+  }
+}
