@@ -177,6 +177,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#research');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#spaceLab');
+    assert.equal(await page.locator('#space_mode option').count(),20);
+    assert(await page.isEnabled('#sheetCSV'));
+    assert(await page.isVisible('#spaceCanvas'));
     await page.click('#inverseLab');
     assert.equal(await page.locator('#inverse_mode option').count(),20);
     assert(await page.isEnabled('#sheetCSV'));

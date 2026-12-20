@@ -33,7 +33,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating,litho,physics,device,nano,research,course,setup}){
+function labSheet({name,title,hint,fields,run,view,file,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -63,6 +63,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
       result={input:p,...run(p)};
       JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
       $('sheetResult').innerHTML=view(result);
+      if(mount)mount(result);
       if(p.seed!=null){(docs[active].seeds??={})[name]=p.seed;scheduleDraft()}
       $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
     }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
