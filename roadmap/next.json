@@ -27005,8 +27005,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4501"
  },
  {
   "id": 4502,
@@ -27014,8 +27014,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4501"
  },
  {
   "id": 4503,
@@ -27023,8 +27023,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4501"
  },
  {
   "id": 4504,
@@ -27032,8 +27032,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4501"
  },
  {
   "id": 4505,
@@ -27041,8 +27041,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4501"
  },
  {
   "id": 4506,
@@ -27050,8 +27050,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4501"
  },
  {
   "id": 4507,
@@ -27059,8 +27059,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4501"
  },
  {
   "id": 4508,
@@ -27068,8 +27068,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4501"
  },
  {
   "id": 4509,
@@ -27077,8 +27077,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4501"
  },
  {
   "id": 4510,
@@ -27086,8 +27086,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/SiO₂",
   "action": "MOS Si/SiO₂ · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4501"
  },
  {
   "id": 4511,
@@ -27095,8 +27095,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4511"
  },
  {
   "id": 4512,
@@ -27104,8 +27104,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4511"
  },
  {
   "id": 4513,
@@ -27113,8 +27113,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4511"
  },
  {
   "id": 4514,
@@ -27122,8 +27122,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4511"
  },
  {
   "id": 4515,
@@ -27131,8 +27131,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4511"
  },
  {
   "id": 4516,
@@ -27140,8 +27140,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4511"
  },
  {
   "id": 4517,
@@ -27149,8 +27149,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4511"
  },
  {
   "id": 4518,
@@ -27158,8 +27158,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4511"
  },
  {
   "id": 4519,
@@ -27167,8 +27167,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4511"
  },
  {
   "id": 4520,
@@ -27176,8 +27176,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Si/HfO₂",
   "action": "MOS Si/HfO₂ · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4511"
  },
  {
   "id": 4521,
@@ -27185,8 +27185,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4521"
  },
  {
   "id": 4522,
@@ -27194,8 +27194,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4521"
  },
  {
   "id": 4523,
@@ -27203,8 +27203,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4521"
  },
  {
   "id": 4524,
@@ -27212,8 +27212,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4521"
  },
  {
   "id": 4525,
@@ -27221,8 +27221,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4521"
  },
  {
   "id": 4526,
@@ -27230,8 +27230,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4521"
  },
  {
   "id": 4527,
@@ -27239,8 +27239,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4521"
  },
  {
   "id": 4528,
@@ -27248,8 +27248,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4521"
  },
  {
   "id": 4529,
@@ -27257,8 +27257,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4521"
  },
  {
   "id": 4530,
@@ -27266,8 +27266,8 @@
   "section": "Электростатика структур",
   "topic": "MOS Ge/Al₂O₃",
   "action": "MOS Ge/Al₂O₃ · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4521"
  },
  {
   "id": 4531,
@@ -27275,8 +27275,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4531"
  },
  {
   "id": 4532,
@@ -27284,8 +27284,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4531"
  },
  {
   "id": 4533,
@@ -27293,8 +27293,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4531"
  },
  {
   "id": 4534,
@@ -27302,8 +27302,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4531"
  },
  {
   "id": 4535,
@@ -27311,8 +27311,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4531"
  },
  {
   "id": 4536,
@@ -27320,8 +27320,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4531"
  },
  {
   "id": 4537,
@@ -27329,8 +27329,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4531"
  },
  {
   "id": 4538,
@@ -27338,8 +27338,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4531"
  },
  {
   "id": 4539,
@@ -27347,8 +27347,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4531"
  },
  {
   "id": 4540,
@@ -27356,8 +27356,8 @@
   "section": "Электростатика структур",
   "topic": "MOS SiC/SiO₂",
   "action": "MOS SiC/SiO₂ · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4531"
  },
  {
   "id": 4541,
@@ -27365,8 +27365,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4541"
  },
  {
   "id": 4542,
@@ -27374,8 +27374,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4541"
  },
  {
   "id": 4543,
@@ -27383,8 +27383,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4541"
  },
  {
   "id": 4544,
@@ -27392,8 +27392,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4541"
  },
  {
   "id": 4545,
@@ -27401,8 +27401,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4541"
  },
  {
   "id": 4546,
@@ -27410,8 +27410,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4541"
  },
  {
   "id": 4547,
@@ -27419,8 +27419,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4541"
  },
  {
   "id": 4548,
@@ -27428,8 +27428,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4541"
  },
  {
   "id": 4549,
@@ -27437,8 +27437,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4541"
  },
  {
   "id": 4550,
@@ -27446,8 +27446,8 @@
   "section": "Электростатика структур",
   "topic": "MIS GaN/Al₂O₃",
   "action": "MIS GaN/Al₂O₃ · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4541"
  },
  {
   "id": 4551,
@@ -27455,8 +27455,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4551"
  },
  {
   "id": 4552,
@@ -27464,8 +27464,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4551"
  },
  {
   "id": 4553,
@@ -27473,8 +27473,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4551"
  },
  {
   "id": 4554,
@@ -27482,8 +27482,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4551"
  },
  {
   "id": 4555,
@@ -27491,8 +27491,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4551"
  },
  {
   "id": 4556,
@@ -27500,8 +27500,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4551"
  },
  {
   "id": 4557,
@@ -27509,8 +27509,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4551"
  },
  {
   "id": 4558,
@@ -27518,8 +27518,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4551"
  },
  {
   "id": 4559,
@@ -27527,8 +27527,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4551"
  },
  {
   "id": 4560,
@@ -27536,8 +27536,8 @@
   "section": "Электростатика структур",
   "topic": "Резкий p–n-переход",
   "action": "Резкий p–n-переход · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4551"
  },
  {
   "id": 4561,
@@ -27545,8 +27545,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4561"
  },
  {
   "id": 4562,
@@ -27554,8 +27554,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4561"
  },
  {
   "id": 4563,
@@ -27563,8 +27563,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4561"
  },
  {
   "id": 4564,
@@ -27572,8 +27572,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4561"
  },
  {
   "id": 4565,
@@ -27581,8 +27581,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4561"
  },
  {
   "id": 4566,
@@ -27590,8 +27590,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4561"
  },
  {
   "id": 4567,
@@ -27599,8 +27599,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4561"
  },
  {
   "id": 4568,
@@ -27608,8 +27608,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4561"
  },
  {
   "id": 4569,
@@ -27617,8 +27617,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4561"
  },
  {
   "id": 4570,
@@ -27626,8 +27626,8 @@
   "section": "Электростатика структур",
   "topic": "Плавный p–n-переход",
   "action": "Плавный p–n-переход · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4561"
  },
  {
   "id": 4571,
@@ -27635,8 +27635,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4571"
  },
  {
   "id": 4572,
@@ -27644,8 +27644,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4571"
  },
  {
   "id": 4573,
@@ -27653,8 +27653,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4571"
  },
  {
   "id": 4574,
@@ -27662,8 +27662,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4571"
  },
  {
   "id": 4575,
@@ -27671,8 +27671,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4571"
  },
  {
   "id": 4576,
@@ -27680,8 +27680,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4571"
  },
  {
   "id": 4577,
@@ -27689,8 +27689,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4571"
  },
  {
   "id": 4578,
@@ -27698,8 +27698,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4571"
  },
  {
   "id": 4579,
@@ -27707,8 +27707,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4571"
  },
  {
   "id": 4580,
@@ -27716,8 +27716,8 @@
   "section": "Электростатика структур",
   "topic": "Переход p–i–n",
   "action": "Переход p–i–n · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4571"
  },
  {
   "id": 4581,
@@ -27725,8 +27725,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4581"
  },
  {
   "id": 4582,
@@ -27734,8 +27734,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4581"
  },
  {
   "id": 4583,
@@ -27743,8 +27743,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4581"
  },
  {
   "id": 4584,
@@ -27752,8 +27752,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4581"
  },
  {
   "id": 4585,
@@ -27761,8 +27761,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4581"
  },
  {
   "id": 4586,
@@ -27770,8 +27770,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4581"
  },
  {
   "id": 4587,
@@ -27779,8 +27779,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4581"
  },
  {
   "id": 4588,
@@ -27788,8 +27788,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4581"
  },
  {
   "id": 4589,
@@ -27797,8 +27797,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4581"
  },
  {
   "id": 4590,
@@ -27806,8 +27806,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/SiGe",
   "action": "Гетеропереход Si/SiGe · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4581"
  },
  {
   "id": 4591,
@@ -27815,8 +27815,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4591"
  },
  {
   "id": 4592,
@@ -27824,8 +27824,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4591"
  },
  {
   "id": 4593,
@@ -27833,8 +27833,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4591"
  },
  {
   "id": 4594,
@@ -27842,8 +27842,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4591"
  },
  {
   "id": 4595,
@@ -27851,8 +27851,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4591"
  },
  {
   "id": 4596,
@@ -27860,8 +27860,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4591"
  },
  {
   "id": 4597,
@@ -27869,8 +27869,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4591"
  },
  {
   "id": 4598,
@@ -27878,8 +27878,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4591"
  },
  {
   "id": 4599,
@@ -27887,8 +27887,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4591"
  },
  {
   "id": 4600,
@@ -27896,8 +27896,8 @@
   "section": "Электростатика структур",
   "topic": "Гетеропереход Si/Ge",
   "action": "Гетеропереход Si/Ge · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4591"
  },
  {
   "id": 4601,
@@ -27905,8 +27905,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4601"
  },
  {
   "id": 4602,
@@ -27914,8 +27914,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4601"
  },
  {
   "id": 4603,
@@ -27923,8 +27923,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4601"
  },
  {
   "id": 4604,
@@ -27932,8 +27932,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4601"
  },
  {
   "id": 4605,
@@ -27941,8 +27941,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4601"
  },
  {
   "id": 4606,
@@ -27950,8 +27950,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4601"
  },
  {
   "id": 4607,
@@ -27959,8 +27959,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4601"
  },
  {
   "id": 4608,
@@ -27968,8 +27968,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4601"
  },
  {
   "id": 4609,
@@ -27977,8 +27977,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4601"
  },
  {
   "id": 4610,
@@ -27986,8 +27986,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки n-Si",
   "action": "Диод Шоттки n-Si · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4601"
  },
  {
   "id": 4611,
@@ -27995,8 +27995,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4611"
  },
  {
   "id": 4612,
@@ -28004,8 +28004,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4611"
  },
  {
   "id": 4613,
@@ -28013,8 +28013,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4611"
  },
  {
   "id": 4614,
@@ -28022,8 +28022,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4611"
  },
  {
   "id": 4615,
@@ -28031,8 +28031,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4611"
  },
  {
   "id": 4616,
@@ -28040,8 +28040,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4611"
  },
  {
   "id": 4617,
@@ -28049,8 +28049,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4611"
  },
  {
   "id": 4618,
@@ -28058,8 +28058,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4611"
  },
  {
   "id": 4619,
@@ -28067,8 +28067,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4611"
  },
  {
   "id": 4620,
@@ -28076,8 +28076,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки p-Si",
   "action": "Диод Шоттки p-Si · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4611"
  },
  {
   "id": 4621,
@@ -28085,8 +28085,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4621"
  },
  {
   "id": 4622,
@@ -28094,8 +28094,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4621"
  },
  {
   "id": 4623,
@@ -28103,8 +28103,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4621"
  },
  {
   "id": 4624,
@@ -28112,8 +28112,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4621"
  },
  {
   "id": 4625,
@@ -28121,8 +28121,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4621"
  },
  {
   "id": 4626,
@@ -28130,8 +28130,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4621"
  },
  {
   "id": 4627,
@@ -28139,8 +28139,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4621"
  },
  {
   "id": 4628,
@@ -28148,8 +28148,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4621"
  },
  {
   "id": 4629,
@@ -28157,8 +28157,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4621"
  },
  {
   "id": 4630,
@@ -28166,8 +28166,8 @@
   "section": "Электростатика структур",
   "topic": "Диод Шоттки SiC",
   "action": "Диод Шоттки SiC · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4621"
  },
  {
   "id": 4631,
@@ -28175,8 +28175,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4631"
  },
  {
   "id": 4632,
@@ -28184,8 +28184,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4631"
  },
  {
   "id": 4633,
@@ -28193,8 +28193,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4631"
  },
  {
   "id": 4634,
@@ -28202,8 +28202,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4631"
  },
  {
   "id": 4635,
@@ -28211,8 +28211,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4631"
  },
  {
   "id": 4636,
@@ -28220,8 +28220,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4631"
  },
  {
   "id": 4637,
@@ -28229,8 +28229,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4631"
  },
  {
   "id": 4638,
@@ -28238,8 +28238,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4631"
  },
  {
   "id": 4639,
@@ -28247,8 +28247,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4631"
  },
  {
   "id": 4640,
@@ -28256,8 +28256,8 @@
   "section": "Электростатика структур",
   "topic": "Обеднённая плёнка SOI",
   "action": "Обеднённая плёнка SOI · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4631"
  },
  {
   "id": 4641,
@@ -28265,8 +28265,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4641"
  },
  {
   "id": 4642,
@@ -28274,8 +28274,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4641"
  },
  {
   "id": 4643,
@@ -28283,8 +28283,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4641"
  },
  {
   "id": 4644,
@@ -28292,8 +28292,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4641"
  },
  {
   "id": 4645,
@@ -28301,8 +28301,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4641"
  },
  {
   "id": 4646,
@@ -28310,8 +28310,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4641"
  },
  {
   "id": 4647,
@@ -28319,8 +28319,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4641"
  },
  {
   "id": 4648,
@@ -28328,8 +28328,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4641"
  },
  {
   "id": 4649,
@@ -28337,8 +28337,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4641"
  },
  {
   "id": 4650,
@@ -28346,8 +28346,8 @@
   "section": "Электростатика структур",
   "topic": "Двойной затвор",
   "action": "Двойной затвор · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4641"
  },
  {
   "id": 4651,
@@ -28355,8 +28355,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4651"
  },
  {
   "id": 4652,
@@ -28364,8 +28364,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4651"
  },
  {
   "id": 4653,
@@ -28373,8 +28373,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4651"
  },
  {
   "id": 4654,
@@ -28382,8 +28382,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4651"
  },
  {
   "id": 4655,
@@ -28391,8 +28391,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4651"
  },
  {
   "id": 4656,
@@ -28400,8 +28400,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4651"
  },
  {
   "id": 4657,
@@ -28409,8 +28409,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4651"
  },
  {
   "id": 4658,
@@ -28418,8 +28418,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4651"
  },
  {
   "id": 4659,
@@ -28427,8 +28427,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4651"
  },
  {
   "id": 4660,
@@ -28436,8 +28436,8 @@
   "section": "Электростатика структур",
   "topic": "Кольцевой затвор",
   "action": "Кольцевой затвор · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4651"
  },
  {
   "id": 4661,
@@ -28445,8 +28445,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4661"
  },
  {
   "id": 4662,
@@ -28454,8 +28454,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4661"
  },
  {
   "id": 4663,
@@ -28463,8 +28463,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4661"
  },
  {
   "id": 4664,
@@ -28472,8 +28472,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4661"
  },
  {
   "id": 4665,
@@ -28481,8 +28481,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4661"
  },
  {
   "id": 4666,
@@ -28490,8 +28490,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4661"
  },
  {
   "id": 4667,
@@ -28499,8 +28499,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4661"
  },
  {
   "id": 4668,
@@ -28508,8 +28508,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4661"
  },
  {
   "id": 4669,
@@ -28517,8 +28517,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4661"
  },
  {
   "id": 4670,
@@ -28526,8 +28526,8 @@
   "section": "Электростатика структур",
   "topic": "Траншейный затвор",
   "action": "Траншейный затвор · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4661"
  },
  {
   "id": 4671,
@@ -28535,8 +28535,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4671"
  },
  {
   "id": 4672,
@@ -28544,8 +28544,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4671"
  },
  {
   "id": 4673,
@@ -28553,8 +28553,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4671"
  },
  {
   "id": 4674,
@@ -28562,8 +28562,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4671"
  },
  {
   "id": 4675,
@@ -28571,8 +28571,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4671"
  },
  {
   "id": 4676,
@@ -28580,8 +28580,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4671"
  },
  {
   "id": 4677,
@@ -28589,8 +28589,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4671"
  },
  {
   "id": 4678,
@@ -28598,8 +28598,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4671"
  },
  {
   "id": 4679,
@@ -28607,8 +28607,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4671"
  },
  {
   "id": 4680,
@@ -28616,8 +28616,8 @@
   "section": "Электростатика структур",
   "topic": "Дрейфовая область IGBT",
   "action": "Дрейфовая область IGBT · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4671"
  },
  {
   "id": 4681,
@@ -28625,8 +28625,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4681"
  },
  {
   "id": 4682,
@@ -28634,8 +28634,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4681"
  },
  {
   "id": 4683,
@@ -28643,8 +28643,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4681"
  },
  {
   "id": 4684,
@@ -28652,8 +28652,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4681"
  },
  {
   "id": 4685,
@@ -28661,8 +28661,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4681"
  },
  {
   "id": 4686,
@@ -28670,8 +28670,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4681"
  },
  {
   "id": 4687,
@@ -28679,8 +28679,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4681"
  },
  {
   "id": 4688,
@@ -28688,8 +28688,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4681"
  },
  {
   "id": 4689,
@@ -28697,8 +28697,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4681"
  },
  {
   "id": 4690,
@@ -28706,8 +28706,8 @@
   "section": "Электростатика структур",
   "topic": "Охранное кольцо",
   "action": "Охранное кольцо · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4681"
  },
  {
   "id": 4691,
@@ -28715,8 +28715,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Задать работы выхода и привязку уровней энергии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4691"
  },
  {
   "id": 4692,
@@ -28724,8 +28724,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Построить равновесную зонную диаграмму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4691"
  },
  {
   "id": 4693,
@@ -28733,8 +28733,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Учесть неполную ионизацию примеси",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4691"
  },
  {
   "id": 4694,
@@ -28742,8 +28742,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Включить локализованный заряд на границе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4691"
  },
  {
   "id": 4695,
@@ -28751,8 +28751,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Решить нелинейное уравнение Пуассона с продолжением по напряжению",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/electroMap.js · Poisson 4691"
  },
  {
   "id": 4696,
@@ -28760,8 +28760,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Построить карту эквипотенциалей с разрывами проницаемости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.py · Poisson 4691"
  },
  {
   "id": 4697,
@@ -28769,8 +28769,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Вывести вклад каждого электрода в заряд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4691"
  },
  {
   "id": 4698,
@@ -28778,8 +28778,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Извлечь дифференциальную ёмкость",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4691"
  },
  {
   "id": 4699,
@@ -28787,8 +28787,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Проверить закон Гаусса в контрольном объёме",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4691"
  },
  {
   "id": 4700,
@@ -28796,8 +28796,8 @@
   "section": "Электростатика структур",
   "topic": "Полевой электрод",
   "action": "Полевой электрод · Сопоставить одномерный предел с аналитическим решением",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/electro_map.cjs · Poisson 4691"
  },
  {
   "id": 4701,
