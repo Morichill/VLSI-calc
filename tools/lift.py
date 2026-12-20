@@ -175,7 +175,7 @@ def translate(i):
         expr = right+op+left if 'r' in m else left+op+right
         return left+'='+expr+('; t++' if m.endswith('p') else '')
     return dict(fabs='s[t]=Math.abs(s[t])',fchs='s[t]=-s[t]',fsqrt='s[t]=Math.sqrt(s[t])',
-                fprem='s[t]%=s[t+1]',fscale='s[t]*=2**Math.trunc(s[t+1])',
+                fprem='s[t]%=s[t+1]',fscale='s[t]=io.scale87(s[t],s[t+1])',
                 f2xm1='s[t]=Math.expm1(Math.LN2*s[t])',fyl2x='s[t+1]*=Math.log2(s[t]); t++',
                 fpatan='s[t+1]=Math.atan2(s[t+1],s[t]); t++')[m]
 

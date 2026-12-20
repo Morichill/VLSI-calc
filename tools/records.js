@@ -197,6 +197,14 @@ const io=(()=>{
     if(!b||a===-2147483648&&b===-1)bad();
     return [(a/b)|0,(a%b)|0];
   }
+  // Keep the power of two normal until the last multiplication.
+  function scale87(x,y){
+    if(!Number.isFinite(y))return x*2**y;
+    let n=Math.trunc(y);
+    for(let i=0;i<2&&n>1023;i++){x*=2**1023;n-=1023}
+    for(let i=0;i<2&&n< -1022;i++){x*=2**-969;n+=969}
+    return x*2**Math.max(-1022,Math.min(1023,n));
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
     return integerStore(r);
@@ -282,7 +290,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

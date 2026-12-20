@@ -338,3 +338,12 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(cases.length,'x87 FCOMPP branch decisions matched');
 }
+
+{
+ const {io}=require('../src/kernel')();
+ const cases=require('./watcom_fscale.json');
+ assert.equal(new Set(cases.map(row=>row[1])).size,43);
+ for(const [proc,addr,x,y,result] of cases)
+  assert.equal(io.scale87(x,y),result,proc+' '+addr.toString(16));
+ console.log(cases.length,'FSCALE results matched');
+}

@@ -241,6 +241,14 @@ const io=(()=>{
     if(!b||a===-2147483648&&b===-1)bad();
     return [(a/b)|0,(a%b)|0];
   }
+  // Keep the power of two normal until the last multiplication.
+  function scale87(x,y){
+    if(!Number.isFinite(y))return x*2**y;
+    let n=Math.trunc(y);
+    for(let i=0;i<2&&n>1023;i++){x*=2**1023;n-=1023}
+    for(let i=0;i<2&&n< -1022;i++){x*=2**-969;n+=969}
+    return x*2**Math.max(-1022,Math.min(1023,n));
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
     return integerStore(r);
@@ -326,7 +334,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -2168,7 +2176,7 @@ exit31: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+3]=s[t+3]*s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -2183,7 +2191,7 @@ exit31: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x7afb8)>>2]/s[t];
@@ -2480,7 +2488,7 @@ exit48: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(esp + 0x304)>>2];
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
@@ -2496,7 +2504,7 @@ exit48: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x7afb8)>>2]/s[t];
@@ -2576,7 +2584,7 @@ exit51: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(esp + 0x310)>>2];
   s[t-1]=F[(esp + 0x314)>>2]; t--;
@@ -2588,7 +2596,7 @@ exit51: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x7afb8)>>2]/s[t];
@@ -8436,7 +8444,7 @@ case 0x564d5:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   eax=I[(edx + 0x749a8)>>2]|0;
   s[t-1]=I[(eax*4 + 0x6978c)>>2]; t--;
@@ -8601,7 +8609,7 @@ case 0x56ad6:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   eax=I[(edx + 0x749a8)>>2]|0;
   s[t-1]=I[(eax*4 + 0x6978c)>>2]; t--;
@@ -11566,7 +11574,7 @@ case 0x3c43e:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+1]=s[t+1]*s[t]; t++;
   F[(ebp)>>2]=s[t]; t++;
@@ -11652,7 +11660,7 @@ case 0x3c568:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(edx)>>2];
   F[(ebp)>>2]=s[t]; t++;
@@ -11698,7 +11706,7 @@ case 0x3c605:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(edx)>>2];
   F[(ebp)>>2]=s[t]; t++;
@@ -11754,7 +11762,7 @@ case 0x3c6b5:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(edx)>>2];
   F[(ebp)>>2]=s[t]; t++;
@@ -11802,7 +11810,7 @@ case 0x3c71f:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(edx)>>2];
   F[(ebp)>>2]=s[t]; t++;
@@ -13581,7 +13589,7 @@ exit60: {
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*F[(0x5eb9c)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
@@ -13749,7 +13757,7 @@ case 0x44e65:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   eax=I[(esp + 0xb8)>>2]|0;
   z=eax=(eax+(ecx))|0;
@@ -13805,7 +13813,7 @@ case 0x44f3d:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t-1]=F[(edi - 4)>>2]; t--;
   s[t]=s[t]/F[(ecx - 4)>>2];
@@ -13850,7 +13858,7 @@ case 0x44fb2:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   eax=I[(esp + 0xb8)>>2]|0;
   z=eax=(eax+(ecx))|0;
@@ -13915,7 +13923,7 @@ case 0x45097:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]+s[t+2];
@@ -13960,7 +13968,7 @@ case 0x450f7:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   ecx=I[(esp + 0x50)>>2]|0;
   ecx=I[(ecx)>>2]|0;
@@ -14025,7 +14033,7 @@ case 0x451c4:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*s[t+2];
   s[t]=F[(0x5ecb8)>>2]-s[t];
@@ -14038,7 +14046,7 @@ case 0x451c4:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t]-s[t+1]; t++;
@@ -14103,7 +14111,7 @@ case 0x452dd:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*s[t+2];
   s[t]=F[(0x5ecb8)>>2]-s[t];
@@ -14116,7 +14124,7 @@ case 0x452dd:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t]-s[t+1]; t++;
@@ -14192,7 +14200,7 @@ case 0x453ae:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*s[t+2];
   s[t-1]=F[(ebx)>>2]; t--;
@@ -14210,7 +14218,7 @@ case 0x453ae:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t]-s[t+1]; t++;
@@ -14268,7 +14276,7 @@ case 0x45518:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t-1]=F[(esp + 0x78)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -14283,7 +14291,7 @@ case 0x45518:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+1]=s[t+1]*s[t]; t++;
   s[t+1]=s[t+1]-s[t]; t++;
@@ -14346,7 +14354,7 @@ case 0x455bd:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t]=s[t]*s[t+2];
   s[t-1]=F[(0x5ecac)>>2]; t--;
@@ -14363,7 +14371,7 @@ case 0x455bd:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t]-s[t+1]; t++;
@@ -15230,7 +15238,7 @@ repeat33: for(;;){
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   F[(edx + 0x7965c)>>2]=s[t]; t++;
   z=edx=(edx+(4))|0;
@@ -17899,7 +17907,7 @@ repeat21: for(;;){
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   F[(edx + 0x7901c)>>2]=s[t]; t++;
   z=edx=(edx+(4))|0;
@@ -20106,7 +20114,7 @@ case 0x487ba:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   F[(esp + 0x28)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
@@ -20160,7 +20168,7 @@ case 0x48868:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   F[(esp + 0x48)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
@@ -20256,7 +20264,7 @@ case 0x489a0:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   F[(esp + 0x2c)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
@@ -20307,7 +20315,7 @@ case 0x48a44:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   F[(esp + 0x4c)>>2]=s[t]; t++;
   s[t-1]=F[(edx)>>2]; t--;
@@ -28924,7 +28932,7 @@ case 0x33ab0:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
 case 0x33b51:
   F[(edx + 0x7eaa6)>>2]=s[t]; t++;
@@ -29068,7 +29076,7 @@ case 0x33d37:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
 case 0x33d97:
   F[(edx + 0x7eaa6)>>2]=s[t]; t++;
@@ -34475,7 +34483,7 @@ case 0x39c6d:
   s[t]%=s[t+1];
   s[t]=Math.expm1(Math.LN2*s[t]);
   s[t+1]=s[t+1]+s[t]; t++;
-  s[t]*=2**Math.trunc(s[t+1]);
+  s[t]=io.scale87(s[t],s[t+1]);
   s[t+1]=s[t]; t++;
   eax=I[(esp + 0x10)>>2]|0;
   s[t]=s[t]*F[(eax)>>2];
