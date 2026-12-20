@@ -251,3 +251,15 @@ for(const [dialog,created,queue,expected,closed] of require('./print_window.json
  assert.equal(v.getUint16(0x7d8aa,true),closed);
 }
 console.log('32 Win386 print window queues matched');
+
+for(const [a,b,expected,copy] of require('./watcom_strings.json')){
+ const {I,io}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ for(const [ptr,text] of [[0x90000,a],[0x90100,b]]){
+  buf.write(text,ptr,'latin1');
+  buf.writeUInt32LE(ptr,ptr+128);buf.writeUInt32LE(text.length,ptr+132);
+ }
+ assert.equal(io.lexCmp(0x90080,0x90180),expected);
+ io.moveString(0x90080,0x90180);
+ assert.equal(buf.toString('latin1',0x90000,0x90000+a.length),copy);
+}
+console.log('100 Watcom string comparisons and moves matched');

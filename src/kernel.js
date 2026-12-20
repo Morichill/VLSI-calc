@@ -52,6 +52,25 @@ const io=(()=>{
     if(n>8192||a+n>B.length)bad();
     return String.fromCharCode(...B.subarray(a,a+n)).replace(/\0/g,' ');
   };
+  // Character descriptors are byte strings. Only 0x20 is padding.
+  function characters(a){
+    const ptr=at(a),n=at(a+4);
+    if(n>8192||ptr+n>B.length)bad();
+    return B.subarray(ptr,ptr+n);
+  }
+  function lexCmp(a,b){
+    const x=characters(a),y=characters(b);
+    for(let j=0;j<Math.max(x.length,y.length);j++){
+      const diff=(x[j]??32)-(y[j]??32);
+      if(diff)return Math.sign(diff);
+    }
+    return 0;
+  }
+  function moveString(a,b){
+    const x=characters(a),y=characters(b);
+    x.set(y.subarray(0,x.length));
+    if(y.length<x.length)x.fill(32,y.length);
+  }
   const get=a=>string(at(a),at(a+4));
   function put(a,str){
     const n=at(a+4),ptr=at(a);
@@ -191,9 +210,9 @@ const io=(()=>{
     switch(op){
       case 'XMIN0':eax=Math.min(...I.subarray(sp+1,sp+count+1));break;
       case 'XAMAX1':case 'XAMIN1':s[--t]=(op==='XAMAX1'?Math.max:Math.min)(...F.subarray(sp+1,sp+count+1));break;
-      case 'Move':put(eax,get(edx));break;
+      case 'Move':moveString(eax,edx);break;
       case 'TCat':case 'Cat':put(I[sp+1],Array.from(I.subarray(sp+2,sp+count+2),get).join(''));break;
-      case 'LexCmp':{const x=get(eax).trimEnd(),y=get(edx).trimEnd();eax=x===y?0:x<y?-1:1;break}
+      case 'LexCmp':eax=lexCmp(eax,edx);break
       case 'IOClose':eax=io.closeUnit?.(io.unit)??0;break;
       case 'SetUnit':io.unit=eax;break;
       case 'SetStat':case 'SetErr':case 'SetEnd':break;
@@ -252,7 +271,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
