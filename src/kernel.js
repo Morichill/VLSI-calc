@@ -741,6 +741,48 @@ io.startErrDialog=function(code,host=io.dialogHost){
   }finally{I[0x6148c/4]=4}
 };
 
+// Win386 document window. The adapter supplies the emulated heap and GDI.
+io.docuOutput=function(ptr,host=io.dialogHost){
+  if(!host||view.getUint16(0x7d886,true))return;
+  const count=I[0x7d874/4],capacity=I[0x7d878/4];
+  if(count===capacity){
+    const buffer=host('REALLOC',I[0x7d8f0/4]>>>0,Math.imul(count+400,132)>>>0);
+    if(!buffer){
+      const message=host('LOADSTRING',view.getUint16(0x7d832,true),907,99);
+      host('MESSAGEBOX',host('GETFOCUS')&65535,message,'Document window:',64);
+      view.setUint16(0x7d886,1,true);
+      return;
+    }
+    I[0x7d8f0/4]=buffer;I[0x7d878/4]+=400;
+  }
+  const dest=(I[0x7d8f0/4]>>>0)+132*count;
+  if(dest<0||dest+132>B.length||ptr<0||ptr+132>B.length)throw RangeError('document buffer');
+  view.setUint16(0x61404,0,true);
+  let end=130;
+  while(end>0&&B[ptr+end]===32)end--;
+  B[ptr+end+1]=0;
+  const len=B.indexOf(0,ptr)-ptr;
+  B.copyWithin(dest,ptr,ptr+len+1);
+  I[0x7d870/4]=Math.max(len,I[0x7d870/4]);
+  I[0x7d874/4]++;
+};
+io.showDocu=function(host=io.dialogHost){
+  if(!host)return;
+  const win=view.getUint16(0x61402,true),dc=host('GETDC',win)&65535;
+  host('SELECTOBJECT',dc,host('GETSTOCKOBJECT',10)&65535);
+  const [height,leading,width]=host('GETTEXTMETRICS',dc);
+  host('RELEASEDC',win,dc);
+  const [,,right,bottom]=host('GETCLIENTRECT',win);
+  const visible=Math.trunc((bottom-5)/height)+leading,rows=I[0x7d874/4];
+  const range=(axis,size)=>host('SETSCROLLRANGE',win,axis,0,Math.max(0,size)<<16>>16,0);
+  range(0,I[0x7d870/4]-Math.trunc((right-1)/width));
+  range(1,rows-visible);
+  if(view.getUint16(0x7d886,true))I[0x7d87c/4]=rows-visible;
+  else{I[0x7d87c/4]=I[0x61474/4];I[0x61474/4]=rows}
+  host('SETSCROLLPOS',win,1,view.getInt16(0x7d87c,true),1);
+  host('INVALIDATERECT',win,0,1);
+};
+
 // OXID1, 4de50..4e728. Only the ABI adapter passes stack references to
 // unconverted routines. The COMMON views below are the explicit in/out state.
 function OXID1(){
@@ -14935,14 +14977,18 @@ exit27: {
   edx=0x635a4|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=0x63414|0;
   eax=0x5eaa6|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=0x63414|0;
   eax=0x5ea7e|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   s[t-1]=F[(esp + 0xd8)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]+F[(0x5eb14)>>2];
@@ -14988,6 +15034,7 @@ exit27: {
   s[t]=s[t]+F[(0x5eb14)>>2];
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   break exit26;
 }
   z=I[(0x75410)>>2]-(2|0);
@@ -15223,7 +15270,9 @@ exit46: {
   ebx=4|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
 repeat47: for(;;){
   if(--budget<0)throw Error("LIMIT");
   eax=I[(0x6d620)>>2]|0;
@@ -15243,6 +15292,7 @@ exit48: {
   v=2; esp-=4; I[esp>>2]=v;
   eax=I[(0x63414)>>2]|0;
   z=esp=(esp+(0x10))|0;
+  io.docuOutput(eax);
 }
   z=edx=(edx+(1))|0;
   z=ebx=(ebx+(4))|0;
@@ -15271,6 +15321,7 @@ exit50: {
   v=2; esp-=4; I[esp>>2]=v;
   eax=I[(0x63414)>>2]|0;
   z=esp=(esp+(0x10))|0;
+  io.docuOutput(eax);
 }
   z=ebx=(ebx+(1))|0;
   z=edx=(edx+(4))|0;
@@ -15282,21 +15333,26 @@ exit50: {
   edx=0x635a4|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=0x63414|0;
   eax=0x5ea28|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=0x63414|0;
   eax=0x5e9e2|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=0x63414|0;
   eax=0x5e990|0;
   edx=1|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   eax=0x63414|0;
   eax=0x5e942|0;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
 }
   edi=I[(0x749a0)>>2]|0;
   eax=I[(0x749a4)>>2]|0;
@@ -16154,6 +16210,7 @@ exit131: {
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   break exit129;
 }
   z=I[(esp + 0x94)>>2]-(2|0);
@@ -16205,6 +16262,7 @@ exit133: {
   s[t-1]=F[(esp + 0xe4)>>2]; t--;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   break exit129;
 }
   z=I[(esp + 0x124)>>2]-(0|0);
@@ -16277,6 +16335,7 @@ exit136: {
   s[t-1]=F[(esp + 0xe4)>>2]; t--;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   break exit129;
 }
   z=I[(esp + 0x94)>>2]-(4|0);
@@ -16344,6 +16403,7 @@ exit138: {
   s[t-1]=F[(esp + 0xe4)>>2]; t--;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   break exit129;
 }
   z=I[(0x75410)>>2]-(2|0);
@@ -16364,6 +16424,7 @@ exit138: {
   edx=0x63464|0;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
   v=0x63544; esp-=4; I[esp>>2]=v;
   eax=(esp + 0xf0)|0;
   v=0x63464; esp-=4; I[esp>>2]=v;
@@ -16378,6 +16439,7 @@ exit138: {
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
 }
   I[(esp + 0x94)>>2]=2|0;
 }
@@ -16525,6 +16587,7 @@ exit148: {
   s[t-1]=F[(esp + 0xe4)>>2]; t--;
   t++;
   eax=I[(0x63414)>>2]|0;
+  io.docuOutput(eax);
 }
   z=I[(0x75410)>>2]-(3|0);
 exit149: {

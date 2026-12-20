@@ -209,3 +209,23 @@ for(const [proc,value,reply,expected,final] of require('./window_calls.json')){
 }
 assert.throws(()=>require('../src/kernel')().io.startErrDialog(1),/MODEL/);
 console.log('Win386 print buffer and modal errors matched 23 traces');
+
+for(const [width,height,leading,count,mode,line,events,state,stored] of require('./doc_window.json')){
+ const {io,I}=require('../src/kernel')(),calls=[],B=Buffer.from(I.buffer);
+ I[0x61474/4]=9;I[0x7d870/4]=12;I[0x7d874/4]=count;
+ I[0x7d878/4]=count+(mode==='room');I[0x7d8f0/4]=0x92000;
+ B.writeUInt16LE(17,0x61402);B.writeUInt16LE(88,0x7d832);
+ B.writeUInt16LE(Number(mode==='blocked'),0x7d886);
+ B.write(line.padEnd(131)+'!',0x91000);
+ io.dialogHost=(op,...args)=>{
+  calls.push([op,...args]);
+  return {REALLOC:mode==='fail'?0:0x92000,LOADSTRING:'error',GETFOCUS:18,GETDC:22,
+   GETSTOCKOBJECT:23,GETTEXTMETRICS:[16,leading,8],GETCLIENTRECT:[0,0,width,height]}[op]??1;
+ };
+ io.docuOutput(0x91000);io.showDocu();
+ assert.deepEqual(calls,events);
+ assert.deepEqual([0x7d870,0x7d874,0x7d878,0x7d87c,0x61474].map(a=>B.readUInt32LE(a)),state);
+ const at=0x92000+132*count;
+ assert.equal(B.toString('latin1',at,B.indexOf(0,at)),stored);
+}
+console.log('48 Win386 document and scroll traces matched');
