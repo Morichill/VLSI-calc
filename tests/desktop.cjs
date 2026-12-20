@@ -41,10 +41,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
-    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','sicPairs','magFilm','ebeamFilm']){
+    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','sicPairs','magFilm','ebeamFilm','pvdTrace']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
+      if(name==='pvdTrace'){
+        assert.equal(await page.locator('#pvdTrace_mode option').count(),20);
+        await page.selectOption('#pvdTrace_mode','react_TaN');
+        await page.click('#sheetRun');
+        assert.equal(await page.locator('.pvdMap').count(),4);
+      }
       if(name==='sicPairs'){
         assert.equal(await page.locator('#sicPairs_axis option').count(),20);
         await page.selectOption('#sicPairs_axis','soi');

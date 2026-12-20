@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonize','sicPairs','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonize','sicPairs','vacuumGrowth','pvdTrace','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -364,3 +364,49 @@ assert.equal(pair({checks:'60 1'}).validation[0].extrapolated,1);
 for(const series of ['1','0 0','0 -1','1,,2','bad 3'])assert.throws(()=>pair({series}));
 assert.throws(()=>pair({axis:'face111',series:'0.5 1'}));
 assert.throws(()=>pair({checks:'1 2 3'}));
+
+ctx.compactMode=true;
+const pvdModes=models.get('pvdTrace').fields[0][2];
+assert.equal(pvdModes.length,20);
+const arc=[0,15,30,45,60].map(a=>a+' '+100*Math.cos(a*Math.PI/180)**2).join('\n');
+for(const [mode] of pvdModes){
+ const calc=opts=>run('pvdTrace',{mode,...opts});
+ const r=calc({arc});
+ close(r.n,2);
+ close(r.logRMSE,0);
+ close(r.nodes.reduce((sum,v)=>sum+v.weight,0),1);
+ assert(new Set(r.nodes.map(v=>v.weight)).size>2);
+ assert(new Set(r.nodes.map(v=>Math.hypot(v.x-12,v.y).toFixed(5))).size>=3);
+ assert(r.screenLoss>0&&r.useful>0&&r.useful+r.screenLoss<1);
+ close(r.useful,r.mean*1e-6*Math.PI*75**2*r.rho/r.mass);
+ for(const v of r.rows){
+  close(v.bottom_nm+1.6*(v.left_nm+v.right_nm),v.top_nm);
+  close(v.top_nm,v.flux_ug_cm2_s*120*.85*10/r.rho);
+ }
+ assert(r.bottom>0&&r.bottom<1&&r.left>0&&r.right>0);
+ const q=calc({arc,qcm:r.qFlux*.6,observed:r.witness*.6/.85+2});
+ close(q.capture,.6);close(q.residual,-2);
+ const clear=calc({arc,aperture:0});
+ assert(clear.screenLoss===0&&clear.mean>=r.mean);
+ const narrow=calc({arc,aperture:28});
+ assert(narrow.screenLoss>r.screenLoss&&narrow.mean<r.mean);
+ const fixed=calc({arc,rpm:0});
+ assert(Math.abs(fixed.left-fixed.right)>.001);
+ assert(Math.abs(fixed.witness-r.witness)>1e-4);
+ assert(calc({arc,tilt:0,rpm:0}).mean!==fixed.mean);
+ console.log('PVD',mode,'nm',r.mean,'efficiency',r.useful);
+}
+ctx.compactMode=false;
+const tracePVD=opts=>run('pvdTrace',opts);
+const pointPVD=tracePVD({mode:'beam_Al',offset:0,width:.1,tilt:0,skew:0,power:1,aperture:0});
+const wide=tracePVD({mode:'beam_Al',offset:0,width:.1,tilt:0,skew:0,power:1,aperture:48});
+assert(wide.screenLoss>0);
+close(wide.mean,pointPVD.mean);
+assert.throws(()=>tracePVD({aperture:1,sensor:75,rpm:0,qcm:1}));
+close(pointPVD.useful,.85*75**2/(180**2+75**2),.002);
+close(tracePVD({mode:'beam_Al',offset:0,width:.1,power:1,aperture:48}).screenLoss,90**2/(90**2+48**2),1e-6);
+close(tracePVD({rpm:6}).mean,tracePVD({rpm:12}).mean);
+assert(tracePVD({rpm:.25}).mean>0);
+assert(tracePVD({mode:'react_TiN',poison:1}).mass<tracePVD({mode:'react_TiN',poison:0}).mass);
+for(const bad of [{qcm:1e6},{qcm:1,witness:0,observed:5},{arc:'0 1'},{arc:'0 2\n0 1'},{arc:'0 1\n40 2'},
+ {arc:'0 1\n90 0'},{probe:80},{power:-.5},{tilt:60,H:40}])assert.throws(()=>tracePVD(bad));
