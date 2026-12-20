@@ -20,7 +20,7 @@ with TemporaryDirectory() as folder:
         generated = (dest / name).read_bytes()
         assert (generated if name == 'ICECREM.html' else generated.replace(b'\r\n', b'\n')) == before[name], name
     run(['node','tools/si_tables.js','--check'],cwd=dest,check=True)
-    for name in ['tests/engine.js', 'tests/advanced.js', 'tests/growth.cjs','tests/ice_cases.cjs','tests/macro_steps.cjs','tests/series_memory.cjs']:
+    for name in ['tests/engine.js', 'tests/advanced.js', 'tests/growth.cjs','tests/ice_cases.cjs','tests/macro_steps.cjs','tests/document_steps.cjs','tests/series_memory.cjs']:
         run(['node', name], cwd=dest, check=True)
     run(['node','--max-old-space-size=96','tests/compact.cjs'],cwd=dest,check=True)
     # Deliberately break the isolated source, never the working tree.

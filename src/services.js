@@ -37,11 +37,11 @@ function recordingLabel(){
   $('services').innerHTML=icon('PARAMS')+tr(recording?'recording':'services')+(recording?' · '+recording.length:'');
 }
 function macroDialog(file=''){
-  const rows=$('editor').value.split('\n'),name=file||'steps.mac';
-  const data=file?files[file]:recording?.join('\n')??recState().partial??docs[active].macroDraft??selectedStep()?.raw??'';
+  const rows=$('editor').value.split('\n'),retry=recState().retry,name=file||(retry?.name??'steps.mac');
+  const data=file?files[file]:recording?.join('\n')??recState().partial??retry?.text??docs[active].macroDraft??selectedStep()?.raw??'';
   dialog(tr('macro'),'<p>'+tr('macroNote')+'</p><div class="actions">'+btn('record',recording?'finishRec':'beginRec')+btn('loadSnippet','macroFile')+'<input type="file" hidden id="snippetFile"></div>'+
     '<div class="actions">'+tr('from')+' <input id="fromLine" type="number" min="1" max="'+rows.length+'" value="'+((focused||0)+1)+'">'+tr('to')+' <input id="toLine" type="number" min="1" max="'+rows.length+'" value="'+((selectedStep()?.end||0)+1)+'">'+btn('rangeMacro','rangeMacro')+'</div>'+
-    '<p><input id="snippetName" value="'+esc(name)+'"></p><textarea id="fragment" spellcheck="false">'+esc(data)+'</textarea>'+
+    '<p><input required id="snippetName" value="'+esc(name)+'"></p><textarea id="fragment" spellcheck="false">'+esc(data)+'</textarea>'+
     '<div class="actions">'+tr('repeat')+' <input id="repeat" type="number" min="1" max="100" value="1">'+btn('saveSnippet','saveMacro')+'<button id="saveWinMacro">Win386 · .ice ↓</button><button id="seeWinMacro">Win386 · %g</button></div><pre id="macroOutput" hidden></pre><div class="actions">'+btn('linkMacro','linkMacro')+btn('insertMacro','insert',true)+'</div>');
   recTools();
   $('record').onclick=()=>{
@@ -54,34 +54,61 @@ function macroDialog(file=''){
   };
   $('loadSnippet').onclick=()=>$('snippetFile').click();
   $('snippetFile').onchange=async()=>{
-    const file=$('snippetFile').files[0];if(!file)return;
-    $('snippetName').value=file.name;$('fragment').value=await file.text();
+    const input=$('snippetFile'),file=input.files[0];if(!file)return;
+    const content=await file.text();
+    if(!input.isConnected||input.files[0]!==file)return;
+    $('snippetName').value=file.name;$('fragment').value=content;
+    $('snippetName').oninput();
   };
-  function macroName(){return $('snippetName').value.trim().replace(/[\\/"\r\n]/g,'_')||'steps.mac'}
+  function logFile(code){
+    if(code==='MAC_WRITE')delete recState().retry;
+    else recState().retry={name:$('snippetName').value,text:$('fragment').value};
+    recLog(code,!!recording,!!recording,$('fragment').value.length);
+    showRecordingLog(recState());
+  }
+  $('snippetName').oninput=()=>$('snippetName').setCustomValidity('');
+  function macroName(){
+    const field=$('snippetName'),name=field.value.trim().replace(/[\\/"\r\n]/g,'_');
+    if(iceKey(name)&&name!=='..')return name;
+    logFile('NAME_ERR');
+    field.setCustomValidity(labText('Укажите имя макроса|Enter a macro name|请输入宏名称'));
+    field.reportValidity();return '';
+  }
   function legacy(save){
+    const filename=macroName();if(!filename)return;
     const out=$('macroOutput');
     out.hidden=false;
     try{
-      const trace=expandICE($('fragment').value,files,iceKey,macroName());
+      const trace=expandICE($('fragment').value,files,iceKey,filename);
       const ice=winWrite(winExport(trace));
       if(!ice)throw Error(tr('blank'));
       out.textContent=ice;
-      if(save)download(macroName().replace(/\.(mac|ice)$/i,'')+'.ice',ice);
+      if(save)download(filename.replace(/\.(mac|ice)$/i,'')+'.ice',ice);
     }catch(e){out.textContent=e.message}
   }
   $('saveWinMacro').onclick=()=>legacy(true);
   $('seeWinMacro').onclick=()=>legacy(false);
   $('fragment').oninput=()=>{$('macroOutput').hidden=true};
-  $('saveSnippet').onclick=()=>download(macroName(),$('fragment').value);
+  $('saveSnippet').onclick=()=>{const filename=macroName();if(filename)download(filename,$('fragment').value)};
   for(const id of ['insertMacro','linkMacro'])$(id).onclick=()=>{
     const n=$('repeat').valueAsNumber,text=$('fragment').value.trim();
     if(!text||!$('repeat').reportValidity()||!n)return;
+    const filename=id==='linkMacro'?macroName():'';
     if(id==='linkMacro'){
-      const key=macroName().toLowerCase();
-      if(Object.hasOwn(files,key)&&files[key]!==text&&!confirm(tr('confirm')))return;
+      if(!filename)return;
+      const key=iceKey(filename);
+      if(Object.hasOwn(files,key)&&files[key]!==text){
+        let backup=macroBackupName(key),index=2;
+        while(Object.hasOwn(files,backup))backup=key+'.'+index+++'~';
+        if(!confirm(labText('Перезаписать макрос? Резервная копия|Overwrite macro? Backup|覆盖宏？备份')+'\n'+key+' → '+backup)){
+          logFile('MAC_KEEP');return;
+        }
+        files[backup]=files[key];
+      }
+      logFile('MAC_WRITE');
       files[key]=text;preset='';staticLabels();
     }
-    beforeStep(Array(n).fill(id==='linkMacro'?'MACRO FILE="'+macroName()+'"':text).join('\n'));
+    beforeStep(Array(n).fill(id==='linkMacro'?'MACRO FILE="'+filename+'"':text).join('\n'));
   };
 }
 function stateDialog(){

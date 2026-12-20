@@ -145,7 +145,7 @@ function edit(b){
 function replace(b,insert){
   const amend=recording?.pending===b.line&&b.end>=b.line;
   const text=insert.join('\n');
-  const action=!insert.length?'REMOVE':amend?'AMEND':['PARAMS','PRINT'].includes(b.cmd)?b.cmd:'ADD';
+  const action=!insert.length?'REMOVE':amend?'AMEND':['PARAMS','PRINT','TITLE'].includes(b.cmd)?b.cmd:'ADD';
   editorRecord(action,b.end<b.line?null:b.line,text,amend);
   if(recording&&b.end<b.line&&text&&!text.includes('\n')){
     recording.pending=b.line;recording.delta.pending=b.line;
@@ -187,6 +187,7 @@ function statusText(){
   renderTabs();$('subtitle').textContent=fileName+(runUntil!=null&&result?' · '+tr('line')+' '+(runUntil+1):'');
 }
 function run(record=null,until=null,stopAt=null,watch=null){
+  const view=docs[active].pendingView;delete docs[active].pendingView;
   if(edited)$('apply')?.click();cancel();flow();if(!record)result=null;lastError='';hidden.clear();
   runUntil=until;liveStep=null;lastOrigin=null;
   if(!record)debugStop=stopAt;
@@ -214,7 +215,9 @@ function run(record=null,until=null,stopAt=null,watch=null){
   URL.revokeObjectURL(url);
   statusText();stages();draw();
   if(!worker)return;
+  const running=worker;
   worker.onmessage=({data})=>{
+    if(running!==worker)return;
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
       liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
@@ -237,9 +240,13 @@ function run(record=null,until=null,stopAt=null,watch=null){
     if(result){docs[active].stale=false;if(!edited)flow()}
     const style=result?.plots.at(-1)?.plotStyle||{};
     $('quantity').value=style.ACTIVE||style.CARRIER||style.TOTAL||style.IDIV===false?'configured':'total';
-    statusText();stages();draw();
+    statusText();stages();
+    for(const key of ['stage','quantity']){
+      if(view&&[...$(key).options].some(o=>o.value===view[key]))$(key).value=view[key];
+    }
+    draw();
   };
-  worker.onerror=e=>{cancel();lastError=e.message||tr('failed');statusText();draw()};
+  worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');statusText();draw()};
   worker.postMessage([payload,files,record,watch,strictICE,null,compactMode]);
 }
 $('run').onclick=()=>{if(worker){if(docs[active].trace)docs[active].trace.reason=tr('stop');cancel();statusText();draw()}else run()};

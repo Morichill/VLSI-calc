@@ -1,12 +1,13 @@
 'use strict';
 // Editor events are separate from STEPS. Only command text enters a .mac.
-const recEvents=['GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
+const recEvents=['MAC_WRITE','MAC_KEEP','NAME_ERR','ENTER','LEAVE','CLOSE','KEEP','REOPEN','TITLE','GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
 function readSession(raw){
  if(!raw)return;
  const ok=s=>typeof s==='string'&&s.length<=8e6;
  const log=Array.isArray(raw.log)?raw.log.slice(-100).filter(a=>Array.isArray(a)&&a.length===4&&recEvents.includes(a[0])&&
   a.slice(1).every(v=>Number.isSafeInteger(v)&&v>=0)).map(a=>a.slice()):[];
  const state={log};
+ if(ok(raw.retry?.text)&&ok(raw.retry.name))state.retry={text:raw.retry.text,name:raw.retry.name};
  if(ok(raw.partial))state.partial=raw.partial;
  if(state.partial===undefined&&ok(raw.preview)&&Number.isInteger(raw.cursor)&&raw.cursor>=0&&raw.cursor<=raw.preview.length&&(!raw.cursor||raw.preview[raw.cursor-1]==='\n')){
   state.preview=raw.preview;state.cursor=raw.cursor;
@@ -34,10 +35,13 @@ function recStop(cancel=false){
   recLog('AGAIN',0,0,0);return;
  }
  const text=was?recording.join('\n'):state.partial;
- if(!cancel)docs[active].macroDraft=text;
+ if(!cancel){docs[active].macroDraft=text;delete state.retry}
  recording=null;delete state.partial;
  recLog(cancel?'CANCEL':'STOP',was,0,text.length);
  recordingLabel();
+}
+function showRecordingLog(s){
+  $('recLog').textContent=s.log.map(([key,a,b,n])=>key+'  '+a+' → '+b+'  · '+n).join('\n');
 }
 function recTools(){
  const s=recState(),t=labText;
@@ -57,7 +61,7 @@ function recTools(){
  '<pre id="recProgress" style="white-space:pre-wrap;max-height:140px;overflow:auto"></pre>'+
  '<details><summary>'+t('Журнал записи · флаг до → после · символы|Recording log · flag before → after · characters|录制日志 · 标志变化 · 字符数')+'</summary><pre id="recLog"></pre></details>';
  const show=()=>{
-  $('recLog').textContent=s.log.map(([key,a,b,n])=>key+'  '+a+' → '+b+'  · '+n).join('\n');
+  showRecordingLog(s);
   if(s.preview!==undefined){
    $('recProgress').textContent=s.cursor+' / '+s.preview.length+'\n'+s.preview.slice(Math.max(0,s.cursor-2000),s.cursor);
    $('recStep').disabled=s.cursor===s.preview.length;

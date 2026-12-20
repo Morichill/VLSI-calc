@@ -53,11 +53,12 @@ function renderTabs(){
 }
 function commitFields(){if(edited)$('apply')?.click()}
 function activate(index,keep=true){
-  if(keep){commitFields();captureTab()}
-  if(keep&&recording)docs[active].activeRecording=recording;
+  if(keep)suspendRoute();
   cancel();active=index;
   const d=docs[index];
   fileName=d.name;files=d.files;edited=false;recording=d.activeRecording??null;delete d.activeRecording;recordingLabel();
+  documentEvent('ENTER');
+  d.pendingView={stage:d.stage,quantity:d.quantity};
   selectPreset(d.preset||'',d.source);
   files=d.files;
   if(d.historyList){historyList=d.historyList;pointer=d.pointer}
@@ -69,7 +70,7 @@ function activate(index,keep=true){
 }
 function addRoutes(newDocs){
   if(!newDocs.length)return;
-  commitFields();captureTab();
+  suspendRoute();
   const next=docs.length;
   docs.push(...newDocs);activate(next,false);
 }
@@ -95,7 +96,7 @@ function hydrate(raw){
       branch:typeof d.branch==='string'?d.branch:undefined};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
-  $('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);
+  closedRoute=null;$('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);
   return true;
 }
 function failProject(info=''){dialog(tr('project'),'<p>'+tr('projectError')+'</p><p>'+esc(info)+'</p>')}
@@ -215,10 +216,12 @@ function projectDialog(note=''){
     fileName=name;preset='';changed=true;staticLabels();scheduleDraft();$('dialog').close();
   };
   $('closeTab').disabled=docs.length===1;
-  $('closeTab').onclick=()=>{
-    if(changed&&!confirm(tr('confirm')))return;
-    docs.splice(active,1);$('dialog').close();activate(Math.min(active,docs.length-1),false);
-  };
+  $('closeTab').onclick=closeRoute;
+  if(closedRoute){
+    const reopen=document.createElement('button');
+    reopen.id='reopenRoute';reopen.textContent=labText('Вернуть маршрут|Reopen route|重新打开流程')+' · '+closedRoute.doc.name;
+    reopen.onclick=restoreRoute;$('closeTab').after(reopen);
+  }
   $('attach').onclick=()=>$('dataInput').click();
   $('dataInput').onchange=async e=>{
     try{await attachFiles([...e.target.files]);staticLabels();projectDialog()}catch(e){failProject(e.message)}
