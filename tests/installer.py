@@ -15,6 +15,7 @@ setup=root/'dist'/f'VLSI-Studio-{version}-Setup-x64.exe'
 first=setup
 first_version=version
 previous={
+    '0.36.0':'2f31961657ef1987bb6df2959e18cd39b5427d551d7e0a640bfe3db4cae43ebc',
     '0.35.0':'4acf6a085414d39f7c963c966f988bfb0d11ea1cc1cd860186343adb37a0d160',
     '0.34.0':'bbb55577fb77fc9742f7659399dedc769c99ad7a061fea4838f56440194af692',
     '0.33.0':'6ccc840f1619a05cc4081161d59b56afcabb208ac3eb5d316757f599d3d06a9f',
