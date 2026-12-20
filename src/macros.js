@@ -1,7 +1,8 @@
 'use strict';
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
-  const calls=[],lines=[],visits=new Map();
+  const calls=[],lines=[],visits=new Map(),parsed=new Map();
+  let cachedChars=0;
   let size=0,ended=false;
   function visit(text,file,args,parents,callsite){
     const n=parents.length;
@@ -20,7 +21,13 @@ function expandICE(source,files,pathKey,root='main.ice'){
         return vars[key];
       });
     }
-    const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    let rows=parsed.get(file);
+    if(!rows){
+      rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+      if(n&&parsed.size<16&&cachedChars+text.length<=262144){
+        parsed.set(file,rows);cachedChars+=text.length;
+      }
+    }
     for(let i=0;i<rows.length&&!ended;i++){
       const row=rows[i],line=i+1;
       const def=row.match(/^\s*#@(param|local)\s+([a-z_]\w*):(\w+)(?:\s*=\s*(?:"([^"]*)"|(\S+)))?\s*$/i);
@@ -68,6 +75,8 @@ function expandICE(source,files,pathKey,root='main.ice'){
     frame.end=lines.length;frame.vars=vars;
   }
   visit(source,root,Object.create(null),[],0);
-  return {text:lines.map(row=>row.text).join('\n'),lines,calls};
+  // Debugging needs source locations even when no expanded text is requested.
+  let text;
+  return {get text(){return text??=lines.map(row=>row.text).join('\n')},lines,calls};
 }
 if(typeof module!=='undefined')module.exports=expandICE;

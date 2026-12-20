@@ -5,14 +5,24 @@ function bookPhoto(s){
 function bookPlot(v){
  return depCurve(v.rows,'t',['L'],'s','µm');
 }
-function bookReport(r){
+function* bookSections(r){
  const header='<h2>'+esc(r.input.title)+'</h2><p>'+esc(r.input.hypothesis.replaceAll('{L}',labNumber(r.L)))+'</p>';
- const prior=r.experiments.map(e=>'<details open><summary>'+esc(e.stamp)+' · '+esc(e.hypothesis)+' · '+esc(e.notes)+
+ yield header+labMetrics({'D, cm²/s':r.D,'L, µm':r.L})+bookPlot(r);
+ if(r.photo)yield '<img alt="sample" style="max-width:100%" src="'+r.photo+'">';
+ for(const e of r.experiments)yield '<details open><summary>'+esc(e.stamp)+' · '+esc(e.hypothesis)+' · '+esc(e.notes)+
    (e.stale?' · ⚠ '+labText('Устарело|Stale|已过期'):'')+'</summary>'+bookPlot(e)+
-   '<pre>'+esc(JSON.stringify(e.conditions,null,2))+'</pre></details>').join('');
- return header+labMetrics({'D, cm²/s':r.D,'L, µm':r.L})+bookPlot(r)+
-  (r.photo?'<img alt="sample" style="max-width:100%" src="'+r.photo+'">':'')+prior+
-  '<ol>'+r.sources.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol><pre>'+esc(JSON.stringify(r.conditions,null,2))+'</pre>';
+   '<pre>'+esc(JSON.stringify(e.conditions,null,2))+'</pre></details>';
+ yield '<ol>'+r.sources.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol><pre>'+esc(JSON.stringify(r.conditions,null,2))+'</pre>';
+}
+function bookReport(r){return Array.from(bookSections(r)).join('')}
+function bookFile(r){
+ const parts=['<!doctype html><meta charset="utf-8"><title>VLSI Studio</title><style>body{font:16px system-ui;max-width:850px;margin:auto}pre{white-space:pre-wrap}span{margin-right:2em}</style>'],batch=[];
+ for(const section of bookSections(r)){
+  batch.push(section);
+  if(batch.length===8){parts.push(new Blob(batch));batch.length=0}
+ }
+ if(batch.length)parts.push(new Blob(batch));
+ return new Blob(parts,{type:'text/html;charset=utf-8'});
 }
 courseLab({name:'labBook',title:'Журнал опыта|Experiment notebook|实验记录',
  hint:'Термическая диффузия. {L} вставляет текущее значение в мкм. Зафиксируйте вывод перед изменением условий.|Thermal diffusion. {L} inserts live length in µm. Pin a conclusion before changing conditions.|热扩散。{L} 插入当前扩散长度 (µm)。更改条件前固定结论。',
@@ -37,7 +47,7 @@ courseLab({name:'labBook',title:'Журнал опыта|Experiment notebook|实
   });
   courseLink('bookHTML','HTML ↓',()=>{
    if($('sheetJSON').disabled)return;
-   download('lab.html','<!doctype html><meta charset="utf-8"><title>VLSI Studio</title><style>body{font:16px system-ui;max-width:850px;margin:auto}pre{white-space:pre-wrap}span{margin-right:2em}</style>'+bookReport(result()),'text/html');
+   download('lab.html',bookFile(result()),'text/html');
   });
  },
  run(p){

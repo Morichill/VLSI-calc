@@ -2,15 +2,31 @@
 function rsRank(pool){
  const dominates=(a,b)=>a.violation!==b.violation?a.violation<b.violation:
   a.scores.every((s,i)=>s<=b.scores[i])&&a.scores.some((s,i)=>s<b.scores[i]);
- const next=pool.map(()=>[]),counts=pool.map(()=>0);
- pool.forEach((a,i)=>pool.forEach((b,j)=>{if(dominates(a,b)){next[i].push(j);counts[j]++}}));
+ // One bit per ordered pair. Preserve ascending successor order for tied fronts.
+ const n=pool.length,stride=Math.ceil(n/32);
+ const next=new Uint32Array(n*stride),counts=new Uint16Array(n);
+ function edge(i,j){
+  next[i*stride+(j>>>5)]|=1<<(j&31);
+  counts[j]++;
+ }
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  if(dominates(pool[i],pool[j]))edge(i,j);
+  else if(dominates(pool[j],pool[i]))edge(j,i);
+ }
  let front=pool.map((_,i)=>i).filter(i=>!counts[i]),rank=0;
  while(front.length){
   rank++;
   const following=[];
   for(const i of front){
    Object.assign(pool[i],{rank,crowd:0});
-   for(const j of next[i])if(!--counts[j])following.push(j);
+   for(let k=0;k<stride;k++){
+    let bits=next[i*stride+k];
+    while(bits){
+     const j=k*32+31-Math.clz32(bits&-bits);
+     if(!--counts[j])following.push(j);
+     bits&=bits-1;
+    }
+   }
   }
   for(let k=0;k<3;k++){
    const score=i=>pool[i].scores[k];front.sort((a,b)=>score(a)-score(b));

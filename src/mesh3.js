@@ -29,7 +29,7 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
   const delta=(a,b)=>nodes[b-1].map((v,j)=>v-nodes[a-1][j]);
   const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  function face([a,b,c]){
+  function face(a,b,c){
     const u=delta(a,b),v=delta(a,c),w=delta(b,c);
     const shortest=Math.min(dot(u,u),dot(v,v),dot(w,w));
     const cosine=shortest===dot(u,u)?dot(v,w):shortest===dot(v,v)?-dot(u,w):dot(u,v);
@@ -38,14 +38,15 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
   function tet(id,tag){
     const [a,b,c,d]=id,det=dot(cross(delta(a,b),delta(a,c)),delta(a,d));
     if(det<=0)invalid++;
-    face([a,b,c]);face([a,b,d]);face([b,c,d]);face([a,c,d]);
+    face(a,b,c);face(a,b,d);face(b,c,d);face(a,c,d);
     elements.push({type:4,tag,id});
   }
+  // Allocate the eight offsets once, without building a corner array for every cell.
+  const offsets=[0,1,row,row+1,plane,plane+1,plane+row,plane+row+1];
   const diagonal=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
   for(let k=0;k<=nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<row-1;i++){
     const a=index(i,j,k);
-    const ids=[0,1,row,row+1,plane,plane+1,plane+row,plane+row+1].map(v=>v+a);
-    const at=idx=>idx.map(t=>ids[t]);
+    const at=idx=>idx.map(t=>a+offsets[t]);
     if(!j){
       const triangles=k===0&&prisms?[[0,1,5,4]]:[[0,1,5],[0,5,4]];
       for(const part of triangles)section.push({id:at(part),tag:k===0?1:2});
@@ -53,7 +54,7 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
     if(k===0&&prisms){
       for(const p of [[0,1,3,4,5,7],[0,3,2,4,7,6]]){
         const id=at(p),[a,b,c,d,e,f]=id;
-        face([a,b,c]);face([d,e,f]);
+        face(a,b,c);face(d,e,f);
         for(const [u,v,l] of [[a,b,d],[b,c,e],[c,a,f],[d,e,a],[e,f,b],[f,d,c]]){
           const edge=delta(u,v),height=delta(u,l);
           const angle=Math.atan2(Math.hypot(...cross(edge,height)),Math.abs(dot(edge,height)))*180/Math.PI;
@@ -72,8 +73,14 @@ function gmshText(g){
   const rows=['$MeshFormat','2.2 0 8','$EndMeshFormat','$PhysicalNames','5','3 1 "SiO2"','3 2 "Si"','2 101 "Top"','2 102 "Back"','2 103 "SiO2-Si"','$EndPhysicalNames','$Nodes',g.nodes.length];
   g.nodes.forEach((p,i)=>rows.push([i+1,...p].join(' ')));
   rows.push('$EndNodes','$Elements',g.elements.length);
-  g.elements.slice().sort((a,b)=>a.type-b.type||a.tag-b.tag).forEach(({type,tag,id},i)=>rows.push([i+1,type,2,tag,tag,...id].join(' ')));
-  return rows.concat(['$EndElements','']).join('\n');
+  // Stable Gmsh ordering for the six element groups produced above.
+  let n=0;
+  for(const [type,tag] of [[2,101],[2,102],[2,103],[4,1],[4,2],[6,1]]){
+    for(const e of g.elements)if(e.type===type&&e.tag===tag)rows.push([++n,type,2,tag,tag,...e.id].join(' '));
+  }
+  if(n!==g.elements.length)throw Error('contourInvalid');
+  rows.push('$EndElements','');
+  return rows.join('\n');
 }
 $('mesh3').onclick=()=>{
   const settings={width:3,length:1,oxide:current?.ox>0?fmt(current.ox*1000,6):100,depth:3,nx:12,ny:4,nz:8,amplitude:0};
@@ -86,6 +93,7 @@ $('mesh3').onclick=()=>{
     try{
       const opt=Object.fromEntries(Object.keys(settings).map(k=>[k,$('block_'+k).valueAsNumber]));
       opt.oxide/=1000;opt.amplitude/=1000;
+      mesh=null;
       mesh=structuredMesh({...opt,prisms:$('wallPrism').checked,refine:$('curveMesh').checked});
       const point=i=>{const [x,,z]=mesh.nodes[i-1];return (18+715*x/opt.width)+','+(15+280*z/(opt.depth+opt.oxide))};
       $('blockView').innerHTML='<svg viewBox="0 0 755 315" width="100%">'+mesh.section.map(s=>'<polygon points="'+s.id.map(point).join(' ')+'" fill="'+(s.tag===1?'#89ded7':'#b8dafa')+'" stroke="#345a86" stroke-width=".7"/>').join('')+'<path d="M18 15H733 M18 295H733" stroke="#de6b20" stroke-width="3"/></svg>';

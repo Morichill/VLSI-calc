@@ -41,9 +41,9 @@ function evaluateMaterial(data){
   const computed=rho/scale**3;
   return {molar_g_mol:formulaMass(formula),density_g_cm3:computed,uncertainty_g_cm3:u===null?null:computed*u/100};
 }
-function validateCard(data,history=[]){
+function validateCard(data,history=[],firstByCode=null){
   const card=Object.fromEntries(matKeys.map(k=>[k,data[k]]));
-  const base=matTemplates.get(card.code)||history.find(r=>r.code===card.code);
+  const base=matTemplates.get(card.code)||(firstByCode?firstByCode.get(card.code):history.find(r=>r.code===card.code));
   if(base&&(card.formula!==base.formula||card.phase!==base.phase))throw Error('matInvalid');
 
   const model=matModels.get(card.code);
@@ -64,8 +64,13 @@ function validateCard(data,history=[]){
 function readMaterials(book){
   if(book==null)return;
   if(!Array.isArray(book)||book.length>200)throw Error('matInvalid');
-  const validated=[];
-  for(const data of book)validated.push({...validateCard(data,validated),rev:validated.length+1});
+  const validated=[],firstByCode=new Map();
+  for(const data of book){
+    const card=validateCard(data,validated,firstByCode);
+    card.rev=validated.length+1;
+    validated.push(card);
+    if(!firstByCode.has(card.code))firstByCode.set(card.code,card);
+  }
   return validated;
 }
 function matInput(id,label,value,type='number'){
