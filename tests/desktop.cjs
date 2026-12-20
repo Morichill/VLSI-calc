@@ -47,10 +47,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sheetRun');
     assert(await page.isVisible('#sectionScale'));
     assert(await page.isEnabled('#sheetCSV'));
-    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','sicPairs','magFilm','ebeamFilm','pvdTrace']){
+    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','sicPairs','magFilm','ebeamFilm','pvdTrace','aldCycles']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
+      if(name==='aldCycles')assert(await page.isVisible('#aldMap'));
       if(name==='pvdTrace'){
         assert.equal(await page.locator('#pvdTrace_mode option').count(),20);
         await page.selectOption('#pvdTrace_mode','react_TaN');
