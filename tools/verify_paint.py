@@ -1,0 +1,39 @@
+"""Execute the Win386 abort dialog WM_PAINT path with recorded Win16 calls."""
+import json,sys
+from pathlib import Path
+from struct import pack
+from win386 import Machine,SP,sym
+
+def trace(width,height,percent):
+    m=Machine()
+    calls=[]
+    def intercept(name,n,reply):
+        def callback():
+            args=[m.word(m.r(SP)+4*j) for j in range(n,0,-1)]
+            if name=='GETCLIENTRECT':
+                m.m.mem_write(args.pop(),pack('<hhhh',0,0,width,height))
+            if name=='RECTANGLE':
+                args[1:]=[v if v<2**31 else v-2**32 for v in args[1:]]
+            calls.append([name,*args])
+            m.ret(reply() if callable(reply) else reply,n)
+        m.hook(name,callback)
+    objects=iter([23,22])
+    for name,count,value in [
+        ('GETDLGITEM',2,20),('INVALIDATERECT',3,1),('UPDATEWINDOW',1,1),
+        ('GETDC',1,21),('GETCLIENTRECT',2,1),('GETSTOCKOBJECT',1,22),
+        ('SELECTOBJECT',2,lambda:next(objects)),('RECTANGLE',5,1),
+        ('DELETEOBJECT',1,1),('RELEASEDC',2,1)]:
+        intercept(name,count,value)
+    m.put(0x7ddd0,percent)
+    m.w(SP,0xefe00)
+    m.put(0xefe10,15)
+    m.put(0xefe14,19)
+    m.run(sym['ABORTDLGPROC'],0xee5c)
+    return calls
+
+cases=[[w,h,p,trace(w,h,p)] for w,h in [(137,13),(321,17)] for p in [-1,0,1,33,50,99,100,101]]
+path=Path('tests/abort_paint.json')
+text=json.dumps(cases)+'\n'
+if '--write' in sys.argv:path.write_bytes(text.encode())
+else:assert path.read_text()==text
+print('Win386 WM_PAINT',len(cases),'cases',cases[3])

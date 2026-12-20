@@ -261,9 +261,29 @@ io.studyDialog=function(mode,message,command=0){
   return 0;
 };
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
+// WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
+io.paintAbort=function(dialog,host){
+  const item=host('GETDLGITEM',dialog&65535,506)&65535;
+  host('INVALIDATERECT',item,0,1);
+  const percent=I[0x7ddd0>>2];
+  host('UPDATEWINDOW',item);
+  const dc=host('GETDC',item)&65535;
+  const [x,y,right,bottom]=host('GETCLIENTRECT',item);
+  const brush=host('GETSTOCKOBJECT',2)&65535;
+  const old=host('SELECTOBJECT',dc,brush)&65535;
+  const end=(Math.imul(right,percent)/100)<<16>>16;
+  host('RECTANGLE',dc,x,y,end,bottom);
+  const restored=host('SELECTOBJECT',dc,old)&65535;
+  host('DELETEOBJECT',restored);
+  host('RELEASEDC',item,dc);
+};
 io.abortDialog=function(slot,message,command=0){
   if(slot!==1&&slot!==2)throw RangeError('abort slot');
   I[0x7ddd4>>2]=slot;
+  if(message===15&&io.paintHost){
+    io.paintAbort(command,io.paintHost);
+    return 0;
+  }
   if(message===0x110){
     I[0x7ddd0>>2]=I[(0x7ddb4>>2)+slot]=0;
     view.setUint16(0x7ddc6+2*slot,0,true);

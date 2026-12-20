@@ -72,3 +72,16 @@ require('./abort_queue.json').forEach((rows,index)=>{
  }
 });
 console.log('Win386 abort slots, dialog priority and message fallback matched');
+
+for(const [width,height,percent,expected] of require('./abort_paint.json')){
+ const k=require('../src/kernel')(),calls=[];
+ const replies={GETDLGITEM:20,GETDC:21,GETCLIENTRECT:[0,0,width,height],GETSTOCKOBJECT:22};
+ k.io.paintHost=(name,...args)=>{
+  calls.push([name,...args]);
+  return name==='SELECTOBJECT'?(args[1]===22?23:22):replies[name]??1;
+ };
+ k.I[0x7ddd0>>2]=percent;
+ assert.equal(k.io.abortDialog(1,15,19),0);
+ assert.deepEqual(calls,expected);
+}
+console.log('Win386 progress repaint matched 16 original call sequences');
