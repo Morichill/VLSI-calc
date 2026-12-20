@@ -45855,7 +45855,7 @@ const macroReference=[{"active":0,"close":0,"trace":[{"cmd":98,"before":0,"after
 
 'use strict';
 // Editor events are separate from STEPS. Only command text enters a .mac.
-const recEvents=['START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
+const recEvents=['GRID_CANCEL','EDIT_CANCEL','INSERT_CANCEL','PARAMS','PRINT','DELETE_RANGE','UNDO','REDO','START','ADD','AMEND','REMOVE','STOP','AGAIN','RESUME','CANCEL','PREVIEW','STEP','COMMIT','DISCARD'];
 function readSession(raw){
  if(!raw)return;
  const ok=s=>typeof s==='string'&&s.length<=8e6;
@@ -45956,6 +45956,68 @@ function recReport(){
  return '<details id="macroProof"><summary>Win386 · STEPS 98 / 99 · MACOFF</summary><p>'+
  t('Трассы EXE до очистки END. Код 98 сохраняет флаг. Код 99 закрывает блок 8 один раз. Запись действий редактора реализована в Studio.|EXE traces before END cleanup. Code 98 preserves the flag. Code 99 closes unit 8 once. Editor recording is a Studio feature.|END 清理前的 EXE 轨迹。98 保留标志，99 仅关闭单元 8 一次。编辑器录制为 Studio 功能。')+
  '</p><pre style="white-space:pre-wrap">'+macroReference.map(r=>'IOClose = '+r.close+'\n'+r.trace.map(v=>v.cmd+' · '+v.before+' → '+v.after+' · '+v.events.map(a=>a.join(' ')).join(' / ')).join('\n')).join('\n\n')+'</pre></details>';
+}
+
+const editorReference=[{"cmd":9,"button":2,"before":1,"events":["fillcom_","FillDlg_","rdinp_","CHECK 0","FillDlg_"],"after":0,"reason":1,"result":0},{"cmd":14,"button":1,"before":1,"events":["fillcom_","FillDlg_","rdinp_","CHECK 0","FillDlg_","CHECK 1","FillDlg_"],"after":0,"reason":0,"result":0},{"cmd":16,"button":1,"before":1,"events":["fillcom_","FillDlg_","rdinp_","CHECK 0","FillDlg_","CHECK 1","FillDlg_"],"after":0,"reason":0,"result":0},{"cmd":14,"button":1,"before":1,"events":["fillcom_","FillDlg_","rdinp_","CHECK 0","FillDlg_","CHECK 1","FillDlg_"],"after":0,"reason":4,"result":0},{"cmd":0,"button":2,"before":1,"events":["fillcom_","FillDlg_","rdinp_","CHECK 0","FillDlg_"],"after":0,"reason":1,"result":0},{"anchor":1,"focus":4,"total":6,"copy":[1,4,2],"cursor":2,"left":3},{"anchor":5,"focus":2,"total":6,"copy":[1,4,2],"cursor":2,"left":3},{"anchor":3,"focus":6,"total":6,"copy":[3,6,0],"cursor":0,"left":3},{"anchor":0,"focus":6,"total":6,"copy":[0,6,0],"cursor":0,"left":0}];
+
+'use strict';
+// One recorded delta per editor revision. References to route strings are
+// bounded by the same 100 entries as the editor history.
+function editorRecord(action,line,text='',pending=false){
+ if(!recording)return;
+ const old=recording.pending,amend=old===line&&line!=null;
+ const before=recording.length,removed=amend?recording.pop():undefined;
+ if(text)recording.push(text);
+ recording.pending=pending&&text&&!text.includes('\n')?line:null;
+ recording.delta={from:$('editor').value,before,removed,old,text,pending:recording.pending};
+ recLog(action,1,1,text.length);
+ recordingLabel();
+}
+function editorRevision(){
+ if(!recording)return;
+ const deltas=recording.deltas??=[];
+ deltas.splice(pointer+1);
+ if(recording.delta)deltas[pointer+1]=recording.delta;
+ else recording.pending=null;
+}
+function editorRestore(dir){
+ if(!recording)return;
+ const change=recording.deltas?.[pointer+(dir>0?1:0)];
+ recording.pending=null;
+ if(!change||change.from!==historyList[pointer+(dir<0?-1:0)])return;
+ recording.length=change.before-Number(change.removed!==undefined);
+ const value=dir<0?change.removed:change.text;
+ if(value)recording.push(value);
+ recording.pending=dir<0?change.old:change.pending;
+ recLog(dir<0?'UNDO':'REDO',1,1,recording.join('\n').length);
+ recordingLabel();
+}
+function editorCancel(b,dirty){
+ if(edited)changed=dirty;
+ edited=false;
+ if(recording)recLog(b.cmd==='GRID'?'GRID_CANCEL':'EDIT_CANCEL',1,1,0);
+ edit(b);renderTabs();scheduleDraft();
+}
+function editorDelete(rows,a,b){
+ const start=Math.min(a,b),stop=Math.max(a,b);
+ const chosen=rows.slice(start,stop+1);
+ const lines=sourceLines();
+ // Keep comments and module boundaries, including those between fields.
+ for(const op of chosen.reverse()){
+  for(let i=op.end;i>=op.line;i--)if(!/^\s*(?:[#!*]|$)/.test(lines[i]))lines.splice(i,1);
+ }
+ editorRecord('DELETE_RANGE',null);
+ const next=parseOperations(lines.join('\n'))[start];
+ rewriteLines(lines,next?.line);
+ if(!next){edit(null);$('remove').disabled=true}
+}
+function editorReport(){
+ const t=labText;
+ return '<details id="editorProof"><summary>Win386 · INPUTDLGPROC / DeleteSteps_</summary><p>'+
+ t('Выходы диалога и границы копирования. Проверка полей и перенос буферов заменены тестовыми вызовами.|Dialog exits and copy ranges. Field validation and buffer copy are stubbed.|对话框退出与复制范围。字段检查与缓冲区复制使用测试替身。')+
+ '</p><pre style="white-space:pre-wrap">'+editorReference.map(v=>v.events?
+ (v.cmd||'INSERT')+' · '+v.button+' · '+v.before+' → '+v.after+' · 0x6146A = '+v.reason+'\n'+v.events.join(' → '):
+ '['+v.anchor+', '+v.focus+'] · CopyProcessSteps_ ('+v.copy.join(', ')+') · N='+v.left+' · #'+v.cursor).join('\n')+'</pre></details>';
 }
 
 'use strict';
@@ -46200,7 +46262,9 @@ function edit(b){
   focused=b?.line;
   for(const el of $('flow').children)el.classList.toggle('selected',el.dataset.index!==undefined&&Number(el.dataset.line)===focused);
   $('stepNumber').textContent=b?'№ '+(b.line+1):'';
-  if(!b){$('inspector').innerHTML='';return}
+  if(!b){edited=false;$('inspector').innerHTML='';$('inspector').onkeydown=null;$('remove').disabled=true;return}
+  const dirtyBefore=changed;
+  $('remove').disabled=false;
   edited=false;const {cmd,p}=b, keys=Object.keys(p), raw=iceFields(b.raw).length!==keys.length||!keys.length||cmd==='COMMENT'||!Object.hasOwn(templates,cmd)&&cmd!=='TITLE';
   const fields=keys.map((k,j)=>{
     let choices=[],values=[];
@@ -46219,6 +46283,13 @@ function edit(b){
   $('inspector').innerHTML='<h3>'+icon(cmd)+esc(tr(cmd))+'</h3><div class="tag">'+esc(cmd)+'</div>'+(raw?'<textarea id="raw">'+esc(b.raw)+'</textarea>':fields.join(''))+
     '<div class="actions"><button id="apply">'+tr('apply')+'</button></div>';
   if(!raw)keys.forEach((k,j)=>{const el=$('field'+j);if(el.tagName==='SELECT')el.value=[...el.options].find(o=>o.value.toLowerCase()===p[k].toLowerCase()).value});
+  const discard=document.createElement('button');
+  discard.id='cancelEdit';discard.textContent=labText('Отменить правки|Discard edits|放弃修改');
+  discard.onclick=()=>editorCancel(b,dirtyBefore);
+  $('apply').after(discard);
+  $('inspector').onkeydown=e=>{
+    if(e.key==='Escape'&&!e.isComposing&&edited){e.preventDefault();e.stopPropagation();discard.click()}
+  };
   $('remove').onclick=()=>replace(b,[]);
   $('apply').onclick=()=>{
     edited=false;
@@ -46232,13 +46303,12 @@ function edit(b){
   if(!raw)decorateFields(b,keys);
 }
 function replace(b,insert){
-  if(recording){
-    const amend=recording.pending===b.line&&b.end>=b.line;
-    if(amend)recording.pop();
-    if(insert.length)recording.push(insert.join('\n'));
-    recording.pending=insert.length&&(amend||b.end<b.line)&&!insert.join('\n').includes('\n')?b.line:null;
-    recLog(!insert.length?'REMOVE':amend?'AMEND':'ADD',1,1,insert.join('\n').length);
-    recordingLabel();
+  const amend=recording?.pending===b.line&&b.end>=b.line;
+  const text=insert.join('\n');
+  const action=!insert.length?'REMOVE':amend?'AMEND':['PARAMS','PRINT'].includes(b.cmd)?b.cmd:'ADD';
+  editorRecord(action,b.end<b.line?null:b.line,text,amend);
+  if(recording&&b.end<b.line&&text&&!text.includes('\n')){
+    recording.pending=b.line;recording.delta.pending=b.line;
   }
   const rows=$('editor').value.split('\n');rows.splice(b.line,b.end-b.line+1,...insert);
   focused=b.line;$('editor').value=rows.join('\n');$('dialog').close();mark();flow();
@@ -46247,7 +46317,13 @@ $('add').onclick=()=>{
   const cmds=Object.keys(templates),rows=blocks();
   dialog(tr('add'),'<select id="cmd">'+cmds.map(k=>opt(k,tr(k))).join('')+'</select><p><select style="max-width:100%" id="position">'+rows.map((b,j)=>opt(b.line,(j+1)+' · ↑ '+tr(b.cmd))).join('')+opt(1e6,'↓ '+tr('END'))+'</select></p><button id="insert" class="primary">'+tr('add')+'</button>');
   $('position').value=rows.at(-1)?.cmd==='PLOT'?rows.at(-1).line:1e6;
+  let inserted=false;
+  const owner=recording;
+  $('dialog').addEventListener('close',()=>{
+    if(!inserted&&owner&&recording===owner)recLog('INSERT_CANCEL',1,1,0);
+  },{once:true});
   $('insert').onclick=()=>{
+    inserted=true;
     const line=Math.min(+$('position').value,$('editor').value.split('\n').length);
     replace({line,end:line-1},[recipe($('cmd').value)]);
     const b=blocks().find(r=>r.line===line);if(b)edit(b);
@@ -56733,14 +56809,17 @@ let page='visual',focused,edited=false,historyList=[],pointer=0,thermalView=fals
 function remember(){
   const value=$('editor').value;
   if(historyList[pointer]!==value){
+    editorRevision();
     recordEdit(historyList[pointer]||"",value);
     historyList.splice(pointer+1);historyList.push(value);
-    if(historyList.length>100)historyList.shift();pointer=historyList.length-1;
+    if(historyList.length>100){historyList.shift();recording?.deltas?.shift()}pointer=historyList.length-1;
   }
+  if(recording)delete recording.delta;
   $('undo').disabled=!pointer;$('redo').disabled=pointer===historyList.length-1;
 }
 function restore(dir){
   if(historyList[pointer+dir]===undefined)return;
+  editorRestore(dir);
   $('editor').value=historyList[pointer+=dir];mark();flow()
 }
 $('undo').onclick=()=>restore(-1);$('redo').onclick=()=>restore(1);
@@ -57113,6 +57192,7 @@ function commandDialog(cmd){
   }
   $('setCommands').onclick=()=>{
     const rows=$('editor').value.split('\n'),at=selected?.line??list.find(b=>b.cmd==='END')?.line??rows.length;
+    const commands=[];
     for(const [name,b,flags,keys] of config.reverse()){
       const p={...b?.p};
       for(const k of flags)p[k]=$('set'+k).checked?'TRUE':'FALSE';
@@ -57120,8 +57200,11 @@ function commandDialog(cmd){
         const x=$('set'+k).value.trim();
         if(x)p[k]=x.replaceAll('"','');else delete p[k];
       }
-      rows.splice(b?.line??at,b?b.end-b.line+1:0,name+' '+Object.entries(p).map(([k,v])=>k+'='+(/\s/.test(v)?'"'+v+'"':v)).join(' '));
+      const command=name+' '+Object.entries(p).map(([k,v])=>k+'='+(/\s/.test(v)?'"'+v+'"':v)).join(' ');
+      commands.unshift(command);
+      rows.splice(b?.line??at,b?b.end-b.line+1:0,command);
     }
+    editorRecord(plot?'PARAMS':'ADD',null,commands.join('\n'));
     $('editor').value=rows.join('\n');$('dialog').close();mark();flow();
   };
 }
@@ -57743,7 +57826,7 @@ function routeDialog(){
     if(!['PLOT','PRINT','COMMENT','PARAMS','TITLE','DOCUMENT','SENSITIV','OPTIMIZE'].includes(r.cmd)&&!save)model=id;
   }
   dialog(tr('routes'),'<p>'+tr('routeHint')+'</p><div class="actions">'+btn('fork','branch',true)+btn('skip','skipStep')+'</div>'+
-    '<h3>'+tr('module')+'</h3><div class="actions"><select id="groupFrom">'+options+'</select> — <select id="groupTo">'+options+'</select></div><p id="minutes"></p>'+
+    '<h3>'+tr('module')+'</h3><div class="actions"><select id="groupFrom">'+options+'</select> — <select id="groupTo">'+options+'</select></div><p id="minutes"></p><button id="deleteRange">'+labText('Удалить диапазон…|Delete range…|删除范围…')+'</button>'+
     '<div class="actions"><input id="moduleName" value="'+tr('module')+' '+(chosen+1)+'">'+btn('makeGroup','groupRoute')+(module?btn('ungroup','ungroup'):'')+'</div>'+
     '<details><summary>'+tr('linksIO')+'</summary><ol>'+links.join('')+'</ol></details>'+
     '<h3>'+tr('diffRoutes')+'</h3><select id="diffTarget">'+docs.map((d,i)=>i!==active?opt(i,d.name):'').join('')+opt(-1,tr('previousRevision'))+'</select><div id="routeDiff"></div>');
@@ -57768,6 +57851,10 @@ function routeDialog(){
     $('makeGroup').disabled=!chosen.length||modules(rows).some(g=>!g.cycle&&g.from<=chosen.at(-1).end&&g.to>=chosen[0].line);
   };
   $('groupFrom').onchange();
+  $('deleteRange').onclick=()=>{
+    const a=+$('groupFrom').value,b=+$('groupTo').value;
+    if(confirm(labText('Удалить операции|Delete operations|删除操作')+' '+(Math.min(a,b)+1)+'–'+(Math.max(a,b)+1)+'?'))editorDelete(rows,a,b);
+  };
   $('makeGroup').onclick=()=>{
     const selected=range(),lines=sourceLines(),i=selected[0].line;
     lines.splice(selected.at(-1).end+1,0,'#@end');lines.splice(i,0,'#@module '+($('moduleName').value.trim()||tr('module')));rewriteLines(lines,i+1);
@@ -58216,7 +58303,7 @@ function compatDialog(){
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
-    recReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
+    recReport()+editorReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
     '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
     section('codes',rows(Object.entries(commandCodes)))+section('addresses',rows(state))+
     section('precision',rows([['№','ICE','Number','Float32','Δ'],...floats]))+

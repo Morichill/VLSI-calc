@@ -102,7 +102,9 @@ function edit(b){
   focused=b?.line;
   for(const el of $('flow').children)el.classList.toggle('selected',el.dataset.index!==undefined&&Number(el.dataset.line)===focused);
   $('stepNumber').textContent=b?'№ '+(b.line+1):'';
-  if(!b){$('inspector').innerHTML='';return}
+  if(!b){edited=false;$('inspector').innerHTML='';$('inspector').onkeydown=null;$('remove').disabled=true;return}
+  const dirtyBefore=changed;
+  $('remove').disabled=false;
   edited=false;const {cmd,p}=b, keys=Object.keys(p), raw=iceFields(b.raw).length!==keys.length||!keys.length||cmd==='COMMENT'||!Object.hasOwn(templates,cmd)&&cmd!=='TITLE';
   const fields=keys.map((k,j)=>{
     let choices=[],values=[];
@@ -121,6 +123,13 @@ function edit(b){
   $('inspector').innerHTML='<h3>'+icon(cmd)+esc(tr(cmd))+'</h3><div class="tag">'+esc(cmd)+'</div>'+(raw?'<textarea id="raw">'+esc(b.raw)+'</textarea>':fields.join(''))+
     '<div class="actions"><button id="apply">'+tr('apply')+'</button></div>';
   if(!raw)keys.forEach((k,j)=>{const el=$('field'+j);if(el.tagName==='SELECT')el.value=[...el.options].find(o=>o.value.toLowerCase()===p[k].toLowerCase()).value});
+  const discard=document.createElement('button');
+  discard.id='cancelEdit';discard.textContent=labText('Отменить правки|Discard edits|放弃修改');
+  discard.onclick=()=>editorCancel(b,dirtyBefore);
+  $('apply').after(discard);
+  $('inspector').onkeydown=e=>{
+    if(e.key==='Escape'&&!e.isComposing&&edited){e.preventDefault();e.stopPropagation();discard.click()}
+  };
   $('remove').onclick=()=>replace(b,[]);
   $('apply').onclick=()=>{
     edited=false;
@@ -134,13 +143,12 @@ function edit(b){
   if(!raw)decorateFields(b,keys);
 }
 function replace(b,insert){
-  if(recording){
-    const amend=recording.pending===b.line&&b.end>=b.line;
-    if(amend)recording.pop();
-    if(insert.length)recording.push(insert.join('\n'));
-    recording.pending=insert.length&&(amend||b.end<b.line)&&!insert.join('\n').includes('\n')?b.line:null;
-    recLog(!insert.length?'REMOVE':amend?'AMEND':'ADD',1,1,insert.join('\n').length);
-    recordingLabel();
+  const amend=recording?.pending===b.line&&b.end>=b.line;
+  const text=insert.join('\n');
+  const action=!insert.length?'REMOVE':amend?'AMEND':['PARAMS','PRINT'].includes(b.cmd)?b.cmd:'ADD';
+  editorRecord(action,b.end<b.line?null:b.line,text,amend);
+  if(recording&&b.end<b.line&&text&&!text.includes('\n')){
+    recording.pending=b.line;recording.delta.pending=b.line;
   }
   const rows=$('editor').value.split('\n');rows.splice(b.line,b.end-b.line+1,...insert);
   focused=b.line;$('editor').value=rows.join('\n');$('dialog').close();mark();flow();
@@ -149,7 +157,13 @@ $('add').onclick=()=>{
   const cmds=Object.keys(templates),rows=blocks();
   dialog(tr('add'),'<select id="cmd">'+cmds.map(k=>opt(k,tr(k))).join('')+'</select><p><select style="max-width:100%" id="position">'+rows.map((b,j)=>opt(b.line,(j+1)+' · ↑ '+tr(b.cmd))).join('')+opt(1e6,'↓ '+tr('END'))+'</select></p><button id="insert" class="primary">'+tr('add')+'</button>');
   $('position').value=rows.at(-1)?.cmd==='PLOT'?rows.at(-1).line:1e6;
+  let inserted=false;
+  const owner=recording;
+  $('dialog').addEventListener('close',()=>{
+    if(!inserted&&owner&&recording===owner)recLog('INSERT_CANCEL',1,1,0);
+  },{once:true});
   $('insert').onclick=()=>{
+    inserted=true;
     const line=Math.min(+$('position').value,$('editor').value.split('\n').length);
     replace({line,end:line-1},[recipe($('cmd').value)]);
     const b=blocks().find(r=>r.line===line);if(b)edit(b);

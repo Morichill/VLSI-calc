@@ -156,6 +156,7 @@ function commandDialog(cmd){
   }
   $('setCommands').onclick=()=>{
     const rows=$('editor').value.split('\n'),at=selected?.line??list.find(b=>b.cmd==='END')?.line??rows.length;
+    const commands=[];
     for(const [name,b,flags,keys] of config.reverse()){
       const p={...b?.p};
       for(const k of flags)p[k]=$('set'+k).checked?'TRUE':'FALSE';
@@ -163,8 +164,11 @@ function commandDialog(cmd){
         const x=$('set'+k).value.trim();
         if(x)p[k]=x.replaceAll('"','');else delete p[k];
       }
-      rows.splice(b?.line??at,b?b.end-b.line+1:0,name+' '+Object.entries(p).map(([k,v])=>k+'='+(/\s/.test(v)?'"'+v+'"':v)).join(' '));
+      const command=name+' '+Object.entries(p).map(([k,v])=>k+'='+(/\s/.test(v)?'"'+v+'"':v)).join(' ');
+      commands.unshift(command);
+      rows.splice(b?.line??at,b?b.end-b.line+1:0,command);
     }
+    editorRecord(plot?'PARAMS':'ADD',null,commands.join('\n'));
     $('editor').value=rows.join('\n');$('dialog').close();mark();flow();
   };
 }

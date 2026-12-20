@@ -136,7 +136,7 @@ function routeDialog(){
     if(!['PLOT','PRINT','COMMENT','PARAMS','TITLE','DOCUMENT','SENSITIV','OPTIMIZE'].includes(r.cmd)&&!save)model=id;
   }
   dialog(tr('routes'),'<p>'+tr('routeHint')+'</p><div class="actions">'+btn('fork','branch',true)+btn('skip','skipStep')+'</div>'+
-    '<h3>'+tr('module')+'</h3><div class="actions"><select id="groupFrom">'+options+'</select> — <select id="groupTo">'+options+'</select></div><p id="minutes"></p>'+
+    '<h3>'+tr('module')+'</h3><div class="actions"><select id="groupFrom">'+options+'</select> — <select id="groupTo">'+options+'</select></div><p id="minutes"></p><button id="deleteRange">'+labText('Удалить диапазон…|Delete range…|删除范围…')+'</button>'+
     '<div class="actions"><input id="moduleName" value="'+tr('module')+' '+(chosen+1)+'">'+btn('makeGroup','groupRoute')+(module?btn('ungroup','ungroup'):'')+'</div>'+
     '<details><summary>'+tr('linksIO')+'</summary><ol>'+links.join('')+'</ol></details>'+
     '<h3>'+tr('diffRoutes')+'</h3><select id="diffTarget">'+docs.map((d,i)=>i!==active?opt(i,d.name):'').join('')+opt(-1,tr('previousRevision'))+'</select><div id="routeDiff"></div>');
@@ -161,6 +161,10 @@ function routeDialog(){
     $('makeGroup').disabled=!chosen.length||modules(rows).some(g=>!g.cycle&&g.from<=chosen.at(-1).end&&g.to>=chosen[0].line);
   };
   $('groupFrom').onchange();
+  $('deleteRange').onclick=()=>{
+    const a=+$('groupFrom').value,b=+$('groupTo').value;
+    if(confirm(labText('Удалить операции|Delete operations|删除操作')+' '+(Math.min(a,b)+1)+'–'+(Math.max(a,b)+1)+'?'))editorDelete(rows,a,b);
+  };
   $('makeGroup').onclick=()=>{
     const selected=range(),lines=sourceLines(),i=selected[0].line;
     lines.splice(selected.at(-1).end+1,0,'#@end');lines.splice(i,0,'#@module '+($('moduleName').value.trim()||tr('module')));rewriteLines(lines,i+1);

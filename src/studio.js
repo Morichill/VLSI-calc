@@ -18,14 +18,17 @@ let page='visual',focused,edited=false,historyList=[],pointer=0,thermalView=fals
 function remember(){
   const value=$('editor').value;
   if(historyList[pointer]!==value){
+    editorRevision();
     recordEdit(historyList[pointer]||"",value);
     historyList.splice(pointer+1);historyList.push(value);
-    if(historyList.length>100)historyList.shift();pointer=historyList.length-1;
+    if(historyList.length>100){historyList.shift();recording?.deltas?.shift()}pointer=historyList.length-1;
   }
+  if(recording)delete recording.delta;
   $('undo').disabled=!pointer;$('redo').disabled=pointer===historyList.length-1;
 }
 function restore(dir){
   if(historyList[pointer+dir]===undefined)return;
+  editorRestore(dir);
   $('editor').value=historyList[pointer+=dir];mark();flow()
 }
 $('undo').onclick=()=>restore(-1);$('redo').onclick=()=>restore(1);
