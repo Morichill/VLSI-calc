@@ -4055,8 +4055,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1951"
  },
  {
   "id": 1952,
@@ -4064,8 +4064,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxid1.json · ICE 1951"
  },
  {
   "id": 1953,
@@ -4073,8 +4073,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/oxidation.js · ICE 1951"
  },
  {
   "id": 1954,
@@ -4082,8 +4082,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/oxidation.js · ICE 1951"
  },
  {
   "id": 1955,
@@ -4091,8 +4091,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxid1.cjs · ICE 1951"
  },
  {
   "id": 1956,
@@ -4100,8 +4100,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/oxidation.js · ICE 1951"
  },
  {
   "id": 1957,
@@ -4109,8 +4109,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_oxid1.py · ICE 1951"
  },
  {
   "id": 1958,
@@ -4118,8 +4118,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxid1.json · ICE 1951"
  },
  {
   "id": 1959,
@@ -4127,8 +4127,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1951"
  },
  {
   "id": 1960,
@@ -4136,8 +4136,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID1",
   "action": "OXID1 · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1951"
  },
  {
   "id": 1961,
@@ -4145,8 +4145,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1961"
  },
  {
   "id": 1962,
@@ -4154,8 +4154,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxid2.json · ICE 1961"
  },
  {
   "id": 1963,
@@ -4163,8 +4163,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 1961"
  },
  {
   "id": 1964,
@@ -4172,8 +4172,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 1961"
  },
  {
   "id": 1965,
@@ -4181,8 +4181,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxid2.cjs · ICE 1961"
  },
  {
   "id": 1966,
@@ -4190,8 +4190,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 1961"
  },
  {
   "id": 1967,
@@ -4199,8 +4199,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_oxid2.py · ICE 1961"
  },
  {
   "id": 1968,
@@ -4208,8 +4208,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxid2.json · ICE 1961"
  },
  {
   "id": 1969,
@@ -4217,8 +4217,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1961"
  },
  {
   "id": 1970,
@@ -4226,8 +4226,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXID2",
   "action": "OXID2 · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1961"
  },
  {
   "id": 1971,
@@ -4235,8 +4235,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1971"
  },
  {
   "id": 1972,
@@ -4244,8 +4244,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxitri.json · ICE 1971"
  },
  {
   "id": 1973,
@@ -4253,8 +4253,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/tridiagonal.js · ICE 1971"
  },
  {
   "id": 1974,
@@ -4262,8 +4262,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/tridiagonal.js · ICE 1971"
  },
  {
   "id": 1975,
@@ -4271,8 +4271,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxitri.cjs · ICE 1971"
  },
  {
   "id": 1976,
@@ -4280,8 +4280,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/tridiagonal.js · ICE 1971"
  },
  {
   "id": 1977,
@@ -4289,8 +4289,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_oxitri.py · ICE 1971"
  },
  {
   "id": 1978,
@@ -4298,8 +4298,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/oxitri.json · ICE 1971"
  },
  {
   "id": 1979,
@@ -4307,8 +4307,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1971"
  },
  {
   "id": 1980,
@@ -4316,8 +4316,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "OXITRI",
   "action": "OXITRI · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1971"
  },
  {
   "id": 1981,
@@ -4325,8 +4325,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Описать контракт аргументов и единиц процедуры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1981"
  },
  {
   "id": 1982,
@@ -4334,8 +4334,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Разметить области чтения и записи по трассе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/epi_kernel.json · ICE 1981"
  },
  {
   "id": 1983,
@@ -4343,8 +4343,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Выделить локальные переменные из общей памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 1981"
  },
  {
   "id": 1984,
@@ -4352,8 +4352,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Заменить переходы по адресам структурными блоками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 1981"
  },
  {
   "id": 1985,
@@ -4361,8 +4361,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Сохранить порядок округлений промежуточных величин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/epi_kernel.cjs · ICE 1981"
  },
  {
   "id": 1986,
@@ -4370,8 +4370,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Изолировать побочные эффекты через явные выходы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/structured.py · ICE 1981"
  },
  {
   "id": 1987,
@@ -4379,8 +4379,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Собрать граничные векторы из оригинала",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_epi_kernel.py · ICE 1981"
  },
  {
   "id": 1988,
@@ -4388,8 +4388,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Измерить максимальное отклонение по каждому выходу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/epi_kernel.json · ICE 1981"
  },
  {
   "id": 1989,
@@ -4397,8 +4397,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Сопоставить расход памяти и время двух реализаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "REVERSE.md · ICE 1981"
  },
  {
   "id": 1990,
@@ -4406,8 +4406,8 @@
   "section": "Перенос вычислительного ядра",
   "topic": "EPI",
   "action": "EPI · Удалить диспетчер машинных адресов после прохождения регрессии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/lift.py · ICE 1981"
  },
  {
   "id": 1991,
