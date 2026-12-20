@@ -133,6 +133,29 @@ function winCommands(r,outside=false,second=null,dashed=false){
   }
   return commands;
 }
+// PMOVE / PDRAW use two independent scale factors and truncate toward zero.
+function winPlotter(commands){
+  const lines=['IN;SP1;PU0,0;RO 90;'];
+  const mapped=commands.map(command=>{
+    const [op,x,y,text,rotate]=command;
+    if(op==='P'){
+      lines.push('SP'+(1+(x-1)%7)+';');
+      return command;
+    }
+    const u=Math.trunc(Math.fround(x)*10000/25.125);
+    const v=Math.trunc(Math.fround(y)*7000/Math.fround(17.6));
+    lines.push((op==='L'?'PD':'PU')+String(u).padStart(5)+','+String(v).padStart(5)+';');
+    if(op==='T'){
+      const label=text.replace(/[\x00-\x1f\x7f]/g,' ');
+      if(rotate)lines.push('DI0,1;');
+      lines.push('LB'+label+'\x03');
+      if(rotate)lines.push('DI1,0;');
+    }
+    return [op,u*25.125/10000,v*Math.fround(17.6)/7000,...command.slice(3)];
+  });
+  lines.push('SP0;');
+  return {mapped,text:lines.join('\r\n')+'\r\n'};
+}
 function winVector(commands,settings,dpi,mode,pen){
   const sizes={A4:[210,297],A3:[297,420],Letter:[215.9,279.4]};
   const [width,height]=settings.dir==='landscape'?[...sizes[settings.size]].reverse():sizes[settings.size];
@@ -179,4 +202,4 @@ function winVector(commands,settings,dpi,mode,pen){
   }
   return {width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
 }
-if(typeof module!=='undefined')module.exports={winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};
+if(typeof module!=='undefined')module.exports={winPlotter,winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};

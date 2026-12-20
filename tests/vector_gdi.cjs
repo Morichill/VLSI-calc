@@ -47,3 +47,9 @@ for(const [j,ops] of ref.dashes.entries()){
   });
 }
 console.log('Eight PENPATH styles and solid reset passed');
+
+const {winPlotter}=require('../src/vectorPrint');
+const xy=winPlotter(ref.hpgl.map(([x,y],j)=>[j%2?'L':'M',x,y]));
+assert.deepEqual(xy.text.split('\r\n').slice(1,-2).map(s=>s.match(/-?\d+/g).map(Number)),ref.hpgl.map(row=>row.slice(2)));
+assert(!winPlotter([['T',1,1,'A\x03SP0;',0]]).text.includes('A\x03SP0;'));
+console.log('PMOVE and PDRAW integer coordinates passed');

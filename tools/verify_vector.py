@@ -77,6 +77,26 @@ def curve(samples,left,right):
     m.run(sym['PLCUR1'])
     return ops
 
+def hpgl():
+    m=Machine()
+    for ext in ('RT@SetUnit','RT@SetFmt','RT@SetErr','RT@SetIOS','RT@EndIO','RT@IOWrite'):
+        m.hook(ext,lambda:m.ret(0))
+    values=[]
+    def integer():
+        v=m.r(R[0])
+        values.append(v if v<2**31 else v-2**32)
+        m.ret()
+    m.hook('RT@OutINT4',integer)
+    result=[]
+    for j,(x,y) in enumerate([(0,0),(.1,.1),(-.5,-1),(19.25,24.25),(25.125,17.6),(2.125,3.5)]):
+        m.m.mem_write(0x92000,pack('<ffi',x,y,0))
+        for i,r in enumerate(R[:3]):m.w(r,0x92000+i*4)
+        m.w(SP,0xefffc)
+        m.run(sym['PDRAW' if j%2 else 'PMOVE'])
+        result.append([x,y,*values])
+        values.clear()
+    return result
+
 def dash(index):
     m=Machine()
     ops=[]
@@ -165,7 +185,7 @@ if __name__=='__main__':
         commands.extend(segments)
     commands.extend([['M',14,14],['L',14,19.5]])
     for i in range(1,7):commands.extend(legend(i,i))
-    data={'dashes':[dash(i) for i in range(1,10)],'overlay':overlay(),'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
+    data={'hpgl':hpgl(),'dashes':[dash(i) for i in range(1,10)],'overlay':overlay(),'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
     for landscape in (False,True):
         for dpi in (96,300,600):
             w,h=(297,210) if landscape else (210,297)

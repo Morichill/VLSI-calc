@@ -17,6 +17,7 @@ function vectorSheet(){
     '<label><input type="checkbox" id="vecDash">'+t('Штрихи PENPATH|PENPATH dashes|PENPATH 虚线')+'</label>'+
     select('vecPen',t('Перо|Pen|画笔'),[[1,'1 · Win386'],[0,t('0 · одна точка|0 · one dot|0 · 单点')],[2,'2'],[4,'4']])+
     select('vecZoom',t('Просмотр, %|Preview, %|预览，%'),choices([50,75,100,200,400]))+
+    '<label><input type="checkbox" id="vecHP">HPGL · XY</label><button id="vecPLT">PLT</button>'+
     '<button id="vecExport">JSON</button>'+btn('vecPrint','printNow',true)+'</div>'+
     '<div id="vecInfo" role="status"></div><small>'+t('Пунктир показывает поля. В режиме окна Win386 рисунок может выходить за них. Установите масштаб печати 100 % и отключите колонтитулы.|Dashed lines mark margins. Win386 viewport mode can crop the plot. Print at 100% without headers or footers.|虚线表示页边距。Win386 视口可能裁剪图形。请采用 100% 缩放并禁用页眉页脚。')+'</small>'+
     '<div id="vecPreview"></div><details><summary>'+t('Карта отклонений PDF|PDF difference map|PDF 差异图')+'</summary><input type="file" id="vecDiff" accept="image/png"><div id="vecScroll"><img id="vecMap" hidden alt="Δ PDF"></div></details>');
@@ -31,7 +32,7 @@ function vectorSheet(){
   }
   function update(){
     const invalid=!$('vecMargin').checkValidity();
-    $('vecPrint').disabled=$('vecExport').disabled=invalid;
+    $('vecPLT').disabled=$('vecPrint').disabled=$('vecExport').disabled=invalid;
     if(invalid){$('vecPreview').replaceChildren();$('vecInfo').textContent=tr('margin');return}
     cfg.dir=$('vecDir').value;cfg.size=$('vecSize').value;cfg.margin=$('vecMargin').valueAsNumber;
     const source=$('vecSource').value;
@@ -47,7 +48,8 @@ function vectorSheet(){
       commands=winCommands(a,cfg.legend==='outside',b,cfg.dashed);
       lastKey=key;
     }
-    job=winVector(commands,cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
+    cfg.hpgl=$('vecHP').checked;
+    job=winVector(cfg.hpgl?winPlotter(commands).mapped:commands,cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
     const {width,height,w,h,dot,margin,thickness,shapes,sx,sy}=job;
     const mm=v=>Number(v.toFixed(5));
     const body=shapes.map(({from,point:[x,y],color,text,rot})=>{
@@ -72,8 +74,9 @@ function vectorSheet(){
     reader.onload=()=>{img.src=reader.result;img.hidden=false;zoom()};
     reader.readAsDataURL(file);
   };
-  for(const id of ['vecSource','vecDash','vecOverlay','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
+  for(const id of ['vecSource','vecHP','vecDash','vecOverlay','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
   $('vecMargin').oninput=update;$('vecZoom').onchange=zoom;
+  $('vecPLT').onclick=()=>download('win386-vector.plt',winPlotter(commands).text,'application/octet-stream');
   $('vecExport').onclick=()=>download('win386-vector.json',JSON.stringify({settings:cfg,source:$('vecSource').value,
     toleranceMm:.7,job,printer:null,driver:null,measuredOffsetMm:null,accepted:null},null,2),'application/json');
   $('vecPrint').onclick=()=>{

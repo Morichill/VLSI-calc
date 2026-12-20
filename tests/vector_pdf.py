@@ -30,6 +30,10 @@ with sync_playwright() as pw:
         if pair:
             count=p.locator('#vecPreview path').count()
             p.check('#vecDash')
+            p.check('#vecHP')
+            with p.expect_download() as plt:p.click('#vecPLT')
+            content=plt.value.path().read_bytes()
+            assert b'PD 7661, 9644;' in content and b'LBA B' in content
             assert p.locator('#vecPreview path').count()>count
         p.select_option('#vecDir',orientation)
         p.select_option('#vecDpi',str(dpi))
