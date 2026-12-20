@@ -101,3 +101,19 @@ for(const [slot,mask,calls,flags] of require('./end_abort.json')){
  assert.deepEqual([0x7ddb0,0x7ddc8].map(base=>[0,1,2,3].map(i=>m.getUint16(base+2*i,true))),flags);
 }
 console.log('Win386 EndAbortDialog matched all slots and handle masks');
+
+for(const [slot,mask,created,calls,active,proc,handles] of require('./start_dialog.json')){
+ const k=require('../src/kernel')(),m=new DataView(k.I.buffer),events=[];
+ m.setUint16(0x7d832,92,true);
+ m.setUint16(0x7d836,91,true);
+ for(let i=0;i<4;i++)m.setUint16(0x7ddb0+2*i,mask&(1<<i)?51+i:0,true);
+ assert.equal(k.io.startDialog(slot,(op,...args)=>{
+  events.push([op,...args]);
+  return op==='MAKE'?0x80001000+slot:created;
+ }),created);
+ assert.deepEqual(events,calls);
+ assert.equal(m.getUint32(0x7ddd4,true),active);
+ assert.equal(m.getUint32(0x7dd9c+4*slot,true),proc);
+ assert.deepEqual([0,1,2,3].map(i=>m.getUint16(0x7ddb0+2*i,true)),handles);
+}
+console.log('Win386 StartDialog matched 128 creation and failure traces');

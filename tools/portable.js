@@ -260,6 +260,20 @@ io.studyDialog=function(mode,message,command=0){
   if(message===0x111&&command===2)view.setUint16(flag,1,true);
   return 0;
 };
+// StartDialog_ binds the procedure before CreateDialog invokes the host.
+io.startDialog=function(slot,host){
+  if(!Number.isInteger(slot)||slot<1||slot>4)throw RangeError('abort slot');
+  const index=slot-1,instance=view.getUint16(0x7d832,true),parent=view.getUint16(0x7d836,true);
+  const names=['TIMESTEP1','TIMESTEP2','SENSABORT','OPTIABORT'];
+  const procedures=[0xedb8,0xedb8,0xeeac,0xee64];
+  if(!I[0x7ddb0>>2]&&!I[0x7ddb4>>2])host('ENABLEWINDOW',parent,0);
+  I[0x7ddd4>>2]=slot;
+  const proc=host('MAKE',procedures[index],instance)>>>0;
+  view.setUint32(0x7dda0+4*index,proc,true);
+  const handle=host('CREATE',instance,names[index],parent,proc)&65535;
+  view.setUint16(0x7ddb0+2*index,handle,true);
+  return handle;
+};
 // EndAbortDialog_ clears one slot and re-enables the parent after the last dialog.
 io.endAbortDialog=function(slot,host=()=>{}){
   if(!Number.isInteger(slot)||slot<1||slot>4)throw RangeError('abort slot');
