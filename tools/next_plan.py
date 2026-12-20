@@ -8,16 +8,19 @@ def save(name,text):
 
 fixtures=json.loads((root.parent/'tests/ice_pairs.json').read_text(encoding='utf8'))
 assert len(fixtures)==20
-last=1720
+last=1770
 proof=['tests/ice_pairs.json','tests/ice_workshop.py','tests/ice_cases.cjs','src/iceWorkshop.js','src/iceWorkshop.js','tests/ice_workshop.py','tests/ice_workshop.py','tests/ice_cases.cjs','tools/ice_cases.py','tests/ice_workshop.py']
 proof=proof*len(fixtures)+['tools/macro_steps.py','src/macroReference.js','tests/macro_session.py',
  'src/macroSession.js','src/macroSession.js','tests/macro_session.py','src/projects.js',
  'tests/macro_session.py','tests/macro_steps.cjs','src/compat.js']*2
+proof+=['tools/editor_steps.py','src/editorReference.js','tests/editor_steps.py','src/editorSession.js',
+ 'src/macroSession.js','tests/editor_steps.py','tests/editor_steps.py','tests/editor_steps.py',
+ 'tests/editor_steps.py','src/compat.js']*5
 assert len(proof)==last-1500 and all((root.parent/p).is_file() for p in proof)
 lines=iter((root/'next.txt').read_text(encoding='utf8').splitlines())
 waves,steps,groups=[],[],[]
 md=['# БГУ · предложения 1501–7500','',
-    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
+    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
     'Внутри раздела сравниваются разные объекты по общей методике. '
     'Для закрытия пункта приложите проверяемый результат и ссылку на тест, данные или протокол.','']
 for title in lines:
