@@ -21605,8 +21605,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3901"
  },
  {
   "id": 3902,
@@ -21614,8 +21614,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3901"
  },
  {
   "id": 3903,
@@ -21623,8 +21623,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3901"
  },
  {
   "id": 3904,
@@ -21632,8 +21632,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3901"
  },
  {
   "id": 3905,
@@ -21641,8 +21641,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3901"
  },
  {
   "id": 3906,
@@ -21650,8 +21650,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3901"
  },
  {
   "id": 3907,
@@ -21659,8 +21659,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3901"
  },
  {
   "id": 3908,
@@ -21668,8 +21668,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3901"
  },
  {
   "id": 3909,
@@ -21677,8 +21677,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3901"
  },
  {
   "id": 3910,
@@ -21686,8 +21686,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Si",
   "action": "B⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3901"
  },
  {
   "id": 3911,
@@ -21695,8 +21695,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3911"
  },
  {
   "id": 3912,
@@ -21704,8 +21704,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3911"
  },
  {
   "id": 3913,
@@ -21713,8 +21713,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3911"
  },
  {
   "id": 3914,
@@ -21722,8 +21722,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3911"
  },
  {
   "id": 3915,
@@ -21731,8 +21731,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3911"
  },
  {
   "id": 3916,
@@ -21740,8 +21740,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3911"
  },
  {
   "id": 3917,
@@ -21749,8 +21749,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3911"
  },
  {
   "id": 3918,
@@ -21758,8 +21758,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3911"
  },
  {
   "id": 3919,
@@ -21767,8 +21767,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3911"
  },
  {
   "id": 3920,
@@ -21776,8 +21776,8 @@
   "section": "Имплантация и повреждения",
   "topic": "BF₂⁺ в Si",
   "action": "BF₂⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3911"
  },
  {
   "id": 3921,
@@ -21785,8 +21785,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3921"
  },
  {
   "id": 3922,
@@ -21794,8 +21794,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3921"
  },
  {
   "id": 3923,
@@ -21803,8 +21803,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3921"
  },
  {
   "id": 3924,
@@ -21812,8 +21812,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3921"
  },
  {
   "id": 3925,
@@ -21821,8 +21821,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3921"
  },
  {
   "id": 3926,
@@ -21830,8 +21830,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3921"
  },
  {
   "id": 3927,
@@ -21839,8 +21839,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3921"
  },
  {
   "id": 3928,
@@ -21848,8 +21848,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3921"
  },
  {
   "id": 3929,
@@ -21857,8 +21857,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3921"
  },
  {
   "id": 3930,
@@ -21866,8 +21866,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Si",
   "action": "P⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3921"
  },
  {
   "id": 3931,
@@ -21875,8 +21875,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3931"
  },
  {
   "id": 3932,
@@ -21884,8 +21884,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3931"
  },
  {
   "id": 3933,
@@ -21893,8 +21893,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3931"
  },
  {
   "id": 3934,
@@ -21902,8 +21902,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3931"
  },
  {
   "id": 3935,
@@ -21911,8 +21911,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3931"
  },
  {
   "id": 3936,
@@ -21920,8 +21920,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3931"
  },
  {
   "id": 3937,
@@ -21929,8 +21929,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3931"
  },
  {
   "id": 3938,
@@ -21938,8 +21938,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3931"
  },
  {
   "id": 3939,
@@ -21947,8 +21947,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3931"
  },
  {
   "id": 3940,
@@ -21956,8 +21956,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в Si",
   "action": "As⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3931"
  },
  {
   "id": 3941,
@@ -21965,8 +21965,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3941"
  },
  {
   "id": 3942,
@@ -21974,8 +21974,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3941"
  },
  {
   "id": 3943,
@@ -21983,8 +21983,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3941"
  },
  {
   "id": 3944,
@@ -21992,8 +21992,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3941"
  },
  {
   "id": 3945,
@@ -22001,8 +22001,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3941"
  },
  {
   "id": 3946,
@@ -22010,8 +22010,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3941"
  },
  {
   "id": 3947,
@@ -22019,8 +22019,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3941"
  },
  {
   "id": 3948,
@@ -22028,8 +22028,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3941"
  },
  {
   "id": 3949,
@@ -22037,8 +22037,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3941"
  },
  {
   "id": 3950,
@@ -22046,8 +22046,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Sb⁺ в Si",
   "action": "Sb⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3941"
  },
  {
   "id": 3951,
@@ -22055,8 +22055,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3951"
  },
  {
   "id": 3952,
@@ -22064,8 +22064,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3951"
  },
  {
   "id": 3953,
@@ -22073,8 +22073,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3951"
  },
  {
   "id": 3954,
@@ -22082,8 +22082,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3951"
  },
  {
   "id": 3955,
@@ -22091,8 +22091,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3951"
  },
  {
   "id": 3956,
@@ -22100,8 +22100,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3951"
  },
  {
   "id": 3957,
@@ -22109,8 +22109,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3951"
  },
  {
   "id": 3958,
@@ -22118,8 +22118,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3951"
  },
  {
   "id": 3959,
@@ -22127,8 +22127,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3951"
  },
  {
   "id": 3960,
@@ -22136,8 +22136,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Ge⁺ в Si",
   "action": "Ge⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3951"
  },
  {
   "id": 3961,
@@ -22145,8 +22145,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3961"
  },
  {
   "id": 3962,
@@ -22154,8 +22154,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3961"
  },
  {
   "id": 3963,
@@ -22163,8 +22163,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3961"
  },
  {
   "id": 3964,
@@ -22172,8 +22172,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3961"
  },
  {
   "id": 3965,
@@ -22181,8 +22181,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3961"
  },
  {
   "id": 3966,
@@ -22190,8 +22190,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3961"
  },
  {
   "id": 3967,
@@ -22199,8 +22199,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3961"
  },
  {
   "id": 3968,
@@ -22208,8 +22208,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3961"
  },
  {
   "id": 3969,
@@ -22217,8 +22217,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3961"
  },
  {
   "id": 3970,
@@ -22226,8 +22226,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Si⁺ в Si",
   "action": "Si⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3961"
  },
  {
   "id": 3971,
@@ -22235,8 +22235,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3971"
  },
  {
   "id": 3972,
@@ -22244,8 +22244,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3971"
  },
  {
   "id": 3973,
@@ -22253,8 +22253,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3971"
  },
  {
   "id": 3974,
@@ -22262,8 +22262,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3971"
  },
  {
   "id": 3975,
@@ -22271,8 +22271,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3971"
  },
  {
   "id": 3976,
@@ -22280,8 +22280,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3971"
  },
  {
   "id": 3977,
@@ -22289,8 +22289,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3971"
  },
  {
   "id": 3978,
@@ -22298,8 +22298,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3971"
  },
  {
   "id": 3979,
@@ -22307,8 +22307,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3971"
  },
  {
   "id": 3980,
@@ -22316,8 +22316,8 @@
   "section": "Имплантация и повреждения",
   "topic": "H⁺ в Si",
   "action": "H⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3971"
  },
  {
   "id": 3981,
@@ -22325,8 +22325,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3981"
  },
  {
   "id": 3982,
@@ -22334,8 +22334,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3981"
  },
  {
   "id": 3983,
@@ -22343,8 +22343,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3981"
  },
  {
   "id": 3984,
@@ -22352,8 +22352,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3981"
  },
  {
   "id": 3985,
@@ -22361,8 +22361,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3981"
  },
  {
   "id": 3986,
@@ -22370,8 +22370,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3981"
  },
  {
   "id": 3987,
@@ -22379,8 +22379,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3981"
  },
  {
   "id": 3988,
@@ -22388,8 +22388,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3981"
  },
  {
   "id": 3989,
@@ -22397,8 +22397,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3981"
  },
  {
   "id": 3990,
@@ -22406,8 +22406,8 @@
   "section": "Имплантация и повреждения",
   "topic": "He⁺ в Si",
   "action": "He⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3981"
  },
  {
   "id": 3991,
@@ -22415,8 +22415,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3991"
  },
  {
   "id": 3992,
@@ -22424,8 +22424,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3991"
  },
  {
   "id": 3993,
@@ -22433,8 +22433,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 3991"
  },
  {
   "id": 3994,
@@ -22442,8 +22442,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3991"
  },
  {
   "id": 3995,
@@ -22451,8 +22451,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3991"
  },
  {
   "id": 3996,
@@ -22460,8 +22460,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3991"
  },
  {
   "id": 3997,
@@ -22469,8 +22469,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 3991"
  },
  {
   "id": 3998,
@@ -22478,8 +22478,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 3991"
  },
  {
   "id": 3999,
@@ -22487,8 +22487,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3991"
  },
  {
   "id": 4000,
@@ -22496,8 +22496,8 @@
   "section": "Имплантация и повреждения",
   "topic": "C⁺ в Si",
   "action": "C⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 3991"
  },
  {
   "id": 4001,
@@ -22505,8 +22505,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4001"
  },
  {
   "id": 4002,
@@ -22514,8 +22514,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4001"
  },
  {
   "id": 4003,
@@ -22523,8 +22523,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4001"
  },
  {
   "id": 4004,
@@ -22532,8 +22532,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4001"
  },
  {
   "id": 4005,
@@ -22541,8 +22541,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4001"
  },
  {
   "id": 4006,
@@ -22550,8 +22550,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4001"
  },
  {
   "id": 4007,
@@ -22559,8 +22559,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4001"
  },
  {
   "id": 4008,
@@ -22568,8 +22568,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4001"
  },
  {
   "id": 4009,
@@ -22577,8 +22577,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4001"
  },
  {
   "id": 4010,
@@ -22586,8 +22586,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в Si",
   "action": "N⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4001"
  },
  {
   "id": 4011,
@@ -22595,8 +22595,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4011"
  },
  {
   "id": 4012,
@@ -22604,8 +22604,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4011"
  },
  {
   "id": 4013,
@@ -22613,8 +22613,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4011"
  },
  {
   "id": 4014,
@@ -22622,8 +22622,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4011"
  },
  {
   "id": 4015,
@@ -22631,8 +22631,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4011"
  },
  {
   "id": 4016,
@@ -22640,8 +22640,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4011"
  },
  {
   "id": 4017,
@@ -22649,8 +22649,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4011"
  },
  {
   "id": 4018,
@@ -22658,8 +22658,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4011"
  },
  {
   "id": 4019,
@@ -22667,8 +22667,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4011"
  },
  {
   "id": 4020,
@@ -22676,8 +22676,8 @@
   "section": "Имплантация и повреждения",
   "topic": "O⁺ в Si",
   "action": "O⁺ в Si · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4011"
  },
  {
   "id": 4021,
@@ -22685,8 +22685,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4021"
  },
  {
   "id": 4022,
@@ -22694,8 +22694,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4021"
  },
  {
   "id": 4023,
@@ -22703,8 +22703,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4021"
  },
  {
   "id": 4024,
@@ -22712,8 +22712,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4021"
  },
  {
   "id": 4025,
@@ -22721,8 +22721,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4021"
  },
  {
   "id": 4026,
@@ -22730,8 +22730,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4021"
  },
  {
   "id": 4027,
@@ -22739,8 +22739,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4021"
  },
  {
   "id": 4028,
@@ -22748,8 +22748,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4021"
  },
  {
   "id": 4029,
@@ -22757,8 +22757,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4021"
  },
  {
   "id": 4030,
@@ -22766,8 +22766,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в Ge",
   "action": "B⁺ в Ge · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4021"
  },
  {
   "id": 4031,
@@ -22775,8 +22775,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4031"
  },
  {
   "id": 4032,
@@ -22784,8 +22784,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4031"
  },
  {
   "id": 4033,
@@ -22793,8 +22793,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4031"
  },
  {
   "id": 4034,
@@ -22802,8 +22802,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4031"
  },
  {
   "id": 4035,
@@ -22811,8 +22811,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4031"
  },
  {
   "id": 4036,
@@ -22820,8 +22820,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4031"
  },
  {
   "id": 4037,
@@ -22829,8 +22829,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4031"
  },
  {
   "id": 4038,
@@ -22838,8 +22838,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4031"
  },
  {
   "id": 4039,
@@ -22847,8 +22847,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4031"
  },
  {
   "id": 4040,
@@ -22856,8 +22856,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ в Ge",
   "action": "P⁺ в Ge · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4031"
  },
  {
   "id": 4041,
@@ -22865,8 +22865,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4041"
  },
  {
   "id": 4042,
@@ -22874,8 +22874,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4041"
  },
  {
   "id": 4043,
@@ -22883,8 +22883,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4041"
  },
  {
   "id": 4044,
@@ -22892,8 +22892,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4041"
  },
  {
   "id": 4045,
@@ -22901,8 +22901,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4041"
  },
  {
   "id": 4046,
@@ -22910,8 +22910,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4041"
  },
  {
   "id": 4047,
@@ -22919,8 +22919,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4041"
  },
  {
   "id": 4048,
@@ -22928,8 +22928,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4041"
  },
  {
   "id": 4049,
@@ -22937,8 +22937,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4041"
  },
  {
   "id": 4050,
@@ -22946,8 +22946,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ в SiGe",
   "action": "B⁺ в SiGe · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4041"
  },
  {
   "id": 4051,
@@ -22955,8 +22955,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4051"
  },
  {
   "id": 4052,
@@ -22964,8 +22964,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4051"
  },
  {
   "id": 4053,
@@ -22973,8 +22973,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4051"
  },
  {
   "id": 4054,
@@ -22982,8 +22982,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4051"
  },
  {
   "id": 4055,
@@ -22991,8 +22991,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4051"
  },
  {
   "id": 4056,
@@ -23000,8 +23000,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4051"
  },
  {
   "id": 4057,
@@ -23009,8 +23009,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4051"
  },
  {
   "id": 4058,
@@ -23018,8 +23018,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4051"
  },
  {
   "id": 4059,
@@ -23027,8 +23027,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4051"
  },
  {
   "id": 4060,
@@ -23036,8 +23036,8 @@
   "section": "Имплантация и повреждения",
   "topic": "As⁺ в SiGe",
   "action": "As⁺ в SiGe · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4051"
  },
  {
   "id": 4061,
@@ -23045,8 +23045,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4061"
  },
  {
   "id": 4062,
@@ -23054,8 +23054,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4061"
  },
  {
   "id": 4063,
@@ -23063,8 +23063,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4061"
  },
  {
   "id": 4064,
@@ -23072,8 +23072,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4061"
  },
  {
   "id": 4065,
@@ -23081,8 +23081,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4061"
  },
  {
   "id": 4066,
@@ -23090,8 +23090,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4061"
  },
  {
   "id": 4067,
@@ -23099,8 +23099,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4061"
  },
  {
   "id": 4068,
@@ -23108,8 +23108,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4061"
  },
  {
   "id": 4069,
@@ -23117,8 +23117,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4061"
  },
  {
   "id": 4070,
@@ -23126,8 +23126,8 @@
   "section": "Имплантация и повреждения",
   "topic": "Al⁺ в SiC",
   "action": "Al⁺ в SiC · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4061"
  },
  {
   "id": 4071,
@@ -23135,8 +23135,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4071"
  },
  {
   "id": 4072,
@@ -23144,8 +23144,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4071"
  },
  {
   "id": 4073,
@@ -23153,8 +23153,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4071"
  },
  {
   "id": 4074,
@@ -23162,8 +23162,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4071"
  },
  {
   "id": 4075,
@@ -23171,8 +23171,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4071"
  },
  {
   "id": 4076,
@@ -23180,8 +23180,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4071"
  },
  {
   "id": 4077,
@@ -23189,8 +23189,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4071"
  },
  {
   "id": 4078,
@@ -23198,8 +23198,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4071"
  },
  {
   "id": 4079,
@@ -23207,8 +23207,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4071"
  },
  {
   "id": 4080,
@@ -23216,8 +23216,8 @@
   "section": "Имплантация и повреждения",
   "topic": "N⁺ в SiC",
   "action": "N⁺ в SiC · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4071"
  },
  {
   "id": 4081,
@@ -23225,8 +23225,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4081"
  },
  {
   "id": 4082,
@@ -23234,8 +23234,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4081"
  },
  {
   "id": 4083,
@@ -23243,8 +23243,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4081"
  },
  {
   "id": 4084,
@@ -23252,8 +23252,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4081"
  },
  {
   "id": 4085,
@@ -23261,8 +23261,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4081"
  },
  {
   "id": 4086,
@@ -23270,8 +23270,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4081"
  },
  {
   "id": 4087,
@@ -23279,8 +23279,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4081"
  },
  {
   "id": 4088,
@@ -23288,8 +23288,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4081"
  },
  {
   "id": 4089,
@@ -23297,8 +23297,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4081"
  },
  {
   "id": 4090,
@@ -23306,8 +23306,8 @@
   "section": "Имплантация и повреждения",
   "topic": "P⁺ через SiO₂",
   "action": "P⁺ через SiO₂ · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4081"
  },
  {
   "id": 4091,
@@ -23315,8 +23315,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Описать состав и заряд налетающей частицы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4091"
  },
  {
   "id": 4092,
@@ -23324,8 +23324,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Подключить таблицу электронного торможения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4091"
  },
  {
   "id": 4093,
@@ -23333,8 +23333,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Ввести упругое рассеяние с экранированием",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/bca.js · MC 4091"
  },
  {
   "id": 4094,
@@ -23342,8 +23342,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Рассчитать передачу энергии атомам отдачи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4091"
  },
  {
   "id": 4095,
@@ -23351,8 +23351,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Оценить профиль первичных смещений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4091"
  },
  {
   "id": 4096,
@@ -23360,8 +23360,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Показать продольный и боковой разброс пробега",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4091"
  },
  {
   "id": 4097,
@@ -23369,8 +23369,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Отдельно вывести отражённую и прошедшую дозу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ionFlight.js · MC 4091"
  },
  {
   "id": 4098,
@@ -23378,8 +23378,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Сравнить профиль Монте-Карло с аппроксимацией Пирсона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.py · MC 4091"
  },
  {
   "id": 4099,
@@ -23387,8 +23387,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Оценить сходимость по числу траекторий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4091"
  },
  {
   "id": 4100,
@@ -23396,8 +23396,8 @@
   "section": "Имплантация и повреждения",
   "topic": "B⁺ через Si₃N₄",
   "action": "B⁺ через Si₃N₄ · Проверить интеграл дозы и положение максимума на эталоне",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/ion_flight.cjs · MC 4091"
  },
  {
   "id": 4101,
