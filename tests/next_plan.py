@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 items=json.loads(Path('roadmap/next.json').read_text(encoding='utf8'))
 assert [r['id'] for r in items]==list(range(1501,7501))
 assert len(set(r['action'] for r in items))==6000
-assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==[n for n in range(1501,5701) if n not in range(2309,2501,10) and n not in range(5110,5501,10)]
-assert all(r['status']=='proposed' for r in items[4200:])
+assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==[n for n in range(1501,5901) if n not in range(2309,2501,10) and n not in range(5110,5501,10)]
+assert all(r['status']=='proposed' for r in items[4400:])
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else 'chrome')
     page=browser.new_page(offline=True)
@@ -14,10 +14,12 @@ with sync_playwright() as driver:
     assert page.inner_text('#count').startswith('6000 ')
     assert page.locator('label').count()==50
     page.select_option('#deliveryFilter','yes')
-    assert page.inner_text('#count').startswith('4140 ') and page.is_visible('#s1501')
+    assert page.inner_text('#count').startswith('4340 ') and page.is_visible('#s1501')
     page.select_option('#deliveryFilter','no')
-    assert page.inner_text('#count').startswith('1860 ') and page.is_visible('#s2309') and page.is_visible('#s2499') and page.is_visible('#s5110')
+    assert page.inner_text('#count').startswith('1660 ') and page.is_visible('#s2309') and page.is_visible('#s2499') and page.is_visible('#s5110')
     page.select_option('#deliveryFilter','')
+    page.fill('#search','5900')
+    assert 'digital_lab.py' in page.inner_text('body')
     page.fill('#search','5509')
     assert 'solver-bench.md' in page.inner_text('body')
     page.fill('#search','5301')

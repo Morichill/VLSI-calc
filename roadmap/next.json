@@ -37805,8 +37805,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5702,
@@ -37814,8 +37814,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5701"
  },
  {
   "id": 5703,
@@ -37823,8 +37823,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5704,
@@ -37832,8 +37832,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5705,
@@ -37841,8 +37841,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5706,
@@ -37850,8 +37850,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5707,
@@ -37859,8 +37859,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5708,
@@ -37868,8 +37868,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5701"
  },
  {
   "id": 5709,
@@ -37877,8 +37877,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5701"
  },
  {
   "id": 5710,
@@ -37886,8 +37886,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SIMS",
   "action": "SIMS · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5701"
  },
  {
   "id": 5711,
@@ -37895,8 +37895,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5712,
@@ -37904,8 +37904,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5711"
  },
  {
   "id": 5713,
@@ -37913,8 +37913,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5714,
@@ -37922,8 +37922,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5715,
@@ -37931,8 +37931,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5716,
@@ -37940,8 +37940,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5717,
@@ -37949,8 +37949,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5718,
@@ -37958,8 +37958,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5711"
  },
  {
   "id": 5719,
@@ -37967,8 +37967,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5711"
  },
  {
   "id": 5720,
@@ -37976,8 +37976,8 @@
   "section": "Цифровая лаборатория",
   "topic": "SRP",
   "action": "SRP · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5711"
  },
  {
   "id": 5721,
@@ -37985,8 +37985,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5722,
@@ -37994,8 +37994,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5721"
  },
  {
   "id": 5723,
@@ -38003,8 +38003,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5724,
@@ -38012,8 +38012,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5725,
@@ -38021,8 +38021,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5726,
@@ -38030,8 +38030,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5727,
@@ -38039,8 +38039,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5728,
@@ -38048,8 +38048,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5721"
  },
  {
   "id": 5729,
@@ -38057,8 +38057,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5721"
  },
  {
   "id": 5730,
@@ -38066,8 +38066,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XPS",
   "action": "XPS · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5721"
  },
  {
   "id": 5731,
@@ -38075,8 +38075,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5732,
@@ -38084,8 +38084,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5731"
  },
  {
   "id": 5733,
@@ -38093,8 +38093,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5734,
@@ -38102,8 +38102,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5735,
@@ -38111,8 +38111,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5736,
@@ -38120,8 +38120,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5737,
@@ -38129,8 +38129,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5738,
@@ -38138,8 +38138,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5731"
  },
  {
   "id": 5739,
@@ -38147,8 +38147,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5731"
  },
  {
   "id": 5740,
@@ -38156,8 +38156,8 @@
   "section": "Цифровая лаборатория",
   "topic": "XRR",
   "action": "XRR · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5731"
  },
  {
   "id": 5741,
@@ -38165,8 +38165,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5742,
@@ -38174,8 +38174,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5741"
  },
  {
   "id": 5743,
@@ -38183,8 +38183,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5744,
@@ -38192,8 +38192,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5745,
@@ -38201,8 +38201,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5746,
@@ -38210,8 +38210,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5747,
@@ -38219,8 +38219,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5748,
@@ -38228,8 +38228,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5741"
  },
  {
   "id": 5749,
@@ -38237,8 +38237,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5741"
  },
  {
   "id": 5750,
@@ -38246,8 +38246,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Раман",
   "action": "Раман · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5741"
  },
  {
   "id": 5751,
@@ -38255,8 +38255,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5752,
@@ -38264,8 +38264,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5751"
  },
  {
   "id": 5753,
@@ -38273,8 +38273,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5754,
@@ -38282,8 +38282,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5755,
@@ -38291,8 +38291,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5756,
@@ -38300,8 +38300,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5757,
@@ -38309,8 +38309,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5758,
@@ -38318,8 +38318,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5751"
  },
  {
   "id": 5759,
@@ -38327,8 +38327,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5751"
  },
  {
   "id": 5760,
@@ -38336,8 +38336,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Фотолюминесценция",
   "action": "Фотолюминесценция · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5751"
  },
  {
   "id": 5761,
@@ -38345,8 +38345,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5762,
@@ -38354,8 +38354,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5761"
  },
  {
   "id": 5763,
@@ -38363,8 +38363,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5764,
@@ -38372,8 +38372,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5765,
@@ -38381,8 +38381,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5766,
@@ -38390,8 +38390,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5767,
@@ -38399,8 +38399,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5768,
@@ -38408,8 +38408,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5761"
  },
  {
   "id": 5769,
@@ -38417,8 +38417,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5761"
  },
  {
   "id": 5770,
@@ -38426,8 +38426,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Эллипсометрия",
   "action": "Эллипсометрия · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5761"
  },
  {
   "id": 5771,
@@ -38435,8 +38435,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5772,
@@ -38444,8 +38444,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5771"
  },
  {
   "id": 5773,
@@ -38453,8 +38453,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5774,
@@ -38462,8 +38462,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5775,
@@ -38471,8 +38471,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5776,
@@ -38480,8 +38480,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5777,
@@ -38489,8 +38489,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5778,
@@ -38498,8 +38498,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5771"
  },
  {
   "id": 5779,
@@ -38507,8 +38507,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5771"
  },
  {
   "id": 5780,
@@ -38516,8 +38516,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Рентгеновская дифракция",
   "action": "Рентгеновская дифракция · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5771"
  },
  {
   "id": 5781,
@@ -38525,8 +38525,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5782,
@@ -38534,8 +38534,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5781"
  },
  {
   "id": 5783,
@@ -38543,8 +38543,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5784,
@@ -38552,8 +38552,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5785,
@@ -38561,8 +38561,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5786,
@@ -38570,8 +38570,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5787,
@@ -38579,8 +38579,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5788,
@@ -38588,8 +38588,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5781"
  },
  {
   "id": 5789,
@@ -38597,8 +38597,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5781"
  },
  {
   "id": 5790,
@@ -38606,8 +38606,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-фарадная характеристика",
   "action": "Вольт-фарадная характеристика · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5781"
  },
  {
   "id": 5791,
@@ -38615,8 +38615,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5792,
@@ -38624,8 +38624,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5791"
  },
  {
   "id": 5793,
@@ -38633,8 +38633,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5794,
@@ -38642,8 +38642,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5795,
@@ -38651,8 +38651,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5796,
@@ -38660,8 +38660,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5797,
@@ -38669,8 +38669,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5798,
@@ -38678,8 +38678,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5791"
  },
  {
   "id": 5799,
@@ -38687,8 +38687,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5791"
  },
  {
   "id": 5800,
@@ -38696,8 +38696,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Вольт-амперная характеристика",
   "action": "Вольт-амперная характеристика · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5791"
  },
  {
   "id": 5801,
@@ -38705,8 +38705,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5802,
@@ -38714,8 +38714,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5801"
  },
  {
   "id": 5803,
@@ -38723,8 +38723,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5804,
@@ -38732,8 +38732,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5805,
@@ -38741,8 +38741,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5806,
@@ -38750,8 +38750,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5807,
@@ -38759,8 +38759,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5808,
@@ -38768,8 +38768,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5801"
  },
  {
   "id": 5809,
@@ -38777,8 +38777,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5801"
  },
  {
   "id": 5810,
@@ -38786,8 +38786,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Холловские измерения",
   "action": "Холловские измерения · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5801"
  },
  {
   "id": 5811,
@@ -38795,8 +38795,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5812,
@@ -38804,8 +38804,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5811"
  },
  {
   "id": 5813,
@@ -38813,8 +38813,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5814,
@@ -38822,8 +38822,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5815,
@@ -38831,8 +38831,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5816,
@@ -38840,8 +38840,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5817,
@@ -38849,8 +38849,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5818,
@@ -38858,8 +38858,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5811"
  },
  {
   "id": 5819,
@@ -38867,8 +38867,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5811"
  },
  {
   "id": 5820,
@@ -38876,8 +38876,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Четырёхзондовый метод",
   "action": "Четырёхзондовый метод · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5811"
  },
  {
   "id": 5821,
@@ -38885,8 +38885,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5822,
@@ -38894,8 +38894,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5821"
  },
  {
   "id": 5823,
@@ -38903,8 +38903,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5824,
@@ -38912,8 +38912,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5825,
@@ -38921,8 +38921,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5826,
@@ -38930,8 +38930,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5827,
@@ -38939,8 +38939,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5828,
@@ -38948,8 +38948,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5821"
  },
  {
   "id": 5829,
@@ -38957,8 +38957,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5821"
  },
  {
   "id": 5830,
@@ -38966,8 +38966,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Профилометрия",
   "action": "Профилометрия · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5821"
  },
  {
   "id": 5831,
@@ -38975,8 +38975,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5832,
@@ -38984,8 +38984,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5831"
  },
  {
   "id": 5833,
@@ -38993,8 +38993,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5834,
@@ -39002,8 +39002,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5835,
@@ -39011,8 +39011,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5836,
@@ -39020,8 +39020,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5837,
@@ -39029,8 +39029,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5838,
@@ -39038,8 +39038,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5831"
  },
  {
   "id": 5839,
@@ -39047,8 +39047,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5831"
  },
  {
   "id": 5840,
@@ -39056,8 +39056,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Атомно-силовая микроскопия",
   "action": "Атомно-силовая микроскопия · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5831"
  },
  {
   "id": 5841,
@@ -39065,8 +39065,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5842,
@@ -39074,8 +39074,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5841"
  },
  {
   "id": 5843,
@@ -39083,8 +39083,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5844,
@@ -39092,8 +39092,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5845,
@@ -39101,8 +39101,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5846,
@@ -39110,8 +39110,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5847,
@@ -39119,8 +39119,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5848,
@@ -39128,8 +39128,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5841"
  },
  {
   "id": 5849,
@@ -39137,8 +39137,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5841"
  },
  {
   "id": 5850,
@@ -39146,8 +39146,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия SEM",
   "action": "Электронная микроскопия SEM · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5841"
  },
  {
   "id": 5851,
@@ -39155,8 +39155,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5852,
@@ -39164,8 +39164,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5851"
  },
  {
   "id": 5853,
@@ -39173,8 +39173,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5854,
@@ -39182,8 +39182,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5855,
@@ -39191,8 +39191,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5856,
@@ -39200,8 +39200,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5857,
@@ -39209,8 +39209,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5858,
@@ -39218,8 +39218,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5851"
  },
  {
   "id": 5859,
@@ -39227,8 +39227,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5851"
  },
  {
   "id": 5860,
@@ -39236,8 +39236,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Электронная микроскопия TEM",
   "action": "Электронная микроскопия TEM · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5851"
  },
  {
   "id": 5861,
@@ -39245,8 +39245,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5862,
@@ -39254,8 +39254,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5861"
  },
  {
   "id": 5863,
@@ -39263,8 +39263,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5864,
@@ -39272,8 +39272,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5865,
@@ -39281,8 +39281,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5866,
@@ -39290,8 +39290,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5867,
@@ -39299,8 +39299,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5868,
@@ -39308,8 +39308,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5861"
  },
  {
   "id": 5869,
@@ -39317,8 +39317,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5861"
  },
  {
   "id": 5870,
@@ -39326,8 +39326,8 @@
   "section": "Цифровая лаборатория",
   "topic": "EBSD",
   "action": "EBSD · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5861"
  },
  {
   "id": 5871,
@@ -39335,8 +39335,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5872,
@@ -39344,8 +39344,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5871"
  },
  {
   "id": 5873,
@@ -39353,8 +39353,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5874,
@@ -39362,8 +39362,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5875,
@@ -39371,8 +39371,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5876,
@@ -39380,8 +39380,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5877,
@@ -39389,8 +39389,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5878,
@@ -39398,8 +39398,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5871"
  },
  {
   "id": 5879,
@@ -39407,8 +39407,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5871"
  },
  {
   "id": 5880,
@@ -39416,8 +39416,8 @@
   "section": "Цифровая лаборатория",
   "topic": "ИК-спектроскопия",
   "action": "ИК-спектроскопия · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5871"
  },
  {
   "id": 5881,
@@ -39425,8 +39425,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5882,
@@ -39434,8 +39434,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5881"
  },
  {
   "id": 5883,
@@ -39443,8 +39443,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5884,
@@ -39452,8 +39452,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5885,
@@ -39461,8 +39461,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5886,
@@ -39470,8 +39470,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5887,
@@ -39479,8 +39479,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5888,
@@ -39488,8 +39488,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5881"
  },
  {
   "id": 5889,
@@ -39497,8 +39497,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5881"
  },
  {
   "id": 5890,
@@ -39506,8 +39506,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Терморефлектометрия",
   "action": "Терморефлектометрия · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5881"
  },
  {
   "id": 5891,
@@ -39515,8 +39515,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Подготовить обезличенный пример сырой выгрузки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5892,
@@ -39524,8 +39524,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Распознать колонки и единицы по заголовку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5891"
  },
  {
   "id": 5893,
@@ -39533,8 +39533,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Сохранить паспорт калибровки прибора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5894,
@@ -39542,8 +39542,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Ввести коррекцию фона по контрольному образцу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5895,
@@ -39551,8 +39551,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Описать функцию отклика измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5896,
@@ -39560,8 +39560,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Сформировать виртуальное измерение из результата модели",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5897,
@@ -39569,8 +39569,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Совместить координаты и масштабы измерения с расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5898,
@@ -39578,8 +39578,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Отобразить нормированные остатки и выбросы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/digitalLab.js · Lab 5891"
  },
  {
   "id": 5899,
@@ -39587,8 +39587,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Проследить перенос погрешности к итоговой метрике",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.cjs · Lab 5891"
  },
  {
   "id": 5900,
@@ -39596,8 +39596,8 @@
   "section": "Цифровая лаборатория",
   "topic": "Кварцевый датчик",
   "action": "Кварцевый датчик · Воспроизвести обработку по сохранённому протоколу",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/digital_lab.py · Lab 5891"
  },
  {
   "id": 5901,
