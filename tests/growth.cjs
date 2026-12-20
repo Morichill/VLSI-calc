@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonize','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonize','sicPairs','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -323,3 +323,44 @@ for(const recipe of recipes){
  if(['SiNx','SiOx'].includes(r.M))assert(calc({nitrogen:.7,oxygen:.8}).maxError<1e-12);
  console.log(recipe,r.mean,r.crossover,r.maxError);
 }
+
+const axes=models.get('sicPairs').fields[0][2];
+assert.equal(axes.length,20);
+for(const [axis] of axes){
+ const r=run('sicPairs',{axis});
+ const first=r.samples[0].row,last=r.samples.at(-1).row;
+ assert.equal(first.delta_nm,undefined);
+ assert(r.rows.length>=2&&first.factor!==last.factor);
+ assert(r.rows.some(v=>v.h_nm!==first.h_nm||v.Si_nm!==first.Si_nm),axis);
+ close(r.consumed,last.Si_nm);
+ close(r.layers[0].h,last.h_nm);
+ const check=run('sicPairs',{axis,series:last.factor+' '+first.factor,
+  checks:first.factor+' '+first.h_nm+'\n'+last.factor+' '+(last.h_nm+2)});
+ close(check.rmse,Math.SQRT2);
+ assert.deepEqual(Array.from(check.validation,v=>v.within_nm),[1,0]);
+ close(check.layers[0].h,first.h_nm);
+ for(const {row,cells} of r.samples){
+  assert(row.maxError<1e-12&&row.sigma_nm>=0&&row.void_pct>=0&&row.void_pct<=100);
+  assert.equal(cells.length,25);
+  close(row.sigma_nm,Math.sqrt(cells.reduce((s,c)=>s+(c.h-row.h_nm)**2,0)/25));
+  assert.equal(row.t99_s===null,cells.some(c=>c.coverage<.99));
+  for(const c of cells){
+   close(c.interface_nm-c.top_nm,c.h);
+   close(c.solid+c.cOut,c.cIn);
+   close(c.solid+c.siOut+c.removed*4.995e15,c.siIn+c.consumed*4.995e15);
+   assert(c.vacancies>=0&&c.escaped>=0&&c.remaining>=0&&c.coverage<=1);
+   close(c.consumed+c.remaining,axis==='soi'?row.factor:20);
+  }
+ }
+ console.log('SiC',axis,r.rows.length,Math.max(...r.rows.map(v=>v.maxError)));
+}
+const pair=opts=>run('sicPairs',{axis:'pressure',...opts});
+assert.equal(pair({series:'0 10'}).rows[0].h_nm,0);
+assert.equal(pair({series:'0 10'}).rows[0].t99_s,null);
+assert(pair({soi:.1,siFlux:0}).rows.every(v=>v.t99_s===null));
+assert(pair({escape:0}).rows.every(v=>v.escaped_nm===0));
+assert(pair({escape:0}).rows.at(-1).void_pct>pair({}).rows.at(-1).void_pct);
+assert.equal(pair({checks:'60 1'}).validation[0].extrapolated,1);
+for(const series of ['1','0 0','0 -1','1,,2','bad 3'])assert.throws(()=>pair({series}));
+assert.throws(()=>pair({axis:'face111',series:'0.5 1'}));
+assert.throws(()=>pair({checks:'1 2 3'}));

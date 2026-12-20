@@ -41,10 +41,17 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
-    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','magFilm','ebeamFilm']){
+    for(const name of ['mbe','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','epiCvd','carbonize','sicPairs','magFilm','ebeamFilm']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
+      if(name==='sicPairs'){
+        assert.equal(await page.locator('#sicPairs_axis option').count(),20);
+        await page.selectOption('#sicPairs_axis','soi');
+        await page.click('#sheetRun');
+        assert.equal(await page.locator('#sheetResult tbody tr').count(),5);
+        assert(await page.isVisible('#sicImage'));
+      }
       if(name==='cvdMix'){
         assert.equal(await page.locator('#cvdMix_recipe option').count(),13);
         await page.selectOption('#cvdMix_recipe','tin');
