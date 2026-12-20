@@ -278,3 +278,11 @@ for(const [op,width,parts,len,bytes] of require('./watcom_concat.json')){
  assert.equal(buf.toString('latin1',0x90000,0x90018),bytes);
 }
 console.log('72 Watcom Cat/TCat fields and descriptor lengths matched');
+
+for(const [op,words,expected] of require('./watcom_extrema.json')){
+ const {io}=require('../src/kernel')();
+ const data=new Uint32Array(words),type=op==='XMIN0'?Int32Array:Float32Array;
+ const answer=new type([io.extreme(op,new type(data.buffer))]);
+ assert.equal(new Uint32Array(answer.buffer)[0],expected);
+}
+console.log('27 signed integer and REAL*4 extrema matched Watcom');

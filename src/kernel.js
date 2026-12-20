@@ -215,6 +215,15 @@ const io=(()=>{
     if(!Number.isFinite(v)||type===5&&!Number.isInteger(v))bad();
     return v;
   }
+  // x87 comparisons preserve the first operand on equality, including ±0.
+  function extreme(op,values){
+    if(!values.length)bad();
+    let result=values[0];
+    for(let j=1;j<values.length;j++){
+      if(op==='XAMAX1'?!(result>=values[j]):result>values[j])result=values[j];
+    }
+    return result;
+  }
   function call(op){
     if(io.macroEvents){
       if(op==='SetUnit'||op==='SetFmt')io.macroEvents.push([op,eax]);
@@ -224,8 +233,8 @@ const io=(()=>{
       io.trace.push([op,op==='OutREAL'?Math.fround(s[t]):eax]);
     const sp=esp>>2,count=I[sp];
     switch(op){
-      case 'XMIN0':eax=Math.min(...I.subarray(sp+1,sp+count+1));break;
-      case 'XAMAX1':case 'XAMIN1':s[--t]=(op==='XAMAX1'?Math.max:Math.min)(...F.subarray(sp+1,sp+count+1));break;
+      case 'XMIN0':eax=extreme(op,I.subarray(sp+1,sp+count+1));break;
+      case 'XAMAX1':case 'XAMIN1':s[--t]=extreme(op,F.subarray(sp+1,sp+count+1));break;
       case 'Move':moveString(eax,edx);break;
       case 'TCat':case 'Cat':concatString(I[sp+1],I.subarray(sp+2,sp+count+2),op==='TCat');break;
       case 'LexCmp':eax=lexCmp(eax,edx);break
@@ -287,7 +296,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -4535,7 +4544,7 @@ exit172: {
   F[(esp)>>2]=s[t]; t++;
   v=0x501502f9; esp-=4; I[esp>>2]=v;
   v=3; esp-=4; I[esp>>2]=v;
-  s[--t]=Math.min(F[(esp+4)>>2],F[(esp+8)>>2],F[(esp+12)>>2]);
+  io.call("XAMIN1");
   z=esp=(esp+(0x10))|0;
   s[t+0]=s[t+0]*s[t+0];
   s[t]=s[t]+F[(esp + 0x4c)>>2];

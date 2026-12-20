@@ -73,7 +73,7 @@ runtime = {
     '__CHP':'s[t]=Math.trunc(s[t])',
     'IF@DPOW':'s[t+1]=Math.pow(s[t],s[t+1]); t++',
     'IF@SIGN':'s[t+1]=(s[t+1]<0?-1:1)*Math.abs(s[t]); t++',
-    'IF@XAMIN1':'s[--t]=Math.min(F[(esp+4)>>2],F[(esp+8)>>2],F[(esp+12)>>2])',
+    'IF@XAMIN1':'io.call("XAMIN1")',
     'PrintWndLine_':'io.printLine(eax)', 'OpenPrintWnd_':'io.openPrintWnd()', 'InitPrintWnd_':'io.initPrintWnd(eax)',
     'CancelTest_':'eax=io.cancelTest(eax)',
     'StartDialog_':'if(io.dialogHost)io.startDialog(eax,io.dialogHost)',
