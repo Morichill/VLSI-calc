@@ -219,8 +219,15 @@ function invoke(name,args=[]){
     yield Path("tools/tridiagonal.js").read_text(encoding="utf-8-sig")
     yield Path("tools/electrical.js").read_text(encoding="utf-8-sig")
     from structured import structured
+    from functools import lru_cache
+    @lru_cache(None)
+    def cleanup(proc):
+        sizes={int(i.op_str or '0',0) for i in scan(proc) if i.mnemonic=='ret'}
+        assert len(sizes)==1,proc
+        return sizes.pop()
     for n in names:
-        if n in ('OXID2','EPI','RESDEP','UTH','UMOD','ANPASS'):yield from structured(n,scan(n),translate)
+        if n in ('OXID2','EPI','RESDEP','UTH','UMOD','ANPASS','PLOTER','EXPFMT','PRIOUT'):
+            yield from structured(n,scan(n),translate,cleanup)
         elif n not in portable:yield from emit(n)
     yield 'const procedures={'+','.join(names)+'}; return {invoke,F,I,io}}'
     yield 'if(typeof module!=="undefined")module.exports=iceKernel;'

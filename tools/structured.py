@@ -37,7 +37,7 @@ def scopes(ins):
         names[loop,key]=name
     return opens,names
 
-def structured(name,ins,translate):
+def structured(name,ins,translate,cleanup=None):
     opens,names=scopes(ins)
     if name=='UMOD':
         yield 'const mobilityI=new Int32Array(43), mobilityF=new Float32Array(mobilityI.buffer);'
@@ -60,6 +60,12 @@ def structured(name,ins,translate):
             yield f'  const localI=new Int32Array({(hi-lo)//4}), localF=new Float32Array(localI.buffer);'
     if name=='ANPASS':
         yield '  const localI=new Int32Array(32), localF=new Float32Array(localI.buffer);'
+    # Watcom passes the lower part of these frames by reference. Keep
+    # descriptors and caller-owned values in place, privatize numeric slots.
+    output={'PLOTER':(0xb0,0xc0),'EXPFMT':(0x30,0x58),'PRIOUT':(0xd0,0x130)}
+    if name in output:
+        lo,hi=output[name]
+        yield f'  const localI=new Int32Array({(hi-lo)//4}), localF=new Float32Array(localI.buffer);'
     stack=[]
     delta=0
     for i in ins:
@@ -138,6 +144,23 @@ def structured(name,ins,translate):
                 assert offset%4==0 and 0<=offset<128
                 return 'local'+m[1]+'['+str(offset//4)+']'
             line=re.sub(r'([IF])\[\(ebp \+ (\w+)\)>>2\]',fit_slot,line)
+        elif name in output:
+            # A PUSH temporarily changes ESP, including inside GFMT/plot
+            # argument lists. Resolve offsets against the fixed frame.
+            if i.mnemonic=='lea' and '[esp +' in i.op_str:
+                address=int(i.op_str.split('+ ')[1][:-1],0)+delta
+                assert not lo<=address<hi
+            def numeric(m):
+                index=int(m[2],0)+delta
+                if not lo<=index<hi:return m[0]
+                assert index%4==0
+                return 'local'+m[1]+'['+str((index-lo)//4)+']'
+            line=re.sub(r'([IF])\[\(esp \+ (\w+)\)>>2\]',numeric,line)
+            if ins[6].address<here<ins[-8].address:
+                if i.mnemonic=='push':delta-=4
+                if i.mnemonic=='add' and i.op_str.startswith('esp,'):delta+=int(i.op_str[5:],0)
+                if i.mnemonic=='call' and line.startswith('esp-=4; '):delta+=cleanup(line[8:-2])
+                if i.mnemonic.startswith('j'):assert delta==0,(hex(here),delta)
         if line:yield '  '+line+';'
     assert not stack and not delta
     yield '}'
