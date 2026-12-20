@@ -206,12 +206,20 @@ const io=(()=>{
     return x*2**Math.max(-1022,Math.min(1023,n));
   }
   // Watcom IF@DPOW dispatches exceptional operands to 16A58.
-  // Retain JS fallback outside the observed nonfatal zero-base case.
+  // 16A58 returns +0 on overflow with a negative exponent.
   function dpow(x,y){
     const value=Math.pow(x,y);
     const code=x===0?0:x<0&&!Number.isInteger(y)?1:!Number.isFinite(value)?2:null;
     if(code!==null&&io.trace)io.trace.push(['DPOW',code,x,y]);
-    return x===0&&y>0?0:value;
+    if(x===0&&y>0)return 0;
+    if(Number.isFinite(x)&&Number.isFinite(y)&&code!==null){
+      if(code===2&&y<0)return 0;
+      const math=code===0?(y===0?0x4047:0x8047):code===1?0x2047:x<0?0x1107:0x8107;
+      const runtime=[0x0f00,0x0f01,0x1801][code];
+      if(io.trace)io.trace.push(['RTErr',math,runtime]);
+      if(io.onRuntimeError)io.onRuntimeError(runtime,math,x,y);
+    }
+    return value;
   }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);

@@ -351,10 +351,15 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
 {
  const {io}=require('../src/kernel')();
  const cases=require('./watcom_dpow.json');
- for(const [x,y,code,expected] of cases){
+ for(const [x,y,code,expected,math,runtime] of cases){
   io.trace=[];
+  const reports=[];
+  io.onRuntimeError=(...args)=>reports.push(args);
   const actual=io.dpow(x,y);
-  assert.deepEqual(io.trace,code===null?[]:[['DPOW',code,x,y]]);
+  assert.deepEqual(reports,runtime?[[runtime,math,x,y]]:[]);
+  const events=code===null?[]:[['DPOW',code,x,y]];
+  if(runtime)events.push(['RTErr',math,runtime]);
+  assert.deepEqual(io.trace,events);
   if(expected!==null)assert(Math.abs(actual-expected)<=Math.abs(expected)*2e-14);
  }
  assert.equal(io.dpow(-0,3),0);
