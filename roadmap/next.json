@@ -28805,8 +28805,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4701"
  },
  {
   "id": 4702,
@@ -28814,8 +28814,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4701"
  },
  {
   "id": 4703,
@@ -28823,8 +28823,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4701"
  },
  {
   "id": 4704,
@@ -28832,8 +28832,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4701"
  },
  {
   "id": 4705,
@@ -28841,8 +28841,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4701"
  },
  {
   "id": 4706,
@@ -28850,8 +28850,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4701"
  },
  {
   "id": 4707,
@@ -28859,8 +28859,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4701"
  },
  {
   "id": 4708,
@@ -28868,8 +28868,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4701"
  },
  {
   "id": 4709,
@@ -28877,8 +28877,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4701"
  },
  {
   "id": 4710,
@@ -28886,8 +28886,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный nMOS",
   "action": "Планарный nMOS · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4701"
  },
  {
   "id": 4711,
@@ -28895,8 +28895,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4711"
  },
  {
   "id": 4712,
@@ -28904,8 +28904,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4711"
  },
  {
   "id": 4713,
@@ -28913,8 +28913,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4711"
  },
  {
   "id": 4714,
@@ -28922,8 +28922,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4711"
  },
  {
   "id": 4715,
@@ -28931,8 +28931,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4711"
  },
  {
   "id": 4716,
@@ -28940,8 +28940,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4711"
  },
  {
   "id": 4717,
@@ -28949,8 +28949,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4711"
  },
  {
   "id": 4718,
@@ -28958,8 +28958,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4711"
  },
  {
   "id": 4719,
@@ -28967,8 +28967,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4711"
  },
  {
   "id": 4720,
@@ -28976,8 +28976,8 @@
   "section": "Перенос носителей",
   "topic": "Планарный pMOS",
   "action": "Планарный pMOS · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4711"
  },
  {
   "id": 4721,
@@ -28985,8 +28985,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4721"
  },
  {
   "id": 4722,
@@ -28994,8 +28994,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4721"
  },
  {
   "id": 4723,
@@ -29003,8 +29003,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4721"
  },
  {
   "id": 4724,
@@ -29012,8 +29012,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4721"
  },
  {
   "id": 4725,
@@ -29021,8 +29021,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4721"
  },
  {
   "id": 4726,
@@ -29030,8 +29030,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4721"
  },
  {
   "id": 4727,
@@ -29039,8 +29039,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4721"
  },
  {
   "id": 4728,
@@ -29048,8 +29048,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4721"
  },
  {
   "id": 4729,
@@ -29057,8 +29057,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4721"
  },
  {
   "id": 4730,
@@ -29066,8 +29066,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI nMOS",
   "action": "FD-SOI nMOS · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4721"
  },
  {
   "id": 4731,
@@ -29075,8 +29075,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4731"
  },
  {
   "id": 4732,
@@ -29084,8 +29084,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4731"
  },
  {
   "id": 4733,
@@ -29093,8 +29093,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4731"
  },
  {
   "id": 4734,
@@ -29102,8 +29102,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4731"
  },
  {
   "id": 4735,
@@ -29111,8 +29111,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4731"
  },
  {
   "id": 4736,
@@ -29120,8 +29120,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4731"
  },
  {
   "id": 4737,
@@ -29129,8 +29129,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4731"
  },
  {
   "id": 4738,
@@ -29138,8 +29138,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4731"
  },
  {
   "id": 4739,
@@ -29147,8 +29147,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4731"
  },
  {
   "id": 4740,
@@ -29156,8 +29156,8 @@
   "section": "Перенос носителей",
   "topic": "FD-SOI pMOS",
   "action": "FD-SOI pMOS · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4731"
  },
  {
   "id": 4741,
@@ -29165,8 +29165,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4741"
  },
  {
   "id": 4742,
@@ -29174,8 +29174,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4741"
  },
  {
   "id": 4743,
@@ -29183,8 +29183,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4741"
  },
  {
   "id": 4744,
@@ -29192,8 +29192,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4741"
  },
  {
   "id": 4745,
@@ -29201,8 +29201,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4741"
  },
  {
   "id": 4746,
@@ -29210,8 +29210,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4741"
  },
  {
   "id": 4747,
@@ -29219,8 +29219,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4741"
  },
  {
   "id": 4748,
@@ -29228,8 +29228,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4741"
  },
  {
   "id": 4749,
@@ -29237,8 +29237,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4741"
  },
  {
   "id": 4750,
@@ -29246,8 +29246,8 @@
   "section": "Перенос носителей",
   "topic": "Si FinFET",
   "action": "Si FinFET · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4741"
  },
  {
   "id": 4751,
@@ -29255,8 +29255,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4751"
  },
  {
   "id": 4752,
@@ -29264,8 +29264,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4751"
  },
  {
   "id": 4753,
@@ -29273,8 +29273,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4751"
  },
  {
   "id": 4754,
@@ -29282,8 +29282,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4751"
  },
  {
   "id": 4755,
@@ -29291,8 +29291,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4751"
  },
  {
   "id": 4756,
@@ -29300,8 +29300,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4751"
  },
  {
   "id": 4757,
@@ -29309,8 +29309,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4751"
  },
  {
   "id": 4758,
@@ -29318,8 +29318,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4751"
  },
  {
   "id": 4759,
@@ -29327,8 +29327,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4751"
  },
  {
   "id": 4760,
@@ -29336,8 +29336,8 @@
   "section": "Перенос носителей",
   "topic": "Si nanosheet FET",
   "action": "Si nanosheet FET · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4751"
  },
  {
   "id": 4761,
@@ -29345,8 +29345,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4761"
  },
  {
   "id": 4762,
@@ -29354,8 +29354,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4761"
  },
  {
   "id": 4763,
@@ -29363,8 +29363,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4761"
  },
  {
   "id": 4764,
@@ -29372,8 +29372,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4761"
  },
  {
   "id": 4765,
@@ -29381,8 +29381,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4761"
  },
  {
   "id": 4766,
@@ -29390,8 +29390,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4761"
  },
  {
   "id": 4767,
@@ -29399,8 +29399,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4761"
  },
  {
   "id": 4768,
@@ -29408,8 +29408,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4761"
  },
  {
   "id": 4769,
@@ -29417,8 +29417,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4761"
  },
  {
   "id": 4770,
@@ -29426,8 +29426,8 @@
   "section": "Перенос носителей",
   "topic": "Вертикальный MOSFET",
   "action": "Вертикальный MOSFET · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4761"
  },
  {
   "id": 4771,
@@ -29435,8 +29435,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4771"
  },
  {
   "id": 4772,
@@ -29444,8 +29444,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4771"
  },
  {
   "id": 4773,
@@ -29453,8 +29453,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4771"
  },
  {
   "id": 4774,
@@ -29462,8 +29462,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4771"
  },
  {
   "id": 4775,
@@ -29471,8 +29471,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4771"
  },
  {
   "id": 4776,
@@ -29480,8 +29480,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4771"
  },
  {
   "id": 4777,
@@ -29489,8 +29489,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4771"
  },
  {
   "id": 4778,
@@ -29498,8 +29498,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4771"
  },
  {
   "id": 4779,
@@ -29507,8 +29507,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4771"
  },
  {
   "id": 4780,
@@ -29516,8 +29516,8 @@
   "section": "Перенос носителей",
   "topic": "SiC MOSFET",
   "action": "SiC MOSFET · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4771"
  },
  {
   "id": 4781,
@@ -29525,8 +29525,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4781"
  },
  {
   "id": 4782,
@@ -29534,8 +29534,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4781"
  },
  {
   "id": 4783,
@@ -29543,8 +29543,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4781"
  },
  {
   "id": 4784,
@@ -29552,8 +29552,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4781"
  },
  {
   "id": 4785,
@@ -29561,8 +29561,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4781"
  },
  {
   "id": 4786,
@@ -29570,8 +29570,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4781"
  },
  {
   "id": 4787,
@@ -29579,8 +29579,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4781"
  },
  {
   "id": 4788,
@@ -29588,8 +29588,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4781"
  },
  {
   "id": 4789,
@@ -29597,8 +29597,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4781"
  },
  {
   "id": 4790,
@@ -29606,8 +29606,8 @@
   "section": "Перенос носителей",
   "topic": "JFET n-канальный",
   "action": "JFET n-канальный · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4781"
  },
  {
   "id": 4791,
@@ -29615,8 +29615,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4791"
  },
  {
   "id": 4792,
@@ -29624,8 +29624,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4791"
  },
  {
   "id": 4793,
@@ -29633,8 +29633,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4791"
  },
  {
   "id": 4794,
@@ -29642,8 +29642,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4791"
  },
  {
   "id": 4795,
@@ -29651,8 +29651,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4791"
  },
  {
   "id": 4796,
@@ -29660,8 +29660,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4791"
  },
  {
   "id": 4797,
@@ -29669,8 +29669,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4791"
  },
  {
   "id": 4798,
@@ -29678,8 +29678,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4791"
  },
  {
   "id": 4799,
@@ -29687,8 +29687,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4791"
  },
  {
   "id": 4800,
@@ -29696,8 +29696,8 @@
   "section": "Перенос носителей",
   "topic": "JFET p-канальный",
   "action": "JFET p-канальный · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4791"
  },
  {
   "id": 4801,
@@ -29705,8 +29705,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4801"
  },
  {
   "id": 4802,
@@ -29714,8 +29714,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4801"
  },
  {
   "id": 4803,
@@ -29723,8 +29723,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4801"
  },
  {
   "id": 4804,
@@ -29732,8 +29732,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4801"
  },
  {
   "id": 4805,
@@ -29741,8 +29741,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4801"
  },
  {
   "id": 4806,
@@ -29750,8 +29750,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4801"
  },
  {
   "id": 4807,
@@ -29759,8 +29759,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4801"
  },
  {
   "id": 4808,
@@ -29768,8 +29768,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4801"
  },
  {
   "id": 4809,
@@ -29777,8 +29777,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4801"
  },
  {
   "id": 4810,
@@ -29786,8 +29786,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый NPN",
   "action": "Кремниевый NPN · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4801"
  },
  {
   "id": 4811,
@@ -29795,8 +29795,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4811"
  },
  {
   "id": 4812,
@@ -29804,8 +29804,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4811"
  },
  {
   "id": 4813,
@@ -29813,8 +29813,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4811"
  },
  {
   "id": 4814,
@@ -29822,8 +29822,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4811"
  },
  {
   "id": 4815,
@@ -29831,8 +29831,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4811"
  },
  {
   "id": 4816,
@@ -29840,8 +29840,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4811"
  },
  {
   "id": 4817,
@@ -29849,8 +29849,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4811"
  },
  {
   "id": 4818,
@@ -29858,8 +29858,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4811"
  },
  {
   "id": 4819,
@@ -29867,8 +29867,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4811"
  },
  {
   "id": 4820,
@@ -29876,8 +29876,8 @@
   "section": "Перенос носителей",
   "topic": "Кремниевый PNP",
   "action": "Кремниевый PNP · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4811"
  },
  {
   "id": 4821,
@@ -29885,8 +29885,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4821"
  },
  {
   "id": 4822,
@@ -29894,8 +29894,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4821"
  },
  {
   "id": 4823,
@@ -29903,8 +29903,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4821"
  },
  {
   "id": 4824,
@@ -29912,8 +29912,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4821"
  },
  {
   "id": 4825,
@@ -29921,8 +29921,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4821"
  },
  {
   "id": 4826,
@@ -29930,8 +29930,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4821"
  },
  {
   "id": 4827,
@@ -29939,8 +29939,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4821"
  },
  {
   "id": 4828,
@@ -29948,8 +29948,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4821"
  },
  {
   "id": 4829,
@@ -29957,8 +29957,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4821"
  },
  {
   "id": 4830,
@@ -29966,8 +29966,8 @@
   "section": "Перенос носителей",
   "topic": "SiGe HBT",
   "action": "SiGe HBT · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4821"
  },
  {
   "id": 4831,
@@ -29975,8 +29975,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4831"
  },
  {
   "id": 4832,
@@ -29984,8 +29984,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4831"
  },
  {
   "id": 4833,
@@ -29993,8 +29993,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4831"
  },
  {
   "id": 4834,
@@ -30002,8 +30002,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4831"
  },
  {
   "id": 4835,
@@ -30011,8 +30011,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4831"
  },
  {
   "id": 4836,
@@ -30020,8 +30020,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4831"
  },
  {
   "id": 4837,
@@ -30029,8 +30029,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4831"
  },
  {
   "id": 4838,
@@ -30038,8 +30038,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4831"
  },
  {
   "id": 4839,
@@ -30047,8 +30047,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4831"
  },
  {
   "id": 4840,
@@ -30056,8 +30056,8 @@
   "section": "Перенос носителей",
   "topic": "LDMOS",
   "action": "LDMOS · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4831"
  },
  {
   "id": 4841,
@@ -30065,8 +30065,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4841"
  },
  {
   "id": 4842,
@@ -30074,8 +30074,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4841"
  },
  {
   "id": 4843,
@@ -30083,8 +30083,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4841"
  },
  {
   "id": 4844,
@@ -30092,8 +30092,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4841"
  },
  {
   "id": 4845,
@@ -30101,8 +30101,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4841"
  },
  {
   "id": 4846,
@@ -30110,8 +30110,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4841"
  },
  {
   "id": 4847,
@@ -30119,8 +30119,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4841"
  },
  {
   "id": 4848,
@@ -30128,8 +30128,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4841"
  },
  {
   "id": 4849,
@@ -30137,8 +30137,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4841"
  },
  {
   "id": 4850,
@@ -30146,8 +30146,8 @@
   "section": "Перенос носителей",
   "topic": "Диод с базой высокой инжекции",
   "action": "Диод с базой высокой инжекции · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4841"
  },
  {
   "id": 4851,
@@ -30155,8 +30155,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4851"
  },
  {
   "id": 4852,
@@ -30164,8 +30164,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4851"
  },
  {
   "id": 4853,
@@ -30173,8 +30173,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4851"
  },
  {
   "id": 4854,
@@ -30182,8 +30182,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4851"
  },
  {
   "id": 4855,
@@ -30191,8 +30191,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4851"
  },
  {
   "id": 4856,
@@ -30200,8 +30200,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4851"
  },
  {
   "id": 4857,
@@ -30209,8 +30209,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4851"
  },
  {
   "id": 4858,
@@ -30218,8 +30218,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4851"
  },
  {
   "id": 4859,
@@ -30227,8 +30227,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4851"
  },
  {
   "id": 4860,
@@ -30236,8 +30236,8 @@
   "section": "Перенос носителей",
   "topic": "Фотодиод Si",
   "action": "Фотодиод Si · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4851"
  },
  {
   "id": 4861,
@@ -30245,8 +30245,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4861"
  },
  {
   "id": 4862,
@@ -30254,8 +30254,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4861"
  },
  {
   "id": 4863,
@@ -30263,8 +30263,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4861"
  },
  {
   "id": 4864,
@@ -30272,8 +30272,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4861"
  },
  {
   "id": 4865,
@@ -30281,8 +30281,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4861"
  },
  {
   "id": 4866,
@@ -30290,8 +30290,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4861"
  },
  {
   "id": 4867,
@@ -30299,8 +30299,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4861"
  },
  {
   "id": 4868,
@@ -30308,8 +30308,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4861"
  },
  {
   "id": 4869,
@@ -30317,8 +30317,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4861"
  },
  {
   "id": 4870,
@@ -30326,8 +30326,8 @@
   "section": "Перенос носителей",
   "topic": "Лавинный диод",
   "action": "Лавинный диод · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4861"
  },
  {
   "id": 4871,
@@ -30335,8 +30335,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4871"
  },
  {
   "id": 4872,
@@ -30344,8 +30344,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4871"
  },
  {
   "id": 4873,
@@ -30353,8 +30353,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4871"
  },
  {
   "id": 4874,
@@ -30362,8 +30362,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4871"
  },
  {
   "id": 4875,
@@ -30371,8 +30371,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4871"
  },
  {
   "id": 4876,
@@ -30380,8 +30380,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4871"
  },
  {
   "id": 4877,
@@ -30389,8 +30389,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4871"
  },
  {
   "id": 4878,
@@ -30398,8 +30398,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4871"
  },
  {
   "id": 4879,
@@ -30407,8 +30407,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4871"
  },
  {
   "id": 4880,
@@ -30416,8 +30416,8 @@
   "section": "Перенос носителей",
   "topic": "GaN HEMT",
   "action": "GaN HEMT · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4871"
  },
  {
   "id": 4881,
@@ -30425,8 +30425,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4881"
  },
  {
   "id": 4882,
@@ -30434,8 +30434,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4881"
  },
  {
   "id": 4883,
@@ -30443,8 +30443,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4881"
  },
  {
   "id": 4884,
@@ -30452,8 +30452,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4881"
  },
  {
   "id": 4885,
@@ -30461,8 +30461,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4881"
  },
  {
   "id": 4886,
@@ -30470,8 +30470,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4881"
  },
  {
   "id": 4887,
@@ -30479,8 +30479,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4881"
  },
  {
   "id": 4888,
@@ -30488,8 +30488,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4881"
  },
  {
   "id": 4889,
@@ -30497,8 +30497,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4881"
  },
  {
   "id": 4890,
@@ -30506,8 +30506,8 @@
   "section": "Перенос носителей",
   "topic": "IGBT с буфером",
   "action": "IGBT с буфером · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4881"
  },
  {
   "id": 4891,
@@ -30515,8 +30515,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Задать профиль легирования из технологического маршрута",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4891"
  },
  {
   "id": 4892,
@@ -30524,8 +30524,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Назначить граничные условия контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4891"
  },
  {
   "id": 4893,
@@ -30533,8 +30533,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Включить полевое насыщение скорости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4891"
  },
  {
   "id": 4894,
@@ -30542,8 +30542,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Реализовать рекомбинацию с заданными ловушками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4891"
  },
  {
   "id": 4895,
@@ -30551,8 +30551,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Рассчитать токи на гранях методом Шарфеттера и Гуммеля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4891"
  },
  {
   "id": 4896,
@@ -30560,8 +30560,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Ввести демпфирование шага Ньютона",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/carrierPath.js · SG 4891"
  },
  {
   "id": 4897,
@@ -30569,8 +30569,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Показать линии электронного и дырочного тока",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4891"
  },
  {
   "id": 4898,
@@ -30578,8 +30578,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Выполнить развёртку прямого и обратного смещения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.py · SG 4891"
  },
  {
   "id": 4899,
@@ -30587,8 +30587,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Проверить невязку суммы терминальных токов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4891"
  },
  {
   "id": 4900,
@@ -30596,8 +30596,8 @@
   "section": "Перенос носителей",
   "topic": "Биполярный транзистор с боковой базой",
   "action": "Биполярный транзистор с боковой базой · Сверить семейство ВАХ с независимой серией",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/carrier_path.cjs · SG 4891"
  },
  {
   "id": 4901,
