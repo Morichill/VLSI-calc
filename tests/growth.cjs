@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','carbonize','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','carbonize','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -97,3 +97,49 @@ assert.equal(run('columns',{count:1}).edges,0);
 assert.throws(()=>run('columns',{width:1}));
 assert.throws(()=>run('porosity',{w:90.2}));
 console.log('Porosity, connectivity, misfit, threading and column area checks passed');
+
+for(const face of ['si001','si111','ge001','alloy20','geSi','siGe']){
+ const calc=changes=>run('mbeFront',{face,...changes});
+ const r=calc(),f=r.final;
+ assert(r.period>0&&r.peaks.length>2);
+ assert(r.residual<1e-12&&r.xrr===null&&r.periodError===null);
+ close(f.incident,r.open*.25);
+ close(f.h,r.unit*f.units);
+ close(f.step+f.island,f.units);
+ close(f.Si+f.Ge,f.units);
+ close(f.incident,f.rejected+f.mobile+f.des+f.units);
+ assert(r.rows.every((v,i)=>v.I>=0&&v.I<=1&&v.theta>=0&&v.theta<1&&(!i||v.t>r.rows[i-1].t)));
+ assert(r.rows.filter(v=>v.t<=.5).every(v=>v.units===0));
+ assert(r.rows.filter(v=>v.t>=60).every(v=>v.beam===0));
+ const atClose=calc({hold:0}).final;
+ assert(f.mobile<atClose.mobile&&f.units>atClose.units);
+ close(f.incident,atClose.incident);
+ assert(calc({delay:10}).final.h<f.h);
+ assert(calc({T:1000}).Si.sticking<r.Si.sticking&&calc({flux:1}).Ge.sticking<r.Ge.sticking);
+ assert(calc({width:3}).stepShare>.5&&calc({width:500}).stepShare<.5);
+ close(r.Si.migration,Math.sqrt(4*r.Si.D/r.Si.rate));
+ const conserved=calc({kdSi:0,kdGe:0,hold:500});
+ close(conserved.final.des,0);close(conserved.final.incident-conserved.final.rejected,conserved.final.units);
+ const measured=calc({observed:5,xrr:2});
+ close(measured.periodError,r.open*r.unit/5-2);
+ close(measured.modelError,f.h-2);
+ const short=calc({delay:0,stop:.1});
+ assert(short.period===null&&short.hPeriod===null);
+ close(calc({xrr:1}).periodError,r.open*r.unit/r.period-1);
+ // Compare peak spacing to the independent steady flux limit.
+ close(r.period,1/r.speed,.002);
+ if(face==='si111')close(r.unit,.5431/Math.sqrt(3));
+ if(face==='si001')close(r.unit,.5431/4);
+ if(face==='geSi'){
+  assert(r.normal>0&&r.parallel<0);
+  close(calc({coherent:0}).unit,.5658/4);
+ }
+ if(face==='siGe'){
+  assert(r.normal<0&&r.parallel>0);
+  close(calc({coherent:0}).unit,.5431/4);
+ }
+ if(face.startsWith('alloy'))assert(r.xGe>0&&r.xGe<1);
+ console.log(face,'nm',f.h,'period',r.period,'max balance error',r.residual);
+}
+assert.throws(()=>run('mbeFront',{delay:60}));
+assert.throws(()=>run('mbeFront',{flux:5,stop:100}));

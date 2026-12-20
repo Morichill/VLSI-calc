@@ -41,10 +41,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
-    for(const name of ['mbe','epiCvd','carbonize','magFilm','ebeamFilm']){
+    for(const name of ['mbe','mbeFront','epiCvd','carbonize','magFilm','ebeamFilm']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
+      if(name==='mbeFront'){
+        assert.equal(await page.locator('#mbeFront_face option').count(),6);
+        assert.equal(await page.locator('#mbeMap svg').count(),1);
+        assert((await page.innerText('#mbeMap')).includes('1.92899'));
+      }
     }
     for(const name of ['porosity','misfitNet','columns']){
       await page.click('#'+name+'Lab');
