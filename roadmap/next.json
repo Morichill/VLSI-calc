@@ -9545,8 +9545,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2561"
  },
  {
   "id": 2562,
@@ -9554,8 +9554,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2561"
  },
  {
   "id": 2563,
@@ -9563,8 +9563,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2561"
  },
  {
   "id": 2564,
@@ -9572,8 +9572,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2561"
  },
  {
   "id": 2565,
@@ -9581,8 +9581,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2561"
  },
  {
   "id": 2566,
@@ -9590,8 +9590,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2561"
  },
  {
   "id": 2567,
@@ -9599,8 +9599,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2561"
  },
  {
   "id": 2568,
@@ -9608,8 +9608,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2561"
  },
  {
   "id": 2569,
@@ -9617,8 +9617,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2561"
  },
  {
   "id": 2570,
@@ -9626,8 +9626,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:C",
   "action": "Si:C · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2561"
  },
  {
   "id": 2571,
@@ -9635,8 +9635,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2571"
  },
  {
   "id": 2572,
@@ -9644,8 +9644,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2571"
  },
  {
   "id": 2573,
@@ -9653,8 +9653,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2571"
  },
  {
   "id": 2574,
@@ -9662,8 +9662,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2571"
  },
  {
   "id": 2575,
@@ -9671,8 +9671,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2571"
  },
  {
   "id": 2576,
@@ -9680,8 +9680,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2571"
  },
  {
   "id": 2577,
@@ -9689,8 +9689,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2571"
  },
  {
   "id": 2578,
@@ -9698,8 +9698,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2571"
  },
  {
   "id": 2579,
@@ -9707,8 +9707,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2571"
  },
  {
   "id": 2580,
@@ -9716,8 +9716,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:B",
   "action": "Si:B · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2571"
  },
  {
   "id": 2581,
@@ -9725,8 +9725,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2581"
  },
  {
   "id": 2582,
@@ -9734,8 +9734,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2581"
  },
  {
   "id": 2583,
@@ -9743,8 +9743,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2581"
  },
  {
   "id": 2584,
@@ -9752,8 +9752,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2581"
  },
  {
   "id": 2585,
@@ -9761,8 +9761,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2581"
  },
  {
   "id": 2586,
@@ -9770,8 +9770,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2581"
  },
  {
   "id": 2587,
@@ -9779,8 +9779,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2581"
  },
  {
   "id": 2588,
@@ -9788,8 +9788,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2581"
  },
  {
   "id": 2589,
@@ -9797,8 +9797,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2581"
  },
  {
   "id": 2590,
@@ -9806,8 +9806,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si:P",
   "action": "Si:P · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2581"
  },
  {
   "id": 2591,
@@ -9815,8 +9815,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2591"
  },
  {
   "id": 2592,
@@ -9824,8 +9824,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2591"
  },
  {
   "id": 2593,
@@ -9833,8 +9833,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2591"
  },
  {
   "id": 2594,
@@ -9842,8 +9842,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2591"
  },
  {
   "id": 2595,
@@ -9851,8 +9851,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2591"
  },
  {
   "id": 2596,
@@ -9860,8 +9860,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2591"
  },
  {
   "id": 2597,
@@ -9869,8 +9869,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2591"
  },
  {
   "id": 2598,
@@ -9878,8 +9878,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2591"
  },
  {
   "id": 2599,
@@ -9887,8 +9887,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2591"
  },
  {
   "id": 2600,
@@ -9896,8 +9896,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Ge:Sb",
   "action": "Ge:Sb · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2591"
  },
  {
   "id": 2601,
@@ -9905,8 +9905,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2601"
  },
  {
   "id": 2602,
@@ -9914,8 +9914,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2601"
  },
  {
   "id": 2603,
@@ -9923,8 +9923,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2601"
  },
  {
   "id": 2604,
@@ -9932,8 +9932,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2601"
  },
  {
   "id": 2605,
@@ -9941,8 +9941,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2601"
  },
  {
   "id": 2606,
@@ -9950,8 +9950,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2601"
  },
  {
   "id": 2607,
@@ -9959,8 +9959,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2601"
  },
  {
   "id": 2608,
@@ -9968,8 +9968,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2601"
  },
  {
   "id": 2609,
@@ -9977,8 +9977,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2601"
  },
  {
   "id": 2610,
@@ -9986,8 +9986,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Si₀․₅Ge₀․₅",
   "action": "Si₀․₅Ge₀․₅ · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2601"
  },
  {
   "id": 2611,
@@ -9995,8 +9995,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2611"
  },
  {
   "id": 2612,
@@ -10004,8 +10004,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2611"
  },
  {
   "id": 2613,
@@ -10013,8 +10013,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2611"
  },
  {
   "id": 2614,
@@ -10022,8 +10022,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2611"
  },
  {
   "id": 2615,
@@ -10031,8 +10031,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2611"
  },
  {
   "id": 2616,
@@ -10040,8 +10040,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2611"
  },
  {
   "id": 2617,
@@ -10049,8 +10049,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2611"
  },
  {
   "id": 2618,
@@ -10058,8 +10058,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2611"
  },
  {
   "id": 2619,
@@ -10067,8 +10067,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2611"
  },
  {
   "id": 2620,
@@ -10076,8 +10076,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Градиентный SiGe",
   "action": "Градиентный SiGe · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2611"
  },
  {
   "id": 2621,
@@ -10085,8 +10085,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2621"
  },
  {
   "id": 2622,
@@ -10094,8 +10094,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2621"
  },
  {
   "id": 2623,
@@ -10103,8 +10103,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2621"
  },
  {
   "id": 2624,
@@ -10112,8 +10112,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2621"
  },
  {
   "id": 2625,
@@ -10121,8 +10121,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2621"
  },
  {
   "id": 2626,
@@ -10130,8 +10130,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2621"
  },
  {
   "id": 2627,
@@ -10139,8 +10139,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2621"
  },
  {
   "id": 2628,
@@ -10148,8 +10148,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2621"
  },
  {
   "id": 2629,
@@ -10157,8 +10157,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2621"
  },
  {
   "id": 2630,
@@ -10166,8 +10166,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Дельта-слой B",
   "action": "Дельта-слой B · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2621"
  },
  {
   "id": 2631,
@@ -10175,8 +10175,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Подобрать модель прилипания по потоку и температуре",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2631"
  },
  {
   "id": 2632,
@@ -10184,8 +10184,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Ввести запаздывание открытия затвора источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2631"
  },
  {
   "id": 2633,
@@ -10193,8 +10193,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Учесть десорбцию до захвата ступенью",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2631"
  },
  {
   "id": 2634,
@@ -10202,8 +10202,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Рассчитать среднюю длину миграции адатома",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeFront.js · МЛЭ 2631"
  },
  {
   "id": 2635,
@@ -10211,8 +10211,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Разделить ступенчатый и островковый режимы роста",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2631"
  },
  {
   "id": 2636,
@@ -10220,8 +10220,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Связать поверхностный запас с фронтом кристаллизации",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/mbeProgram.js · МЛЭ 2631"
  },
  {
   "id": 2637,
@@ -10229,8 +10229,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Синтезировать осцилляции интенсивности RHEED",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2631"
  },
  {
   "id": 2638,
@@ -10238,8 +10238,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Показать карту заполнения монослоя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/mbe_program.py · МЛЭ 2631"
  },
  {
   "id": 2639,
@@ -10247,8 +10247,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Проверить баланс поступивших и потерянных атомов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2631"
  },
  {
   "id": 2640,
@@ -10256,8 +10256,8 @@
   "section": "Молекулярно-лучевая эпитаксия",
   "topic": "Сверхрешётка Si/Ge",
   "action": "Сверхрешётка Si/Ge · Сопоставить период осцилляций с толщиной по XRR",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · МЛЭ 2631"
  },
  {
   "id": 2641,
