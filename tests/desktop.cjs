@@ -33,6 +33,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#rangesLab');
     assert(await page.isEnabled('#sheetJSON'));
     assert((await page.innerText('#sheetResult')).includes('0.2683'));
+    await page.click('#ionFlightLab');
+    assert.equal(await page.locator('#ionFlight_pair option').count(),20);
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#pulsesLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

@@ -1,7 +1,7 @@
 'use strict';
 // ZBL, r in Å and E in eV. Integrate the classical deflection from the turning point.
-function zblAngle(E,b,Z,M){
-  const a=.4685/(Z**.23+14**.23),scale=14.399645*Z*14*(M+28)/(E*28);
+function zblAngle(E,b,Z,M,targetZ=14,targetM=28){
+  const a=.4685/(Z**.23+targetZ**.23),scale=14.399645*Z*targetZ*(M+targetM)/(E*targetM);
   function radial(r){
     const x=r/a,phi=.18175*Math.exp(-3.1998*x)+.50986*Math.exp(-.94229*x)+.28022*Math.exp(-.4029*x)+.02817*Math.exp(-.20162*x);
     return 1-(b/r)**2-scale*phi/r;
