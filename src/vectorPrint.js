@@ -56,11 +56,40 @@ function winLegend(slot,name,outside){
   const left=f(x+f(-.8)),y=f(base+3);
   return [['M',left,y],['L',f(x+f(.8)),y],['M',left,y],['T',x+1,f(base+f(2.8)),name,0]];
 }
+// PENPATH screen patterns in multiples of 0.08 cm. Ignore redundant
+// zero-length movements made by UPLOT at some segment boundaries.
+function winDash(lines,index){
+  const pattern=[null,[1,2],[6,7],[7,4,1,4],[7,4,1,4,1,4],[5,2],[10,4],[1,4,4,4],[1,5]][index%9];
+  if(!pattern)return lines;
+  const out=[];
+  let phase=0,remaining=0,x,y;
+  for(const [op,u,v] of lines){
+    if(op==='M'){
+      phase=0;remaining=pattern[0]*.08;
+      out.push([op,u,v]);
+    }else{
+      const length=Math.hypot(u-x,v-y);
+      let at=0;
+      while(at<length){
+        const step=Math.min(remaining,length-at);
+        at+=step;
+        remaining-=step;
+        out.push([phase%2?'M':'L',x+(u-x)*at/length,y+(v-y)*at/length]);
+        if(remaining<1e-9){
+          phase=(phase+1)%pattern.length;
+          remaining=pattern[phase]*.08;
+        }
+      }
+    }
+    x=u;y=v;
+  }
+  return out;
+}
 function winOverlaySample(){
   const sample=y=>({x:[0,1,2,3,4],curves:[{symbol:'B',y}],title:'ICECREM',decades:4,plotStyle:{REPMAX:1e18}});
   return [sample([1e15,1e16,1e17,1e16,1e15]),sample([1e17,1e16,1e15,1e16,1e17])];
 }
-function winCommands(r,outside=false,second=null){
+function winCommands(r,outside=false,second=null,dashed=false){
   const layers=second?[r,second]:[r];
   const test=!r,commands=[['M',.25,.25],['L',19.25,.25],['L',19.25,24.25],['L',.25,24.25],['L',.25,.25],
     ['M',2.125,3.5],['L',16.875,3.5],['L',16.875,19.75],['T',2.125,outside?23:21,test?'ICECREM':String(r.title||'ICECREM').slice(0,37),0],
@@ -90,7 +119,7 @@ function winCommands(r,outside=false,second=null){
     for(const layer of layers)for(const c of layer.curves){
       labels.push((second?(layer===r?'A ':'B '):'')+c.symbol);
       commands.push(['P',++i]);
-      commands.push(...winCurve(layer.x,c.y,a,b,top,n,layer.no));
+      commands.push(...winDash(winCurve(layer.x,c.y,a,b,top,n,layer.no),dashed?i:0));
     }
     labels.forEach((name,j)=>{
       let legend;
@@ -98,7 +127,8 @@ function winCommands(r,outside=false,second=null){
         const x=.7+3*(j%6),y=21.7-.75*Math.floor(j/6);
         legend=[['M',x,y],['L',x+.85,y],['M',x,y],['T',x+1,y-.2,name,0]];
       }else legend=winLegend(j+1,name,outside);
-      commands.push(['P',j+1],...legend);
+      const label=legend.pop();
+      commands.push(['P',j+1],...winDash(legend,dashed?j+1:0),label);
     });
   }
   return commands;
@@ -149,4 +179,4 @@ function winVector(commands,settings,dpi,mode,pen){
   }
   return {width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
 }
-if(typeof module!=='undefined')module.exports={winOverlaySample,winCurve,winCommands,winVector,winDecade};
+if(typeof module!=='undefined')module.exports={winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};

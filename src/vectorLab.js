@@ -14,6 +14,7 @@ function vectorSheet(){
     '<div class="actions">'+select('vecMode',t('Масштаб|Scale|缩放'),[['fit',t('Вписать в поля|Fit inside margins|适合页边距')],['screen',t('Окно Win386|Win386 viewport|Win386 视口')]])+
     select('vecLegend',t('Легенда|Legend|图例'),[['outside',t('Над графиком|Above plot|图表上方')],['native','PLCUR · Win386']])+
     select('vecDpi','DPI',choices([96,300,600]))+
+    '<label><input type="checkbox" id="vecDash">'+t('Штрихи PENPATH|PENPATH dashes|PENPATH 虚线')+'</label>'+
     select('vecPen',t('Перо|Pen|画笔'),[[1,'1 · Win386'],[0,t('0 · одна точка|0 · one dot|0 · 单点')],[2,'2'],[4,'4']])+
     select('vecZoom',t('Просмотр, %|Preview, %|预览，%'),choices([50,75,100,200,400]))+
     '<button id="vecExport">JSON</button>'+btn('vecPrint','printNow',true)+'</div>'+
@@ -38,10 +39,12 @@ function vectorSheet(){
     cfg.primary=source==='plot'?current.i+1:null;
     cfg.secondary=source==='plot'&&$('vecOverlay').value!==''?Number($('vecOverlay').value)+1:null;
     cfg.legend=$('vecLegend').value;
-    const key=[source,cfg.secondary,cfg.legend].join('/');
+    $('vecDash').disabled=source==='test';
+    cfg.dashed=source!=='test'&&$('vecDash').checked;
+    const key=[source,cfg.secondary,cfg.legend,cfg.dashed].join('/');
     if(lastKey!==key){
       const [a,b]=source==='pair'?winOverlaySample():[source==='test'?null:current,cfg.secondary?result.plots[cfg.secondary-1]:null];
-      commands=winCommands(a,cfg.legend==='outside',b);
+      commands=winCommands(a,cfg.legend==='outside',b,cfg.dashed);
       lastKey=key;
     }
     job=winVector(commands,cfg,+$('vecDpi').value,$('vecMode').value,+$('vecPen').value);
@@ -69,7 +72,7 @@ function vectorSheet(){
     reader.onload=()=>{img.src=reader.result;img.hidden=false;zoom()};
     reader.readAsDataURL(file);
   };
-  for(const id of ['vecSource','vecOverlay','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
+  for(const id of ['vecSource','vecDash','vecOverlay','vecLegend','vecSize','vecDir','vecMode','vecPen','vecDpi'])$(id).onchange=update;
   $('vecMargin').oninput=update;$('vecZoom').onchange=zoom;
   $('vecExport').onclick=()=>download('win386-vector.json',JSON.stringify({settings:cfg,source:$('vecSource').value,
     toleranceMm:.7,job,printer:null,driver:null,measuredOffsetMm:null,accepted:null},null,2),'application/json');

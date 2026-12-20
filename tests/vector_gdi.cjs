@@ -35,3 +35,15 @@ const strokes=ref.overlay.layers.flatMap((layer,i)=>{
 });
 const cfg={size:'A4',margin:12,dir:'portrait'};
 for(const dpi of [96,300,600])assert.deepEqual(winVector(strokes,cfg,dpi,'fit',1).primitives,ref.overlay.primitives);
+
+const {winDash}=require('../src/vectorPrint');
+for(const [j,ops] of ref.dashes.entries()){
+  const path=winDash([['M',0,1],['L',.37,1],['L',1.89,1]],j+1);
+  const native=ops.filter(([,x],i)=>!i||Math.abs(ops[i-1][1]-x)>1e-6);
+  assert.equal(path.length,native.length);
+  path.forEach(([op,x,y],i)=>{
+    assert.equal(op,native[i][0]);
+    assert(Math.abs(x-native[i][1])<1e-5&&y===native[i][2]);
+  });
+}
+console.log('Eight PENPATH styles and solid reset passed');

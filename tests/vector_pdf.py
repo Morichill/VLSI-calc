@@ -27,6 +27,10 @@ with sync_playwright() as pw:
         p.click('#vecOpen')
         assert p.locator('#vecPreview path').count()>4
         p.select_option('#vecSource','pair' if pair else 'test')
+        if pair:
+            count=p.locator('#vecPreview path').count()
+            p.check('#vecDash')
+            assert p.locator('#vecPreview path').count()>count
         p.select_option('#vecDir',orientation)
         p.select_option('#vecDpi',str(dpi))
         p.select_option('#vecMode','screen')

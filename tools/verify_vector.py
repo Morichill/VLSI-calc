@@ -77,6 +77,27 @@ def curve(samples,left,right):
     m.run(sym['PLCUR1'])
     return ops
 
+def dash(index):
+    m=Machine()
+    ops=[]
+    def plot():
+        x,y=[unpack('<f',m.m.mem_read(m.r(r),4))[0] for r in R[:2]]
+        ops.append(['L' if m.word(m.r(R[2]))==2 else 'M',x,y])
+        m.ret(0,1)
+    m.hook('UPLOT',plot)
+    m.put(0x9200c,1)
+    m.put(0x92010,index)
+    m.w(R[0],0x9200c)
+    m.w(R[1],0x92010)
+    m.run(0x4a19c)
+    for x,op in [(0,3),(.37,2),(1.89,2)]:
+        m.m.mem_write(0x92000,pack('<ffi',x,1,op))
+        for j,r in enumerate(R):m.w(r,0x92000+j*4)
+        m.w(SP,0xefff8)
+        m.m.mem_write(0xefff8,pack('<II',END,0x92014))
+        m.run(sym['UDPLOT'])
+    return ops
+
 def overlay():
     counters=[]
     for fresh in (0,1):
@@ -144,7 +165,7 @@ if __name__=='__main__':
         commands.extend(segments)
     commands.extend([['M',14,14],['L',14,19.5]])
     for i in range(1,7):commands.extend(legend(i,i))
-    data={'overlay':overlay(),'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
+    data={'dashes':[dash(i) for i in range(1,10)],'overlay':overlay(),'curves':curves,'commands':commands,'captures':[],'zeroPens':capture(702,1031,commands,True)['sheet'][4:]}
     for landscape in (False,True):
         for dpi in (96,300,600):
             w,h=(297,210) if landscape else (210,297)
