@@ -48,7 +48,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
-  const invalidate=()=>{$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
+  const invalidate=()=>{result=undefined;$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
   function calculate(){
     invalidate();
     try{

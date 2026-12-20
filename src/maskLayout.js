@@ -71,24 +71,29 @@ function maskDecode(bytes,root){
       if(!r.ok||!r.hasGeometry||r.instanceGroups.length||!r.hierarchy?.cells||r.hierarchy.omitted)throw Error();
       const {cells,library}=r.hierarchy;
       if(cells.length>5000||r.layers.reduce((s,l)=>s+l.outlineVertexCount,0)>200000)throw Error();
-      const layers=[];
+      const layers=[],transfer=[];
       for(const l of r.layers){
-        const paths=[],idx=l.outlineIndices,v=l.vertices;
-        let p=[],first;
+        const idx=l.outlineIndices,v=l.vertices;
+        const coords=new Float64Array(idx.length),ends=[];
+        let start=0,first;
         for(let i=0;i<idx.length;i+=2){
           const k=idx[i];
-          if(!p.length)first=k;
+          if(i===start)first=k;
           const x=v[k*2],y=v[k*2+1];
           if(!(Math.abs(x)<100000&&Math.abs(y)<100000))throw Error();
-          p.push([x,y]);
-          if(idx[i+1]===first){if(p.length>=3)paths.push(p);p=[]}
+          coords[i]=x;coords[i+1]=y;
+          if(idx[i+1]===first){start=i+2;ends.push(start)}
         }
-        if(p.length)throw Error();
-        if(paths.length)layers.push([l.layer+'/'+l.datatype,paths]);
+        if(start!==idx.length)throw Error();
+        if(ends.length){
+          const offsets=Uint32Array.from(ends);
+          layers.push([l.layer+'/'+l.datatype,coords,offsets]);
+          transfer.push(coords.buffer,offsets.buffer);
+        }
       }
       if(!layers.length)throw Error();
       postMessage({done:true,layers,format:r.format,unit:library.precision*1e6,roots:r.topCells,
-        cells:cells.map(c=>({name:c.name,refs:c.refs.map(q=>[cells[q.cell].name,q.count])}))});
+        cells:cells.map(c=>({name:c.name,refs:c.refs.map(q=>[cells[q.cell].name,q.count])}))},transfer);
     }catch{postMessage({done:true,error:true})}
   };
   const src=Uint8Array.from(atob($('layoutEngine').textContent),c=>c.charCodeAt(0));
@@ -101,7 +106,7 @@ function maskDecode(bytes,root){
     }
     w.onmessage=e=>{if(e.data?.done)finish(e.data)};
     w.onerror=e=>{e.preventDefault();finish(null)};
-    w.postMessage({bytes,root});
+    w.postMessage({bytes,root},[bytes]);
   });
 }
 function layoutWindow(){
@@ -146,9 +151,20 @@ function layoutWindow(){
       $('maskError').textContent='…';$('maskTop').disabled=true;
       const r=await maskDecode(await f.arrayBuffer(),root);
       if(job!==maskJob||!file.isConnected)return;
-      const layers=new Map(r.layers.map(([key,paths])=>[key,paths.map(p=>{
-        const path=p.map(([x,y])=>maskXY(x,y));if(!ClipperLib.Clipper.Orientation(path))path.reverse();return path;
-      })]));
+      const layers=new Map();
+      for(const [key,coords,ends] of r.layers){
+        const paths=[];
+        let i=0;
+        for(const end of ends){
+          const path=[];
+          for(;i<end;i+=2)path.push(maskXY(coords[i],coords[i+1]));
+          if(path.length<3)continue;
+          if(!ClipperLib.Clipper.Orientation(path))path.reverse();
+          paths.push(path);
+        }
+        if(paths.length)layers.set(key,paths);
+      }
+      labCheck(layers.size);
       const box=maskBounds([...layers.values()].flat()),[layer,second=layer]=[...layers.keys()].sort();
       labCheck(box[2]>box[0]&&box[3]>box[1]);
       Object.assign(m,r,{file:f,root,layers,box,layer,second,y:(box[1]+box[3])/2});show();

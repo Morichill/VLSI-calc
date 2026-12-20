@@ -23,9 +23,14 @@ researchLab({name:'simsSrp',title:'Профили SIMS и SRP|SIMS and SRP|SIMS 
    labCheck(Im>0&&R>=curve[0][0]&&R<=curve.at(-1)[0]&&M>=0);
    const SIMS=rsf*Math.max(I-blank,0)/Im,SRP=Math.exp(trInterpolate(logCal,Math.log(R),1));
    const inside=x>=grid[0][0]&&x<=grid.at(-1)[0];
-   const weights=blur?grid.map(([z])=>Math.exp(-.5*((z-x)/blur)**2)):[];
-   const w=trSum(weights),model=j=>!inside?null:w?trSum(weights.map((v,k)=>v*grid[k][j]))/w:trInterpolate(grid,x,j);
-   const chemical=model(1),sigma=model(2);
+   // Accumulate both channels in grid order without retaining per-sample weights.
+   let w=0,charge=0,conductance=0;
+   if(inside&&blur)for(const [z,c,s] of grid){
+    const weight=Math.exp(-.5*((z-x)/blur)**2);
+    w+=weight;charge+=weight*c;conductance+=weight*s;
+   }
+   const chemical=!inside?null:w?charge/w:trInterpolate(grid,x,1);
+   const sigma=!inside?null:w?conductance/w:trInterpolate(grid,x,2);
    return {t,x,SIMS,chemical,SRP,sigma,dC:chemical==null?null:SIMS-chemical,dSigma:sigma==null?null:SRP-sigma,
     matrix:Math.max(Im/prev,prev/Im)>=jump,belowBlank:I<blank};
   });

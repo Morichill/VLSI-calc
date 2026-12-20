@@ -67,7 +67,7 @@ $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
 // views without touching a replacement dialog opened in the same event.
 $('dialog').addEventListener('close',()=>{
-  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab')){
+  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile')){
     $('content').replaceChildren();
   }
 });
@@ -90,7 +90,11 @@ $('lang').onchange=()=>{if(edited)$('apply')?.click();lang=$('lang').selectedInd
 function blocks(){return parseOperations($('editor').value)}
 function flow(){
   const rows=blocks();markers=[];let last='',stage=0;
-  $('flow').innerHTML=rows.map(({cmd,p,raw,line},j)=>{
+  // Limit temporary markup during language changes on long routes.
+  const tree=$('flow');
+  tree.replaceChildren();
+  let batch='';
+  rows.forEach(({cmd,p,raw,line},j)=>{
     const rate=parseFloat(p.TRTE)||0;
     let label=tr(cmd),sub=p.ELEM||p.FILE||p.TITLE||cmd;
     if(cmd==='OXIDIZE'&&(!p.MODE||p.MODE==='Inert ambient')){
@@ -109,8 +113,12 @@ function flow(){
       markers.push(last||(!stage?tr('initial'):tr('stage')+' '+(stage+1)));
       sub=tr('savepoint')+' '+(++stage);
     }
-    return '<button class="op '+esc(cmd)+'" data-line="'+line+'" data-index="'+j+'" title="'+esc(raw)+'"><i>'+icon(cmd)+'</i><span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></span>'+icon('next')+'</button>';
-  }).join('')||'<p class="muted">'+tr('blank')+'</p>';
+    batch+='<button class="op '+esc(cmd)+'" data-line="'+line+'" data-index="'+j+'" title="'+esc(raw)+'"><i>'+icon(cmd)+'</i><span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></span>'+icon('next')+'</button>';
+    if((j+1)%32===0||j===rows.length-1){
+      tree.insertAdjacentHTML('beforeend',batch);batch='';
+    }
+  });
+  if(!rows.length)tree.innerHTML='<p class="muted">'+tr('blank')+'</p>';
   for(const el of $('flow').querySelectorAll('button'))el.onclick=()=>{
     if(edited)$('apply')?.click();
     if(!visual)jumpToken(+el.dataset.line,0,0);

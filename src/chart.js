@@ -199,13 +199,33 @@ function outFile(r){
   }
   return rows.join('\r\n')+'\r\n';
 }
+// Preserve CRLF boundaries across chunks and omit the final newline.
+function profileCSV(plots,electrical=false){
+  const keys=Object.keys(units);
+  const parts=[],rows=[electrical?['stage','depth_um',...keys].join(','):'plot,line,material,depth_um,species,total_cm-3,active_cm-3'];
+  function flush(){
+    parts.push(new Blob([parts.length?'\r\n':'',rows.join('\r\n')]));
+    rows.length=0;
+  }
+  function add(fields){
+    rows.push(fields.join(','));
+    if(rows.length===512)flush();
+  }
+  plots.forEach((r,j)=>{
+    if(electrical){
+      if(r.electric&&!(r.electric.flags&2))for(let i=r.no;i<r.x.length;i++){
+        add([j+1,r.x[i],...keys.map(k=>r.electric[k][i-r.no])]);
+      }
+    }else r.x.forEach((x,i)=>r.curves.forEach(c=>add([j+1,r.line,i<r.no?'SiO2':'Si',x,c.symbol,c.y[i],c.active[i]])));
+  });
+  if(rows.length)flush();
+  return new Blob(parts,{type:'text/csv;charset=utf-8'});
+}
 $('export').onclick=()=>{
   if(!current)return;
   const stem=fileName.replace(/\.ice$/i,'');
   const actions=[['CSV · '+tr('csv'),()=>{
-    const rows=['plot,line,material,depth_um,species,total_cm-3,active_cm-3'];
-    result.plots.forEach((r,j)=>r.x.forEach((x,i)=>r.curves.forEach(c=>rows.push([j+1,r.line,i<r.no?'SiO2':'Si',x,c.symbol,c.y[i],c.active[i]].join(',')))));
-    download(stem+'.csv',rows.join('\r\n'),'text/csv');
+    download(stem+'.csv',profileCSV(result.plots),'text/csv');
   }],['OUT · '+tr('out'),()=>download(stem+'.out',outFile(current))]];
   if($('canvas').querySelector('svg'))actions.push(['SVG · '+tr('svg'),()=>{
     const svg=$('canvas').firstElementChild.cloneNode(true);

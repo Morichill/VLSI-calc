@@ -14,7 +14,8 @@ const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCo
 let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,automatic=true,recovery=null,recent=[];
 try{
   automatic=localStorage.getItem(autoKey)!=='off';
-  recovery=localStorage.getItem(draftKey);
+  // Keep only a presence flag until the explicit restore.
+  recovery=!!localStorage.getItem(draftKey);
   recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
   if(!Array.isArray(recent)||recent.length>5||recent.reduce((n,v)=>n+(v?.raw?.length??Infinity),0)>recentLimit)recent=[];
 }catch{automatic=false}
@@ -142,7 +143,13 @@ function keepVersion(raw){
   }catch{$('draftNote').textContent=tr('draftError')}
 }
 $('recover').onclick=()=>{
-  try{if(hydrate(recovery)){recovery=null;renderTabs();saveDraft()}}
+  try{
+    const raw=localStorage.getItem(draftKey);
+    if(hydrate(raw)){
+      // The saved copy already exists. Resume autosaving on the next edit.
+      clearTimeout(draftTimer);recovery=null;renderTabs();
+    }
+  }
   catch{failProject()}
 };
 async function fileList(chosen){

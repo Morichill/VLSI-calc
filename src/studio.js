@@ -198,11 +198,9 @@ function configure(sens){
   };
 }
 function extraExports(actions,stem){
-  const keys=Object.keys(units),csv=[['stage','depth_um',...keys].join(',')];
-  result.plots.forEach((r,j)=>{
-    if(r.electric&&!(r.electric.flags&2))r.x.slice(r.no).forEach((x,i)=>csv.push([j+1,x,...keys.map(k=>r.electric[k][i])].join(',')));
-  });
-  if(csv.length>1)actions.push(['CSV · '+tr('electro'),()=>download(stem+'-electrical.csv',csv.join('\r\n'),'text/csv')]);
+  if(result.plots.some(r=>r.electric&&!(r.electric.flags&2)&&r.x.length>r.no)){
+    actions.push(['CSV · '+tr('electro'),()=>download(stem+'-electrical.csv',profileCSV(result.plots,true),'text/csv')]);
+  }
   const summary=['stage,line,oxide_um,sheet_ohm_sq,junction_um,Vth_Al_V,Vth_npoly_V,Vth_ppoly_V,NSS_cm-2,N_model,P_model,flags'];
   result.plots.forEach((r,j)=>{
     const e=r.electric;
