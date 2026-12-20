@@ -9,7 +9,7 @@ checks={f:sha for sha,f in (line.split() for line in (dist/'SHA256SUMS.txt').rea
 assert set(checks)=={f'VLSI-Studio-{version}-Setup-{arch}.exe' for arch in ('x64','arm64')} | {
     f'vlsi-studio_{version}_{arch}.deb' for arch in ('amd64','arm64')}
 seven=shutil.which('7z') or r'C:\Program Files\7-Zip\7z.exe'
-plans=['PRINT-TEST.md','PERFORMANCE.md','roadmap/BSU-7500.html','roadmap/1501-7500.md','roadmap/next.json']
+plans=['README.md','GUIDE.md','PRINT-TEST.md','PERFORMANCE.md','roadmap/BSU-7500.html','roadmap/1501-7500.md','roadmap/next.json']
 def expected_resource(name):
     if name=='solver.js':
         html=(root/'ICECREM.html').read_text(encoding='utf8')
