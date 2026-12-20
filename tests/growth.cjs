@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','carbonize','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','carbonize','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -217,3 +217,53 @@ for(const mode of ['grade','multi','delta']){
  layers.forEach((l,i)=>close(l.x0,p.layers.at(-1-i).x));
 }
 console.log('MBE analytic source, relaxation, frozen pool and reversed depth order passed');
+
+for(const mode of ['buffer','well','soi','vicinal','si28','si30']){
+ const calc=changes=>run('mbeStructure',{mode,...changes});
+ const r=calc(),f=r.final;
+ assert(r.period>0&&r.peaks.length>2&&r.residual<1e-11);
+ close(f.incident,.25*r.open);
+ close(f.incident,f.Si+f.Ge+f.des+f.mobile+f.rejected);
+ close(f.step+f.island,f.Si+f.Ge);
+ close(f.h,r.stages.reduce((v,l)=>v+l.h,0));
+ close(f.h,r.layers.reduce((v,l)=>v+l.h,0));
+ assert(r.rows.every((v,i)=>v.I>=0&&v.I<=1&&v.theta>=0&&v.theta<1&&(!i||v.t>r.rows[i-1].t)));
+ assert(r.rows.filter(v=>v.t<=.5).every(v=>v.h===0));
+ assert(calc({delay:5}).final.h<f.h&&calc({hold:0}).final.mobile>f.mobile);
+ assert(calc({T:950}).Si.sticking<r.Si.sticking&&calc({flux:.5}).Ge.sticking<r.Ge.sticking);
+ assert(calc({width:2,angle:5}).stepShare>.5&&calc({width:500,angle:.005}).stepShare<.5);
+ close(calc({xrr:1}).periodError,r.unit*r.open/r.period-1);
+ close(calc({observed:5,xrr:2}).periodError,r.unit*r.open/5-2);
+ close(r.Ge.migration,Math.sqrt(4*r.Ge.D/r.Ge.rate));
+ assert(calc({stop:.55}).period===null);
+ if(mode==='buffer'){
+  assert.equal(r.layers.length,2);
+  assert(r.stages[0].Ge.D<r.stages[1].Ge.D);
+  assert(r.rows.find(v=>v.t===r.edges[0]).mobile>0);
+  close(calc({seedT:800}).final.h,run('mbeFront',{face:'geSi'}).final.h);
+  assert.throws(()=>calc({seedT:900}));
+ }
+ if(mode==='well'){
+  assert.equal(r.layers.length,3);
+  assert(r.layers[1].x>r.layers[0].x&&r.layers[1].x>r.layers[2].x&&r.layers[1].x<1);
+  assert(calc({wellPart:.6}).wellHeight>r.wellHeight);
+  close(r.inventory.Ge.incident,openDose(r.open,.4,.8));
+ }
+ if(mode==='soi'){
+  const stack=ctx.growthStack(calc({includeSOI:'yes'}));
+  assert.equal(stack.map(v=>v.name).join(','),'Si,Si,SiO2');
+  close(stack[2].a,r.boxDepth);close(stack[2].b,r.boxDepth+145);
+  close(calc({box:200}).final.h,f.h);
+ }
+ if(mode==='vicinal')close(calc({risers:'2'}).width,2*r.width);
+ if(r.mass){
+  close(r.ng_cm2,r.atoms_cm2*r.mass/6.02214076e23*1e9);
+  assert.equal(r.layers[0].name,r.label);
+ }
+ console.log(mode,'nm',f.h,'RHEED s',r.period,'residual',r.residual);
+}
+function openDose(duration,central,x){return duration*.25*(central+(1-central)*x)}
+const light=run('mbeStructure',{mode:'si28'}),heavy=run('mbeStructure',{mode:'si30'});
+close(light.final.h,heavy.final.h);
+close(heavy.ng_cm2/light.ng_cm2,heavy.mass/light.mass);
+assert(run('mbeStructure',{mode:'si30',massPower:.5}).Si.D<light.Si.D);
