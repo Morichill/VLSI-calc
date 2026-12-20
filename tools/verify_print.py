@@ -16,11 +16,11 @@ def original(lines,clip,height,leading):
     m.hook('GLOBALUNLOCK',lambda:m.ret(1,1))
     for i,line in enumerate(lines):
         addr=0x90000
-        m.m.mem_write(addr,line.encode('ascii')[:80].ljust(80)+b'!')
+        m.m.mem_write(addr,line.encode('cp1251')[:80].ljust(80)+b'!')
         m.w(SP,0xefffc)
         m.w(R[0],addr)
         m.run(0x54e8)
-        assert m.string(0x8000+81*i,81)==line[:80].rstrip(' ')
+        assert m.string(0x8000+81*i,81).encode('latin1').decode('cp1251')==line[:80].rstrip(' ')
     assert m.word(0x7d8a4)==len(lines)
     assert m.word(0x7d8a0)==max((len(s[:80].rstrip(' ')) for s in lines),default=0)
     bp=0xdf000
@@ -39,7 +39,7 @@ def original(lines,clip,height,leading):
         m.ret(len(buf))
     def output():
         n,ptr,y,x=[m.word(m.r(SP)+4*i) for i in range(1,5)]
-        pages[-1].append([x,y,m.string(ptr,n) if n else ''])
+        pages[-1].append([x,y,m.string(ptr,n).encode('latin1').decode('cp1251') if n else ''])
         m.ret(1,5)
     m.hook('ENDPAGE',lambda:m.ret(1,1))
     m.hook('STARTPAGE',start)
@@ -61,3 +61,20 @@ actual=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(case
 for i,(a,b) in enumerate(zip(expected,actual,strict=True)):
     assert a==b,(i,a[:1],b[:1])
 print(len(cases),'print jobs,',sum(len(page) for job in actual for page in job),'TextOut calls matched')
+
+# Inject the title at the 80-byte record boundary. TextOut returns device
+# coordinates and bytes, not a statement about the host's installed font.
+from pathlib import Path
+import sys
+control=['БГУ. Кремний. Ёмкость затвора','B  1.000E+15 cm^-3','1234567890'*8]
+jobs=[]
+for dpi in (96,300,600):
+    rows=50
+    step=int((297-2*12-1)*dpi/25.4/rows)
+    jobs.append(dict(dpi=dpi,rows=rows,stepDots=step,title=control[0],
+                     pages=original(control,rows*step,step,0)))
+path=Path('tests/print_title.json')
+data=json.dumps(jobs,ensure_ascii=False,indent=2)+'\n'
+if '--write' in sys.argv:path.write_bytes(data.encode())
+else:assert path.read_text(encoding='utf8')==data
+print('Cyrillic TextOut jobs',len(jobs))

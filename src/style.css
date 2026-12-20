@@ -139,7 +139,9 @@ th{background:#eef3fb;position:sticky;top:0}
 @media(max-width:520px){.checks{grid-template-columns:1fr}#services{font-size:12px}}
 
 #winPreview{background:#c6cbd1;overflow:auto;padding:12px;max-height:52vh}
-#winPreview .winPage{background:white;color:black;width:max-content;min-width:80ch;padding:10pt;margin:0 auto 10pt}
+#winPreview .winPhysical{box-sizing:border-box;background:white;color:black;margin:0 auto 10pt;overflow:hidden}
+#winPreview .winBoundary{outline:1px dashed #25878a;height:100%}
+#winPreview .winPage,#paper .winPage{box-sizing:border-box;background:white;color:black;padding:0;margin:0;border:none}
 #winPreview .winPage,#paper .winPage{white-space:pre;overflow-wrap:normal;font-family:Consolas,'Liberation Mono',monospace;letter-spacing:0}
 #paper .winPage{margin:0;padding:0 0 0 5pt;color:black;border:none}
 #paper .winPage+.winPage{break-before:page}

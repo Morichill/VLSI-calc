@@ -231,32 +231,79 @@ function winProof(file){
   dialog('Win386 · '+file.name,'<div class="actions"><label>'+tr('legacyRows')+' <input id="winRows" type="number" required min="3" max="200" value="'+initial+'"></label>'+
     '<label>'+tr('legacyRange')+' <input id="winFirst" type="number" required min="1" value="1"> – <input id="winLast" type="number" required min="1"></label></div>'+
     '<div class="actions"><button id="winBuffer">'+tr('legacyBuffer')+' · 81 B</button>'+btn('winSave','save')+btn('winPrint','printNow',true)+'</div><p id="winCount"></p><div id="winPreview"></div>');
-  let job,sheets;
+  const controls=document.createElement('div');
+  controls.className='actions';
+  controls.innerHTML='<label>'+labText('Заголовок|Title|标题')+' <input id="winTitle" maxlength="80"></label>'+
+    '<label>DPI <select id="winDpi"><option>96</option><option selected>300</option><option>600</option></select></label>'+
+    '<label>'+labText('Масштаб|Zoom|缩放')+' <select id="winZoom"><option>75</option><option selected>100</option><option>200</option><option>400</option></select>%</label>'+
+    '<button id="winTest">'+labText('Контрольный лист|Test sheet|测试页')+'</button>'+
+    '<button id="winJob">'+labText('Протокол|Test record|测试记录')+' JSON</button>';
+  const diff=document.createElement('details');
+  diff.innerHTML='<summary>'+labText('Сравнение с PDF · карта расхождений|PDF comparison · difference image|PDF 对比 · 差异图')+'</summary>'+
+    '<p>'+labText('Откройте PNG из проверки print_title.py. Белые пиксели выходят за допуск 0,7 мм.|Open a PNG from print_title.py. White pixels exceed the 0.7 mm tolerance.|打开 print_title.py 生成的 PNG。白色像素超出 0.7 毫米公差。')+'</p>'+
+    '<input id="winDiff" type="file" accept="image/png"><div style="overflow:auto;max-height:38vh"><img id="winMap" hidden style="max-width:none;image-rendering:pixelated" alt="PDF Δ"></div>';
+  $('winCount').before(controls,diff);
+  $('winDiff').onchange=()=>{
+    const file=$('winDiff').files[0],image=$('winMap');
+    image.hidden=true;
+    if(!file||file.type!=='image/png')return;
+    const reader=new FileReader();
+    reader.onload=()=>{image.src=reader.result;image.hidden=false;zoom()};
+    reader.readAsDataURL(file);
+  };
+  let job,sheets,layout,calibration=false,markup='',previousTitle='';
   function range(){
     $('winPreview').replaceChildren();sheets=[];
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
     const valid=job&&$('winFirst').checkValidity()&&$('winLast').checkValidity()&&first<=last;
-    $('winPrint').disabled=$('winSave').disabled=!valid;
+    $('winJob').disabled=$('winPrint').disabled=$('winSave').disabled=!valid;
     if(!valid)return;
-    const step=Math.floor(100*(height-2)/job.rows)/100;
-    const size=Math.min(s.font,step/1.15,(width-8)/52);
+    const {font,step,inset,contentWidth,margin,width,height}=layout;
+    const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
     sheets=job.pages.slice(first-1,last).map(page=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
-    $('winPreview').innerHTML=sheets.map(text=>'<pre class="winPage" style="font-size:'+size+'pt;line-height:'+step+'pt">'+esc(text)+'</pre>').join('');
+    const pages=sheets.map(text=>'<pre class="winPage" style="'+style+'">'+esc(text)+'</pre>');
+    markup=pages.join('');
+    $('winPreview').innerHTML=pages.map(html=>'<div class="winPhysical" style="width:'+width+'mm;height:'+height+'mm;padding:'+margin+'mm"><div class="winBoundary">'+html+'</div></div>').join('');
+    zoom();
+  }
+  function zoom(){
+    $('winMap').style.zoom=Number($('winZoom').value)/100;
+    for(const page of $('winPreview').children)page.style.zoom=Number($('winZoom').value)/100;
   }
   function update(){
-    job=$('winRows').checkValidity()?winPages(file.text,$('winRows').valueAsNumber,1):null;
+    const title=$('winTitle').value;
+    const text=calibration?title+'\r\nB  1.000E+15 cm^-3\r\n'+ '1234567890'.repeat(8)+'\r\n':(title?title+'\r\n':'')+file.text;
+    layout=winLayout(s,$('winRows').valueAsNumber,Number($('winDpi').value));
+    job=$('winRows').checkValidity()?winPages(text,layout.stepDots*layout.rows,layout.stepDots):null;
     const n=job?.pages.length||0;
     $('winFirst').max=$('winLast').max=n;
     $('winFirst').value=1;$('winLast').value=n;
-    $('winBuffer').disabled=!n||/[^\x01-\x7f]/.test(file.text);
+    $('winBuffer').disabled=!n||/[^\x01-\x7fА-Яа-яЁё]/.test(text);
+    $('winBuffer').title=$('winBuffer').disabled?labText('Буфер поддерживает русский алфавит и ASCII|Buffer supports Russian and ASCII|缓冲区支持俄文和 ASCII'):'Windows-1251';
     $('winCount').textContent=job?tr('legacyCount')+' '+n+' · '+tr('legacyCut')+' '+job.clipped+
       (n!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:''):'';
+    if(job)$('winCount').textContent+=' · '+layout.width+' × '+layout.height+' mm · '+labText('Поля|Margins|页边距')+' '+layout.margin+' mm · '+layout.stepDots+' px / '+layout.step.toFixed(3)+' mm';
     range();
   }
+  $('winZoom').onchange=zoom;
+  $('winDpi').onchange=$('winTitle').oninput=update;
+  $('winTest').onclick=()=>{
+    if(!calibration)previousTitle=$('winTitle').value;
+    calibration=!calibration;
+    $('winTest').textContent=calibration?labText('Вернуть отчёт|Back to report|返回报告'):labText('Контрольный лист|Test sheet|测试页');
+    $('winTitle').value=calibration?'БГУ. Кремний. Ёмкость затвора':previousTitle;
+    update();
+  };
+  $('winJob').onclick=()=>{
+    const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
+    const record={version:1,source:file.name,calibration,layout,first,last,toleranceMm:0.7,
+      pages:job.pages.slice(first-1,last),printer:null,driver:null,measuredOffsetMm:null,accepted:null};
+    download(file.name+'.win386.json',JSON.stringify(record,null,2),'application/json');
+  };
   $('winRows').oninput=update;$('winFirst').oninput=$('winLast').oninput=range;update();
   $('winBuffer').onclick=()=>download(file.name+'.win386.bin',winBuffer(job),'application/octet-stream');
   $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
-  $('winPrint').onclick=()=>printSheet($('winPreview').innerHTML,true);
+  $('winPrint').onclick=()=>printSheet(markup,true);
 }
 function printSheet(html,legacy=false){
   const s=printSettings;
