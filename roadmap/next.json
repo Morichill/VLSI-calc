@@ -8015,8 +8015,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2391"
  },
  {
   "id": 2392,
@@ -8024,8 +8024,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2391"
  },
  {
   "id": 2393,
@@ -8033,8 +8033,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2391"
  },
  {
   "id": 2394,
@@ -8042,8 +8042,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2391"
  },
  {
   "id": 2395,
@@ -8051,8 +8051,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/simsSrp.js · ICE 2391"
  },
  {
   "id": 2396,
@@ -8060,8 +8060,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/simsSrp.js · ICE 2391"
  },
  {
   "id": 2397,
@@ -8069,8 +8069,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2391"
  },
  {
   "id": 2398,
@@ -8078,8 +8078,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2391"
  },
  {
   "id": 2399,
@@ -8096,8 +8096,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Импорт SIMS",
   "action": "Импорт SIMS · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2391"
  },
  {
   "id": 2401,
@@ -8105,8 +8105,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2401"
  },
  {
   "id": 2402,
@@ -8114,8 +8114,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2401"
  },
  {
   "id": 2403,
@@ -8123,8 +8123,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2401"
  },
  {
   "id": 2404,
@@ -8132,8 +8132,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2401"
  },
  {
   "id": 2405,
@@ -8141,8 +8141,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/maskLayout.js · ICE 2401"
  },
  {
   "id": 2406,
@@ -8150,8 +8150,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/maskLayout.js · ICE 2401"
  },
  {
   "id": 2407,
@@ -8159,8 +8159,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2401"
  },
  {
   "id": 2408,
@@ -8168,8 +8168,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2401"
  },
  {
   "id": 2409,
@@ -8186,8 +8186,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Декодирование GDS",
   "action": "Декодирование GDS · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2401"
  },
  {
   "id": 2411,
@@ -8195,8 +8195,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2411"
  },
  {
   "id": 2412,
@@ -8204,8 +8204,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2411"
  },
  {
   "id": 2413,
@@ -8213,8 +8213,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2411"
  },
  {
   "id": 2414,
@@ -8222,8 +8222,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2411"
  },
  {
   "id": 2415,
@@ -8231,8 +8231,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 2411"
  },
  {
   "id": 2416,
@@ -8240,8 +8240,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 2411"
  },
  {
   "id": 2417,
@@ -8249,8 +8249,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2411"
  },
  {
   "id": 2418,
@@ -8258,8 +8258,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2411"
  },
  {
   "id": 2419,
@@ -8276,8 +8276,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Восстановление черновика",
   "action": "Восстановление черновика · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2411"
  },
  {
   "id": 2421,
@@ -8285,8 +8285,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2421"
  },
  {
   "id": 2422,
@@ -8294,8 +8294,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2421"
  },
  {
   "id": 2423,
@@ -8303,8 +8303,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2421"
  },
  {
   "id": 2424,
@@ -8312,8 +8312,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2421"
  },
  {
   "id": 2425,
@@ -8321,8 +8321,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 2421"
  },
  {
   "id": 2426,
@@ -8330,8 +8330,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 2421"
  },
  {
   "id": 2427,
@@ -8339,8 +8339,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2421"
  },
  {
   "id": 2428,
@@ -8348,8 +8348,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2421"
  },
  {
   "id": 2429,
@@ -8366,8 +8366,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Переключение языка",
   "action": "Переключение языка · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2421"
  },
  {
   "id": 2431,
@@ -8375,8 +8375,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2431"
  },
  {
   "id": 2432,
@@ -8384,8 +8384,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2431"
  },
  {
   "id": 2433,
@@ -8393,8 +8393,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2431"
  },
  {
   "id": 2434,
@@ -8402,8 +8402,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io.json · ICE 2431"
  },
  {
   "id": 2435,
@@ -8411,8 +8411,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/chart.js · ICE 2431"
  },
  {
   "id": 2436,
@@ -8420,8 +8420,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/chart.js · ICE 2431"
  },
  {
   "id": 2437,
@@ -8429,8 +8429,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2431"
  },
  {
   "id": 2438,
@@ -8438,8 +8438,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/io_cases.cjs · ICE 2431"
  },
  {
   "id": 2439,
@@ -8456,8 +8456,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Экспорт длинного CSV",
   "action": "Экспорт длинного CSV · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2431"
  },
  {
   "id": 2441,

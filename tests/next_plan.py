@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 items=json.loads(Path('roadmap/next.json').read_text(encoding='utf8'))
 assert [r['id'] for r in items]==list(range(1501,7501))
 assert len(set(r['action'] for r in items))==6000
-assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==[n for n in range(1501,2391) if n not in range(2309,2391,10)]
-assert all(r['status']=='proposed' for r in items[890:])
+assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==[n for n in range(1501,2441) if n not in range(2309,2441,10)]
+assert all(r['status']=='proposed' for r in items[940:])
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else 'chrome')
     page=browser.new_page(offline=True)
@@ -14,9 +14,9 @@ with sync_playwright() as driver:
     assert page.inner_text('#count').startswith('6000 ')
     assert page.locator('label').count()==50
     page.select_option('#deliveryFilter','yes')
-    assert page.inner_text('#count').startswith('881 ') and page.is_visible('#s1501')
+    assert page.inner_text('#count').startswith('926 ') and page.is_visible('#s1501')
     page.select_option('#deliveryFilter','no')
-    assert page.inner_text('#count').startswith('5119 ') and page.is_visible('#s2309') and page.is_visible('#s2389') and page.is_visible('#s2391')
+    assert page.inner_text('#count').startswith('5074 ') and page.is_visible('#s2309') and page.is_visible('#s2439') and page.is_visible('#s2441')
     page.select_option('#deliveryFilter','')
     page.click('#next')
     page.check('#s1551')
