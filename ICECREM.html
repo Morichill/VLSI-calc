@@ -1032,9 +1032,29 @@ io.studyDialog=function(mode,message,command=0){
   return 0;
 };
 // ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
+// WM_PAINT in ABORTDLGPROC, backed by the caller's Win16 graphics adapter.
+io.paintAbort=function(dialog,host){
+  const item=host('GETDLGITEM',dialog&65535,506)&65535;
+  host('INVALIDATERECT',item,0,1);
+  const percent=I[0x7ddd0>>2];
+  host('UPDATEWINDOW',item);
+  const dc=host('GETDC',item)&65535;
+  const [x,y,right,bottom]=host('GETCLIENTRECT',item);
+  const brush=host('GETSTOCKOBJECT',2)&65535;
+  const old=host('SELECTOBJECT',dc,brush)&65535;
+  const end=(Math.imul(right,percent)/100)<<16>>16;
+  host('RECTANGLE',dc,x,y,end,bottom);
+  const restored=host('SELECTOBJECT',dc,old)&65535;
+  host('DELETEOBJECT',restored);
+  host('RELEASEDC',item,dc);
+};
 io.abortDialog=function(slot,message,command=0){
   if(slot!==1&&slot!==2)throw RangeError('abort slot');
   I[0x7ddd4>>2]=slot;
+  if(message===15&&io.paintHost){
+    io.paintAbort(command,io.paintHost);
+    return 0;
+  }
   if(message===0x110){
     I[0x7ddd0>>2]=I[(0x7ddb4>>2)+slot]=0;
     view.setUint16(0x7ddc6+2*slot,0,true);
@@ -34946,7 +34966,8 @@ if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies};
 'use strict';
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
-  const calls=[],lines=[],visits=new Map();
+  const calls=[],lines=[],visits=new Map(),parsed=new Map();
+  let cachedChars=0;
   let size=0,ended=false;
   function visit(text,file,args,parents,callsite){
     const n=parents.length;
@@ -34965,7 +34986,13 @@ function expandICE(source,files,pathKey,root='main.ice'){
         return vars[key];
       });
     }
-    const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    let rows=parsed.get(file);
+    if(!rows){
+      rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+      if(n&&parsed.size<16&&cachedChars+text.length<=262144){
+        parsed.set(file,rows);cachedChars+=text.length;
+      }
+    }
     for(let i=0;i<rows.length&&!ended;i++){
       const row=rows[i],line=i+1;
       const def=row.match(/^\s*#@(param|local)\s+([a-z_]\w*):(\w+)(?:\s*=\s*(?:"([^"]*)"|(\S+)))?\s*$/i);
@@ -35013,7 +35040,9 @@ function expandICE(source,files,pathKey,root='main.ice'){
     frame.end=lines.length;frame.vars=vars;
   }
   visit(source,root,Object.create(null),[],0);
-  return {text:lines.map(row=>row.text).join('\n'),lines,calls};
+  // Debugging needs source locations even when no expanded text is requested.
+  let text;
+  return {get text(){return text??=lines.map(row=>row.text).join('\n')},lines,calls};
 }
 if(typeof module!=='undefined')module.exports=expandICE;
 'use strict';
@@ -44249,7 +44278,8 @@ if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies};
 'use strict';
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
-  const calls=[],lines=[],visits=new Map();
+  const calls=[],lines=[],visits=new Map(),parsed=new Map();
+  let cachedChars=0;
   let size=0,ended=false;
   function visit(text,file,args,parents,callsite){
     const n=parents.length;
@@ -44268,7 +44298,13 @@ function expandICE(source,files,pathKey,root='main.ice'){
         return vars[key];
       });
     }
-    const rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    let rows=parsed.get(file);
+    if(!rows){
+      rows=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+      if(n&&parsed.size<16&&cachedChars+text.length<=262144){
+        parsed.set(file,rows);cachedChars+=text.length;
+      }
+    }
     for(let i=0;i<rows.length&&!ended;i++){
       const row=rows[i],line=i+1;
       const def=row.match(/^\s*#@(param|local)\s+([a-z_]\w*):(\w+)(?:\s*=\s*(?:"([^"]*)"|(\S+)))?\s*$/i);
@@ -44316,7 +44352,9 @@ function expandICE(source,files,pathKey,root='main.ice'){
     frame.end=lines.length;frame.vars=vars;
   }
   visit(source,root,Object.create(null),[],0);
-  return {text:lines.map(row=>row.text).join('\n'),lines,calls};
+  // Debugging needs source locations even when no expanded text is requested.
+  let text;
+  return {get text(){return text??=lines.map(row=>row.text).join('\n')},lines,calls};
 }
 if(typeof module!=='undefined')module.exports=expandICE;
 
@@ -45709,7 +45747,7 @@ $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
 // views without touching a replacement dialog opened in the same event.
 $('dialog').addEventListener('close',()=>{
-  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile')){
+  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile,#meshBlocks,#tradeRoute,#bookHTML,#matPanel')){
     $('content').replaceChildren();
   }
 });
@@ -45840,6 +45878,25 @@ $('add').onclick=()=>{
     const b=blocks().find(r=>r.line===line);if(b)edit(b);
   };
 };
+// Only the main calculation reuses a worker. The worker creates a fresh
+// kernel per message. Never recycle a failed, interrupted or recording job.
+let idleSolver=null,idleTimeout;
+function dropIdleSolver(){
+  clearTimeout(idleTimeout);
+  idleSolver?.terminate();idleSolver=null;
+}
+function takeSolver(){
+  clearTimeout(idleTimeout);
+  const instance=idleSolver||solverWorker();
+  idleSolver=null;return instance;
+}
+function restSolver(){
+  dropIdleSolver();
+  idleSolver=worker;worker=null;progress='';
+  idleSolver.onmessage=idleSolver.onerror=null;
+  idleTimeout=setTimeout(dropIdleSolver,10000);
+}
+window.addEventListener('pagehide',dropIdleSolver);
 function cancel(){
   worker?.terminate();worker=null;progress='';
 }
@@ -45885,7 +45942,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   catch(e){lastError=e.message;if(trace)trace.reason=lastError;saveRunError();statusText();stages();draw();return}
   if(trace)trace.expanded=expanded;
   const payload=record?.source??(debugStop?expanded.lines.slice(0,debugStop.limit).map(row=>row.text).join('\n'):input);
-  try{worker=solverWorker()}catch(e){lastError=tr('failed')+' · '+e.message}
+  try{worker=takeSolver()}catch(e){lastError=tr('failed')+' · '+e.message}
   statusText();stages();draw();
   if(!worker){saveRunError();return}
   const running=worker;
@@ -45894,7 +45951,9 @@ function run(record=null,until=null,stopAt=null,watch=null){
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
       liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
-    cancel();lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
+    if(!data.error&&!record&&!watch&&payload.length<=65536&&Object.keys(files).length===0)restSolver();
+    else cancel();
+    lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
     if(trace){
       delete navigation().watch;
       trace.reason=lastError||tr(data.result?.stopped?'thresholdHit':'done');
@@ -47642,9 +47701,9 @@ function evaluateMaterial(data){
   const computed=rho/scale**3;
   return {molar_g_mol:formulaMass(formula),density_g_cm3:computed,uncertainty_g_cm3:u===null?null:computed*u/100};
 }
-function validateCard(data,history=[]){
+function validateCard(data,history=[],firstByCode=null){
   const card=Object.fromEntries(matKeys.map(k=>[k,data[k]]));
-  const base=matTemplates.get(card.code)||history.find(r=>r.code===card.code);
+  const base=matTemplates.get(card.code)||(firstByCode?firstByCode.get(card.code):history.find(r=>r.code===card.code));
   if(base&&(card.formula!==base.formula||card.phase!==base.phase))throw Error('matInvalid');
 
   const model=matModels.get(card.code);
@@ -47665,8 +47724,13 @@ function validateCard(data,history=[]){
 function readMaterials(book){
   if(book==null)return;
   if(!Array.isArray(book)||book.length>200)throw Error('matInvalid');
-  const validated=[];
-  for(const data of book)validated.push({...validateCard(data,validated),rev:validated.length+1});
+  const validated=[],firstByCode=new Map();
+  for(const data of book){
+    const card=validateCard(data,validated,firstByCode);
+    card.rev=validated.length+1;
+    validated.push(card);
+    if(!firstByCode.has(card.code))firstByCode.set(card.code,card);
+  }
   return validated;
 }
 function matInput(id,label,value,type='number'){
@@ -54639,15 +54703,31 @@ researchLab({name:'profileFit',title:'Подгонка профиля|Profile fi
 function rsRank(pool){
  const dominates=(a,b)=>a.violation!==b.violation?a.violation<b.violation:
   a.scores.every((s,i)=>s<=b.scores[i])&&a.scores.some((s,i)=>s<b.scores[i]);
- const next=pool.map(()=>[]),counts=pool.map(()=>0);
- pool.forEach((a,i)=>pool.forEach((b,j)=>{if(dominates(a,b)){next[i].push(j);counts[j]++}}));
+ // One bit per ordered pair. Preserve ascending successor order for tied fronts.
+ const n=pool.length,stride=Math.ceil(n/32);
+ const next=new Uint32Array(n*stride),counts=new Uint16Array(n);
+ function edge(i,j){
+  next[i*stride+(j>>>5)]|=1<<(j&31);
+  counts[j]++;
+ }
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  if(dominates(pool[i],pool[j]))edge(i,j);
+  else if(dominates(pool[j],pool[i]))edge(j,i);
+ }
  let front=pool.map((_,i)=>i).filter(i=>!counts[i]),rank=0;
  while(front.length){
   rank++;
   const following=[];
   for(const i of front){
    Object.assign(pool[i],{rank,crowd:0});
-   for(const j of next[i])if(!--counts[j])following.push(j);
+   for(let k=0;k<stride;k++){
+    let bits=next[i*stride+k];
+    while(bits){
+     const j=k*32+31-Math.clz32(bits&-bits);
+     if(!--counts[j])following.push(j);
+     bits&=bits-1;
+    }
+   }
   }
   for(let k=0;k<3;k++){
    const score=i=>pool[i].scores[k];front.sort((a,b)=>score(a)-score(b));
@@ -55095,14 +55175,24 @@ function bookPhoto(s){
 function bookPlot(v){
  return depCurve(v.rows,'t',['L'],'s','µm');
 }
-function bookReport(r){
+function* bookSections(r){
  const header='<h2>'+esc(r.input.title)+'</h2><p>'+esc(r.input.hypothesis.replaceAll('{L}',labNumber(r.L)))+'</p>';
- const prior=r.experiments.map(e=>'<details open><summary>'+esc(e.stamp)+' · '+esc(e.hypothesis)+' · '+esc(e.notes)+
+ yield header+labMetrics({'D, cm²/s':r.D,'L, µm':r.L})+bookPlot(r);
+ if(r.photo)yield '<img alt="sample" style="max-width:100%" src="'+r.photo+'">';
+ for(const e of r.experiments)yield '<details open><summary>'+esc(e.stamp)+' · '+esc(e.hypothesis)+' · '+esc(e.notes)+
    (e.stale?' · ⚠ '+labText('Устарело|Stale|已过期'):'')+'</summary>'+bookPlot(e)+
-   '<pre>'+esc(JSON.stringify(e.conditions,null,2))+'</pre></details>').join('');
- return header+labMetrics({'D, cm²/s':r.D,'L, µm':r.L})+bookPlot(r)+
-  (r.photo?'<img alt="sample" style="max-width:100%" src="'+r.photo+'">':'')+prior+
-  '<ol>'+r.sources.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol><pre>'+esc(JSON.stringify(r.conditions,null,2))+'</pre>';
+   '<pre>'+esc(JSON.stringify(e.conditions,null,2))+'</pre></details>';
+ yield '<ol>'+r.sources.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol><pre>'+esc(JSON.stringify(r.conditions,null,2))+'</pre>';
+}
+function bookReport(r){return Array.from(bookSections(r)).join('')}
+function bookFile(r){
+ const parts=['<!doctype html><meta charset="utf-8"><title>VLSI Studio</title><style>body{font:16px system-ui;max-width:850px;margin:auto}pre{white-space:pre-wrap}span{margin-right:2em}</style>'],batch=[];
+ for(const section of bookSections(r)){
+  batch.push(section);
+  if(batch.length===8){parts.push(new Blob(batch));batch.length=0}
+ }
+ if(batch.length)parts.push(new Blob(batch));
+ return new Blob(parts,{type:'text/html;charset=utf-8'});
 }
 courseLab({name:'labBook',title:'Журнал опыта|Experiment notebook|实验记录',
  hint:'Термическая диффузия. {L} вставляет текущее значение в мкм. Зафиксируйте вывод перед изменением условий.|Thermal diffusion. {L} inserts live length in µm. Pin a conclusion before changing conditions.|热扩散。{L} 插入当前扩散长度 (µm)。更改条件前固定结论。',
@@ -55127,7 +55217,7 @@ courseLab({name:'labBook',title:'Журнал опыта|Experiment notebook|实
   });
   courseLink('bookHTML','HTML ↓',()=>{
    if($('sheetJSON').disabled)return;
-   download('lab.html','<!doctype html><meta charset="utf-8"><title>VLSI Studio</title><style>body{font:16px system-ui;max-width:850px;margin:auto}pre{white-space:pre-wrap}span{margin-right:2em}</style>'+bookReport(result()),'text/html');
+   download('lab.html',bookFile(result()),'text/html');
   });
  },
  run(p){
@@ -55332,7 +55422,7 @@ function replayRun(data,signal){
  });
 }
 async function replayEnvironment(){
- return {version:'VLSI Studio 0.31.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
+ return {version:'VLSI Studio 0.32.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
   constants:await replayHash(JSON.stringify([impGrid,oxidationRef,thermalRef,epiRef])),
   platform:window.studioDesktop?.platform||navigator.userAgentData?.platform||'browser',
   arch:window.studioDesktop?.architecture||'?',lang:['ru','en','zh'][lang]};
@@ -55849,7 +55939,7 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
   const delta=(a,b)=>nodes[b-1].map((v,j)=>v-nodes[a-1][j]);
   const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  function face([a,b,c]){
+  function face(a,b,c){
     const u=delta(a,b),v=delta(a,c),w=delta(b,c);
     const shortest=Math.min(dot(u,u),dot(v,v),dot(w,w));
     const cosine=shortest===dot(u,u)?dot(v,w):shortest===dot(v,v)?-dot(u,w):dot(u,v);
@@ -55858,14 +55948,15 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
   function tet(id,tag){
     const [a,b,c,d]=id,det=dot(cross(delta(a,b),delta(a,c)),delta(a,d));
     if(det<=0)invalid++;
-    face([a,b,c]);face([a,b,d]);face([b,c,d]);face([a,c,d]);
+    face(a,b,c);face(a,b,d);face(b,c,d);face(a,c,d);
     elements.push({type:4,tag,id});
   }
+  // Allocate the eight offsets once, without building a corner array for every cell.
+  const offsets=[0,1,row,row+1,plane,plane+1,plane+row,plane+row+1];
   const diagonal=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
   for(let k=0;k<=nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<row-1;i++){
     const a=index(i,j,k);
-    const ids=[0,1,row,row+1,plane,plane+1,plane+row,plane+row+1].map(v=>v+a);
-    const at=idx=>idx.map(t=>ids[t]);
+    const at=idx=>idx.map(t=>a+offsets[t]);
     if(!j){
       const triangles=k===0&&prisms?[[0,1,5,4]]:[[0,1,5],[0,5,4]];
       for(const part of triangles)section.push({id:at(part),tag:k===0?1:2});
@@ -55873,7 +55964,7 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
     if(k===0&&prisms){
       for(const p of [[0,1,3,4,5,7],[0,3,2,4,7,6]]){
         const id=at(p),[a,b,c,d,e,f]=id;
-        face([a,b,c]);face([d,e,f]);
+        face(a,b,c);face(d,e,f);
         for(const [u,v,l] of [[a,b,d],[b,c,e],[c,a,f],[d,e,a],[e,f,b],[f,d,c]]){
           const edge=delta(u,v),height=delta(u,l);
           const angle=Math.atan2(Math.hypot(...cross(edge,height)),Math.abs(dot(edge,height)))*180/Math.PI;
@@ -55892,8 +55983,14 @@ function gmshText(g){
   const rows=['$MeshFormat','2.2 0 8','$EndMeshFormat','$PhysicalNames','5','3 1 "SiO2"','3 2 "Si"','2 101 "Top"','2 102 "Back"','2 103 "SiO2-Si"','$EndPhysicalNames','$Nodes',g.nodes.length];
   g.nodes.forEach((p,i)=>rows.push([i+1,...p].join(' ')));
   rows.push('$EndNodes','$Elements',g.elements.length);
-  g.elements.slice().sort((a,b)=>a.type-b.type||a.tag-b.tag).forEach(({type,tag,id},i)=>rows.push([i+1,type,2,tag,tag,...id].join(' ')));
-  return rows.concat(['$EndElements','']).join('\n');
+  // Stable Gmsh ordering for the six element groups produced above.
+  let n=0;
+  for(const [type,tag] of [[2,101],[2,102],[2,103],[4,1],[4,2],[6,1]]){
+    for(const e of g.elements)if(e.type===type&&e.tag===tag)rows.push([++n,type,2,tag,tag,...e.id].join(' '));
+  }
+  if(n!==g.elements.length)throw Error('contourInvalid');
+  rows.push('$EndElements','');
+  return rows.join('\n');
 }
 $('mesh3').onclick=()=>{
   const settings={width:3,length:1,oxide:current?.ox>0?fmt(current.ox*1000,6):100,depth:3,nx:12,ny:4,nz:8,amplitude:0};
@@ -55906,6 +56003,7 @@ $('mesh3').onclick=()=>{
     try{
       const opt=Object.fromEntries(Object.keys(settings).map(k=>[k,$('block_'+k).valueAsNumber]));
       opt.oxide/=1000;opt.amplitude/=1000;
+      mesh=null;
       mesh=structuredMesh({...opt,prisms:$('wallPrism').checked,refine:$('curveMesh').checked});
       const point=i=>{const [x,,z]=mesh.nodes[i-1];return (18+715*x/opt.width)+','+(15+280*z/(opt.depth+opt.oxide))};
       $('blockView').innerHTML='<svg viewBox="0 0 755 315" width="100%">'+mesh.section.map(s=>'<polygon points="'+s.id.map(point).join(' ')+'" fill="'+(s.tag===1?'#89ded7':'#b8dafa')+'" stroke="#345a86" stroke-width=".7"/>').join('')+'<path d="M18 15H733 M18 295H733" stroke="#de6b20" stroke-width="3"/></svg>';
