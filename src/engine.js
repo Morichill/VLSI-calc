@@ -72,8 +72,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     const key=inputPath(String(file));
     if(cache.has(key))return cache.get(key);
     if(!Object.hasOwn(files,key))fail('FILE',key);
-    const rows=files[key].split(/\r?\n/);
-    const oxide=Math.fround(Number(rows[3])), curves=[];
+    const rows=files[key].split(/\r\n?|\n/);
+    const oxide=Math.fround(Number(rows[3]?.replace(/[dD]/g,'e'))), curves=[];
     if(!Number.isFinite(oxide)||oxide<0)fail('PROFILE',key);
     let curve;
     for(let j=4;j<rows.length;j++){
