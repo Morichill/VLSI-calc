@@ -6035,8 +6035,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_gdi.json · ICE 2171"
  },
  {
   "id": 2172,
@@ -6044,8 +6044,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_vector.py · ICE 2171"
  },
  {
   "id": 2173,
@@ -6053,8 +6053,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2171"
  },
  {
   "id": 2174,
@@ -6062,8 +6062,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorPrint.js · ICE 2171"
  },
  {
   "id": 2175,
@@ -6071,8 +6071,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2171"
  },
  {
   "id": 2176,
@@ -6080,8 +6080,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/vectorLab.js · ICE 2171"
  },
  {
   "id": 2177,
@@ -6089,8 +6089,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2171"
  },
  {
   "id": 2178,
@@ -6098,8 +6098,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2171"
  },
  {
   "id": 2179,
@@ -6107,8 +6107,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/vector_pdf.py · ICE 2171"
  },
  {
   "id": 2180,
@@ -6116,8 +6116,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перекрытие легенды",
   "action": "Перекрытие легенды · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2171"
  },
  {
   "id": 2181,
@@ -6125,8 +6125,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.json · ICE 2181"
  },
  {
   "id": 2182,
@@ -6134,8 +6134,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_print.py · ICE 2181"
  },
  {
   "id": 2183,
@@ -6143,8 +6143,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.cjs · ICE 2181"
  },
  {
   "id": 2184,
@@ -6152,8 +6152,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/winPrint.js · ICE 2181"
  },
  {
   "id": 2185,
@@ -6161,8 +6161,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2181"
  },
  {
   "id": 2186,
@@ -6170,8 +6170,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2181"
  },
  {
   "id": 2187,
@@ -6179,8 +6179,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2181"
  },
  {
   "id": 2188,
@@ -6188,8 +6188,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2181"
  },
  {
   "id": 2189,
@@ -6197,8 +6197,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2181"
  },
  {
   "id": 2190,
@@ -6206,8 +6206,8 @@
   "section": "Печать и графика Win386",
   "topic": "Перенос длинной строки",
   "action": "Перенос длинной строки · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2181"
  },
  {
   "id": 2191,
@@ -6215,8 +6215,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.json · ICE 2191"
  },
  {
   "id": 2192,
@@ -6224,8 +6224,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_print.py · ICE 2191"
  },
  {
   "id": 2193,
@@ -6233,8 +6233,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.cjs · ICE 2191"
  },
  {
   "id": 2194,
@@ -6242,8 +6242,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/winPrint.js · ICE 2191"
  },
  {
   "id": 2195,
@@ -6251,8 +6251,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2191"
  },
  {
   "id": 2196,
@@ -6260,8 +6260,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2191"
  },
  {
   "id": 2197,
@@ -6269,8 +6269,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2191"
  },
  {
   "id": 2198,
@@ -6278,8 +6278,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2191"
  },
  {
   "id": 2199,
@@ -6287,8 +6287,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2191"
  },
  {
   "id": 2200,
@@ -6296,8 +6296,8 @@
   "section": "Печать и графика Win386",
   "topic": "Поля матричного принтера",
   "action": "Поля матричного принтера · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2191"
  },
  {
   "id": 2201,
@@ -6305,8 +6305,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.json · ICE 2201"
  },
  {
   "id": 2202,
@@ -6314,8 +6314,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_print.py · ICE 2201"
  },
  {
   "id": 2203,
@@ -6323,8 +6323,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.cjs · ICE 2201"
  },
  {
   "id": 2204,
@@ -6332,8 +6332,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/winPrint.js · ICE 2201"
  },
  {
   "id": 2205,
@@ -6341,8 +6341,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2201"
  },
  {
   "id": 2206,
@@ -6350,8 +6350,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2201"
  },
  {
   "id": 2207,
@@ -6359,8 +6359,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2201"
  },
  {
   "id": 2208,
@@ -6368,8 +6368,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2201"
  },
  {
   "id": 2209,
@@ -6377,8 +6377,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2201"
  },
  {
   "id": 2210,
@@ -6386,8 +6386,8 @@
   "section": "Печать и графика Win386",
   "topic": "Десятичная точка в OUT",
   "action": "Десятичная точка в OUT · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2201"
  },
  {
   "id": 2211,
@@ -6395,8 +6395,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Зафиксировать контрольный лист и параметры задания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.json · ICE 2211"
  },
  {
   "id": 2212,
@@ -6404,8 +6404,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Извлечь последовательность графических вызовов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/verify_print.py · ICE 2211"
  },
  {
   "id": 2213,
@@ -6413,8 +6413,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Определить зависимость результата от DPI",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_matrix.cjs · ICE 2211"
  },
  {
   "id": 2214,
@@ -6422,8 +6422,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Перенести правило в независимый макет страницы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/winPrint.js · ICE 2211"
  },
  {
   "id": 2215,
@@ -6431,8 +6431,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Добавить увеличенный просмотр области расхождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2211"
  },
  {
   "id": 2216,
@@ -6440,8 +6440,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Отобразить физические границы печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/services.js · ICE 2211"
  },
  {
   "id": 2217,
@@ -6449,8 +6449,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Сверить положение объектов в PDF и на экране",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2211"
  },
  {
   "id": 2218,
@@ -6458,8 +6458,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Сохранить разницу изображений с допуском в мм",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2211"
  },
  {
   "id": 2219,
@@ -6467,8 +6467,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Протестировать виртуальную очередь без физической печати",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/print_title.py · ICE 2211"
  },
  {
   "id": 2220,
@@ -6476,8 +6476,8 @@
   "section": "Печать и графика Win386",
   "topic": "Символ микрона",
   "action": "Символ микрона · Добавить протокол испытания на реальном принтере",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "PRINT-TEST.md · ICE 2211"
  },
  {
   "id": 2221,

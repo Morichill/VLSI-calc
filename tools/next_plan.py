@@ -8,7 +8,7 @@ def save(name,text):
 
 fixtures=json.loads((root.parent/'tests/ice_pairs.json').read_text(encoding='utf8'))
 assert len(fixtures)==20
-last=2170
+last=2220
 proof=['tests/ice_pairs.json','tests/ice_workshop.py','tests/ice_cases.cjs','src/iceWorkshop.js','src/iceWorkshop.js','tests/ice_workshop.py','tests/ice_workshop.py','tests/ice_cases.cjs','tools/ice_cases.py','tests/ice_workshop.py']
 proof=proof*len(fixtures)+['tools/macro_steps.py','src/macroReference.js','tests/macro_session.py',
  'src/macroSession.js','src/macroSession.js','tests/macro_session.py','src/projects.js',
@@ -53,15 +53,19 @@ for proc in ('PLOTER','EXPFMT','PRIOUT'):
 proof+=['tests/print_title.json','tools/verify_print.py','tests/print_title.py','src/winPrint.js',
         'src/services.js','src/style.css','tests/print_title.py','tests/print_title.py',
         'tests/print_title.py','PRINT-TEST.md']
-for topic in ('scale','orientation','pen','log','gap','clip'):
+for topic in ('scale','orientation','pen','log','gap','clip','legend'):
     proof+=['tests/vector_gdi.json','tools/verify_vector.py','tests/vector_pdf.py','src/vectorPrint.js',
             'src/vectorLab.js','src/vectorLab.js','tests/vector_pdf.py','tests/vector_pdf.py',
             'tests/vector_pdf.py','PRINT-TEST.md']
+for topic in ('wrap','tractor','decimal','micron'):
+    proof+=['tests/print_matrix.json','tools/verify_print.py','tests/print_matrix.cjs','src/winPrint.js',
+            'src/services.js','src/services.js','tests/print_title.py','tests/print_title.py',
+            'tests/print_title.py','PRINT-TEST.md']
 assert len(proof)==last-1500 and all((root.parent/p).is_file() for p in proof)
 lines=iter((root/'next.txt').read_text(encoding='utf8').splitlines())
 waves,steps,groups=[],[],[]
 md=['# БГУ · предложения 1501–7500','',
-    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Для 1771–1820 проверены документы, RESTTL и файлы макросов. Для 1821–1860 проверены навигация PLOT, перенос точки останова, остановка и история ошибок. Для 1861–1870 проверена загрузка профилей. Для 1871–1900 проверены единицы, ветви OPTIM и граница STEPS. В 1901–1910 перенесена RESTTL. В 1911–1950 перенесены DOINIT, IMPPAR, AMOIMP и CUMIN. В 1951–1990 проверены OXID1, OXID2, OXITRI и EPI. В 1991–2070 перенесены восемь процедур электрофизики, анализа чувствительности и подгонки. В 2071–2100 проверены PLOTER, EXPFMT и PRIOUT. В 2101–2110 проверен кириллический заголовок через виртуальную очередь. В 2111–2170 сверены масштаб, ориентация, перья, логарифмические подписи, разрывы и обрезка. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
+    'Пункты 1501–1700 проверены на контрольных парах Win386. Для 1701–1720 сопоставлены переходы STEPS и проверена запись Studio. Для 1721–1770 проверены ветви диалога и удаление диапазона. Для 1771–1820 проверены документы, RESTTL и файлы макросов. Для 1821–1860 проверены навигация PLOT, перенос точки останова, остановка и история ошибок. Для 1861–1870 проверена загрузка профилей. Для 1871–1900 проверены единицы, ветви OPTIM и граница STEPS. В 1901–1910 перенесена RESTTL. В 1911–1950 перенесены DOINIT, IMPPAR, AMOIMP и CUMIN. В 1951–1990 проверены OXID1, OXID2, OXITRI и EPI. В 1991–2070 перенесены восемь процедур электрофизики, анализа чувствительности и подгонки. В 2071–2100 проверены PLOTER, EXPFMT и PRIOUT. В 2101–2110 проверен кириллический заголовок через виртуальную очередь. В 2111–2170 сверены масштаб, ориентация, перья, логарифмические подписи, разрывы и обрезка. В 2171–2220 проверены легенда, перенос строк, поля перфорированной бумаги, десятичная точка и знак µ. Остальные предложены для разработки. Каждая тема объединяет десять работ. '
     'Внутри раздела сравниваются разные объекты по общей методике. '
     'Для закрытия пункта приложите проверяемый результат и ссылку на тест, данные или протокол.','']
 for title in lines:
