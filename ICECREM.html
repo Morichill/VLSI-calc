@@ -1031,7 +1031,32 @@ io.studyDialog=function(mode,message,command=0){
   if(message===0x111&&command===2)view.setUint16(flag,1,true);
   return 0;
 };
+// ABORTDLGPROC uses a per-slot progress counter and a shared paint value.
+io.abortDialog=function(slot,message,command=0){
+  if(slot!==1&&slot!==2)throw RangeError('abort slot');
+  I[0x7ddd4>>2]=slot;
+  if(message===0x110){
+    I[0x7ddd0>>2]=I[(0x7ddb4>>2)+slot]=0;
+    view.setUint16(0x7ddc6+2*slot,0,true);
+    return 1;
+  }
+  if(message===0x111&&(command&65535)===2)view.setUint16(0x7ddc6+2*slot,1,true);
+  return 0;
+};
+// ABORTPROC drains the host's pending messages before testing cancellation.
 io.cancelTest=function(slot){
+  const host=io.messageHost;
+  if(host){
+    let event;
+    pending:while((event=host.peek())!=null){
+      for(let p=0x7ddb0;p<=0x7ddb6;p+=2){
+        const handle=view.getUint16(p,true);
+        if(handle&&host.dialog(handle,event))continue pending;
+      }
+      host.translate(event);
+      host.dispatch(event);
+    }
+  }
   const mode=I[0x75410>>2];
   if((slot===1||slot===2)&&!I[0x76ca0>>2]&&(mode===2||mode===5)){
     if(view.getUint16(mode===2?0x7ddcc:0x7ddce,true))return 1;
@@ -45684,7 +45709,7 @@ $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
 // views without touching a replacement dialog opened in the same event.
 $('dialog').addEventListener('close',()=>{
-  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab')){
+  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile')){
     $('content').replaceChildren();
   }
 });
@@ -45707,7 +45732,11 @@ $('lang').onchange=()=>{if(edited)$('apply')?.click();lang=$('lang').selectedInd
 function blocks(){return parseOperations($('editor').value)}
 function flow(){
   const rows=blocks();markers=[];let last='',stage=0;
-  $('flow').innerHTML=rows.map(({cmd,p,raw,line},j)=>{
+  // Limit temporary markup during language changes on long routes.
+  const tree=$('flow');
+  tree.replaceChildren();
+  let batch='';
+  rows.forEach(({cmd,p,raw,line},j)=>{
     const rate=parseFloat(p.TRTE)||0;
     let label=tr(cmd),sub=p.ELEM||p.FILE||p.TITLE||cmd;
     if(cmd==='OXIDIZE'&&(!p.MODE||p.MODE==='Inert ambient')){
@@ -45726,8 +45755,12 @@ function flow(){
       markers.push(last||(!stage?tr('initial'):tr('stage')+' '+(stage+1)));
       sub=tr('savepoint')+' '+(++stage);
     }
-    return '<button class="op '+esc(cmd)+'" data-line="'+line+'" data-index="'+j+'" title="'+esc(raw)+'"><i>'+icon(cmd)+'</i><span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></span>'+icon('next')+'</button>';
-  }).join('')||'<p class="muted">'+tr('blank')+'</p>';
+    batch+='<button class="op '+esc(cmd)+'" data-line="'+line+'" data-index="'+j+'" title="'+esc(raw)+'"><i>'+icon(cmd)+'</i><span><b>'+esc(label)+'</b><small>'+esc(sub)+'</small></span>'+icon('next')+'</button>';
+    if((j+1)%32===0||j===rows.length-1){
+      tree.insertAdjacentHTML('beforeend',batch);batch='';
+    }
+  });
+  if(!rows.length)tree.innerHTML='<p class="muted">'+tr('blank')+'</p>';
   for(const el of $('flow').querySelectorAll('button'))el.onclick=()=>{
     if(edited)$('apply')?.click();
     if(!visual)jumpToken(+el.dataset.line,0,0);
@@ -49067,7 +49100,7 @@ function labSheet({name,title,hint,fields,run,view,file,implant,transport,coatin
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
-  const invalidate=()=>{$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
+  const invalidate=()=>{result=undefined;$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
   function calculate(){
     invalidate();
     try{
@@ -51903,24 +51936,29 @@ function maskDecode(bytes,root){
       if(!r.ok||!r.hasGeometry||r.instanceGroups.length||!r.hierarchy?.cells||r.hierarchy.omitted)throw Error();
       const {cells,library}=r.hierarchy;
       if(cells.length>5000||r.layers.reduce((s,l)=>s+l.outlineVertexCount,0)>200000)throw Error();
-      const layers=[];
+      const layers=[],transfer=[];
       for(const l of r.layers){
-        const paths=[],idx=l.outlineIndices,v=l.vertices;
-        let p=[],first;
+        const idx=l.outlineIndices,v=l.vertices;
+        const coords=new Float64Array(idx.length),ends=[];
+        let start=0,first;
         for(let i=0;i<idx.length;i+=2){
           const k=idx[i];
-          if(!p.length)first=k;
+          if(i===start)first=k;
           const x=v[k*2],y=v[k*2+1];
           if(!(Math.abs(x)<100000&&Math.abs(y)<100000))throw Error();
-          p.push([x,y]);
-          if(idx[i+1]===first){if(p.length>=3)paths.push(p);p=[]}
+          coords[i]=x;coords[i+1]=y;
+          if(idx[i+1]===first){start=i+2;ends.push(start)}
         }
-        if(p.length)throw Error();
-        if(paths.length)layers.push([l.layer+'/'+l.datatype,paths]);
+        if(start!==idx.length)throw Error();
+        if(ends.length){
+          const offsets=Uint32Array.from(ends);
+          layers.push([l.layer+'/'+l.datatype,coords,offsets]);
+          transfer.push(coords.buffer,offsets.buffer);
+        }
       }
       if(!layers.length)throw Error();
       postMessage({done:true,layers,format:r.format,unit:library.precision*1e6,roots:r.topCells,
-        cells:cells.map(c=>({name:c.name,refs:c.refs.map(q=>[cells[q.cell].name,q.count])}))});
+        cells:cells.map(c=>({name:c.name,refs:c.refs.map(q=>[cells[q.cell].name,q.count])}))},transfer);
     }catch{postMessage({done:true,error:true})}
   };
   const src=Uint8Array.from(atob($('layoutEngine').textContent),c=>c.charCodeAt(0));
@@ -51933,7 +51971,7 @@ function maskDecode(bytes,root){
     }
     w.onmessage=e=>{if(e.data?.done)finish(e.data)};
     w.onerror=e=>{e.preventDefault();finish(null)};
-    w.postMessage({bytes,root});
+    w.postMessage({bytes,root},[bytes]);
   });
 }
 function layoutWindow(){
@@ -51978,9 +52016,20 @@ function layoutWindow(){
       $('maskError').textContent='…';$('maskTop').disabled=true;
       const r=await maskDecode(await f.arrayBuffer(),root);
       if(job!==maskJob||!file.isConnected)return;
-      const layers=new Map(r.layers.map(([key,paths])=>[key,paths.map(p=>{
-        const path=p.map(([x,y])=>maskXY(x,y));if(!ClipperLib.Clipper.Orientation(path))path.reverse();return path;
-      })]));
+      const layers=new Map();
+      for(const [key,coords,ends] of r.layers){
+        const paths=[];
+        let i=0;
+        for(const end of ends){
+          const path=[];
+          for(;i<end;i+=2)path.push(maskXY(coords[i],coords[i+1]));
+          if(path.length<3)continue;
+          if(!ClipperLib.Clipper.Orientation(path))path.reverse();
+          paths.push(path);
+        }
+        if(paths.length)layers.set(key,paths);
+      }
+      labCheck(layers.size);
       const box=maskBounds([...layers.values()].flat()),[layer,second=layer]=[...layers.keys()].sort();
       labCheck(box[2]>box[0]&&box[3]>box[1]);
       Object.assign(m,r,{file:f,root,layers,box,layer,second,y:(box[1]+box[3])/2});show();
@@ -54296,9 +54345,14 @@ researchLab({name:'simsSrp',title:'Профили SIMS и SRP|SIMS and SRP|SIMS 
    labCheck(Im>0&&R>=curve[0][0]&&R<=curve.at(-1)[0]&&M>=0);
    const SIMS=rsf*Math.max(I-blank,0)/Im,SRP=Math.exp(trInterpolate(logCal,Math.log(R),1));
    const inside=x>=grid[0][0]&&x<=grid.at(-1)[0];
-   const weights=blur?grid.map(([z])=>Math.exp(-.5*((z-x)/blur)**2)):[];
-   const w=trSum(weights),model=j=>!inside?null:w?trSum(weights.map((v,k)=>v*grid[k][j]))/w:trInterpolate(grid,x,j);
-   const chemical=model(1),sigma=model(2);
+   // Accumulate both channels in grid order without retaining per-sample weights.
+   let w=0,charge=0,conductance=0;
+   if(inside&&blur)for(const [z,c,s] of grid){
+    const weight=Math.exp(-.5*((z-x)/blur)**2);
+    w+=weight;charge+=weight*c;conductance+=weight*s;
+   }
+   const chemical=!inside?null:w?charge/w:trInterpolate(grid,x,1);
+   const sigma=!inside?null:w?conductance/w:trInterpolate(grid,x,2);
    return {t,x,SIMS,chemical,SRP,sigma,dC:chemical==null?null:SIMS-chemical,dSigma:sigma==null?null:SRP-sigma,
     matrix:Math.max(Im/prev,prev/Im)>=jump,belowBlank:I<blank};
   });
@@ -55278,7 +55332,7 @@ function replayRun(data,signal){
  });
 }
 async function replayEnvironment(){
- return {version:'VLSI Studio 0.30.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
+ return {version:'VLSI Studio 0.31.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
   constants:await replayHash(JSON.stringify([impGrid,oxidationRef,thermalRef,epiRef])),
   platform:window.studioDesktop?.platform||navigator.userAgentData?.platform||'browser',
   arch:window.studioDesktop?.architecture||'?',lang:['ru','en','zh'][lang]};
@@ -56632,13 +56686,33 @@ function outFile(r){
   }
   return rows.join('\r\n')+'\r\n';
 }
+// Preserve CRLF boundaries across chunks and omit the final newline.
+function profileCSV(plots,electrical=false){
+  const keys=Object.keys(units);
+  const parts=[],rows=[electrical?['stage','depth_um',...keys].join(','):'plot,line,material,depth_um,species,total_cm-3,active_cm-3'];
+  function flush(){
+    parts.push(new Blob([parts.length?'\r\n':'',rows.join('\r\n')]));
+    rows.length=0;
+  }
+  function add(fields){
+    rows.push(fields.join(','));
+    if(rows.length===512)flush();
+  }
+  plots.forEach((r,j)=>{
+    if(electrical){
+      if(r.electric&&!(r.electric.flags&2))for(let i=r.no;i<r.x.length;i++){
+        add([j+1,r.x[i],...keys.map(k=>r.electric[k][i-r.no])]);
+      }
+    }else r.x.forEach((x,i)=>r.curves.forEach(c=>add([j+1,r.line,i<r.no?'SiO2':'Si',x,c.symbol,c.y[i],c.active[i]])));
+  });
+  if(rows.length)flush();
+  return new Blob(parts,{type:'text/csv;charset=utf-8'});
+}
 $('export').onclick=()=>{
   if(!current)return;
   const stem=fileName.replace(/\.ice$/i,'');
   const actions=[['CSV · '+tr('csv'),()=>{
-    const rows=['plot,line,material,depth_um,species,total_cm-3,active_cm-3'];
-    result.plots.forEach((r,j)=>r.x.forEach((x,i)=>r.curves.forEach(c=>rows.push([j+1,r.line,i<r.no?'SiO2':'Si',x,c.symbol,c.y[i],c.active[i]].join(',')))));
-    download(stem+'.csv',rows.join('\r\n'),'text/csv');
+    download(stem+'.csv',profileCSV(result.plots),'text/csv');
   }],['OUT · '+tr('out'),()=>download(stem+'.out',outFile(current))]];
   if($('canvas').querySelector('svg'))actions.push(['SVG · '+tr('svg'),()=>{
     const svg=$('canvas').firstElementChild.cloneNode(true);
@@ -56944,11 +57018,9 @@ function configure(sens){
   };
 }
 function extraExports(actions,stem){
-  const keys=Object.keys(units),csv=[['stage','depth_um',...keys].join(',')];
-  result.plots.forEach((r,j)=>{
-    if(r.electric&&!(r.electric.flags&2))r.x.slice(r.no).forEach((x,i)=>csv.push([j+1,x,...keys.map(k=>r.electric[k][i])].join(',')));
-  });
-  if(csv.length>1)actions.push(['CSV · '+tr('electro'),()=>download(stem+'-electrical.csv',csv.join('\r\n'),'text/csv')]);
+  if(result.plots.some(r=>r.electric&&!(r.electric.flags&2)&&r.x.length>r.no)){
+    actions.push(['CSV · '+tr('electro'),()=>download(stem+'-electrical.csv',profileCSV(result.plots,true),'text/csv')]);
+  }
   const summary=['stage,line,oxide_um,sheet_ohm_sq,junction_um,Vth_Al_V,Vth_npoly_V,Vth_ppoly_V,NSS_cm-2,N_model,P_model,flags'];
   result.plots.forEach((r,j)=>{
     const e=r.electric;
@@ -57416,7 +57488,8 @@ const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCo
 let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,automatic=true,recovery=null,recent=[];
 try{
   automatic=localStorage.getItem(autoKey)!=='off';
-  recovery=localStorage.getItem(draftKey);
+  // Keep only a presence flag until the explicit restore.
+  recovery=!!localStorage.getItem(draftKey);
   recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
   if(!Array.isArray(recent)||recent.length>5||recent.reduce((n,v)=>n+(v?.raw?.length??Infinity),0)>recentLimit)recent=[];
 }catch{automatic=false}
@@ -57544,7 +57617,13 @@ function keepVersion(raw){
   }catch{$('draftNote').textContent=tr('draftError')}
 }
 $('recover').onclick=()=>{
-  try{if(hydrate(recovery)){recovery=null;renderTabs();saveDraft()}}
+  try{
+    const raw=localStorage.getItem(draftKey);
+    if(hydrate(raw)){
+      // The saved copy already exists. Resume autosaving on the next edit.
+      clearTimeout(draftTimer);recovery=null;renderTabs();
+    }
+  }
   catch{failProject()}
 };
 async function fileList(chosen){
