@@ -57,3 +57,23 @@ function GFMT(){
   io.put(edx,generalFormat(F[eax>>2]));
   esp+=4;
 }
+
+// RESTTL has no explicit parameters. Offsets belong to the Win386 COMMON
+// layout. Two planes of 6 species × 400 nodes are contiguous.
+function resetWafer(words,reals,oxideWords,depthWords,volumeRatio,experiment){
+  const inverse=Math.fround(1/volumeRatio);
+  const zero=(base,count)=>words.fill(0,base>>>2,(base>>>2)+count);
+  zero(0x6e5c4,7);
+  for(const base of [0x7497c,0x749ac,0x6d5c0])zero(base,6);
+  reals.fill(inverse,0x74320>>>2,(0x74320>>>2)+6);
+  words[0x74978>>>2]=oxideWords;
+  for(const base of [0x6e540,0x749a8,0x6e554,0x749d0])words[base>>>2]=0;
+  words[0x6d630>>>2]=1;
+  words[0x6e550>>>2]=experiment+1;
+  words[0x6dc00>>>2]=depthWords;
+  zero(0x6f820,2*6*400);
+}
+function RESTTL(){
+  resetWafer(I,F,I[0x69250>>>2],I[0x69254>>>2],F[0x68a74>>>2],I[0x6e550>>>2]);
+  esp+=4;
+}

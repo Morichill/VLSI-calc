@@ -344,66 +344,26 @@ function GFMT(){
   esp+=4;
 }
 
-function RESTTL(){let pc=0x203d0; for(;;){
-if(--budget<0)throw Error("LIMIT"); switch(pc){
-case 0x203d0:
-  v=ebx; esp-=4; I[esp>>2]=v;
-  v=ecx; esp-=4; I[esp>>2]=v;
-  v=edx; esp-=4; I[esp>>2]=v;
-  v=esi; esp-=4; I[esp>>2]=v;
-  z=esp=(esp-(4))|0;
-  eax=4|0;
-case 0x203dc:
-  I[(eax + 0x6e5c0)>>2]=0|0;
-  z=eax=(eax+(4))|0;
-  z=eax-(0x20|0);
-  if(io.cover)io.cover[132076]|=(z!=0?1:2); if(z!=0){pc=0x203dc; continue};
-  s[t-1]=1; t--;
-  s[t]=s[t]/F[(0x68a74)>>2];
-  F[(esp)>>2]=s[t]; t++;
-  eax=4|0;
-  edx=I[(esp)>>2]|0;
-case 0x20401:
-  I[(eax + 0x74978)>>2]=0|0;
-  I[(eax + 0x749a8)>>2]=0|0;
-  I[(eax + 0x6d5bc)>>2]=0|0;
-  I[(eax + 0x7431c)>>2]=edx|0;
-  z=eax=(eax+(4))|0;
-  z=eax-(0x1c|0);
-  if(io.cover)io.cover[132139]|=(z!=0?1:2); if(z!=0){pc=0x20401; continue};
-  eax=I[(0x69250)>>2]|0;
-  I[(0x74978)>>2]=eax|0;
-  I[(0x6e540)>>2]=0|0;
-  s[t-1]=F[(0x69254)>>2]; t--;
-  I[(0x749a8)>>2]=0|0;
-  I[(0x6e554)>>2]=0|0;
-  I[(0x749d0)>>2]=0|0;
-  I[(0x6d630)>>2]=1|0;
-  ecx=0xc84|0;
-  ebx=0x640|0;
-  z=I[(0x6e550)>>2]=(I[(0x6e550)>>2]+(1))|0;
-  F[(0x6dc00)>>2]=s[t]; t++;
-  esi=4|0;
-case 0x2048a:
-  edx=ecx|0;
-  eax=(esi + ebx)|0;
-case 0x20490:
-  I[(eax + 0x6f1dc)>>2]=0|0;
-  I[(eax + 0x7175c)>>2]=0|0;
-  z=eax=(eax+(4))|0;
-  z=eax-(edx|0);
-  if(io.cover)io.cover[132265]|=(z!=0?1:2); if(z!=0){pc=0x20490; continue};
-  z=ebx=(ebx+(0x640))|0;
-  z=ecx=(ecx+(0x640))|0;
-  z=ebx-(0x2bc0|0);
-  if(io.cover)io.cover[132285]|=(z!=0?1:2); if(z!=0){pc=0x2048a; continue};
-  z=esp=(esp+(4))|0;
-  esi=I[esp>>2]; esp+=4;
-  edx=I[esp>>2]; esp+=4;
-  ecx=I[esp>>2]; esp+=4;
-  ebx=I[esp>>2]; esp+=4;
-  esp+=4; return;
-default: throw Error("BRANCH")}}}
+// RESTTL has no explicit parameters. Offsets belong to the Win386 COMMON
+// layout. Two planes of 6 species × 400 nodes are contiguous.
+function resetWafer(words,reals,oxideWords,depthWords,volumeRatio,experiment){
+  const inverse=Math.fround(1/volumeRatio);
+  const zero=(base,count)=>words.fill(0,base>>>2,(base>>>2)+count);
+  zero(0x6e5c4,7);
+  for(const base of [0x7497c,0x749ac,0x6d5c0])zero(base,6);
+  reals.fill(inverse,0x74320>>>2,(0x74320>>>2)+6);
+  words[0x74978>>>2]=oxideWords;
+  for(const base of [0x6e540,0x749a8,0x6e554,0x749d0])words[base>>>2]=0;
+  words[0x6d630>>>2]=1;
+  words[0x6e550>>>2]=experiment+1;
+  words[0x6dc00>>>2]=depthWords;
+  zero(0x6f820,2*6*400);
+}
+function RESTTL(){
+  resetWafer(I,F,I[0x69250>>>2],I[0x69254>>>2],F[0x68a74>>>2],I[0x6e550>>>2]);
+  esp+=4;
+}
+
 function DOINIT(){let pc=0x20830; for(;;){
 if(--budget<0)throw Error("LIMIT"); switch(pc){
 case 0x20830:
