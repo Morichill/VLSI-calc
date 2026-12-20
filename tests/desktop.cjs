@@ -41,10 +41,17 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
-    for(const name of ['mbe','mbeFront','epiCvd','carbonize','magFilm','ebeamFilm']){
+    for(const name of ['mbe','mbeFront','mbeProgram','epiCvd','carbonize','magFilm','ebeamFilm']){
       await page.click('#'+name+'Lab');
       assert(await page.isEnabled('#sheetJSON'),name);
       assert(await page.isEnabled('#growthStack'),name);
+      if(name==='mbeProgram'){
+        assert.equal(await page.locator('#mbeProgram_mode option').count(),8);
+        await page.selectOption('#mbeProgram_mode','delta');
+        await page.click('#sheetRun');
+        assert(await page.isEnabled('#sheetCSV'));
+        assert.equal(await page.locator('#mbeMap svg').count(),1);
+      }
       if(name==='mbeFront'){
         assert.equal(await page.locator('#mbeFront_face option').count(),6);
         assert.equal(await page.locator('#mbeMap svg').count(),1);

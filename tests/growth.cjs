@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','carbonize','vacuumGrowth','filmStructure']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','carbonize','vacuumGrowth','filmStructure']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
@@ -143,3 +143,77 @@ for(const face of ['si001','si111','ge001','alloy20','geSi','siGe']){
 }
 assert.throws(()=>run('mbeFront',{delay:60}));
 assert.throws(()=>run('mbeFront',{flux:5,stop:100}));
+
+for(const mode of ['carbon','boron','phosphorus','antimony','halfGe','grade','delta','multi']){
+ const calc=changes=>run('mbeProgram',{mode,...changes});
+ const r=calc(),f=r.final;
+ assert(r.period>0&&r.peaks.length>2&&r.residual<1e-11&&r.layers.length<=81);
+ assert(r.rows.every((v,i)=>v.theta>=0&&v.theta<1&&v.I>=0&&v.I<=1&&
+  (!i||v.t>r.rows[i-1].t&&v.h>=r.rows[i-1].h)));
+ close(f.incident,.25*r.open);
+ close(f.incident,f.Si+f.Ge+f.mobile+f.rejected+f.des);
+ close(f.incidentX,f.filmX+f.mobileX+f.rejectedX+f.desX);
+ close(f.stepX+f.islandX,f.filmX);
+ close(f.h,r.layers.reduce((v,l)=>v+l.h,0));
+ close(f.depth_nm,0);
+ close(r.rows[0].depth_nm,f.h);
+ assert(r.rows.filter(row=>row.t<=.5).every(row=>row.h===0));
+ assert(r.Si.sticking>calc({T:950}).Si.sticking&&r.Ge.sticking>calc({flux:.5}).Ge.sticking);
+ assert(calc({width:2}).stepShare>.5&&calc({width:500}).stepShare<.5);
+ assert(calc({delay:5}).final.h<f.h);
+ close(calc({observed:5,xrr:2}).periodError,r.unit*r.open/5-2);
+ close(calc({xrr:1}).periodError,r.unit*r.open/r.period-1);
+ close(r.Si.migration,Math.sqrt(4*r.Si.D/r.Si.rate));
+ if(r.dopant){
+  close(f.incidentX,.00025*(mode==='delta'?2:r.open));
+  close(f.dose_cm2,r.rows.slice(1).reduce((sum,v,i)=>sum+(v.h-r.rows[i].h)*v.concentration_cm3*1e-7,0));
+  assert(f.desX>0&&f.filmX>0&&f.mobileX>0);
+  close(calc({trace:0}).final.filmX,0);
+  close(calc({trace:2000}).final.filmX,2*f.filmX);
+  assert(calc({T:950}).impurity.sticking<r.impurity.sticking);
+ }else close(f.incidentX,0);
+ if(mode==='delta'){
+  const off=r.rows.find(v=>v.t===27.5);
+  assert(off&&off.mobileX>0&&off.filmX<f.filmX);
+  assert(r.rows.filter(v=>v.t<=25.5).every(v=>!v.filmX));
+  assert.throws(()=>calc({pulse:59}));
+ }
+ if(mode==='multi'){
+  assert.equal(r.layers.length,9);
+  for(let i=0;i<8;i++)assert(i%2?r.layers[i].x>.5:r.layers[i].x<.5);
+  assert(r.layers[2].x>0);
+  assert.throws(()=>calc({pairs:1.5}));
+ }
+ if(mode==='grade'){
+  assert(r.layers[0].x<r.layers[40].x);
+  const descending=calc({from:.9,to:.1});
+  assert(descending.layers[0].x>descending.layers[40].x);
+ }
+ if(mode==='halfGe')close(r.inventory.Ge.incident,r.inventory.Si.incident);
+ console.log(mode,'nm',f.h,'period',r.period,'balance',r.residual);
+}
+assert.throws(()=>run('mbeProgram',{constants:'0.1 2 3'}));
+
+// Closed solution for a constant source, followed by relaxation without a beam.
+const advance=vm.runInContext('mbeAdvance',ctx);
+const c={step:.125,island:.125,escape:.25,sticking:.8};
+const pool={incident:0,des:0,rejected:0,mobile:0,film:0,step:0};
+for(let j=0;j<100;j++)advance(pool,c,2,.04);
+close(pool.mobile,3.2*(1-Math.exp(-2)),1e-12);
+close(pool.film,(6.4-pool.mobile)/2,1e-12);
+advance(pool,c,0,3);
+close(pool.mobile,3.2*(1-Math.exp(-2))*Math.exp(-1.5),1e-12);
+close(pool.film,pool.des,1e-12);
+close(pool.error,0,1e-12);
+const frozen={incident:0,des:0,rejected:0,mobile:0,film:0,step:0};
+advance(frozen,{...c,escape:0},2,1,0);
+close(frozen.mobile,1.6);close(frozen.film,0);
+
+for(const mode of ['grade','multi','delta']){
+ const p=run('mbeProgram',{mode,pairs:40});
+ const layers=ctx.growthStack(p);
+ close(layers.at(-1).b,p.final.h);
+ assert.equal(layers.length,p.layers.length);
+ layers.forEach((l,i)=>close(l.x0,p.layers.at(-1-i).x));
+}
+console.log('MBE analytic source, relaxation, frozen pool and reversed depth order passed');
