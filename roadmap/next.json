@@ -12605,8 +12605,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2901"
  },
  {
   "id": 2902,
@@ -12614,8 +12614,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2901"
  },
  {
   "id": 2903,
@@ -12623,8 +12623,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2901"
  },
  {
   "id": 2904,
@@ -12632,8 +12632,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2901"
  },
  {
   "id": 2905,
@@ -12641,8 +12641,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2901"
  },
  {
   "id": 2906,
@@ -12650,8 +12650,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2901"
  },
  {
   "id": 2907,
@@ -12659,8 +12659,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2901"
  },
  {
   "id": 2908,
@@ -12668,8 +12668,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2901"
  },
  {
   "id": 2909,
@@ -12677,8 +12677,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2901"
  },
  {
   "id": 2910,
@@ -12686,8 +12686,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(100)",
   "action": "Ориентация Si(100) · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2901"
  },
  {
   "id": 2911,
@@ -12695,8 +12695,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2911"
  },
  {
   "id": 2912,
@@ -12704,8 +12704,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2911"
  },
  {
   "id": 2913,
@@ -12713,8 +12713,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2911"
  },
  {
   "id": 2914,
@@ -12722,8 +12722,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2911"
  },
  {
   "id": 2915,
@@ -12731,8 +12731,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2911"
  },
  {
   "id": 2916,
@@ -12740,8 +12740,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2911"
  },
  {
   "id": 2917,
@@ -12749,8 +12749,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2911"
  },
  {
   "id": 2918,
@@ -12758,8 +12758,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2911"
  },
  {
   "id": 2919,
@@ -12767,8 +12767,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2911"
  },
  {
   "id": 2920,
@@ -12776,8 +12776,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Ориентация Si(111)",
   "action": "Ориентация Si(111) · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2911"
  },
  {
   "id": 2921,
@@ -12785,8 +12785,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2921"
  },
  {
   "id": 2922,
@@ -12794,8 +12794,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2921"
  },
  {
   "id": 2923,
@@ -12803,8 +12803,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2921"
  },
  {
   "id": 2924,
@@ -12812,8 +12812,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2921"
  },
  {
   "id": 2925,
@@ -12821,8 +12821,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2921"
  },
  {
   "id": 2926,
@@ -12830,8 +12830,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2921"
  },
  {
   "id": 2927,
@@ -12839,8 +12839,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2921"
  },
  {
   "id": 2928,
@@ -12848,8 +12848,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2921"
  },
  {
   "id": 2929,
@@ -12857,8 +12857,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2921"
  },
  {
   "id": 2930,
@@ -12866,8 +12866,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Угол разориентации",
   "action": "Угол разориентации · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2921"
  },
  {
   "id": 2931,
@@ -12875,8 +12875,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2931"
  },
  {
   "id": 2932,
@@ -12884,8 +12884,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2931"
  },
  {
   "id": 2933,
@@ -12893,8 +12893,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2931"
  },
  {
   "id": 2934,
@@ -12902,8 +12902,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2931"
  },
  {
   "id": 2935,
@@ -12911,8 +12911,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2931"
  },
  {
   "id": 2936,
@@ -12920,8 +12920,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2931"
  },
  {
   "id": 2937,
@@ -12929,8 +12929,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2931"
  },
  {
   "id": 2938,
@@ -12938,8 +12938,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2931"
  },
  {
   "id": 2939,
@@ -12947,8 +12947,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2931"
  },
  {
   "id": 2940,
@@ -12956,8 +12956,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность ступеней",
   "action": "Плотность ступеней · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2931"
  },
  {
   "id": 2941,
@@ -12965,8 +12965,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2941"
  },
  {
   "id": 2942,
@@ -12974,8 +12974,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2941"
  },
  {
   "id": 2943,
@@ -12983,8 +12983,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2941"
  },
  {
   "id": 2944,
@@ -12992,8 +12992,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2941"
  },
  {
   "id": 2945,
@@ -13001,8 +13001,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2941"
  },
  {
   "id": 2946,
@@ -13010,8 +13010,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2941"
  },
  {
   "id": 2947,
@@ -13019,8 +13019,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2941"
  },
  {
   "id": 2948,
@@ -13028,8 +13028,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2941"
  },
  {
   "id": 2949,
@@ -13037,8 +13037,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2941"
  },
  {
   "id": 2950,
@@ -13046,8 +13046,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина исходного оксида",
   "action": "Толщина исходного оксида · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2941"
  },
  {
   "id": 2951,
@@ -13055,8 +13055,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2951"
  },
  {
   "id": 2952,
@@ -13064,8 +13064,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2951"
  },
  {
   "id": 2953,
@@ -13073,8 +13073,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2951"
  },
  {
   "id": 2954,
@@ -13082,8 +13082,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2951"
  },
  {
   "id": 2955,
@@ -13091,8 +13091,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2951"
  },
  {
   "id": 2956,
@@ -13100,8 +13100,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2951"
  },
  {
   "id": 2957,
@@ -13109,8 +13109,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2951"
  },
  {
   "id": 2958,
@@ -13118,8 +13118,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2951"
  },
  {
   "id": 2959,
@@ -13127,8 +13127,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2951"
  },
  {
   "id": 2960,
@@ -13136,8 +13136,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Размер окна маски",
   "action": "Размер окна маски · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2951"
  },
  {
   "id": 2961,
@@ -13145,8 +13145,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2961"
  },
  {
   "id": 2962,
@@ -13154,8 +13154,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2961"
  },
  {
   "id": 2963,
@@ -13163,8 +13163,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2961"
  },
  {
   "id": 2964,
@@ -13172,8 +13172,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2961"
  },
  {
   "id": 2965,
@@ -13181,8 +13181,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2961"
  },
  {
   "id": 2966,
@@ -13190,8 +13190,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2961"
  },
  {
   "id": 2967,
@@ -13199,8 +13199,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2961"
  },
  {
   "id": 2968,
@@ -13208,8 +13208,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2961"
  },
  {
   "id": 2969,
@@ -13217,8 +13217,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2961"
  },
  {
   "id": 2970,
@@ -13226,8 +13226,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Плотность центров зарождения",
   "action": "Плотность центров зарождения · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2961"
  },
  {
   "id": 2971,
@@ -13235,8 +13235,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2971"
  },
  {
   "id": 2972,
@@ -13244,8 +13244,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2971"
  },
  {
   "id": 2973,
@@ -13253,8 +13253,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2971"
  },
  {
   "id": 2974,
@@ -13262,8 +13262,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2971"
  },
  {
   "id": 2975,
@@ -13271,8 +13271,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2971"
  },
  {
   "id": 2976,
@@ -13280,8 +13280,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2971"
  },
  {
   "id": 2977,
@@ -13289,8 +13289,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2971"
  },
  {
   "id": 2978,
@@ -13298,8 +13298,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2971"
  },
  {
   "id": 2979,
@@ -13307,8 +13307,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2971"
  },
  {
   "id": 2980,
@@ -13316,8 +13316,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Углеродный импульс",
   "action": "Углеродный импульс · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2971"
  },
  {
   "id": 2981,
@@ -13325,8 +13325,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2981"
  },
  {
   "id": 2982,
@@ -13334,8 +13334,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2981"
  },
  {
   "id": 2983,
@@ -13343,8 +13343,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2981"
  },
  {
   "id": 2984,
@@ -13352,8 +13352,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2981"
  },
  {
   "id": 2985,
@@ -13361,8 +13361,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2981"
  },
  {
   "id": 2986,
@@ -13370,8 +13370,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2981"
  },
  {
   "id": 2987,
@@ -13379,8 +13379,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2981"
  },
  {
   "id": 2988,
@@ -13388,8 +13388,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2981"
  },
  {
   "id": 2989,
@@ -13397,8 +13397,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2981"
  },
  {
   "id": 2990,
@@ -13406,8 +13406,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Пауза после зарождения",
   "action": "Пауза после зарождения · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2981"
  },
  {
   "id": 2991,
@@ -13415,8 +13415,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2991"
  },
  {
   "id": 2992,
@@ -13424,8 +13424,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2991"
  },
  {
   "id": 2993,
@@ -13433,8 +13433,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2991"
  },
  {
   "id": 2994,
@@ -13442,8 +13442,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2991"
  },
  {
   "id": 2995,
@@ -13451,8 +13451,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2991"
  },
  {
   "id": 2996,
@@ -13460,8 +13460,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 2991"
  },
  {
   "id": 2997,
@@ -13469,8 +13469,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2991"
  },
  {
   "id": 2998,
@@ -13478,8 +13478,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2991"
  },
  {
   "id": 2999,
@@ -13487,8 +13487,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 2991"
  },
  {
   "id": 3000,
@@ -13496,8 +13496,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость нагрева",
   "action": "Скорость нагрева · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 2991"
  },
  {
   "id": 3001,
@@ -13505,8 +13505,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3001"
  },
  {
   "id": 3002,
@@ -13514,8 +13514,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3001"
  },
  {
   "id": 3003,
@@ -13523,8 +13523,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3001"
  },
  {
   "id": 3004,
@@ -13532,8 +13532,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3001"
  },
  {
   "id": 3005,
@@ -13541,8 +13541,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3001"
  },
  {
   "id": 3006,
@@ -13550,8 +13550,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3001"
  },
  {
   "id": 3007,
@@ -13559,8 +13559,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3001"
  },
  {
   "id": 3008,
@@ -13568,8 +13568,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3001"
  },
  {
   "id": 3009,
@@ -13577,8 +13577,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3001"
  },
  {
   "id": 3010,
@@ -13586,8 +13586,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Время выдержки",
   "action": "Время выдержки · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3001"
  },
  {
   "id": 3011,
@@ -13595,8 +13595,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3011"
  },
  {
   "id": 3012,
@@ -13604,8 +13604,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3011"
  },
  {
   "id": 3013,
@@ -13613,8 +13613,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3011"
  },
  {
   "id": 3014,
@@ -13622,8 +13622,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3011"
  },
  {
   "id": 3015,
@@ -13631,8 +13631,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3011"
  },
  {
   "id": 3016,
@@ -13640,8 +13640,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3011"
  },
  {
   "id": 3017,
@@ -13649,8 +13649,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3011"
  },
  {
   "id": 3018,
@@ -13658,8 +13658,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3011"
  },
  {
   "id": 3019,
@@ -13667,8 +13667,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3011"
  },
  {
   "id": 3020,
@@ -13676,8 +13676,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Поток кремния",
   "action": "Поток кремния · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3011"
  },
  {
   "id": 3021,
@@ -13685,8 +13685,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3021"
  },
  {
   "id": 3022,
@@ -13694,8 +13694,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3021"
  },
  {
   "id": 3023,
@@ -13703,8 +13703,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3021"
  },
  {
   "id": 3024,
@@ -13712,8 +13712,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3021"
  },
  {
   "id": 3025,
@@ -13721,8 +13721,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3021"
  },
  {
   "id": 3026,
@@ -13730,8 +13730,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3021"
  },
  {
   "id": 3027,
@@ -13739,8 +13739,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3021"
  },
  {
   "id": 3028,
@@ -13748,8 +13748,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3021"
  },
  {
   "id": 3029,
@@ -13757,8 +13757,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3021"
  },
  {
   "id": 3030,
@@ -13766,8 +13766,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Доля водорода",
   "action": "Доля водорода · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3021"
  },
  {
   "id": 3031,
@@ -13775,8 +13775,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3031"
  },
  {
   "id": 3032,
@@ -13784,8 +13784,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3031"
  },
  {
   "id": 3033,
@@ -13793,8 +13793,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3031"
  },
  {
   "id": 3034,
@@ -13802,8 +13802,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3031"
  },
  {
   "id": 3035,
@@ -13811,8 +13811,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3031"
  },
  {
   "id": 3036,
@@ -13820,8 +13820,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3031"
  },
  {
   "id": 3037,
@@ -13829,8 +13829,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3031"
  },
  {
   "id": 3038,
@@ -13838,8 +13838,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3031"
  },
  {
   "id": 3039,
@@ -13847,8 +13847,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3031"
  },
  {
   "id": 3040,
@@ -13856,8 +13856,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Парциальное давление углеводорода",
   "action": "Парциальное давление углеводорода · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3031"
  },
  {
   "id": 3041,
@@ -13865,8 +13865,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3041"
  },
  {
   "id": 3042,
@@ -13874,8 +13874,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3041"
  },
  {
   "id": 3043,
@@ -13883,8 +13883,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3041"
  },
  {
   "id": 3044,
@@ -13892,8 +13892,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3041"
  },
  {
   "id": 3045,
@@ -13901,8 +13901,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3041"
  },
  {
   "id": 3046,
@@ -13910,8 +13910,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3041"
  },
  {
   "id": 3047,
@@ -13919,8 +13919,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3041"
  },
  {
   "id": 3048,
@@ -13928,8 +13928,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3041"
  },
  {
   "id": 3049,
@@ -13937,8 +13937,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3041"
  },
  {
   "id": 3050,
@@ -13946,8 +13946,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Температура подложки",
   "action": "Температура подложки · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3041"
  },
  {
   "id": 3051,
@@ -13955,8 +13955,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3051"
  },
  {
   "id": 3052,
@@ -13964,8 +13964,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3051"
  },
  {
   "id": 3053,
@@ -13973,8 +13973,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3051"
  },
  {
   "id": 3054,
@@ -13982,8 +13982,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3051"
  },
  {
   "id": 3055,
@@ -13991,8 +13991,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3051"
  },
  {
   "id": 3056,
@@ -14000,8 +14000,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3051"
  },
  {
   "id": 3057,
@@ -14009,8 +14009,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3051"
  },
  {
   "id": 3058,
@@ -14018,8 +14018,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3051"
  },
  {
   "id": 3059,
@@ -14027,8 +14027,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3051"
  },
  {
   "id": 3060,
@@ -14036,8 +14036,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Перепад температуры по радиусу",
   "action": "Перепад температуры по радиусу · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3051"
  },
  {
   "id": 3061,
@@ -14045,8 +14045,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3061"
  },
  {
   "id": 3062,
@@ -14054,8 +14054,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3061"
  },
  {
   "id": 3063,
@@ -14063,8 +14063,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3061"
  },
  {
   "id": 3064,
@@ -14072,8 +14072,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3061"
  },
  {
   "id": 3065,
@@ -14081,8 +14081,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3061"
  },
  {
   "id": 3066,
@@ -14090,8 +14090,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3061"
  },
  {
   "id": 3067,
@@ -14099,8 +14099,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3061"
  },
  {
   "id": 3068,
@@ -14108,8 +14108,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3061"
  },
  {
   "id": 3069,
@@ -14117,8 +14117,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3061"
  },
  {
   "id": 3070,
@@ -14126,8 +14126,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Скорость удаления Si",
   "action": "Скорость удаления Si · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3061"
  },
  {
   "id": 3071,
@@ -14135,8 +14135,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3071"
  },
  {
   "id": 3072,
@@ -14144,8 +14144,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3071"
  },
  {
   "id": 3073,
@@ -14153,8 +14153,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3071"
  },
  {
   "id": 3074,
@@ -14162,8 +14162,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3071"
  },
  {
   "id": 3075,
@@ -14171,8 +14171,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3071"
  },
  {
   "id": 3076,
@@ -14180,8 +14180,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3071"
  },
  {
   "id": 3077,
@@ -14189,8 +14189,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3071"
  },
  {
   "id": 3078,
@@ -14198,8 +14198,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3071"
  },
  {
   "id": 3079,
@@ -14207,8 +14207,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3071"
  },
  {
   "id": 3080,
@@ -14216,8 +14216,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Начальная шероховатость",
   "action": "Начальная шероховатость · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3071"
  },
  {
   "id": 3081,
@@ -14225,8 +14225,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3081"
  },
  {
   "id": 3082,
@@ -14234,8 +14234,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3081"
  },
  {
   "id": 3083,
@@ -14243,8 +14243,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3081"
  },
  {
   "id": 3084,
@@ -14252,8 +14252,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3081"
  },
  {
   "id": 3085,
@@ -14261,8 +14261,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3081"
  },
  {
   "id": 3086,
@@ -14270,8 +14270,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3081"
  },
  {
   "id": 3087,
@@ -14279,8 +14279,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3081"
  },
  {
   "id": 3088,
@@ -14288,8 +14288,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3081"
  },
  {
   "id": 3089,
@@ -14297,8 +14297,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3081"
  },
  {
   "id": 3090,
@@ -14306,8 +14306,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Толщина кремния SOI",
   "action": "Толщина кремния SOI · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3081"
  },
  {
   "id": 3091,
@@ -14315,8 +14315,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Задать серию парных образцов с одним изменяемым фактором",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3091"
  },
  {
   "id": 3092,
@@ -14324,8 +14324,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Подключить измеренные условия к кинетике зарождения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3091"
  },
  {
   "id": 3093,
@@ -14333,8 +14333,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Построить зависимость времени смыкания островков",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3091"
  },
  {
   "id": 3094,
@@ -14342,8 +14342,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Оценить локальный расход Si при движении границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3091"
  },
  {
   "id": 3095,
@@ -14351,8 +14351,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Учесть выход вакансий к свободной поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3091"
  },
  {
   "id": 3096,
@@ -14360,8 +14360,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Спрогнозировать площадь межфазных пустот",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/sicPairs.js · SiC 3091"
  },
  {
   "id": 3097,
@@ -14369,8 +14369,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Наложить рассчитанную границу на снимок TEM",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3091"
  },
  {
   "id": 3098,
@@ -14378,8 +14378,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Вывести зависимость разброса толщины от фактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3091"
  },
  {
   "id": 3099,
@@ -14387,8 +14387,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Проверить сохранение Si и C в ячейках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · SiC 3091"
  },
  {
   "id": 3100,
@@ -14396,8 +14396,8 @@
   "section": "Карбидизация и буферы 3C-SiC",
   "topic": "Расстояние до края маски",
   "action": "Расстояние до края маски · Оценить область применимости по независимой серии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/sic_pairs.py · SiC 3091"
  },
  {
   "id": 3101,
