@@ -2885,8 +2885,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/navigation_steps.py · ICE 1821"
  },
  {
   "id": 1822,
@@ -2894,8 +2894,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigationReference.js · ICE 1821"
  },
  {
   "id": 1823,
@@ -2903,8 +2903,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1821"
  },
  {
   "id": 1824,
@@ -2912,8 +2912,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/chart.js · ICE 1821"
  },
  {
   "id": 1825,
@@ -2921,8 +2921,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1821"
  },
  {
   "id": 1826,
@@ -2930,8 +2930,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1821"
  },
  {
   "id": 1827,
@@ -2939,8 +2939,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigation.js · ICE 1821"
  },
  {
   "id": 1828,
@@ -2948,8 +2948,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1821"
  },
  {
   "id": 1829,
@@ -2957,8 +2957,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1821"
  },
  {
   "id": 1830,
@@ -2966,8 +2966,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Переключение страницы PLOT",
   "action": "Переключение страницы PLOT · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1821"
  },
  {
   "id": 1831,
@@ -2975,8 +2975,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/navigation_steps.py · ICE 1831"
  },
  {
   "id": 1832,
@@ -2984,8 +2984,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigationReference.js · ICE 1831"
  },
  {
   "id": 1833,
@@ -2993,8 +2993,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1831"
  },
  {
   "id": 1834,
@@ -3002,8 +3002,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/debug.js · ICE 1831"
  },
  {
   "id": 1835,
@@ -3011,8 +3011,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1831"
  },
  {
   "id": 1836,
@@ -3020,8 +3020,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1831"
  },
  {
   "id": 1837,
@@ -3029,8 +3029,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigation.js · ICE 1831"
  },
  {
   "id": 1838,
@@ -3038,8 +3038,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1831"
  },
  {
   "id": 1839,
@@ -3047,8 +3047,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1831"
  },
  {
   "id": 1840,
@@ -3056,8 +3056,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Перенос точки останова",
   "action": "Перенос точки останова · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1831"
  },
  {
   "id": 1841,
@@ -3065,8 +3065,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/navigation_steps.py · ICE 1841"
  },
  {
   "id": 1842,
@@ -3074,8 +3074,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigationReference.js · ICE 1841"
  },
  {
   "id": 1843,
@@ -3083,8 +3083,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1841"
  },
  {
   "id": 1844,
@@ -3092,8 +3092,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 1841"
  },
  {
   "id": 1845,
@@ -3101,8 +3101,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1841"
  },
  {
   "id": 1846,
@@ -3110,8 +3110,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1841"
  },
  {
   "id": 1847,
@@ -3119,8 +3119,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigation.js · ICE 1841"
  },
  {
   "id": 1848,
@@ -3128,8 +3128,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1841"
  },
  {
   "id": 1849,
@@ -3137,8 +3137,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1841"
  },
  {
   "id": 1850,
@@ -3146,8 +3146,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Остановка вычисления",
   "action": "Остановка вычисления · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1841"
  },
  {
   "id": 1851,
@@ -3155,8 +3155,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/navigation_steps.py · ICE 1851"
  },
  {
   "id": 1852,
@@ -3164,8 +3164,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigationReference.js · ICE 1851"
  },
  {
   "id": 1853,
@@ -3173,8 +3173,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1851"
  },
  {
   "id": 1854,
@@ -3182,8 +3182,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigation.js · ICE 1851"
  },
  {
   "id": 1855,
@@ -3191,8 +3191,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1851"
  },
  {
   "id": 1856,
@@ -3200,8 +3200,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1851"
  },
  {
   "id": 1857,
@@ -3209,8 +3209,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigation.js · ICE 1851"
  },
  {
   "id": 1858,
@@ -3218,8 +3218,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1851"
  },
  {
   "id": 1859,
@@ -3227,8 +3227,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/navigation.py · ICE 1851"
  },
  {
   "id": 1860,
@@ -3236,8 +3236,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Возврат к предыдущей ошибке",
   "action": "Возврат к предыдущей ошибке · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1851"
  },
  {
   "id": 1861,
@@ -3245,8 +3245,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Восстановить последовательность событий из Win386",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/navigation_steps.py · ICE 1861"
  },
  {
   "id": 1862,
@@ -3254,8 +3254,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Выделить изменяемые флаги до и после события",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/navigationReference.js · ICE 1861"
  },
  {
   "id": 1863,
@@ -3263,8 +3263,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Проверить попадание действия в файл записи",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/profile_open.py · ICE 1861"
  },
  {
   "id": 1864,
@@ -3272,8 +3272,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Задать переходы автомата редактора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 1861"
  },
  {
   "id": 1865,
@@ -3281,8 +3281,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Показать эффект действия в журнале команд",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/macroSession.js · ICE 1861"
  },
  {
   "id": 1866,
@@ -3290,8 +3290,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Сделать повтор независимым от текущего языка",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/profile_open.py · ICE 1861"
  },
  {
   "id": 1867,
@@ -3299,8 +3299,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Добавить восстановление после прерванного повтора",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/profile_open.py · ICE 1861"
  },
  {
   "id": 1868,
@@ -3308,8 +3308,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Сравнить маршрут до и после отмены",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/profile_open.py · ICE 1861"
  },
  {
   "id": 1869,
@@ -3317,8 +3317,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Проверить двойной запуск из чистого проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/profile_open.py · ICE 1861"
  },
  {
   "id": 1870,
@@ -3326,8 +3326,8 @@
   "section": "Запись команд и состояние оболочки",
   "topic": "Загрузка файла профиля",
   "action": "Загрузка файла профиля · Приложить эталон переходов к отчёту совместимости",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/compat.js · ICE 1861"
  },
  {
   "id": 1871,
