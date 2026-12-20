@@ -4,13 +4,15 @@ const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const [exe,dir,mode,scenario]=process.argv.slice(2);
 async function trial(){
+  const views=require('./view_cases.cjs');
+  const interactive=views.names.includes(scenario);
   const heavy=scenario!=='start';
-  const repeat=scenario==='oxidation'||scenario==='active';
+  const repeat=interactive||scenario==='oxidation'||scenario==='active';
   const file=path.join(dir,'bench.vlsi');
   const source='GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=10\nPLOT';
   if(heavy){
     const routes=Array.from({length:repeat?1:7},(_,i)=>({name:'route'+i+'.ice',
-      source:scenario==='oxidation'?source.replace('PLOT','OXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=5\n'.repeat(160)+'PLOT'):source,
+      source:scenario==='profiles'?source+'\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=1\nPLOT NEW=FALSE'.repeat(19):scenario==='oxidation'?source.replace('PLOT','OXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=5\n'.repeat(160)+'PLOT'):source,
       files:i||scenario==='active'?{'profile.dat':('0.01 1.000E+15 \n').repeat(i?65536:262144)}:{}}));
     fs.writeFileSync(file,JSON.stringify({format:'VLSI-Studio',version:1,name:'bench',active:0,routes}));
   }
@@ -28,7 +30,7 @@ async function trial(){
       return n.responseEnd-n.responseStart;
     });
     const cdp=await p.context().newCDPSession(p);
-    const samples=[];
+    const samples=[],checks=[];
     await p.evaluate(()=>{
       let tick=performance.now();
       window.maxLag=0;
@@ -40,7 +42,11 @@ async function trial(){
     });
     for(let i=0;i<5;i++){
       const begin=performance.now();
-      if(i||repeat){
+      let operation;
+      if(interactive){
+        operation=await views.exercise(p,scenario);
+        checks.push(operation.value);
+      }else if(i||repeat){
         if(repeat)await p.click('#run');
         else if(heavy){
           await p.click('#project');
@@ -58,7 +64,7 @@ async function trial(){
       await p.click('#project');
       await p.waitForSelector('#projectInput',{state:'attached'});
       await p.click('#close');
-      samples.push({readyMs,lagMs:await p.evaluate(()=>Math.round(window.maxLag||0)),fileReadMs:await p.evaluate(()=>typeof projectReadMs==='number'?projectReadMs:null),heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,
+      samples.push({cancelMs:operation?.cancelMs,readyMs,lagMs:await p.evaluate(()=>Math.round(window.maxLag||0)),fileReadMs:await p.evaluate(()=>typeof projectReadMs==='number'?projectReadMs:null),heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,
         documents:dom.documents,clickMs:Math.round(performance.now()-t)});
     }
     const result=await p.evaluate(async()=>{
@@ -71,6 +77,10 @@ async function trial(){
     });
     if(scenario==='oxidation')assert(await p.evaluate(()=>result.frames.length>=1600));
     if(scenario==='active')assert(await p.evaluate(()=>files['profile.dat'].length>4e6));
+    if(interactive){
+      for(const item of checks)assert.deepEqual(item,checks[0]);
+      result.view=require('node:crypto').createHash('sha256').update(JSON.stringify(checks[0])).digest('hex');
+    }
     assert.equal(result.compact,mode==='compact');
     assert.deepEqual(errors,[]);
     fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify({launchMs,readHTML,samples,...result}));

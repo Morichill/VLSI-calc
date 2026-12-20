@@ -55,7 +55,8 @@ if __name__=='__main__':
         assert psutil.cpu_count(logical=False)==2 and 3*2**30<=psutil.virtual_memory().total<=4*2**30
         assert platform.release()=='10'
     reports=[]
-    for scenario in ('start','project','oxidation','active'):
+    scenarios=('cancel','history','wafer','section','profiles') if '--views' in sys.argv else ('start','project','oxidation','active')
+    for scenario in scenarios:
         if '--repeat' in sys.argv and scenario in ('start','project'):continue
         group=[]
         for mode,cap in [('full',4096),('compact',4096),('compact',1024)]:
@@ -64,7 +65,7 @@ if __name__=='__main__':
             reports.append(row)
             print(scenario,mode,cap,row['launchMs'],row['peakMiB'],row['commitMiB'],row['samples'][-1],flush=True)
             dest.write_text(json.dumps(dict(os=platform.platform(),physicalCores=psutil.cpu_count(logical=False),ramMiB=psutil.virtual_memory().total//2**20,runs=reports),indent=2)+'\n')
-        assert len({r['numeric'] for r in group})==1
+        assert len({(r['numeric'],r.get('view')) for r in group})==1
         if '--baseline' not in sys.argv:
             for r in group:
                 samples=r['samples']
@@ -73,6 +74,7 @@ if __name__=='__main__':
                 assert r['launchMs']<15000 and max(s['clickMs'] for s in samples)<3000
                 assert samples[-1]['heap']-samples[0]['heap']<3*2**20
                 assert max(s['lagMs'] for s in samples)<3000
+                assert max(s.get('cancelMs',0) for s in samples)<1000
                 assert samples[-1]['documents']==1
                 assert samples[-1]['nodes']-samples[0]['nodes']<500
                 assert samples[-1]['listeners']-samples[0]['listeners']<100
