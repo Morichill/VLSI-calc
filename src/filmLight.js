@@ -30,7 +30,8 @@ function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
     return {x:x+z,I:ncAbs(E),flux:nqDot(E,H)/list[0].y[0]};
    };
    A+=evaluate(0).flux-evaluate(d).flux;
-   if(draw)for(let j=0;j<=40;j++)field.push(evaluate(d*j/40));
+   if(typeof draw==='function')draw(i-1,evaluate);
+   else if(draw)for(let j=0;j<=40;j++)field.push(evaluate(d*j/40));
    F=ncMul(F,p);x+=d;
   }
   return {R,T,A,amp,field};

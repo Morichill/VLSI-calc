@@ -159,6 +159,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#reliabilityLab');
     assert.equal(await page.locator('#reliability_mode option').count(),20);
     assert.equal(await page.locator('.lifePlot').count(),3);
+    await page.click('#photoSpectrumLab');
+    assert.equal(await page.locator('#photoSpectrum_mode option').count(),20);
+    assert(await page.isEnabled('#sheetCSV'));
+    assert.equal(await page.locator('#sheetResult svg').count(),4);
     await page.click('#yeeFilmLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#photoCellLab');
