@@ -34205,8 +34205,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5302,
@@ -34214,8 +34214,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5303,
@@ -34223,8 +34223,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5304,
@@ -34232,8 +34232,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5305,
@@ -34241,8 +34241,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5306,
@@ -34250,8 +34250,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5307,
@@ -34259,8 +34259,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5301"
  },
  {
   "id": 5308,
@@ -34268,8 +34268,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5301"
  },
  {
   "id": 5309,
@@ -34277,8 +34277,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на Si",
   "action": "Резистор на Si · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5301"
  },
  {
   "id": 5310,
@@ -34295,8 +34295,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5312,
@@ -34304,8 +34304,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5313,
@@ -34313,8 +34313,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5314,
@@ -34322,8 +34322,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5315,
@@ -34331,8 +34331,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5316,
@@ -34340,8 +34340,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5317,
@@ -34349,8 +34349,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5311"
  },
  {
   "id": 5318,
@@ -34358,8 +34358,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5311"
  },
  {
   "id": 5319,
@@ -34367,8 +34367,8 @@
   "section": "Электротепловая связь",
   "topic": "Резистор на мембране",
   "action": "Резистор на мембране · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5311"
  },
  {
   "id": 5320,
@@ -34385,8 +34385,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5322,
@@ -34394,8 +34394,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5323,
@@ -34403,8 +34403,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5324,
@@ -34412,8 +34412,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5325,
@@ -34421,8 +34421,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5326,
@@ -34430,8 +34430,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5327,
@@ -34439,8 +34439,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5321"
  },
  {
   "id": 5328,
@@ -34448,8 +34448,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5321"
  },
  {
   "id": 5329,
@@ -34457,8 +34457,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель Pt",
   "action": "Нагреватель Pt · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5321"
  },
  {
   "id": 5330,
@@ -34475,8 +34475,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5332,
@@ -34484,8 +34484,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5333,
@@ -34493,8 +34493,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5334,
@@ -34502,8 +34502,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5335,
@@ -34511,8 +34511,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5336,
@@ -34520,8 +34520,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5337,
@@ -34529,8 +34529,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5331"
  },
  {
   "id": 5338,
@@ -34538,8 +34538,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5331"
  },
  {
   "id": 5339,
@@ -34547,8 +34547,8 @@
   "section": "Электротепловая связь",
   "topic": "Нагреватель TiN",
   "action": "Нагреватель TiN · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5331"
  },
  {
   "id": 5340,
@@ -34565,8 +34565,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5342,
@@ -34574,8 +34574,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5343,
@@ -34583,8 +34583,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5344,
@@ -34592,8 +34592,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5345,
@@ -34601,8 +34601,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5346,
@@ -34610,8 +34610,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5347,
@@ -34619,8 +34619,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5341"
  },
  {
   "id": 5348,
@@ -34628,8 +34628,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5341"
  },
  {
   "id": 5349,
@@ -34637,8 +34637,8 @@
   "section": "Электротепловая связь",
   "topic": "Алюминиевая дорожка",
   "action": "Алюминиевая дорожка · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5341"
  },
  {
   "id": 5350,
@@ -34655,8 +34655,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5352,
@@ -34664,8 +34664,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5353,
@@ -34673,8 +34673,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5354,
@@ -34682,8 +34682,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5355,
@@ -34691,8 +34691,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5356,
@@ -34700,8 +34700,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5357,
@@ -34709,8 +34709,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5351"
  },
  {
   "id": 5358,
@@ -34718,8 +34718,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5351"
  },
  {
   "id": 5359,
@@ -34727,8 +34727,8 @@
   "section": "Электротепловая связь",
   "topic": "Медная шина",
   "action": "Медная шина · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5351"
  },
  {
   "id": 5360,
@@ -34745,8 +34745,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5362,
@@ -34754,8 +34754,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5363,
@@ -34763,8 +34763,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5364,
@@ -34772,8 +34772,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5365,
@@ -34781,8 +34781,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5366,
@@ -34790,8 +34790,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5367,
@@ -34799,8 +34799,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5361"
  },
  {
   "id": 5368,
@@ -34808,8 +34808,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5361"
  },
  {
   "id": 5369,
@@ -34817,8 +34817,8 @@
   "section": "Электротепловая связь",
   "topic": "Вольфрамовый переход",
   "action": "Вольфрамовый переход · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5361"
  },
  {
   "id": 5370,
@@ -34835,8 +34835,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5372,
@@ -34844,8 +34844,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5373,
@@ -34853,8 +34853,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5374,
@@ -34862,8 +34862,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5375,
@@ -34871,8 +34871,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5376,
@@ -34880,8 +34880,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5377,
@@ -34889,8 +34889,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5371"
  },
  {
   "id": 5378,
@@ -34898,8 +34898,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5371"
  },
  {
   "id": 5379,
@@ -34907,8 +34907,8 @@
   "section": "Электротепловая связь",
   "topic": "Цепочка переходов via",
   "action": "Цепочка переходов via · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5371"
  },
  {
   "id": 5380,
@@ -34925,8 +34925,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5382,
@@ -34934,8 +34934,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5383,
@@ -34943,8 +34943,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5384,
@@ -34952,8 +34952,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5385,
@@ -34961,8 +34961,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5386,
@@ -34970,8 +34970,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5387,
@@ -34979,8 +34979,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5381"
  },
  {
   "id": 5388,
@@ -34988,8 +34988,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5381"
  },
  {
   "id": 5389,
@@ -34997,8 +34997,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт NiSi",
   "action": "Контакт NiSi · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5381"
  },
  {
   "id": 5390,
@@ -35015,8 +35015,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5392,
@@ -35024,8 +35024,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5393,
@@ -35033,8 +35033,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5394,
@@ -35042,8 +35042,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5395,
@@ -35051,8 +35051,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5396,
@@ -35060,8 +35060,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5397,
@@ -35069,8 +35069,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5391"
  },
  {
   "id": 5398,
@@ -35078,8 +35078,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5391"
  },
  {
   "id": 5399,
@@ -35087,8 +35087,8 @@
   "section": "Электротепловая связь",
   "topic": "Контакт TiSi₂",
   "action": "Контакт TiSi₂ · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5391"
  },
  {
   "id": 5400,
@@ -35105,8 +35105,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5402,
@@ -35114,8 +35114,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5403,
@@ -35123,8 +35123,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5404,
@@ -35132,8 +35132,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5405,
@@ -35141,8 +35141,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5406,
@@ -35150,8 +35150,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5407,
@@ -35159,8 +35159,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5401"
  },
  {
   "id": 5408,
@@ -35168,8 +35168,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5401"
  },
  {
   "id": 5409,
@@ -35177,8 +35177,8 @@
   "section": "Электротепловая связь",
   "topic": "SOI транзистор",
   "action": "SOI транзистор · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5401"
  },
  {
   "id": 5410,
@@ -35195,8 +35195,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5412,
@@ -35204,8 +35204,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5413,
@@ -35213,8 +35213,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5414,
@@ -35222,8 +35222,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5415,
@@ -35231,8 +35231,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5416,
@@ -35240,8 +35240,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5417,
@@ -35249,8 +35249,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5411"
  },
  {
   "id": 5418,
@@ -35258,8 +35258,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5411"
  },
  {
   "id": 5419,
@@ -35267,8 +35267,8 @@
   "section": "Электротепловая связь",
   "topic": "Массив FinFET",
   "action": "Массив FinFET · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5411"
  },
  {
   "id": 5420,
@@ -35285,8 +35285,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5422,
@@ -35294,8 +35294,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5423,
@@ -35303,8 +35303,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5424,
@@ -35312,8 +35312,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5425,
@@ -35321,8 +35321,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5426,
@@ -35330,8 +35330,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5427,
@@ -35339,8 +35339,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5421"
  },
  {
   "id": 5428,
@@ -35348,8 +35348,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5421"
  },
  {
   "id": 5429,
@@ -35357,8 +35357,8 @@
   "section": "Электротепловая связь",
   "topic": "SiC диод",
   "action": "SiC диод · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5421"
  },
  {
   "id": 5430,
@@ -35375,8 +35375,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5432,
@@ -35384,8 +35384,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5433,
@@ -35393,8 +35393,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5434,
@@ -35402,8 +35402,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5435,
@@ -35411,8 +35411,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5436,
@@ -35420,8 +35420,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5437,
@@ -35429,8 +35429,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5431"
  },
  {
   "id": 5438,
@@ -35438,8 +35438,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5431"
  },
  {
   "id": 5439,
@@ -35447,8 +35447,8 @@
   "section": "Электротепловая связь",
   "topic": "GaN ключ",
   "action": "GaN ключ · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5431"
  },
  {
   "id": 5440,
@@ -35465,8 +35465,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5442,
@@ -35474,8 +35474,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5443,
@@ -35483,8 +35483,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5444,
@@ -35492,8 +35492,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5445,
@@ -35501,8 +35501,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5446,
@@ -35510,8 +35510,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5447,
@@ -35519,8 +35519,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5441"
  },
  {
   "id": 5448,
@@ -35528,8 +35528,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5441"
  },
  {
   "id": 5449,
@@ -35537,8 +35537,8 @@
   "section": "Электротепловая связь",
   "topic": "Мощный MOSFET",
   "action": "Мощный MOSFET · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5441"
  },
  {
   "id": 5450,
@@ -35555,8 +35555,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5452,
@@ -35564,8 +35564,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5453,
@@ -35573,8 +35573,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5454,
@@ -35582,8 +35582,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5455,
@@ -35591,8 +35591,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5456,
@@ -35600,8 +35600,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5457,
@@ -35609,8 +35609,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5451"
  },
  {
   "id": 5458,
@@ -35618,8 +35618,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5451"
  },
  {
   "id": 5459,
@@ -35627,8 +35627,8 @@
   "section": "Электротепловая связь",
   "topic": "Ячейка IGBT",
   "action": "Ячейка IGBT · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5451"
  },
  {
   "id": 5460,
@@ -35645,8 +35645,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5462,
@@ -35654,8 +35654,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5463,
@@ -35663,8 +35663,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5464,
@@ -35672,8 +35672,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5465,
@@ -35681,8 +35681,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5466,
@@ -35690,8 +35690,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5467,
@@ -35699,8 +35699,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5461"
  },
  {
   "id": 5468,
@@ -35708,8 +35708,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5461"
  },
  {
   "id": 5469,
@@ -35717,8 +35717,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на керамике",
   "action": "Кристалл на керамике · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5461"
  },
  {
   "id": 5470,
@@ -35735,8 +35735,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5472,
@@ -35744,8 +35744,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5473,
@@ -35753,8 +35753,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5474,
@@ -35762,8 +35762,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5475,
@@ -35771,8 +35771,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5476,
@@ -35780,8 +35780,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5477,
@@ -35789,8 +35789,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5471"
  },
  {
   "id": 5478,
@@ -35798,8 +35798,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5471"
  },
  {
   "id": 5479,
@@ -35807,8 +35807,8 @@
   "section": "Электротепловая связь",
   "topic": "Кристалл на припое",
   "action": "Кристалл на припое · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5471"
  },
  {
   "id": 5480,
@@ -35825,8 +35825,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5482,
@@ -35834,8 +35834,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5483,
@@ -35843,8 +35843,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5484,
@@ -35852,8 +35852,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5485,
@@ -35861,8 +35861,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5486,
@@ -35870,8 +35870,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5487,
@@ -35879,8 +35879,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5481"
  },
  {
   "id": 5488,
@@ -35888,8 +35888,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5481"
  },
  {
   "id": 5489,
@@ -35897,8 +35897,8 @@
   "section": "Электротепловая связь",
   "topic": "Корпус с теплораспределителем",
   "action": "Корпус с теплораспределителем · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5481"
  },
  {
   "id": 5490,
@@ -35915,8 +35915,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Распределить джоулевы потери по объёму",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5492,
@@ -35924,8 +35924,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Ввести тепловое сопротивление контактов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5493,
@@ -35933,8 +35933,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Связать проводимость с локальной температурой",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5494,
@@ -35942,8 +35942,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Задать импульсную нагрузку по времени",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5495,
@@ -35951,8 +35951,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Рассчитать переходную тепловую характеристику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5496,
@@ -35960,8 +35960,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Выделить наиболее горячую область с координатами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5497,
@@ -35969,8 +35969,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Извлечь эквивалентную сеть Фостера",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5491"
  },
  {
   "id": 5498,
@@ -35978,8 +35978,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Показать доли тепловых потоков через границы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pulseHeat.js · Heat 5491"
  },
  {
   "id": 5499,
@@ -35987,8 +35987,8 @@
   "section": "Электротепловая связь",
   "topic": "Многокристальная сборка",
   "action": "Многокристальная сборка · Проверить энергетический баланс за период",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pulse_heat.cjs · Heat 5491"
  },
  {
   "id": 5500,
