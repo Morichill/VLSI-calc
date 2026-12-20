@@ -4,7 +4,8 @@ const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const [exe,dir,mode,scenario]=process.argv.slice(2);
 async function trial(){
-  const views=require('./view_cases.cjs');
+  const io=require('./io_cases.cjs');
+  const views=io.names.includes(scenario)?io:require('./view_cases.cjs');
   const interactive=views.names.includes(scenario);
   const heavy=scenario!=='start';
   const repeat=interactive||scenario==='oxidation'||scenario==='active';
@@ -12,7 +13,7 @@ async function trial(){
   const source='GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=10\nPLOT';
   if(heavy){
     const routes=Array.from({length:repeat?1:7},(_,i)=>({name:'route'+i+'.ice',
-      source:scenario==='profiles'?source+'\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=1\nPLOT NEW=FALSE'.repeat(19):scenario==='oxidation'?source.replace('PLOT','OXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=5\n'.repeat(160)+'PLOT'):source,
+      source:scenario==='language'?source.replace('PLOT','OXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=1\n'.repeat(80)+'PLOT'):scenario==='profiles'?source+'\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=1\nPLOT NEW=FALSE'.repeat(19):scenario==='oxidation'?source.replace('PLOT','OXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=5\n'.repeat(160)+'PLOT'):source,
       files:i||scenario==='active'?{'profile.dat':('0.01 1.000E+15 \n').repeat(i?65536:262144)}:{}}));
     fs.writeFileSync(file,JSON.stringify({format:'VLSI-Studio',version:1,name:'bench',active:0,routes}));
   }
@@ -44,7 +45,7 @@ async function trial(){
       const begin=performance.now();
       let operation;
       if(interactive){
-        operation=await views.exercise(p,scenario);
+        operation=await views.exercise(p,scenario,dir);
         checks.push(operation.value);
       }else if(i||repeat){
         if(repeat)await p.click('#run');
@@ -64,7 +65,7 @@ async function trial(){
       await p.click('#project');
       await p.waitForSelector('#projectInput',{state:'attached'});
       await p.click('#close');
-      samples.push({cancelMs:operation?.cancelMs,readyMs,lagMs:await p.evaluate(()=>Math.round(window.maxLag||0)),fileReadMs:await p.evaluate(()=>typeof projectReadMs==='number'?projectReadMs:null),heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,
+      samples.push({inputMs:operation?.inputMs,cancelMs:operation?.cancelMs,readyMs,lagMs:await p.evaluate(()=>Math.round(window.maxLag||0)),fileReadMs:operation?.readMs??await p.evaluate(()=>typeof projectReadMs==='number'?projectReadMs:null),heap:heap.usedSize,nodes:dom.nodes,listeners:dom.jsEventListeners,
         documents:dom.documents,clickMs:Math.round(performance.now()-t)});
     }
     const result=await p.evaluate(async()=>{

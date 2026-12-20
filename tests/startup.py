@@ -14,6 +14,15 @@ def trial(exe,mode,scenario,cap):
     limits['JobMemoryLimit']=cap*2**20
     jobs.SetInformationJobObject(job,kind,limits)
     with tempfile.TemporaryDirectory() as tmp:
+        if scenario=='sims':
+            (Path(tmp)/'trace.csv').write_text(''.join(f'{i},{102+i%10},10000,{int(i==100)},50\n' for i in range(1600)))
+        if scenario=='gds':
+            import klayout.db as k
+            layout=k.Layout()
+            unit=layout.create_cell('UNIT')
+            unit.shapes(layout.layer(7,3)).insert(k.Box(0,0,1000,500))
+            layout.create_cell('TOP').insert(k.CellInstArray(unit.cell_index(),k.Trans(),k.Vector(2000,0),k.Vector(0,2000),32,32))
+            layout.write(str(Path(tmp)/'array.gds'))
         with subprocess.Popen(['node','tests/startup.cjs',str(exe),tmp,mode,scenario],stdin=subprocess.PIPE) as child:
             try:
                 handle=win32api.OpenProcess(0x101,False,child.pid)
@@ -56,6 +65,7 @@ if __name__=='__main__':
         assert platform.release()=='10'
     reports=[]
     scenarios=('cancel','history','wafer','section','profiles') if '--views' in sys.argv else ('start','project','oxidation','active')
+    if '--io' in sys.argv:scenarios=('sims','gds','draft','language','csv')
     for scenario in scenarios:
         if '--repeat' in sys.argv and scenario in ('start','project'):continue
         group=[]
@@ -74,6 +84,7 @@ if __name__=='__main__':
                 assert r['launchMs']<15000 and max(s['clickMs'] for s in samples)<3000
                 assert samples[-1]['heap']-samples[0]['heap']<3*2**20
                 assert max(s['lagMs'] for s in samples)<3000
+                assert max(s.get('inputMs',0) for s in samples)<3000
                 assert max(s.get('cancelMs',0) for s in samples)<1000
                 assert samples[-1]['documents']==1
                 assert samples[-1]['nodes']-samples[0]['nodes']<500
