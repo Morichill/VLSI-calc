@@ -783,6 +783,28 @@ io.showDocu=function(host=io.dialogHost){
   host('INVALIDATERECT',win,0,1);
 };
 
+// OpenPrintWnd_ 5388. GETMESSAGE supplies a host token or zero on quit.
+io.openPrintWnd=function(host=io.dialogHost){
+  if(!host)return;
+  const word=a=>view.getUint16(a,true);
+  view.setUint16(0x7d8aa,0,true);
+  host('ENABLEWINDOW',word(0x7d836),0);
+  host('ENABLEWINDOW',word(0x7d820),0);
+  const handle=host('CREATEWINDOW','PRINT','Print...',0x90fd0000,0,0,100,100,
+    word(0x7d836),0,word(0x7d832),0)&65535;
+  host('SHOWWINDOW',handle,3);
+  for(let limit=65536;limit;limit--){
+    const msg=host('GETMESSAGE',0,0,0);
+    if(!msg||word(0x7d8aa))return;
+    const dialog=word(0x7d820);
+    if(dialog&&(host('ISDIALOGMESSAGE',dialog,msg)&65535))continue;
+    if(host('TRANSLATEMDISYSACCEL',word(0x7d834),msg)&65535)continue;
+    host('TRANSLATEMESSAGE',msg);
+    host('DISPATCHMESSAGE',msg);
+  }
+  throw RangeError('print message queue');
+};
+
 // OXID1, 4de50..4e728. Only the ABI adapter passes stack references to
 // unconverted routines. The COMMON views below are the explicit in/out state.
 function OXID1(){
@@ -25065,6 +25087,7 @@ repeat96: for(;;){
   eax=I[(0x62cbc)>>2]|0;
   io.printLine(eax);
 }
+  io.openPrintWnd();
 }
   z=esp=(esp+(0x130))|0;
   ebp=I[esp>>2]; esp+=4;

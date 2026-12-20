@@ -229,3 +229,25 @@ for(const [width,height,leading,count,mode,line,events,state,stored] of require(
  assert.equal(B.toString('latin1',at,B.indexOf(0,at)),stored);
 }
 console.log('48 Win386 document and scroll traces matched');
+
+for(const [dialog,created,queue,expected,closed] of require('./print_window.json')){
+ const {io,I}=require('../src/kernel')(),v=new DataView(I.buffer),events=[];
+ for(const [address,value] of [[0x7d820,dialog],[0x7d832,92],[0x7d834,93],[0x7d836,91],[0x7d8aa,1]])
+  v.setUint16(address,value,true);
+ let index=0;
+ io.openPrintWnd((op,...args)=>{
+  events.push([op,...args]);
+  if(op==='CREATEWINDOW')return created;
+  if(op==='GETMESSAGE'){
+   const token=queue[index++];
+   if(token==='X')v.setUint16(0x7d8aa,1,true);
+   return token;
+  }
+  if(op==='ISDIALOGMESSAGE')return args[1]==='D';
+  if(op==='TRANSLATEMDISYSACCEL')return args[1]==='A';
+  if(op==='DISPATCHMESSAGE'&&args[0]==='C')v.setUint16(0x7d8aa,1,true);
+ });
+ assert.deepEqual(events,expected);
+ assert.equal(v.getUint16(0x7d8aa,true),closed);
+}
+console.log('32 Win386 print window queues matched');

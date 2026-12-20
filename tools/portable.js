@@ -449,3 +449,25 @@ io.showDocu=function(host=io.dialogHost){
   host('SETSCROLLPOS',win,1,view.getInt16(0x7d87c,true),1);
   host('INVALIDATERECT',win,0,1);
 };
+
+// OpenPrintWnd_ 5388. GETMESSAGE supplies a host token or zero on quit.
+io.openPrintWnd=function(host=io.dialogHost){
+  if(!host)return;
+  const word=a=>view.getUint16(a,true);
+  view.setUint16(0x7d8aa,0,true);
+  host('ENABLEWINDOW',word(0x7d836),0);
+  host('ENABLEWINDOW',word(0x7d820),0);
+  const handle=host('CREATEWINDOW','PRINT','Print...',0x90fd0000,0,0,100,100,
+    word(0x7d836),0,word(0x7d832),0)&65535;
+  host('SHOWWINDOW',handle,3);
+  for(let limit=65536;limit;limit--){
+    const msg=host('GETMESSAGE',0,0,0);
+    if(!msg||word(0x7d8aa))return;
+    const dialog=word(0x7d820);
+    if(dialog&&(host('ISDIALOGMESSAGE',dialog,msg)&65535))continue;
+    if(host('TRANSLATEMDISYSACCEL',word(0x7d834),msg)&65535)continue;
+    host('TRANSLATEMESSAGE',msg);
+    host('DISPATCHMESSAGE',msg);
+  }
+  throw RangeError('print message queue');
+};
