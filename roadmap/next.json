@@ -32405,8 +32405,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5101"
  },
  {
   "id": 5102,
@@ -32414,8 +32414,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5101"
  },
  {
   "id": 5103,
@@ -32423,8 +32423,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5101"
  },
  {
   "id": 5104,
@@ -32432,8 +32432,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5101"
  },
  {
   "id": 5105,
@@ -32441,8 +32441,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5101"
  },
  {
   "id": 5106,
@@ -32450,8 +32450,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5101"
  },
  {
   "id": 5107,
@@ -32459,8 +32459,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5101"
  },
  {
   "id": 5108,
@@ -32468,8 +32468,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5101"
  },
  {
   "id": 5109,
@@ -32477,8 +32477,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si фотодиод",
   "action": "Si фотодиод · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5101"
  },
  {
   "id": 5110,
@@ -32495,8 +32495,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5111"
  },
  {
   "id": 5112,
@@ -32504,8 +32504,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5111"
  },
  {
   "id": 5113,
@@ -32513,8 +32513,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5111"
  },
  {
   "id": 5114,
@@ -32522,8 +32522,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5111"
  },
  {
   "id": 5115,
@@ -32531,8 +32531,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5111"
  },
  {
   "id": 5116,
@@ -32540,8 +32540,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5111"
  },
  {
   "id": 5117,
@@ -32549,8 +32549,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5111"
  },
  {
   "id": 5118,
@@ -32558,8 +32558,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5111"
  },
  {
   "id": 5119,
@@ -32567,8 +32567,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Ge фотодиод",
   "action": "Ge фотодиод · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5111"
  },
  {
   "id": 5120,
@@ -32585,8 +32585,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5121"
  },
  {
   "id": 5122,
@@ -32594,8 +32594,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5121"
  },
  {
   "id": 5123,
@@ -32603,8 +32603,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5121"
  },
  {
   "id": 5124,
@@ -32612,8 +32612,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5121"
  },
  {
   "id": 5125,
@@ -32621,8 +32621,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5121"
  },
  {
   "id": 5126,
@@ -32630,8 +32630,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5121"
  },
  {
   "id": 5127,
@@ -32639,8 +32639,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5121"
  },
  {
   "id": 5128,
@@ -32648,8 +32648,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5121"
  },
  {
   "id": 5129,
@@ -32657,8 +32657,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "SiGe фотоприёмник",
   "action": "SiGe фотоприёмник · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5121"
  },
  {
   "id": 5130,
@@ -32675,8 +32675,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5131"
  },
  {
   "id": 5132,
@@ -32684,8 +32684,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5131"
  },
  {
   "id": 5133,
@@ -32693,8 +32693,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5131"
  },
  {
   "id": 5134,
@@ -32702,8 +32702,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5131"
  },
  {
   "id": 5135,
@@ -32711,8 +32711,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5131"
  },
  {
   "id": 5136,
@@ -32720,8 +32720,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5131"
  },
  {
   "id": 5137,
@@ -32729,8 +32729,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5131"
  },
  {
   "id": 5138,
@@ -32738,8 +32738,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5131"
  },
  {
   "id": 5139,
@@ -32747,8 +32747,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Si p–i–n",
   "action": "Si p–i–n · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5131"
  },
  {
   "id": 5140,
@@ -32765,8 +32765,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5141"
  },
  {
   "id": 5142,
@@ -32774,8 +32774,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5141"
  },
  {
   "id": 5143,
@@ -32783,8 +32783,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5141"
  },
  {
   "id": 5144,
@@ -32792,8 +32792,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5141"
  },
  {
   "id": 5145,
@@ -32801,8 +32801,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5141"
  },
  {
   "id": 5146,
@@ -32810,8 +32810,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5141"
  },
  {
   "id": 5147,
@@ -32819,8 +32819,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5141"
  },
  {
   "id": 5148,
@@ -32828,8 +32828,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5141"
  },
  {
   "id": 5149,
@@ -32837,8 +32837,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Тонкая плёнка Si на стекле",
   "action": "Тонкая плёнка Si на стекле · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5141"
  },
  {
   "id": 5150,
@@ -32855,8 +32855,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5151"
  },
  {
   "id": 5152,
@@ -32864,8 +32864,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5151"
  },
  {
   "id": 5153,
@@ -32873,8 +32873,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5151"
  },
  {
   "id": 5154,
@@ -32882,8 +32882,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5151"
  },
  {
   "id": 5155,
@@ -32891,8 +32891,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5151"
  },
  {
   "id": 5156,
@@ -32900,8 +32900,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5151"
  },
  {
   "id": 5157,
@@ -32909,8 +32909,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5151"
  },
  {
   "id": 5158,
@@ -32918,8 +32918,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5151"
  },
  {
   "id": 5159,
@@ -32927,8 +32927,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент PERC",
   "action": "Солнечный элемент PERC · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5151"
  },
  {
   "id": 5160,
@@ -32945,8 +32945,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5161"
  },
  {
   "id": 5162,
@@ -32954,8 +32954,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5161"
  },
  {
   "id": 5163,
@@ -32963,8 +32963,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5161"
  },
  {
   "id": 5164,
@@ -32972,8 +32972,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5161"
  },
  {
   "id": 5165,
@@ -32981,8 +32981,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5161"
  },
  {
   "id": 5166,
@@ -32990,8 +32990,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5161"
  },
  {
   "id": 5167,
@@ -32999,8 +32999,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5161"
  },
  {
   "id": 5168,
@@ -33008,8 +33008,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5161"
  },
  {
   "id": 5169,
@@ -33017,8 +33017,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Солнечный элемент TOPCon",
   "action": "Солнечный элемент TOPCon · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5161"
  },
  {
   "id": 5170,
@@ -33035,8 +33035,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5171"
  },
  {
   "id": 5172,
@@ -33044,8 +33044,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5171"
  },
  {
   "id": 5173,
@@ -33053,8 +33053,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5171"
  },
  {
   "id": 5174,
@@ -33062,8 +33062,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5171"
  },
  {
   "id": 5175,
@@ -33071,8 +33071,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5171"
  },
  {
   "id": 5176,
@@ -33080,8 +33080,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5171"
  },
  {
   "id": 5177,
@@ -33089,8 +33089,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5171"
  },
  {
   "id": 5178,
@@ -33098,8 +33098,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5171"
  },
  {
   "id": 5179,
@@ -33107,8 +33107,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Гетеропереход a-Si:H/c-Si",
   "action": "Гетеропереход a-Si:H/c-Si · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5171"
  },
  {
   "id": 5180,
@@ -33125,8 +33125,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5181"
  },
  {
   "id": 5182,
@@ -33134,8 +33134,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5181"
  },
  {
   "id": 5183,
@@ -33143,8 +33143,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5181"
  },
  {
   "id": 5184,
@@ -33152,8 +33152,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5181"
  },
  {
   "id": 5185,
@@ -33161,8 +33161,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5181"
  },
  {
   "id": 5186,
@@ -33170,8 +33170,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5181"
  },
  {
   "id": 5187,
@@ -33179,8 +33179,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5181"
  },
  {
   "id": 5188,
@@ -33188,8 +33188,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5181"
  },
  {
   "id": 5189,
@@ -33197,8 +33197,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Двусторонний Si элемент",
   "action": "Двусторонний Si элемент · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5181"
  },
  {
   "id": 5190,
@@ -33215,8 +33215,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5191"
  },
  {
   "id": 5192,
@@ -33224,8 +33224,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5191"
  },
  {
   "id": 5193,
@@ -33233,8 +33233,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5191"
  },
  {
   "id": 5194,
@@ -33242,8 +33242,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5191"
  },
  {
   "id": 5195,
@@ -33251,8 +33251,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5191"
  },
  {
   "id": 5196,
@@ -33260,8 +33260,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5191"
  },
  {
   "id": 5197,
@@ -33269,8 +33269,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5191"
  },
  {
   "id": 5198,
@@ -33278,8 +33278,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5191"
  },
  {
   "id": 5199,
@@ -33287,8 +33287,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод SOI",
   "action": "Фотодиод SOI · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5191"
  },
  {
   "id": 5200,
@@ -33305,8 +33305,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5201"
  },
  {
   "id": 5202,
@@ -33314,8 +33314,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5201"
  },
  {
   "id": 5203,
@@ -33323,8 +33323,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5201"
  },
  {
   "id": 5204,
@@ -33332,8 +33332,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5201"
  },
  {
   "id": 5205,
@@ -33341,8 +33341,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5201"
  },
  {
   "id": 5206,
@@ -33350,8 +33350,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5201"
  },
  {
   "id": 5207,
@@ -33359,8 +33359,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5201"
  },
  {
   "id": 5208,
@@ -33368,8 +33368,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5201"
  },
  {
   "id": 5209,
@@ -33377,8 +33377,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на SiC",
   "action": "Датчик UV на SiC · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5201"
  },
  {
   "id": 5210,
@@ -33395,8 +33395,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5211"
  },
  {
   "id": 5212,
@@ -33404,8 +33404,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5211"
  },
  {
   "id": 5213,
@@ -33413,8 +33413,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5211"
  },
  {
   "id": 5214,
@@ -33422,8 +33422,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5211"
  },
  {
   "id": 5215,
@@ -33431,8 +33431,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5211"
  },
  {
   "id": 5216,
@@ -33440,8 +33440,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5211"
  },
  {
   "id": 5217,
@@ -33449,8 +33449,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5211"
  },
  {
   "id": 5218,
@@ -33458,8 +33458,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5211"
  },
  {
   "id": 5219,
@@ -33467,8 +33467,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Датчик UV на GaN",
   "action": "Датчик UV на GaN · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5211"
  },
  {
   "id": 5220,
@@ -33485,8 +33485,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5221"
  },
  {
   "id": 5222,
@@ -33494,8 +33494,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5221"
  },
  {
   "id": 5223,
@@ -33503,8 +33503,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5221"
  },
  {
   "id": 5224,
@@ -33512,8 +33512,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5221"
  },
  {
   "id": 5225,
@@ -33521,8 +33521,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5221"
  },
  {
   "id": 5226,
@@ -33530,8 +33530,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5221"
  },
  {
   "id": 5227,
@@ -33539,8 +33539,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5221"
  },
  {
   "id": 5228,
@@ -33548,8 +33548,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5221"
  },
  {
   "id": 5229,
@@ -33557,8 +33557,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Фотодиод GaAs",
   "action": "Фотодиод GaAs · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5221"
  },
  {
   "id": 5230,
@@ -33575,8 +33575,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5231"
  },
  {
   "id": 5232,
@@ -33584,8 +33584,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5231"
  },
  {
   "id": 5233,
@@ -33593,8 +33593,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5231"
  },
  {
   "id": 5234,
@@ -33602,8 +33602,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5231"
  },
  {
   "id": 5235,
@@ -33611,8 +33611,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5231"
  },
  {
   "id": 5236,
@@ -33620,8 +33620,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5231"
  },
  {
   "id": 5237,
@@ -33629,8 +33629,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5231"
  },
  {
   "id": 5238,
@@ -33638,8 +33638,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5231"
  },
  {
   "id": 5239,
@@ -33647,8 +33647,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Поглощающий слой InGaAs",
   "action": "Поглощающий слой InGaAs · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5231"
  },
  {
   "id": 5240,
@@ -33665,8 +33665,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5241"
  },
  {
   "id": 5242,
@@ -33674,8 +33674,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5241"
  },
  {
   "id": 5243,
@@ -33683,8 +33683,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5241"
  },
  {
   "id": 5244,
@@ -33692,8 +33692,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5241"
  },
  {
   "id": 5245,
@@ -33701,8 +33701,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5241"
  },
  {
   "id": 5246,
@@ -33710,8 +33710,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5241"
  },
  {
   "id": 5247,
@@ -33719,8 +33719,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5241"
  },
  {
   "id": 5248,
@@ -33728,8 +33728,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5241"
  },
  {
   "id": 5249,
@@ -33737,8 +33737,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Многослойный фотокатод",
   "action": "Многослойный фотокатод · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5241"
  },
  {
   "id": 5250,
@@ -33755,8 +33755,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5251"
  },
  {
   "id": 5252,
@@ -33764,8 +33764,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5251"
  },
  {
   "id": 5253,
@@ -33773,8 +33773,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5251"
  },
  {
   "id": 5254,
@@ -33782,8 +33782,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5251"
  },
  {
   "id": 5255,
@@ -33791,8 +33791,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5251"
  },
  {
   "id": 5256,
@@ -33800,8 +33800,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5251"
  },
  {
   "id": 5257,
@@ -33809,8 +33809,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5251"
  },
  {
   "id": 5258,
@@ -33818,8 +33818,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5251"
  },
  {
   "id": 5259,
@@ -33827,8 +33827,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с просветлением SiNₓ",
   "action": "Кремний с просветлением SiNₓ · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5251"
  },
  {
   "id": 5260,
@@ -33845,8 +33845,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5261"
  },
  {
   "id": 5262,
@@ -33854,8 +33854,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5261"
  },
  {
   "id": 5263,
@@ -33863,8 +33863,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5261"
  },
  {
   "id": 5264,
@@ -33872,8 +33872,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5261"
  },
  {
   "id": 5265,
@@ -33881,8 +33881,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5261"
  },
  {
   "id": 5266,
@@ -33890,8 +33890,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5261"
  },
  {
   "id": 5267,
@@ -33899,8 +33899,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5261"
  },
  {
   "id": 5268,
@@ -33908,8 +33908,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5261"
  },
  {
   "id": 5269,
@@ -33917,8 +33917,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Кремний с двойным просветлением",
   "action": "Кремний с двойным просветлением · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5261"
  },
  {
   "id": 5270,
@@ -33935,8 +33935,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5271"
  },
  {
   "id": 5272,
@@ -33944,8 +33944,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5271"
  },
  {
   "id": 5273,
@@ -33953,8 +33953,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5271"
  },
  {
   "id": 5274,
@@ -33962,8 +33962,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5271"
  },
  {
   "id": 5275,
@@ -33971,8 +33971,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5271"
  },
  {
   "id": 5276,
@@ -33980,8 +33980,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5271"
  },
  {
   "id": 5277,
@@ -33989,8 +33989,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5271"
  },
  {
   "id": 5278,
@@ -33998,8 +33998,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5271"
  },
  {
   "id": 5279,
@@ -34007,8 +34007,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Чёрный кремний",
   "action": "Чёрный кремний · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5271"
  },
  {
   "id": 5280,
@@ -34025,8 +34025,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5281"
  },
  {
   "id": 5282,
@@ -34034,8 +34034,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5281"
  },
  {
   "id": 5283,
@@ -34043,8 +34043,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5281"
  },
  {
   "id": 5284,
@@ -34052,8 +34052,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5281"
  },
  {
   "id": 5285,
@@ -34061,8 +34061,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5281"
  },
  {
   "id": 5286,
@@ -34070,8 +34070,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5281"
  },
  {
   "id": 5287,
@@ -34079,8 +34079,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5281"
  },
  {
   "id": 5288,
@@ -34088,8 +34088,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5281"
  },
  {
   "id": 5289,
@@ -34097,8 +34097,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Текстурированный Si",
   "action": "Текстурированный Si · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5281"
  },
  {
   "id": 5290,
@@ -34115,8 +34115,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Подключить дисперсию слоёв к оптической сетке",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5291"
  },
  {
   "id": 5292,
@@ -34124,8 +34124,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Рассчитать отражение для двух поляризаций",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/filmLight.js · EQE 5291"
  },
  {
   "id": 5293,
@@ -34133,8 +34133,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Учесть многократные отражения на границах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5291"
  },
  {
   "id": 5294,
@@ -34142,8 +34142,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Построить спектральную карту поглощения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.py · EQE 5291"
  },
  {
   "id": 5295,
@@ -34151,8 +34151,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Перенести фотогенерацию на электрическую сетку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5291"
  },
  {
   "id": 5296,
@@ -34160,8 +34160,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Учесть потери носителей на поверхности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5291"
  },
  {
   "id": 5297,
@@ -34169,8 +34169,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Извлечь внешнюю квантовую эффективность",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/photoSpectrum.js · EQE 5291"
  },
  {
   "id": 5298,
@@ -34178,8 +34178,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Сравнить отклик при нормальном и наклонном падении",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5291"
  },
  {
   "id": 5299,
@@ -34187,8 +34187,8 @@
   "section": "Оптика и фотоэлектроника",
   "topic": "Резонаторный фотоприёмник",
   "action": "Резонаторный фотоприёмник · Проверить баланс падающей и выходящей мощности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/photo_spectrum.cjs · EQE 5291"
  },
  {
   "id": 5300,

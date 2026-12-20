@@ -13,9 +13,9 @@
 <script>
 'use strict';
 const groups=/*DATA*/,el=id=>document.getElementById(id),key='bsu-1501-v1',done=new Set(),rows=[];
-const lastDelivered=/*LAST*/,pendingHardware=new Set(/*PENDING*/),proof=/*PROOF*/;
-const delivered=id=>id<=lastDelivered&&!pendingHardware.has(id);
-el('delivery').textContent='Реализовано '+(lastDelivered-1500-pendingHardware.size)+' из 6000 · продолжение с '+(lastDelivered+1)+' · проверка на ПК с 4 ГБ ожидается для '+[...pendingHardware].join(', ');
+const lastDelivered=/*LAST*/,pendingTests=new Set(/*PENDING*/),proof=/*PROOF*/;
+const delivered=id=>id<=lastDelivered&&!pendingTests.has(id);
+el('delivery').textContent='Реализовано '+(lastDelivered-1500-pendingTests.size)+' из 6000 · продолжение с '+(lastDelivered+1)+' · ожидают проверки на ПК с 4 ГБ или сверки с монохроматором — '+pendingTests.size;
 let page=0;
 function load(text){
  const ids=JSON.parse(text);
@@ -56,9 +56,9 @@ function render(){
    evidence.textContent='✓ Реализовано · '+proof[r.id-1501]+(r.id>=2501?' · МЛЭ ':' · ICE ')+(1501+10*Math.floor((r.id-1501)/10));
    description.append(evidence);
   }
-  if(pendingHardware.has(r.id)){
+  if(pendingTests.has(r.id)){
    const note=document.createElement('small');
-   note.textContent=' · Ожидается физическая проверка на двухъядерном ПК с 4 ГБ';
+   note.textContent=r.id>=5110?' · Требуется измеренный спектр монохроматора':' · Ожидается физическая проверка на двухъядерном ПК с 4 ГБ';
    description.append(note);
   }
   label.append(box,num,description);list.append(label);
