@@ -67,7 +67,7 @@ $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
 // views without touching a replacement dialog opened in the same event.
 $('dialog').addEventListener('close',()=>{
-  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile')){
+  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile,#meshBlocks,#tradeRoute,#bookHTML,#matPanel')){
     $('content').replaceChildren();
   }
 });
@@ -198,6 +198,25 @@ $('add').onclick=()=>{
     const b=blocks().find(r=>r.line===line);if(b)edit(b);
   };
 };
+// Only the main calculation reuses a worker. The worker creates a fresh
+// kernel per message. Never recycle a failed, interrupted or recording job.
+let idleSolver=null,idleTimeout;
+function dropIdleSolver(){
+  clearTimeout(idleTimeout);
+  idleSolver?.terminate();idleSolver=null;
+}
+function takeSolver(){
+  clearTimeout(idleTimeout);
+  const instance=idleSolver||solverWorker();
+  idleSolver=null;return instance;
+}
+function restSolver(){
+  dropIdleSolver();
+  idleSolver=worker;worker=null;progress='';
+  idleSolver.onmessage=idleSolver.onerror=null;
+  idleTimeout=setTimeout(dropIdleSolver,10000);
+}
+window.addEventListener('pagehide',dropIdleSolver);
 function cancel(){
   worker?.terminate();worker=null;progress='';
 }
@@ -243,7 +262,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   catch(e){lastError=e.message;if(trace)trace.reason=lastError;saveRunError();statusText();stages();draw();return}
   if(trace)trace.expanded=expanded;
   const payload=record?.source??(debugStop?expanded.lines.slice(0,debugStop.limit).map(row=>row.text).join('\n'):input);
-  try{worker=solverWorker()}catch(e){lastError=tr('failed')+' · '+e.message}
+  try{worker=takeSolver()}catch(e){lastError=tr('failed')+' · '+e.message}
   statusText();stages();draw();
   if(!worker){saveRunError();return}
   const running=worker;
@@ -252,7 +271,9 @@ function run(record=null,until=null,stopAt=null,watch=null){
     if(data.cmd){
       if(trace&&data.detail?.op)trace.events.push(data.detail.op);
       liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd);statusText();refreshProgress();return}
-    cancel();lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
+    if(!data.error&&!record&&!watch&&payload.length<=65536&&Object.keys(files).length===0)restSolver();
+    else cancel();
+    lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
     if(trace){
       delete navigation().watch;
       trace.reason=lastError||tr(data.result?.stopped?'thresholdHit':'done');
