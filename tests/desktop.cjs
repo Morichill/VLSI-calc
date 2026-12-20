@@ -120,6 +120,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     const sample=await page.evaluate(()=>Array.from(maskGds([maskBox(0,0,1,1)],4,2)));
     await page.setInputFiles('#maskFile',{name:'mask.gds',mimeType:'application/octet-stream',buffer:Buffer.from(sample)});
     await page.waitForFunction(()=>maskState.format==='GDSII' && maskState.layer==='4/2');
+    await page.click('#etchFrontLab');
+    assert.equal(await page.locator('#etchFront_pair option').count(),20);
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#abbeLab');
     await page.selectOption('#abbe_mode','layout');
     await page.click('#sheetRun');
