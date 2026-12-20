@@ -145,6 +145,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sheetRun');
     assert(await page.isEnabled('#sheetJSON'));
     assert((await page.innerText('#sheetResult')).includes('CHASUM'));
+    await page.click('#carrierPathLab');
+    assert.equal(await page.locator('#carrierPath_kind option').count(),20);
+    await page.selectOption('#carrierPath_source','route');
+    await page.click('#sheetRun');
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#testKeysLab');
     assert(await page.isEnabled('#sheetCSV'));
     assert.equal(await page.locator('#sheetResult svg').count(),3);
