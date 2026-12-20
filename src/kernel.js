@@ -715,6 +715,32 @@ io.setSensiInfo=function(first,second,host=io.dialogHost){
   host('SETDLGITEMINT',handle(),0x280c,second&65535,1);
 };
 
+// InitPrintWnd_ 5470. The host owns the allocation. Never allocate using
+// the emulated, potentially wrapped, byte count in the JS heap.
+io.initPrintWnd=function(lines,host=io.dialogHost){
+  if(!host)return;
+  const bytes=Math.imul(lines,81)>>>0;
+  for(let attempt=0;attempt<2;attempt++){
+    const handle=host('GLOBALALLOC',0x42,bytes)&65535;
+    view.setUint16(0x7d8a8,handle,true);
+    if(handle)return handle;
+    host('MESSAGEBOX',host('GETFOCUS')&65535,
+      attempt?'Fatal error! \nStop Programm !!':'Not enough memory. Please end one or more Process\n bevor you press ENTER',
+      attempt?'Get Printmemory secound try':'Get Printmemory',16);
+  }
+  return 0;
+};
+io.startErrDialog=function(code,host=io.dialogHost){
+  if(!host)throw Error('MODEL');
+  const instance=view.getUint16(0x7d832,true);
+  I[0x6148c/4]=code;
+  try{
+    const proc=host('MAKE',0xab30,instance)>>>0;
+    try{host('DIALOG',instance,'ERRTXT',view.getUint16(0x7d836,true),proc)}
+    finally{host('FREE',proc)}
+  }finally{I[0x6148c/4]=4}
+};
+
 // OXID1, 4de50..4e728. Only the ABI adapter passes stack references to
 // unconverted routines. The COMMON views below are the explicit in/out state.
 function OXID1(){
@@ -2201,7 +2227,7 @@ exit43: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   break exit18;
 }
   s[t-1]=F[(0x68a74)>>2]; t--;
@@ -2554,7 +2580,7 @@ exit56: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   break exit18;
 }
   z=I[(0x7d804)>>2]-(0|0);
@@ -4180,7 +4206,7 @@ exit159: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   break exit18;
 }
   s[t-1]=F[(0x5fa08)>>2]; t--;
@@ -4481,7 +4507,7 @@ exit182: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   break exit18;
 }
   z=I[(0x7d7e4)>>2]-(0|0);
@@ -5009,7 +5035,7 @@ exit228: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   break exit18;
 }
   I[(0x7d7a8)>>2]=0xbf800000|0;
@@ -12639,7 +12665,7 @@ case 0x3968c:
   eax=(esp + 8)|0;
   edx=0x62bcc|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   z=eax=(eax^(eax))|0;
   throw Error("MODEL");
 case 0x396e9:
@@ -13444,7 +13470,7 @@ exit60: {
   I[(0x76db0)>>2]=1|0;
   localI[42]=0xbf800000|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
 }
   s[t-1]=localF[42]; t--;
   z=esp=(esp+(0xc4))|0;
@@ -15785,7 +15811,7 @@ exit100: {
   v=2; esp-=4; I[esp>>2]=v;
   eax=2|0;
   z=esp=(esp+(0x10))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
 }
   s[t-1]=1; t--;
   s[t]=s[t]/F[(esi + 0x7965c)>>2];
@@ -16107,7 +16133,7 @@ exit131: {
   eax=(esp + 0x38)|0;
   edx=0x6354c|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   z=eax=(eax^(eax))|0;
   throw Error("MODEL");
 }
@@ -16206,7 +16232,7 @@ exit136: {
   eax=(esp + 0x20)|0;
   edx=0x6354c|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   z=eax=(eax^(eax))|0;
   throw Error("MODEL");
 }
@@ -16270,7 +16296,7 @@ exit137: {
   eax=(esp + 0x40)|0;
   edx=0x6354c|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   z=eax=(eax^(eax))|0;
   throw Error("MODEL");
 }
@@ -16431,7 +16457,7 @@ exit143: {
   v=2; esp-=4; I[esp>>2]=v;
   eax=2|0;
   z=esp=(esp+(0x10))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
 }
   z=I[(esp + 0x94)>>2]-(1|0);
 exit144: {
@@ -16450,7 +16476,7 @@ exit145: {
   eax=(esp + 0x10)|0;
   edx=0x6354c|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   z=eax=(eax^(eax))|0;
   throw Error("MODEL");
 }
@@ -17732,7 +17758,7 @@ repeat21: for(;;){
   I[(0x76db0)>>2]=1|0;
   io.call("Move");
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   ebx=I[(0x749a0)>>2]|0;
   ecx=I[(0x749a4)>>2]|0;
   z=ebx=(ebx+(1))|0;
@@ -22697,7 +22723,7 @@ case 0x5404d:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebx)>>2]=1|0;
   z=esp=(esp+(0x20))|0;
   esp+=4; return;
@@ -22767,7 +22793,7 @@ case 0x5416d:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebx)>>2]=1|0;
   z=esp=(esp+(0x20))|0;
   esp+=4; return;
@@ -22842,7 +22868,7 @@ case 0x544bb:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebx)>>2]=1|0;
 case 0x54552:
   z=esp=(esp+(0x18))|0;
@@ -22942,7 +22968,7 @@ case 0x54644:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   eax=I[(esp + 0x20)>>2]|0;
   I[(eax)>>2]=1|0;
 case 0x546df:
@@ -23008,7 +23034,7 @@ case 0x54264:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebx)>>2]=1|0;
 case 0x542fb:
   z=esp=(esp+(0x18))|0;
@@ -23083,7 +23109,7 @@ case 0x54385:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebx)>>2]=1|0;
 case 0x5441c:
   z=esp=(esp+(0x1c))|0;
@@ -23491,7 +23517,7 @@ repeat8: for(;;){
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebp)>>2]=1|0;
 }
   z=esp=(esp+(0x60))|0;
@@ -23742,6 +23768,7 @@ exit23: {
 exit24: {
   if(io.cover)io.cover[249295]|=(z==0?1:2); if(z==0){break exit24};
   eax=ebx|0;
+  io.initPrintWnd(eax);
   eax=1|0;
   ebp=4|0;
   localI[14]=eax|0;
@@ -25894,7 +25921,7 @@ exit12: {
   eax=(ebp - 0x46)|0;
   z=esp=(esp+(0x14))|0;
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   eax=I[(ebp - 0x12)>>2]|0;
   I[(eax)>>2]=1|0;
   esp=(ebp + 0x82)|0;
@@ -26726,7 +26753,7 @@ case 0x31380:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   eax=I[(esp + 0x1c)>>2]|0;
   I[(eax)>>2]=1|0;
 case 0x3141b:
@@ -26776,7 +26803,7 @@ case 0x31471:
   edx=0x6278c|0;
   io.call("Move");
   eax=1|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
 case 0x314ca:
   I[(0x75410)>>2]=0|0;
   I[(0x75414)>>2]=0|0;
@@ -27257,7 +27284,7 @@ case 0x31ca5:
   io.call("Cat");
   eax=2|0;
   z=esp=(esp+(0x14))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   I[(ebp)>>2]=1|0;
 case 0x31d3d:
   z=esp=(esp+(0x30))|0;
@@ -29051,7 +29078,7 @@ case 0x33fff:
   eax=2|0;
   z=esp=(esp+(0x14))|0;
 case 0x3400e:
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   eax=I[(esp + 0xf4)>>2]|0;
   I[(eax)>>2]=1|0;
 case 0x34020:
@@ -29094,7 +29121,7 @@ case 0x34030:
   edx=0x62a98|0;
   io.call("Move");
   eax=2|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   z=eax=(eax^(eax))|0;
   throw Error("MODEL");
 case 0x340d3:
@@ -33544,7 +33571,7 @@ case 0x38d61:
 case 0x38d6b:
   eax=2|0;
   z=I[(0x6e554)>>2]=(I[(0x6e554)>>2]-(1))|0;
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   eax=I[(esp + 0x130)>>2]|0;
   I[(0x749a8)>>2]=0|0;
   I[(eax)>>2]=1|0;
@@ -34044,7 +34071,7 @@ case 0x3244f:
   eax=2|0;
   z=esp=(esp+(0x14))|0;
 case 0x324db:
-  throw Error("MODEL");
+  io.startErrDialog(eax);
   eax=I[(esp + 0x28)>>2]|0;
   I[(eax)>>2]=1|0;
 case 0x324ea:

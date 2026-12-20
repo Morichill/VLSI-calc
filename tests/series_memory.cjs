@@ -187,3 +187,25 @@ console.log('Win386 SetSensiInfo matched 15 pairs of signed controls');
  }
  assert.deepEqual(events.map(e=>e.slice(2)),[[10251,2,1],[10252,3,1],[10251,3,1],[10252,3,1]]);
 }
+
+for(const [proc,value,reply,expected,final] of require('./window_calls.json')){
+ const k=require('../src/kernel')(),events=[],v=new DataView(k.I.buffer);
+ v.setUint16(0x7d832,92,true);v.setUint16(0x7d836,91,true);
+ let calls=0;
+ k.io.dialogHost=(op,...args)=>{
+  if(op==='DIALOG')args.push(v.getUint32(0x6148c,true));
+  events.push([op,...args]);
+  if(op==='GLOBALALLOC')return ++calls>reply?0x10007:0;
+  return op==='MAKE'?reply:op==='GETFOCUS'?0x1002a:1;
+ };
+ if(proc==='InitPrintWnd_'){
+  k.io.initPrintWnd(value);
+  assert.equal(v.getUint16(0x7d8a8,true),final);
+ }else{
+  k.io.startErrDialog(value);
+  assert.equal(v.getUint32(0x6148c,true),final);
+ }
+ assert.deepEqual(events,expected);
+}
+assert.throws(()=>require('../src/kernel')().io.startErrDialog(1),/MODEL/);
+console.log('Win386 print buffer and modal errors matched 23 traces');

@@ -381,3 +381,29 @@ io.setSensiInfo=function(first,second,host=io.dialogHost){
   host('SETDLGITEMINT',handle(),0x280b,first&65535,1);
   host('SETDLGITEMINT',handle(),0x280c,second&65535,1);
 };
+
+// InitPrintWnd_ 5470. The host owns the allocation. Never allocate using
+// the emulated, potentially wrapped, byte count in the JS heap.
+io.initPrintWnd=function(lines,host=io.dialogHost){
+  if(!host)return;
+  const bytes=Math.imul(lines,81)>>>0;
+  for(let attempt=0;attempt<2;attempt++){
+    const handle=host('GLOBALALLOC',0x42,bytes)&65535;
+    view.setUint16(0x7d8a8,handle,true);
+    if(handle)return handle;
+    host('MESSAGEBOX',host('GETFOCUS')&65535,
+      attempt?'Fatal error! \nStop Programm !!':'Not enough memory. Please end one or more Process\n bevor you press ENTER',
+      attempt?'Get Printmemory secound try':'Get Printmemory',16);
+  }
+  return 0;
+};
+io.startErrDialog=function(code,host=io.dialogHost){
+  if(!host)throw Error('MODEL');
+  const instance=view.getUint16(0x7d832,true);
+  I[0x6148c/4]=code;
+  try{
+    const proc=host('MAKE',0xab30,instance)>>>0;
+    try{host('DIALOG',instance,'ERRTXT',view.getUint16(0x7d836,true),proc)}
+    finally{host('FREE',proc)}
+  }finally{I[0x6148c/4]=4}
+};
