@@ -249,6 +249,14 @@ const io=(()=>{
     for(let i=0;i<2&&n< -1022;i++){x*=2**-969;n+=969}
     return x*2**Math.max(-1022,Math.min(1023,n));
   }
+  // Watcom IF@DPOW dispatches exceptional operands to 16A58.
+  // Retain JS fallback outside the observed nonfatal zero-base case.
+  function dpow(x,y){
+    const value=Math.pow(x,y);
+    const code=x===0?0:x<0&&!Number.isInteger(y)?1:!Number.isFinite(value)?2:null;
+    if(code!==null&&io.trace)io.trace.push(['DPOW',code,x,y]);
+    return x===0&&y>0?0:value;
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
     return integerStore(r);
@@ -334,7 +342,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -1937,7 +1945,7 @@ exit11: {
   s[t-1]=F[(0x5fa5c)>>2]; t--;
   s[t+2]=s[t]/s[t+2]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   F[(edx + 0x7e4c0)>>2]=s[t]; t++;
 }
   eax=I[(0x7af70)>>2]|0;
@@ -2162,7 +2170,7 @@ exit31: {
   I[(esp + 0x17c)>>2]=eax|0;
   eax=I[(0x7afd0)>>2]|0;
   localI[83]=eax|0;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=F[(0x7d754)>>2]; t--;
   s[t-1]=s[t+0]; t--;
   s[t-1]=F[(0x7afc4)>>2]; t--;
@@ -2232,7 +2240,7 @@ exit31: {
   edx=(eax*4)|0;
   s[t-1]=F[(edx + 0x6dce0)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(0x7d774)>>2];
   F[(0x7d7a0)>>2]=s[t]; t++;
   eax=I[(edx + 0x6dcd4)>>2]|0;
@@ -2248,7 +2256,7 @@ exit33: {
   if(io.cover)io.cover[323070]|=(io.fpBranch(z,"jae")?1:2); if(io.fpBranch(z,"jae")){break exit33};
   s[t-1]=F[(edx + 0x6dcec)>>2]; t--;
   s[t-1]=F[(0x69aa4)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=F[(0x7d7a0)>>2]; t--;
   s[t]=s[t]*F[(edx + 0x6dce4)>>2];
   s[t+1]=s[t+1]*s[t]; t++;
@@ -2389,12 +2397,12 @@ exit43: {
   v=s[t]; s[t]=s[t+2]; s[t+2]=v;
   s[t-1]=s[t+2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   F[(0x7d798)>>2]=s[t];
   s[t]=s[t]+F[(0x7d79c)>>2];
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+1]=s[t+1]*s[t]; t++;
   s[t+1]=s[t+1]*s[t]; t++;
   F[(0x74978)>>2]=s[t]; t++;
@@ -2472,7 +2480,7 @@ exit48: {
   I[(esp + 0x17c)>>2]=eax|0;
   eax=I[(0x7afd0)>>2]|0;
   localI[83]=eax|0;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   F[(esp + 0x304)>>2]=s[t]; t++;
   s[t-1]=F[(0x7d754)>>2]; t--;
   s[t-1]=s[t+0]; t--;
@@ -2639,7 +2647,7 @@ exit51: {
   s[t-1]=1; t--;
   s[t]=s[t]/F[(0x7d77c)>>2];
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]-F[(0x7d798)>>2];
   eax=I[(esp + 0x198)>>2]|0;
   I[(0x74978)>>2]=eax|0;
@@ -2898,7 +2906,7 @@ exit71: {
   s[t-1]=s[t+0]; t--;
   s[t-1]=s[t+2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t];
   s[t]=s[t]*F[(esp + 0x138)>>2];
   s[t-1]=1; t--;
@@ -2990,7 +2998,7 @@ exit76: {
   s[t-1]=s[t+0]; t--;
   s[t-1]=s[t+2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t];
   s[t]=s[t]*F[(esp + 0x138)>>2];
   s[t-1]=1; t--;
@@ -3298,7 +3306,7 @@ exit97: {
   s[t]=s[t]*localF[74];
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   s[t-1]=localF[67]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x138)>>2];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
@@ -3567,7 +3575,7 @@ exit109: {
   if(io.cover)io.cover[328766]|=(io.fpBranch(z,"jbe")?1:2); if(io.fpBranch(z,"jbe")){break exit109};
   s[t-1]=F[(esp + 0xec)>>2]; t--;
   s[t-1]=localF[68]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*localF[4];
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
@@ -7284,7 +7292,7 @@ case 0x55a3f:
   if(io.cover)io.cover[350823]|=(z==0?1:2); if(z==0){pc=0x55aa7; continue};
   s[t-1]=F[(0x5ffe4)>>2]; t--;
   s[t-1]=F[(edx)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(0x5ffe8)>>2];
   F[(esp + 8)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0x14)>>2]; t--;
@@ -9108,7 +9116,7 @@ case 0x4b38c:
   s[t-1]=s[t+0]; t--;
   s[t-1]=s[t+2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t]; t++;
   s[t-1]=F[(0x5f08c)>>2]; t--;
   s[t+3]=s[t+3]*s[t]; t++;
@@ -9137,14 +9145,14 @@ case 0x4b3e4:
   I[(esp)>>2]=eax|0;
   s[t-1]=s[t+3]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+3]=s[t]; t++;
   s[t+2]=s[t+2]*s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
   s[t]=s[t]+F[(esp + 0x14)>>2];
   s[t-1]=s[t+1]; t--;
   s[t-1]=F[(esp + 0x18)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t]; t++;
   s[t-1]=F[(0x5f08c)>>2]; t--;
   s[t+3]=s[t+3]*s[t]; t++;
@@ -9236,7 +9244,7 @@ case 0x56cd0:
   s[t-1]=s[t+0]; t--;
   s[t-1]=s[t+2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t]; t++;
   s[t-1]=F[(ebx)>>2]; t--;
   s[t+3]=s[t+3]*s[t]; t++;
@@ -9262,12 +9270,12 @@ case 0x56d71:
   s[t]=s[t]*s[t+1];
   s[t-1]=s[t+2]; t--;
   s[t-1]=F[(esp + 0x10)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(esp + 8)>>2];
   s[t-1]=s[t+1]; t--;
   s[t-1]=F[(esp + 0x10)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+2]=s[t]; t++;
   s[t-1]=F[(ebx)>>2]; t--;
   s[t]=s[t]*s[t+3];
@@ -9298,7 +9306,7 @@ case 0x56d71:
   F[(ebx)>>2]=s[t]; t++;
   s[t-1]=F[(esp + 0xc)>>2]; t--;
   s[t-1]=s[t+2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(ecx)>>2];
   s[t+2]=s[t+2]+s[t]; t++;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
@@ -9349,7 +9357,7 @@ case 0x5629f:
   s[t-1]=s[t+0]; t--;
   s[t]=s[t]+F[(0x60008)>>2];
   s[t-1]=F[(esp + 4)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=F[(0x7d778)>>2]; t--;
   s[t+2]=s[t+2]*s[t]; t++;
   s[t+1]=s[t+1]*s[t]; t++;
@@ -10292,7 +10300,7 @@ case 0x3af10:
   s[t]=s[t]+view.getFloat32(0x5d713,true);
   s[t-1]=view.getFloat32(0x5d717,true); t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*view.getFloat32(0x5d71b,true);
   s[t-1]=s[t+1]; t--;
   s[t]=s[t]*view.getFloat32(0x5d71f,true);
@@ -10958,7 +10966,7 @@ case 0x3bacf:
   s[t]=s[t]+view.getFloat32(0x5d713,true);
   s[t-1]=view.getFloat32(0x5d717,true); t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*view.getFloat32(0x5d71b,true);
   s[t-1]=s[t+1]; t--;
   s[t]=s[t]*view.getFloat32(0x5d71f,true);
@@ -11596,7 +11604,7 @@ case 0x3c4bc:
   s[t]=Math.abs(s[t]);
   s[t-1]=F[(0x7e180)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(edx)>>2];
   F[(ebp)>>2]=s[t]; t++;
   z=esp=(esp+(0xf0))|0;
@@ -13000,7 +13008,7 @@ exit7: {
   localI[7]=eax|0;
   s[t-1]=F[(0x5ec34)>>2]; t--;
   s[t-1]=localF[7]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec38)>>2]/s[t];
@@ -13026,7 +13034,7 @@ exit9: {
   localI[28]=eax|0;
   s[t-1]=F[(0x5ebf0)>>2]; t--;
   s[t-1]=localF[28]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ebf4)>>2]/s[t];
@@ -13061,7 +13069,7 @@ exit13: {
   localI[27]=eax|0;
   s[t-1]=F[(0x5ec18)>>2]; t--;
   s[t-1]=localF[27]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec68)>>2]/s[t];
@@ -13093,7 +13101,7 @@ exit17: {
   localI[10]=eax|0;
   s[t-1]=F[(0x5ebf0)>>2]; t--;
   s[t-1]=localF[10]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ebf4)>>2]/s[t];
@@ -13135,7 +13143,7 @@ exit22: {
   localI[19]=eax|0;
   s[t-1]=F[(0x5ec58)>>2]; t--;
   s[t-1]=localF[19]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec5c)>>2]/s[t];
@@ -13163,7 +13171,7 @@ exit24: {
   localI[24]=eax|0;
   s[t-1]=F[(0x5ec48)>>2]; t--;
   s[t-1]=localF[24]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec4c)>>2]/s[t];
@@ -13201,7 +13209,7 @@ exit28: {
   localI[12]=eax|0;
   s[t-1]=F[(0x5ec34)>>2]; t--;
   s[t-1]=localF[12]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec38)>>2]/s[t];
@@ -13219,7 +13227,7 @@ exit30: {
   localI[37]=eax|0;
   s[t-1]=F[(0x5ec3c)>>2]; t--;
   s[t-1]=localF[37]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec40)>>2]/s[t];
@@ -13256,7 +13264,7 @@ exit35: {
   localI[31]=eax|0;
   s[t-1]=F[(0x5ec18)>>2]; t--;
   s[t-1]=localF[31]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec1c)>>2]/s[t];
@@ -13311,7 +13319,7 @@ exit39: {
   localI[14]=eax|0;
   s[t-1]=F[(0x5ec18)>>2]; t--;
   s[t-1]=localF[14]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec1c)>>2]/s[t];
@@ -13331,7 +13339,7 @@ exit39: {
   s[t]=s[t]/F[(0x5ec04)>>2];
   s[t-1]=F[(0x5ec08)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ec0c)>>2]/s[t];
@@ -13363,7 +13371,7 @@ exit42: {
   localI[34]=eax|0;
   s[t-1]=F[(0x5ebf0)>>2]; t--;
   s[t-1]=localF[34]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ebf4)>>2]/s[t];
@@ -13417,7 +13425,7 @@ exit46: {
   localI[35]=eax|0;
   s[t-1]=F[(0x5ebb0)>>2]; t--;
   s[t-1]=localF[35]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(0x5ebcc)>>2];
   localF[3]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
@@ -13433,7 +13441,7 @@ exit48: {
   localI[38]=eax|0;
   s[t-1]=F[(0x5ebb0)>>2]; t--;
   s[t-1]=localF[38]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=localF[3]/s[t];
@@ -13451,7 +13459,7 @@ exit50: {
   localI[32]=eax|0;
   s[t-1]=F[(0x5ebd0)>>2]; t--;
   s[t-1]=localF[32]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ebd4)>>2]/s[t];
@@ -13487,7 +13495,7 @@ exit53: {
   localI[15]=eax|0;
   s[t-1]=F[(0x5ebb0)>>2]; t--;
   s[t-1]=localF[15]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(0x5ebb4)>>2];
   localF[5]=s[t]; t++;
   s[t-1]=F[(0x68a8c)>>2]; t--;
@@ -13503,7 +13511,7 @@ exit55: {
   localI[13]=eax|0;
   s[t-1]=F[(0x5ebb0)>>2]; t--;
   s[t-1]=localF[13]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=localF[5]/s[t];
@@ -13521,7 +13529,7 @@ exit57: {
   localI[17]=eax|0;
   s[t-1]=F[(0x5ebb8)>>2]; t--;
   s[t-1]=localF[17]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5ebbc)>>2]/s[t];
@@ -13554,7 +13562,7 @@ exit60: {
   localI[23]=eax|0;
   s[t-1]=F[(0x5eb90)>>2]; t--;
   s[t-1]=localF[23]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5eb94)>>2]/s[t];
@@ -13575,7 +13583,7 @@ exit60: {
   s[t]=s[t]/F[(0x5eb8c)>>2];
   s[t-1]=F[(0x5eb90)>>2]; t--;
   v=s[t]; s[t]=s[t+1]; s[t+1]=v;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t+1]+s[t]; t++;
   s[t]=F[(0x5eb94)>>2]/s[t];
@@ -15659,11 +15667,11 @@ exit76: {
   s[t-1]=I[(eax*4 + 0x6978c)>>2]; t--;
   s[t-1]=F[(esp + 0x164)>>2]; t--;
   s[t-1]=F[(esp + 0x8c)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+1]=s[t+1]*s[t]; t++;
   s[t-1]=F[(esp + 0x98)>>2]; t--;
   s[t-1]=F[(esp + 0x160)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t+1]=s[t+1]*s[t]; t++;
   s[t]=s[t]+F[(esp + 0xb4)>>2];
   z=edx=(edx+(0x640))|0;
@@ -19761,7 +19769,7 @@ case 0x48270:
 case 0x4829e:
   s[t-1]=F[(0x6a164)>>2]; t--;
   s[t-1]=F[(0x5ee58)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   eax=I[(ecx)>>2]|0;
   edi=1|0;
   I[(esp + 0x10)>>2]=eax|0;
@@ -22112,7 +22120,7 @@ case 0x4a540:
   s[t-1]=F[(0x5eff8)>>2]; t--;
   eax=I[(eax)>>2]|0;
   I[(0x637c8)>>2]=eax|0;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   ebp=I[(esp + 0x94)>>2]|0;
   edi=edx|0;
   eax=I[(esp + 0x88)>>2]|0;
@@ -22500,14 +22508,14 @@ case 0x4aaf0:
   s[t-1]=F[(esp + 0xc)>>2]; t--;
   s[t]=Math.trunc(s[t]);
   s[t-1]=F[(0x5f018)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   pc=0x4ab4d; continue;
 case 0x4ab33:
   s[t-1]=1; t--;
   s[t]=s[t]-F[(esp + 0xc)>>2];
   s[t]=Math.trunc(s[t]);
   s[t-1]=F[(0x5f018)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t-1]=1; t--;
   s[t+1]=s[t]/s[t+1]; t++;
 case 0x4ab4d:
@@ -27915,7 +27923,7 @@ case 0x32bd0:
 case 0x32c0e:
   s[t-1]=I[(esp + 0xa8)>>2]; t--;
   s[t-1]=s[t+1]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]+s[t+2];
   z=I[(esp + 0xa8)>>2]=(I[(esp + 0xa8)>>2]+(1))|0;
   s[t+2]=s[t]; t++;
@@ -27943,7 +27951,7 @@ case 0x32c39:
 case 0x32c88:
   s[t-1]=I[(esp + 0xac)>>2]; t--;
   s[t-1]=s[t+1]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*s[t+2];
   s[t]=s[t]+F[(edx + 0x7eaa2)>>2];
   z=edx=(edx+(4))|0;
@@ -28008,7 +28016,7 @@ case 0x32d37:
 case 0x32d75:
   s[t-1]=I[(esp + 0xb0)>>2]; t--;
   s[t-1]=s[t+1]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]+s[t+2];
   z=I[(esp + 0xb0)>>2]=(I[(esp + 0xb0)>>2]-(1))|0;
   s[t+2]=s[t]; t++;
@@ -28043,7 +28051,7 @@ case 0x32da0:
 case 0x32e09:
   s[t-1]=I[(esp + 0xb4)>>2]; t--;
   s[t-1]=s[t+1]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*s[t+2];
   s[t-1]=F[(edx + 0x7eaa2)>>2]; t--;
   s[t]=s[t]+s[t+1];
@@ -28592,7 +28600,7 @@ case 0x33599:
 case 0x335e6:
   s[t-1]=I[(esp + 0xc0)>>2]; t--;
   s[t-1]=F[(esp + 0x64)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x40)>>2];
   z=I[(esp + 0xc0)>>2]=(I[(esp + 0xc0)>>2]-(1))|0;
   io.call("OutREAL");
@@ -28625,7 +28633,7 @@ case 0x3360f:
 case 0x33666:
   s[t-1]=I[(esp + 0xc4)>>2]; t--;
   s[t-1]=F[(esp + 0x7c)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x74)>>2];
   z=I[(esp + 0xc4)>>2]=(I[(esp + 0xc4)>>2]-(1))|0;
   io.call("OutREAL");
@@ -28647,7 +28655,7 @@ case 0x3368f:
 case 0x336ae:
   s[t-1]=I[(esp + 0xc8)>>2]; t--;
   s[t-1]=F[(esp + 0x7c)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x74)>>2];
   z=edx=(edx-(1))|0;
   z=I[(esp + 0xc8)>>2]=(I[(esp + 0xc8)>>2]+(1))|0;
@@ -28940,7 +28948,7 @@ case 0x33b51:
   if(io.cover)io.cover[211801]|=(z>=0?1:2); if(z>=0){pc=0x33b7d; continue};
   s[t-1]=I[(esp + 0xcc)>>2]; t--;
   s[t-1]=F[(esp + 0x64)>>2]; t--;
-  s[t+1]=Math.pow(s[t],s[t+1]); t++;
+  s[t+1]=io.dpow(s[t],s[t+1]); t++;
   s[t]=s[t]*F[(esp + 0x40)>>2];
   s[t]=s[t]+F[(esp + 0xf8)>>2];
   F[(esp + 0xf8)>>2]=s[t]; t++;

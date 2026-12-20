@@ -347,3 +347,16 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
   assert.equal(io.scale87(x,y),result,proc+' '+addr.toString(16));
  console.log(cases.length,'FSCALE results matched');
 }
+
+{
+ const {io}=require('../src/kernel')();
+ const cases=require('./watcom_dpow.json');
+ for(const [x,y,code,expected] of cases){
+  io.trace=[];
+  const actual=io.dpow(x,y);
+  assert.deepEqual(io.trace,code===null?[]:[['DPOW',code,x,y]]);
+  if(expected!==null)assert(Math.abs(actual-expected)<=Math.abs(expected)*2e-14);
+ }
+ assert.equal(io.dpow(-0,3),0);
+ console.log(cases.length,'Watcom DPOW results and special dispatches matched');
+}

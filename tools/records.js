@@ -205,6 +205,14 @@ const io=(()=>{
     for(let i=0;i<2&&n< -1022;i++){x*=2**-969;n+=969}
     return x*2**Math.max(-1022,Math.min(1023,n));
   }
+  // Watcom IF@DPOW dispatches exceptional operands to 16A58.
+  // Retain JS fallback outside the observed nonfatal zero-base case.
+  function dpow(x,y){
+    const value=Math.pow(x,y);
+    const code=x===0?0:x<0&&!Number.isInteger(y)?1:!Number.isFinite(value)?2:null;
+    if(code!==null&&io.trace)io.trace.push(['DPOW',code,x,y]);
+    return x===0&&y>0?0:value;
+  }
   function nint(x){
     const v=Math.fround(x),r=Math.sign(v)*Math.floor(Math.abs(v)+.5);
     return integerStore(r);
@@ -290,7 +298,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
