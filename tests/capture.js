@@ -11,7 +11,7 @@ function traceKernel(){
     const file=folder+'/traced.cjs';
     const sites=[0x42320,0x426dc];
     let index=0;
-    const start=source.indexOf('function RESDEP('),end=source.indexOf('function ',start+10);
+    const start=source.indexOf('function solveRESDEP('),end=source.indexOf('function ',start+10);
     const traced=source.slice(start,end).replaceAll('esp-=4; POISSO();',m=>{
       const site=sites[index++];
       return m+' if(io.afterPoisson)io.afterPoisson('+site+',B,I[(esp+0x12c)>>2]);';

@@ -2,11 +2,19 @@
 from collections import defaultdict
 import re
 
+def edge(i):
+    # Error tails leave RESDEP altogether. UMOD's shared -1 return is
+    # emitted inline. The RESDEP latch has two copies of min(node,last).
+    if not i.mnemonic.startswith('j'):return None
+    target=int(i.op_str,16)
+    if target in (0x14308,0x44703):return None
+    return 0x42c0c if i.address==0x43fc8 else target
+
 def scopes(ins):
     loops,exits={},{}
     for pos,i in enumerate(ins):
-        if not i.mnemonic.startswith('j'):continue
-        target=int(i.op_str,16)
+        target=edge(i)
+        if target is None:continue
         if target<=i.address:
             loops[target]=ins[pos+1].address
         else:
@@ -31,6 +39,8 @@ def scopes(ins):
 
 def structured(name,ins,translate):
     opens,names=scopes(ins)
+    if name=='UMOD':
+        yield 'const mobilityI=new Int32Array(43), mobilityF=new Float32Array(mobilityI.buffer);'
     yield f'function {name}(){{return solve{name}(I,F,io)}}'
     yield f'function solve{name}(I,F,io){{'
     # Escaping references stay in ABI storage. Compiler temporaries beyond
@@ -39,6 +49,15 @@ def structured(name,ins,translate):
         yield '  const localI=new Int32Array(88), localF=new Float32Array(localI.buffer);'
     elif name=='EPI':
         yield '  const localI=new Int32Array(35), localF=new Float32Array(localI.buffer);'
+    # Private REAL/INTEGER aliases. Keep referenced words (including
+    # POISSO arguments and Watcom string descriptors) in their ABI frame.
+    private={'RESDEP':(0x170,0x1d4),'UTH':(0x18,0x40),'UMOD':(0x18,0xc4)}
+    if name in private:
+        lo,hi=private[name]
+        if name=='UMOD':
+            yield '  const localI=mobilityI, localF=mobilityF;'
+        else:
+            yield f'  const localI=new Int32Array({(hi-lo)//4}), localF=new Float32Array(localI.buffer);'
     stack=[]
     delta=0
     for i in ins:
@@ -55,8 +74,15 @@ def structured(name,ins,translate):
         if here==0x51b36:
             yield '  if(io.timeStep)io.timeStep(F[0x69a78/4],F[0x7d79c/4],F[0x74978/4]);'
         line=translate(i)
-        if i.mnemonic.startswith('j'):
-            target=int(i.op_str,16)
+        if here==0x42e84:
+            yield '  if(io.junctionStep)io.junctionStep(ebp,I[0x749a0>>2],F[(esp+0x114)>>2],F[(esp+0xa4)>>2],F[(esp+0xf4)>>2],F[(esp+0x98)>>2],F[(esp+0x16c)>>2]);'
+        target=edge(i)
+        if i.mnemonic.startswith('j') and target is None:
+            line=line.replace('pc=0x44703; continue','s[--t]=-1; esp+=0xc8; return')
+            assert 'pc=' not in line
+        if target is not None:
+            if here==0x43fc8:
+                line=line.replace('pc=0x42c07','eax=I[0x749a4/4]; pc=0x42c0c')
             back=target<=here
             label=names[back,target]
             assert any(s[2]==label for s in stack)
@@ -87,6 +113,21 @@ def structured(name,ins,translate):
                 assert offset%4==0 and offset<0x8c
                 return 'local'+m[1]+'['+str(offset//4)+']'
             line=re.sub(r'([IF])\[\(esp(?: \+ (\w+))?\)>>2\]',slot,line)
+        elif name in private:
+            if i.mnemonic=='lea' and '[esp +' in i.op_str:
+                offset=int(i.op_str.split('+ ')[1][:-1],0)+delta
+                assert not lo<=offset<hi
+            def temporary(m):
+                index=int(m[2],0)+delta
+                if not lo<=index<hi:return m[0]
+                assert index%4==0
+                return 'local'+m[1]+'['+str((index-lo)//4)+']'
+            line=re.sub(r'([IF])\[\(esp \+ (\w+)\)>>2\]',temporary,line)
+            if (name=='RESDEP' and 0x41f16<here<0x44292) or (name=='UTH' and 0x57037<here<0x573f5):
+                if i.mnemonic=='push':delta-=4
+                if i.mnemonic=='add' and i.op_str.startswith('esp,'):delta+=int(i.op_str[5:],0)
+                if line=='esp-=4; POISSO()':delta+=36
+                if i.mnemonic.startswith('j'):assert delta==0
         if line:yield '  '+line+';'
     assert not stack and not delta
     yield '}'
