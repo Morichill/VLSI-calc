@@ -197,13 +197,13 @@ const io=(()=>{
   }
   // STEPS 2359b..235c3. The input command MACRO (98) leaves the
   // existing flag untouched. END (99) closes unit 8 only once.
-  function macroStep(cmd){
+  function macroStep(cmd,{dispatch=invoke}={}){
     const before=I[0x670c0>>2],events=[];
     if(cmd===99&&before){
       io.start();io.macroEvents=events;
       try{
         I[0x90400>>2]=-1;
-        invoke('MACOFF',[0x90400,0x670c0]);
+        dispatch('MACOFF',[0x90400,0x670c0]);
       }finally{delete io.macroEvents}
     }
     return {cmd,before,after:I[0x670c0>>2],events};

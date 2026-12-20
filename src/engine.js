@@ -181,7 +181,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   }
   // PLOTER stores earlier curves in common blocks. Preserve those between
   // sheets but keep its temporary Poisson and plotting arrays out of the solver.
-  let plotMemory=null;
+  let plotMemory=null,profileAlreadyReset=false;
   function plotInput(r){
     const args=Array.from({length:8},(_,j)=>0x90400+4*j);
     I.fill(0,0x90400/4,0x90420/4);I.fill(0,0x697ec/4,0x6982c/4);
@@ -303,7 +303,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   }
   function load(file){
     const {curves,oxide}=profile(file);
-    call('RESTTL');
+    if(!profileAlreadyReset)call('RESTTL');
     // DLMESS 2fe27..30099. Preserve the preceding grid's spacing as far
     // as possible, expanding it to fit all the input points.
     const ratio=fp(0x68a74), consumed=Math.max(fp(0x68a7c),Math.fround(oxide*ratio));
@@ -650,6 +650,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     I.fill(0,0x670c4/4,0x670f0/4);
     if(step.cmd==='END')break;
     if(!grid&&!ip(0x749a8)&&!['DATA','MACRO','STAT-R','STAT-R/W','TITLE','COMMENT','PARAMS','GRID','DOCUMENT','DMODEL','XMODEL','PDMODEL','SENSITIV','OPTIMIZE'].includes(step.cmd))fail('GRID');
+    profileAlreadyReset=steps[index-1]?.cmd==='TITLE';
     switch(step.cmd){
       case 'MACRO':case 'STAT-R/W':
         if(!Object.keys(p).length)continue;
@@ -663,7 +664,13 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
         if(bool('RESET'))report={};
         for(const key of ['COMMAND','PRO-PAR','RESULTS'])if(key in p)report[key]=bool(key);
         dirty=true;continue;
-      case 'TITLE':check('TITLE');title=p.TITLE||'';continue;
+      case 'TITLE':
+        // STEPS 23555 resets wafer variables, retaining the grid and PARAMS.
+        check('TITLE');title=p.TITLE||'';
+        call('RESTTL');
+        interfaceShift=clock=0;temperature=beam=null;gas='';
+        dirty=false;
+        continue;
       case 'GRID':
         check('XMAX DXSI');
         grid={dx:num('DXSI','um',1e-7,1e5),max:num('XMAX','um',1e-5,1e6)};
@@ -807,7 +814,7 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
   result.macros=macroLog;
   if(macroLog.length){
     I[0x670c0/4]=1;
-    result.macroExit=kernel.io.macroStep(99);
+    result.macroExit=kernel.io.macroStep(99,{dispatch:invoke});
     result.macroMessage=kernel.io.text().trim();
   }
   if(watch&&result.stopped)return result;
