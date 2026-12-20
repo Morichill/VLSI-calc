@@ -14405,8 +14405,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3101"
  },
  {
   "id": 3102,
@@ -14414,8 +14414,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3101"
  },
  {
   "id": 3103,
@@ -14423,8 +14423,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3101"
  },
  {
   "id": 3104,
@@ -14432,8 +14432,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3101"
  },
  {
   "id": 3105,
@@ -14441,8 +14441,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3101"
  },
  {
   "id": 3106,
@@ -14450,8 +14450,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3101"
  },
  {
   "id": 3107,
@@ -14459,8 +14459,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3101"
  },
  {
   "id": 3108,
@@ -14468,8 +14468,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3101"
  },
  {
   "id": 3109,
@@ -14477,8 +14477,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3101"
  },
  {
   "id": 3110,
@@ -14486,8 +14486,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Al",
   "action": "Магнетрон Al · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3101"
  },
  {
   "id": 3111,
@@ -14495,8 +14495,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3111"
  },
  {
   "id": 3112,
@@ -14504,8 +14504,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3111"
  },
  {
   "id": 3113,
@@ -14513,8 +14513,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3111"
  },
  {
   "id": 3114,
@@ -14522,8 +14522,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3111"
  },
  {
   "id": 3115,
@@ -14531,8 +14531,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3111"
  },
  {
   "id": 3116,
@@ -14540,8 +14540,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3111"
  },
  {
   "id": 3117,
@@ -14549,8 +14549,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3111"
  },
  {
   "id": 3118,
@@ -14558,8 +14558,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3111"
  },
  {
   "id": 3119,
@@ -14567,8 +14567,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3111"
  },
  {
   "id": 3120,
@@ -14576,8 +14576,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cu",
   "action": "Магнетрон Cu · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3111"
  },
  {
   "id": 3121,
@@ -14585,8 +14585,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3121"
  },
  {
   "id": 3122,
@@ -14594,8 +14594,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3121"
  },
  {
   "id": 3123,
@@ -14603,8 +14603,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3121"
  },
  {
   "id": 3124,
@@ -14612,8 +14612,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3121"
  },
  {
   "id": 3125,
@@ -14621,8 +14621,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3121"
  },
  {
   "id": 3126,
@@ -14630,8 +14630,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3121"
  },
  {
   "id": 3127,
@@ -14639,8 +14639,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3121"
  },
  {
   "id": 3128,
@@ -14648,8 +14648,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3121"
  },
  {
   "id": 3129,
@@ -14657,8 +14657,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3121"
  },
  {
   "id": 3130,
@@ -14666,8 +14666,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ti",
   "action": "Магнетрон Ti · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3121"
  },
  {
   "id": 3131,
@@ -14675,8 +14675,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3131"
  },
  {
   "id": 3132,
@@ -14684,8 +14684,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3131"
  },
  {
   "id": 3133,
@@ -14693,8 +14693,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3131"
  },
  {
   "id": 3134,
@@ -14702,8 +14702,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3131"
  },
  {
   "id": 3135,
@@ -14711,8 +14711,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3131"
  },
  {
   "id": 3136,
@@ -14720,8 +14720,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3131"
  },
  {
   "id": 3137,
@@ -14729,8 +14729,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3131"
  },
  {
   "id": 3138,
@@ -14738,8 +14738,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3131"
  },
  {
   "id": 3139,
@@ -14747,8 +14747,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3131"
  },
  {
   "id": 3140,
@@ -14756,8 +14756,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон W",
   "action": "Магнетрон W · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3131"
  },
  {
   "id": 3141,
@@ -14765,8 +14765,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3141"
  },
  {
   "id": 3142,
@@ -14774,8 +14774,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3141"
  },
  {
   "id": 3143,
@@ -14783,8 +14783,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3141"
  },
  {
   "id": 3144,
@@ -14792,8 +14792,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3141"
  },
  {
   "id": 3145,
@@ -14801,8 +14801,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3141"
  },
  {
   "id": 3146,
@@ -14810,8 +14810,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3141"
  },
  {
   "id": 3147,
@@ -14819,8 +14819,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3141"
  },
  {
   "id": 3148,
@@ -14828,8 +14828,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3141"
  },
  {
   "id": 3149,
@@ -14837,8 +14837,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3141"
  },
  {
   "id": 3150,
@@ -14846,8 +14846,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ta",
   "action": "Магнетрон Ta · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3141"
  },
  {
   "id": 3151,
@@ -14855,8 +14855,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3151"
  },
  {
   "id": 3152,
@@ -14864,8 +14864,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3151"
  },
  {
   "id": 3153,
@@ -14873,8 +14873,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3151"
  },
  {
   "id": 3154,
@@ -14882,8 +14882,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3151"
  },
  {
   "id": 3155,
@@ -14891,8 +14891,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3151"
  },
  {
   "id": 3156,
@@ -14900,8 +14900,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3151"
  },
  {
   "id": 3157,
@@ -14909,8 +14909,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3151"
  },
  {
   "id": 3158,
@@ -14918,8 +14918,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3151"
  },
  {
   "id": 3159,
@@ -14927,8 +14927,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3151"
  },
  {
   "id": 3160,
@@ -14936,8 +14936,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Mo",
   "action": "Магнетрон Mo · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3151"
  },
  {
   "id": 3161,
@@ -14945,8 +14945,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3161"
  },
  {
   "id": 3162,
@@ -14954,8 +14954,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3161"
  },
  {
   "id": 3163,
@@ -14963,8 +14963,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3161"
  },
  {
   "id": 3164,
@@ -14972,8 +14972,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3161"
  },
  {
   "id": 3165,
@@ -14981,8 +14981,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3161"
  },
  {
   "id": 3166,
@@ -14990,8 +14990,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3161"
  },
  {
   "id": 3167,
@@ -14999,8 +14999,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3161"
  },
  {
   "id": 3168,
@@ -15008,8 +15008,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3161"
  },
  {
   "id": 3169,
@@ -15017,8 +15017,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3161"
  },
  {
   "id": 3170,
@@ -15026,8 +15026,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Ni",
   "action": "Магнетрон Ni · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3161"
  },
  {
   "id": 3171,
@@ -15035,8 +15035,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3171"
  },
  {
   "id": 3172,
@@ -15044,8 +15044,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3171"
  },
  {
   "id": 3173,
@@ -15053,8 +15053,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3171"
  },
  {
   "id": 3174,
@@ -15062,8 +15062,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3171"
  },
  {
   "id": 3175,
@@ -15071,8 +15071,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3171"
  },
  {
   "id": 3176,
@@ -15080,8 +15080,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3171"
  },
  {
   "id": 3177,
@@ -15089,8 +15089,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3171"
  },
  {
   "id": 3178,
@@ -15098,8 +15098,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3171"
  },
  {
   "id": 3179,
@@ -15107,8 +15107,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3171"
  },
  {
   "id": 3180,
@@ -15116,8 +15116,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Cr",
   "action": "Магнетрон Cr · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3171"
  },
  {
   "id": 3181,
@@ -15125,8 +15125,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3181"
  },
  {
   "id": 3182,
@@ -15134,8 +15134,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3181"
  },
  {
   "id": 3183,
@@ -15143,8 +15143,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3181"
  },
  {
   "id": 3184,
@@ -15152,8 +15152,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3181"
  },
  {
   "id": 3185,
@@ -15161,8 +15161,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3181"
  },
  {
   "id": 3186,
@@ -15170,8 +15170,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3181"
  },
  {
   "id": 3187,
@@ -15179,8 +15179,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3181"
  },
  {
   "id": 3188,
@@ -15188,8 +15188,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3181"
  },
  {
   "id": 3189,
@@ -15197,8 +15197,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3181"
  },
  {
   "id": 3190,
@@ -15206,8 +15206,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон Si",
   "action": "Магнетрон Si · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3181"
  },
  {
   "id": 3191,
@@ -15215,8 +15215,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3191"
  },
  {
   "id": 3192,
@@ -15224,8 +15224,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3191"
  },
  {
   "id": 3193,
@@ -15233,8 +15233,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3191"
  },
  {
   "id": 3194,
@@ -15242,8 +15242,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3191"
  },
  {
   "id": 3195,
@@ -15251,8 +15251,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3191"
  },
  {
   "id": 3196,
@@ -15260,8 +15260,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3191"
  },
  {
   "id": 3197,
@@ -15269,8 +15269,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3191"
  },
  {
   "id": 3198,
@@ -15278,8 +15278,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3191"
  },
  {
   "id": 3199,
@@ -15287,8 +15287,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3191"
  },
  {
   "id": 3200,
@@ -15296,8 +15296,8 @@
   "section": "Физическое осаждение",
   "topic": "Магнетрон ITO",
   "action": "Магнетрон ITO · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3191"
  },
  {
   "id": 3201,
@@ -15305,8 +15305,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3201"
  },
  {
   "id": 3202,
@@ -15314,8 +15314,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3201"
  },
  {
   "id": 3203,
@@ -15323,8 +15323,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3201"
  },
  {
   "id": 3204,
@@ -15332,8 +15332,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3201"
  },
  {
   "id": 3205,
@@ -15341,8 +15341,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3201"
  },
  {
   "id": 3206,
@@ -15350,8 +15350,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3201"
  },
  {
   "id": 3207,
@@ -15359,8 +15359,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3201"
  },
  {
   "id": 3208,
@@ -15368,8 +15368,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3201"
  },
  {
   "id": 3209,
@@ -15377,8 +15377,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3201"
  },
  {
   "id": 3210,
@@ -15386,8 +15386,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TiN",
   "action": "Реактивный TiN · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3201"
  },
  {
   "id": 3211,
@@ -15395,8 +15395,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3211"
  },
  {
   "id": 3212,
@@ -15404,8 +15404,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3211"
  },
  {
   "id": 3213,
@@ -15413,8 +15413,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3211"
  },
  {
   "id": 3214,
@@ -15422,8 +15422,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3211"
  },
  {
   "id": 3215,
@@ -15431,8 +15431,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3211"
  },
  {
   "id": 3216,
@@ -15440,8 +15440,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3211"
  },
  {
   "id": 3217,
@@ -15449,8 +15449,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3211"
  },
  {
   "id": 3218,
@@ -15458,8 +15458,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3211"
  },
  {
   "id": 3219,
@@ -15467,8 +15467,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3211"
  },
  {
   "id": 3220,
@@ -15476,8 +15476,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный TaN",
   "action": "Реактивный TaN · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3211"
  },
  {
   "id": 3221,
@@ -15485,8 +15485,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3221"
  },
  {
   "id": 3222,
@@ -15494,8 +15494,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3221"
  },
  {
   "id": 3223,
@@ -15503,8 +15503,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3221"
  },
  {
   "id": 3224,
@@ -15512,8 +15512,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3221"
  },
  {
   "id": 3225,
@@ -15521,8 +15521,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3221"
  },
  {
   "id": 3226,
@@ -15530,8 +15530,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3221"
  },
  {
   "id": 3227,
@@ -15539,8 +15539,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3221"
  },
  {
   "id": 3228,
@@ -15548,8 +15548,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3221"
  },
  {
   "id": 3229,
@@ -15557,8 +15557,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3221"
  },
  {
   "id": 3230,
@@ -15566,8 +15566,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный AlN",
   "action": "Реактивный AlN · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3221"
  },
  {
   "id": 3231,
@@ -15575,8 +15575,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3231"
  },
  {
   "id": 3232,
@@ -15584,8 +15584,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3231"
  },
  {
   "id": 3233,
@@ -15593,8 +15593,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3231"
  },
  {
   "id": 3234,
@@ -15602,8 +15602,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3231"
  },
  {
   "id": 3235,
@@ -15611,8 +15611,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3231"
  },
  {
   "id": 3236,
@@ -15620,8 +15620,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3231"
  },
  {
   "id": 3237,
@@ -15629,8 +15629,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3231"
  },
  {
   "id": 3238,
@@ -15638,8 +15638,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3231"
  },
  {
   "id": 3239,
@@ -15647,8 +15647,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3231"
  },
  {
   "id": 3240,
@@ -15656,8 +15656,8 @@
   "section": "Физическое осаждение",
   "topic": "Реактивный SiOₓ",
   "action": "Реактивный SiOₓ · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3231"
  },
  {
   "id": 3241,
@@ -15665,8 +15665,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3241"
  },
  {
   "id": 3242,
@@ -15674,8 +15674,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3241"
  },
  {
   "id": 3243,
@@ -15683,8 +15683,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3241"
  },
  {
   "id": 3244,
@@ -15692,8 +15692,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3241"
  },
  {
   "id": 3245,
@@ -15701,8 +15701,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3241"
  },
  {
   "id": 3246,
@@ -15710,8 +15710,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3241"
  },
  {
   "id": 3247,
@@ -15719,8 +15719,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3241"
  },
  {
   "id": 3248,
@@ -15728,8 +15728,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3241"
  },
  {
   "id": 3249,
@@ -15737,8 +15737,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3241"
  },
  {
   "id": 3250,
@@ -15746,8 +15746,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Al",
   "action": "Электронный луч Al · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3241"
  },
  {
   "id": 3251,
@@ -15755,8 +15755,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3251"
  },
  {
   "id": 3252,
@@ -15764,8 +15764,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3251"
  },
  {
   "id": 3253,
@@ -15773,8 +15773,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3251"
  },
  {
   "id": 3254,
@@ -15782,8 +15782,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3251"
  },
  {
   "id": 3255,
@@ -15791,8 +15791,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3251"
  },
  {
   "id": 3256,
@@ -15800,8 +15800,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3251"
  },
  {
   "id": 3257,
@@ -15809,8 +15809,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3251"
  },
  {
   "id": 3258,
@@ -15818,8 +15818,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3251"
  },
  {
   "id": 3259,
@@ -15827,8 +15827,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3251"
  },
  {
   "id": 3260,
@@ -15836,8 +15836,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Au",
   "action": "Электронный луч Au · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3251"
  },
  {
   "id": 3261,
@@ -15845,8 +15845,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3261"
  },
  {
   "id": 3262,
@@ -15854,8 +15854,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3261"
  },
  {
   "id": 3263,
@@ -15863,8 +15863,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3261"
  },
  {
   "id": 3264,
@@ -15872,8 +15872,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3261"
  },
  {
   "id": 3265,
@@ -15881,8 +15881,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3261"
  },
  {
   "id": 3266,
@@ -15890,8 +15890,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3261"
  },
  {
   "id": 3267,
@@ -15899,8 +15899,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3261"
  },
  {
   "id": 3268,
@@ -15908,8 +15908,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3261"
  },
  {
   "id": 3269,
@@ -15917,8 +15917,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3261"
  },
  {
   "id": 3270,
@@ -15926,8 +15926,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ti",
   "action": "Электронный луч Ti · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3261"
  },
  {
   "id": 3271,
@@ -15935,8 +15935,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3271"
  },
  {
   "id": 3272,
@@ -15944,8 +15944,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3271"
  },
  {
   "id": 3273,
@@ -15953,8 +15953,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3271"
  },
  {
   "id": 3274,
@@ -15962,8 +15962,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3271"
  },
  {
   "id": 3275,
@@ -15971,8 +15971,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3271"
  },
  {
   "id": 3276,
@@ -15980,8 +15980,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3271"
  },
  {
   "id": 3277,
@@ -15989,8 +15989,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3271"
  },
  {
   "id": 3278,
@@ -15998,8 +15998,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3271"
  },
  {
   "id": 3279,
@@ -16007,8 +16007,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3271"
  },
  {
   "id": 3280,
@@ -16016,8 +16016,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Cr",
   "action": "Электронный луч Cr · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3271"
  },
  {
   "id": 3281,
@@ -16025,8 +16025,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3281"
  },
  {
   "id": 3282,
@@ -16034,8 +16034,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3281"
  },
  {
   "id": 3283,
@@ -16043,8 +16043,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3281"
  },
  {
   "id": 3284,
@@ -16052,8 +16052,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3281"
  },
  {
   "id": 3285,
@@ -16061,8 +16061,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3281"
  },
  {
   "id": 3286,
@@ -16070,8 +16070,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3281"
  },
  {
   "id": 3287,
@@ -16079,8 +16079,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3281"
  },
  {
   "id": 3288,
@@ -16088,8 +16088,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3281"
  },
  {
   "id": 3289,
@@ -16097,8 +16097,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3281"
  },
  {
   "id": 3290,
@@ -16106,8 +16106,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Ni",
   "action": "Электронный луч Ni · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3281"
  },
  {
   "id": 3291,
@@ -16115,8 +16115,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Восстановить угловую диаграмму по серии свидетелей",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3291"
  },
  {
   "id": 3292,
@@ -16124,8 +16124,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Задать неоднородное распределение эмиссии по источнику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3291"
  },
  {
   "id": 3293,
@@ -16133,8 +16133,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Рассчитать потери на экранах камеры",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3291"
  },
  {
   "id": 3294,
@@ -16142,8 +16142,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Добавить трассировку с конечной шириной источника",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pvdTrace.js · PVD 3291"
  },
  {
   "id": 3295,
@@ -16151,8 +16151,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Учесть вращение и наклон подложки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3291"
  },
  {
   "id": 3296,
@@ -16160,8 +16160,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Построить карту потока на рельефе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3291"
  },
  {
   "id": 3297,
@@ -16169,8 +16169,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Рассчитать покрытие дна и боковой стенки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3291"
  },
  {
   "id": 3298,
@@ -16178,8 +16178,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Оценить отношение полезного потока к полному",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3291"
  },
  {
   "id": 3299,
@@ -16187,8 +16187,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Подогнать коэффициент захвата по кварцевому датчику",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/growth.cjs · PVD 3291"
  },
  {
   "id": 3300,
@@ -16196,8 +16196,8 @@
   "section": "Физическое осаждение",
   "topic": "Электронный луч Si",
   "action": "Электронный луч Si · Проверить толщину на свидетеле вне калибровки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pvd_trace.py · PVD 3291"
  },
  {
   "id": 3301,
