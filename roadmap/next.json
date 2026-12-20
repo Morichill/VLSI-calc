@@ -7205,8 +7205,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2301"
  },
  {
   "id": 2302,
@@ -7214,8 +7214,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2301"
  },
  {
   "id": 2303,
@@ -7223,8 +7223,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2301"
  },
  {
   "id": 2304,
@@ -7232,8 +7232,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2301"
  },
  {
   "id": 2305,
@@ -7241,8 +7241,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 2301"
  },
  {
   "id": 2306,
@@ -7250,8 +7250,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/ui.js · ICE 2301"
  },
  {
   "id": 2307,
@@ -7259,8 +7259,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2301"
  },
  {
   "id": 2308,
@@ -7268,8 +7268,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2301"
  },
  {
   "id": 2309,
@@ -7286,8 +7286,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Холодный старт",
   "action": "Холодный старт · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2301"
  },
  {
   "id": 2311,
@@ -7295,8 +7295,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2311"
  },
  {
   "id": 2312,
@@ -7304,8 +7304,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2311"
  },
  {
   "id": 2313,
@@ -7313,8 +7313,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2311"
  },
  {
   "id": 2314,
@@ -7322,8 +7322,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2311"
  },
  {
   "id": 2315,
@@ -7331,8 +7331,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 2311"
  },
  {
   "id": 2316,
@@ -7340,8 +7340,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.js · ICE 2311"
  },
  {
   "id": 2317,
@@ -7349,8 +7349,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2311"
  },
  {
   "id": 2318,
@@ -7358,8 +7358,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2311"
  },
  {
   "id": 2319,
@@ -7376,8 +7376,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Открытие тяжёлого проекта",
   "action": "Открытие тяжёлого проекта · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2311"
  },
  {
   "id": 2321,
@@ -7385,8 +7385,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2321"
  },
  {
   "id": 2322,
@@ -7394,8 +7394,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2321"
  },
  {
   "id": 2323,
@@ -7403,8 +7403,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2321"
  },
  {
   "id": 2324,
@@ -7412,8 +7412,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2321"
  },
  {
   "id": 2325,
@@ -7421,8 +7421,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/solverWire.js · ICE 2321"
  },
  {
   "id": 2326,
@@ -7430,8 +7430,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/solverWire.js · ICE 2321"
  },
  {
   "id": 2327,
@@ -7439,8 +7439,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2321"
  },
  {
   "id": 2328,
@@ -7448,8 +7448,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2321"
  },
  {
   "id": 2329,
@@ -7466,8 +7466,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Длинный маршрут окисления",
   "action": "Длинный маршрут окисления · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2321"
  },
  {
   "id": 2331,
@@ -7475,8 +7475,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Создать фиксированную нагрузку для Win 10",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2331"
  },
  {
   "id": 2332,
@@ -7484,8 +7484,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Измерить пик рабочего набора всех процессов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2331"
  },
  {
   "id": 2333,
@@ -7493,8 +7493,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Разделить время процессора и ожидание ввода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2331"
  },
  {
   "id": 2334,
@@ -7502,8 +7502,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Найти удерживаемые объекты после пяти повторов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.json · ICE 2331"
  },
  {
   "id": 2335,
@@ -7511,8 +7511,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Убрать самую крупную временную копию",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/solverWire.js · ICE 2331"
  },
  {
   "id": 2336,
@@ -7520,8 +7520,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Ввести измеряемый предел размера кэша операции",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/solverWire.js · ICE 2331"
  },
  {
   "id": 2337,
@@ -7529,8 +7529,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Проверить отзывчивость при дефиците памяти",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2331"
  },
  {
   "id": 2338,
@@ -7538,8 +7538,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Сравнить численный результат обычного и компактного режимов",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.cjs · ICE 2331"
  },
  {
   "id": 2339,
@@ -7556,8 +7556,8 @@
   "section": "Режим для 4 ГБ",
   "topic": "Пересчёт активной вкладки",
   "action": "Пересчёт активной вкладки · Закрепить пределы регрессии в журнале сборки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/startup.py · ICE 2331"
  },
  {
   "id": 2341,

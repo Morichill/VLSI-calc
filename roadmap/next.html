@@ -13,8 +13,9 @@
 <script>
 'use strict';
 const groups=/*DATA*/,el=id=>document.getElementById(id),key='bsu-1501-v1',done=new Set(),rows=[];
-const lastDelivered=/*LAST*/,proof=/*PROOF*/;
-el('delivery').textContent='Реализовано '+(lastDelivered-1500)+' из 6000 · следующий пункт '+(lastDelivered+1);
+const lastDelivered=/*LAST*/,pendingHardware=new Set(/*PENDING*/),proof=/*PROOF*/;
+const delivered=id=>id<=lastDelivered&&!pendingHardware.has(id);
+el('delivery').textContent='Реализовано '+(lastDelivered-1500-pendingHardware.size)+' из 6000 · продолжение с '+(lastDelivered+1)+' · проверка на ПК с 4 ГБ ожидается для '+[...pendingHardware].join(', ');
 let page=0;
 function load(text){
  const ids=JSON.parse(text);
@@ -33,7 +34,7 @@ for(const [wave,title,topics,actions] of groups)for(const topic of topics)for(co
 function render(){
  const words=el('search').value.trim().toLowerCase().split(/\s+/),w=el('wave').value,state=el('state').value;
  const filter=el('deliveryFilter').value;
- const matches=rows.filter(r=>(!filter||(r.id<=lastDelivered?'yes':'no')===filter)&&(!w||r.wave===w)&&(!state||+state===+done.has(r.id))&&words.every(t=>r.text.includes(t)));
+ const matches=rows.filter(r=>(!filter||(delivered(r.id)?'yes':'no')===filter)&&(!w||r.wave===w)&&(!state||+state===+done.has(r.id))&&words.every(t=>r.text.includes(t)));
  const pages=Math.max(1,Math.ceil(matches.length/50));
  page=Math.max(0,Math.min(page,pages-1));
  el('count').textContent=matches.length+' найдено · '+done.size+' отмечено · '+(page+1)+' / '+pages;
@@ -49,11 +50,16 @@ function render(){
   box.type='checkbox';box.checked=done.has(r.id);box.id='s'+r.id;num.textContent=r.id;
   box.onchange=()=>{box.checked?done.add(r.id):done.delete(r.id);store();render();el(box.id)?.focus({preventScroll:true})};
   const description=document.createElement('span');description.textContent=r.action;
-  if(r.id<=lastDelivered){
+  if(delivered(r.id)){
    const evidence=document.createElement('small');
    evidence.style.display='block';
    evidence.textContent='✓ Реализовано · '+proof[r.id-1501]+' · ICE '+(1501+10*Math.floor((r.id-1501)/10));
    description.append(evidence);
+  }
+  if(pendingHardware.has(r.id)){
+   const note=document.createElement('small');
+   note.textContent=' · Ожидается физическая проверка на двухъядерном ПК с 4 ГБ';
+   description.append(note);
   }
   label.append(box,num,description);list.append(label);
  }
