@@ -59,6 +59,10 @@ function cvdFlow(p){
   const before=totals(inlet),after=totals(outlet);
   balances.push({y_mm:y*1000,outlet,error:before.map((v,i)=>(after[i]-v)/(v||1))});
  }
+ return {...cvdProfile(p,dx,rows,balances),P,M,atoms,reactions,inlet,km,crossover:cross(),
+  layers:[{name:M,h:depMean(rows.map(v=>v.h_nm))}]};
+}
+function cvdProfile(p,dx,rows,balances){
  const line=rows.filter(v=>v.y_mm===0);
  const samples=p.samples? p.samples.split(/\r?\n/).filter(v=>v.trim()).map(s=>{
   const pair=s.trim().split(/[,;\s]+/);
@@ -71,14 +75,14 @@ function cvdFlow(p){
  }):[];
  labCheck(samples.length<=500);
  const mean=depMean(rows.map(v=>v.h_nm));
- return {P,M,atoms,reactions,inlet,balances,rows,line,samples,mean,km,crossover:cross(),
+ return {balances,rows,line,samples,mean,
   maxError:Math.max(...balances.flatMap(b=>b.error.map(Math.abs))),
   rmse:samples.length?Math.sqrt(depMean(samples.map(s=>s.error**2))):null,
-  clipped:rows.filter(v=>v.limited).length,layers:[{name:M,h:mean}]};
+  clipped:rows.filter(v=>v.limited).length};
 }
-function cvdScan(p){
- const low=cvdFlow({...p,T:p.T-p.spread,samples:''}),high=cvdFlow({...p,T:p.T+p.spread,samples:''});
- const r=cvdFlow(p);
+function cvdScan(p,solve=cvdFlow){
+ const low=solve({...p,T:p.T-p.spread,samples:''}),high=solve({...p,T:p.T+p.spread,samples:''});
+ const r=solve(p);
  return {...r,low:low.mean,high:high.mean,slope:(high.mean-low.mean)/(2*p.spread)};
 }
 function cvdView(r){
@@ -86,7 +90,7 @@ function cvdView(r){
  const map=r.rows.map(v=>'<rect x="'+(50+100*v.x_mm/d-50/41)+'" y="'+(50-100*v.y_mm/d-50/21)+'" width="2.45" height="4.78" fill="hsl('+(230-210*v.rate_nm_s/(max||1))+' 74% 44%)"><title>'+[v.x_mm,v.y_mm,v.rate_nm_s].map(z=>labNumber(z,4)).join(', ')+'</title></rect>').join('');
  const graph=r.reactions.map(({phase,nu})=>{
   const side=sign=>Object.entries(nu).filter(([,v])=>v*sign>0).map(([k,v])=>
-   (Math.abs(v)>1?Math.abs(v)+' ':'')+(k==='cluster'?'('+r.P+')₂*':k===r.M?k+'(s)':k)).join(' + ');
+   (Math.abs(v)!==1?labNumber(Math.abs(v),5)+' ':'')+(k==='cluster'?'('+r.P+')₂*':k===r.M||r.solids?.includes(k)?k+'(s)':k)).join(' + ');
   return '<p>'+t(phase==='gas'?'Газ|Gas|气相':'Поверхность|Surface|表面')+' · '+side(-1)+' → '+side(1)+'</p>';
  }).join('');
  return graph+labMetrics({'h, nm':r.mean,'km, m/s':r.km,'Da = 1, K':r.crossover,
@@ -97,6 +101,8 @@ function cvdView(r){
   depCurve(r.line,'x_mm',['h_nm'],'x, mm','nm')+
   depCurve(r.line,'x_mm',['C','surface'],'x, mm','mol/m³')+
   depCurve(r.line,'x_mm',['free','Da'],'x, mm','θ, Da')+
+  (r.alloy?depCurve(r.line,'x_mm',['xGe'],'x, mm','Ge'):'')+
+  (r.Q?depCurve(r.line,'x_mm',['B','surfaceB'],'x, mm',r.Q+' mol/m³'):'')+
   (new Set(r.samples.map(v=>v.x_mm)).size>1?depCurve([...r.samples].sort((a,b)=>a.x_mm-b.x_mm),'x_mm',['model','measured'],'x, mm','nm'):'')+
   (r.samples.length?rsTable(r.samples):'');
 }
