@@ -1,0 +1,126 @@
+'use strict';
+// Logical distances in centimetres through the Watcom REAL*4 interface.
+function winDecade(x,y,offset,exponent){
+  const f=Math.fround;
+  x=f(x);y=f(y);
+  return [['M',x,y],['L',f(x+0.25),y],['T',f(x+f(-1.3)),y,'10',0],
+    ['T',f(x+f(-0.8)),f(y+f(offset)),String(exponent).padStart(2),0],['M',x,y]];
+}
+// PLCUR1 returns to the lower axis at a nonpositive sample. Crossing
+// the plotting window interpolates log concentration, never raw dose.
+function winCurve(xs,values,a,b,top,n,boundary=-1){
+  const commands=[],f=Math.fround,unit=f((b-a)/14.75),decade=f(n/16);
+  let last=null,pen=null,gap=false;
+  const emit=(kind,x,y)=>{
+    const point=[f(x),f(y)];
+    if(kind!=='M'||!pen||pen[0]!==point[0]||pen[1]!==point[1])commands.push([kind,...point]);
+    pen=point;
+  };
+  const inside=([x,y])=>x>=2.125&&x<=16.875&&y>=3.5&&y<=19.5;
+  for(let j=0;j<xs.length;j++){
+    if(j===boundary){last=null;gap=false;pen=null}
+    const value=f(values[j]),x=f(2.125+f(xs[j]-a)/unit);
+    if(!(value>0)||!Number.isFinite(x+value)){
+      if(last&&inside(last))emit('L',last[0],3.5);
+      last=null;pen=null;gap=true;
+      continue;
+    }
+    const y=f(3.5+(Math.log10(value)-top+n)/decade);
+    if(!last){
+      if(inside([x,y])){
+        if(gap)emit('M',x,3.5);
+        emit(gap?'L':'M',x,y);
+      }
+    }else{
+      const [u,v]=last,dx=x-u,dy=y-v;
+      let lo=0,hi=1;
+      for(const [p,q] of [[-dx,u-2.125],[dx,16.875-u],[-dy,v-3.5],[dy,19.5-v]]){
+        if(p<0)lo=Math.max(lo,q/p);
+        else if(p>0)hi=Math.min(hi,q/p);
+        else if(q<0)hi=-1;
+      }
+      if(lo<=hi){
+        emit('M',u+dx*lo,v+dy*lo);
+        emit('L',u+dx*hi,v+dy*hi);
+      }else pen=null;
+    }
+    last=[x,y];gap=false;
+  }
+  return commands;
+}
+function winCommands(r){
+  const test=!r,commands=[['M',.25,.25],['L',19.25,.25],['L',19.25,24.25],['L',.25,24.25],['L',.25,.25],
+    ['M',2.125,3.5],['L',16.875,3.5],['L',16.875,19.75],['T',2.125,21,test?'ICECREM':String(r.title||'ICECREM').slice(0,37),0],
+    ['T',1,10,'cm-3',1]];
+  const n=test?4:Math.max(1,Math.min(16,r.decades||6));
+  let top=18;
+  if(r){
+    let peak=1;
+    for(const c of r.curves)for(const v of c.y)peak=Math.max(v,peak);
+    top=Math.ceil(Math.log10(r.plotStyle?.REPMAX||peak));
+  }
+  for(let j=0;j<=n;j++)commands.push(...winDecade(2.125,3.5+16*j/n,16/n<1?.2:.4,top-n+j));
+  if(test){
+    commands.push(...winCurve([0,1,2,3,4,5,6],[1e15,1e16,-1e16,1e17,1e16,0,1e15],0,6,18,4));
+    commands.push(...winCurve([0,1,2,3,4],[1e15,1e16,1e17,1e16,1e15],.5,3.5,18,4));
+  }
+  if(r){
+    const [a,b]=r.window||[0,r.x.at(-1)];
+    commands.push(['M',2.125,3.5],['L',2.125,19.75],['L',16.875,19.75]);
+    for(let j=0;j<=4;j++)commands.push(['T',1.75+14.75*j/4,2.3,Number((a+(b-a)*j/4).toPrecision(3)).toString(),0]);
+    commands.push(['T',8,1,'x [µm]',0]);
+    let i=0;
+    for(const c of r.curves){
+      commands.push(['P',++i],['T',2.125+(i-1)*2.4,20,c.symbol,0]);
+      commands.push(...winCurve(r.x,c.y,a,b,top,n,r.no));
+    }
+  }
+  return commands;
+}
+function winVector(commands,settings,dpi,mode,pen){
+  const sizes={A4:[210,297],A3:[297,420],Letter:[215.9,279.4]};
+  const [width,height]=settings.dir==='landscape'?[...sizes[settings.size]].reverse():sizes[settings.size];
+  const margin=settings.margin,dot=25.4/dpi;
+  const w=Math.floor((width-2*margin)*dpi/25.4),h=Math.floor((height-2*margin)*dpi/25.4);
+  if(!(w>0&&h>0&&dpi>0&&pen>=0))throw RangeError('Win386');
+  const palette=[0,255,65280,8323199,16744319,16711935,65535];
+  const sheet=[['CREATEMETAFILE',0],['CREATEMETAFILE',0],['SETWINDOWEXT',1,2000,-2600],
+    ['SETWINDOWORG',1,-50,2550],...palette.map(color=>['CREATEPEN',0,pen,color])];
+  const short=v=>(Math.trunc(Math.fround(v)*100)<<16)>>16;
+  let xmax=0,ymax=0;
+  const primitives=[];
+  for(const [kind,x,y,text,rot] of commands){
+    if(kind==='P'){primitives.push(['P',x]);continue}
+    if(kind==='T'){
+      for(const dc of [1,2])primitives.push(['SELECTOBJECT',dc,0]);
+      for(const dc of [1,2])primitives.push(['TEXTOUT',dc,short(x)+(rot?0:40),short(y)+60,text,rot]);
+    }else{
+      xmax=Math.max(xmax,Math.trunc(Math.fround(x))*100);
+      ymax=Math.max(ymax,Math.trunc(Math.fround(y))*100);
+      for(const dc of [1,2])primitives.push([kind==='M'?'MOVETO':'LINETO',dc,short(x),short(y)]);
+    }
+  }
+  const viewport=[['SETMAPMODE',1,8],['SETWINDOWEXT',1,xmax,ymax],['SETVIEWPORTEXT',1,w,-h],
+    ['SETVIEWPORTORG',1,0,h],['SETBKMODE',1,1],['PLAYMETAFILE',1,3]];
+  // The screen and metafile use different extents. Only fit mode adds
+  // uniform scaling and centres the original metafile inside the margins.
+  const uniform=Math.min(w/2000,h/2600);
+  const sx=mode==='screen'?w/Math.max(1,xmax):uniform,sy=mode==='screen'?h/Math.max(1,ymax):uniform;
+  const x0=mode==='screen'?0:(w-2000*sx)/2+50*sx;
+  const y0=mode==='screen'?h:(h-2600*sy)/2+2550*sy;
+  const thickness=(pen===0?1:Math.max(1,pen*Math.min(sx,sy)))*dot;
+  const shapes=[];
+  let previous=null,color=0;
+  for(const [op,dc,x,y,text,rot] of primitives){
+    if(op==='P'){color=palette[dc%7];continue}
+    if(dc!==1||op==='SELECTOBJECT')continue;
+    const point=[(x0+x*sx)*dot,(y0-y*sy)*dot];
+    if(op==='TEXTOUT')shapes.push({point,text,rot,color});
+    else{
+      if(op==='LINETO'&&previous)shapes.push({from:previous,point,color});
+      previous=point;
+    }
+  }
+  return {width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
+}
+if(typeof module!=='undefined')module.exports={winCurve,winCommands,winVector,winDecade};

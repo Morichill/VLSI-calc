@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {winVector,winCommands,winCurve}=require('../src/vectorPrint');
+const ref=require('./vector_gdi.json');
+assert.deepEqual(winCommands(),ref.commands);
+for(const {samples,left,right,segments} of ref.curves)
+  assert.deepEqual(winCurve(samples.map((_,i)=>i),samples,left,right,18,4),segments);
+const clipped=winCurve([0,1,2],[1e10,1e20,1e10],0,2,18,4);
+assert(clipped.length===4 && clipped.every(([,x,y])=>x>=2.125&&x<=16.875&&y>=3.5&&y<=19.5));
+for(const row of ref.captures){
+  const cfg={size:'A4',margin:12,dir:row.landscape?'landscape':'portrait'};
+  const job=winVector(winCommands(),cfg,row.dpi,'screen',1);
+  assert.deepEqual(job.sheet,row.sheet);
+  assert.deepEqual(job.viewport,row.viewport);
+  assert.deepEqual(job.primitives.map(p=>p[0]==='TEXTOUT'?p.slice(0,5):p),row.primitives);
+  const fit=winVector(winCommands(),cfg,row.dpi,'fit',0);
+  assert.deepEqual(fit.sheet.slice(4),ref.zeroPens);
+  assert.equal(fit.thickness,25.4/row.dpi);
+  assert.equal(fit.sx,fit.sy);
+  for(const {point:[x,y]} of fit.shapes)assert(x>=0&&y>=0&&x<=fit.w*fit.dot&&y<=fit.h*fit.dot);
+}
+console.log('Six viewport traces, seven pens and logarithmic labels passed');
