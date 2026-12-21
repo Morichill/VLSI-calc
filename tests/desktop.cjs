@@ -177,6 +177,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#research');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#windowPlanLab');
+    assert.equal(await page.locator('#windowPlan_mode option').count(),20);
+    assert(await page.isVisible('#wpHTML'));
     await page.click('#exchangeLab');
     assert.equal(await page.locator('#exchange_mode option').count(),20);
     await page.click('#exAccept');
