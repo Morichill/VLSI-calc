@@ -48605,8 +48605,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6901"
  },
  {
   "id": 6902,
@@ -48614,8 +48614,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6901"
  },
  {
   "id": 6903,
@@ -48623,8 +48623,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6901"
  },
  {
   "id": 6904,
@@ -48632,8 +48632,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6901"
  },
  {
   "id": 6905,
@@ -48641,8 +48641,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6901"
  },
  {
   "id": 6906,
@@ -48650,8 +48650,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6901"
  },
  {
   "id": 6907,
@@ -48659,8 +48659,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6901"
  },
  {
   "id": 6908,
@@ -48668,8 +48668,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6901"
  },
  {
   "id": 6909,
@@ -48677,8 +48677,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6901"
  },
  {
   "id": 6910,
@@ -48686,8 +48686,8 @@
   "section": "Технологические маршруты",
   "topic": "Резистивный тестовый ключ",
   "action": "Резистивный тестовый ключ · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6901"
  },
  {
   "id": 6911,
@@ -48695,8 +48695,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6911"
  },
  {
   "id": 6912,
@@ -48704,8 +48704,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6911"
  },
  {
   "id": 6913,
@@ -48713,8 +48713,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6911"
  },
  {
   "id": 6914,
@@ -48722,8 +48722,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6911"
  },
  {
   "id": 6915,
@@ -48731,8 +48731,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6911"
  },
  {
   "id": 6916,
@@ -48740,8 +48740,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6911"
  },
  {
   "id": 6917,
@@ -48749,8 +48749,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6911"
  },
  {
   "id": 6918,
@@ -48758,8 +48758,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6911"
  },
  {
   "id": 6919,
@@ -48767,8 +48767,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6911"
  },
  {
   "id": 6920,
@@ -48776,8 +48776,8 @@
   "section": "Технологические маршруты",
   "topic": "Диодный тестовый ключ",
   "action": "Диодный тестовый ключ · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6911"
  },
  {
   "id": 6921,
@@ -48785,8 +48785,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6921"
  },
  {
   "id": 6922,
@@ -48794,8 +48794,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6921"
  },
  {
   "id": 6923,
@@ -48803,8 +48803,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6921"
  },
  {
   "id": 6924,
@@ -48812,8 +48812,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6921"
  },
  {
   "id": 6925,
@@ -48821,8 +48821,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6921"
  },
  {
   "id": 6926,
@@ -48830,8 +48830,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6921"
  },
  {
   "id": 6927,
@@ -48839,8 +48839,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6921"
  },
  {
   "id": 6928,
@@ -48848,8 +48848,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6921"
  },
  {
   "id": 6929,
@@ -48857,8 +48857,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6921"
  },
  {
   "id": 6930,
@@ -48866,8 +48866,8 @@
   "section": "Технологические маршруты",
   "topic": "Конденсатор МОП",
   "action": "Конденсатор МОП · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6921"
  },
  {
   "id": 6931,
@@ -48875,8 +48875,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6931"
  },
  {
   "id": 6932,
@@ -48884,8 +48884,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6931"
  },
  {
   "id": 6933,
@@ -48893,8 +48893,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6931"
  },
  {
   "id": 6934,
@@ -48902,8 +48902,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6931"
  },
  {
   "id": 6935,
@@ -48911,8 +48911,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6931"
  },
  {
   "id": 6936,
@@ -48920,8 +48920,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6931"
  },
  {
   "id": 6937,
@@ -48929,8 +48929,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6931"
  },
  {
   "id": 6938,
@@ -48938,8 +48938,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6931"
  },
  {
   "id": 6939,
@@ -48947,8 +48947,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6931"
  },
  {
   "id": 6940,
@@ -48956,8 +48956,8 @@
   "section": "Технологические маршруты",
   "topic": "Кольцевой осциллятор",
   "action": "Кольцевой осциллятор · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6931"
  },
  {
   "id": 6941,
@@ -48965,8 +48965,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6941"
  },
  {
   "id": 6942,
@@ -48974,8 +48974,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6941"
  },
  {
   "id": 6943,
@@ -48983,8 +48983,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6941"
  },
  {
   "id": 6944,
@@ -48992,8 +48992,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6941"
  },
  {
   "id": 6945,
@@ -49001,8 +49001,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6941"
  },
  {
   "id": 6946,
@@ -49010,8 +49010,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6941"
  },
  {
   "id": 6947,
@@ -49019,8 +49019,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6941"
  },
  {
   "id": 6948,
@@ -49028,8 +49028,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6941"
  },
  {
   "id": 6949,
@@ -49037,8 +49037,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6941"
  },
  {
   "id": 6950,
@@ -49046,8 +49046,8 @@
   "section": "Технологические маршруты",
   "topic": "КМОП-инвертор",
   "action": "КМОП-инвертор · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6941"
  },
  {
   "id": 6951,
@@ -49055,8 +49055,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6951"
  },
  {
   "id": 6952,
@@ -49064,8 +49064,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6951"
  },
  {
   "id": 6953,
@@ -49073,8 +49073,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6951"
  },
  {
   "id": 6954,
@@ -49082,8 +49082,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6951"
  },
  {
   "id": 6955,
@@ -49091,8 +49091,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6951"
  },
  {
   "id": 6956,
@@ -49100,8 +49100,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6951"
  },
  {
   "id": 6957,
@@ -49109,8 +49109,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6951"
  },
  {
   "id": 6958,
@@ -49118,8 +49118,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6951"
  },
  {
   "id": 6959,
@@ -49127,8 +49127,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6951"
  },
  {
   "id": 6960,
@@ -49136,8 +49136,8 @@
   "section": "Технологические маршруты",
   "topic": "Фотодиодная матрица",
   "action": "Фотодиодная матрица · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6951"
  },
  {
   "id": 6961,
@@ -49145,8 +49145,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6961"
  },
  {
   "id": 6962,
@@ -49154,8 +49154,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6961"
  },
  {
   "id": 6963,
@@ -49163,8 +49163,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6961"
  },
  {
   "id": 6964,
@@ -49172,8 +49172,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6961"
  },
  {
   "id": 6965,
@@ -49181,8 +49181,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6961"
  },
  {
   "id": 6966,
@@ -49190,8 +49190,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6961"
  },
  {
   "id": 6967,
@@ -49199,8 +49199,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6961"
  },
  {
   "id": 6968,
@@ -49208,8 +49208,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6961"
  },
  {
   "id": 6969,
@@ -49217,8 +49217,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6961"
  },
  {
   "id": 6970,
@@ -49226,8 +49226,8 @@
   "section": "Технологические маршруты",
   "topic": "Датчик Холла",
   "action": "Датчик Холла · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6961"
  },
  {
   "id": 6971,
@@ -49235,8 +49235,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6971"
  },
  {
   "id": 6972,
@@ -49244,8 +49244,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6971"
  },
  {
   "id": 6973,
@@ -49253,8 +49253,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6971"
  },
  {
   "id": 6974,
@@ -49262,8 +49262,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6971"
  },
  {
   "id": 6975,
@@ -49271,8 +49271,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6971"
  },
  {
   "id": 6976,
@@ -49280,8 +49280,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6971"
  },
  {
   "id": 6977,
@@ -49289,8 +49289,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6971"
  },
  {
   "id": 6978,
@@ -49298,8 +49298,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6971"
  },
  {
   "id": 6979,
@@ -49307,8 +49307,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6971"
  },
  {
   "id": 6980,
@@ -49316,8 +49316,8 @@
   "section": "Технологические маршруты",
   "topic": "Терморезистор",
   "action": "Терморезистор · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6971"
  },
  {
   "id": 6981,
@@ -49325,8 +49325,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6981"
  },
  {
   "id": 6982,
@@ -49334,8 +49334,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6981"
  },
  {
   "id": 6983,
@@ -49343,8 +49343,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6981"
  },
  {
   "id": 6984,
@@ -49352,8 +49352,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6981"
  },
  {
   "id": 6985,
@@ -49361,8 +49361,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6981"
  },
  {
   "id": 6986,
@@ -49370,8 +49370,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6981"
  },
  {
   "id": 6987,
@@ -49379,8 +49379,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6981"
  },
  {
   "id": 6988,
@@ -49388,8 +49388,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6981"
  },
  {
   "id": 6989,
@@ -49397,8 +49397,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6981"
  },
  {
   "id": 6990,
@@ -49406,8 +49406,8 @@
   "section": "Технологические маршруты",
   "topic": "Микронагреватель",
   "action": "Микронагреватель · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6981"
  },
  {
   "id": 6991,
@@ -49415,8 +49415,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6991"
  },
  {
   "id": 6992,
@@ -49424,8 +49424,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6991"
  },
  {
   "id": 6993,
@@ -49433,8 +49433,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6991"
  },
  {
   "id": 6994,
@@ -49442,8 +49442,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6991"
  },
  {
   "id": 6995,
@@ -49451,8 +49451,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6991"
  },
  {
   "id": 6996,
@@ -49460,8 +49460,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6991"
  },
  {
   "id": 6997,
@@ -49469,8 +49469,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 6991"
  },
  {
   "id": 6998,
@@ -49478,8 +49478,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 6991"
  },
  {
   "id": 6999,
@@ -49487,8 +49487,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6991"
  },
  {
   "id": 7000,
@@ -49496,8 +49496,8 @@
   "section": "Технологические маршруты",
   "topic": "Мембранный датчик давления",
   "action": "Мембранный датчик давления · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 6991"
  },
  {
   "id": 7001,
@@ -49505,8 +49505,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7001"
  },
  {
   "id": 7002,
@@ -49514,8 +49514,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7001"
  },
  {
   "id": 7003,
@@ -49523,8 +49523,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7001"
  },
  {
   "id": 7004,
@@ -49532,8 +49532,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7001"
  },
  {
   "id": 7005,
@@ -49541,8 +49541,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7001"
  },
  {
   "id": 7006,
@@ -49550,8 +49550,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7001"
  },
  {
   "id": 7007,
@@ -49559,8 +49559,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7001"
  },
  {
   "id": 7008,
@@ -49568,8 +49568,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7001"
  },
  {
   "id": 7009,
@@ -49577,8 +49577,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7001"
  },
  {
   "id": 7010,
@@ -49586,8 +49586,8 @@
   "section": "Технологические маршруты",
   "topic": "Тонкоплёночный транзистор",
   "action": "Тонкоплёночный транзистор · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7001"
  },
  {
   "id": 7011,
@@ -49595,8 +49595,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7011"
  },
  {
   "id": 7012,
@@ -49604,8 +49604,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7011"
  },
  {
   "id": 7013,
@@ -49613,8 +49613,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7011"
  },
  {
   "id": 7014,
@@ -49622,8 +49622,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7011"
  },
  {
   "id": 7015,
@@ -49631,8 +49631,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7011"
  },
  {
   "id": 7016,
@@ -49640,8 +49640,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7011"
  },
  {
   "id": 7017,
@@ -49649,8 +49649,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7011"
  },
  {
   "id": 7018,
@@ -49658,8 +49658,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7011"
  },
  {
   "id": 7019,
@@ -49667,8 +49667,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7011"
  },
  {
   "id": 7020,
@@ -49676,8 +49676,8 @@
   "section": "Технологические маршруты",
   "topic": "Планарный биполярный транзистор",
   "action": "Планарный биполярный транзистор · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7011"
  },
  {
   "id": 7021,
@@ -49685,8 +49685,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7021"
  },
  {
   "id": 7022,
@@ -49694,8 +49694,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7021"
  },
  {
   "id": 7023,
@@ -49703,8 +49703,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7021"
  },
  {
   "id": 7024,
@@ -49712,8 +49712,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7021"
  },
  {
   "id": 7025,
@@ -49721,8 +49721,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7021"
  },
  {
   "id": 7026,
@@ -49730,8 +49730,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7021"
  },
  {
   "id": 7027,
@@ -49739,8 +49739,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7021"
  },
  {
   "id": 7028,
@@ -49748,8 +49748,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7021"
  },
  {
   "id": 7029,
@@ -49757,8 +49757,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7021"
  },
  {
   "id": 7030,
@@ -49766,8 +49766,8 @@
   "section": "Технологические маршруты",
   "topic": "Диод Шоттки",
   "action": "Диод Шоттки · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7021"
  },
  {
   "id": 7031,
@@ -49775,8 +49775,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7031"
  },
  {
   "id": 7032,
@@ -49784,8 +49784,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7031"
  },
  {
   "id": 7033,
@@ -49793,8 +49793,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7031"
  },
  {
   "id": 7034,
@@ -49802,8 +49802,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7031"
  },
  {
   "id": 7035,
@@ -49811,8 +49811,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7031"
  },
  {
   "id": 7036,
@@ -49820,8 +49820,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7031"
  },
  {
   "id": 7037,
@@ -49829,8 +49829,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7031"
  },
  {
   "id": 7038,
@@ -49838,8 +49838,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7031"
  },
  {
   "id": 7039,
@@ -49847,8 +49847,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7031"
  },
  {
   "id": 7040,
@@ -49856,8 +49856,8 @@
   "section": "Технологические маршруты",
   "topic": "Солнечный элемент Si",
   "action": "Солнечный элемент Si · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7031"
  },
  {
   "id": 7041,
@@ -49865,8 +49865,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7041"
  },
  {
   "id": 7042,
@@ -49874,8 +49874,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7041"
  },
  {
   "id": 7043,
@@ -49883,8 +49883,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7041"
  },
  {
   "id": 7044,
@@ -49892,8 +49892,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7041"
  },
  {
   "id": 7045,
@@ -49901,8 +49901,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7041"
  },
  {
   "id": 7046,
@@ -49910,8 +49910,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7041"
  },
  {
   "id": 7047,
@@ -49919,8 +49919,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7041"
  },
  {
   "id": 7048,
@@ -49928,8 +49928,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7041"
  },
  {
   "id": 7049,
@@ -49937,8 +49937,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7041"
  },
  {
   "id": 7050,
@@ -49946,8 +49946,8 @@
   "section": "Технологические маршруты",
   "topic": "Ячейка памяти с плавающим затвором",
   "action": "Ячейка памяти с плавающим затвором · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7041"
  },
  {
   "id": 7051,
@@ -49955,8 +49955,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7051"
  },
  {
   "id": 7052,
@@ -49964,8 +49964,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7051"
  },
  {
   "id": 7053,
@@ -49973,8 +49973,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7051"
  },
  {
   "id": 7054,
@@ -49982,8 +49982,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7051"
  },
  {
   "id": 7055,
@@ -49991,8 +49991,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7051"
  },
  {
   "id": 7056,
@@ -50000,8 +50000,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7051"
  },
  {
   "id": 7057,
@@ -50009,8 +50009,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7051"
  },
  {
   "id": 7058,
@@ -50018,8 +50018,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7051"
  },
  {
   "id": 7059,
@@ -50027,8 +50027,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7051"
  },
  {
   "id": 7060,
@@ -50036,8 +50036,8 @@
   "section": "Технологические маршруты",
   "topic": "Межсоединение с двумя уровнями",
   "action": "Межсоединение с двумя уровнями · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7051"
  },
  {
   "id": 7061,
@@ -50045,8 +50045,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7061"
  },
  {
   "id": 7062,
@@ -50054,8 +50054,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7061"
  },
  {
   "id": 7063,
@@ -50063,8 +50063,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7061"
  },
  {
   "id": 7064,
@@ -50072,8 +50072,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7061"
  },
  {
   "id": 7065,
@@ -50081,8 +50081,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7061"
  },
  {
   "id": 7066,
@@ -50090,8 +50090,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7061"
  },
  {
   "id": 7067,
@@ -50099,8 +50099,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7061"
  },
  {
   "id": 7068,
@@ -50108,8 +50108,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7061"
  },
  {
   "id": 7069,
@@ -50117,8 +50117,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7061"
  },
  {
   "id": 7070,
@@ -50126,8 +50126,8 @@
   "section": "Технологические маршруты",
   "topic": "Кельвиновская структура",
   "action": "Кельвиновская структура · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7061"
  },
  {
   "id": 7071,
@@ -50135,8 +50135,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7071"
  },
  {
   "id": 7072,
@@ -50144,8 +50144,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7071"
  },
  {
   "id": 7073,
@@ -50153,8 +50153,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7071"
  },
  {
   "id": 7074,
@@ -50162,8 +50162,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7071"
  },
  {
   "id": 7075,
@@ -50171,8 +50171,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7071"
  },
  {
   "id": 7076,
@@ -50180,8 +50180,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7071"
  },
  {
   "id": 7077,
@@ -50189,8 +50189,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7071"
  },
  {
   "id": 7078,
@@ -50198,8 +50198,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7071"
  },
  {
   "id": 7079,
@@ -50207,8 +50207,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7071"
  },
  {
   "id": 7080,
@@ -50216,8 +50216,8 @@
   "section": "Технологические маршруты",
   "topic": "Гребёнка контроля изоляции",
   "action": "Гребёнка контроля изоляции · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7071"
  },
  {
   "id": 7081,
@@ -50225,8 +50225,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7081"
  },
  {
   "id": 7082,
@@ -50234,8 +50234,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7081"
  },
  {
   "id": 7083,
@@ -50243,8 +50243,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7081"
  },
  {
   "id": 7084,
@@ -50252,8 +50252,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7081"
  },
  {
   "id": 7085,
@@ -50261,8 +50261,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7081"
  },
  {
   "id": 7086,
@@ -50270,8 +50270,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7081"
  },
  {
   "id": 7087,
@@ -50279,8 +50279,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7081"
  },
  {
   "id": 7088,
@@ -50288,8 +50288,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7081"
  },
  {
   "id": 7089,
@@ -50297,8 +50297,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7081"
  },
  {
   "id": 7090,
@@ -50306,8 +50306,8 @@
   "section": "Технологические маршруты",
   "topic": "Цепочка контактов",
   "action": "Цепочка контактов · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7081"
  },
  {
   "id": 7091,
@@ -50315,8 +50315,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Разбить маршрут на модули с входными условиями",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7091"
  },
  {
   "id": 7092,
@@ -50324,8 +50324,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Связать набор масок с операциями процесса",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7091"
  },
  {
   "id": 7093,
@@ -50333,8 +50333,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Задать контрольные сечения после критических стадий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7091"
  },
  {
   "id": 7094,
@@ -50342,8 +50342,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Рассчитать накопленный тепловой бюджет",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7091"
  },
  {
   "id": 7095,
@@ -50351,8 +50351,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Выделить три источника разброса параметров",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7091"
  },
  {
   "id": 7096,
@@ -50360,8 +50360,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Перенести геометрию и примеси в приборную модель",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7091"
  },
  {
   "id": 7097,
@@ -50369,8 +50369,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Определить электрические критерии годности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/pilot.js · Pilot 7091"
  },
  {
   "id": 7098,
@@ -50378,8 +50378,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Рассчитать выход годных по выборке пластин",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.cjs · Pilot 7091"
  },
  {
   "id": 7099,
@@ -50387,8 +50387,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Построить диаграмму компромисса стоимости и выхода",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7091"
  },
  {
   "id": 7100,
@@ -50396,8 +50396,8 @@
   "section": "Технологические маршруты",
   "topic": "Структура ван дер Пау",
   "action": "Структура ван дер Пау · Собрать паспорт маршрута с точками контроля",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/pilot.py · Pilot 7091"
  },
  {
   "id": 7101,
