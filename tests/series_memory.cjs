@@ -415,3 +415,20 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.xIndex(0,0,8193,2),/PROFILE/);
  console.log(cases.length,'Watcom INDEX/XINDEX pairs matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_char.json');
+ for(const [n,flags,word,after,returned,lines] of cases){
+  I[0x7e6c4>>2]=flags;
+  buf.writeUInt32LE(0x91000,0x90100);buf.writeUInt32LE(1,0x90104);
+  buf.writeUInt32LE(0xabcdef37,0x91000);
+  const output=[];io.runtimeMessage=line=>output.push(line);
+  if(returned)assert.equal(io.charByte(n,0x90100),0x91000);
+  else assert.throws(()=>io.charByte(n,0x90100),/LI-05/);
+  assert.deepEqual(output,lines);
+  assert.equal(I[0x7e6c4>>2],after);
+  assert.equal(buf.readUInt32LE(0x91000),word);
+ }
+ console.log(cases.length,'Watcom CHAR byte writes and exits matched');
+}

@@ -68,3 +68,25 @@ text=json.dumps(resumed,allow_nan=False)+'\n'
 if '--write' in sys.argv:path.write_bytes(text.encode())
 else:assert path.read_text()==text
 print(len(resumed),'resumed IF@DPOW calls')
+
+# IF@CHAR uses a destination descriptor and can resume after error 0x1904.
+cases=[]
+for n in [-2147483648,-65536,*range(-130,258),65535,2147483647]:
+    for flags in (0,128):
+        m.put(0x7e6c4,flags)
+        m.w(SP,0xe0000)
+        m.put(0xe0000,END)
+        m.w(R[0],n & 0xffffffff)
+        m.w(R[1],0x90100)
+        m.put(0x90100,0x91000)
+        m.put(0x90104,1)
+        m.put(0x91000,0xabcdef37)
+        lines.clear()
+        m.m.emu_start(sym['IF@CHAR'],END,count=40000)
+        assert m.r(PC) in (sym['Suicide_'],END)
+        cases.append([n,flags,m.word(0x91000),m.word(0x7e6c4),m.r(PC)==END,lines.copy()])
+path=Path('tests/watcom_char.json')
+text=json.dumps(cases)+'\n'
+if '--write' in sys.argv:path.write_bytes(text.encode())
+else:assert path.read_text()==text
+print(len(cases),'IF@CHAR calls',cases[0],cases[1])

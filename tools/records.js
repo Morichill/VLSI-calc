@@ -26,6 +26,21 @@ const io=(()=>{
     const query=String.fromCharCode(...B.subarray(pattern,pattern+m));
     return bytes.indexOf(query)+1;
   }
+  function charByte(value,descriptor){
+    value|=0;
+    if(value<-128||value>255){
+      const error=io.lastRuntimeError=runtimeError(0x1904);
+      if(io.runtimeMessage)io.runtimeMessage(error.line);
+      if(!error.resume){
+        if(io.runtimeStop)io.runtimeStop(error.line);
+        throw RangeError(error.line);
+      }
+    }
+    const ptr=at(descriptor);
+    if(ptr>=B.length)bad();
+    B[ptr]=value&255;
+    return ptr;
+  }
   function charIndex(a,b){
     return xIndex(at(a),at(b),at(a+4),at(b+4));
   }
@@ -344,7 +359,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charIndex,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
