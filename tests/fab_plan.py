@@ -44,6 +44,8 @@ with sync_playwright() as pw:
     assert p.inner_text('#count').endswith('из 1200')
     p.fill('#query','9001-10500')
     assert p.inner_text('#count').endswith('из 1500')
+    p.fill('#query','10501-12000')
+    assert p.inner_text('#count').endswith('из 1500')
     p.click('#clear')
     p.click('#next')
     assert p.is_visible('#s7531')
