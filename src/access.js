@@ -65,6 +65,7 @@ function palette(){
   if($('dialog').open)return;
   commitFields();
   const actions=Object.entries({run:'run',open:'open',newTab:'newTab',project:'project',layout:'layout',export:'export',code:'code',services:'services',printing:'printing',analysis:'analysis'}).map(([id,k])=>({name:tr(k),alt:strings[k],invoke:()=>$(id).click()}));
+  actions.push({name:labText('Рецензирование|Review|评审')+' · F2',invoke:rvOpen});
   for(const cmd of Object.keys(templates)){
     actions.push({name:cmd+' · '+tr(cmd),alt:[strings[cmd],synonyms[cmd]].join(' '),invoke:()=>{
       const i=blocks().find(b=>b.cmd==='END')?.line??sourceLines().length;

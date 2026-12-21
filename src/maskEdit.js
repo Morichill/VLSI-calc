@@ -59,6 +59,7 @@ function maskEditor(){
    '<label><input id="editInv" type="checkbox">'+L('Инверсия|Invert|反相')+'</label></div>'+
    '<div class="measureTools">'+maskField('editLayer','L / DT','20 0')+'<button id="editKeep">'+L('Добавить слой|Add layer|添加层')+'</button><button id="editGds">GDSII ↓</button></div><div id="maskError" role="alert"></div><div id="editView"></div>');
   let drawn=[],points=[],output=[],field=m.box;
+  $('editView').reviewShapes=()=>({drawn,points,output});
   const [x0,y0,x1,y1]=field,w=x1-x0,h=y1-y0;
   function finish(){
     if(points.length<3||!ClipperLib.Clipper.Area(points))return;

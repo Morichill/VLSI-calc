@@ -175,6 +175,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetJSON'));
     assert.equal(await page.locator('#sheetResult svg').count(),3);
     await page.click('#close');
+    await page.keyboard.press('F2');
+    assert.equal(await page.locator('#rvTool option').count(),20);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#rvDialog',{state:'detached'});
     await page.click('#research');
     assert(await page.isEnabled('#sheetJSON'));
     await page.click('#windowPlanLab');

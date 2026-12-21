@@ -242,8 +242,11 @@ $('export').onclick=()=>{
   extraExports(actions,stem);
   actions.push(['OUT · Win386 / Fortran',()=>run({index:current.i,name:stem+'-win386.out',mode:'save: experimental data format'},runUntil)]);
   result.saved.forEach(s=>actions.push([s.name,()=>download(s.name,s.text??outFile(s.plot))]));
-  dialog(tr('export'),actions.map(([label])=>'<button class="choice">'+icon('download')+esc(label)+'</button>').join(''));
-  $('content').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{actions[i][1]();$('dialog').close()});
+  dialog(tr('export'),'<label>'+labText('Формат для проверки|Format for review|评审格式')+' <select id="rvFormat">'+actions.map(([label],i)=>opt(String(i),label)).join('')+'</select></label>'+actions.map(([label])=>'<button class="choice">'+icon('download')+esc(label)+'</button>').join(''));
+  const choices=$('content').querySelectorAll('button.choice');
+  choices.forEach((b,i)=>b.onclick=()=>{actions[i][1]();$('dialog').close()});
+  $('rvFormat').onchange=()=>choices.forEach((b,i)=>b.setAttribute('aria-current',String(i===+$('rvFormat').value)));
+  $('rvFormat').onchange();
 };
 $('analysis').onclick=()=>{
   const r=current;

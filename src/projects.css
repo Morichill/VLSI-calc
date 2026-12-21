@@ -212,3 +212,22 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 .labMetrics b{font-variant-numeric:tabular-nums;color:#123e61}
 #sheetRoot small{font-size:13px;line-height:1.45}
 #sheetRoot #sheetFile{max-width:100%;grid-column:1/-1}
+
+#rvDialog{width:min(820px,94vw);max-height:90dvh;padding:0;overflow:auto;color:#183956;background:#fff}
+#rvDialog header{position:sticky;top:0;background:#163653;color:white;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;z-index:1}
+#rvDialog .rvBody{padding:14px 20px;overflow-wrap:anywhere;line-height:1.45}
+#rvDialog .rvActions,#rvDialog label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0}
+#rvDialog :is(input,select,button){min-height:32px;max-width:100%;font-size:14px}
+#rvDialog input[type=file]{width:288px}
+#rvDialog #rvHint{flex:1;min-width:180px}
+#rvDialog #rvHint,#rvDialog #rvStatus{padding:8px 12px;border-left:4px solid #19766f;background:#eef6fa}
+#rvDialog #rvError:not(:empty){border:2px solid #a93b16;padding:7px}
+#rvDialog #rvError:not(:empty)::before{content:'⚠ '}
+#rvDialog article{border-bottom:1px solid #91a6b8;padding:8px 0}
+#rvDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;background:#f1f5f9;padding:5px}
+#rvDialog :focus-visible,.rvTarget:focus{outline:3px double #124b87;outline-offset:2px}
+#rvLive{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#content .choice[aria-current=true]::before{content:'✓ '}
+#dialog:has(.rvTarget) #content{overflow-wrap:anywhere}
+#dialog:has(.rvTarget) :is(input,textarea,select,button):focus-visible{outline:3px double #124b87;outline-offset:1px}
+@media(max-width:1400px){#dialog:has(.rvTarget){max-width:96vw;max-height:91dvh;overflow:auto}#dialog:has(.rvTarget) .labGrid label{min-width:0}#dialog:has(.rvTarget) .labGrid select{max-width:100%}}
