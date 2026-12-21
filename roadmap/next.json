@@ -46805,8 +46805,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6701"
  },
  {
   "id": 6702,
@@ -46814,8 +46814,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6701"
  },
  {
   "id": 6703,
@@ -46823,8 +46823,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6701"
  },
  {
   "id": 6704,
@@ -46832,8 +46832,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6701"
  },
  {
   "id": 6705,
@@ -46841,8 +46841,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6701"
  },
  {
   "id": 6706,
@@ -46850,8 +46850,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6701"
  },
  {
   "id": 6707,
@@ -46859,8 +46859,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6701"
  },
  {
   "id": 6708,
@@ -46868,8 +46868,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6701"
  },
  {
   "id": 6709,
@@ -46877,8 +46877,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6701"
  },
  {
   "id": 6710,
@@ -46886,8 +46886,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель ВАХ диода",
   "action": "Измеритель ВАХ диода · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6701"
  },
  {
   "id": 6711,
@@ -46895,8 +46895,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6711"
  },
  {
   "id": 6712,
@@ -46904,8 +46904,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6711"
  },
  {
   "id": 6713,
@@ -46913,8 +46913,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6711"
  },
  {
   "id": 6714,
@@ -46922,8 +46922,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6711"
  },
  {
   "id": 6715,
@@ -46931,8 +46931,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6711"
  },
  {
   "id": 6716,
@@ -46940,8 +46940,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6711"
  },
  {
   "id": 6717,
@@ -46949,8 +46949,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6711"
  },
  {
   "id": 6718,
@@ -46958,8 +46958,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6711"
  },
  {
   "id": 6719,
@@ -46967,8 +46967,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6711"
  },
  {
   "id": 6720,
@@ -46976,8 +46976,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель C–V МОП",
   "action": "Измеритель C–V МОП · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6711"
  },
  {
   "id": 6721,
@@ -46985,8 +46985,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6721"
  },
  {
   "id": 6722,
@@ -46994,8 +46994,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6721"
  },
  {
   "id": 6723,
@@ -47003,8 +47003,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6721"
  },
  {
   "id": 6724,
@@ -47012,8 +47012,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6721"
  },
  {
   "id": 6725,
@@ -47021,8 +47021,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6721"
  },
  {
   "id": 6726,
@@ -47030,8 +47030,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6721"
  },
  {
   "id": 6727,
@@ -47039,8 +47039,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6721"
  },
  {
   "id": 6728,
@@ -47048,8 +47048,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6721"
  },
  {
   "id": 6729,
@@ -47057,8 +47057,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6721"
  },
  {
   "id": 6730,
@@ -47066,8 +47066,8 @@
   "section": "Виртуальные приборы",
   "topic": "Зондовая станция",
   "action": "Зондовая станция · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6721"
  },
  {
   "id": 6731,
@@ -47075,8 +47075,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6731"
  },
  {
   "id": 6732,
@@ -47084,8 +47084,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6731"
  },
  {
   "id": 6733,
@@ -47093,8 +47093,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6731"
  },
  {
   "id": 6734,
@@ -47102,8 +47102,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6731"
  },
  {
   "id": 6735,
@@ -47111,8 +47111,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6731"
  },
  {
   "id": 6736,
@@ -47120,8 +47120,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6731"
  },
  {
   "id": 6737,
@@ -47129,8 +47129,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6731"
  },
  {
   "id": 6738,
@@ -47138,8 +47138,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6731"
  },
  {
   "id": 6739,
@@ -47147,8 +47147,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6731"
  },
  {
   "id": 6740,
@@ -47156,8 +47156,8 @@
   "section": "Виртуальные приборы",
   "topic": "Холловский мост",
   "action": "Холловский мост · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6731"
  },
  {
   "id": 6741,
@@ -47165,8 +47165,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6741"
  },
  {
   "id": 6742,
@@ -47174,8 +47174,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6741"
  },
  {
   "id": 6743,
@@ -47183,8 +47183,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6741"
  },
  {
   "id": 6744,
@@ -47192,8 +47192,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6741"
  },
  {
   "id": 6745,
@@ -47201,8 +47201,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6741"
  },
  {
   "id": 6746,
@@ -47210,8 +47210,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6741"
  },
  {
   "id": 6747,
@@ -47219,8 +47219,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6741"
  },
  {
   "id": 6748,
@@ -47228,8 +47228,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6741"
  },
  {
   "id": 6749,
@@ -47237,8 +47237,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6741"
  },
  {
   "id": 6750,
@@ -47246,8 +47246,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель TLM",
   "action": "Измеритель TLM · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6741"
  },
  {
   "id": 6751,
@@ -47255,8 +47255,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6751"
  },
  {
   "id": 6752,
@@ -47264,8 +47264,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6751"
  },
  {
   "id": 6753,
@@ -47273,8 +47273,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6751"
  },
  {
   "id": 6754,
@@ -47282,8 +47282,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6751"
  },
  {
   "id": 6755,
@@ -47291,8 +47291,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6751"
  },
  {
   "id": 6756,
@@ -47300,8 +47300,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6751"
  },
  {
   "id": 6757,
@@ -47309,8 +47309,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6751"
  },
  {
   "id": 6758,
@@ -47318,8 +47318,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6751"
  },
  {
   "id": 6759,
@@ -47327,8 +47327,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6751"
  },
  {
   "id": 6760,
@@ -47336,8 +47336,8 @@
   "section": "Виртуальные приборы",
   "topic": "Термостолик",
   "action": "Термостолик · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6751"
  },
  {
   "id": 6761,
@@ -47345,8 +47345,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6761"
  },
  {
   "id": 6762,
@@ -47354,8 +47354,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6761"
  },
  {
   "id": 6763,
@@ -47363,8 +47363,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6761"
  },
  {
   "id": 6764,
@@ -47372,8 +47372,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6761"
  },
  {
   "id": 6765,
@@ -47381,8 +47381,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6761"
  },
  {
   "id": 6766,
@@ -47390,8 +47390,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6761"
  },
  {
   "id": 6767,
@@ -47399,8 +47399,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6761"
  },
  {
   "id": 6768,
@@ -47408,8 +47408,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6761"
  },
  {
   "id": 6769,
@@ -47417,8 +47417,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6761"
  },
  {
   "id": 6770,
@@ -47426,8 +47426,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель времени жизни",
   "action": "Измеритель времени жизни · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6761"
  },
  {
   "id": 6771,
@@ -47435,8 +47435,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6771"
  },
  {
   "id": 6772,
@@ -47444,8 +47444,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6771"
  },
  {
   "id": 6773,
@@ -47453,8 +47453,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6771"
  },
  {
   "id": 6774,
@@ -47462,8 +47462,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6771"
  },
  {
   "id": 6775,
@@ -47471,8 +47471,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6771"
  },
  {
   "id": 6776,
@@ -47480,8 +47480,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6771"
  },
  {
   "id": 6777,
@@ -47489,8 +47489,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6771"
  },
  {
   "id": 6778,
@@ -47498,8 +47498,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6771"
  },
  {
   "id": 6779,
@@ -47507,8 +47507,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6771"
  },
  {
   "id": 6780,
@@ -47516,8 +47516,8 @@
   "section": "Виртуальные приборы",
   "topic": "Профилометр",
   "action": "Профилометр · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6771"
  },
  {
   "id": 6781,
@@ -47525,8 +47525,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6781"
  },
  {
   "id": 6782,
@@ -47534,8 +47534,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6781"
  },
  {
   "id": 6783,
@@ -47543,8 +47543,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6781"
  },
  {
   "id": 6784,
@@ -47552,8 +47552,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6781"
  },
  {
   "id": 6785,
@@ -47561,8 +47561,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6781"
  },
  {
   "id": 6786,
@@ -47570,8 +47570,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6781"
  },
  {
   "id": 6787,
@@ -47579,8 +47579,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6781"
  },
  {
   "id": 6788,
@@ -47588,8 +47588,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6781"
  },
  {
   "id": 6789,
@@ -47597,8 +47597,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6781"
  },
  {
   "id": 6790,
@@ -47606,8 +47606,8 @@
   "section": "Виртуальные приборы",
   "topic": "Эллипсометр",
   "action": "Эллипсометр · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6781"
  },
  {
   "id": 6791,
@@ -47615,8 +47615,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6791"
  },
  {
   "id": 6792,
@@ -47624,8 +47624,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6791"
  },
  {
   "id": 6793,
@@ -47633,8 +47633,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6791"
  },
  {
   "id": 6794,
@@ -47642,8 +47642,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6791"
  },
  {
   "id": 6795,
@@ -47651,8 +47651,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6791"
  },
  {
   "id": 6796,
@@ -47660,8 +47660,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6791"
  },
  {
   "id": 6797,
@@ -47669,8 +47669,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6791"
  },
  {
   "id": 6798,
@@ -47678,8 +47678,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6791"
  },
  {
   "id": 6799,
@@ -47687,8 +47687,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6791"
  },
  {
   "id": 6800,
@@ -47696,8 +47696,8 @@
   "section": "Виртуальные приборы",
   "topic": "Оптический микроскоп",
   "action": "Оптический микроскоп · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6791"
  },
  {
   "id": 6801,
@@ -47705,8 +47705,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6801"
  },
  {
   "id": 6802,
@@ -47714,8 +47714,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6801"
  },
  {
   "id": 6803,
@@ -47723,8 +47723,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6801"
  },
  {
   "id": 6804,
@@ -47732,8 +47732,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6801"
  },
  {
   "id": 6805,
@@ -47741,8 +47741,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6801"
  },
  {
   "id": 6806,
@@ -47750,8 +47750,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6801"
  },
  {
   "id": 6807,
@@ -47759,8 +47759,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6801"
  },
  {
   "id": 6808,
@@ -47768,8 +47768,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6801"
  },
  {
   "id": 6809,
@@ -47777,8 +47777,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6801"
  },
  {
   "id": 6810,
@@ -47786,8 +47786,8 @@
   "section": "Виртуальные приборы",
   "topic": "Толщиномер по отражению",
   "action": "Толщиномер по отражению · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6801"
  },
  {
   "id": 6811,
@@ -47795,8 +47795,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6811"
  },
  {
   "id": 6812,
@@ -47804,8 +47804,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6811"
  },
  {
   "id": 6813,
@@ -47813,8 +47813,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6811"
  },
  {
   "id": 6814,
@@ -47822,8 +47822,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6811"
  },
  {
   "id": 6815,
@@ -47831,8 +47831,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6811"
  },
  {
   "id": 6816,
@@ -47840,8 +47840,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6811"
  },
  {
   "id": 6817,
@@ -47849,8 +47849,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6811"
  },
  {
   "id": 6818,
@@ -47858,8 +47858,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6811"
  },
  {
   "id": 6819,
@@ -47867,8 +47867,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6811"
  },
  {
   "id": 6820,
@@ -47876,8 +47876,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр пропускания",
   "action": "Спектрометр пропускания · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6811"
  },
  {
   "id": 6821,
@@ -47885,8 +47885,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6821"
  },
  {
   "id": 6822,
@@ -47894,8 +47894,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6821"
  },
  {
   "id": 6823,
@@ -47903,8 +47903,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6821"
  },
  {
   "id": 6824,
@@ -47912,8 +47912,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6821"
  },
  {
   "id": 6825,
@@ -47921,8 +47921,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6821"
  },
  {
   "id": 6826,
@@ -47930,8 +47930,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6821"
  },
  {
   "id": 6827,
@@ -47939,8 +47939,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6821"
  },
  {
   "id": 6828,
@@ -47948,8 +47948,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6821"
  },
  {
   "id": 6829,
@@ -47957,8 +47957,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6821"
  },
  {
   "id": 6830,
@@ -47966,8 +47966,8 @@
   "section": "Виртуальные приборы",
   "topic": "Спектрометр комбинационного рассеяния",
   "action": "Спектрометр комбинационного рассеяния · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6821"
  },
  {
   "id": 6831,
@@ -47975,8 +47975,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6831"
  },
  {
   "id": 6832,
@@ -47984,8 +47984,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6831"
  },
  {
   "id": 6833,
@@ -47993,8 +47993,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6831"
  },
  {
   "id": 6834,
@@ -48002,8 +48002,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6831"
  },
  {
   "id": 6835,
@@ -48011,8 +48011,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6831"
  },
  {
   "id": 6836,
@@ -48020,8 +48020,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6831"
  },
  {
   "id": 6837,
@@ -48029,8 +48029,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6831"
  },
  {
   "id": 6838,
@@ -48038,8 +48038,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6831"
  },
  {
   "id": 6839,
@@ -48047,8 +48047,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6831"
  },
  {
   "id": 6840,
@@ -48056,8 +48056,8 @@
   "section": "Виртуальные приборы",
   "topic": "Дифрактометр",
   "action": "Дифрактометр · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6831"
  },
  {
   "id": 6841,
@@ -48065,8 +48065,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6841"
  },
  {
   "id": 6842,
@@ -48074,8 +48074,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6841"
  },
  {
   "id": 6843,
@@ -48083,8 +48083,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6841"
  },
  {
   "id": 6844,
@@ -48092,8 +48092,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6841"
  },
  {
   "id": 6845,
@@ -48101,8 +48101,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6841"
  },
  {
   "id": 6846,
@@ -48110,8 +48110,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6841"
  },
  {
   "id": 6847,
@@ -48119,8 +48119,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6841"
  },
  {
   "id": 6848,
@@ -48128,8 +48128,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6841"
  },
  {
   "id": 6849,
@@ -48137,8 +48137,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6841"
  },
  {
   "id": 6850,
@@ -48146,8 +48146,8 @@
   "section": "Виртуальные приборы",
   "topic": "Кварцевые микровесы",
   "action": "Кварцевые микровесы · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6841"
  },
  {
   "id": 6851,
@@ -48155,8 +48155,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6851"
  },
  {
   "id": 6852,
@@ -48164,8 +48164,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6851"
  },
  {
   "id": 6853,
@@ -48173,8 +48173,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6851"
  },
  {
   "id": 6854,
@@ -48182,8 +48182,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6851"
  },
  {
   "id": 6855,
@@ -48191,8 +48191,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6851"
  },
  {
   "id": 6856,
@@ -48200,8 +48200,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6851"
  },
  {
   "id": 6857,
@@ -48209,8 +48209,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6851"
  },
  {
   "id": 6858,
@@ -48218,8 +48218,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6851"
  },
  {
   "id": 6859,
@@ -48227,8 +48227,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6851"
  },
  {
   "id": 6860,
@@ -48236,8 +48236,8 @@
   "section": "Виртуальные приборы",
   "topic": "Тепловизор",
   "action": "Тепловизор · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6851"
  },
  {
   "id": 6861,
@@ -48245,8 +48245,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6861"
  },
  {
   "id": 6862,
@@ -48254,8 +48254,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6861"
  },
  {
   "id": 6863,
@@ -48263,8 +48263,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6861"
  },
  {
   "id": 6864,
@@ -48272,8 +48272,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6861"
  },
  {
   "id": 6865,
@@ -48281,8 +48281,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6861"
  },
  {
   "id": 6866,
@@ -48290,8 +48290,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6861"
  },
  {
   "id": 6867,
@@ -48299,8 +48299,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6861"
  },
  {
   "id": 6868,
@@ -48308,8 +48308,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6861"
  },
  {
   "id": 6869,
@@ -48317,8 +48317,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6861"
  },
  {
   "id": 6870,
@@ -48326,8 +48326,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель изгиба пластины",
   "action": "Измеритель изгиба пластины · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6861"
  },
  {
   "id": 6871,
@@ -48335,8 +48335,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6871"
  },
  {
   "id": 6872,
@@ -48344,8 +48344,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6871"
  },
  {
   "id": 6873,
@@ -48353,8 +48353,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6871"
  },
  {
   "id": 6874,
@@ -48362,8 +48362,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6871"
  },
  {
   "id": 6875,
@@ -48371,8 +48371,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6871"
  },
  {
   "id": 6876,
@@ -48380,8 +48380,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6871"
  },
  {
   "id": 6877,
@@ -48389,8 +48389,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6871"
  },
  {
   "id": 6878,
@@ -48398,8 +48398,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6871"
  },
  {
   "id": 6879,
@@ -48407,8 +48407,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6871"
  },
  {
   "id": 6880,
@@ -48416,8 +48416,8 @@
   "section": "Виртуальные приборы",
   "topic": "Измеритель шероховатости",
   "action": "Измеритель шероховатости · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6871"
  },
  {
   "id": 6881,
@@ -48425,8 +48425,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6881"
  },
  {
   "id": 6882,
@@ -48434,8 +48434,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6881"
  },
  {
   "id": 6883,
@@ -48443,8 +48443,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6881"
  },
  {
   "id": 6884,
@@ -48452,8 +48452,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6881"
  },
  {
   "id": 6885,
@@ -48461,8 +48461,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6881"
  },
  {
   "id": 6886,
@@ -48470,8 +48470,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6881"
  },
  {
   "id": 6887,
@@ -48479,8 +48479,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6881"
  },
  {
   "id": 6888,
@@ -48488,8 +48488,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6881"
  },
  {
   "id": 6889,
@@ -48497,8 +48497,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6881"
  },
  {
   "id": 6890,
@@ -48506,8 +48506,8 @@
   "section": "Виртуальные приборы",
   "topic": "Анализатор частотного отклика",
   "action": "Анализатор частотного отклика · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6881"
  },
  {
   "id": 6891,
@@ -48515,8 +48515,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Собрать интерактивную схему измерительного тракта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6891"
  },
  {
   "id": 6892,
@@ -48524,8 +48524,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Добавить настройку диапазона и разрешения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6891"
  },
  {
   "id": 6893,
@@ -48533,8 +48533,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Предусмотреть эталон для проверки шкалы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6891"
  },
  {
   "id": 6894,
@@ -48542,8 +48542,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Реализовать дискретизацию показаний",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6891"
  },
  {
   "id": 6895,
@@ -48551,8 +48551,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Смоделировать дрейф нуля с фиксированным seed",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6891"
  },
  {
   "id": 6896,
@@ -48560,8 +48560,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Показать последствия выхода за пределы измерения",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6891"
  },
  {
   "id": 6897,
@@ -48569,8 +48569,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Добавить сохранение серии отсчётов в журнал",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6891"
  },
  {
   "id": 6898,
@@ -48578,8 +48578,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Вычислить неопределённость среднего",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/meter.js · Meter 6891"
  },
  {
   "id": 6899,
@@ -48587,8 +48587,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Сопоставить слепое измерение с анонимным кодом образца",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.cjs · Meter 6891"
  },
  {
   "id": 6900,
@@ -48596,8 +48596,8 @@
   "section": "Виртуальные приборы",
   "topic": "Импульсный осциллограф",
   "action": "Импульсный осциллограф · Подготовить режим демонстрации на проекторе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/meter.py · Meter 6891"
  },
  {
   "id": 6901,
