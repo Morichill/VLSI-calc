@@ -57,6 +57,28 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function cLength(ptr){
+    if(!Number.isInteger(ptr)||ptr<0)bad();
+    const end=B.indexOf(0,ptr);
+    if(end<0)bad();
+    return end-ptr;
+  }
+  function cCompare(a,b){
+    if(a===b)return [0,b];
+    // strcmp_ advances EDX after four matching dwords, including
+    // a matching fourth word which contains the terminator.
+    for(let i=0;;i++){
+      const left=B[a+i],right=B[b+i];
+      if(left===undefined||right===undefined)bad();
+      if(left!==right)return [left<right?-1:1,b+i-i%16];
+      if(!left){
+        const off=i-i%16;
+        const next=i%16>=12&&a+off+16<=B.length&&b+off+16<=B.length&&
+          view.getUint32(a+off+12,true)===view.getUint32(b+off+12,true);
+        return [0,b+off+(next?16:0)];
+      }
+    }
+  }
   function lexCmp(a,b){
     const x=characters(a),y=characters(b);
     for(let j=0;j<Math.max(x.length,y.length);j++){
@@ -391,7 +413,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

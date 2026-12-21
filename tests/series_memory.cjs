@@ -475,3 +475,18 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.compareBytes('stricmp_',buf.length,0,1),/PROFILE/);
  console.log(cases.length,'Watcom comparisons and return registers matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_cstrings.json');
+ for(const [a,b,n,v,edx] of cases){
+  buf.write(a.padEnd(64,'\0'),0x90001,'latin1');
+  buf.write(b.padEnd(64,'\0'),0x90102,'latin1');
+  assert.equal(io.cLength(0x90001),n);
+  assert.deepEqual(io.cCompare(0x90001,0x90102),[v,edx],[a,b].join('/'));
+ }
+ assert.deepEqual(io.cCompare(7,7),[0,7]);
+ buf[buf.length-1]=1;
+ assert.throws(()=>io.cLength(buf.length-1),/PROFILE/);
+ console.log(cases.length,'Watcom strlen/strcmp pairs matched');
+}
