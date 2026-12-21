@@ -49,7 +49,7 @@ function sicBarrier(p){
  }
  return {op,rows,Geff,tau,fc,dc,Rv:response(p.f),fit,extrapolated:p.mode==='0'&&(lo<286||hi>448||op.T>448)};
 }
-function sicView(r){
+function sicBarrierView(r){
  const t=labText;
  const note=[
  'Полонский и Гайдук · Ni 45 нм, 286–448 K. Сравните с σ = 0.|Palonski & Gaiduk · Ni 45 nm, 286–448 K. Compare with σ = 0.|Ni 45 nm，286–448 K。与 σ = 0 比较。',
@@ -71,7 +71,7 @@ physicsLab({name:'sicBarrier',title:'Шоттки и микроболометр 
  ['phi','Φ₀, eV',.82,.1,2.5],['sigma','σ, eV',.086,0,.2],['A','A*, A/(cm² K²)',43.21,.001,1000],['area','S, cm²',.0027,1e-12,10],
  ['T','T₀, K',300,150,700],['n','n',1.1,1,5],['R','Rs, Ω',20,0,1e6],['uA','I, µA',1,1e-6,1e5],
  ['G','G, µW/K',.5,.001,1e5],['C','C, nJ/K',5,.001,1e6],['eta','η',.8,0,1],['P','P DC, nW',10,0,1e6],['f','f, Hz',30,0,1e8],
- ['data','CSV · T (K), Is (A)','']],file:'data',run:sicBarrier,view:sicView,
+ ['data','CSV · T (K), Is (A)','']],file:'data',run:sicBarrier,view:sicBarrierView,
  setup({id}){
   $(id('mode')).onchange=()=>{
    const ref=sicRefs[+$(id('mode')).value];

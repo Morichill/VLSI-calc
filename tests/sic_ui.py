@@ -3,6 +3,10 @@ import json
 with studio() as p:
     for lang in ('ru','en','zh'):
         p.select_option('#lang',lang)
+        p.click('#coatings')
+        p.click('#sicPairsLab')
+        assert p.is_enabled('#sheetJSON') and p.is_enabled('#growthStack')
+        p.click('#close')
         p.click('#devicePhysics')
         p.click('#sicBarrierLab')
         for i in range(4):
