@@ -665,6 +665,16 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function cItoa(value,dst,radix,signed){
+    if(!Number.isInteger(radix)||radix<2||radix>36||!Number.isInteger(dst)||dst<0)bad();
+    const num=signed&&radix===10?value|0:value>>>0;
+    const digits=num.toString(radix);
+    if(dst+digits.length>=B.length)bad();
+    for(let i=0;i<digits.length;i++)B[dst+i]=digits.charCodeAt(i);
+    B[dst+digits.length]=0;
+    // Last division leaves the most significant digit in EDX.
+    return [dst,parseInt(digits[num<0?1:0],radix)];
+  }
   function cCopy(dst,src,n){
     const bounded=n!==undefined;
     if(!Number.isInteger(dst)||dst<0||!Number.isInteger(src)||src<0||
@@ -1082,7 +1092,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -59907,6 +59917,438 @@ researchLab({name:'fab',title:'Происхождение партии|Lot genea
   };
   latest();
  }});
+
+'use strict';
+// A material mesh is indexed in the notch frame, independent of the display rotation.
+const waferProcess=(()=>{
+ const N=6,M=12,count=1+N*M,pi=Math.PI;
+ const check=(ok,message)=>{if(!ok)throw new RangeError(message||'Проверьте параметры|Check parameters|检查参数')};
+ const units=[
+  ['mg/kg','mg/kg','mg/kg','mg/kg','mg/kg','mg/kg','mg/kg','mg/m²','mg/kg','mg'],
+  ['K/mm','mm','°','mm','%','mm/s','mm','mm/min','mg/kg','mg/kg'],
+  ['cm⁻³','cm⁻³','nm','cm⁻³','µm','µm','cm⁻²','cm⁻²','%','cm⁻²'],
+  ['mm','°','µm','µm','µm','µm','nm','µm','nm','µm'],
+  ['nm','nm','µε','MPa','%','m⁻¹','m² K/W','%','µm','Ω cm']
+ ];
+ const basis=unit=>['mg/m²','cm⁻²','m² K/W'].includes(unit)?'surface':'bulk';
+ const unitError='Несовместимые единицы или сетка|Unit or mesh mismatch|单位或网格不匹配';
+ function rotate(x,y,deg){
+  const a=deg*pi/180;
+  return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+ }
+ function mesh(d,angle){
+  const R=d/2,step=R/(N+.5);
+  return Array.from({length:count},(_,i)=>{
+   const ring=Math.ceil(i/M),sector=i?(i-1)%M:0,r=ring*step,a=sector*2*pi/M;
+   const [x,y]=rotate(r*Math.cos(a),r*Math.sin(a),angle);
+   const inner=Math.max(0,r-step/2),outer=r+step/2;
+   return {i,ring,sector,x,y,r,inner,outer,area:pi*(outer**2-inner**2)/(ring?M:1)};
+  });
+ }
+ function weighted(grid,values,weight=z=>z.area){
+  let sum=0,w=0;
+  for(const z of grid){const a=weight(z);sum+=a*values[z.i];w+=a}
+  return w?sum/w:0;
+ }
+ function profiles(values,sector=0){
+  const line=a=>Array.from({length:2*N+1},(_,i)=>{
+   const r=Math.abs(i-N);
+   return values[r?1+(r-1)*M+(a+(i<N?M/2:0))%M:0];
+  });
+  return [line(sector),line(sector+M/4)];
+ }
+ function parseTable(text){
+  const pairs=text.trim().split(/\r?\n/).map(s=>s.trim().split(/[,;\s]+/).map(Number));
+  check(pairs.length>=2&&pairs.every(([x,y,...rest],i)=>!rest.length&&Number.isFinite(x)&&Number.isFinite(y)&&x>0&&y>0&&(!i||x>pairs[i-1][0])),
+   'Таблица требует возрастающие K и множители > 0|Increasing K and positive factors required|温度须递增，系数为正');
+  return pairs;
+ }
+ function table(pairs,T){
+  if(T<pairs[0][0]||T>pairs.at(-1)[0])return {factor:T<pairs[0][0]?pairs[0][1]:pairs.at(-1)[1],warning:true};
+  const i=pairs.findIndex(([x],j)=>j&&x>=T),[a,b]=pairs[i-1],[c,d]=pairs[i];
+  return {factor:b+(d-b)*(T-a)/(c-a),warning:false};
+ }
+ function read(input){
+  const state=typeof input==='string'?JSON.parse(input):input;
+  const array=v=>Array.isArray(v)&&v.length===count&&v.every(Number.isFinite);
+  check(state?.format==='VLSI-wafer/1'&&state.mesh==='polar-6x12'&&state.lengthUnit==='mm'&&
+   Number.isFinite(state.d)&&state.d>0&&Number.isFinite(state.notch)&&array(state.depth)&&state.depth.every(v=>v>0)&&
+   state.fields&&typeof state.fields==='object'&&!Array.isArray(state.fields)&&Number.isInteger(state.steps)&&state.steps>=0,unitError);
+  for(const [key,f] of Object.entries(state.fields)){
+   const unit=units[Math.floor(+key/10)]?.[+key%10];
+   check(String(+key)===key&&unit&&f.unit===unit&&f.basis===basis(unit)&&array(f.values),unitError);
+  }
+  return state;
+ }
+ // Free laminate. The resultant in-plane force and bending moment both vanish.
+ function laminate(h1,h2,E1,E2,misfit){
+  const A=E1*h1+E2*h2,B=(E2*h2*h2-E1*h1*h1)/2,D=(E1*h1**3+E2*h2**3)/3;
+  const F=E2*h2*misfit,H=F*h2/2;
+  const strain=(F*D-H*B)/(A*D-B*B),curvature=(A*H-B*F)/(A*D-B*B);
+  return {strain,curvature,stress:E2*(strain+curvature*h2/2-misfit)};
+ }
+ // One conservative finite-volume smoothing step. No flux crosses the outer edge.
+ function diffuse(grid,field,fraction){
+  const out=field.slice();
+  function pair(i,j){
+   const q=fraction*Math.min(grid[i].area,grid[j].area)*(field[i]-field[j])/M;
+   out[i]-=q/grid[i].area;out[j]+=q/grid[j].area;
+  }
+  for(const z of grid)if(z.ring){
+   pair(z.i,z.ring===1?0:z.i-M);
+   pair(z.i,z.sector===M-1?z.i+1-M:z.i+1);
+  }
+  return out;
+ }
+ function prepare(group,p){
+  const mode=Number(p.mode),key=10*group+mode,unit=units[group][mode];
+  check(Number.isInteger(mode)&&mode>=0&&mode<10&&Number.isInteger(p.seed));
+  const old=p.prior?read(p.prior):null,d=old?.d??p.d,notch=old?.notch??p.notch;
+  check(p.edge<d/2&&Number.isInteger(p.spot)&&p.spot>=-1&&p.spot<count);
+  const grid=mesh(d,notch),depth=old?.depth||Array(count).fill(p.h),area=pi*(d/2)**2;
+  const weights=grid.map(z=>z.area*depth[z.i]),volume=weights.reduce((a,b)=>a+b,0);
+  let seed=p.seed>>>0;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const pairs=parseTable(p.curve),factor=table(pairs,p.T);
+  // Mean kinetic multiplier for a linear cooling ramp, exact for piecewise linear data.
+  if(group===2&&p.cool!==p.T){
+   check(p.cool<=p.T,'Охлаждение требует T₂ ≤ T|Cooling requires T₂ ≤ T|冷却要求 T₂ ≤ T');
+   const knots=[[p.cool,table(pairs,p.cool).factor],...pairs.filter(([T])=>T>p.cool&&T<p.T),[p.T,factor.factor]];
+   let integral=0;
+   for(let i=1;i<knots.length;i++){
+    const [x,y]=knots[i-1],[u,v]=knots[i];
+    integral+=(y+v)*(u-x)/2;
+   }
+   factor.warning||=p.cool<pairs[0][0];
+   factor.factor=integral/(p.T-p.cool);
+  }
+  const sourceKey=p.from?.trim()||String(key);
+  const source=old?.fields[sourceKey];
+  if(sourceKey!==String(key))check(source&&source.unit===unit&&source.basis===basis(unit),unitError);
+  const initial=source?.values||grid.map(z=>p.initial*(1+p.scatter*(2*random()-1)/100)*(z.i===p.spot?p.spike:1));
+  const flux=grid.map(z=>factor.factor*(1+p.radial*(z.r/(d/2))**2/100));
+  const weight=z=>group===0&&mode!==7?weights[z.i]:z.area;
+  return {group,mode,key,p,old,unit,d,notch,grid,depth,area,weights,volume,initial,flux,weight,warning:factor.warning};
+ }
+ function solve(ctx,time,scale=1){
+  const {p,grid,depth,area,volume,initial,flux,mode:m,group:g,weight}=ctx;
+  let input=0,product=0,waste=0,removed=0;
+  const extra=[],height=depth.slice(),start=initial.map(v=>v*scale);
+  const field=g===2?diffuse(grid,start,1-Math.exp(-p.mix*time)):start;
+  const values=grid.map(z=>{
+   const i=z.i,v=field[i],h=depth[i],t=time*flux[i];
+   if(g===0){
+    // Concentration per kg of carrier, areal loading or total batch dose.
+    const quantity=m===7?z.area*1e-6:m===9?z.area/area:z.area*h*p.rho*1e-9;
+    const retained=v*Math.exp(-p.rate*t);
+    const supplied=p.feed*t;
+    const y=retained+(p.rate?p.feed*(-Math.expm1(-p.rate*t))/p.rate:supplied);
+    input+=(v+supplied)*quantity;product+=y*quantity;waste+=(v+supplied-y)*quantity;
+    return y;
+   }
+   if(g===1){
+    const gradient=p.gradient*flux[i],speed=Math.max(0,(p.kappa*gradient*1000-p.loss)*60000/(p.latent*1e9));
+    const length=speed*time,f=length/h;
+    check(f<1,'Фронт вышел из заготовки. Снизьте время или градиент.|Front exceeds charge. Reduce duration or gradient.|生长前沿超出原料范围');
+    const k=p.partition+(1-p.partition)*p.mix;
+    const liquid=p.tracer*(1-f)**(k-1),solid=k*liquid;
+    extra.push({speed,f,liquid,solid,k});
+    if(!time)return v;
+    const a=1-Math.exp(-t/p.relax);
+    switch(m){
+     case 0:return v+(gradient-v)*a;
+     case 1:return v*Math.exp(-length/p.zone);
+     case 2:return v+(Math.atan2(p.side,speed)*180/pi-v)*a;
+     case 3:return v+2*(speed-p.pull)*time*p.side/Math.max(.001,p.pull);
+     case 4:return v*(1-f);
+     case 5:return v+(p.side*Math.sqrt(gradient*h)-v)*a;
+     case 6:return v+(speed-p.pull)*time;
+     case 7:return v+(speed-v)*a;
+     case 8:return v*(1-f)**(k-1);
+     case 9:return v+solid-k*p.tracer;
+    }
+   }
+   if(g===2){
+    // Reduced kinetic closures for the selected observable during cooling.
+    const dose=p.rate*t,eq=p.equilibrium,decay=Math.exp(-dose);
+    switch(m){
+     case 0:case 1:case 3:case 6:case 9:return eq+(v-eq)*decay;
+     case 2:return Math.sqrt(v*v+eq*eq*dose);
+     case 4:case 5:return Math.sqrt(v*v+2*eq*eq*dose);
+     case 7:return v/(1+v*dose/Math.max(eq,1e-30));
+     case 8:return v*decay;
+    }
+   }
+   if(g===3){
+    const cut=p.preston*p.pressure*p.velocity*t;
+    check(cut<h*1000,'Снятие больше толщины|Removal exceeds thickness|去除量超过厚度');
+    height[i]=h-cut/1000;removed+=z.area*cut/1000;
+    const smooth=Math.exp(-cut/p.finish);
+    switch(m){
+     case 0:return Math.max(0,v-cut/1000);
+     case 1:return v+Math.atan2(cut/1000,z.outer)*180/pi;
+     case 2:return v+2*cut;
+     case 3:case 4:case 7:return Math.max(0,v-cut);
+     case 5:return v+cut;
+     case 6:case 8:return p.floor+(v-p.floor)*smooth;
+     case 9:return v+p.strain*1e-6*z.r*z.r*500/height[i];
+    }
+   }
+   const a=1-Math.exp(-t/p.relax);
+   const mismatch=(p.cteFilm-p.cteBase)*1e-6*(p.T-p.reference)*a;
+   const pair=laminate(h*1e-3,p.film*1e-9,p.baseE*1e9,p.filmE*1e9,mismatch);
+   extra.push(pair);
+   switch(m){
+    case 0:case 1:return v*(1-p.poisson*pair.stress/(p.filmE*1e9));
+    case 2:return v+pair.strain*1e6;
+    case 3:return v+pair.stress*1e-6;
+    case 4:return v+(100-v)*a;
+    case 5:return v+pair.curvature;
+    case 6:return v+p.film*1e-9/p.conductivity*a;
+    case 7:return v*(1-a);
+    case 8:return v+p.transfer*t;
+    case 9:return v*Math.exp(p.gauge*pair.strain);
+   }
+  });
+  if(!time)values.splice(0,values.length,...start);
+  check(values.every(Number.isFinite)&&(!(g===1&&m===6)||values.every(v=>v>=0)));
+  const mean=weighted(grid,values,weight);
+  return {time,values,height,mean,input,product,waste,removed,extra};
+ }
+ function run(group,p){
+  const c=prepare(group,p);
+  const {grid,area,volume,weight,d,unit,notch,key,old}=c;
+  const r=solve(c,p.minutes),R=d/2;
+  const delta=r.values.map(x=>x-r.mean);
+  const peak=delta.reduce((a,x,i)=>Math.abs(x)>Math.abs(delta[a])?i:a,0);
+  const core=z=>z.ring<=3?weight(z):0,edge=z=>z.ring>3?weight(z):0;
+  const coreShare=grid.reduce((a,z)=>a+core(z),0)/grid.reduce((a,z)=>a+weight(z),0);
+  const use=(R-p.edge)**2/(R*R);
+  const usable=weighted(grid,r.values,z=>weight(z)*Math.max(0,Math.min(z.outer,R-p.edge)**2-z.inner**2)/(z.outer**2-z.inner**2));
+  const low=solve(c,p.minutes,1-p.uncertainty/100).mean,high=solve(c,p.minutes,1+p.uncertainty/100).mean;
+  const series=Array.from({length:41},(_,i)=>{
+   const time=p.minutes*i/40,s=i===40?r:solve(c,time);
+   return {time,mean:s.mean};
+  });
+  const target=p.goal==='manual'?p.target:r.mean;
+  const tol=Math.max(Math.abs(target),1e-12)*p.tolerance/100;
+  const inside=v=>Math.abs(v-target)<=tol;
+  for(const sample of series){sample.upper=target+tol;sample.lower=target-tol}
+  const windows=[];
+  // A narrow manual band can fall entirely between two time samples.
+  const scan=[series[0]];
+  for(let i=1;i<series.length;i++){
+   const prev=series[i-1],next=series[i];
+   if(!inside(prev.mean)&&!inside(next.mean)&&(prev.mean-target)*(next.mean-target)<0){
+    let a=prev.time,b=next.time;
+    for(let k=0;k<52;k++){
+     const time=(a+b)/2,mean=solve(c,time).mean;
+     if(inside(mean)){scan.push({time,mean});break}
+     if((mean-target)*(prev.mean-target)>0)a=time;else b=time;
+    }
+   }
+   scan.push(next);
+  }
+  // Bracket each observed transition, returning the in-tolerance endpoint.
+  let left=inside(scan[0].mean)?0:null;
+  for(let i=1;i<scan.length;i++){
+   const prev=scan[i-1],next=scan[i];
+   if(inside(prev.mean)===inside(next.mean))continue;
+   let a=prev.time,b=next.time;
+   for(let j=0;j<43;j++){
+    const mid=(a+b)/2;
+    if(inside(solve(c,mid).mean)===inside(prev.mean))a=mid;else b=mid;
+   }
+   if(left===null)left=b;
+   else{windows.push([left,a]);left=null}
+  }
+  if(left!==null)windows.push([left,p.minutes]);
+  const passport={format:'VLSI-wafer/1',mesh:'polar-6x12',lengthUnit:'mm',d,notch,steps:(old?.steps||0)+1,
+   depth:r.height,fields:{...old?.fields,[key]:{unit,basis:basis(unit),values:r.values}}};
+  const rows=grid.map(z=>({cell:z.i,x_mm:z.x,y_mm:z.y,area_mm2:z.area,depth_mm:r.height[z.i],
+    before:c.initial[z.i],after:r.values[z.i],delta:delta[z.i],...r.extra[z.i]}));
+  return {rows,series,windows,target,tol,passport,unit,warning:c.warning,mean:r.mean,peak,area,volume,
+   coreShare,core:weighted(grid,r.values,core),rim:weighted(grid,r.values,edge),use,usable,low,high,
+   inputMg:r.input,productMg:r.product,wasteMg:r.waste,removed:r.removed,delta,
+   profiles:profiles(r.values),step:d/(2*N+1)};
+ }
+ return {run,read,prepare,solve,profile:profiles,mesh,rotate,units,laminate,diffuse};
+})();
+
+'use strict';
+const waferLabels=[
+ "Кварцевое сырьё · доля Fe|Quartz · Fe|石英 · Fe",
+ "Технический кремний · остаток Al|Metallurgical Si · Al|工业硅 · Al",
+ "Хлорсиланы · доля B|Chlorosilanes · B|氯硅烷 · B",
+ "Колонна очистки · остаток P|Column · P|精馏柱 · P",
+ "Осаждение поликремния · содержание C|Polysilicon · C|多晶硅 · C",
+ "Гранулы кремния · доля мелочи|Granules · fines|颗粒 · 细粉",
+ "Возвратный лом · доля металлов|Scrap · metals|回收料 · 金属",
+ "Тигель · поступление O|Crucible · oxygen uptake|坩埚 · 氧摄入",
+ "Инертный газ · следы влаги|Inert gas · moisture|惰性气体 · 水分",
+ "Шихта перед плавкой · масса легирующей добавки|Charge · dopant mass|炉料 · 掺杂质量",
+ "Затравка Si · градиент температуры|Si seed · gradient|硅籽晶 · 温度梯度",
+ "Шейка слитка · радиус|Neck · radius|细颈 · 半径",
+ "Конус Чохральского · угол образующей|CZ shoulder · angle|直拉肩部 · 角度",
+ "Цилиндрическая часть · разброс диаметра|Body · diameter deviation|等径段 · 直径偏差",
+ "Хвост слитка · остаток расплава|Tail · remaining melt|尾部 · 剩余熔体",
+ "Магнитное перемешивание · скорость конвекции|Magnetic stirring · convection|磁搅拌 · 对流速度",
+ "Бестигельная зона · длина зоны|Floating zone · length|区熔 · 熔区长度",
+ "Сублимация SiC · скорость фронта|SiC sublimation · front speed|碳化硅升华 · 生长速度",
+ "Слиток Ge · содержание Ga|Ge ingot · Ga content|锗晶锭 · 镓含量",
+ "Кристалл GaAs · отклонение состава|GaAs · composition deviation|砷化镓 · 成分偏差",
+ "Вакансии Si · плотность вакансий|Si vacancies · density|硅空位 · 密度",
+ "Междоузлия Si · избыток атомов|Si interstitials · excess|硅间隙原子 · 过剩量",
+ "Кислородные преципитаты · средний радиус|O precipitates · radius|氧沉淀 · 半径",
+ "Донорные комплексы · концентрация доноров|Donor complexes · density|施主复合体 · 浓度",
+ "Зона геттерирования · глубина|Getter zone · depth|吸杂区 · 深度",
+ "Бездефектный слой · толщина|Denuded zone · thickness|洁净区 · 厚度",
+ "Микропоры COP · число на площадь|COP voids · areal density|微孔 · 面密度",
+ "Дислокационные петли · длина линий на объём|Loops · line density|位错环 · 线密度",
+ "Полосы роста · амплитуда модуляции|Striations · modulation|生长条纹 · 调制幅度",
+ "Микротрубки SiC · плотность каналов|SiC micropipes · density|碳化硅微管 · 密度",
+ "Обрезка слитка · полезная длина|Ingot crop · useful length|切头尾 · 有效长度",
+ "Ориентирующая выемка · угловая ошибка|Notch · angular error|缺口 · 角度误差",
+ "Проволочный распил · ширина пропила|Wire slicing · kerf|线切割 · 切缝",
+ "Притирка · разнотолщинность|Lapping · thickness variation|研磨 · 厚度偏差",
+ "Шлифование · глубина повреждений|Grinding · damage depth|磨削 · 损伤深度",
+ "Скругление кромки · радиус кромки|Edge rounding · radius|倒角 · 半径",
+ "Удаление нарушенного слоя · шероховатость|Damage removal · roughness|损伤层去除 · 粗糙度",
+ "Двухсторонняя полировка · отклонение плоскостности|Double side polish · flatness|双面抛光 · 平整度",
+ "Финишная полировка · волнистость|Final polish · waviness|终抛 · 波纹度",
+ "Утонение на носителе · прогиб|Carrier thinning · bow|载片减薄 · 翘曲",
+ "Кремний на изоляторе · толщина BOX|SOI · BOX thickness|绝缘体上硅 · 埋氧层厚度",
+ "Ультратонкий SOI · толщина Si|Ultra-thin SOI · Si thickness|超薄绝缘体上硅 · 硅厚度",
+ "Кремний на сапфире · остаточная деформация|Si on sapphire · residual strain|蓝宝石上硅 · 残余应变",
+ "Напряжённый Si · двуосное напряжение|Strained Si · biaxial stress|应变硅 · 双轴应力",
+ "Релаксированный SiGe · доля релаксации|SiGe · relaxation|硅锗 · 松弛度",
+ "SiC на Si · кривизна|SiC on Si · curvature|硅上碳化硅 · 曲率",
+ "GaN на SiC · тепловое сопротивление границы|GaN on SiC · thermal resistance|碳化硅上氮化镓 · 热阻",
+ "Сращивание пластин · площадь пустот|Wafer bonding · void fraction|晶圆键合 · 空洞面积比",
+ "Перенос слоя · глубина скола|Layer transfer · split depth|层转移 · 剥离深度",
+ "Подложка с ловушками · эффективное сопротивление|Trap-rich substrate · resistivity|高陷阱衬底 · 电阻率"
+];
+const waferStarts=[
+ [40,12,1,.4,2,500,70,.05,4,50],
+ [2,8,12,.1,100,.2,15,.3,5,0],
+ [1e13,1e12,8,1e14,20,5,60,1e5,8,40],
+ [50,.1,70,10,8,40,4,2,10,2],
+ [145,10,20,30,12,0,1e-8,8,1,1000]
+];
+const waferGroups=[
+ ['feedstock','Очистка сырья|Feedstock purification|原料提纯',[
+  ['rho','ρ, kg/m³',2330,.001,25000],['rate','k, min⁻¹',.06,0,100],
+  ['feed','Приток, ед./мин|Source, unit/min|源项，单位/分钟',0,0,1e9]]],
+ ['boule','Рост слитка|Bulk growth|晶锭生长',[
+  ['gradient','∇T, K/mm',4,.001,500],['kappa','λ, W/(m K)',30,.001,1000],
+  ['loss','Потери, W/m²|Loss, W/m²|损耗 W/m²',40000,0,1e9],['latent','ρL, GJ/m³',4,.01,100],
+  ['partition','k₀',.3,.001,4],['mix','0 = Scheil, 1 = k eff 1',0,0,1],
+  ['tracer','C₀, mg/kg',10,0,1e5],['pull','Pull, mm/min',1,.01,500],
+  ['zone','L, mm',25,.01,1000],['side','vᵣ, mm/min · b (5)',.2,0,100],['relax','τ, min',5,.01,1e6]]],
+ ['bulkDefect','Дефекты подложки|Substrate defects|衬底缺陷',[
+  ['cool','T₂, K',300,1,4000],['rate','k, min⁻¹',.04,0,100],['mix','Обмен, min⁻¹|Exchange, min⁻¹|交换 min⁻¹',.1,0,100],
+  ['equilibrium','Масштаб / предел|Scale / limit|尺度或极限',1e12,0,1e22]]],
+ ['waferFinish','Обработка пластины|Wafer finishing|晶圆加工',[
+  ['preston','Kp, µm/(min kPa m/s)',.01,0,1e4],['pressure','P, kPa',10,0,1e5],
+  ['velocity','v, m/s',1,0,1000],['finish','L, µm',2,.001,1e4],['floor','Ra min, nm',.2,0,1e6],
+  ['strain','Δε, µε',2,-1e5,1e5]]],
+ ['engineeredWafer','Инженерные подложки|Engineered substrates|工程衬底',[
+  ['baseE','M₁, GPa',180,.1,2000],['filmE','M₂, GPa',350,.1,2000],['film','h₂, nm',500,.1,1e7],
+  ['cteBase','α₁, ppm/K',2.6,-50,200],['cteFilm','α₂, ppm/K',4,-50,200],['reference','T ref, K',300,1,4000],
+  ['poisson','ν',.22,0,.49],['relax','τ, min',5,.01,1e6],['conductivity','λ₂, W/(m K)',100,.001,1e4],
+  ['transfer','v, µm/min',.1,0,1000],['gauge','GF',10,-500,500]]]
+];
+function waferSheet(group){
+ const [name,title,params]=waferGroups[group];
+ const options=waferLabels.slice(group*10,group*10+10).map((s,i)=>[String(i),s.split('|').map(t=>(group*10+i)+' · '+t+' ('+waferProcess.units[group][i]+')').join('|')]);
+ return {name,title,
+ hint:'Учебные коэффициенты. Паспорт задаёт диаметр, толщину и выемку. Пустой ID источника продолжает своё поле. В таблице — K и множитель процесса.|Illustrative coefficients. Passport sets diameter, thickness and notch. Blank source ID resumes same field. Table columns are K and multiplier.|教学参数。材料文件定义直径、厚度和缺口。源编号留空则延续同一场。表格为温度 K 和倍率。',
+ fields:[['mode','Объект и показатель|Object and metric|对象与指标',options],
+  ['initial','Начальное значение|Initial value|初值',waferStarts[group][0],0,1e22],
+  ['d','Ø, mm',100,1,1000],['h','h, mm',group<2?100:.7,.001,3000],
+  ['notch','Выемка, °|Notch, °|缺口，°',0,-360,360],['edge','Исключить край, mm|Exclude edge, mm|边缘排除 mm',3,0,500],
+  ['T','T, K',group===1?1687:800,1,4000],['minutes','Длительность, мин|Duration, min|时间，分钟',10,0,1e5],
+  ...params,
+  ['radial','Δ край, %|Rim Δ, %|边缘变化 %',5,-100,100],
+  ['scatter','Разброс, ±%|Spread, ±%|分散 ±%',5,0,100],['seed','Seed',101,0,4294967295],
+  ['spot','Выброс · ID (−1 = выкл.)|Outlier ID (−1 = off)|异常点编号 (−1 关闭)',-1,-1,72],['spike','×',2,0,1000],
+  ['uncertainty','Партия, ±%|Batch, ±%|批次 ±%',3,0,100],
+  ['goal','Цель|Target|目标',[['auto','Итог серии|Final mean|最终均值'],['manual','Задать|Manual|手动']]],
+  ['target','Y*',1,-1e25,1e25],['tolerance','Допуск, ±%|Tolerance, ±%|容差 ±%',5,0,100],
+  ['curve','T (K), ×','300,0.6\n800,1\n1687,1.1\n2500,1.3'],
+  ['from','ID входного поля|Source field ID|源场编号',''],
+  ['prior','Паспорт JSON|Passport JSON|材料 JSON','']],
+ run:p=>waferProcess.run(group,p),
+ view:r=>waferView(group,r),
+ mount:r=>{
+  $('waferSave').onclick=()=>download('wafer-'+r.passport.steps+'.json',JSON.stringify(r.passport),'application/json');
+  for(const node of $('waferMap').querySelectorAll('[data-i]')){
+   const show=()=>{
+    const row=r.rows[Number(node.dataset.i)];
+    $('waferCursor').textContent='#'+row.cell+' · x '+labNumber(row.x_mm)+' mm · y '+labNumber(row.y_mm)+' mm · '+labNumber(row.after)+' '+r.unit+' · Δ '+labNumber(row.delta);
+   };
+   node.onfocus=node.onpointerenter=node.onclick=show;
+  }
+ },
+ setup({id,calculate,invalidate}){
+  const field=k=>$(id(k)),upload=document.createElement('input');
+  upload.type='file';upload.id='waferOpen';upload.accept='.json';field('prior').parentElement.after(upload);
+  field('prior').maxLength=500000;
+  upload.onchange=async()=>{
+   const f=upload.files[0];if(!f)return;
+   invalidate();
+   if(f.size>500000){$('sheetError').textContent='Max 500 kB';return}
+   const raw=await f.text();
+   if(upload.isConnected&&upload.files[0]===f){field('prior').value=raw;calculate()}
+  };
+  const showFields=()=>{
+   const m=+field('mode').value;
+   const byMode=[{}, {zone:[1],side:[2,3,5],pull:[3,6],relax:[0,2,5,7]},
+    {equilibrium:[0,1,2,3,4,5,6,7,9]}, {strain:[9],finish:[6,8],floor:[6,8]},
+    {poisson:[0,1],conductivity:[6],transfer:[8],gauge:[9]}][group];
+   for(const [k,list] of Object.entries(byMode))field(k).parentElement.style.display=list.includes(m)?'':'none';
+   if(group===1)field('side').parentElement.firstChild.textContent=m===5?'b, mm/(s √K)':m===3?'b, mm/min':'vᵣ, mm/min';
+   field('target').parentElement.style.display=field('goal').value==='manual'?'':'none';
+  };
+  showFields();field('goal').onchange=showFields;
+  field('mode').onchange=()=>{
+   showFields();
+   const m=+field('mode').value;
+   field('initial').value=waferStarts[group][m];
+   if(group===2)field('equilibrium').value=waferStarts[group][m]*.2;
+   if(group===0)field('feed').value=m===7?.02:0;
+   field('from').value='';
+  };
+  if(group===2)field('equilibrium').value=waferStarts[group][0]*.2;
+ }};
+}
+function waferView(group,r){
+ const t=labText,n=labNumber;
+ const info={'Ø, mm':r.passport.d,'θ, °':r.passport.notch,'ID':group*10+Number(r.input.mode),[t('Среднее|Mean|均值')+' · '+r.unit]:r.mean,[t('Центр|Core|中心')]:r.core,
+  [t('Край|Rim|边缘')]:r.rim,'V₀, mm³':r.volume,'S, mm²':r.area,
+  [t('Используется, %|Usable, %|可用 %')]:100*r.use,[t('Без края|Trimmed|排除边缘')]:r.usable,
+  'Y(−Δ)':r.low,'Y(+Δ)':r.high,'max |Δ| · ID':r.peak};
+ if(!group)Object.assign(info,{'Σ in, mg':r.inputMg,'Σ out, mg':r.productMg,'Σ waste, mg':r.wasteMg});
+ if(group===3)info['ΔV, mm³']=r.removed;
+ if(group===1)Object.assign(info,{'v₀, mm/min':r.rows[0].speed,'k eff':r.rows[0].k,'Cs₀, mg/kg':r.rows[0].solid});
+ if(group===4)Object.assign(info,{'κ₀, m⁻¹':r.rows[0].curvature,'σ₀, MPa':r.rows[0].stress*1e-6});
+ const max=Math.max(...r.delta.map(Math.abs),1e-20),s=300/r.passport.d;
+ const circles=r.rows.map(a=>{
+  const c=a.delta/max,fill='hsl('+(c>=0?18:205)+' 72% '+(92-50*Math.abs(c))+'%)';
+  return '<circle tabindex="0" data-i="'+a.cell+'" cx="'+(165+s*a.x_mm)+'" cy="'+(165-s*a.y_mm)+'" r="'+(a.cell?Math.min(11,4+Math.ceil(a.cell/12)*1.5):7)+'" fill="'+fill+'" stroke="'+(a.cell===r.peak?'#132c41':'#8197a1')+'"><title>'+a.cell+' · '+n(a.after)+'</title></circle>';
+ }).join('');
+ const xy=r.profiles[0].map((x,i)=>({mm:(i-6)*r.step,x,y:r.profiles[1][i]}));
+ return (r.warning?'<strong>'+t('Температура вне таблицы. Взят ближайший край.|Outside temperature table. Endpoint used.|温度超出范围，使用端点值。')+'</strong>':'')+
+  labMetrics(info)+'<div class="measureTools"><button id="waferSave">'+t('Паспорт JSON ↓|Passport JSON ↓|材料 JSON ↓')+'</button>'+
+  t('Окно, мин|Window, min|时间窗口，分钟')+' · '+(r.windows.map(w=>w.map(x=>n(x)).join(' – ')).join(', ')||'—')+'</div>'+
+  '<div style="display:flex;flex-wrap:wrap;align-items:center"><svg id="waferMap" width="330" style="max-width:100%" viewBox="0 0 330 330"><circle cx="165" cy="165" r="150" fill="#f3f6f7" stroke="#718997"/>'+
+  '<circle cx="165" cy="165" r="'+(150-r.input.edge*s)+'" fill="none" stroke="#718997" stroke-dasharray="4 3"/>'+
+  '<path d="M315 158L306 165L315 172Z" fill="#142c42" transform="rotate('+(-r.passport.notch)+' 165 165)"/>'+circles+
+  '</svg><div style="flex:1;min-width:240px">'+labPlot(xy,'mm',[['x','X′'],['y','Y′']],'mm',r.unit,0)+'</div></div>'+
+  '<p id="waferCursor">'+t('Выберите узел. Синий ниже среднего, оранжевый выше.|Pick a node. Blue below mean, orange above.|选择节点。蓝色低于均值，橙色高于均值。')+'</p>'+
+  (r.input.minutes?labPlot(r.series,'time',[['mean','Y'],['upper','+'],['lower','−']],'min',r.unit):'');
+}
+for(let group=0;group<waferGroups.length;group++)researchLab(waferSheet(group));
 
 'use strict';
 researchLab({name:'simsSrp',title:'Профили SIMS и SRP|SIMS and SRP|SIMS 与 SRP',

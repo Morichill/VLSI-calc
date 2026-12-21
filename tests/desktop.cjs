@@ -184,6 +184,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.keyboard.press('Escape');
     await page.waitForSelector('#rvDialog',{state:'detached'});
     await page.click('#research');
+    for(const lab of ['feedstock','boule','bulkDefect','waferFinish','engineeredWafer']){
+      await page.click('#'+lab+'Lab');
+      assert.equal(await page.locator('#waferMap [data-i]').count(),73,lab);
+      assert(await page.isEnabled('#waferSave'));
+    }
     await page.click('#fabLab');
     assert.equal(await page.inputValue('#fab_id'),'B10');
     await page.click('#fab_demo');
