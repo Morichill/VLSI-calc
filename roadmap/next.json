@@ -43205,8 +43205,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6301"
  },
  {
   "id": 6302,
@@ -43214,8 +43214,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6301"
  },
  {
   "id": 6303,
@@ -43223,8 +43223,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6301"
  },
  {
   "id": 6304,
@@ -43232,8 +43232,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6301"
  },
  {
   "id": 6305,
@@ -43241,8 +43241,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6301"
  },
  {
   "id": 6306,
@@ -43250,8 +43250,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6301"
  },
  {
   "id": 6307,
@@ -43259,8 +43259,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6301"
  },
  {
   "id": 6308,
@@ -43268,8 +43268,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6301"
  },
  {
   "id": 6309,
@@ -43277,8 +43277,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6301"
  },
  {
   "id": 6310,
@@ -43286,8 +43286,8 @@
   "section": "Обмен с другими программами",
   "topic": "GDSII",
   "action": "GDSII · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6301"
  },
  {
   "id": 6311,
@@ -43295,8 +43295,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6311"
  },
  {
   "id": 6312,
@@ -43304,8 +43304,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6311"
  },
  {
   "id": 6313,
@@ -43313,8 +43313,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6311"
  },
  {
   "id": 6314,
@@ -43322,8 +43322,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6311"
  },
  {
   "id": 6315,
@@ -43331,8 +43331,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6311"
  },
  {
   "id": 6316,
@@ -43340,8 +43340,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6311"
  },
  {
   "id": 6317,
@@ -43349,8 +43349,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6311"
  },
  {
   "id": 6318,
@@ -43358,8 +43358,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6311"
  },
  {
   "id": 6319,
@@ -43367,8 +43367,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6311"
  },
  {
   "id": 6320,
@@ -43376,8 +43376,8 @@
   "section": "Обмен с другими программами",
   "topic": "OASIS",
   "action": "OASIS · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6311"
  },
  {
   "id": 6321,
@@ -43385,8 +43385,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6321"
  },
  {
   "id": 6322,
@@ -43394,8 +43394,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6321"
  },
  {
   "id": 6323,
@@ -43403,8 +43403,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6321"
  },
  {
   "id": 6324,
@@ -43412,8 +43412,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6321"
  },
  {
   "id": 6325,
@@ -43421,8 +43421,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6321"
  },
  {
   "id": 6326,
@@ -43430,8 +43430,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6321"
  },
  {
   "id": 6327,
@@ -43439,8 +43439,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6321"
  },
  {
   "id": 6328,
@@ -43448,8 +43448,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6321"
  },
  {
   "id": 6329,
@@ -43457,8 +43457,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6321"
  },
  {
   "id": 6330,
@@ -43466,8 +43466,8 @@
   "section": "Обмен с другими программами",
   "topic": "CIF топологии",
   "action": "CIF топологии · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6321"
  },
  {
   "id": 6331,
@@ -43475,8 +43475,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6331"
  },
  {
   "id": 6332,
@@ -43484,8 +43484,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6331"
  },
  {
   "id": 6333,
@@ -43493,8 +43493,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6331"
  },
  {
   "id": 6334,
@@ -43502,8 +43502,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6331"
  },
  {
   "id": 6335,
@@ -43511,8 +43511,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6331"
  },
  {
   "id": 6336,
@@ -43520,8 +43520,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6331"
  },
  {
   "id": 6337,
@@ -43529,8 +43529,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6331"
  },
  {
   "id": 6338,
@@ -43538,8 +43538,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6331"
  },
  {
   "id": 6339,
@@ -43547,8 +43547,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6331"
  },
  {
   "id": 6340,
@@ -43556,8 +43556,8 @@
   "section": "Обмен с другими программами",
   "topic": "DXF",
   "action": "DXF · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6331"
  },
  {
   "id": 6341,
@@ -43565,8 +43565,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6341"
  },
  {
   "id": 6342,
@@ -43574,8 +43574,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6341"
  },
  {
   "id": 6343,
@@ -43583,8 +43583,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6341"
  },
  {
   "id": 6344,
@@ -43592,8 +43592,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6341"
  },
  {
   "id": 6345,
@@ -43601,8 +43601,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6341"
  },
  {
   "id": 6346,
@@ -43610,8 +43610,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6341"
  },
  {
   "id": 6347,
@@ -43619,8 +43619,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6341"
  },
  {
   "id": 6348,
@@ -43628,8 +43628,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6341"
  },
  {
   "id": 6349,
@@ -43637,8 +43637,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6341"
  },
  {
   "id": 6350,
@@ -43646,8 +43646,8 @@
   "section": "Обмен с другими программами",
   "topic": "SVG маски",
   "action": "SVG маски · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6341"
  },
  {
   "id": 6351,
@@ -43655,8 +43655,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6351"
  },
  {
   "id": 6352,
@@ -43664,8 +43664,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6351"
  },
  {
   "id": 6353,
@@ -43673,8 +43673,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6351"
  },
  {
   "id": 6354,
@@ -43682,8 +43682,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6351"
  },
  {
   "id": 6355,
@@ -43691,8 +43691,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6351"
  },
  {
   "id": 6356,
@@ -43700,8 +43700,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6351"
  },
  {
   "id": 6357,
@@ -43709,8 +43709,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6351"
  },
  {
   "id": 6358,
@@ -43718,8 +43718,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6351"
  },
  {
   "id": 6359,
@@ -43727,8 +43727,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6351"
  },
  {
   "id": 6360,
@@ -43736,8 +43736,8 @@
   "section": "Обмен с другими программами",
   "topic": "STL поверхности",
   "action": "STL поверхности · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6351"
  },
  {
   "id": 6361,
@@ -43745,8 +43745,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6361"
  },
  {
   "id": 6362,
@@ -43754,8 +43754,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6361"
  },
  {
   "id": 6363,
@@ -43763,8 +43763,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6361"
  },
  {
   "id": 6364,
@@ -43772,8 +43772,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6361"
  },
  {
   "id": 6365,
@@ -43781,8 +43781,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6361"
  },
  {
   "id": 6366,
@@ -43790,8 +43790,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6361"
  },
  {
   "id": 6367,
@@ -43799,8 +43799,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6361"
  },
  {
   "id": 6368,
@@ -43808,8 +43808,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6361"
  },
  {
   "id": 6369,
@@ -43817,8 +43817,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6361"
  },
  {
   "id": 6370,
@@ -43826,8 +43826,8 @@
   "section": "Обмен с другими программами",
   "topic": "OBJ геометрии",
   "action": "OBJ геометрии · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6361"
  },
  {
   "id": 6371,
@@ -43835,8 +43835,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6371"
  },
  {
   "id": 6372,
@@ -43844,8 +43844,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6371"
  },
  {
   "id": 6373,
@@ -43853,8 +43853,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6371"
  },
  {
   "id": 6374,
@@ -43862,8 +43862,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6371"
  },
  {
   "id": 6375,
@@ -43871,8 +43871,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6371"
  },
  {
   "id": 6376,
@@ -43880,8 +43880,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6371"
  },
  {
   "id": 6377,
@@ -43889,8 +43889,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6371"
  },
  {
   "id": 6378,
@@ -43898,8 +43898,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6371"
  },
  {
   "id": 6379,
@@ -43907,8 +43907,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6371"
  },
  {
   "id": 6380,
@@ -43916,8 +43916,8 @@
   "section": "Обмен с другими программами",
   "topic": "VTK XML",
   "action": "VTK XML · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6371"
  },
  {
   "id": 6381,
@@ -43925,8 +43925,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6381"
  },
  {
   "id": 6382,
@@ -43934,8 +43934,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6381"
  },
  {
   "id": 6383,
@@ -43943,8 +43943,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6381"
  },
  {
   "id": 6384,
@@ -43952,8 +43952,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6381"
  },
  {
   "id": 6385,
@@ -43961,8 +43961,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6381"
  },
  {
   "id": 6386,
@@ -43970,8 +43970,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6381"
  },
  {
   "id": 6387,
@@ -43979,8 +43979,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6381"
  },
  {
   "id": 6388,
@@ -43988,8 +43988,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6381"
  },
  {
   "id": 6389,
@@ -43997,8 +43997,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6381"
  },
  {
   "id": 6390,
@@ -44006,8 +44006,8 @@
   "section": "Обмен с другими программами",
   "topic": "XDMF",
   "action": "XDMF · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6381"
  },
  {
   "id": 6391,
@@ -44015,8 +44015,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6391"
  },
  {
   "id": 6392,
@@ -44024,8 +44024,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6391"
  },
  {
   "id": 6393,
@@ -44033,8 +44033,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6391"
  },
  {
   "id": 6394,
@@ -44042,8 +44042,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6391"
  },
  {
   "id": 6395,
@@ -44051,8 +44051,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6391"
  },
  {
   "id": 6396,
@@ -44060,8 +44060,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6391"
  },
  {
   "id": 6397,
@@ -44069,8 +44069,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6391"
  },
  {
   "id": 6398,
@@ -44078,8 +44078,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6391"
  },
  {
   "id": 6399,
@@ -44087,8 +44087,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6391"
  },
  {
   "id": 6400,
@@ -44096,8 +44096,8 @@
   "section": "Обмен с другими программами",
   "topic": "Gmsh MSH",
   "action": "Gmsh MSH · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6391"
  },
  {
   "id": 6401,
@@ -44105,8 +44105,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6401"
  },
  {
   "id": 6402,
@@ -44114,8 +44114,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6401"
  },
  {
   "id": 6403,
@@ -44123,8 +44123,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6401"
  },
  {
   "id": 6404,
@@ -44132,8 +44132,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6401"
  },
  {
   "id": 6405,
@@ -44141,8 +44141,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6401"
  },
  {
   "id": 6406,
@@ -44150,8 +44150,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6401"
  },
  {
   "id": 6407,
@@ -44159,8 +44159,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6401"
  },
  {
   "id": 6408,
@@ -44168,8 +44168,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6401"
  },
  {
   "id": 6409,
@@ -44177,8 +44177,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6401"
  },
  {
   "id": 6410,
@@ -44186,8 +44186,8 @@
   "section": "Обмен с другими программами",
   "topic": "HDF5",
   "action": "HDF5 · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6401"
  },
  {
   "id": 6411,
@@ -44195,8 +44195,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6411"
  },
  {
   "id": 6412,
@@ -44204,8 +44204,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6411"
  },
  {
   "id": 6413,
@@ -44213,8 +44213,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6411"
  },
  {
   "id": 6414,
@@ -44222,8 +44222,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6411"
  },
  {
   "id": 6415,
@@ -44231,8 +44231,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6411"
  },
  {
   "id": 6416,
@@ -44240,8 +44240,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6411"
  },
  {
   "id": 6417,
@@ -44249,8 +44249,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6411"
  },
  {
   "id": 6418,
@@ -44258,8 +44258,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6411"
  },
  {
   "id": 6419,
@@ -44267,8 +44267,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6411"
  },
  {
   "id": 6420,
@@ -44276,8 +44276,8 @@
   "section": "Обмен с другими программами",
   "topic": "NetCDF",
   "action": "NetCDF · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6411"
  },
  {
   "id": 6421,
@@ -44285,8 +44285,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6421"
  },
  {
   "id": 6422,
@@ -44294,8 +44294,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6421"
  },
  {
   "id": 6423,
@@ -44303,8 +44303,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6421"
  },
  {
   "id": 6424,
@@ -44312,8 +44312,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6421"
  },
  {
   "id": 6425,
@@ -44321,8 +44321,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6421"
  },
  {
   "id": 6426,
@@ -44330,8 +44330,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6421"
  },
  {
   "id": 6427,
@@ -44339,8 +44339,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6421"
  },
  {
   "id": 6428,
@@ -44348,8 +44348,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6421"
  },
  {
   "id": 6429,
@@ -44357,8 +44357,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6421"
  },
  {
   "id": 6430,
@@ -44366,8 +44366,8 @@
   "section": "Обмен с другими программами",
   "topic": "NumPy NPY",
   "action": "NumPy NPY · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6421"
  },
  {
   "id": 6431,
@@ -44375,8 +44375,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6431"
  },
  {
   "id": 6432,
@@ -44384,8 +44384,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6431"
  },
  {
   "id": 6433,
@@ -44393,8 +44393,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6431"
  },
  {
   "id": 6434,
@@ -44402,8 +44402,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6431"
  },
  {
   "id": 6435,
@@ -44411,8 +44411,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6431"
  },
  {
   "id": 6436,
@@ -44420,8 +44420,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6431"
  },
  {
   "id": 6437,
@@ -44429,8 +44429,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6431"
  },
  {
   "id": 6438,
@@ -44438,8 +44438,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6431"
  },
  {
   "id": 6439,
@@ -44447,8 +44447,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6431"
  },
  {
   "id": 6440,
@@ -44456,8 +44456,8 @@
   "section": "Обмен с другими программами",
   "topic": "CSV с заголовком",
   "action": "CSV с заголовком · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6431"
  },
  {
   "id": 6441,
@@ -44465,8 +44465,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6441"
  },
  {
   "id": 6442,
@@ -44474,8 +44474,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6441"
  },
  {
   "id": 6443,
@@ -44483,8 +44483,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6441"
  },
  {
   "id": 6444,
@@ -44492,8 +44492,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6441"
  },
  {
   "id": 6445,
@@ -44501,8 +44501,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6441"
  },
  {
   "id": 6446,
@@ -44510,8 +44510,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6441"
  },
  {
   "id": 6447,
@@ -44519,8 +44519,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6441"
  },
  {
   "id": 6448,
@@ -44528,8 +44528,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6441"
  },
  {
   "id": 6449,
@@ -44537,8 +44537,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6441"
  },
  {
   "id": 6450,
@@ -44546,8 +44546,8 @@
   "section": "Обмен с другими программами",
   "topic": "TSV измерений",
   "action": "TSV измерений · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6441"
  },
  {
   "id": 6451,
@@ -44555,8 +44555,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6451"
  },
  {
   "id": 6452,
@@ -44564,8 +44564,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6451"
  },
  {
   "id": 6453,
@@ -44573,8 +44573,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6451"
  },
  {
   "id": 6454,
@@ -44582,8 +44582,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6451"
  },
  {
   "id": 6455,
@@ -44591,8 +44591,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6451"
  },
  {
   "id": 6456,
@@ -44600,8 +44600,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6451"
  },
  {
   "id": 6457,
@@ -44609,8 +44609,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6451"
  },
  {
   "id": 6458,
@@ -44618,8 +44618,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6451"
  },
  {
   "id": 6459,
@@ -44627,8 +44627,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6451"
  },
  {
   "id": 6460,
@@ -44636,8 +44636,8 @@
   "section": "Обмен с другими программами",
   "topic": "JSON проекта",
   "action": "JSON проекта · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6451"
  },
  {
   "id": 6461,
@@ -44645,8 +44645,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6461"
  },
  {
   "id": 6462,
@@ -44654,8 +44654,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6461"
  },
  {
   "id": 6463,
@@ -44663,8 +44663,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6461"
  },
  {
   "id": 6464,
@@ -44672,8 +44672,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6461"
  },
  {
   "id": 6465,
@@ -44681,8 +44681,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6461"
  },
  {
   "id": 6466,
@@ -44690,8 +44690,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6461"
  },
  {
   "id": 6467,
@@ -44699,8 +44699,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6461"
  },
  {
   "id": 6468,
@@ -44708,8 +44708,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6461"
  },
  {
   "id": 6469,
@@ -44717,8 +44717,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6461"
  },
  {
   "id": 6470,
@@ -44726,8 +44726,8 @@
   "section": "Обмен с другими программами",
   "topic": "SPICE netlist",
   "action": "SPICE netlist · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6461"
  },
  {
   "id": 6471,
@@ -44735,8 +44735,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6471"
  },
  {
   "id": 6472,
@@ -44744,8 +44744,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6471"
  },
  {
   "id": 6473,
@@ -44753,8 +44753,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6471"
  },
  {
   "id": 6474,
@@ -44762,8 +44762,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6471"
  },
  {
   "id": 6475,
@@ -44771,8 +44771,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6471"
  },
  {
   "id": 6476,
@@ -44780,8 +44780,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6471"
  },
  {
   "id": 6477,
@@ -44789,8 +44789,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6471"
  },
  {
   "id": 6478,
@@ -44798,8 +44798,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6471"
  },
  {
   "id": 6479,
@@ -44807,8 +44807,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6471"
  },
  {
   "id": 6480,
@@ -44816,8 +44816,8 @@
   "section": "Обмен с другими программами",
   "topic": "Touchstone",
   "action": "Touchstone · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6471"
  },
  {
   "id": 6481,
@@ -44825,8 +44825,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6481"
  },
  {
   "id": 6482,
@@ -44834,8 +44834,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6481"
  },
  {
   "id": 6483,
@@ -44843,8 +44843,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6481"
  },
  {
   "id": 6484,
@@ -44852,8 +44852,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6481"
  },
  {
   "id": 6485,
@@ -44861,8 +44861,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6481"
  },
  {
   "id": 6486,
@@ -44870,8 +44870,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6481"
  },
  {
   "id": 6487,
@@ -44879,8 +44879,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6481"
  },
  {
   "id": 6488,
@@ -44888,8 +44888,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6481"
  },
  {
   "id": 6489,
@@ -44897,8 +44897,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6481"
  },
  {
   "id": 6490,
@@ -44906,8 +44906,8 @@
   "section": "Обмен с другими программами",
   "topic": "Результат RFEStudio",
   "action": "Результат RFEStudio · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6481"
  },
  {
   "id": 6491,
@@ -44915,8 +44915,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Зафиксировать поддерживаемое подмножество формата",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6491"
  },
  {
   "id": 6492,
@@ -44924,8 +44924,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Создать минимальный эталон независимым инструментом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tools/exchange_examples.py · Exchange 6491"
  },
  {
   "id": 6493,
@@ -44933,8 +44933,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Описать перенос единиц и обозначений",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6491"
  },
  {
   "id": 6494,
@@ -44942,8 +44942,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Распознавать неподдержанные сущности без молчаливой потери",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6491"
  },
  {
   "id": 6495,
@@ -44951,8 +44951,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Добавить предварительный просмотр до импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.py · Exchange 6491"
  },
  {
   "id": 6496,
@@ -44960,8 +44960,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Ограничить размер выделений при некорректной длине",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6491"
  },
  {
   "id": 6497,
@@ -44969,8 +44969,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Реализовать экспорт совместимого подмножества",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/exchange.js · Exchange 6491"
  },
  {
   "id": 6498,
@@ -44978,8 +44978,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Сравнить содержимое после повторного импорта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange.cjs · Exchange 6491"
  },
  {
   "id": 6499,
@@ -44987,8 +44987,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Проверить открытие во внешней программе",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/exchange_external.py · Exchange 6491"
  },
  {
   "id": 6500,
@@ -44996,8 +44996,8 @@
   "section": "Обмен с другими программами",
   "topic": "Отчёт Jupyter",
   "action": "Отчёт Jupyter · Включить пример и список ограничений в справку",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "GUIDE.md · Exchange 6491"
  },
  {
   "id": 6501,
