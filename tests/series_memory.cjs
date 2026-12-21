@@ -490,3 +490,24 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.cLength(buf.length-1),/PROFILE/);
  console.log(cases.length,'Watcom strlen/strcmp pairs matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_atoi.json');
+ for(const [s,n] of cases.integer){
+  buf.write(s+'\0',0x90001,'latin1');
+  assert.equal(io.cAtoi(0x90001),n);
+ }
+ for(const [v,u,l] of cases.letters){
+  assert.equal(io.cUpper(v),u);
+  assert.equal(io.cLower(v),l);
+ }
+ for(const [s,out] of cases.upper){
+  buf.write(s+'\0#',0x90001,'latin1');
+  assert.equal(io.cUpperString(0x90001),0x90001);
+  assert.equal(buf.toString('latin1',0x90001,0x90001+out.length),out);
+ }
+ buf[buf.length-1]=48;
+ assert.throws(()=>io.cAtoi(buf.length-1),/PROFILE/);
+ console.log('Watcom atoi, toupper, tolower and strupr matched');
+}

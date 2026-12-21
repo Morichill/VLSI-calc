@@ -93,14 +93,34 @@ const io=(()=>{
   function compareBytes(op,a,b,n){
     const cString=op==='stricmp_'||op==='strcmpi_',memory=op==='memicmp_';
     if(!cString&&(!Number.isInteger(n)||n<0||n>B.length))bad();
-    const lower=v=>v>=65&&v<=90?v+32:v;
     for(let i=0;cString||i<n;i++){
       const left=B[a+i],right=B[b+i];
       if(left===undefined||right===undefined)bad();
-      const x=lower(left),y=lower(right);
+      const x=cLower(left),y=cLower(right);
       if(x!==y||(!memory&&y===0))return [x-y,cString||x!==y?y:b+i,cString?n:n-i];
     }
     return [0,b+n,0];
+  }
+  function cAtoi(ptr){
+    // 6061C classification table: only HT..CR and ASCII space, then 0..9.
+    let c=B[ptr];
+    while(c===32||c>=9&&c<=13)c=B[++ptr];
+    const negative=c===45;
+    if(negative||c===43)c=B[++ptr];
+    let value=0;
+    while(c>=48&&c<=57){
+      value=(Math.imul(value,10)+c-48)|0;
+      c=B[++ptr];
+    }
+    if(c===undefined)bad();
+    return negative?(-value)|0:value;
+  }
+  function cUpper(v){return v>=97&&v<=122?v-32:v}
+  function cLower(v){return v>=65&&v<=90?v+32:v}
+  function cUpperString(ptr){
+    const end=ptr+cLength(ptr);
+    for(let i=ptr;i<end;i++)B[i]=cUpper(B[i]);
+    return ptr;
   }
   function cLength(ptr){
     if(!Number.isInteger(ptr)||ptr<0)bad();
@@ -458,7 +478,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

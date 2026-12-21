@@ -70,6 +70,8 @@ def operand(x, fp):
 runtime = {
     **{op:f'[eax,edx,ebx]=io.compareBytes("{op}",eax,edx,ebx)'
        for op in ('stricmp_','strcmpi_','strnicmp_','memicmp_')},
+    'atoi_':'eax=io.cAtoi(eax)', 'strupr_':'eax=io.cUpperString(eax)',
+    'toupper_':'eax=io.cUpper(eax)', 'tolower_':'eax=io.cLower(eax)',
     'strcmp_':'[eax,edx]=io.cCompare(eax,edx)', 'strlen_':'eax=io.cLength(eax)',
     'IF@CHAR':'edx=io.charByte(eax,edx)',
     'IF@INDEX':'eax=io.charIndex(eax,edx)', 'IF@XINDEX':'eax=io.xIndex(eax,edx,ebx,ecx)',
