@@ -201,6 +201,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
     await page.click('#course');
+    await page.click('#lessonLab');
+    assert.equal(await page.locator('#lesson_mode option').count(),20);
+    await page.selectOption('#lsForecast','0');
+    await page.click('#lsRun');
+    assert(await page.isVisible('#lsAnswer'));
     await page.click('#platformLabLab');
     assert.equal(await page.evaluate(()=>window.studioDesktop.architecture),process.env.VLSI_ARCH||process.arch);
     assert(await page.evaluate(()=>platformBoot));
