@@ -400,3 +400,18 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(cases.length,'resumed Watcom IF@DPOW returns matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_index.json');
+ for(const [text,needle,tail,expected] of cases){
+  for(const [d,ptr,value] of [[0x90100,0x91000,text],[0x90200,0x92000,needle]]){
+   buf.writeUInt32LE(ptr,d);buf.writeUInt32LE(value.length,d+4);
+   buf.write(value+tail+'##########',ptr,'latin1');
+  }
+  assert.equal(io.charIndex(0x90100,0x90200),expected);
+  assert.equal(io.xIndex(0x91000,0x92000,text.length,needle.length),expected);
+ }
+ assert.throws(()=>io.xIndex(0,0,8193,2),/PROFILE/);
+ console.log(cases.length,'Watcom INDEX/XINDEX pairs matched');
+}

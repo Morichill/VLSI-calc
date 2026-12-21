@@ -59,6 +59,21 @@ const io=(()=>{
     if(n>8192||ptr+n>B.length)bad();
     return B.subarray(ptr,ptr+n);
   }
+  // The original checks the start position against n, then compares m bytes
+  // even when a match ends beyond n. Keep all accesses in guest memory.
+  function xIndex(ptr,pattern,n,m){
+    if(![ptr,pattern,n,m].every(v=>Number.isSafeInteger(v)&&v>=0)||
+       n>8192||m>8192||ptr+n>B.length||pattern+m>B.length)bad();
+    if(!n)return 0;
+    if(!m)return 1;
+    const available=Math.min(B.length-ptr,n+m-1);
+    const bytes=String.fromCharCode(...B.subarray(ptr,ptr+available));
+    const query=String.fromCharCode(...B.subarray(pattern,pattern+m));
+    return bytes.indexOf(query)+1;
+  }
+  function charIndex(a,b){
+    return xIndex(at(a),at(b),at(a+4),at(b+4));
+  }
   function lexCmp(a,b){
     const x=characters(a),y=characters(b);
     for(let j=0;j<Math.max(x.length,y.length);j++){
@@ -374,7 +389,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charIndex,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

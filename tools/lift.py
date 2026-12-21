@@ -68,6 +68,7 @@ def operand(x, fp):
     return x
 
 runtime = {
+    'IF@INDEX':'eax=io.charIndex(eax,edx)', 'IF@XINDEX':'eax=io.xIndex(eax,edx,ebx,ecx)',
     'IF@NINT':'eax=io.nint(s[t++])',
     'FLUSHUNIT':'s[--t]=0', 'OPPLOF':'I[edx>>2]=0',
     '__CHP':'s[t]=Math.trunc(s[t])',
