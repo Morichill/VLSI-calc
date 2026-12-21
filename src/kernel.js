@@ -101,6 +101,22 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function byteOp(op,dst,arg,n){
+    const fill=op==='memset_';
+    if(!Number.isInteger(n)||n<0||!Number.isInteger(dst)||dst<0||dst+n>B.length||
+       !fill&&(!Number.isInteger(arg)||arg<0||arg+n>B.length))bad();
+    if(fill){
+      B.fill(arg&255,dst,dst+n);
+      return [dst,Math.imul(arg&255,0x01010101)];
+    }
+    if(op==='memcpy_'&&dst>arg&&dst<arg+n){
+      // Watcom copies forward by DWORD, then forward by byte, even on overlap.
+      let i=0;
+      for(;i+4<=n;i+=4)view.setUint32(dst+i,view.getUint32(arg+i,true),true);
+      for(;i<n;i++)B[dst+i]=B[arg+i];
+    }else B.copyWithin(dst,arg,arg+n);
+    return [dst,op==='memmove_'&&arg!==dst?16:arg];
+  }
   function cItoa(value,dst,radix,signed){
     if(!Number.isInteger(radix)||radix<2||radix>36||!Number.isInteger(dst)||dst<0)bad();
     const num=signed&&radix===10?value|0:value>>>0;
@@ -528,7 +544,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,byteOp,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

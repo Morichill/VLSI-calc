@@ -554,3 +554,20 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.cItoa(31,buf.length-2,16,false),/PROFILE/);
  console.log(rows.length,'Watcom itoa and utoa conversions matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer),base=0x90000;
+ const cases=require('./watcom_memops.json');
+ for(const [op,offset,arg,n,edx,hex] of cases){
+  const expected=Buffer.from(Array.from({length:224},(_,i)=>i));
+  expected.copy(buf,base);expected.write(hex,offset,'hex');
+  const [addr,value]=io.byteOp(op,base+offset,arg,n);
+  assert.deepEqual([addr,value>>>0],[base+offset,edx]);
+  assert.deepEqual(buf.subarray(base,base+224),expected);
+ }
+ for(const op of ['memcpy_','memmove_','memset_']){
+  assert.throws(()=>io.byteOp(op,buf.length-1,base,2),/PROFILE/);
+  assert.throws(()=>io.byteOp(op,base,base,-1),/PROFILE/);
+ }
+ console.log(cases.length,'Watcom memcpy/memmove/memset cases matched');
+}
