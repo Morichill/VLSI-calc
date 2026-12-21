@@ -87,7 +87,7 @@ if __name__=='__main__':
                 assert max(s['lagMs'] for s in samples)<3000
                 assert max(s.get('inputMs',0) for s in samples)<3000
                 assert max(s.get('cancelMs',0) for s in samples)<1000
-                assert samples[-1]['documents']==1
+                assert r['frameDocuments']==1 and samples[-1]['documents']<=r['blankDocuments']
                 assert samples[-1]['nodes']-samples[0]['nodes']<500
                 assert samples[-1]['listeners']-samples[0]['listeners']<100
             print('PASS',scenario,'peak <850 MiB, launch <15 s, input <3 s, retained growth <3 MiB')

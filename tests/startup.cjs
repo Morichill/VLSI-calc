@@ -85,7 +85,20 @@ async function trial(){
     }
     assert.equal(result.compact,mode==='compact');
     assert.deepEqual(errors,[]);
-    fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify({launchMs,readHTML,samples,...result}));
+    // Chromium can retain a renderer-owned XMLDocument even on about:blank.
+    // Count attached frames independently and compare with this renderer's
+    // blank page, without accepting document growth during the trial.
+    const snapshot=await cdp.send('DOMSnapshot.captureSnapshot',{computedStyles:[]});
+    assert.equal(snapshot.documents.length,1);
+    assert.equal(snapshot.strings[snapshot.documents[0].documentURL],p.url());
+    await p.goto('about:blank');
+    await cdp.send('HeapProfiler.collectGarbage');
+    const blank=await cdp.send('Memory.getDOMCounters');
+    assert([1,2].includes(blank.documents));
+    assert(samples.every(s=>s.documents===samples[0].documents));
+    assert(samples[0].documents<=blank.documents);
+    fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify({launchMs,readHTML,samples,
+      frameDocuments:snapshot.documents.length,blankDocuments:blank.documents,...result}));
   }finally{await app.close()}
 }
 process.stdin.once('data',()=>trial().catch(e=>{console.error(e);process.exitCode=1}));
