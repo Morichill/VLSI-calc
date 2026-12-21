@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLSI Studio · Производство и надёжность · 7501–22500</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#153549;font:16px/1.48 system-ui}
+main{width:min(1120px,100%);margin:auto;padding:20px}header{border-top:5px solid #08786d;padding-block:16px}
+h1{font-size:clamp(23px,4vw,36px);line-height:1.15;margin:6px 0 12px}h2{font-size:19px;margin:0 0 4px}
+p{margin:6px 0}section,article{background:white;border:1px solid #cddbe1;border-radius:10px;padding:16px}
+section,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select,input,button,.file{max-width:100%;border:1px solid #9aafb9;border-radius:6px;background:white;padding:8px;color:inherit;font:inherit}
+input[type=search]{flex:1 1 270px;min-width:0}button,.file,summary,label{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.primary{background:#08786d;color:white}nav,footer{margin:14px 0}nav strong{margin-right:auto}article{margin:12px 0}
+small,summary{color:#365969}small{font-size:14px}label.row{display:grid;grid-template-columns:22px 57px 1fr;gap:6px;padding:10px 0;border-top:1px solid #e1eaef}
+.row:hover{background:#f2faf8}.row input{width:18px;height:18px;margin:3px 0;accent-color:#08786d}.row b{font-variant-numeric:tabular-nums;color:#09675e}
+.row small{display:block}.row:has(:checked){background:#e8f6f1}details{margin:12px 0}summary{font-weight:600}
+@media(max-width:600px){main{padding:10px}article,section{padding:10px}select{width:100%}.row{font-size:15px}}
+</style>
+<main>
+<header><small>VLSI Studio / БГУ · 7501–22500</small>
+<h1>Производство и надёжность</h1>
+<p id="progress"></p>
+<details><summary>Как пользоваться планом</summary>
+<p>Выберите этап или найдите номер, модель, объект либо показатель. Введите диапазон через дефис. Нечётные номера — функции, следующие за ними чётные — проверки на том же объекте. Модель указана для всего раздела.</p>
+<p>Галочки сохраняют личный прогресс в этом браузере. Для переноса используйте файл JSON. Импорт объединяет отметки. Официальное выполнение требует отдельного подтверждения в репозитории.</p></details>
+</header>
+<section aria-label="Фильтры">
+<select id="wave" aria-label="Этап"><option value="">Все этапы</option></select>
+<select id="mod" aria-label="Раздел"></select>
+<input type="search" id="query" placeholder="Номер, диапазон или текст" aria-label="Поиск">
+<select id="filter" aria-label="Статус"><option value="">Все пункты</option><option value="feature">Функции</option><option value="test">Автотесты</option><option value="todo">Без моей отметки</option><option value="mine">Мои отметки</option><option value="done">Подтверждены</option></select>
+<button id="clear">Сбросить фильтры</button></section>
+<nav><strong id="count" aria-live="polite"></strong><button id="prev">← Назад</button><button id="next" class="primary">Далее →</button></nav>
+<div id="items"></div>
+<footer><button id="save">Скачать отметки</button><button id="load">Загрузить отметки</button><input id="file" type="file" accept=".json" hidden><span role="status" id="msg"></span></footer>
+</main>
+<script>
+'use strict';
+const {waves,done}=/*CATALOG*/;
+const el=id=>document.getElementById(id), key='vlsi.fab.7501.v1', size=30;
+let page=0, mine=new Set(), rows=[];
+function restore(s){
+ const obj=JSON.parse(s);
+ if(obj.format!==key||!Array.isArray(obj.ids)||!obj.ids.every(n=>Number.isInteger(n)&&n>=7501&&n<=22500))throw Error();
+ for(const n of obj.ids)mine.add(n);
+}
+try{const raw=localStorage.getItem(key);if(raw)restore(raw)}catch{el('msg').textContent='Локальные данные недоступны. Используйте файл отметок.'}
+const pack=()=>JSON.stringify({format:key,ids:[...mine].sort((a,b)=>a-b)});
+function persist(){try{localStorage.setItem(key,pack())}catch{el('msg').textContent='Сохраните отметки в файл.'}}
+function build(){
+ waves.forEach((w,i)=>{
+  el('wave').add(new Option((7501+i*1500)+' · '+w.title,i));
+  for(const m of w.modules)for(const [topic,metric] of m.cases){
+   for(const pair of w.pairs){
+    const [feature,check]=pair.map(x=>x.replace('{feature}',m.feature).replace('{metric}',metric).replace('{control}',m.control));
+    for(const [kind,text] of [['feature',feature],['test',check]]){
+     rows.push({id:7501+rows.length,i,m,topic,metric,kind,text,check});
+    }
+   }
+  }
+ });
+}
+function modules(){
+ const select=el('mod');select.replaceChildren(new Option('Все разделы',''));
+ waves.forEach((w,i)=>{if(el('wave').value===''||i===+el('wave').value)for(const m of w.modules)select.add(new Option(m.name,m.name))});
+}
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function render(){
+ const q=el('query').value.trim().toLowerCase(), range=q.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+ const wi=el('wave').value, mod=el('mod').value, f=el('filter').value;
+ const found=rows.filter(r=>{
+  if((wi!==''&&+wi!==r.i)||(mod&&r.m.name!==mod))return false;
+  if(f&&!(f===r.kind||f==='mine'&&mine.has(r.id)||f==='todo'&&!mine.has(r.id)||f==='done'&&done[r.id]))return false;
+  if(range)return r.id>=+range[1]&&r.id<=Number(range[2]||range[1]);
+  return !q||[r.topic,r.metric,r.m.name,r.m.method,r.text,waves[r.i].title].join(' ').toLowerCase().includes(q);
+ });
+ page=Math.min(page,Math.max(0,Math.ceil(found.length/size)-1));
+ const start=page*size;
+ el('progress').textContent='Подтверждено '+Object.keys(done).length+' из 15 000 · Мои отметки '+mine.size;
+ el('count').textContent=found.length?(start+1)+'–'+Math.min(start+size,found.length)+' из '+found.length:'Совпадений нет';
+ el('prev').disabled=!page;el('next').disabled=start+size>=found.length;
+ const items=el('items');items.replaceChildren();
+ let card;
+ for(const r of found.slice(start,start+size)){
+  if(!card||card.dataset.group!==String(Math.floor((r.id-7501)/30))){
+   card=node('article','');card.dataset.group=Math.floor((r.id-7501)/30);
+   card.append(node('small',waves[r.i].title+' / '+r.m.name),node('h2',r.topic+' · '+r.metric),node('p',r.m.method+' · '+r.m.control));items.append(card);
+  }
+  const box=node('input','');box.type='checkbox';box.id='s'+r.id;box.checked=mine.has(r.id);
+  box.onchange=()=>{box.checked?mine.add(r.id):mine.delete(r.id);persist();render();el(box.id)?.focus({preventScroll:true})};
+  const label=node('label','');label.className='row';
+  const desc=node('span',(r.kind==='test'?'Автотест · ':'')+r.text);
+  if(r.kind==='feature'&&f==='feature')desc.append(node('small','Приёмка · '+r.check));
+  if(done[r.id])desc.append(node('small','Подтверждено · '+done[r.id]));
+  label.append(box,node('b',r.id),desc);card.append(label);
+ }
+}
+function reset(){page=0;render()}
+el('wave').onchange=()=>{modules();reset()};
+el('mod').onchange=el('filter').onchange=el('query').oninput=reset;
+el('clear').onclick=()=>{el('wave').value=el('filter').value=el('query').value='';modules();reset()};
+el('next').onclick=()=>{page++;render()};el('prev').onclick=()=>{page--;render()};
+el('save').onclick=()=>{
+ const link=node('a','');link.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));link.download='VLSI-7501-22500.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>500000)throw Error();restore(await file.text());el('msg').textContent='Отметки объединены';persist();reset()}
+ catch{el('msg').textContent='Неверный файл. Отметки оставлены без изменений.'}
+ e.target.value='';
+};
+build();modules();reset();
+</script></html>
