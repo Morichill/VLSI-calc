@@ -50405,8 +50405,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7101"
  },
  {
   "id": 7102,
@@ -50414,8 +50414,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7101"
  },
  {
   "id": 7103,
@@ -50423,8 +50423,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7101"
  },
  {
   "id": 7104,
@@ -50432,8 +50432,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7101"
  },
  {
   "id": 7105,
@@ -50441,8 +50441,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7101"
  },
  {
   "id": 7106,
@@ -50450,8 +50450,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7101"
  },
  {
   "id": 7107,
@@ -50459,8 +50459,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7101"
  },
  {
   "id": 7108,
@@ -50468,8 +50468,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7101"
  },
  {
   "id": 7109,
@@ -50477,8 +50477,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7101"
  },
  {
   "id": 7110,
@@ -50486,8 +50486,8 @@
   "section": "Планирование исследований",
   "topic": "Равномерность толщины",
   "action": "Равномерность толщины · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7101"
  },
  {
   "id": 7111,
@@ -50495,8 +50495,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7111"
  },
  {
   "id": 7112,
@@ -50504,8 +50504,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7111"
  },
  {
   "id": 7113,
@@ -50513,8 +50513,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7111"
  },
  {
   "id": 7114,
@@ -50522,8 +50522,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7111"
  },
  {
   "id": 7115,
@@ -50531,8 +50531,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7111"
  },
  {
   "id": 7116,
@@ -50540,8 +50540,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7111"
  },
  {
   "id": 7117,
@@ -50549,8 +50549,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7111"
  },
  {
   "id": 7118,
@@ -50558,8 +50558,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7111"
  },
  {
   "id": 7119,
@@ -50567,8 +50567,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7111"
  },
  {
   "id": 7120,
@@ -50576,8 +50576,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум шероховатости",
   "action": "Минимум шероховатости · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7111"
  },
  {
   "id": 7121,
@@ -50585,8 +50585,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7121"
  },
  {
   "id": 7122,
@@ -50594,8 +50594,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7121"
  },
  {
   "id": 7123,
@@ -50603,8 +50603,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7121"
  },
  {
   "id": 7124,
@@ -50612,8 +50612,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7121"
  },
  {
   "id": 7125,
@@ -50621,8 +50621,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7121"
  },
  {
   "id": 7126,
@@ -50630,8 +50630,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7121"
  },
  {
   "id": 7127,
@@ -50639,8 +50639,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7121"
  },
  {
   "id": 7128,
@@ -50648,8 +50648,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7121"
  },
  {
   "id": 7129,
@@ -50657,8 +50657,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7121"
  },
  {
   "id": 7130,
@@ -50666,8 +50666,8 @@
   "section": "Планирование исследований",
   "topic": "Снижение плотности дислокаций",
   "action": "Снижение плотности дислокаций · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7121"
  },
  {
   "id": 7131,
@@ -50675,8 +50675,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7131"
  },
  {
   "id": 7132,
@@ -50684,8 +50684,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7131"
  },
  {
   "id": 7133,
@@ -50693,8 +50693,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7131"
  },
  {
   "id": 7134,
@@ -50702,8 +50702,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7131"
  },
  {
   "id": 7135,
@@ -50711,8 +50711,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7131"
  },
  {
   "id": 7136,
@@ -50720,8 +50720,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7131"
  },
  {
   "id": 7137,
@@ -50729,8 +50729,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7131"
  },
  {
   "id": 7138,
@@ -50738,8 +50738,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7131"
  },
  {
   "id": 7139,
@@ -50747,8 +50747,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7131"
  },
  {
   "id": 7140,
@@ -50756,8 +50756,8 @@
   "section": "Планирование исследований",
   "topic": "Целевая пористость",
   "action": "Целевая пористость · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7131"
  },
  {
   "id": 7141,
@@ -50765,8 +50765,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7141"
  },
  {
   "id": 7142,
@@ -50774,8 +50774,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7141"
  },
  {
   "id": 7143,
@@ -50783,8 +50783,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7141"
  },
  {
   "id": 7144,
@@ -50792,8 +50792,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7141"
  },
  {
   "id": 7145,
@@ -50801,8 +50801,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7141"
  },
  {
   "id": 7146,
@@ -50810,8 +50810,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7141"
  },
  {
   "id": 7147,
@@ -50819,8 +50819,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7141"
  },
  {
   "id": 7148,
@@ -50828,8 +50828,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7141"
  },
  {
   "id": 7149,
@@ -50837,8 +50837,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7141"
  },
  {
   "id": 7150,
@@ -50846,8 +50846,8 @@
   "section": "Планирование исследований",
   "topic": "Размер зёрен",
   "action": "Размер зёрен · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7141"
  },
  {
   "id": 7151,
@@ -50855,8 +50855,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7151"
  },
  {
   "id": 7152,
@@ -50864,8 +50864,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7151"
  },
  {
   "id": 7153,
@@ -50873,8 +50873,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7151"
  },
  {
   "id": 7154,
@@ -50882,8 +50882,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7151"
  },
  {
   "id": 7155,
@@ -50891,8 +50891,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7151"
  },
  {
   "id": 7156,
@@ -50900,8 +50900,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7151"
  },
  {
   "id": 7157,
@@ -50909,8 +50909,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7151"
  },
  {
   "id": 7158,
@@ -50918,8 +50918,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7151"
  },
  {
   "id": 7159,
@@ -50927,8 +50927,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7151"
  },
  {
   "id": 7160,
@@ -50936,8 +50936,8 @@
   "section": "Планирование исследований",
   "topic": "Минимум прогиба пластины",
   "action": "Минимум прогиба пластины · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7151"
  },
  {
   "id": 7161,
@@ -50945,8 +50945,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7161"
  },
  {
   "id": 7162,
@@ -50954,8 +50954,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7161"
  },
  {
   "id": 7163,
@@ -50963,8 +50963,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7161"
  },
  {
   "id": 7164,
@@ -50972,8 +50972,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7161"
  },
  {
   "id": 7165,
@@ -50981,8 +50981,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7161"
  },
  {
   "id": 7166,
@@ -50990,8 +50990,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7161"
  },
  {
   "id": 7167,
@@ -50999,8 +50999,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7161"
  },
  {
   "id": 7168,
@@ -51008,8 +51008,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7161"
  },
  {
   "id": 7169,
@@ -51017,8 +51017,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7161"
  },
  {
   "id": 7170,
@@ -51026,8 +51026,8 @@
   "section": "Планирование исследований",
   "topic": "Критический размер маски",
   "action": "Критический размер маски · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7161"
  },
  {
   "id": 7171,
@@ -51035,8 +51035,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7171"
  },
  {
   "id": 7172,
@@ -51044,8 +51044,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7171"
  },
  {
   "id": 7173,
@@ -51053,8 +51053,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7171"
  },
  {
   "id": 7174,
@@ -51062,8 +51062,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7171"
  },
  {
   "id": 7175,
@@ -51071,8 +51071,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7171"
  },
  {
   "id": 7176,
@@ -51080,8 +51080,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7171"
  },
  {
   "id": 7177,
@@ -51089,8 +51089,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7171"
  },
  {
   "id": 7178,
@@ -51098,8 +51098,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7171"
  },
  {
   "id": 7179,
@@ -51107,8 +51107,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7171"
  },
  {
   "id": 7180,
@@ -51116,8 +51116,8 @@
   "section": "Планирование исследований",
   "topic": "Глубина перехода",
   "action": "Глубина перехода · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7171"
  },
  {
   "id": 7181,
@@ -51125,8 +51125,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7181"
  },
  {
   "id": 7182,
@@ -51134,8 +51134,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7181"
  },
  {
   "id": 7183,
@@ -51143,8 +51143,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7181"
  },
  {
   "id": 7184,
@@ -51152,8 +51152,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7181"
  },
  {
   "id": 7185,
@@ -51161,8 +51161,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7181"
  },
  {
   "id": 7186,
@@ -51170,8 +51170,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7181"
  },
  {
   "id": 7187,
@@ -51179,8 +51179,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7181"
  },
  {
   "id": 7188,
@@ -51188,8 +51188,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7181"
  },
  {
   "id": 7189,
@@ -51197,8 +51197,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7181"
  },
  {
   "id": 7190,
@@ -51206,8 +51206,8 @@
   "section": "Планирование исследований",
   "topic": "Листовое сопротивление",
   "action": "Листовое сопротивление · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7181"
  },
  {
   "id": 7191,
@@ -51215,8 +51215,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7191"
  },
  {
   "id": 7192,
@@ -51224,8 +51224,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7191"
  },
  {
   "id": 7193,
@@ -51233,8 +51233,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7191"
  },
  {
   "id": 7194,
@@ -51242,8 +51242,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7191"
  },
  {
   "id": 7195,
@@ -51251,8 +51251,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7191"
  },
  {
   "id": 7196,
@@ -51260,8 +51260,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7191"
  },
  {
   "id": 7197,
@@ -51269,8 +51269,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7191"
  },
  {
   "id": 7198,
@@ -51278,8 +51278,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7191"
  },
  {
   "id": 7199,
@@ -51287,8 +51287,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7191"
  },
  {
   "id": 7200,
@@ -51296,8 +51296,8 @@
   "section": "Планирование исследований",
   "topic": "Контактное сопротивление",
   "action": "Контактное сопротивление · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7191"
  },
  {
   "id": 7201,
@@ -51305,8 +51305,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7201"
  },
  {
   "id": 7202,
@@ -51314,8 +51314,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7201"
  },
  {
   "id": 7203,
@@ -51323,8 +51323,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7201"
  },
  {
   "id": 7204,
@@ -51332,8 +51332,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7201"
  },
  {
   "id": 7205,
@@ -51341,8 +51341,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7201"
  },
  {
   "id": 7206,
@@ -51350,8 +51350,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7201"
  },
  {
   "id": 7207,
@@ -51359,8 +51359,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7201"
  },
  {
   "id": 7208,
@@ -51368,8 +51368,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7201"
  },
  {
   "id": 7209,
@@ -51377,8 +51377,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7201"
  },
  {
   "id": 7210,
@@ -51386,8 +51386,8 @@
   "section": "Планирование исследований",
   "topic": "Пороговое напряжение",
   "action": "Пороговое напряжение · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7201"
  },
  {
   "id": 7211,
@@ -51395,8 +51395,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7211"
  },
  {
   "id": 7212,
@@ -51404,8 +51404,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7211"
  },
  {
   "id": 7213,
@@ -51413,8 +51413,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7211"
  },
  {
   "id": 7214,
@@ -51422,8 +51422,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7211"
  },
  {
   "id": 7215,
@@ -51431,8 +51431,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7211"
  },
  {
   "id": 7216,
@@ -51440,8 +51440,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7211"
  },
  {
   "id": 7217,
@@ -51449,8 +51449,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7211"
  },
  {
   "id": 7218,
@@ -51458,8 +51458,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7211"
  },
  {
   "id": 7219,
@@ -51467,8 +51467,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7211"
  },
  {
   "id": 7220,
@@ -51476,8 +51476,8 @@
   "section": "Планирование исследований",
   "topic": "Подпороговый наклон",
   "action": "Подпороговый наклон · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7211"
  },
  {
   "id": 7221,
@@ -51485,8 +51485,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7221"
  },
  {
   "id": 7222,
@@ -51494,8 +51494,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7221"
  },
  {
   "id": 7223,
@@ -51503,8 +51503,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7221"
  },
  {
   "id": 7224,
@@ -51512,8 +51512,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7221"
  },
  {
   "id": 7225,
@@ -51521,8 +51521,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7221"
  },
  {
   "id": 7226,
@@ -51530,8 +51530,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7221"
  },
  {
   "id": 7227,
@@ -51539,8 +51539,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7221"
  },
  {
   "id": 7228,
@@ -51548,8 +51548,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7221"
  },
  {
   "id": 7229,
@@ -51557,8 +51557,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7221"
  },
  {
   "id": 7230,
@@ -51566,8 +51566,8 @@
   "section": "Планирование исследований",
   "topic": "Ток утечки",
   "action": "Ток утечки · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7221"
  },
  {
   "id": 7231,
@@ -51575,8 +51575,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7231"
  },
  {
   "id": 7232,
@@ -51584,8 +51584,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7231"
  },
  {
   "id": 7233,
@@ -51593,8 +51593,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7231"
  },
  {
   "id": 7234,
@@ -51602,8 +51602,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7231"
  },
  {
   "id": 7235,
@@ -51611,8 +51611,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7231"
  },
  {
   "id": 7236,
@@ -51620,8 +51620,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7231"
  },
  {
   "id": 7237,
@@ -51629,8 +51629,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7231"
  },
  {
   "id": 7238,
@@ -51638,8 +51638,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7231"
  },
  {
   "id": 7239,
@@ -51647,8 +51647,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7231"
  },
  {
   "id": 7240,
@@ -51656,8 +51656,8 @@
   "section": "Планирование исследований",
   "topic": "Напряжение пробоя",
   "action": "Напряжение пробоя · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7231"
  },
  {
   "id": 7241,
@@ -51665,8 +51665,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7241"
  },
  {
   "id": 7242,
@@ -51674,8 +51674,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7241"
  },
  {
   "id": 7243,
@@ -51683,8 +51683,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7241"
  },
  {
   "id": 7244,
@@ -51692,8 +51692,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7241"
  },
  {
   "id": 7245,
@@ -51701,8 +51701,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7241"
  },
  {
   "id": 7246,
@@ -51710,8 +51710,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7241"
  },
  {
   "id": 7247,
@@ -51719,8 +51719,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7241"
  },
  {
   "id": 7248,
@@ -51728,8 +51728,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7241"
  },
  {
   "id": 7249,
@@ -51737,8 +51737,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7241"
  },
  {
   "id": 7250,
@@ -51746,8 +51746,8 @@
   "section": "Планирование исследований",
   "topic": "Время переключения",
   "action": "Время переключения · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7241"
  },
  {
   "id": 7251,
@@ -51755,8 +51755,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7251"
  },
  {
   "id": 7252,
@@ -51764,8 +51764,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7251"
  },
  {
   "id": 7253,
@@ -51773,8 +51773,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7251"
  },
  {
   "id": 7254,
@@ -51782,8 +51782,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7251"
  },
  {
   "id": 7255,
@@ -51791,8 +51791,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7251"
  },
  {
   "id": 7256,
@@ -51800,8 +51800,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7251"
  },
  {
   "id": 7257,
@@ -51809,8 +51809,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7251"
  },
  {
   "id": 7258,
@@ -51818,8 +51818,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7251"
  },
  {
   "id": 7259,
@@ -51827,8 +51827,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7251"
  },
  {
   "id": 7260,
@@ -51836,8 +51836,8 @@
   "section": "Планирование исследований",
   "topic": "Спектральная чувствительность",
   "action": "Спектральная чувствительность · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7251"
  },
  {
   "id": 7261,
@@ -51845,8 +51845,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7261"
  },
  {
   "id": 7262,
@@ -51854,8 +51854,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7261"
  },
  {
   "id": 7263,
@@ -51863,8 +51863,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7261"
  },
  {
   "id": 7264,
@@ -51872,8 +51872,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7261"
  },
  {
   "id": 7265,
@@ -51881,8 +51881,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7261"
  },
  {
   "id": 7266,
@@ -51890,8 +51890,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7261"
  },
  {
   "id": 7267,
@@ -51899,8 +51899,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7261"
  },
  {
   "id": 7268,
@@ -51908,8 +51908,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7261"
  },
  {
   "id": 7269,
@@ -51917,8 +51917,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7261"
  },
  {
   "id": 7270,
@@ -51926,8 +51926,8 @@
   "section": "Планирование исследований",
   "topic": "Квантовая эффективность",
   "action": "Квантовая эффективность · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7261"
  },
  {
   "id": 7271,
@@ -51935,8 +51935,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7271"
  },
  {
   "id": 7272,
@@ -51944,8 +51944,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7271"
  },
  {
   "id": 7273,
@@ -51953,8 +51953,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7271"
  },
  {
   "id": 7274,
@@ -51962,8 +51962,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7271"
  },
  {
   "id": 7275,
@@ -51971,8 +51971,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7271"
  },
  {
   "id": 7276,
@@ -51980,8 +51980,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7271"
  },
  {
   "id": 7277,
@@ -51989,8 +51989,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7271"
  },
  {
   "id": 7278,
@@ -51998,8 +51998,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7271"
  },
  {
   "id": 7279,
@@ -52007,8 +52007,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7271"
  },
  {
   "id": 7280,
@@ -52016,8 +52016,8 @@
   "section": "Планирование исследований",
   "topic": "Максимальная температура",
   "action": "Максимальная температура · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7271"
  },
  {
   "id": 7281,
@@ -52025,8 +52025,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7281"
  },
  {
   "id": 7282,
@@ -52034,8 +52034,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7281"
  },
  {
   "id": 7283,
@@ -52043,8 +52043,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7281"
  },
  {
   "id": 7284,
@@ -52052,8 +52052,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7281"
  },
  {
   "id": 7285,
@@ -52061,8 +52061,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7281"
  },
  {
   "id": 7286,
@@ -52070,8 +52070,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7281"
  },
  {
   "id": 7287,
@@ -52079,8 +52079,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7281"
  },
  {
   "id": 7288,
@@ -52088,8 +52088,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7281"
  },
  {
   "id": 7289,
@@ -52097,8 +52097,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7281"
  },
  {
   "id": 7290,
@@ -52106,8 +52106,8 @@
   "section": "Планирование исследований",
   "topic": "Срок службы проводника",
   "action": "Срок службы проводника · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7281"
  },
  {
   "id": 7291,
@@ -52115,8 +52115,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Согласовать целевой диапазон и ограничивающие факторы",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7291"
  },
  {
   "id": 7292,
@@ -52124,8 +52124,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Построить дробный факторный план с картой смешивания",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7291"
  },
  {
   "id": 7293,
@@ -52133,8 +52133,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Добавить центральные точки для проверки кривизны",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7291"
  },
  {
   "id": 7294,
@@ -52142,8 +52142,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Рандомизировать порядок с блокировкой по партии",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7291"
  },
  {
   "id": 7295,
@@ -52151,8 +52151,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Оценить вклад главных эффектов и взаимодействий",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7291"
  },
  {
   "id": 7296,
@@ -52160,8 +52160,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Обучить локальную поверхность отклика",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7291"
  },
  {
   "id": 7297,
@@ -52169,8 +52169,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Проверить остатки на независимых повторах",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7291"
  },
  {
   "id": 7298,
@@ -52178,8 +52178,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Выделить устойчивое окно процесса с допусками",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/windowPlan.js · Window 7291"
  },
  {
   "id": 7299,
@@ -52187,8 +52187,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Запланировать подтверждающие опыты у границ окна",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.cjs · Window 7291"
  },
  {
   "id": 7300,
@@ -52196,8 +52196,8 @@
   "section": "Планирование исследований",
   "topic": "Разброс ёмкости",
   "action": "Разброс ёмкости · Выгрузить протокол вместе с отвергнутыми вариантами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/window_plan.py · Window 7291"
  },
  {
   "id": 7301,
