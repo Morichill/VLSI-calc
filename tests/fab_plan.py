@@ -38,6 +38,11 @@ with sync_playwright() as pw:
     js=p.evaluate('rows.map(r=>[r.id,r.m.name,r.topic,r.metric,r.kind,r.text,r.check])')
     for actual,r in zip(js,tasks,strict=True):
         assert actual==[r[k] for k in ('id','section','topic','metric','kind','action','acceptance')]
+    p.select_option('#filter','done')
+    assert p.inner_text('#count').endswith('из '+str(sum(bool(r['evidence']) for r in tasks)))
+    p.fill('#query','7801-9000')
+    assert p.inner_text('#count').endswith('из 1200')
+    p.click('#clear')
     p.click('#next')
     assert p.is_visible('#s7531')
     p.click('#prev')
