@@ -89,6 +89,19 @@ const io=(()=>{
   function charIndex(a,b){
     return xIndex(at(a),at(b),at(a+4),at(b+4));
   }
+  // Watcom folds only ASCII A..Z. Preserve EDX and EBX at each exit.
+  function compareBytes(op,a,b,n){
+    const cString=op==='stricmp_'||op==='strcmpi_',memory=op==='memicmp_';
+    if(!cString&&(!Number.isInteger(n)||n<0||n>B.length))bad();
+    const lower=v=>v>=65&&v<=90?v+32:v;
+    for(let i=0;cString||i<n;i++){
+      const left=B[a+i],right=B[b+i];
+      if(left===undefined||right===undefined)bad();
+      const x=lower(left),y=lower(right);
+      if(x!==y||(!memory&&y===0))return [x-y,cString||x!==y?y:b+i,cString?n:n-i];
+    }
+    return [0,b+n,0];
+  }
   function lexCmp(a,b){
     const x=characters(a),y=characters(b);
     for(let j=0;j<Math.max(x.length,y.length);j++){
@@ -423,7 +436,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

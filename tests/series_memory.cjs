@@ -462,3 +462,16 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(cases.length,'overlapping Watcom copies matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_icmp.json');
+ for(const [op,a,b,n,expected] of cases){
+  buf.write(a.padEnd(8,'\0'),0x90001,'latin1');
+  buf.write(b.padEnd(8,'\0'),0x90102,'latin1');
+  assert.deepEqual(io.compareBytes(op,0x90001,0x90102,n),expected);
+  if(op==='stricmp_')assert.deepEqual(io.compareBytes('strcmpi_',0x90001,0x90102,n),expected);
+ }
+ assert.throws(()=>io.compareBytes('stricmp_',buf.length,0,1),/PROFILE/);
+ console.log(cases.length,'Watcom comparisons and return registers matched');
+}
