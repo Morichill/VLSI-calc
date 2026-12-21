@@ -186,6 +186,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#research');
     await page.click('#fabLab');
     assert.equal(await page.inputValue('#fab_id'),'B10');
+    await page.click('#fab_demo');
+    assert((await page.innerText('#fab_schedule')).includes('Q2'));
     await page.click('#close');
     await page.click('#research');
     assert(await page.isEnabled('#sheetJSON'));
