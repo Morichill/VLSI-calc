@@ -60052,7 +60052,7 @@ const waferProcess=(()=>{
     check(f<1,'Фронт вышел из заготовки. Снизьте время или градиент.|Front exceeds charge. Reduce duration or gradient.|生长前沿超出原料范围');
     const k=p.partition+(1-p.partition)*p.mix;
     const liquid=p.tracer*(1-f)**(k-1),solid=k*liquid;
-    extra.push({speed,f,liquid,solid,k});
+    extra.push(m===7?{speed,f}:{speed,f,liquid,solid,k});
     if(!time)return v;
     const a=1-Math.exp(-t/p.relax);
     switch(m){
@@ -60307,6 +60307,7 @@ function waferSheet(group){
     {equilibrium:[0,1,2,3,4,5,6,7,9]}, {strain:[9],finish:[6,8],floor:[6,8]},
     {poisson:[0,1],conductivity:[6],transfer:[8],gauge:[9]}][group];
    for(const [k,list] of Object.entries(byMode))field(k).parentElement.style.display=list.includes(m)?'':'none';
+   if(group===1)for(const k of ['partition','mix','tracer'])field(k).parentElement.style.display=m===7?'none':'';
    if(group===1)field('side').parentElement.firstChild.textContent=m===5?'b, mm/(s √K)':m===3?'b, mm/min':'vᵣ, mm/min';
    field('target').parentElement.style.display=field('goal').value==='manual'?'':'none';
   };
@@ -60330,7 +60331,10 @@ function waferView(group,r){
   'Y(−Δ)':r.low,'Y(+Δ)':r.high,'max |Δ| · ID':r.peak};
  if(!group)Object.assign(info,{'Σ in, mg':r.inputMg,'Σ out, mg':r.productMg,'Σ waste, mg':r.wasteMg});
  if(group===3)info['ΔV, mm³']=r.removed;
- if(group===1)Object.assign(info,{'v₀, mm/min':r.rows[0].speed,'k eff':r.rows[0].k,'Cs₀, mg/kg':r.rows[0].solid});
+ if(group===1){
+  info['v₀, mm/min']=r.rows[0].speed;
+  if(r.rows[0].k!=null)Object.assign(info,{'k eff':r.rows[0].k,'Cs₀, mg/kg':r.rows[0].solid});
+ }
  if(group===4)Object.assign(info,{'κ₀, m⁻¹':r.rows[0].curvature,'σ₀, MPa':r.rows[0].stress*1e-6});
  const max=Math.max(...r.delta.map(Math.abs),1e-20),s=300/r.passport.d;
  const circles=r.rows.map(a=>{

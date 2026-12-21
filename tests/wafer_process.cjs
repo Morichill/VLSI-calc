@@ -42,7 +42,8 @@ for(const [group,sheet] of sheets.entries()){
    close(pure.inputMg,(p.initial+p.feed*p.minutes)*basis);
   }else if(group===1){
    const z=pure.rows[0];
-   close(z.solid,p.partition*p.tracer*(1-z.f)**(p.partition-1));
+   if(i===7)assert(!("solid" in z||"liquid" in z));
+   else close(z.solid,p.partition*p.tracer*(1-z.f)**(p.partition-1));
    close(z.speed*p.latent*1e9/60000+p.loss,p.kappa*p.gradient*1100);
   }else if(group===2){
    const homogeneous=sheet.run({...p,radial:0,scatter:0});

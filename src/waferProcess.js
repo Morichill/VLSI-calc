@@ -132,7 +132,7 @@ const waferProcess=(()=>{
     check(f<1,'Фронт вышел из заготовки. Снизьте время или градиент.|Front exceeds charge. Reduce duration or gradient.|生长前沿超出原料范围');
     const k=p.partition+(1-p.partition)*p.mix;
     const liquid=p.tracer*(1-f)**(k-1),solid=k*liquid;
-    extra.push({speed,f,liquid,solid,k});
+    extra.push(m===7?{speed,f}:{speed,f,liquid,solid,k});
     if(!time)return v;
     const a=1-Math.exp(-t/p.relax);
     switch(m){
