@@ -604,6 +604,21 @@ const io=(()=>{
     if(n>8192||ptr+n>B.length)bad();
     return B.subarray(ptr,ptr+n);
   }
+  // The original checks the start position against n, then compares m bytes
+  // even when a match ends beyond n. Keep all accesses in guest memory.
+  function xIndex(ptr,pattern,n,m){
+    if(![ptr,pattern,n,m].every(v=>Number.isSafeInteger(v)&&v>=0)||
+       n>8192||m>8192||ptr+n>B.length||pattern+m>B.length)bad();
+    if(!n)return 0;
+    if(!m)return 1;
+    const available=Math.min(B.length-ptr,n+m-1);
+    const bytes=String.fromCharCode(...B.subarray(ptr,ptr+available));
+    const query=String.fromCharCode(...B.subarray(pattern,pattern+m));
+    return bytes.indexOf(query)+1;
+  }
+  function charIndex(a,b){
+    return xIndex(at(a),at(b),at(a+4),at(b+4));
+  }
   function lexCmp(a,b){
     const x=characters(a),y=characters(b);
     for(let j=0;j<Math.max(x.length,y.length);j++){
@@ -919,7 +934,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charIndex,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -57862,6 +57877,418 @@ function rsButton(id,label,action){
  const b=document.createElement('button');b.id=id;b.textContent=labText(label);b.onclick=action;
  $('sheetRun').parentNode.append(b);return b;
 }
+
+'use strict';
+// Reference fixtures are embedded at build time. Strict profiles deliberately
+// reject extensions rather than handing untrusted data to general file readers.
+const exFiles={"top.gds": "AAYAAgJYABwBAgfqAAwAFQALAAYACwfqAAwAFQALAAYACwAIAgZMSUIAABQDBT5BiTdLxqfwOUS4L6CbWlQAHAUCB+oADAAVAAsABgALB+oADAAVAAsABgALAAgGBlRPUAAABAgAAAYNAgABAAYOAgAAACwQAwAAAAAAAAAAAAAAAAAAA+gAAAfQAAAD6AAAB9AAAAAAAAAAAAAAAAAABBEAAAQIAAAGDQIAAQAGDgIAAAAsEAMAAAu4AAAB9AAAC7gAAAnEAAARlAAACcQAABGUAAAB9AAAC7gAAAH0AAQRAAAEBwAABAQA", "top.oas": "JVNFTUktT0FTSVMNCgEDMS4wAOgHAQcNU19DRUxMX09GRlNFVAcOU19HRFNfUFJPUEVSVFkNABRjAQDQD+gHFHjcC9AP8C7oBwMDVE9QAgFJAQABFgEAAQABAICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAA==", "top.cif": "KENJRiBmaWxlIHdyaXR0ZW4gMjAyNi0xMi0yMSAxMTowNjoxMSBieSBLTGF5b3V0KTsNCkRTIDEgMSAxMDsNCjkgVE9QOw0KTCBMMUQwOw0KQiAyMDAwIDEwMDAgMTAwMCw1MDA7DQpCIDE1MDAgMjAwMCAzNzUwLDE1MDA7DQpERjsNCkUNCg==", "top.dxf": "MA0KU0VDVElPTg0KMg0KSEVBREVSDQo5DQokQUNBRFZFUg0KMQ0KQUMxMDA2DQowDQpFTkRTRUMNCjANClNFQ1RJT04NCjINClRBQkxFUw0KMA0KVEFCTEUNCjINCkxBWUVSDQo3MA0KMQ0KMA0KTEFZRVINCjcwDQowDQo2Mg0KMQ0KNg0KQ09OVElOVU9VUw0KMg0KTDFEMA0KMA0KRU5EVEFCDQowDQpFTkRTRUMNCjANClNFQ1RJT04NCjINCkJMT0NLUw0KMA0KRU5EU0VDDQowDQpTRUNUSU9ODQoyDQpFTlRJVElFUw0KMA0KUE9MWUxJTkUNCjgNCkwxRDANCjcwDQoxDQo0MA0KMA0KNDENCjANCjY2DQoxDQowDQpWRVJURVgNCjgNCkwxRDANCjEwDQowDQoyMA0KMA0KMA0KVkVSVEVYDQo4DQpMMUQwDQoxMA0KMA0KMjANCjENCjANClZFUlRFWA0KOA0KTDFEMA0KMTANCjINCjIwDQoxDQowDQpWRVJURVgNCjgNCkwxRDANCjEwDQoyDQoyMA0KMA0KMA0KU0VRRU5EDQowDQpQT0xZTElORQ0KOA0KTDFEMA0KNzANCjENCjQwDQowDQo0MQ0KMA0KNjYNCjENCjANClZFUlRFWA0KOA0KTDFEMA0KMTANCjMNCjIwDQowLjUNCjANClZFUlRFWA0KOA0KTDFEMA0KMTANCjMNCjIwDQoyLjUNCjANClZFUlRFWA0KOA0KTDFEMA0KMTANCjQuNQ0KMjANCjIuNQ0KMA0KVkVSVEVYDQo4DQpMMUQwDQoxMA0KNC41DQoyMA0KMC41DQowDQpTRVFFTkQNCjANCkVORFNFQw0KMA0KRU9GDQo=", "top.svg": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIwLjAxbW0iIGhlaWdodD0iMC4wMDZtbSIgdmlld0JveD0iMCAwIDEwIDYiPjxyZWN0IHg9IjAiIHk9IjUiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiIC8+PHJlY3QgeD0iMyIgeT0iMy41IiB3aWR0aD0iMS41IiBoZWlnaHQ9IjIiIC8+PC9zdmc+", "surface.stl": "c29saWQNCmZhY2V0IG5vcm1hbCAwLjAgMC4wIDEuMA0KIG91dGVyIGxvb3ANCiAgdmVydGV4IDAuMCAwLjAgMC4wDQogIHZlcnRleCAyLjAgMC4wIDAuMA0KICB2ZXJ0ZXggMC4wIDIuMCAwLjANCiBlbmRsb29wDQplbmRmYWNldA0KZmFjZXQgbm9ybWFsIDAuMCAxLjAgMC4wDQogb3V0ZXIgbG9vcA0KICB2ZXJ0ZXggMC4wIDAuMCAwLjANCiAgdmVydGV4IDAuMCAwLjAgMS4wDQogIHZlcnRleCAyLjAgMC4wIDAuMA0KIGVuZGxvb3ANCmVuZGZhY2V0DQplbmRzb2xpZA0K", "surface.obj": "IyBDcmVhdGVkIGJ5IG1lc2hpbyB2NS4zLjUsIDIwMjYtMTItMjFUMTE6MDY6MTEuNDUyMzY3DQp2IDAuMCAwLjAgMC4wDQp2IDIuMCAwLjAgMC4wDQp2IDAuMCAyLjAgMC4wDQp2IDAuMCAwLjAgMS4wDQpmIDEgMiAzDQpmIDEgNCAyDQo=", "surface.vtu": "PD94bWwgdmVyc2lvbj0iMS4wIj8+DQo8VlRLRmlsZSB0eXBlPSJVbnN0cnVjdHVyZWRHcmlkIiB2ZXJzaW9uPSIwLjEiIGJ5dGVfb3JkZXI9IkxpdHRsZUVuZGlhbiI+DQo8IS0tVGhpcyBmaWxlIHdhcyBjcmVhdGVkIGJ5IG1lc2hpbyB2NS4zLjUtLT4NCjxVbnN0cnVjdHVyZWRHcmlkPg0KPFBpZWNlIE51bWJlck9mUG9pbnRzPSI0IiBOdW1iZXJPZkNlbGxzPSIyIj4NCjxQb2ludHM+DQo8RGF0YUFycmF5IHR5cGU9IkZsb2F0NjQiIE5hbWU9IlBvaW50cyIgTnVtYmVyT2ZDb21wb25lbnRzPSIzIiBmb3JtYXQ9ImFzY2lpIj4NCjAuMDAwMDAwMDAwMDBlKzAwDQowLjAwMDAwMDAwMDAwZSswMA0KMC4wMDAwMDAwMDAwMGUrMDANCjIuMDAwMDAwMDAwMDBlKzAwDQowLjAwMDAwMDAwMDAwZSswMA0KMC4wMDAwMDAwMDAwMGUrMDANCjAuMDAwMDAwMDAwMDBlKzAwDQoyLjAwMDAwMDAwMDAwZSswMA0KMC4wMDAwMDAwMDAwMGUrMDANCjAuMDAwMDAwMDAwMDBlKzAwDQowLjAwMDAwMDAwMDAwZSswMA0KMS4wMDAwMDAwMDAwMGUrMDANCg0KPC9EYXRhQXJyYXk+DQo8L1BvaW50cz4NCjxDZWxscz4NCjxEYXRhQXJyYXkgdHlwZT0iSW50MzIiIE5hbWU9ImNvbm5lY3Rpdml0eSIgZm9ybWF0PSJhc2NpaSI+DQowDQoxDQoyDQowDQozDQoxDQoNCjwvRGF0YUFycmF5Pg0KPERhdGFBcnJheSB0eXBlPSJJbnQzMiIgTmFtZT0ib2Zmc2V0cyIgZm9ybWF0PSJhc2NpaSI+DQozDQo2DQoNCjwvRGF0YUFycmF5Pg0KPERhdGFBcnJheSB0eXBlPSJJbnQzMiIgTmFtZT0idHlwZXMiIGZvcm1hdD0iYXNjaWkiPg0KNQ0KNQ0KDQo8L0RhdGFBcnJheT4NCjwvQ2VsbHM+DQo8L1BpZWNlPg0KPC9VbnN0cnVjdHVyZWRHcmlkPg0KPC9WVEtGaWxlPg0K", "surface.xdmf": "PFhkbWYgVmVyc2lvbj0iMy4wIj48RG9tYWluPjxHcmlkIE5hbWU9IkdyaWQiPjxHZW9tZXRyeSBHZW9tZXRyeVR5cGU9IlhZWiI+PERhdGFJdGVtIERhdGFUeXBlPSJGbG9hdCIgRGltZW5zaW9ucz0iNCAzIiBGb3JtYXQ9IlhNTCIgUHJlY2lzaW9uPSI4Ij4NCjAuMDAwMDAwMDAwMDAwMDAwMGUrMDAgMC4wMDAwMDAwMDAwMDAwMDAwZSswMCAwLjAwMDAwMDAwMDAwMDAwMDBlKzAwDQoyLjAwMDAwMDAwMDAwMDAwMDBlKzAwIDAuMDAwMDAwMDAwMDAwMDAwMGUrMDAgMC4wMDAwMDAwMDAwMDAwMDAwZSswMA0KMC4wMDAwMDAwMDAwMDAwMDAwZSswMCAyLjAwMDAwMDAwMDAwMDAwMDBlKzAwIDAuMDAwMDAwMDAwMDAwMDAwMGUrMDANCjAuMDAwMDAwMDAwMDAwMDAwMGUrMDAgMC4wMDAwMDAwMDAwMDAwMDAwZSswMCAxLjAwMDAwMDAwMDAwMDAwMDBlKzAwDQo8L0RhdGFJdGVtPjwvR2VvbWV0cnk+PFRvcG9sb2d5IFRvcG9sb2d5VHlwZT0iVHJpYW5nbGUiIE51bWJlck9mRWxlbWVudHM9IjIiIE5vZGVzUGVyRWxlbWVudD0iMyI+PERhdGFJdGVtIERhdGFUeXBlPSJJbnQiIERpbWVuc2lvbnM9IjIgMyIgRm9ybWF0PSJYTUwiIFByZWNpc2lvbj0iNCI+DQowIDEgMg0KMCAzIDENCjwvRGF0YUl0ZW0+PC9Ub3BvbG9neT48L0dyaWQ+PC9Eb21haW4+PC9YZG1mPg==", "surface.msh": "JE1lc2hGb3JtYXQKMi4yIDAgOAokRW5kTWVzaEZvcm1hdAokTm9kZXMKNAoxIDAuMDAwMDAwMDAwMDAwMDAwMGUrMDAgMC4wMDAwMDAwMDAwMDAwMDAwZSswMCAwLjAwMDAwMDAwMDAwMDAwMDBlKzAwCjIgMi4wMDAwMDAwMDAwMDAwMDAwZSswMCAwLjAwMDAwMDAwMDAwMDAwMDBlKzAwIDAuMDAwMDAwMDAwMDAwMDAwMGUrMDAKMyAwLjAwMDAwMDAwMDAwMDAwMDBlKzAwIDIuMDAwMDAwMDAwMDAwMDAwMGUrMDAgMC4wMDAwMDAwMDAwMDAwMDAwZSswMAo0IDAuMDAwMDAwMDAwMDAwMDAwMGUrMDAgMC4wMDAwMDAwMDAwMDAwMDAwZSswMCAxLjAwMDAwMDAwMDAwMDAwMDBlKzAwCiRFbmROb2RlcwokRWxlbWVudHMKMgoxIDIgMiAwIDAgMSAyIDMKMiAyIDIgMCAwIDEgNCAyCiRFbmRFbGVtZW50cwo=", "profile.h5": "iUhERg0KGgoAAAAAAAgIAAQAEAAAAAAAAAAAAAAAAAD//////////wAJAAAAAAAA//////////8AAAAAAAAAAGAAAAAAAAAAAQAAAAAAAACIAAAAAAAAAKgCAAAAAAAAAQABAAEAAAAYAAAAAAAAABEAEAAAAAAAiAAAAAAAAACoAgAAAAAAAFRSRUUAAAEA/////////////////////wAAAAAAAAAAMAQAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIRUFQAAAAAFgAAAAAAAAAGAAAAAAAAADIAgAAAAAAAAAAAAAAAAAAeF91bV9UX0sAAAAAAAAAAAEAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAUAAQAAAAABAAAAAAAAAQAoAAAAAAABAgEAAAAAABAAAAAAAAAAAgAAAAAAAAAQAAAAAAAAAAIAAAAAAAAAAwAYAAEAAAARID8ACAAAAAAAQAA0CwA0/wMAAAAAAAAFAAgAAQAAAAICAgEAAAAACAAYAAAAAAADAQAIAAAAAAAAAAEAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFNOT0QBAAEACAAAAAAAAAAgAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwHJAmpmZmZmZuT8AAAAAANByQJqZmZmZmck/AAAAAAAAc0AzMzMzMzPTPwAAAAAAUHNAmpmZmZmZ2T8AAAAAAMBzQAAAAAAAAOA/AAAAAABQdEAzMzMzMzPjPwAAAAAAAHVAZmZmZmZm5j8AAAAAANB1QJqZmZmZmek/AAAAAADAdkDNzMzMzMzsPwAAAAAA0HdAAAAAAAAA8D8AAAAAAAB5QJqZmZmZmfE/AAAAAABQekAzMzMzMzPzPwAAAAAAwHtAzczMzMzM9D8AAAAAAFB9QGZmZmZmZvY/AAAAAAAAf0AAAAAAAAD4PwAAAAAAaIBA", "profile.nc": "Q0RGAQAAAAAAAAAKAAAAAgAAAARub2RlAAAAEAAAAAZjb2x1bW4AAAAAAAIAAAAAAAAAAAAAAAsAAAABAAAACHhfdW1fVF9LAAAAAgAAAAAAAAABAAAAAAAAAAAAAAAGAAABAAAAAGgAAAAAAAAAAEBywAAAAAAAP7mZmZmZmZpActAAAAAAAD/JmZmZmZmaQHMAAAAAAAA/0zMzMzMzM0BzUAAAAAAAP9mZmZmZmZpAc8AAAAAAAD/gAAAAAAAAQHRQAAAAAAA/4zMzMzMzM0B1AAAAAAAAP+ZmZmZmZmZAddAAAAAAAD/pmZmZmZmaQHbAAAAAAAA/7MzMzMzMzUB30AAAAAAAP/AAAAAAAABAeQAAAAAAAD/xmZmZmZmaQHpQAAAAAAA/8zMzMzMzM0B7wAAAAAAAP/TMzMzMzM1AfVAAAAAAAD/2ZmZmZmZmQH8AAAAAAAA/+AAAAAAAAECAaAAAAAAA", "profile.npy": "k05VTVBZAQB2AHsnZGVzY3InOiAnPGY4JywgJ2ZvcnRyYW5fb3JkZXInOiBGYWxzZSwgJ3NoYXBlJzogKDE2LCAyKSwgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoAAAAAAAAAAAAAAAAAwHJAmpmZmZmZuT8AAAAAANByQJqZmZmZmck/AAAAAAAAc0AzMzMzMzPTPwAAAAAAUHNAmpmZmZmZ2T8AAAAAAMBzQAAAAAAAAOA/AAAAAABQdEAzMzMzMzPjPwAAAAAAAHVAZmZmZmZm5j8AAAAAANB1QJqZmZmZmek/AAAAAADAdkDNzMzMzMzsPwAAAAAA0HdAAAAAAAAA8D8AAAAAAAB5QJqZmZmZmfE/AAAAAABQekAzMzMzMzPzPwAAAAAAwHtAzczMzMzM9D8AAAAAAFB9QGZmZmZmZvY/AAAAAAAAf0AAAAAAAAD4PwAAAAAAaIBA", "profile.csv": "eF91bSxUX0sNCjAuMDAwMDAwMDAwMDAwMDAwMDAwZSswMCwzLjAwMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMDAwMDAwMDAwMDAwMDAwMDU2ZS0wMSwzLjAxMDAwMDAwMDAwMDAwMDAwMGUrMDINCjIuMDAwMDAwMDAwMDAwMDAwMTExZS0wMSwzLjA0MDAwMDAwMDAwMDAwMDAwMGUrMDINCjIuOTk5OTk5OTk5OTk5OTk5ODg5ZS0wMSwzLjA5MDAwMDAwMDAwMDAwMDAwMGUrMDINCjQuMDAwMDAwMDAwMDAwMDAwMjIyZS0wMSwzLjE2MDAwMDAwMDAwMDAwMDAwMGUrMDINCjUuMDAwMDAwMDAwMDAwMDAwMDAwZS0wMSwzLjI1MDAwMDAwMDAwMDAwMDAwMGUrMDINCjUuOTk5OTk5OTk5OTk5OTk5Nzc4ZS0wMSwzLjM2MDAwMDAwMDAwMDAwMDAwMGUrMDINCjYuOTk5OTk5OTk5OTk5OTk5NTU2ZS0wMSwzLjQ5MDAwMDAwMDAwMDAwMDAwMGUrMDINCjguMDAwMDAwMDAwMDAwMDAwNDQ0ZS0wMSwzLjY0MDAwMDAwMDAwMDAwMDAwMGUrMDINCjkuMDAwMDAwMDAwMDAwMDAwMjIyZS0wMSwzLjgxMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMDAwMDAwMDAwMDAwMDAwMDAwZSswMCw0LjAwMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMTAwMDAwMDAwMDAwMDAwMDg5ZSswMCw0LjIxMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMTk5OTk5OTk5OTk5OTk5OTU2ZSswMCw0LjQ0MDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMzAwMDAwMDAwMDAwMDAwMDQ0ZSswMCw0LjY5MDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMzk5OTk5OTk5OTk5OTk5OTExZSswMCw0Ljk2MDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuNTAwMDAwMDAwMDAwMDAwMDAwZSswMCw1LjI1MDAwMDAwMDAwMDAwMDAwMGUrMDINCg==", "profile.tsv": "eF91bQlUX0sNCjAuMDAwMDAwMDAwMDAwMDAwMDAwZSswMAkzLjAwMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMDAwMDAwMDAwMDAwMDAwMDU2ZS0wMQkzLjAxMDAwMDAwMDAwMDAwMDAwMGUrMDINCjIuMDAwMDAwMDAwMDAwMDAwMTExZS0wMQkzLjA0MDAwMDAwMDAwMDAwMDAwMGUrMDINCjIuOTk5OTk5OTk5OTk5OTk5ODg5ZS0wMQkzLjA5MDAwMDAwMDAwMDAwMDAwMGUrMDINCjQuMDAwMDAwMDAwMDAwMDAwMjIyZS0wMQkzLjE2MDAwMDAwMDAwMDAwMDAwMGUrMDINCjUuMDAwMDAwMDAwMDAwMDAwMDAwZS0wMQkzLjI1MDAwMDAwMDAwMDAwMDAwMGUrMDINCjUuOTk5OTk5OTk5OTk5OTk5Nzc4ZS0wMQkzLjM2MDAwMDAwMDAwMDAwMDAwMGUrMDINCjYuOTk5OTk5OTk5OTk5OTk5NTU2ZS0wMQkzLjQ5MDAwMDAwMDAwMDAwMDAwMGUrMDINCjguMDAwMDAwMDAwMDAwMDAwNDQ0ZS0wMQkzLjY0MDAwMDAwMDAwMDAwMDAwMGUrMDINCjkuMDAwMDAwMDAwMDAwMDAwMjIyZS0wMQkzLjgxMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMDAwMDAwMDAwMDAwMDAwMDAwZSswMAk0LjAwMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMTAwMDAwMDAwMDAwMDAwMDg5ZSswMAk0LjIxMDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMTk5OTk5OTk5OTk5OTk5OTU2ZSswMAk0LjQ0MDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMzAwMDAwMDAwMDAwMDAwMDQ0ZSswMAk0LjY5MDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuMzk5OTk5OTk5OTk5OTk5OTExZSswMAk0Ljk2MDAwMDAwMDAwMDAwMDAwMGUrMDINCjEuNTAwMDAwMDAwMDAwMDAwMDAwZSswMAk1LjI1MDAwMDAwMDAwMDAwMDAwMGUrMDINCg==", "route.vlsi": "eyJmb3JtYXQiOiAiVkxTSS1TdHVkaW8iLCAidmVyc2lvbiI6IDEsICJuYW1lIjogIkV4YW1wbGUiLCAiYWN0aXZlIjogMCwgInJvdXRlcyI6IFt7Im5hbWUiOiAiU2FtcGxlIiwgInNvdXJjZSI6ICJHUklEIERYU0k9LjAxIFhNQVg9M1xuU1VCU1RSIEVMRU09QiBDT05DPTFlMTVcblBMT1QiLCAiZmlsZXMiOiB7fX1dfQ==", "passive.cir": "LnRpdGxlIFZMU0kNClIxIDEgMCAxMDAwDQpDMSAxIDAgMWUtMDkNCi5lbmQK", "reflection.s1p": "ISBDcmVhdGVkIHdpdGggc2tyZiAyLjMuMCAoaHR0cDovL3NjaWtpdC1yZi5vcmcpLg0KIyBHSHogUyBSSSBSIDUwLjAgDQohZnJlcSBSZVMxMSBJbVMxMQ0KIQ0KMS4wIDAuMSAwLjINCjIuMCAwLjIgMC4zDQozLjAgMC4zIDAuMQ0K", "resonance_rf.csv": "ZnJlcXVlbmN5X0h6O1MyMV9wb3dlcgo5OTkwMDAwMDAwOzAuMDQxMjg0NDAzNjY5NzI0NzY2Cjk5OTAyMDAwMDA7MC4wNDI4NDA4MjI1NDM3OTI4NAo5OTkwNDAwMDAwOzAuMDQ0NDgzOTg1NzY1MTI0NTUKOTk5MDYwMDAwMDswLjA0NjIyMDIxMzY0MDA5ODYKOTk5MDgwMDAwMDswLjA0ODA1NjM4NjE1OTc2MDc4Cjk5OTEwMDAwMDA7MC4wNQo5OTkxMjAwMDAwOzAuMDUyMDU5MjMxODM3MTEyNDUKOTk5MTQwMDAwMDswLjA1NDI0MzAwODY3ODg4MTM4NAo5OTkxNjAwMDAwOzAuMDU2NTYxMDg1OTcyODUwNjgKOTk5MTgwMDAwMDswLjA1OTAyNDEzNDMxMjY5Njc1Ngo5OTkyMDAwMDAwOzAuMDYxNjQzODM1NjE2NDM4MzYKOTk5MjIwMDAwMDswLjA2NDQzMjk4OTY5MDcyMTY0Cjk5OTI0MDAwMDA7MC4wNjc0MDU2MzIxMTUwMzg5NAo5OTkyNjAwMDAwOzAuMDcwNTc3MTY0MzY2MzczOQo5OTkyODAwMDAwOzAuMDczOTY0NDk3MDQxNDIwMTIKOTk5MzAwMDAwMDswLjA3NzU4NjIwNjg5NjU1MTcxCjk5OTMyMDAwMDA7MC4wODE0NjI3MDgxODI0NzY0Nwo5OTkzNDAwMDAwOzAuMDg1NjE2NDM4MzU2MTY0MzgKOTk5MzYwMDAwMDswLjA5MDA3MjA1NzY0NjExNjkKOTk5MzgwMDAwMDswLjA5NDg1NjY2MTA0NTUzMTE4Cjk5OTQwMDAwMDA7MC4xCjk5OTQyMDAwMDA7MC4xMDU1MzQ3MDkxOTMyNDU3OAo5OTk0NDAwMDAwOzAuMTExNDk2NTMxMjE5MDI4NzQKOTk5NDYwMDAwMDswLjExNzkyNDUyODMwMTg4Njc4Cjk5OTQ4MDAwMDA7MC4xMjQ4NjEyNjUyNjA4MjEzCjk5OTUwMDAwMDA7MC4xMzIzNTI5NDExNzY0NzA2Cjk5OTUyMDAwMDA7MC4xNDA0NDk0MzgyMDIyNDcxNwo5OTk1NDAwMDAwOzAuMTQ5MjA0MjQ0MDMxODMwMjIKOTk5NTYwMDAwMDswLjE1ODY3NDE4ODk5ODU4OTYKOTk5NTgwMDAwMDswLjE2ODkxODkxODkxODkxODkxCjk5OTYwMDAwMDA7MC4xOAo5OTk2MjAwMDAwOzAuMTkxOTc5NTIyMTg0MzAwMzQKOTk5NjQwMDAwMDswLjIwNDkxODAzMjc4Njg4NTI1Cjk5OTY2MDAwMDA7MC4yMTg4NzE1OTUzMzA3MzkzCjk5OTY4MDAwMDA7MC4yMzM4ODc3MzM4ODc3MzM4Nwo5OTk3MDAwMDAwOzAuMjUKOTk5NzIwMDAwMDswLjI2NzIyMDkwMjYxMjgyNjYKOTk5NzQwMDAwMDswLjI4NTUzMjk5NDkyMzg1Nzg2Cjk5OTc2MDAwMDA7MC4zMDQ4NzgwNDg3ODA0ODc4Cjk5OTc4MDAwMDA7MC4zMjUxNDQ1MDg2NzA1MjAyNQo5OTk4MDAwMDAwOzAuMzQ2MTUzODQ2MTUzODQ2MTUKOTk5ODIwMDAwMDswLjM2NzY0NzA1ODgyMzUyOTQ0Cjk5OTg0MDAwMDA7MC4zODkyNzMzNTY0MDEzODQwNQo5OTk4NjAwMDAwOzAuNDEwNTgzOTQxNjA1ODM5NAo5OTk4ODAwMDAwOzAuNDMxMDM0NDgyNzU4NjIwNjYKOTk5OTAwMDAwMDswLjQ0OTk5OTk5OTk5OTk5OTk2Cjk5OTkyMDAwMDA7MC40NjY4MDQ5NzkyNTMxMTIwNAo5OTk5NDAwMDAwOzAuNDgwNzY5MjMwNzY5MjMwNwo5OTk5NjAwMDAwOzAuNDkxMjY2Mzc1NTQ1ODUxNTYKOTk5OTgwMDAwMDswLjQ5Nzc4NzYxMDYxOTQ2OQoxMDAwMDAwMDAwMDswLjUKMTAwMDAyMDAwMDA7MC40OTc3ODc2MTA2MTk0NjkKMTAwMDA0MDAwMDA7MC40OTEyNjYzNzU1NDU4NTE1NgoxMDAwMDYwMDAwMDswLjQ4MDc2OTIzMDc2OTIzMDcKMTAwMDA4MDAwMDA7MC40NjY4MDQ5NzkyNTMxMTIwNAoxMDAwMTAwMDAwMDswLjQ0OTk5OTk5OTk5OTk5OTk2CjEwMDAxMjAwMDAwOzAuNDMxMDM0NDgyNzU4NjIwNjYKMTAwMDE0MDAwMDA7MC40MTA1ODM5NDE2MDU4Mzk0CjEwMDAxNjAwMDAwOzAuMzg5MjczMzU2NDAxMzg0MDUKMTAwMDE4MDAwMDA7MC4zNjc2NDcwNTg4MjM1Mjk0NAoxMDAwMjAwMDAwMDswLjM0NjE1Mzg0NjE1Mzg0NjE1CjEwMDAyMjAwMDAwOzAuMzI1MTQ0NTA4NjcwNTIwMjUKMTAwMDI0MDAwMDA7MC4zMDQ4NzgwNDg3ODA0ODc4CjEwMDAyNjAwMDAwOzAuMjg1NTMyOTk0OTIzODU3ODYKMTAwMDI4MDAwMDA7MC4yNjcyMjA5MDI2MTI4MjY2CjEwMDAzMDAwMDAwOzAuMjUKMTAwMDMyMDAwMDA7MC4yMzM4ODc3MzM4ODc3MzM4NwoxMDAwMzQwMDAwMDswLjIxODg3MTU5NTMzMDczOTMKMTAwMDM2MDAwMDA7MC4yMDQ5MTgwMzI3ODY4ODUyNQoxMDAwMzgwMDAwMDswLjE5MTk3OTUyMjE4NDMwMDM0CjEwMDA0MDAwMDAwOzAuMTgKMTAwMDQyMDAwMDA7MC4xNjg5MTg5MTg5MTg5MTg5MQoxMDAwNDQwMDAwMDswLjE1ODY3NDE4ODk5ODU4OTYKMTAwMDQ2MDAwMDA7MC4xNDkyMDQyNDQwMzE4MzAyMgoxMDAwNDgwMDAwMDswLjE0MDQ0OTQzODIwMjI0NzE3CjEwMDA1MDAwMDAwOzAuMTMyMzUyOTQxMTc2NDcwNgoxMDAwNTIwMDAwMDswLjEyNDg2MTI2NTI2MDgyMTMKMTAwMDU0MDAwMDA7MC4xMTc5MjQ1MjgzMDE4ODY3OAoxMDAwNTYwMDAwMDswLjExMTQ5NjUzMTIxOTAyODc0CjEwMDA1ODAwMDAwOzAuMTA1NTM0NzA5MTkzMjQ1NzgKMTAwMDYwMDAwMDA7MC4xCjEwMDA2MjAwMDAwOzAuMDk0ODU2NjYxMDQ1NTMxMTgKMTAwMDY0MDAwMDA7MC4wOTAwNzIwNTc2NDYxMTY5CjEwMDA2NjAwMDAwOzAuMDg1NjE2NDM4MzU2MTY0MzgKMTAwMDY4MDAwMDA7MC4wODE0NjI3MDgxODI0NzY0NwoxMDAwNzAwMDAwMDswLjA3NzU4NjIwNjg5NjU1MTcxCjEwMDA3MjAwMDAwOzAuMDczOTY0NDk3MDQxNDIwMTIKMTAwMDc0MDAwMDA7MC4wNzA1NzcxNjQzNjYzNzM5CjEwMDA3NjAwMDAwOzAuMDY3NDA1NjMyMTE1MDM4OTQKMTAwMDc4MDAwMDA7MC4wNjQ0MzI5ODk2OTA3MjE2NAoxMDAwODAwMDAwMDswLjA2MTY0MzgzNTYxNjQzODM2CjEwMDA4MjAwMDAwOzAuMDU5MDI0MTM0MzEyNjk2NzU2CjEwMDA4NDAwMDAwOzAuMDU2NTYxMDg1OTcyODUwNjgKMTAwMDg2MDAwMDA7MC4wNTQyNDMwMDg2Nzg4ODEzODQKMTAwMDg4MDAwMDA7MC4wNTIwNTkyMzE4MzcxMTI0NQoxMDAwOTAwMDAwMDswLjA1CjEwMDA5MjAwMDAwOzAuMDQ4MDU2Mzg2MTU5NzYwNzgKMTAwMDk0MDAwMDA7MC4wNDYyMjAyMTM2NDAwOTg2CjEwMDA5NjAwMDAwOzAuMDQ0NDgzOTg1NzY1MTI0NTUKMTAwMDk4MDAwMDA7MC4wNDI4NDA4MjI1NDM3OTI4NAoxMDAxMDAwMDAwMDswLjA0MTI4NDQwMzY2OTcyNDc2Ngo=", "report.ipynb": "ew0KICJjZWxscyI6IFsNCiAgew0KICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsDQogICAiaWQiOiAicmVwb3J0IiwNCiAgICJtZXRhZGF0YSI6IHt9LA0KICAgInNvdXJjZSI6IFsNCiAgICAiIyBWTFNJIFN0dWRpb1xuIiwNCiAgICAiXG4iLA0KICAgICJUaGVybWFsIHByb2ZpbGUgaW4gSyINCiAgIF0NCiAgfQ0KIF0sDQogIm1ldGFkYXRhIjoge30sDQogIm5iZm9ybWF0IjogNCwNCiAibmJmb3JtYXRfbWlub3IiOiA1DQp9DQo="};
+const exNames=Object.keys(exFiles);
+const exSample=i=>Uint8Array.from(atob(exFiles[exNames[i]]),c=>c.charCodeAt(0));
+const exDecode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b).replace(/\r\n/g,'\n');
+const exEncode=s=>new TextEncoder().encode(s);
+const exMax=524288;
+const exCheck=v=>{if(!v)throw new RangeError('Unsupported exchange profile')};
+const exEqual=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const exSeq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+function exNum(s){
+ exCheck(typeof s==='string'&&/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)&&Number.isFinite(+s));
+ return +s;
+}
+function exKeys(obj,names){
+ exCheck(obj&&typeof obj==='object'&&!Array.isArray(obj)&&exEqual(Object.keys(obj).sort(),names?names.split(' ').sort():[]));
+}
+function exBox(points){
+ const x=[...new Set(points.map(v=>v[0]))].sort((a,b)=>a-b);
+ const y=[...new Set(points.map(v=>v[1]))].sort((a,b)=>a-b);
+ exCheck(points.length===4&&x.length===2&&y.length===2&&new Set(points.map(String)).size===4);
+ points.forEach(([a,b],i)=>{const [u,v]=points[(i+1)%4];exCheck(a===u||b===v)});
+ return [x[0],y[0],x[1]-x[0],y[1]-y[0]];
+}
+function exValidate(i,v){
+ const matrix=(a,n,max)=>exCheck(Array.isArray(a)&&a.length>0&&a.length<=max&&a.every(row=>
+  Array.isArray(row)&&row.length===n&&row.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e60)));
+ if(i<=4){
+  matrix(v,4,1024);
+  for(const [x,y,w,h] of v){
+   exCheck(w>0&&h>0&&[x,y,w,h].every(z=>Number.isInteger(z)&&Math.abs(z)<=1e7));
+   if(i===2)exCheck(w%2===0&&h%2===0);
+   if(i===4)exCheck(x>=0&&y>=0&&x+w<=10000&&y+h<=6000);
+  }
+ }else if(i<=9){
+  exKeys(v,'points faces');matrix(v.points,3,8192);matrix(v.faces,3,8192);
+  for(const face of v.faces){
+   exCheck(face.every(j=>Number.isInteger(j)&&j>=0&&j<v.points.length));
+   exNormal(...face.map(j=>v.points[j]));
+  }
+ }else if(i<=14||i===17||i===18){
+  matrix(v,i===17?3:2,8192);
+  if(i===10||i===11)exCheck(v.length===16);
+  if(i===17||i===18)exCheck(v.every(([f,y],j)=>f>0&&(!j||f>v[j-1][0])&&(i!==18||y>=0)));
+ }else if(i===15){
+  exKeys(v,'format version name active routes');
+  exCheck(v.format==='VLSI-Studio'&&v.version===1&&typeof v.name==='string'&&Array.isArray(v.routes)&&v.routes.length===1&&v.active===0);
+  const r=v.routes[0];exKeys(r,'name source files');exKeys(r.files,'');
+  exCheck(typeof r.name==='string'&&r.name.length>0&&typeof r.source==='string'&&r.source.length<=65536);
+ }else if(i===16){
+  exCheck(Array.isArray(v)&&v.length>0&&v.length<=1024);
+  const names=new Set();
+  for(const row of v){
+   exCheck(Array.isArray(row)&&row.length===4&&typeof row[0]==='string'&&/^[RCL]\d{1,6}$/.test(row[0])&&!names.has(row[0]));
+   names.add(row[0]);exCheck(row.slice(1,3).every(x=>Number.isInteger(x)&&x>=0&&x<1e6)&&row[1]!==row[2]&&Number.isFinite(row[3])&&row[3]>0);
+  }
+ }else{
+  exCheck(i===19);exKeys(v,'cells metadata nbformat nbformat_minor');exKeys(v.metadata,'');
+  exCheck(v.nbformat===4&&v.nbformat_minor===5&&Array.isArray(v.cells)&&v.cells.length>0&&v.cells.length<=256);
+  const ids=new Set();
+  for(const c of v.cells){
+   exKeys(c,'cell_type id metadata source');exKeys(c.metadata,'');
+   exCheck(c.cell_type==='markdown'&&typeof c.id==='string'&&/^[\w-]{1,64}$/.test(c.id)&&!ids.has(c.id)&&
+    (typeof c.source==='string'||Array.isArray(c.source)&&c.source.every(s=>typeof s==='string')));
+   ids.add(c.id);
+  }
+ }
+ return v;
+}
+// Strict KLayout GDSII library, TOP, 1 nm database unit, BOUNDARY layer 1/0.
+function exGds(b,boxes){
+ const ref=exSample(0),start=98,step=64;
+ if(boxes){
+  const out=new Uint8Array(start+step*boxes.length+8),dv=new DataView(out.buffer);
+  out.set(ref.slice(0,start));out.set(ref.slice(-8),out.length-8);
+  boxes.forEach(([x,y,w,h],j)=>{
+   const p=start+step*j;
+   out.set(ref.slice(start,start+step),p);
+   [x,y,x,y+h,x+w,y+h,x+w,y,x,y].forEach((z,k)=>dv.setInt32(p+20+4*k,z));
+  });
+  return out;
+ }
+ const n=(b.length-start-8)/step;
+ exCheck(Number.isInteger(n)&&n>=1&&n<=1024);
+ const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+ const result=exSeq(n,j=>{
+  const xy=exSeq(10,k=>dv.getInt32(start+j*step+20+4*k));
+  exCheck(xy[0]===xy[8]&&xy[1]===xy[9]);
+  return exBox(exSeq(4,k=>xy.slice(2*k,2*k+2)));
+ });
+ const expected=exGds(null,result);
+ exCheck(b.every((v,k)=>(k>=10&&k<34)||(k>=66&&k<90)||v===expected[k]));
+ return result;
+}
+function exOas(b,boxes){
+ const ref=exSample(1);
+ if(boxes){
+  const out=Array.from(ref.slice(0,55));
+  function put(v){while(v>=128){out.push(128+(v%128));v=Math.floor(v/128)}out.push(v)}
+  const signed=x=>put(2*Math.abs(x)+(x<0?1:0));
+  for(const [x,y,w,h] of boxes){
+   out.push(20,0x7b,1,0);put(w);put(h);signed(x);signed(y);
+  }
+  const pos=out.length;
+  out.push(3,3,84,79,80);
+  const end=out.length+256;
+  out.push(2,1);put(pos);out.push(1,0,1,22,1,0,1,0,1,0);
+  while(out.length<end-2)out.push(128);
+  out.push(0,0);return Uint8Array.from(out);
+ }
+ exCheck(b.length>=320&&exEqual(b.slice(0,55),ref.slice(0,55)));
+ let p=55;
+ function get(){
+  let result=0;
+  for(let k=0;k<5;k++){
+   exCheck(p<b.length);
+   const v=b[p++];result+=(v&127)*128**k;if(v<128)return result;
+  }
+  throw RangeError();
+ }
+ function signed(){const v=get();return v%2?-(v-1)/2:v/2}
+ const out=[];let x=0,y=0,w,h,layer,type;
+ while(b[p]===20){
+  exCheck(out.length<1024);p++;
+  const flags=b[p++];exCheck(!(flags&4));
+  if(flags&1)layer=get();if(flags&2)type=get();
+  exCheck(layer===1&&type===0);
+  if(flags&64)w=get();
+  if(flags&128){exCheck(!(flags&32));h=w}else if(flags&32)h=get();
+  if(flags&16)x=signed();if(flags&8)y=signed();
+  out.push([x,y,w,h]);
+ }
+ const pos=p;
+ exCheck(b.length===p+261&&exEqual(b.slice(p,p+7),[3,3,84,79,80,2,1]));p+=7;
+ exCheck(get()===pos&&exEqual(b.slice(p,p+10),[1,0,1,22,1,0,1,0,1,0]));p+=10;
+ exCheck(b.slice(p,-2).every(v=>v===128)&&!b.at(-1)&&!b.at(-2));
+ return out;
+}
+function exLayout(i,text,boxes){
+ if(i===2){
+  if(boxes)return ['DS 1 1 10;','9 TOP;','L L1D0;',...boxes.map(([x,y,w,h])=>'B '+w+' '+h+' '+(x+w/2)+','+(y+h/2)+';'),'DF;','E'].join('\n')+'\n';
+  const lines=text.trim().replace(/^\(CIF file written [^()]*\);\s*/,'').split(/\s*;\s*/);
+  exCheck(lines.splice(0,3).join('|')==='DS 1 1 10|9 TOP|L L1D0'&&lines.splice(-2).join('|')==='DF|E');
+  return lines.map(line=>{
+   const m=line.match(/^B (\d+) (\d+) (-?\d+),(-?\d+)$/);exCheck(m);
+   return [+m[3]-m[1]/2,+m[4]-m[2]/2,+m[1],+m[2]];
+  });
+ }
+ if(i===3){
+  const prefix=exDecode(exSample(3)).split('0\nPOLYLINE\n')[0],end='0\nENDSEC\n0\nEOF\n';
+  const header='0\nPOLYLINE\n8\nL1D0\n70\n1\n40\n0\n41\n0\n66\n1\n';
+  if(boxes)return prefix+boxes.map(([x,y,w,h])=>header+[[x,y],[x,y+h],[x+w,y+h],[x+w,y]].map(([u,v])=>
+   '0\nVERTEX\n8\nL1D0\n10\n'+u/1000+'\n20\n'+v/1000+'\n').join('')+'0\nSEQEND\n').join('')+end;
+  exCheck(text.startsWith(prefix)&&text.endsWith(end));
+  const body=text.slice(prefix.length,-end.length).split('0\nSEQEND\n');exCheck(body.pop()==='');
+  return body.map(block=>{
+   exCheck(block.startsWith(header));
+   const parts=block.slice(header.length).split('0\nVERTEX\n8\nL1D0\n10\n');exCheck(parts.shift()==='');
+   return exBox(parts.map(v=>{const a=v.trim().split('\n20\n');exCheck(a.length===2);return a.map(exNm)}));
+  });
+ }
+ const start='<svg xmlns="http://www.w3.org/2000/svg" width="0.01mm" height="0.006mm" viewBox="0 0 10 6">';
+ if(boxes)return start+boxes.map(([x,y,w,h])=>'<rect x="'+x/1000+'" y="'+(6000-y-h)/1000+'" width="'+w/1000+'" height="'+h/1000+'" />').join('')+'</svg>';
+ exCheck(text.startsWith(start)&&text.endsWith('</svg>'));
+ const parts=text.slice(start.length,-6).trim().split('/>');exCheck(parts.pop()==='');
+ return parts.map(part=>{
+  const m=part.trim().match(/^<rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"$/);exCheck(m);
+  const [x,y,w,h]=m.slice(1).map(exNm);return [x,6000-y-h,w,h];
+ });
+}
+function exNm(s){
+ const x=exNum(s)*1000;exCheck(Math.abs(Math.round(x)-x)<1e-6);return Math.round(x);
+}
+
+function exNormal(a,b,c){
+ const [x,y,z]=b.map((v,i)=>v-a[i]),[u,v,w]=c.map((s,i)=>s-a[i]);
+ const normal=[y*w-z*v,z*u-x*w,x*v-y*u],length=Math.hypot(...normal);
+ exCheck(length>0&&Number.isFinite(length));return normal.map(n=>n/length);
+}
+function exMesh(i,text,mesh){
+ const points=mesh?.points||[],faces=mesh?.faces||[];
+ const nums=s=>s.trim().split(/\s+/).map(exNum);
+ const list=a=>a.map(v=>v.join(' ')).join('\n');
+ const indexed=(a,kind)=>a.map((v,j)=>[j+1,...(kind?[2,2,0,0]:[]),...v.map(x=>kind?x+1:x)]);
+ if(i===5){
+  if(mesh)return 'solid\n'+faces.map(f=>{
+   const tri=f.map(j=>points[j]);
+   return 'facet normal '+exNormal(...tri).join(' ')+'\n outer loop\n'+tri.map(v=>'  vertex '+v.join(' ')).join('\n')+'\n endloop\nendfacet\n';
+  }).join('')+'endsolid\n';
+  const lines=text.trim().split('\n').map(l=>l.trim());
+  exCheck(lines.shift()==='solid'&&lines.pop()==='endsolid'&&lines.length%7===0&&lines.length<=8192*7);
+  for(let j=0;j<lines.length;j+=7){
+   exCheck(lines[j].startsWith('facet normal ')&&lines[j+1]==='outer loop'&&lines[j+5]==='endloop'&&lines[j+6]==='endfacet');
+   const normal=nums(lines[j].slice(13)),tri=lines.slice(j+2,j+5).map(l=>{
+    exCheck(l.startsWith('vertex '));const v=nums(l.slice(7));exCheck(v.length===3);return v;
+   });
+   const expected=exNormal(...tri);
+   exCheck(normal.length===3&&normal.every((x,k)=>Math.abs(x-expected[k])<1e-6));
+   faces.push([points.length,points.length+1,points.length+2]);points.push(...tri);
+  }
+ }else if(i===6){
+  if(mesh)return points.map(p=>'v '+p.join(' ')).concat(faces.map(f=>'f '+f.map(j=>j+1).join(' '))).join('\n')+'\n';
+  for(const l of text.split('\n')){
+   if(!l.trim()||l.startsWith('#'))continue;
+   exCheck(l.startsWith('v ')||l.startsWith('f '));
+   const a=nums(l.slice(2));if(l[0]==='v')points.push(a);else faces.push(a.map(j=>j-1));
+  }
+ }else if(i===9){
+  const prefix='$MeshFormat\n2.2 0 8\n$EndMeshFormat\n$Nodes\n';
+  if(mesh)return prefix+points.length+'\n'+list(indexed(points,false))+'\n$EndNodes\n$Elements\n'+faces.length+'\n'+list(indexed(faces,true))+'\n$EndElements\n';
+  exCheck(text.startsWith(prefix));
+  const lines=text.slice(prefix.length).trim().split('\n');let pos=0;
+  for(const block of [points,faces]){
+   const n=exNum(lines[pos++]);exCheck(Number.isInteger(n)&&n>=1&&n<=8192);
+   for(let j=0;j<n;j++){
+    const [id,...v]=nums(lines[pos++]);exCheck(id===j+1);
+    if(block===points)points.push(v);
+    else{exCheck(exEqual(v.slice(0,4),[2,2,0,0]));faces.push(v.slice(4).map(q=>q-1))}
+   }
+   exCheck(lines[pos++]===(block===points?'$EndNodes':'$EndElements'));
+   if(block===points)exCheck(lines[pos++]==='$Elements');
+  }
+  exCheck(pos===lines.length);
+ }else{
+  // Closed ASCII schema. Regenerate tags and verify every attribute,
+  // count, connectivity offset and VTK type before accepting a file.
+  const xml=(p,f)=>{
+   if(i===8)return '<Xdmf Version="3.0"><Domain><Grid Name="Grid"><Geometry GeometryType="XYZ"><DataItem DataType="Float" Dimensions="'+p.length+' 3" Format="XML" Precision="8">\n'+list(p)+'\n</DataItem></Geometry><Topology TopologyType="Triangle" NumberOfElements="'+f.length+'" NodesPerElement="3"><DataItem DataType="Int" Dimensions="'+f.length+' 3" Format="XML" Precision="4">\n'+list(f)+'\n</DataItem></Topology></Grid></Domain></Xdmf>';
+   const array=(name,data)=>'<DataArray type="Int32" Name="'+name+'" format="ascii">\n'+data.join(' ')+'\n</DataArray>';
+   return '<?xml version="1.0"?>\n<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian"><UnstructuredGrid><Piece NumberOfPoints="'+p.length+'" NumberOfCells="'+f.length+'"><Points><DataArray type="Float64" Name="Points" NumberOfComponents="3" format="ascii">\n'+list(p)+'\n</DataArray></Points><Cells>'+
+    array('connectivity',f.flat())+array('offsets',f.map((_,j)=>3*(j+1)))+array('types',f.map(()=>5))+'</Cells></Piece></UnstructuredGrid></VTKFile>';
+  };
+  if(mesh)return xml(points,faces);
+  const arrays=[],clean=s=>s.replace(/<!--This file was created by meshio v5\.3\.5-->/g,'').trim().replace(/>\s+</g,'><');
+  const skeleton=(s,collect)=>clean(s).replace(/(<Data(?:Item|Array) [^<>]*>)([^<>]+)</g,(_,tag,data)=>{
+   if(collect){exCheck(arrays.length<4);arrays.push(nums(data))}
+   return tag+'@<';
+  });
+  const input=skeleton(text,true);
+  exCheck(arrays.length===(i===7?4:2));
+  for(const [j,out] of [points,faces].entries()){
+   const a=arrays[j];exCheck(a.length%3===0&&a.length<=3*8192);
+   for(let k=0;k<a.length;k+=3)out.push(a.slice(k,k+3));
+  }
+  exCheck(input===skeleton(xml(points,faces),false));
+  if(i===7)exCheck(exEqual(arrays[2],faces.map((_,k)=>3*(k+1)))&&exEqual(arrays[3],faces.map(()=>5)));
+ }
+ return {points,faces};
+}
+function exBinary(i,b,rows){
+ const le=i!==11;
+ if(rows){
+  let header=exSample(i).slice(0,-256);
+  if(i===12){
+   const desc="{'descr': '<f8', 'fortran_order': False, 'shape': ("+rows.length+", 2), }";
+   header.set(exEncode(desc.padEnd(117,' ')+'\n'),10);
+  }
+  const bytes=new Uint8Array(header.length+rows.length*16),dv=new DataView(bytes.buffer);
+  bytes.set(header);
+  rows.forEach((v,j)=>v.forEach((x,k)=>dv.setFloat64(header.length+16*j+8*k,x,le)));
+  return bytes;
+ }
+ const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+ let offset=0,n=16;
+ if(i===12){
+  exCheck(b.length>=10&&exEqual(b.slice(0,8),[147,78,85,77,80,89,1,0]));
+  offset=10+dv.getUint16(8,true);exCheck(offset<=4096&&offset%16===0&&offset<=b.length);
+  const match=exDecode(b.slice(10,offset)).trim().match(/^\{'descr': '<f8', 'fortran_order': False, 'shape': \((\d+), 2\), \}$/);
+  exCheck(match);n=+match[1];
+ }else{
+  const header=exSample(i).slice(0,-256);offset=header.length;
+  exCheck(exEqual(header,b.slice(0,offset)));
+ }
+ exCheck(n>0&&n<=8192&&offset+16*n===b.length);
+ return exSeq(n,j=>[dv.getFloat64(offset+16*j,le),dv.getFloat64(offset+16*j+8,le)]);
+}
+function exSeries(i,text,rows){
+ if(i===15||i===19)return rows?JSON.stringify(rows,null,2):JSON.parse(text);
+ if(i===16){
+  if(rows)return '.title VLSI\n'+rows.map(v=>v.join(' ')).join('\n')+'\n.end\n';
+  const lines=text.trim().split('\n');exCheck(lines.shift()==='.title VLSI'&&lines.pop()==='.end');
+  return lines.map(l=>{const [key,...v]=l.trim().split(/\s+/);return [key,...v.map(exNum)]});
+ }
+ const sep=i===13?',':i===14?'\t':i===18?';':' ';
+ const header=i===17?'# GHz S RI R 50.0':i===18?'frequency_Hz;S21_power':'x_um'+sep+'T_K';
+ if(rows)return header+'\n'+rows.map(v=>v.join(sep)).join('\n')+'\n';
+ const lines=text.trim().split('\n').filter(l=>i!==17||!l.startsWith('!'));
+ const first=lines.shift().trim();
+ exCheck(first===header||i===17&&first==='# GHz S RI R 50');
+ return lines.map(l=>l.trim().split(i===17?/\s+/:sep).map(exNum));
+}
+function exRead(i,b){
+ exCheck(b.length>0&&b.length<=exMax);
+ const s=i>1&&(i<10||i>12)?exDecode(b):'';
+ return exValidate(i,i===0?exGds(b):i===1?exOas(b):i<=4?exLayout(i,s):i<=9?exMesh(i,s):i<=12?exBinary(i,b):exSeries(i,s));
+}
+function exWrite(i,v){
+ exValidate(i,v);
+ const b=i===0?exGds(null,v):i===1?exOas(null,v):i<=4?exEncode(exLayout(i,null,v)):i<=9?exEncode(exMesh(i,null,v)):i<=12?exBinary(i,null,v):exEncode(exSeries(i,null,v));
+ // STL stores coordinates per facet and has no shared vertex IDs.
+ const content=m=>JSON.stringify(i===5?m.faces.map(f=>f.map(k=>m.points[k])):m);
+ exCheck(b.length<=exMax&&content(exRead(i,b))===content(v));
+ return b;
+}
+
+// The preview is read-only. Only explicit acceptance populates the converter.
+const exLabels=['GDSII','OASIS','CIF','DXF','SVG','STL','OBJ','VTK XML','XDMF','Gmsh MSH','HDF5','NetCDF','NumPy NPY','CSV','TSV','VLSI JSON','SPICE','Touchstone','RFEStudio','Jupyter'];
+const exRules=[
+ 'GDSII 600 · LIB/TOP · 1/0 · BOUNDARY · 1 nm',
+ 'OASIS 1.0 · TOP · 1/0 · RECTANGLE · 1 nm · KLayout, no CBLOCK',
+ 'CIF · DS 1 1 10 · TOP · L1D0 · B · 1 nm',
+ 'DXF AC1006 · L1D0 · POLYLINE · µm',
+ 'SVG · rect · 10 × 6 µm · viewBox 0 0 10 6',
+ 'ASCII STL · solid · µm',
+ 'OBJ · v, f · µm',
+ 'VTU 0.1 · UnstructuredGrid · Float64 / Int32 · ASCII · µm',
+ 'XDMF 3.0 · Grid · XYZ / Triangle · XML · µm',
+ 'Gmsh 2.2 · ASCII · type 2 · tags 0 0 · µm',
+ 'HDF5 · /x_um_T_K · 16 × 2 Float64 LE · offset 2048',
+ 'NetCDF CDF-1 · x_um_T_K · 16 × 2 Float64 BE',
+ 'NPY 1.0 · <f8 · N × 2 · C · µm, K',
+ 'CSV · x_um,T_K','TSV · x_um / T_K',
+ 'VLSI-Studio v1 · 1 route · files {}',
+ '.title VLSI · R, C, L · Ω, F, H · .end',
+ 'S1P · GHz S RI R 50 · GHz, Re S11, Im S11',
+ 'CSV · frequency_Hz;S21_power · Hz, 1',
+ 'nbformat 4.5 · Markdown · metadata {}'
+];
+function exGroup(i){return i<5?0:i<10?5:i<15?10:i}
+function exPreview(i,v){
+ const t=labText;
+ const limits=i<=4?t('До 1024 прямоугольников, без иерархии. В редакторе x, y, ширина и высота в нм.|Up to 1024 flat rectangles. Editor uses x, y, width and height in nm.|最多 1024 个矩形，无层次。编辑器使用纳米为单位的坐标、宽度和高度。'):
+ i<10?t('До 8192 вершин и 8192 треугольников без атрибутов. Индексы в редакторе с нуля.|Up to 8192 vertices and 8192 triangles without attributes. Zero-based editor indices.|最多 8192 顶点和 8192 三角形，无属性。索引从零开始。'):
+ i<12?t('Только двоичная структура образца. Изменять можно значения таблицы.|Exact sample binary layout. Only table values may change.|仅支持示例的二进制布局，可更改表值。'):
+ i<=14||i===17||i===18?t('До 8192 строк в единицах образца.|Up to 8192 rows in sample units.|最多 8192 行，单位同示例。'):
+ t('Только структура образца. Содержимое не исполняется.|Sample structure only. Content is never executed.|仅示例结构。不执行内容。');
+ let chart='';
+ if(i<=4){
+  const paths=v.map(([x,y,w,h])=>maskBox(x/1000,y/1000,(x+w)/1000,(y+h)/1000));
+  chart=maskDrawing([[paths,'#42b9a2']],maskBounds(paths),null);
+ }else if(i<=9){
+  const rows=v.points.map(([x,y,z],id)=>({id,x,y,z}));
+  chart=labMetrics({XYZ:rows.length,'△':v.faces.length})+rsTable(rows,8);
+ }else if(i===15||i===19){
+  chart='<pre style="max-height:220px;overflow:auto;white-space:pre-wrap">'+esc((i===15?v.routes[0].source:JSON.stringify(v.cells,null,2)).slice(0,2000))+'</pre>';
+ }else{
+  const keys=i===16?['ID','+','−','SI']:i===17?['GHz','Re','Im']:i===18?['Hz','S21²']:['µm','K'];
+  const rows=v.map(row=>Object.fromEntries(keys.map((k,j)=>[k,row[j]])));
+  chart=labMetrics({N:v.length})+rsTable(rows,8);
+ }
+ return '<h4>'+esc(exRules[i])+'</h4><small>'+esc(limits)+'</small>'+chart;
+}
+function exSave(name,bytes){
+ const a=document.createElement('a');a.download=name;
+ a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function exMount(r){
+ const i=+r.input.mode,t=labText,root=$('sheetResult');
+ const targets=exLabels.map((s,j)=>exGroup(i)===exGroup(j)?opt(String(j),s):'').join('');
+ root.innerHTML='<div class="measureTools"><input id="exFile" type="file"><button id="exSample">'+t('Пример ↓|Example ↓|示例 ↓')+'</button><button id="exAccept" disabled>'+t('Импортировать в редактор|Import into editor|导入编辑器')+'</button></div>'+
+ '<div id="exPreview"></div><div id="exEditor" hidden><textarea id="exData" aria-label="JSON" rows="8" style="width:100%;font-family:monospace" maxlength="1600000"></textarea>'+
+ '<div class="measureTools"><select id="exTarget" aria-label="Format">'+targets+'</select><button id="exSave">'+t('Проверить и выгрузить|Verify and export|校验并导出')+'</button><span id="exState" role="status"></span></div></div>';
+ const preview=$('exPreview'),accept=$('exAccept'),editor=$('exEditor'),input=$('exData'),file=$('exFile'),state=$('exState');
+ const error=t('Файл не соответствует подмножеству. Проверьте структуру и размер по примеру.|Unsupported structure or size. Compare with the example.|不支持的结构或大小，请对照示例。');
+ let pending;
+ function show(bytes){
+  editor.hidden=true;state.textContent='';
+  try{
+   pending=exRead(i,bytes);preview.innerHTML=exPreview(i,pending);accept.disabled=false;
+  }catch{
+   pending=null;accept.disabled=true;preview.textContent=error+' '+exRules[i];
+  }
+ }
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  accept.disabled=true;
+  if(f.size>exMax)return show(new Uint8Array());
+  try{const b=new Uint8Array(await f.arrayBuffer());if(file.isConnected&&file.files[0]===f)show(b)}
+  catch{show(new Uint8Array())}
+ };
+ $('exSample').onclick=()=>exSave(exNames[i],exSample(i));
+ $('exTarget').value=String(i);
+ accept.onclick=()=>{
+  if(!pending)return;
+  input.value=JSON.stringify(pending);editor.hidden=false;state.textContent='';
+ };
+ $('exSave').onclick=()=>{
+  try{
+   const target=+$('exTarget').value;
+   exCheck(exGroup(target)===exGroup(i));
+   const bytes=exWrite(target,JSON.parse(input.value));
+   exSave(exNames[target],bytes);
+   state.textContent=t('Повторное чтение совпало|Round trip verified|往返校验通过');
+  }catch{state.textContent=error}
+ };
+ root.oninput=e=>{e.stopPropagation();state.textContent=''};
+ show(exSample(i));
+}
+researchLab({
+ name:'exchange',title:'Обмен файлами|File exchange|文件交换',
+ hint:'До 512 КиБ. Выберите формат для просмотра примера или загрузите свой файл. После импорта проверьте JSON и выберите формат экспорта. Смена формата входа сбрасывает редактор.|Up to 512 KiB. Choose an example or load a file. After import review the JSON and select output format. Changing input format resets the editor.|上限 512 KiB。选择格式查看示例或加载文件，导入后检查 JSON 并选择输出格式。切换输入格式将重置编辑器。',
+ fields:[['mode','Формат|Format|格式',exLabels.map((s,i)=>[String(i),s])]],
+ run:()=>({}),view:()=>'',mount:exMount,
+ setup({id,calculate}){
+  for(const key of ['sheetRun','sheetJSON','sheetCSV'])$(key).hidden=true;
+  $(id('mode')).onchange=calculate;
+ }
+});
 
 'use strict';
 // A and B have rectilinear axes in µm and flat arrays with x varying fastest.
