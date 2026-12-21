@@ -97,9 +97,21 @@ const io=(()=>{
     }
     return 0;
   }
+  // 167BE uses forward MOVSD then MOVSB. TypedArray.set snapshots
+  // overlapping data, which differs when a write changes a later read.
+  function copyField(dest,src,n){
+    const from=src.byteOffset;
+    if(dest<=from||dest>=from+n){
+      B.set(src.subarray(0,n),dest);
+      return;
+    }
+    let i=0;
+    for(;i+4<=n;i+=4)view.setUint32(dest+i,view.getUint32(from+i,true),true);
+    for(;i<n;i++)B[dest+i]=src[i];
+  }
   function moveString(a,b){
     const x=characters(a),y=characters(b);
-    x.set(y.subarray(0,x.length));
+    copyField(x.byteOffset,y,Math.min(x.length,y.length));
     if(y.length<x.length)x.fill(32,y.length);
   }
   // Cat writes a fixed field. TCat stores the computed length in a temporary.
@@ -112,7 +124,7 @@ const io=(()=>{
       const src=characters(ptr);
       if(temp&&src.length>limit-used)bad();
       const n=Math.min(src.length,limit-used);
-      B.set(src.subarray(0,n),start+used);
+      copyField(start+used,src,n);
       used+=n;
     }
     if(temp)view.setUint32(dest+4,used,true);

@@ -447,3 +447,18 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.xSign(-1,0),/PROFILE/);
  console.log(cases.length,'Watcom REAL*4 reference pairs matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_overlap.json');
+ for(const [name,delta,length,width,hex] of cases){
+  for(let i=0;i<40;i++)buf[0x90000+i]=i;
+  buf.writeUInt32LE(0x90008+delta,0x90100);buf.writeUInt32LE(13,0x90104);
+  buf.writeUInt32LE(0x90008,0x90200);buf.writeUInt32LE(length,0x90204);
+  if(name==='Move')io.moveString(0x90100,0x90200);
+  else io.concatString(0x90100,[0x90200],name==='TCat');
+  assert.equal(buf.readUInt32LE(0x90104),width);
+  assert.equal(buf.toString('hex',0x90000,0x90028),hex,[name,delta,length].join('/'));
+ }
+ console.log(cases.length,'overlapping Watcom copies matched');
+}
