@@ -665,6 +665,22 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function byteOp(op,dst,arg,n){
+    const fill=op==='memset_';
+    if(!Number.isInteger(n)||n<0||!Number.isInteger(dst)||dst<0||dst+n>B.length||
+       !fill&&(!Number.isInteger(arg)||arg<0||arg+n>B.length))bad();
+    if(fill){
+      B.fill(arg&255,dst,dst+n);
+      return [dst,Math.imul(arg&255,0x01010101)];
+    }
+    if(op==='memcpy_'&&dst>arg&&dst<arg+n){
+      // Watcom copies forward by DWORD, then forward by byte, even on overlap.
+      let i=0;
+      for(;i+4<=n;i+=4)view.setUint32(dst+i,view.getUint32(arg+i,true),true);
+      for(;i<n;i++)B[dst+i]=B[arg+i];
+    }else B.copyWithin(dst,arg,arg+n);
+    return [dst,op==='memmove_'&&arg!==dst?16:arg];
+  }
   function cItoa(value,dst,radix,signed){
     if(!Number.isInteger(radix)||radix<2||radix>36||!Number.isInteger(dst)||dst<0)bad();
     const num=signed&&radix===10?value|0:value>>>0;
@@ -1092,7 +1108,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,byteOp,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -55047,6 +55063,664 @@ lithoLab({
    return labMetrics({'P, µm':r.period,'Imax':hi,'Imin':lo,'C':hi?(hi-lo)/(hi+lo):0,'m':r.orders.map(q=>q.m).join(' ')})+
    trProfile(r.rows,['I'],'I/I₀')+(r.orders.length>1?depCurve(r.orders,'m',['power'],'m','|A|²'):labMetrics({'|A₀|²':r.orders[0]?.power}))}
 });
+
+'use strict';
+// A 64 × 64 periodic imaging cell. All internal distances except wafer marks are pixels.
+const patternCore=(()=>{
+ const N=64,L=N*N,pi=Math.PI,clamp=x=>Math.min(1,Math.max(0,x));
+ const check=(ok,msg)=>{if(!ok)throw new RangeError(msg||'Проверьте контур и параметры|Check contours and parameters|检查轮廓和参数')};
+ const array=f=>Float64Array.from({length:L},(_,i)=>f(i%N,i>>6,i));
+ const idx=(x,y)=>(x&63)+((y&63)<<6);
+ const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+ const bits=(a,t=.5)=>a.map(v=>+(v>=t));
+ const invert=a=>a.map(v=>1-v);
+ function sample(a,x,y){
+  const u=Math.floor(x),v=Math.floor(y),f=x-u,g=y-v;
+  return (a[idx(u,v)]*(1-f)+a[idx(u+1,v)]*f)*(1-g)+(a[idx(u,v+1)]*(1-f)+a[idx(u+1,v+1)]*f)*g;
+ }
+ function shift(a,dx,dy=0){return array((x,y)=>sample(a,x-dx,y-dy))}
+ function box(l,b,r,t){return [[l,b],[r,b],[r,t],[l,t]]}
+ function demo(g,m){
+  const line=box(24,8,40,56),pair=[box(12,10,26,54),box(38,10,52,54)];
+  const grid=Array.from({length:9},(_,i)=>box(8+i%3*18,8+Math.floor(i/3)*18,20+i%3*18,20+Math.floor(i/3)*18));
+  if(g===0)return [
+   [5,17,29,41,53].map(x=>box(x,6,x+6,58)),[line],[[[12,10],[28,10],[28,32],[52,32],[52,52],[12,52]]],
+   [box(7,22,47,42)],grid,[box(8,24,19,40),box(33,24,48,40)],pair,
+   [line,box(12,12,15,52),box(49,12,52,52)],[[[26,8],[38,8],[38,26],[56,26],[56,38],[38,38],[38,56],[26,56],[26,38],[8,38],[8,26],[26,26]]],
+   [box(4,21,32,41),box(32,23,60,43)]][m];
+  if(g===4&&m===9)return [box(6,6,58,58),box(18,18,46,46).reverse()];
+  if(g===4&&[5,6,7].includes(m)||g===3&&m===5)return grid;
+  if(g===3&&[6,7,8,9].includes(m))return [box(14,8,24,56),box(40,8,50,56)];
+  if(g===1&&m===5)return [box(8,6,17,58),box(28,6,37,58),box(47,6,56,58)];
+  return g===2||g===1&&m===6?pair:[line];
+ }
+ function bind(doc,layer,scale,dx){
+  const match=doc.filter(l=>l.layer===layer);
+  check(match.length===1,'Слой отсутствует или назначен дважды|Layer missing or assigned twice|图层缺失或重复');
+  const rings=match[0].rings;
+  check(Array.isArray(rings)&&rings.length&&rings.reduce((s,r)=>s+r.length,0)<=12000);
+  return rings.map(r=>{
+   check(r.length>=3);
+   return r.map(v=>{
+    check(Array.isArray(v)&&v.length===2&&v.every(z=>Number.isFinite(z)&&Math.abs(z)<1e10));
+    return v.map(z=>z/(scale*dx));
+   });
+  });
+ }
+ // Normalize the non-zero winding polygons and offset them on a 1/1000 pixel grid.
+ function offset(rings,bias,round=false){
+  const C=ClipperLib,c=new C.Clipper(2),paths=[],out=[];
+  c.AddPaths(rings.map(r=>r.map(([x,y])=>({X:Math.round(1000*x),Y:Math.round(1000*y)}))),0,true);
+  check(c.Execute(C.ClipType.ctUnion,paths,1,1));
+  if(bias){
+   const o=new C.ClipperOffset(2,30);
+   o.AddPaths(paths,round?C.JoinType.jtRound:C.JoinType.jtMiter,C.EndType.etClosedPolygon);
+   o.Execute(out,Math.round(1000*bias));
+  }
+  return (bias?out:paths).map(r=>r.map(v=>[v.X/1000,v.Y/1000]));
+ }
+ function raster(rings){
+  const a=new Float64Array(L);
+  for(let j=0;j<N;j++){
+   const y=j+.5,hits=[];
+   for(const ring of rings)for(let i=0;i<ring.length;i++){
+    const [x0,y0]=ring[i],[x1,y1]=ring[(i+1)%ring.length];
+    if((y0>y)!==(y1>y))hits.push(x0+(x1-x0)*(y-y0)/(y1-y0));
+   }
+   hits.sort((x,y)=>x-y);
+   for(let h=0;h<hits.length;h+=2)for(let x=Math.max(0,Math.ceil(hits[h]-.5));x<Math.min(N,hits[h+1]-.5);x++)a[idx(x,j)]=1;
+  }
+  return a;
+ }
+ function noise(a,amp,seed){
+  if(!amp)return a.slice();
+  return a.map(v=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return clamp(v+amp*(seed/2147483648-1))});
+ }
+ function kernel(s){
+  if(s<.01)return [1];
+  const r=Math.min(31,Math.ceil(3*s)),a=Array.from({length:r*2+1},(_,i)=>Math.exp(-.5*((i-r)/s)**2));
+  const sum=a.reduce((s,v)=>s+v,0);
+  return a.map(v=>v/sum);
+ }
+ // Each strip computes a private vertical halo so the two-pass filter has no seam.
+ function blur(a,s,tile=16){
+  const w=kernel(s),r=w.length>>1,b=new Float64Array(L);
+  for(let first=0;first<N;first+=tile){
+   const last=Math.min(first+tile,N),tmp=new Float64Array((last-first+2*r)*N);
+   for(let y=first-r;y<last+r;y++)for(let x=0;x<N;x++){
+    let v=0;
+    for(let k=-r;k<=r;k++)v+=a[idx(x+k,y)]*w[k+r];
+    tmp[(y-first+r)*N+x]=v;
+   }
+   for(let y=first;y<last;y++)for(let x=0;x<N;x++){
+    let v=0;
+    for(let k=-r;k<=r;k++)v+=tmp[(y-first+r+k)*N+x]*w[k+r];
+    b[idx(x,y)]=v;
+   }
+  }
+  return b;
+ }
+ function fft(re,im,inv){
+  for(const stride of [1,N])for(let n=0;n<N;n++){
+   const base=stride===1?n*N:n;
+   for(let i=1,j=0;i<N;i++){
+    let bit=N>>1;
+    while(j&bit){j^=bit;bit>>=1}
+    j|=bit;
+    if(i<j){
+     const x=base+i*stride,y=base+j*stride;
+     let t=re[x];re[x]=re[y];re[y]=t;t=im[x];im[x]=im[y];im[y]=t;
+    }
+   }
+   for(let h=1;h<N;h*=2)for(let k=0;k<h;k++){
+    const phi=(inv?1:-1)*pi*k/h,c=Math.cos(phi),s=Math.sin(phi);
+    for(let i=k;i<N;i+=h*2){
+     const x=base+i*stride,y=x+h*stride,u=c*re[y]-s*im[y],v=s*re[y]+c*im[y];
+     re[y]=re[x]-u;im[y]=im[x]-v;re[x]+=u;im[x]+=v;
+    }
+   }
+  }
+  if(inv)for(let i=0;i<L;i++){re[i]/=L;im[i]/=L}
+ }
+ function image(mask,p,focus=p.focus){
+  const m=+p.mode,rho=p.sigma;
+  const points=m===5?[[rho,0],[-rho,0]]:rho?Array.from({length:8},(_,j)=>{
+   const a=j*pi/4,r=m===4?rho:rho*Math.sqrt((j+.5)/8);
+   return [r*Math.cos(a),r*Math.sin(a)];
+  }):[[0,0]];
+  const re=mask.map(v=>v-(1-v)*p.leak*(m===6?1:-1)),im=new Float64Array(L);
+  fft(re,im,false);
+  const I=new Float64Array(L),step=p.lambda/(p.na*N*p.dx);
+  for(const [sx,sy] of points){
+   const a=new Float64Array(L),b=new Float64Array(L);
+   for(let j=0;j<L;j++){
+    const x=j%N,y=j>>6,fx=(x<32?x:x-N)*step+sx,fy=(y<32?y:y-N)*step+sy;
+    const q=fx*fx+fy*fy;
+    if(q>1+1e-12)continue;
+    const phase=-pi*focus*p.na*p.na*q/p.lambda,c=Math.cos(phase),s=Math.sin(phase);
+    a[j]=c*re[j]-s*im[j];b[j]=s*re[j]+c*im[j];
+   }
+   fft(a,b,true);
+   for(let j=0;j<L;j++)I[j]+=(a[j]**2+b[j]**2)/points.length;
+  }
+  if(m===9){const avg=mean(I);return I.map(v=>(1-p.flare)*v+p.flare*avg)}
+  return m===7?shift(I,p.shadow/p.dx):I;
+ }
+ function components(a,w=N){
+  const labels=new Int32Array(a.length),h=a.length/w;
+  let count=0;
+  for(let i=0;i<a.length;i++)if(a[i]&&!labels[i]){
+   const queue=[i];labels[i]=++count;
+   for(const j of queue){
+    for(const k of [j-w,j+w,j%w?j-1:-1,j%w<w-1?j+1:-1]){
+     if(k>=0&&k<w*h&&a[k]&&!labels[k]){queue.push(k);labels[k]=count}
+    }
+   }
+  }
+  return {count,labels};
+ }
+ function topology(target,result){
+  const a=components(target),b=components(result);
+  const links=n=>Array.from({length:n},()=>new Set());
+  const A=links(a.count),B=links(b.count);
+  for(let i=0;i<L;i++)if(a.labels[i]&&b.labels[i]){
+   A[a.labels[i]-1].add(b.labels[i]);B[b.labels[i]-1].add(a.labels[i]);
+  }
+  return {lost:A.filter(s=>!s.size).length,split:A.filter(s=>s.size>1).length,
+   bridges:B.filter(s=>s.size>1).length,extra:B.filter(s=>!s.size).length};
+ }
+ // Threshold crossings in pixel centre coordinates.
+ function crossings(line,t){
+  const a=[];
+  for(let i=1;i<line.length;i++)if((line[i-1]>=t)!==(line[i]>=t))
+   a.push(i-.5+(t-line[i-1])/(line[i]-line[i-1]));
+  return a;
+ }
+ // Union of horizontal spans retains interior rings with opposite winding.
+ function contours(binary){
+  const spans=[];
+  for(let y=0;y<N;y++){
+   let x=0;
+   while(x<N){
+    if(!binary[y*N+x]){x++;continue}
+    const start=x;
+    while(x<N&&binary[y*N+x])x++;
+    spans.push(box(start,y,x,y+1));
+   }
+  }
+  return spans.length?offset(spans,0).map(path=>path.filter(([x,y],i)=>{
+   const [a,b]=path[(i+path.length-1)%path.length],[u,v]=path[(i+1)%path.length];
+   return (x-a)*(v-y)!==(y-b)*(u-x);
+  })):[];
+ }
+ function mark(p,x,y){
+  return {die:[p.col,p.row],X_mm:p.originX+(p.col*p.stepX)+x*p.dx*1e-6,
+   Y_mm:p.originY+(p.row*p.stepY)+y*p.dx*1e-6};
+ }
+ function locate(p,point){
+  const [col,row]=point.die;
+  check(col===p.col&&row===p.row&&Number.isFinite(point.X_mm)&&Number.isFinite(point.Y_mm),'Другой кристалл|Wrong die|芯片不符');
+  const x=(point.X_mm-p.originX-col*p.stepX)*1e6/p.dx,y=(point.Y_mm-p.originY-row*p.stepY)*1e6/p.dx;
+  check(x>=-1e-5&&x<=N+1e-5&&y>=-1e-5&&y<=N+1e-5);
+  return [x,y];
+ }
+ return {N,array,check,clamp,mean,bits,invert,blur,kernel,shift,sample,box,demo,bind,offset,raster,noise,image,
+  components,topology,crossings,contours,mark,locate};
+})();
+
+'use strict';
+const patternProcess=(()=>{
+ const {N,array,check,clamp,mean,bits,invert,blur,shift,sample,bind,offset,raster,noise,image,components,topology,crossings,contours,mark,locate}=patternCore;
+ const span=a=>a.length?Math.max(...a)-Math.min(...a):0;
+ const line=(a,y)=>Array.from(a.slice(y*N,(y+1)*N));
+ const width=e=>e.length>=2?e[1]-e[0]:0;
+ const nearest=(xs,x)=>xs.length?xs.reduce((a,b)=>Math.abs(a-x)<=Math.abs(b-x)?a:b):null;
+ function sources(p,g,m){
+  if(p.layout==='layout'){
+   const [x0,y0]=maskState.box;
+   const layers=[...maskState.layers].filter(([key])=>key===maskState.layer).map(([layer,paths])=>({layer,rings:paths.map(path=>path.map(v=>[(v.X/maskUnit-x0)*1000,(v.Y/maskUnit-y0)*1000]))}));
+   return bind(layers,maskState.layer,p.scale,p.dx);
+  }
+  if(p.layout==='json'){
+   const d=JSON.parse(p.data);
+   check(d.unit==='nm'&&Array.isArray(d.layers),'Нужны контуры в нм|Contours in nm required|请提供纳米轮廓');
+   return bind(d.layers,p.layer,d.format==='VLSI-relief/1'?1:p.scale,p.dx);
+  }
+  return patternCore.demo(g,m);
+ }
+ function nearEdge(paths,x,y){
+  let best=null;
+  for(const path of paths)for(let i=0;i<path.length;i++){
+   const [a,b]=path[i],[c,d]=path[(i+1)%path.length],u=c-a,v=d-b,l=Math.hypot(u,v);
+   if(!l)continue;
+   const t=clamp(((x-a)*u+(y-b)*v)/l**2),X=a+t*u,Y=b+t*v,r=Math.hypot(X-x,Y-y);
+   if(!best||r<best.r)best={x:X,y:Y,nx:v/l,ny:-u/l,r};
+  }
+  check(best);
+  return best;
+ }
+ function profile(a,e,reverse=false){
+  return Array.from({length:65},(_,j)=>{
+   const d=(j-32)*.25*(reverse?-1:1);
+   return sample(a,e.x-.5+d*e.nx,e.y-.5+d*e.ny);
+  });
+ }
+ function edgeShift(values,t){
+  const u=nearest(crossings(values,t),32.5);
+  return u===null?null:(u-32.5)*.25;
+ }
+ function correct(a,e,amount){
+  // Offset only a short arc around the selected edge, then run the same forward model.
+  return array((x,y,i)=>{
+   const q=amount*Math.exp(-((x+.5-e.x)**2+(y+.5-e.y)**2)/50);
+   return Math.abs(q)<.001?a[i]:sample(a,x-e.nx*q,y-e.ny*q);
+  });
+ }
+ function spacers(a){
+  return array((x,y,i)=>Math.max(0,Math.max(sample(a,x+1,y),sample(a,x-1,y))-a[i]));
+ }
+ function alt(a,p,m){
+  const s=p.blur/p.dx,main=blur(a,s);
+  if(m===0||m===3){
+   const tail=blur(a,p.tail/p.dx);
+   return main.map((v,i)=>(v+p.eta*tail[i])/(1+p.eta));
+  }
+  if(m===1)return main.map((v,i)=>v*(1+p.eta*Math.cos(Math.PI*(i>>6)/4)));
+  if(m===4)return main.map(v=>p.residual+(1-p.residual)*v);
+  if(m===5)return main.map(v=>1/(1+Math.exp(-14*(v-.5))));
+  if(m===6){
+   const second=shift(main,p.split/p.dx);
+   return main.map((v,i)=>Math.max(v,second[i]));
+  }
+  if(m===7||m===8){
+   let b=spacers(a);
+   if(m===8)b=spacers(b);
+   return blur(b,s);
+  }
+  if(m===9)return array((x,y,i)=>Math.abs(y-32)<p.split/p.dx?0:main[i]);
+  return main;
+ }
+ function exposure(a,p,g,m){
+  if(g===1)return m===0?blur(a,Math.sqrt(Math.abs(p.focus)*p.lambda)/p.dx):image(a,p);
+  if(g===3)return alt(a,p,m);
+  const field=blur(a,p.blur/p.dx);
+  if(g!==2)return field;
+  // Photochemical conversion and Gaussian diffusion of the latent image during PEB.
+  const acid=field.map(v=>1-Math.exp(-p.dose*v));
+  return blur(acid,Math.sqrt(2*p.D*p.bake)/p.dx);
+ }
+ function section(a,p,m){
+  const slices=[],base=blur(a,p.blur/p.dx);
+  for(let j=0;j<=8;j++){
+   const z=j/8,depth=p.thickness*z,shrink=p.taper*z/p.dx;
+   const b=shift(base,p.bow*Math.sin(Math.PI*z)/p.dx);
+   const v=array((x,y)=>Math.min(sample(b,x-shrink,y),sample(b,x+shrink,y),sample(b,x,y-shrink),sample(b,x,y+shrink)));
+   const binary=bits(v,p.level),edges=crossings(line(v,p.probe),p.level);
+   slices.push({depth,cd:width(edges)*p.dx,left:edges.length?edges[0]*p.dx:null,area:mean(binary)*N*N*p.dx*p.dx,
+    bridges:topology(bits(a),binary).bridges,field:v});
+  }
+  return slices;
+ }
+ function forward(a,p,g,m){
+  if(g===4){
+   const slices=section(a,p,m);
+   return {field:slices[8].field,slices};
+  }
+  const base=exposure(a,p,g,m);
+  if(g!==2)return {field:base.map(v=>v*p.dose)};
+  const thick=p.thickness*Math.exp(-p.shrink*p.seconds);
+  const standing=p.reflect*Math.cos(4*Math.PI*thick/p.lambda);
+  const soluble=base.map(v=>clamp((m===4?1-v:v)*(1+standing)));
+  const height=soluble.map(v=>Math.max(0,thick-p.seconds*p.rate*v**p.gamma));
+  const field=height.map(h=>m===4?h/p.thickness:1-h/p.thickness);
+  return {field,soluble,height,thick,acid:base};
+ }
+ function evalAt(a,t,target){
+  const binary=bits(a,t),top=topology(target,binary);
+  let miss=0;
+  for(let i=0;i<a.length;i++)miss+=Math.abs(target[i]-binary[i]);
+  return {binary,top,error:100*miss/a.length};
+ }
+ function stats(a,t,y){
+  const e=crossings(line(a,y),t),w=width(e),c=e.length?(e[0]+(e[1]??e[0]))/2:null;
+  return {e,w,c,gap:e.length>=3?e[2]-e[1]:null};
+ }
+ // Estimate the radius of a 90° re-entrant corner from the diagonal setback.
+ function cornerRadius(a,t){
+  const u=crossings(Array.from({length:25},(_,j)=>sample(a,27.5+j*.25,31.5-j*.25)),t);
+  return u.length?Math.max(0,(u[0]-.5)*.25)/(1-1/Math.sqrt(2)):null;
+ }
+ function metric(p,g,m,s,base,field,window){
+  const d=p.dx,y=p.probe,ref=stats(base,.5,y),obs=stats(field,p.level,y);
+  const row=line(field,y),max=Math.max(...row),min=Math.min(...row),cd=obs.w*d;
+  const contourWidth=(q)=>width(crossings(row,q))*d;
+  const edgeRange=()=>{
+   if(max-min<1e-10)return null;
+   const a=contourWidth(min+.1*(max-min)),b=contourWidth(min+.9*(max-min));
+   return a&&b?Math.abs(a-b)/2:null;
+  };
+  const first=(e,i)=>e[i]??null;
+  const diff=(a,b)=>a==null||b==null?null:(a-b)*d;
+  if(g===0){
+   const vertical=stats(array((x,y)=>field[x*N+y]),p.level,30);
+   const gaps=obs.e.slice(2).filter((_,j)=>j%2===0).map((x,j)=>x-obs.e[2*j+1]);
+   const radius=cornerRadius(field,p.level);
+   return [diff(first(obs.e,2),first(obs.e,0)),cd,
+    radius==null?null:radius*d,diff(ref.e[1],obs.e[1]),cd,gaps.length?Math.min(...gaps)*d:null,
+    diff(obs.e[0],ref.e[0]),obs.gap==null?null:obs.gap*d,obs.c==null?null:obs.c*d,
+    diff(stats(array((x,y)=>field[x*N+y]),p.level,34).c,vertical.c)][m];
+  }
+  if(g===1){
+   const slope=Math.max(...row.slice(1).map((v,i)=>Math.abs(v-row[i])/d));
+   const other=stats(array((x,y)=>field[x*N+y]),p.level,32);
+   return [edgeRange(),(max-min)/(max+min||1),window.focusWidth,window.doseWidth,slope,
+    obs.w&&other.w?obs.w/other.w:null,min,diff(obs.c,ref.c),edgeRange(),min][m];
+  }
+  if(g===2){
+   const bend=p.capillary*(mean(s.height)/Math.max(d,ref.w*d))**3;
+   return [s.thick,Math.exp(-p.shrink*p.seconds),p.reflect*2,mean(s.soluble),mean(s.acid),mean(s.acid),
+    Math.sqrt(2*p.D*p.bake),mean(s.height),bend,100*s.height.filter(v=>v>0&&2*bend>=(ref.gap??ref.w)*d).length/s.height.length][m];
+  }
+  if(g===3){
+   const rows=Array.from({length:N},(_,j)=>mean(line(field,j)));
+   const impulse=blur(array((x,y)=>+(x===32&&y===32)),(m===0?p.tail:p.blur)/d);
+   const spot=line(impulse,32);
+   const fwhm=width(crossings(spot,Math.max(...spot)/2))*d;
+   const cutLine=Array.from({length:N},(_,j)=>field[18+j*N]);
+   const cutEdges=crossings(cutLine,p.level);
+   const margin=cutEdges.length>=4?Math.min(cutEdges[1]-cutEdges[0],cutEdges[3]-cutEdges[2])*d:null;
+   const pitch=obs.e.slice(2).map((x,i)=>x-obs.e[i]);
+   const lost=topology(base,bits(field,p.level)).lost;
+   return [p.tail,span(rows.slice(16,48)),fwhm,cd,min*p.thickness,
+    lost/Math.max(1,components(base).count),p.split,span(pitch)*d,
+    pitch.length>1?Math.abs(pitch[0]-pitch[1])*d:null,margin][m];
+  }
+  const top=s.slices[0],bottom=s.slices[8],mid=s.slices[4];
+  const heights=new Float64Array(base.length);
+  for(let j=0;j<base.length;j++)for(const slice of s.slices){
+   if(slice.field[j]<p.level)break;
+   heights[j]=slice.depth;
+  }
+  const fin=Array.from(heights).filter((_,j)=>base[j]);
+  const viaCount=components(base).count;
+  return [ref.w*d-cd,Math.atan2(p.thickness,(top.cd-cd)/2)*180/Math.PI,diff(obs.e[0],ref.e[0]),
+   span(fin),Math.max(0,p.thickness-p.rate*p.seconds),bottom.area,
+   (top.cd-cd)/(2*p.thickness),bottom.bridges/Math.max(1,viaCount),
+   [top,mid,bottom].every(v=>v.left!=null)?mid.left-(top.left+bottom.left)/2:null,diff(obs.e[0],ref.e[0])][m];
+ }
+ function processWindow(mask,target,p,g,m){
+  const rows=[],tests=[];
+  const optical=g===1;
+  for(let j=-2;j<=2;j++){
+   const x=optical?p.focus+j*p.dx*2:p.blur===0?(j+2)*.35*p.dx:p.blur+j*Math.min(.35*p.dx,p.blur/2);
+   const trial=forward(mask,{...p,focus:optical?x:p.focus,blur:optical?p.blur:x},g,m);
+   for(let k=-3;k<=3;k++){
+    const gain=1+.1*k,t=p.level/gain;
+    const {top,error}=evalAt(trial.field,t,target);
+    const ok=error<=p.tolerance&&!Object.values(top).some(Boolean);
+    tests.push(+ok);rows.push({x,gain,error,ok});
+   }
+  }
+  const regions=components(tests,7);
+  rows.forEach((v,i)=>v.region=regions.labels[i]);
+  // Do not span gaps between process islands when reporting the nominal window.
+  function widthAtCentre(samples,axis){
+   let l=samples.length>>1,r=l;
+   if(!samples[l].ok)return 0;
+   while(samples[l-1]?.ok)l--;
+   while(samples[r+1]?.ok)r++;
+   return samples[r][axis]-samples[l][axis];
+  }
+  return {rows,regions:regions.count,focusWidth:widthAtCentre(rows.filter(v=>v.gain===1),'x'),
+   doseWidth:100*widthAtCentre(rows.slice(14,21),'gain')};
+ }
+ function run(g,p){
+  const m=+p.mode;
+  check(p.layer.length>0&&p.layer.length<128);
+  check(Number.isInteger(m)&&m>=0&&m<10&&[p.col,p.row,p.probe,p.seed].every(Number.isInteger));
+  const paths=offset(sources(p,g,m),0);
+  const raw=raster(paths);
+  check(mean(raw)>0&&mean(raw)<1,'Нет границы в поле 64×64|No boundary in 64×64 field|64×64 视场内无边界');
+  const actual=offset(paths,p.bias/p.dx,m===2&&g===0);
+  const adjusted=g===0&&p.rule>0?offset(offset(actual,-p.rule/(2*p.dx)),p.rule/(2*p.dx)):actual;
+  const polarity=a=>p.polarity==='dark'?invert(a):a;
+  const target=polarity(raw),input=polarity(raster(adjusted));
+  const point=p.mark?locate(p,JSON.parse(p.mark)):[p.x,p.probe+.5];
+  const e=nearEdge(paths,...point);
+  const transmission=p.background==='attenuated'?.06:p.background==='custom'?p.transmission:0;
+  const masked=noise(input,p.noise,p.seed);
+  if(g===1)p={...p,leak:Math.sqrt(transmission)};
+  else if(transmission)for(let i=0;i<masked.length;i++)masked[i]+=transmission*(1-masked[i]);
+  const process=a=>shift(a,p.dxShift/p.dx,p.dyShift/p.dx);
+  const before=forward(process(masked),p,g,m);
+  const corrected=correct(masked,e,p.opc/p.dx);
+  const after=p.opc?forward(process(corrected),p,g,m):before;
+  const pre=evalAt(before.field,p.level,target),post=evalAt(after.field,p.level,target);
+  const window=processWindow(process(corrected),target,p,g,m);
+  const prior=profile(before.field,e),now=profile(after.field,e);
+  const epe=a=>{const x=edgeShift(a,p.level);return x==null?null:x*p.dx};
+  const sensitivity=h=>{
+   const value=x=>{
+    const moved=shift(corrected,p.dxShift/p.dx+e.nx*x,p.dyShift/p.dx+e.ny*x);
+    return epe(profile(forward(moved,p,g,m).field,e));
+   };
+   const u=value(h),v=value(-h);
+   return u==null||v==null?null:(u-v)/(2*h*p.dx);
+  };
+  const rows=now.map((value,i)=>({nm:(i-32)*p.dx/4,before:prior[i],after:value,level:p.level}));
+  const marks=[];
+  for(let i=0;i<target.length;i++)if(target[i]!==post.binary[i])marks.push(mark(p,i%N+.5,(i>>6)+.5));
+  const rings=contours(post.binary).map(r=>r.map(([x,y])=>[x*p.dx,y*p.dx]));
+  const unit='nm',layer=p.layout==='layout'?maskState.layer:p.layer;
+  const relief={background:p.background,polarity:p.polarity,format:'VLSI-relief/1',unit,layers:[{layer,rings}],dx:p.dx,die:[p.col,p.row]};
+  if(after.height)relief.height=Array.from(after.height);
+  if(g===4)relief.depth=Array.from(array((x,y,i)=>{
+   let z=0;
+   for(const slice of after.slices){
+    if(slice.field[i]<p.level)break;
+    z=slice.depth;
+   }
+   return z;
+  }));
+  if(after.slices)relief.slices=after.slices.map(v=>({depth:v.depth,rings:contours(bits(v.field,p.level)).map(r=>r.map(([x,y])=>[x*p.dx,y*p.dx]))}));
+  return {rows,window,marks,relief,point,edge:e,mark:mark(p,e.x,e.y),target:Array.from(target),field:Array.from(after.field),
+   output:Array.from(post.binary),top:post.top,preError:pre.error,error:post.error,preEpe:epe(prior),epe:epe(now),
+   slope:sensitivity(.1),fine:sensitivity(.05),metric:metric(p,g,m,after,target,after.field,window),
+   slices:after.slices?.map(({field,...v})=>v),thick:after.thick};
+ }
+ return {run,forward,profile,edgeShift,correct,alt,nearEdge,section,processWindow};
+})();
+
+'use strict';
+const patternLabels=[
+ "Плотная решётка · шаг|Dense grating · pitch|密集光栅 · 节距",
+ "Одиночная линия · ширина|Single line · width|孤立线 · 线宽",
+ "Внутренний угол · радиус скругления|Inner corner · radius|内角 · 圆角半径",
+ "Конец дорожки · укорочение|Line end · shortening|线端 · 缩短量",
+ "Массив отверстий · диаметр|Contact array · diameter|孔阵列 · 直径",
+ "Разреженные островки · минимальный зазор|Islands · minimum gap|稀疏岛 · 最小间距",
+ "Фазовая граница · смещение края|Phase boundary · edge shift|相位边界 · 边缘偏移",
+ "Вспомогательные элементы OPC · расстояние до линии|OPC assist · distance|辅助图形 · 间距",
+ "Метки совмещения · центр метки|Alignment mark · centre|对准标记 · 中心",
+ "Стык полей · ошибка сшивки|Stitch · offset|拼接 · 误差",
+ "Контактная печать · ширина полутени|Contact print · penumbra|接触曝光 · 半影",
+ "Проекция i-line · контраст|i-line · contrast|i线 · 对比度",
+ "KrF · глубина фокуса|KrF · depth of focus|KrF · 焦深",
+ "Иммерсия ArF · широта экспозиции|ArF immersion · exposure latitude|ArF 浸没 · 曝光裕度",
+ "Кольцевое освещение · наклон края|Annular · slope|环形照明 · 斜率",
+ "Дипольное освещение · анизотропия разрешения|Dipole · anisotropy|双极照明 · 各向异性",
+ "Фазовая маска · минимум интенсивности|Phase shift · minimum intensity|相移掩膜 · 最低强度",
+ "Отражательная маска EUV · сдвиг тени|EUV · shadow|极紫外 · 阴影偏移",
+ "Высокая апертура EUV · ширина перехода|High NA EUV · transition|高数值孔径 · 过渡宽度",
+ "Рассеянный свет · паразитная засветка|Flare · background|杂散光 · 背景",
+ "Нанесение резиста · толщина покрытия|Coat · thickness|涂胶 · 厚度",
+ "Сушка · остаток растворителя|Bake · solvent|烘烤 · 残余溶剂",
+ "Подслой BARC · амплитуда стоячей волны|BARC · standing wave|抗反射层 · 驻波",
+ "Позитивный резист · растворимая доля|Positive · soluble fraction|正胶 · 可溶比例",
+ "Негативный резист · доля сшивки|Negative · crosslink fraction|负胶 · 交联度",
+ "Химическое усиление · выход кислоты|Amplification · acid yield|化学放大 · 酸产率",
+ "Постэкспозиционный прогрев · длина диффузии|PEB · diffusion length|曝光后烘烤 · 扩散长度",
+ "Проявитель · остаток плёнки|Developer · residual film|显影 · 残膜",
+ "Промывка рисунка · прогиб линий|Rinse · line deflection|冲洗 · 偏转",
+ "Сушка рисунка · доля слипшихся элементов|Dry · collapse fraction|干燥 · 倒塌比例",
+ "Электронный луч · радиус обратного рассеяния|Electron beam · backscatter radius|电子束 · 背散射半径",
+ "Многолучевая запись · полосатость|Multibeam · banding|多束 · 条纹",
+ "Лазерная запись · диаметр пятна|Laser · spot diameter|激光 · 光斑直径",
+ "Ионная запись · ширина следа|Ion beam · track width|离子束 · 轨迹宽度",
+ "Наноимпринт · остаточная толщина|Imprint · residual layer|压印 · 残层",
+ "Направленная самосборка · доля пропусков|Self-assembly · missing fraction|自组装 · 缺失率",
+ "Двойная экспозиция · смещение подрешётки|Double exposure · offset|双重曝光 · 偏移",
+ "Боковые спейсеры SADP · разброс шага|SADP · pitch spread|双重图形 · 节距差",
+ "Четверение SAQP · асимметрия линий|SAQP · asymmetry|四重图形 · 不对称",
+ "Маска обрезки · запас перекрытия|Cut mask · margin|切割掩膜 · 裕量",
+ "Жёсткая маска · потеря размера|Hard mask · CD loss|硬掩膜 · 尺寸损失",
+ "Канавка STI · угол стенки|STI · wall angle|浅槽 · 侧壁角",
+ "Затворный рисунок · смещение границы|Gate · edge shift|栅极 · 边缘偏移",
+ "Шаблон плавника · разброс высоты|Fin · height spread|鳍 · 高度偏差",
+ "Стоп-слой · остаточная толщина|Etch stop · remaining thickness|停止层 · 余厚",
+ "Контактное окно · площадь дна|Contact · bottom area|接触孔 · 底面积",
+ "Глубокое отверстие · конусность|Deep via · taper|深孔 · 锥度",
+ "Плотный массив переходов · доля перемычек|Vias · bridge fraction|通孔 · 桥连比例",
+ "Рельеф памяти · изгиб канала|Memory · channel bow|存储器 · 沟道弯曲",
+ "Окно пассивации · отступ от площадки|Passivation · clearance|钝化 · 边距"
+];
+const patternUnits=[
+ ['nm','nm','nm','nm','nm','nm','nm','nm','nm','nm'],
+ ['nm','1','nm','%','nm⁻¹','1','I','nm','nm','I'],
+ ['nm','1','1','1','1','1','nm','nm','nm','1'],
+ ['nm','1','nm','nm','nm','1','nm','nm','nm','nm'],
+ ['nm','°','nm','nm','nm','nm²','1','1','nm','nm']
+];
+function patternView(r,g){
+ const p=r.input,m=+p.mode,t=labText,n=labNumber;
+ const metric=t(patternLabels[g*10+m]).split(' · ').at(-1)+' ('+patternUnits[g][m]+')';
+ const metrics={[metric]:r.metric,'EPE₀, nm':r.preEpe,'EPE, nm':r.epe,'ΔS₀, %':r.preError,'ΔS, %':r.error,
+  [t('Потери|Lost|缺失')]:r.top.lost,[t('Разрывы|Splits|断裂')]:r.top.split,[t('Мосты|Bridges|桥连')]:r.top.bridges,
+  [t('Лишние|Extra|多余')]:r.top.extra,'∂EPE (h)':r.slope,'∂EPE (h/2)':r.fine};
+ const max=Math.max(...r.field,1e-8);
+ function map(title,code,palette){
+  const paths=palette.map(()=>'');
+  for(let i=0;i<4096;i++){
+   let k=code(i),w=1;
+   while(i%64+w<64&&code(i+w)===k)w++;
+   paths[k]+='M'+(i%64)+' '+(i>>6)+'h'+w+'v1h-'+w+'Z';i+=w-1;
+  }
+  return '<figure style="margin:0;flex:1;min-width:145px"><figcaption>'+title+'</figcaption><svg viewBox="0 0 64 64" width="100%" role="img" aria-label="'+esc(title)+'"><g transform="translate(0 64) scale(1 -1)" shape-rendering="crispEdges">'+
+   paths.map((v,i)=>v?'<path fill="'+palette[i]+'" d="'+v+'"/>':'').join('')+'</g>'+
+   '<circle cx="'+r.edge.x+'" cy="'+(64-r.edge.y)+'" r="1.3" stroke="#101c2a" stroke-width=".4" fill="#ffdf4f"/><path stroke="#102b46" stroke-width=".45" d="M'+r.edge.x+' '+(64-r.edge.y)+'l'+(5*r.edge.nx)+' '+(-5*r.edge.ny)+'"/>'+
+   (p.mark?'<circle cx="'+r.point[0]+'" cy="'+(64-r.point[1])+'" r="2" fill="none" stroke="#f08e14" stroke-width=".6"/>':'')+'</svg></figure>';
+ }
+ const windowAxes=g===1?'Δz, nm':'σ, nm';
+ let windowHTML='<table id="patternWindow"><thead><tr><th>'+windowAxes+' / ×</th>'+r.window.rows.slice(0,7).map(a=>'<th>'+n(a.gain,2)+'</th>').join('')+'</tr></thead><tbody>';
+ for(let j=0;j<5;j++){
+  const row=r.window.rows.slice(7*j,7*j+7);
+  windowHTML+='<tr><th>'+n(row[0].x,4)+'</th>'+row.map(v=>'<td style="background:'+(v.ok?'#d5f2e7':'#fde5dd')+';color:#153549">'+(v.ok?'✓'+v.region:'×')+' '+n(v.error,3)+'</td>').join('')+'</tr>';
+ }
+ return labMetrics(metrics)+'<div style="display:flex;flex-wrap:wrap;gap:12px" id="patternMaps">'+
+  map(t('Цель|Target|目标'),i=>r.target[i],['#edf2f6','#17577a'])+
+  map(t('Отклик|Response|响应'),i=>Math.round(7*r.field[i]/max),['#152b4c','#1c4570','#225d85','#247f94','#19998e','#54ba87','#acdb7b','#f4e976'])+
+  map(t('Совмещение|Overlay|叠加'),i=>r.target[i]+2*r.output[i],['#edf2f6','#c85131','#7058ac','#147662'])+'</div>'+
+  '<small>'+t('Зелёный — совпадение, красный — потери, фиолетовый — избыток. Жёлтая метка показывает нормаль профиля. Прочерк означает отсутствие измеримого пересечения.|Green matches, red missing, purple added. Yellow marks the profile origin. A dash means no measurable crossing.|绿色重合，红色缺失，紫色多余，黄色表示剖面原点。横线表示无法测量。')+'</small>'+
+  '<div class="measureTools"><button id="patternSave">'+t('Рельеф JSON ↓|Relief JSON ↓|轮廓 JSON ↓')+'</button>'+
+  '<button id="patternMarks">'+t('Метки JSON ↓|Marks JSON ↓|标记 JSON ↓')+'</button>'+
+  '<button id="patternPick">'+t('К первой ошибке|First error|首个误差')+'</button></div>'+
+  labPlot(r.rows,'nm',[['before',t('До|Before|校正前')],['after',t('После|After|校正后')],['level','L']],'nm','Y',0)+
+  (r.slices?labPlot(r.slices,'depth',[['cd','CD']],'z, nm','nm'):'')+
+  '<p>'+t('Окно · номер области и ошибка площади (%)|Window · region and area error (%)|窗口 · 区域与面积误差 (%)')+'</p><div style="overflow:auto">'+windowHTML+'</tbody></table></div>';
+}
+const patternGroups=[
+ ['reticle2','Ретикл · 2D|Reticle · 2D|掩膜版 · 2D'],
+ ['projection2','Экспозиция · 2D|Projection · 2D|投影曝光 · 2D'],
+ ['resist2','Резист · 2D|Resist · 2D|光刻胶 · 2D'],
+ ['direct2','Прямая запись · 2D|Direct write · 2D|直接写入 · 2D'],
+ ['transfer2','Перенос рельефа · 2D|Relief transfer · 2D|图形转移 · 2D']
+];
+function patternSheet(g){
+ const [name,title]=patternGroups[g];
+ const modes=patternLabels.slice(g*10,g*10+10).map((s,i)=>[String(i),s]);
+ const optics=[[365,.5,40],[365,.6,40],[248,.75,25],[193,1.35,15],[193,1.1,16],[193,1.1,16],[193,1.1,16],[13.5,.33,4],[13.5,.55,2],[193,1.1,16]];
+ const common=[
+  ['mode','Задача|Case|任务',modes],
+  ['layout','Источник|Source|来源',[['demo','Пример|Example|示例'],['layout','GDS / OASIS'],['json','JSON']]],
+  ['polarity','Полярность|Polarity|极性',[['light','Прямая|Normal|正'],['dark','Обратная|Inverse|反']]],
+  ['background','Фон|Background|背景',[['opaque','Cr · 0%'],['attenuated','MoSi · 6%'],['custom','Свой|Custom|自定义']]],
+  ['transmission','T',.02,0,1],['scale','Масштаб ретикла|Reduction|缩小倍数',4,.1,100],
+  ['dx','Δx, nm',g===1?40:10,.1,10000],['probe','Y (0…63)',31,0,63],['x','X (0…64)',24,0,64],
+  ['bias','Δ mask, nm',0,-100,100],['rule','Min CD, nm',5,0,1000],
+  ['dxShift','ΔX, nm',1,-1000,1000],['dyShift','ΔY, nm',0,-1000,1000],
+  ['level','Порог|Level|阈值',.5,.01,.99],['blur','σ, nm',g===3?5:10,0,2000],
+  ['dose','Доза ×|Dose ×|剂量 ×',g===2?2:1,.01,10],['opc','OPC, nm',0,-200,200],
+  ['noise','Шум ±|Noise ±|噪声 ±',0,0,1],['seed','Seed',57,0,4294967295],['tolerance','ΔS max, %',10,0,100]
+ ];
+ const extra=[
+  [],
+  [['lambda','λ, nm',365,1,1000],['na','NA',.5,.01,1.6],['sigma','σ source',.6,0,1],['focus','Δz, nm',25,-5000,5000],
+   ['shadow','EUV Δx, nm',3,-100,100],['flare','Flare',.08,0,1]],
+  [['thickness','h, nm',200,.1,1e5],['seconds','t, s',35,0,3600],['shrink','k dry, s⁻¹',.001,0,.1],
+   ['reflect','BARC · R',.1,0,1],['lambda','λ, nm',193,1,1000],['rate','R, nm/s',10,0,1000],
+   ['gamma','γ',2,.1,10],['D','D, nm²/s',2,0,100],['bake','PEB, s',30,0,3600],['capillary','b, nm',2,0,100]],
+  [['tail','σ₂, nm',80,.1,2000],['eta','η',.25,0,1],['residual','h min / h',.15,0,1],['thickness','h, nm',100,1,10000],['split','Δ, nm',120,0,5000]],
+  [['thickness','h, nm',200,1,10000],['taper','Δ wall, nm',12,0,1000],['bow','Bow, nm',8,-1000,1000],
+   ['rate','R, nm/s',3,0,1000],['seconds','t, s',40,0,3600]]
+ ][g];
+ return {name,title,hint:'Учебное поле 64 × 64. GDS — активный слой от левого нижнего угла окна. JSON — контуры в нм. Периодическое продолжение.|Teaching grid 64 × 64. GDS uses active layer from lower left of window. JSON contours in nm. Periodic boundary.|教学网格 64 × 64。GDS 使用窗口左下角起的当前层，JSON 轮廓单位为纳米。周期边界。',
+ fields:[...common,...extra,['col','Die X',0,-1e5,1e5],['row','Die Y',0,-1e5,1e5],
+  ['originX','X₀, mm',0,-1000,1000],['originY','Y₀, mm',0,-1000,1000],['stepX','Pitch X, mm',5,.01,500],['stepY','Pitch Y, mm',5,.01,500],
+  ['layer','JSON · Layer','1/0'],['data','JSON · nm',''],['mark','Метка JSON|Mark JSON|标记 JSON','']],
+ run:p=>patternProcess.run(g,p),view:r=>patternView(r,g),
+ setup({id,calculate,invalidate}){
+  const field=k=>$(id(k));
+  function visible(){
+   const m=+field('mode').value;
+   const show=(k,v)=>{if(field(k))field(k).parentElement.style.display=v?'':'none'};
+   show('transmission',field('background').value==='custom');show('scale',field('layout').value!=='demo');
+   show('rule',g===0);show('blur',g!==1);show('dose',g!==4);
+   show('shadow',m===7);show('flare',m===9);
+   show('tail',m===0||m===3);show('eta',m<=1||m===3);show('residual',m===4);show('split',m===6||m===9);
+  }
+  field('layout').onchange=field('background').onchange=visible;
+  field('mode').onchange=()=>{
+   const m=+field('mode').value;
+   if(g===1){
+    const [l,na,dx]=optics[m];
+    field('lambda').value=l;field('na').value=na;field('dx').value=dx;
+    field('background').value=m===6?'attenuated':'opaque';
+    field('focus').value=m>=7&&m<=8?5:25;
+   }
+   field('mark').value='';visible();
+  };
+  visible();
+  for(const key of ['data','mark']){
+   const upload=document.createElement('input');
+   upload.type='file';upload.id=id(key+'File');upload.accept='.json';field(key).parentElement.after(upload);
+   field(key).maxLength=1500000;
+   upload.onchange=async()=>{
+    const file=upload.files[0];if(!file)return;
+    invalidate();
+    if(file.size>1500000){$('sheetError').textContent='Max 1.5 MB';return}
+    const raw=await file.text();if(!upload.isConnected||upload.files[0]!==file)return;
+    try{
+     const obj=JSON.parse(raw);
+     if(key==='data'){
+      field('layout').value='json';field('data').value=raw;
+      if(obj.format==='VLSI-relief/1'){field('dx').value=obj.dx;field('layer').value=obj.layers[0].layer}
+      visible();
+     }else field('mark').value=JSON.stringify(obj.points?.[0]||obj);
+     calculate();
+    }catch{ $('sheetError').textContent='JSON ?' }
+   };
+  }
+ },
+ mount(r){
+  $('patternSave').disabled=!r.relief.layers[0].rings.length;
+  $('patternSave').onclick=()=>download(name+'-relief.json',JSON.stringify(r.relief),'application/json');
+  $('patternMarks').disabled=!r.marks.length;
+  $('patternMarks').onclick=()=>download(name+'-marks.json',JSON.stringify({unit:'mm',points:r.marks}),'application/json');
+  $('patternPick').disabled=!r.marks.length;
+  $('patternPick').onclick=()=>{$(name+'_mark').value=JSON.stringify(r.marks[0]);$('sheetRun').click()};
+ }};
+}
+for(let g=0;g<5;g++)lithoLab(patternSheet(g));
 
 'use strict';
 // Quantized row runs keep heat maps compact while the JSON retains full precision.

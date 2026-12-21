@@ -123,6 +123,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#etchFrontLab');
     assert.equal(await page.locator('#etchFront_pair option').count(),20);
     assert(await page.isEnabled('#sheetJSON'));
+    for(const lab of ['reticle2','projection2','resist2','direct2','transfer2']){
+      await page.click('#'+lab+'Lab');
+      assert.equal(await page.locator('#patternWindow td').count(),35,lab);
+      assert(await page.isEnabled('#patternSave'));
+    }
     await page.click('#abbeLab');
     await page.selectOption('#abbe_mode','layout');
     await page.click('#sheetRun');
