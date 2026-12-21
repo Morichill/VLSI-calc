@@ -156,7 +156,7 @@ for title in lines:
             done=number<=last and number not in pending
             evidence=proof[number-1501]+(' · Review ' if number>=7301 else ' · Window ' if number>=7101 else ' · Pilot ' if number>=6901 else ' · Meter ' if number>=6701 else ' · Lesson ' if number>=6501 else ' · Exchange ' if number>=6301 else ' · Field ' if number>=6101 else ' · Inverse ' if number>=5901 else ' · Lab ' if number>=5701 else ' · FEM ' if number>=5501 else ' · Heat ' if number>=5301 else ' · EQE ' if number>=5101 else ' · Life ' if number>=4901 else ' · SG ' if number>=4701 else ' · Poisson ' if number>=4501 else ' · Etch ' if number>=4301 else ' · Anneal ' if number>=4101 else ' · MC ' if number>=3901 else ' · MAT ' if number>=3701 else ' · ALD ' if number>=3501 else ' · 2D ' if number>=3301 else ' · PVD ' if number>=3101 else ' · SiC ' if number>=2901 else ' · CVD ' if number>=2701 else ' · МЛЭ ' if number>=2501 else ' · ICE ')+str(1501+10*((number-1501)//10)) if done else ''
             steps.append(dict(id=number,wave=wave,section=title,topic=topic,action=f"{topic} · {action}",status='completed' if done else 'proposed',evidence=evidence))
-            md.append(f'- [x] {number} {action} · {evidence}' if done else f'- [ ] {number} {action}')
+            md.append(f'- [x] {number} {action} · {evidence}' if done else f'- [ ] {number} {action} · [Промежуточная проверка](../docs/verification-061.md#s{number})')
         md.append('')
 assert len(waves)==6 and len(groups)==30 and len(steps)==6000
 assert len({s['action'] for s in steps})==6000

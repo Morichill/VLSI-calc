@@ -42,6 +42,7 @@ with sync_playwright() as driver:
     page.fill('#search','5301')
     assert 'Heat 5301' in page.inner_text('body')
     page.fill('#search','5310')
+    assert page.locator('a[href$="verification-061.md#s5310"]').count()==1
     assert 'Требуется термограмма' in page.inner_text('body')
     page.fill('#search','')
     page.click('#next')

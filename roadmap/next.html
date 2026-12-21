@@ -59,6 +59,10 @@ function render(){
   if(pendingTests.has(r.id)){
    const note=document.createElement('small');
    note.textContent=r.id>=5310?' · Требуется термограмма охлаждения':r.id>=5110?' · Требуется измеренный спектр монохроматора':' · Ожидается физическая проверка на двухъядерном ПК с 4 ГБ';
+   const report=document.createElement('a');
+   report.href='../docs/verification-061.md#s'+r.id;
+   report.textContent=r.id>=5110?'Численная сверка':'Проверка с ограничениями';
+   note.append(' · ',report);
    description.append(note);
   }
   label.append(box,num,description);list.append(label);
