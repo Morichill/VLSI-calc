@@ -541,3 +541,16 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.cCopy(dst,buf.length),/PROFILE/);
  console.log(cases.length,'Watcom strcpy and strncpy calls matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer),ptr=0x90003;
+ const rows=require('./watcom_itoa.json');
+ for(const [op,value,base,s,edx] of rows){
+  buf.fill(126,ptr-1,ptr+36);
+  assert.deepEqual(io.cItoa(value|0,ptr,base,op==='itoa_'),[ptr,edx]);
+  assert.equal(buf.toString('latin1',ptr-1,ptr+36),'~'+s+'\0'+'~'.repeat(35-s.length));
+ }
+ for(const radix of [1,37,-1])assert.throws(()=>io.cItoa(11,ptr,radix,true),/PROFILE/);
+ assert.throws(()=>io.cItoa(31,buf.length-2,16,false),/PROFILE/);
+ console.log(rows.length,'Watcom itoa and utoa conversions matched');
+}

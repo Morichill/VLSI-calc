@@ -56,6 +56,16 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function cItoa(value,dst,radix,signed){
+    if(!Number.isInteger(radix)||radix<2||radix>36||!Number.isInteger(dst)||dst<0)bad();
+    const num=signed&&radix===10?value|0:value>>>0;
+    const digits=num.toString(radix);
+    if(dst+digits.length>=B.length)bad();
+    for(let i=0;i<digits.length;i++)B[dst+i]=digits.charCodeAt(i);
+    B[dst+digits.length]=0;
+    // Last division leaves the most significant digit in EDX.
+    return [dst,parseInt(digits[num<0?1:0],radix)];
+  }
   function cCopy(dst,src,n){
     const bounded=n!==undefined;
     if(!Number.isInteger(dst)||dst<0||!Number.isInteger(src)||src<0||
@@ -473,7 +483,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
