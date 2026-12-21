@@ -52205,8 +52205,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7301"
  },
  {
   "id": 7302,
@@ -52214,8 +52214,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7301"
  },
  {
   "id": 7303,
@@ -52223,8 +52223,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7301"
  },
  {
   "id": 7304,
@@ -52232,8 +52232,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7301"
  },
  {
   "id": 7305,
@@ -52241,8 +52241,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7301"
  },
  {
   "id": 7306,
@@ -52250,8 +52250,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7301"
  },
  {
   "id": 7307,
@@ -52259,8 +52259,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7301"
  },
  {
   "id": 7308,
@@ -52268,8 +52268,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7301"
  },
  {
   "id": 7309,
@@ -52277,8 +52277,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7301"
  },
  {
   "id": 7310,
@@ -52286,8 +52286,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор команд",
   "action": "Редактор команд · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7301"
  },
  {
   "id": 7311,
@@ -52295,8 +52295,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7311"
  },
  {
   "id": 7312,
@@ -52304,8 +52304,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7311"
  },
  {
   "id": 7313,
@@ -52313,8 +52313,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7311"
  },
  {
   "id": 7314,
@@ -52322,8 +52322,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7311"
  },
  {
   "id": 7315,
@@ -52331,8 +52331,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7311"
  },
  {
   "id": 7316,
@@ -52340,8 +52340,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7311"
  },
  {
   "id": 7317,
@@ -52349,8 +52349,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7311"
  },
  {
   "id": 7318,
@@ -52358,8 +52358,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7311"
  },
  {
   "id": 7319,
@@ -52367,8 +52367,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7311"
  },
  {
   "id": 7320,
@@ -52376,8 +52376,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор слоёв",
   "action": "Редактор слоёв · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7311"
  },
  {
   "id": 7321,
@@ -52385,8 +52385,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7321"
  },
  {
   "id": 7322,
@@ -52394,8 +52394,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7321"
  },
  {
   "id": 7323,
@@ -52403,8 +52403,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7321"
  },
  {
   "id": 7324,
@@ -52412,8 +52412,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7321"
  },
  {
   "id": 7325,
@@ -52421,8 +52421,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7321"
  },
  {
   "id": 7326,
@@ -52430,8 +52430,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7321"
  },
  {
   "id": 7327,
@@ -52439,8 +52439,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7321"
  },
  {
   "id": 7328,
@@ -52448,8 +52448,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7321"
  },
  {
   "id": 7329,
@@ -52457,8 +52457,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7321"
  },
  {
   "id": 7330,
@@ -52466,8 +52466,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор масок",
   "action": "Редактор масок · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7321"
  },
  {
   "id": 7331,
@@ -52475,8 +52475,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7331"
  },
  {
   "id": 7332,
@@ -52484,8 +52484,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7331"
  },
  {
   "id": 7333,
@@ -52493,8 +52493,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7331"
  },
  {
   "id": 7334,
@@ -52502,8 +52502,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7331"
  },
  {
   "id": 7335,
@@ -52511,8 +52511,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7331"
  },
  {
   "id": 7336,
@@ -52520,8 +52520,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7331"
  },
  {
   "id": 7337,
@@ -52529,8 +52529,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7331"
  },
  {
   "id": 7338,
@@ -52538,8 +52538,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7331"
  },
  {
   "id": 7339,
@@ -52547,8 +52547,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7331"
  },
  {
   "id": 7340,
@@ -52556,8 +52556,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер имплантации",
   "action": "Мастер имплантации · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7331"
  },
  {
   "id": 7341,
@@ -52565,8 +52565,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7341"
  },
  {
   "id": 7342,
@@ -52574,8 +52574,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7341"
  },
  {
   "id": 7343,
@@ -52583,8 +52583,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7341"
  },
  {
   "id": 7344,
@@ -52592,8 +52592,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7341"
  },
  {
   "id": 7345,
@@ -52601,8 +52601,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7341"
  },
  {
   "id": 7346,
@@ -52610,8 +52610,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7341"
  },
  {
   "id": 7347,
@@ -52619,8 +52619,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7341"
  },
  {
   "id": 7348,
@@ -52628,8 +52628,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7341"
  },
  {
   "id": 7349,
@@ -52637,8 +52637,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7341"
  },
  {
   "id": 7350,
@@ -52646,8 +52646,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Окно печати",
   "action": "Окно печати · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7341"
  },
  {
   "id": 7351,
@@ -52655,8 +52655,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7351"
  },
  {
   "id": 7352,
@@ -52664,8 +52664,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7351"
  },
  {
   "id": 7353,
@@ -52673,8 +52673,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7351"
  },
  {
   "id": 7354,
@@ -52682,8 +52682,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7351"
  },
  {
   "id": 7355,
@@ -52691,8 +52691,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7351"
  },
  {
   "id": 7356,
@@ -52700,8 +52700,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7351"
  },
  {
   "id": 7357,
@@ -52709,8 +52709,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7351"
  },
  {
   "id": 7358,
@@ -52718,8 +52718,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7351"
  },
  {
   "id": 7359,
@@ -52727,8 +52727,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7351"
  },
  {
   "id": 7360,
@@ -52736,8 +52736,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Каталог материалов",
   "action": "Каталог материалов · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7351"
  },
  {
   "id": 7361,
@@ -52745,8 +52745,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7361"
  },
  {
   "id": 7362,
@@ -52754,8 +52754,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7361"
  },
  {
   "id": 7363,
@@ -52763,8 +52763,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7361"
  },
  {
   "id": 7364,
@@ -52772,8 +52772,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7361"
  },
  {
   "id": 7365,
@@ -52781,8 +52781,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7361"
  },
  {
   "id": 7366,
@@ -52790,8 +52790,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7361"
  },
  {
   "id": 7367,
@@ -52799,8 +52799,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7361"
  },
  {
   "id": 7368,
@@ -52808,8 +52808,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7361"
  },
  {
   "id": 7369,
@@ -52817,8 +52817,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7361"
  },
  {
   "id": 7370,
@@ -52826,8 +52826,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Просмотр сечения",
   "action": "Просмотр сечения · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7361"
  },
  {
   "id": 7371,
@@ -52835,8 +52835,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7371"
  },
  {
   "id": 7372,
@@ -52844,8 +52844,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7371"
  },
  {
   "id": 7373,
@@ -52853,8 +52853,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7371"
  },
  {
   "id": 7374,
@@ -52862,8 +52862,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7371"
  },
  {
   "id": 7375,
@@ -52871,8 +52871,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7371"
  },
  {
   "id": 7376,
@@ -52880,8 +52880,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7371"
  },
  {
   "id": 7377,
@@ -52889,8 +52889,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7371"
  },
  {
   "id": 7378,
@@ -52898,8 +52898,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7371"
  },
  {
   "id": 7379,
@@ -52907,8 +52907,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7371"
  },
  {
   "id": 7380,
@@ -52916,8 +52916,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Редактор сетки",
   "action": "Редактор сетки · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7371"
  },
  {
   "id": 7381,
@@ -52925,8 +52925,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7381"
  },
  {
   "id": 7382,
@@ -52934,8 +52934,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7381"
  },
  {
   "id": 7383,
@@ -52943,8 +52943,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7381"
  },
  {
   "id": 7384,
@@ -52952,8 +52952,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7381"
  },
  {
   "id": 7385,
@@ -52961,8 +52961,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7381"
  },
  {
   "id": 7386,
@@ -52970,8 +52970,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7381"
  },
  {
   "id": 7387,
@@ -52979,8 +52979,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7381"
  },
  {
   "id": 7388,
@@ -52988,8 +52988,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7381"
  },
  {
   "id": 7389,
@@ -52997,8 +52997,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7381"
  },
  {
   "id": 7390,
@@ -53006,8 +53006,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта пластины",
   "action": "Карта пластины · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7381"
  },
  {
   "id": 7391,
@@ -53015,8 +53015,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7391"
  },
  {
   "id": 7392,
@@ -53024,8 +53024,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7391"
  },
  {
   "id": 7393,
@@ -53033,8 +53033,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7391"
  },
  {
   "id": 7394,
@@ -53042,8 +53042,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7391"
  },
  {
   "id": 7395,
@@ -53051,8 +53051,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7391"
  },
  {
   "id": 7396,
@@ -53060,8 +53060,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7391"
  },
  {
   "id": 7397,
@@ -53069,8 +53069,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7391"
  },
  {
   "id": 7398,
@@ -53078,8 +53078,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7391"
  },
  {
   "id": 7399,
@@ -53087,8 +53087,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7391"
  },
  {
   "id": 7400,
@@ -53096,8 +53096,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Таблица узлов",
   "action": "Таблица узлов · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7391"
  },
  {
   "id": 7401,
@@ -53105,8 +53105,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7401"
  },
  {
   "id": 7402,
@@ -53114,8 +53114,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7401"
  },
  {
   "id": 7403,
@@ -53123,8 +53123,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7401"
  },
  {
   "id": 7404,
@@ -53132,8 +53132,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7401"
  },
  {
   "id": 7405,
@@ -53141,8 +53141,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7401"
  },
  {
   "id": 7406,
@@ -53150,8 +53150,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7401"
  },
  {
   "id": 7407,
@@ -53159,8 +53159,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7401"
  },
  {
   "id": 7408,
@@ -53168,8 +53168,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7401"
  },
  {
   "id": 7409,
@@ -53177,8 +53177,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7401"
  },
  {
   "id": 7410,
@@ -53186,8 +53186,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Панель роста",
   "action": "Панель роста · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7401"
  },
  {
   "id": 7411,
@@ -53195,8 +53195,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7411"
  },
  {
   "id": 7412,
@@ -53204,8 +53204,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7411"
  },
  {
   "id": 7413,
@@ -53213,8 +53213,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7411"
  },
  {
   "id": 7414,
@@ -53222,8 +53222,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7411"
  },
  {
   "id": 7415,
@@ -53231,8 +53231,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7411"
  },
  {
   "id": 7416,
@@ -53240,8 +53240,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7411"
  },
  {
   "id": 7417,
@@ -53249,8 +53249,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7411"
  },
  {
   "id": 7418,
@@ -53258,8 +53258,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7411"
  },
  {
   "id": 7419,
@@ -53267,8 +53267,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7411"
  },
  {
   "id": 7420,
@@ -53276,8 +53276,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Карта микроструктуры",
   "action": "Карта микроструктуры · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7411"
  },
  {
   "id": 7421,
@@ -53285,8 +53285,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7421"
  },
  {
   "id": 7422,
@@ -53294,8 +53294,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7421"
  },
  {
   "id": 7423,
@@ -53303,8 +53303,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7421"
  },
  {
   "id": 7424,
@@ -53312,8 +53312,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7421"
  },
  {
   "id": 7425,
@@ -53321,8 +53321,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7421"
  },
  {
   "id": 7426,
@@ -53330,8 +53330,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7421"
  },
  {
   "id": 7427,
@@ -53339,8 +53339,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7421"
  },
  {
   "id": 7428,
@@ -53348,8 +53348,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7421"
  },
  {
   "id": 7429,
@@ -53357,8 +53357,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7421"
  },
  {
   "id": 7430,
@@ -53366,8 +53366,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Расчёт дислокаций",
   "action": "Расчёт дислокаций · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7421"
  },
  {
   "id": 7431,
@@ -53375,8 +53375,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7431"
  },
  {
   "id": 7432,
@@ -53384,8 +53384,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7431"
  },
  {
   "id": 7433,
@@ -53393,8 +53393,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7431"
  },
  {
   "id": 7434,
@@ -53402,8 +53402,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7431"
  },
  {
   "id": 7435,
@@ -53411,8 +53411,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7431"
  },
  {
   "id": 7436,
@@ -53420,8 +53420,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7431"
  },
  {
   "id": 7437,
@@ -53429,8 +53429,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7431"
  },
  {
   "id": 7438,
@@ -53438,8 +53438,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7431"
  },
  {
   "id": 7439,
@@ -53447,8 +53447,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7431"
  },
  {
   "id": 7440,
@@ -53456,8 +53456,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Анализ чувствительности",
   "action": "Анализ чувствительности · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7431"
  },
  {
   "id": 7441,
@@ -53465,8 +53465,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7441"
  },
  {
   "id": 7442,
@@ -53474,8 +53474,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7441"
  },
  {
   "id": 7443,
@@ -53483,8 +53483,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7441"
  },
  {
   "id": 7444,
@@ -53492,8 +53492,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7441"
  },
  {
   "id": 7445,
@@ -53501,8 +53501,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7441"
  },
  {
   "id": 7446,
@@ -53510,8 +53510,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7441"
  },
  {
   "id": 7447,
@@ -53519,8 +53519,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7441"
  },
  {
   "id": 7448,
@@ -53528,8 +53528,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7441"
  },
  {
   "id": 7449,
@@ -53537,8 +53537,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7441"
  },
  {
   "id": 7450,
@@ -53546,8 +53546,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Мастер оптимизации",
   "action": "Мастер оптимизации · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7441"
  },
  {
   "id": 7451,
@@ -53555,8 +53555,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7451"
  },
  {
   "id": 7452,
@@ -53564,8 +53564,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7451"
  },
  {
   "id": 7453,
@@ -53573,8 +53573,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7451"
  },
  {
   "id": 7454,
@@ -53582,8 +53582,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7451"
  },
  {
   "id": 7455,
@@ -53591,8 +53591,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7451"
  },
  {
   "id": 7456,
@@ -53600,8 +53600,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7451"
  },
  {
   "id": 7457,
@@ -53609,8 +53609,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7451"
  },
  {
   "id": 7458,
@@ -53618,8 +53618,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7451"
  },
  {
   "id": 7459,
@@ -53627,8 +53627,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7451"
  },
  {
   "id": 7460,
@@ -53636,8 +53636,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Импорт эксперимента",
   "action": "Импорт эксперимента · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7451"
  },
  {
   "id": 7461,
@@ -53645,8 +53645,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7461"
  },
  {
   "id": 7462,
@@ -53654,8 +53654,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7461"
  },
  {
   "id": 7463,
@@ -53663,8 +53663,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7461"
  },
  {
   "id": 7464,
@@ -53672,8 +53672,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7461"
  },
  {
   "id": 7465,
@@ -53681,8 +53681,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7461"
  },
  {
   "id": 7466,
@@ -53690,8 +53690,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7461"
  },
  {
   "id": 7467,
@@ -53699,8 +53699,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7461"
  },
  {
   "id": 7468,
@@ -53708,8 +53708,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7461"
  },
  {
   "id": 7469,
@@ -53717,8 +53717,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7461"
  },
  {
   "id": 7470,
@@ -53726,8 +53726,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Сравнение вариантов",
   "action": "Сравнение вариантов · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7461"
  },
  {
   "id": 7471,
@@ -53735,8 +53735,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7471"
  },
  {
   "id": 7472,
@@ -53744,8 +53744,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7471"
  },
  {
   "id": 7473,
@@ -53753,8 +53753,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7471"
  },
  {
   "id": 7474,
@@ -53762,8 +53762,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7471"
  },
  {
   "id": 7475,
@@ -53771,8 +53771,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7471"
  },
  {
   "id": 7476,
@@ -53780,8 +53780,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7471"
  },
  {
   "id": 7477,
@@ -53789,8 +53789,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7471"
  },
  {
   "id": 7478,
@@ -53798,8 +53798,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7471"
  },
  {
   "id": 7479,
@@ -53807,8 +53807,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7471"
  },
  {
   "id": 7480,
@@ -53816,8 +53816,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Журнал практикума",
   "action": "Журнал практикума · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7471"
  },
  {
   "id": 7481,
@@ -53825,8 +53825,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7481"
  },
  {
   "id": 7482,
@@ -53834,8 +53834,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7481"
  },
  {
   "id": 7483,
@@ -53843,8 +53843,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7481"
  },
  {
   "id": 7484,
@@ -53852,8 +53852,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7481"
  },
  {
   "id": 7485,
@@ -53861,8 +53861,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7481"
  },
  {
   "id": 7486,
@@ -53870,8 +53870,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7481"
  },
  {
   "id": 7487,
@@ -53879,8 +53879,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7481"
  },
  {
   "id": 7488,
@@ -53888,8 +53888,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7481"
  },
  {
   "id": 7489,
@@ -53897,8 +53897,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7481"
  },
  {
   "id": 7490,
@@ -53906,8 +53906,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Экспорт публикации",
   "action": "Экспорт публикации · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7481"
  },
  {
   "id": 7491,
@@ -53915,8 +53915,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Добавить контекстный словарь RU/EN/中文 с единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7491"
  },
  {
   "id": 7492,
@@ -53924,8 +53924,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Связать подсказку с примером проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7491"
  },
  {
   "id": 7493,
@@ -53933,8 +53933,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Проверить клавиатурный путь без мыши",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7491"
  },
  {
   "id": 7494,
@@ -53942,8 +53942,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Передать состояние и ошибки экранному диктору",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7491"
  },
  {
   "id": 7495,
@@ -53951,8 +53951,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Проверить различимость без цветовых подсказок",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7491"
  },
  {
   "id": 7496,
@@ -53960,8 +53960,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Подготовить компоновку для экрана 1366 × 768",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/projects.css · Review 7491"
  },
  {
   "id": 7497,
@@ -53969,8 +53969,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Сохранить именованный снимок состояния для рецензента",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7491"
  },
  {
   "id": 7498,
@@ -53978,8 +53978,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Привязать замечание к объекту и версии проекта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/reviewer.js · Review 7491"
  },
  {
   "id": 7499,
@@ -53987,8 +53987,8 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Показать различия после правки преподавателем",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7491"
  },
  {
   "id": 7500,
@@ -53996,7 +53996,7 @@
   "section": "Доступность и совместная работа",
   "topic": "Настройки проекта",
   "action": "Настройки проекта · Воспроизвести сценарий студента без сети на трёх языках",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/reviewer.py · Review 7491"
  }
 ]

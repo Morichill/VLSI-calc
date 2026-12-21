@@ -5,19 +5,22 @@ from playwright.sync_api import sync_playwright
 items=json.loads(Path('roadmap/next.json').read_text(encoding='utf8'))
 assert [r['id'] for r in items]==list(range(1501,7501))
 assert len(set(r['action'] for r in items))==6000
-assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==[n for n in range(1501,7301) if n not in range(2309,2501,10) and n not in range(5110,5501,10)]
-assert all(r['status']=='proposed' for r in items[5800:])
+assert [r['id'] for r in items if r['status']=='completed' and r['evidence']]==[n for n in range(1501,7501) if n not in range(2309,2501,10) and n not in range(5110,5501,10)]
+assert all(r['status']=='completed' for r in items[5800:])
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else 'chrome')
     page=browser.new_page(offline=True)
     page.goto(Path('roadmap/BSU-7500.html').resolve().as_uri())
+    assert '5940 из 6000' in page.inner_text('#delivery') and '7501' not in page.inner_text('#delivery')
     assert page.inner_text('#count').startswith('6000 ')
     assert page.locator('label').count()==50
     page.select_option('#deliveryFilter','yes')
-    assert page.inner_text('#count').startswith('5740 ') and page.is_visible('#s1501')
+    assert page.inner_text('#count').startswith('5940 ') and page.is_visible('#s1501')
     page.select_option('#deliveryFilter','no')
-    assert page.inner_text('#count').startswith('260 ') and page.is_visible('#s2309') and page.is_visible('#s2499') and page.is_visible('#s5110')
+    assert page.inner_text('#count').startswith('60 ') and page.is_visible('#s2309') and page.is_visible('#s2499') and page.is_visible('#s5110')
     page.select_option('#deliveryFilter','')
+    page.fill('#search','7500')
+    assert 'reviewer.py' in page.inner_text('body')
     page.fill('#search','7300')
     assert 'window_plan.py' in page.inner_text('body')
     page.fill('#search','7100')
