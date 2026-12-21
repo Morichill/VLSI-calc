@@ -55,11 +55,19 @@ function etModes(diag,g){
  }
  throw new RangeError(phConvergence);
 }
-function etTau(series){
+function etTau(series,continuous){
  const target=series[0][1]/Math.E;
  for(let j=1;j<series.length;j++){
   const [a,y]=series[j-1],[b,z]=series[j];
-  if(z<=target)return a+(b-a)*(y-target)/(y-z);
+  if(z>target)continue;
+  if(!continuous)return a+(b-a)*(y-target)/(y-z);
+  // Locate the first bracketed crossing independently of chart resolution.
+  let lo=a,hi=b;
+  for(let k=0;k<55;k++){
+   const mid=(lo+hi)/2;
+   if(continuous(mid)>target)lo=mid;else hi=mid;
+  }
+  return (lo+hi)/2;
  }
  return null;
 }
@@ -88,7 +96,7 @@ function etRun(p){
   const us=6*foster[0].tau_us*(i/100)**3;
   return {us,Z:trSum(foster.map(m=>-m.K_W*Math.expm1(-us/m.tau_us)))};
  });
- let y=w.map(()=>0),time=0,hot={K:p.T},cooling;
+ let y=w.map(()=>0),time=0,hot={K:p.T},cooling,coolAt;
  const rows=[],periods=[];
  function record(on){
   const max=Math.max(...y),i=y.indexOf(max),mean=dot(y,w);
@@ -110,7 +118,11 @@ function etRun(p){
    const modes=(on?active:passive).map(({lambda,v})=>({
     v,start:dot(y,v),target:on?P*dot(w,v)/lambda:0,tau:C/lambda
    }));
-   if(!on)cooling=[[0,dot(w,y)]];
+   if(!on){
+    cooling=[[0,dot(w,y)]];
+    const weights=modes.map(({v,start,tau})=>[dot(v,w)*start,tau*1e6]);
+    coolAt=us=>weights.reduce((sum,[a,t])=>sum+a*Math.exp(-us/t),0);
+   }
    record(on);
    // Exact modal evolution and integrals for each rectangular segment.
    const integral=Array(n).fill(0);
@@ -136,12 +148,12 @@ function etRun(p){
   labCheck(Math.abs(error)<1e-6&&out>0,phConvergence);
   periods.push({cycle:cycle+1,input,stored,left,right,leftShare:left/out,rightShare:right/out,error});
  }
- const tau=etTau(cooling),observed=data.length?etTau(data.map(([t,T])=>[t,T-p.T])):null;
+ const tau=etTau(cooling,coolAt),sampledTau=etTau(cooling),observed=data.length?etTau(data.map(([t,T])=>[t,T-p.T])):null;
  const comparison=data.length?[
   ...cooling.map(([us,d])=>({us,model:d/cooling[0][1]})),
   ...data.map(([us,T])=>({us,experiment:(T-p.T)/(data[0][1]-p.T)}))
  ].sort((a,b)=>a.us-b.us):[];
- return {rows,step,foster,periods,Rth,hot,tau,comparison,observed,delta:tau!=null&&observed!=null?tau-observed:null,
+ return {rows,step,foster,periods,Rth,hot,tau,sampledTau,comparison,observed,delta:tau!=null&&observed!=null?tau-observed:null,
   balance:Math.max(...periods.map(v=>Math.abs(v.error))),cooling};
 }
 
@@ -172,10 +184,11 @@ physicsLab({
  ['x','x₁/L',.5,0,1],['x2','x₂/L',0,0,1],['width','σ/L',.23,.03,2],
  ['on','t on, µs',etDevices[0].on,1e-7,1e10],['off','t off, µs',etDevices[0].off,1e-7,1e10],
  ['cycles','Периоды|Cycles|周期数',3,1,20],['data','CSV · t (µs), T (K)','']],
- file:'data',run:etRun,view:etView,
+ file:'data',run:etRun,view:etView,mount:r=>observationPanel(r,false),
  setup({id}){
   const el=k=>$(id(k));
   el('mode').onchange=()=>{
+   el('data').value='';$('sheetFile').value='';
    for(const [k,v] of Object.entries(etDevices[+el('mode').value]))if(k!=='name')el(k).value=v;
   };
  }

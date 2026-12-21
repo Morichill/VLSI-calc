@@ -27,7 +27,10 @@ for(const [i,m] of modes.entries()){
  close(sum(dc.map((x,j)=>x*weights[j])),r.Rth);
  close((a.rows[64].Tavg-300)/P,sum(a.foster.map(v=>v.K_W*(1-Math.exp(-m.on/v.tau_us)))));
  const synthetic=r.cooling.map(([t,d])=>t+','+(300+d)).join('\n');
- close(run(i,{data:synthetic}).delta,0);
+ const replay=run(i,{data:synthetic});
+ close(replay.observed,r.sampledTau);
+ close(replay.delta,r.tau-r.sampledTau);
+ assert(Math.abs(replay.delta)<.002*r.tau);
 }
 const symmetric=run(0,{left:50,right:50});
 close(symmetric.periods[0].leftShare,.5);

@@ -119,10 +119,11 @@ nanoLab({
  ['angle','θ, °',45,0,85],['ns','n sub',1.5,1,10],['stack','d, n₁, k₁, n₂, k₂, active',psModes[0].stack],
  ['cells','N z',40,2,200],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
  ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['data','CSV · λ (nm), EQE','']],
- file:'data',run:psRun,view:psView,
+ file:'data',run:psRun,view:psView,mount:r=>observationPanel(r,true),
  setup({id}){
   const el=k=>$(id(k));
   el('mode').onchange=()=>{
+   el('data').value='';$('sheetFile').value='';
    const m=psModes[+el('mode').value];
    for(const k of ['lo','hi','ns','S','L','stack'])el(k).value=m[k];
   };
