@@ -525,3 +525,19 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.cFind(buf.length,0),/PROFILE/);
  console.log('Watcom strchr and strpbrk matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer),src=0x90003,dst=0x90301;
+ const cases=require('./watcom_copy.json');
+ for(const [hex,count,advance,remaining,out] of cases){
+  buf.write(hex+'007461696c',src,'hex');
+  const end=dst-1+out.length/2;
+  buf.fill(126,dst-1,end);
+  const [addr,next,left=0x1234]=io.cCopy(dst,src,count??undefined);
+  assert.deepEqual([addr,next,left],[dst,src+advance,remaining]);
+  assert.equal(buf.toString('hex',dst-1,end),out);
+ }
+ assert.throws(()=>io.cCopy(buf.length-1,src,2),/PROFILE/);
+ assert.throws(()=>io.cCopy(dst,buf.length),/PROFILE/);
+ console.log(cases.length,'Watcom strcpy and strncpy calls matched');
+}

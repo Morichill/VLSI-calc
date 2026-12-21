@@ -56,6 +56,28 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function cCopy(dst,src,n){
+    const bounded=n!==undefined;
+    if(!Number.isInteger(dst)||dst<0||!Number.isInteger(src)||src<0||
+       bounded&&(!Number.isInteger(n)||n<0||n>B.length-dst))bad();
+    let used=0;
+    while(!bounded||used<n){
+      if(src+used>=B.length||dst+used>=B.length)bad();
+      const byte=B[src+used];
+      if(!byte){
+        if(!bounded){
+          B[dst+used]=0;
+          // Watcom advances EDX in pairs, including a NUL in the second byte.
+          return [dst,src+used+(used&1)];
+        }
+        B.fill(0,dst+used,dst+n);
+        break;
+      }
+      B[dst+used]=byte;
+      used++;
+    }
+    return [dst,src+used,0];
+  }
   function cFind(ptr,arg,set=false){
     // Watcom strchr compares the whole integer with a zero-extended byte.
     let mask;
@@ -451,7 +473,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
