@@ -45005,8 +45005,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6501"
  },
  {
   "id": 6502,
@@ -45014,8 +45014,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6501"
  },
  {
   "id": 6503,
@@ -45023,8 +45023,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6501"
  },
  {
   "id": 6504,
@@ -45032,8 +45032,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6501"
  },
  {
   "id": 6505,
@@ -45041,8 +45041,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6501"
  },
  {
   "id": 6506,
@@ -45050,8 +45050,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6501"
  },
  {
   "id": 6507,
@@ -45059,8 +45059,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6501"
  },
  {
   "id": 6508,
@@ -45068,8 +45068,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6501"
  },
  {
   "id": 6509,
@@ -45077,8 +45077,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6501"
  },
  {
   "id": 6510,
@@ -45086,8 +45086,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост сухого оксида",
   "action": "Рост сухого оксида · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6501"
  },
  {
   "id": 6511,
@@ -45095,8 +45095,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6511"
  },
  {
   "id": 6512,
@@ -45104,8 +45104,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6511"
  },
  {
   "id": 6513,
@@ -45113,8 +45113,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6511"
  },
  {
   "id": 6514,
@@ -45122,8 +45122,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6511"
  },
  {
   "id": 6515,
@@ -45131,8 +45131,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6511"
  },
  {
   "id": 6516,
@@ -45140,8 +45140,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6511"
  },
  {
   "id": 6517,
@@ -45149,8 +45149,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6511"
  },
  {
   "id": 6518,
@@ -45158,8 +45158,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6511"
  },
  {
   "id": 6519,
@@ -45167,8 +45167,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6511"
  },
  {
   "id": 6520,
@@ -45176,8 +45176,8 @@
   "section": "Учебные эксперименты",
   "topic": "Паровое окисление",
   "action": "Паровое окисление · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6511"
  },
  {
   "id": 6521,
@@ -45185,8 +45185,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6521"
  },
  {
   "id": 6522,
@@ -45194,8 +45194,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6521"
  },
  {
   "id": 6523,
@@ -45203,8 +45203,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6521"
  },
  {
   "id": 6524,
@@ -45212,8 +45212,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6521"
  },
  {
   "id": 6525,
@@ -45221,8 +45221,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6521"
  },
  {
   "id": 6526,
@@ -45230,8 +45230,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6521"
  },
  {
   "id": 6527,
@@ -45239,8 +45239,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6521"
  },
  {
   "id": 6528,
@@ -45248,8 +45248,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6521"
  },
  {
   "id": 6529,
@@ -45257,8 +45257,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6521"
  },
  {
   "id": 6530,
@@ -45266,8 +45266,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фотолитографическая доза",
   "action": "Фотолитографическая доза · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6521"
  },
  {
   "id": 6531,
@@ -45275,8 +45275,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6531"
  },
  {
   "id": 6532,
@@ -45284,8 +45284,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6531"
  },
  {
   "id": 6533,
@@ -45293,8 +45293,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6531"
  },
  {
   "id": 6534,
@@ -45302,8 +45302,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6531"
  },
  {
   "id": 6535,
@@ -45311,8 +45311,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6531"
  },
  {
   "id": 6536,
@@ -45320,8 +45320,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6531"
  },
  {
   "id": 6537,
@@ -45329,8 +45329,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6531"
  },
  {
   "id": 6538,
@@ -45338,8 +45338,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6531"
  },
  {
   "id": 6539,
@@ -45347,8 +45347,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6531"
  },
  {
   "id": 6540,
@@ -45356,8 +45356,8 @@
   "section": "Учебные эксперименты",
   "topic": "Фокусировка проекции",
   "action": "Фокусировка проекции · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6531"
  },
  {
   "id": 6541,
@@ -45365,8 +45365,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6541"
  },
  {
   "id": 6542,
@@ -45374,8 +45374,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6541"
  },
  {
   "id": 6543,
@@ -45383,8 +45383,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6541"
  },
  {
   "id": 6544,
@@ -45392,8 +45392,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6541"
  },
  {
   "id": 6545,
@@ -45401,8 +45401,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6541"
  },
  {
   "id": 6546,
@@ -45410,8 +45410,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6541"
  },
  {
   "id": 6547,
@@ -45419,8 +45419,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6541"
  },
  {
   "id": 6548,
@@ -45428,8 +45428,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6541"
  },
  {
   "id": 6549,
@@ -45437,8 +45437,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6541"
  },
  {
   "id": 6550,
@@ -45446,8 +45446,8 @@
   "section": "Учебные эксперименты",
   "topic": "Селективность проявления",
   "action": "Селективность проявления · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6541"
  },
  {
   "id": 6551,
@@ -45455,8 +45455,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6551"
  },
  {
   "id": 6552,
@@ -45464,8 +45464,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6551"
  },
  {
   "id": 6553,
@@ -45473,8 +45473,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6551"
  },
  {
   "id": 6554,
@@ -45482,8 +45482,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6551"
  },
  {
   "id": 6555,
@@ -45491,8 +45491,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6551"
  },
  {
   "id": 6556,
@@ -45500,8 +45500,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6551"
  },
  {
   "id": 6557,
@@ -45509,8 +45509,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6551"
  },
  {
   "id": 6558,
@@ -45518,8 +45518,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6551"
  },
  {
   "id": 6559,
@@ -45527,8 +45527,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6551"
  },
  {
   "id": 6560,
@@ -45536,8 +45536,8 @@
   "section": "Учебные эксперименты",
   "topic": "Анизотропное травление",
   "action": "Анизотропное травление · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6551"
  },
  {
   "id": 6561,
@@ -45545,8 +45545,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6561"
  },
  {
   "id": 6562,
@@ -45554,8 +45554,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6561"
  },
  {
   "id": 6563,
@@ -45563,8 +45563,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6561"
  },
  {
   "id": 6564,
@@ -45572,8 +45572,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6561"
  },
  {
   "id": 6565,
@@ -45581,8 +45581,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6561"
  },
  {
   "id": 6566,
@@ -45590,8 +45590,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6561"
  },
  {
   "id": 6567,
@@ -45599,8 +45599,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6561"
  },
  {
   "id": 6568,
@@ -45608,8 +45608,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6561"
  },
  {
   "id": 6569,
@@ -45617,8 +45617,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6561"
  },
  {
   "id": 6570,
@@ -45626,8 +45626,8 @@
   "section": "Учебные эксперименты",
   "topic": "Распределение пробега ионов",
   "action": "Распределение пробега ионов · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6561"
  },
  {
   "id": 6571,
@@ -45635,8 +45635,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6571"
  },
  {
   "id": 6572,
@@ -45644,8 +45644,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6571"
  },
  {
   "id": 6573,
@@ -45653,8 +45653,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6571"
  },
  {
   "id": 6574,
@@ -45662,8 +45662,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6571"
  },
  {
   "id": 6575,
@@ -45671,8 +45671,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6571"
  },
  {
   "id": 6576,
@@ -45680,8 +45680,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6571"
  },
  {
   "id": 6577,
@@ -45689,8 +45689,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6571"
  },
  {
   "id": 6578,
@@ -45698,8 +45698,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6571"
  },
  {
   "id": 6579,
@@ -45707,8 +45707,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6571"
  },
  {
   "id": 6580,
@@ -45716,8 +45716,8 @@
   "section": "Учебные эксперименты",
   "topic": "Активация после отжига",
   "action": "Активация после отжига · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6571"
  },
  {
   "id": 6581,
@@ -45725,8 +45725,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6581"
  },
  {
   "id": 6582,
@@ -45734,8 +45734,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6581"
  },
  {
   "id": 6583,
@@ -45743,8 +45743,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6581"
  },
  {
   "id": 6584,
@@ -45752,8 +45752,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6581"
  },
  {
   "id": 6585,
@@ -45761,8 +45761,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6581"
  },
  {
   "id": 6586,
@@ -45770,8 +45770,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6581"
  },
  {
   "id": 6587,
@@ -45779,8 +45779,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6581"
  },
  {
   "id": 6588,
@@ -45788,8 +45788,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6581"
  },
  {
   "id": 6589,
@@ -45797,8 +45797,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6581"
  },
  {
   "id": 6590,
@@ -45806,8 +45806,8 @@
   "section": "Учебные эксперименты",
   "topic": "Разгонка фосфора",
   "action": "Разгонка фосфора · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6581"
  },
  {
   "id": 6591,
@@ -45815,8 +45815,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6591"
  },
  {
   "id": 6592,
@@ -45824,8 +45824,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6591"
  },
  {
   "id": 6593,
@@ -45833,8 +45833,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6591"
  },
  {
   "id": 6594,
@@ -45842,8 +45842,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6591"
  },
  {
   "id": 6595,
@@ -45851,8 +45851,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6591"
  },
  {
   "id": 6596,
@@ -45860,8 +45860,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6591"
  },
  {
   "id": 6597,
@@ -45869,8 +45869,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6591"
  },
  {
   "id": 6598,
@@ -45878,8 +45878,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6591"
  },
  {
   "id": 6599,
@@ -45887,8 +45887,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6591"
  },
  {
   "id": 6600,
@@ -45896,8 +45896,8 @@
   "section": "Учебные эксперименты",
   "topic": "Сопротивление базы",
   "action": "Сопротивление базы · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6591"
  },
  {
   "id": 6601,
@@ -45905,8 +45905,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6601"
  },
  {
   "id": 6602,
@@ -45914,8 +45914,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6601"
  },
  {
   "id": 6603,
@@ -45923,8 +45923,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6601"
  },
  {
   "id": 6604,
@@ -45932,8 +45932,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6601"
  },
  {
   "id": 6605,
@@ -45941,8 +45941,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6601"
  },
  {
   "id": 6606,
@@ -45950,8 +45950,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6601"
  },
  {
   "id": 6607,
@@ -45959,8 +45959,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6601"
  },
  {
   "id": 6608,
@@ -45968,8 +45968,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6601"
  },
  {
   "id": 6609,
@@ -45977,8 +45977,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6601"
  },
  {
   "id": 6610,
@@ -45986,8 +45986,8 @@
   "section": "Учебные эксперименты",
   "topic": "Формирование перехода",
   "action": "Формирование перехода · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6601"
  },
  {
   "id": 6611,
@@ -45995,8 +45995,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6611"
  },
  {
   "id": 6612,
@@ -46004,8 +46004,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6611"
  },
  {
   "id": 6613,
@@ -46013,8 +46013,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6611"
  },
  {
   "id": 6614,
@@ -46022,8 +46022,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6611"
  },
  {
   "id": 6615,
@@ -46031,8 +46031,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6611"
  },
  {
   "id": 6616,
@@ -46040,8 +46040,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6611"
  },
  {
   "id": 6617,
@@ -46049,8 +46049,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6611"
  },
  {
   "id": 6618,
@@ -46058,8 +46058,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6611"
  },
  {
   "id": 6619,
@@ -46067,8 +46067,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6611"
  },
  {
   "id": 6620,
@@ -46076,8 +46076,8 @@
   "section": "Учебные эксперименты",
   "topic": "Молекулярно-лучевой рост",
   "action": "Молекулярно-лучевой рост · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6611"
  },
  {
   "id": 6621,
@@ -46085,8 +46085,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6621"
  },
  {
   "id": 6622,
@@ -46094,8 +46094,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6621"
  },
  {
   "id": 6623,
@@ -46103,8 +46103,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6621"
  },
  {
   "id": 6624,
@@ -46112,8 +46112,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6621"
  },
  {
   "id": 6625,
@@ -46121,8 +46121,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6621"
  },
  {
   "id": 6626,
@@ -46130,8 +46130,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6621"
  },
  {
   "id": 6627,
@@ -46139,8 +46139,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6621"
  },
  {
   "id": 6628,
@@ -46148,8 +46148,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6621"
  },
  {
   "id": 6629,
@@ -46157,8 +46157,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6621"
  },
  {
   "id": 6630,
@@ -46166,8 +46166,8 @@
   "section": "Учебные эксперименты",
   "topic": "Рост SiC на Si",
   "action": "Рост SiC на Si · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6621"
  },
  {
   "id": 6631,
@@ -46175,8 +46175,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6631"
  },
  {
   "id": 6632,
@@ -46184,8 +46184,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6631"
  },
  {
   "id": 6633,
@@ -46193,8 +46193,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6631"
  },
  {
   "id": 6634,
@@ -46202,8 +46202,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6631"
  },
  {
   "id": 6635,
@@ -46211,8 +46211,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6631"
  },
  {
   "id": 6636,
@@ -46220,8 +46220,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6631"
  },
  {
   "id": 6637,
@@ -46229,8 +46229,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6631"
  },
  {
   "id": 6638,
@@ -46238,8 +46238,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6631"
  },
  {
   "id": 6639,
@@ -46247,8 +46247,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6631"
  },
  {
   "id": 6640,
@@ -46256,8 +46256,8 @@
   "section": "Учебные эксперименты",
   "topic": "Магнетронное покрытие",
   "action": "Магнетронное покрытие · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6631"
  },
  {
   "id": 6641,
@@ -46265,8 +46265,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6641"
  },
  {
   "id": 6642,
@@ -46274,8 +46274,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6641"
  },
  {
   "id": 6643,
@@ -46283,8 +46283,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6641"
  },
  {
   "id": 6644,
@@ -46292,8 +46292,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6641"
  },
  {
   "id": 6645,
@@ -46301,8 +46301,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6641"
  },
  {
   "id": 6646,
@@ -46310,8 +46310,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6641"
  },
  {
   "id": 6647,
@@ -46319,8 +46319,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6641"
  },
  {
   "id": 6648,
@@ -46328,8 +46328,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6641"
  },
  {
   "id": 6649,
@@ -46337,8 +46337,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6641"
  },
  {
   "id": 6650,
@@ -46346,8 +46346,8 @@
   "section": "Учебные эксперименты",
   "topic": "Испарение металла",
   "action": "Испарение металла · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6641"
  },
  {
   "id": 6651,
@@ -46355,8 +46355,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6651"
  },
  {
   "id": 6652,
@@ -46364,8 +46364,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6651"
  },
  {
   "id": 6653,
@@ -46373,8 +46373,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6651"
  },
  {
   "id": 6654,
@@ -46382,8 +46382,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6651"
  },
  {
   "id": 6655,
@@ -46391,8 +46391,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6651"
  },
  {
   "id": 6656,
@@ -46400,8 +46400,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6651"
  },
  {
   "id": 6657,
@@ -46409,8 +46409,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6651"
  },
  {
   "id": 6658,
@@ -46418,8 +46418,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6651"
  },
  {
   "id": 6659,
@@ -46427,8 +46427,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6651"
  },
  {
   "id": 6660,
@@ -46436,8 +46436,8 @@
   "section": "Учебные эксперименты",
   "topic": "Насыщение ALD",
   "action": "Насыщение ALD · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6651"
  },
  {
   "id": 6661,
@@ -46445,8 +46445,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6661"
  },
  {
   "id": 6662,
@@ -46454,8 +46454,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6661"
  },
  {
   "id": 6663,
@@ -46463,8 +46463,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6661"
  },
  {
   "id": 6664,
@@ -46472,8 +46472,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6661"
  },
  {
   "id": 6665,
@@ -46481,8 +46481,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6661"
  },
  {
   "id": 6666,
@@ -46490,8 +46490,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6661"
  },
  {
   "id": 6667,
@@ -46499,8 +46499,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6661"
  },
  {
   "id": 6668,
@@ -46508,8 +46508,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6661"
  },
  {
   "id": 6669,
@@ -46517,8 +46517,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6661"
  },
  {
   "id": 6670,
@@ -46526,8 +46526,8 @@
   "section": "Учебные эксперименты",
   "topic": "Смыкание островков",
   "action": "Смыкание островков · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6661"
  },
  {
   "id": 6671,
@@ -46535,8 +46535,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6671"
  },
  {
   "id": 6672,
@@ -46544,8 +46544,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6671"
  },
  {
   "id": 6673,
@@ -46553,8 +46553,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6671"
  },
  {
   "id": 6674,
@@ -46562,8 +46562,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6671"
  },
  {
   "id": 6675,
@@ -46571,8 +46571,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6671"
  },
  {
   "id": 6676,
@@ -46580,8 +46580,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6671"
  },
  {
   "id": 6677,
@@ -46589,8 +46589,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6671"
  },
  {
   "id": 6678,
@@ -46598,8 +46598,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6671"
  },
  {
   "id": 6679,
@@ -46607,8 +46607,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6671"
  },
  {
   "id": 6680,
@@ -46616,8 +46616,8 @@
   "section": "Учебные эксперименты",
   "topic": "Релаксация SiGe",
   "action": "Релаксация SiGe · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6671"
  },
  {
   "id": 6681,
@@ -46625,8 +46625,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6681"
  },
  {
   "id": 6682,
@@ -46634,8 +46634,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6681"
  },
  {
   "id": 6683,
@@ -46643,8 +46643,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6681"
  },
  {
   "id": 6684,
@@ -46652,8 +46652,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6681"
  },
  {
   "id": 6685,
@@ -46661,8 +46661,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6681"
  },
  {
   "id": 6686,
@@ -46670,8 +46670,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6681"
  },
  {
   "id": 6687,
@@ -46679,8 +46679,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6681"
  },
  {
   "id": 6688,
@@ -46688,8 +46688,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6681"
  },
  {
   "id": 6689,
@@ -46697,8 +46697,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6681"
  },
  {
   "id": 6690,
@@ -46706,8 +46706,8 @@
   "section": "Учебные эксперименты",
   "topic": "Пористая плёнка",
   "action": "Пористая плёнка · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6681"
  },
  {
   "id": 6691,
@@ -46715,8 +46715,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Сформулировать проверяемую гипотезу занятия",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6691"
  },
  {
   "id": 6692,
@@ -46724,8 +46724,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Добавить стартовый проект с реалистичными единицами",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6691"
  },
  {
   "id": 6693,
@@ -46733,8 +46733,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Выделить фактор и неизменяемые условия опыта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6691"
  },
  {
   "id": 6694,
@@ -46742,8 +46742,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Предложить прогноз графика перед расчётом",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6691"
  },
  {
   "id": 6695,
@@ -46751,8 +46751,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Сгенерировать индивидуальную серию по номеру варианта",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6691"
  },
  {
   "id": 6696,
@@ -46760,8 +46760,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Добавить подсказку для типичной ошибки размерности",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6691"
  },
  {
   "id": 6697,
@@ -46769,8 +46769,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Запросить вывод из сравнения контрольной и опытной групп",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6691"
  },
  {
   "id": 6698,
@@ -46778,8 +46778,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Проверить численный ответ с учётом точности сетки",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.cjs · Lesson 6691"
  },
  {
   "id": 6699,
@@ -46787,8 +46787,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Подготовить рубрику оценивания для преподавателя",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "src/lesson.js · Lesson 6691"
  },
  {
   "id": 6700,
@@ -46796,8 +46796,8 @@
   "section": "Учебные эксперименты",
   "topic": "Текстура поликристалла",
   "action": "Текстура поликристалла · Собрать автономный протокол защиты с исходными данными",
-  "status": "proposed",
-  "evidence": ""
+  "status": "completed",
+  "evidence": "tests/lesson.py · Lesson 6691"
  },
  {
   "id": 6701,
