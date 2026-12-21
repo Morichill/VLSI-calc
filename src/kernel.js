@@ -101,6 +101,24 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  function cFind(ptr,arg,set=false){
+    // Watcom strchr compares the whole integer with a zero-extended byte.
+    let mask;
+    if(set){
+      mask=new Uint8Array(256);
+      while(B[arg]){
+        mask[B[arg++]]=1;
+      }
+      if(B[arg]===undefined)bad();
+    }
+    for(;ptr<B.length;ptr++){
+      const v=B[ptr];
+      if(v===undefined)bad();
+      if(set?mask[v]:v===arg)return ptr;
+      if(!v)return 0;
+    }
+    bad();
+  }
   function cAtoi(ptr){
     // 6061C classification table: only HT..CR and ASCII space, then 0..9.
     let c=B[ptr];
@@ -478,7 +496,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

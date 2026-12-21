@@ -511,3 +511,17 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert.throws(()=>io.cAtoi(buf.length-1),/PROFILE/);
  console.log('Watcom atoi, toupper, tolower and strupr matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ for(const [hex,cases] of require('./watcom_find.json')){
+  buf.write(hex+'00',0x90001,'hex');
+  for(const [arg,result] of cases){
+   const set=typeof arg==='string';
+   if(set)buf.write(arg+'00',0x90203,'hex');
+   assert.equal(io.cFind(0x90001,set?0x90203:arg,set),result===null?0:0x90001+result);
+  }
+ }
+ assert.throws(()=>io.cFind(buf.length,0),/PROFILE/);
+ console.log('Watcom strchr and strpbrk matched');
+}
