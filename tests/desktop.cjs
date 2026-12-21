@@ -210,6 +210,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#meter_mode option').count(),20);
     await page.click('#meterAdd');
     assert(await page.isEnabled('#meterBook'));
+    await page.click('#pilotLab');
+    assert.equal(await page.locator('#pilot_mode option').count(),20);
+    assert(await page.isVisible('#pilotHTML'));
     await page.click('#platformLabLab');
     assert.equal(await page.evaluate(()=>window.studioDesktop.architecture),process.env.VLSI_ARCH||process.arch);
     assert(await page.evaluate(()=>platformBoot));
