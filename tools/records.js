@@ -201,6 +201,13 @@ const io=(()=>{
     if(!Number.isFinite(v)||type===5&&!Number.isInteger(v))bad();
     return v;
   }
+  // The indirect REAL*4 entry points allow non-word-aligned addresses.
+  function refReal(address){
+    if(!Number.isInteger(address)||address<0||address>B.length-4)bad();
+    return view.getFloat32(address,true);
+  }
+  function xSign(a,b){return realSign(refReal(a),refReal(b))}
+  function xNint(a){return nint(refReal(a))}
   function realSign(x,y){
     return (Math.fround(y)<0?-1:1)*Math.abs(Math.fround(x));
   }
@@ -359,7 +366,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,lexCmp,moveString,concatString,extreme,realSign,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

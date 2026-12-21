@@ -432,3 +432,18 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(cases.length,'Watcom CHAR byte writes and exits matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_ref_real.json');
+ for(const [offset,x,y,rounded,signed] of cases){
+  const a=0x90000+offset,b=0x90013-offset;
+  buf.writeUInt32LE(x,a);buf.writeUInt32LE(y,b);
+  assert.equal(io.xNint(a)>>>0,rounded);
+  buf.writeFloatLE(io.xSign(a,b),0x90040);
+  assert.equal(buf.readUInt32LE(0x90040),signed);
+ }
+ assert.throws(()=>io.xNint(buf.length-3),/PROFILE/);
+ assert.throws(()=>io.xSign(-1,0),/PROFILE/);
+ console.log(cases.length,'Watcom REAL*4 reference pairs matched');
+}

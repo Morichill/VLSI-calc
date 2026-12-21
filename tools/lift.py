@@ -70,6 +70,7 @@ def operand(x, fp):
 runtime = {
     'IF@CHAR':'edx=io.charByte(eax,edx)',
     'IF@INDEX':'eax=io.charIndex(eax,edx)', 'IF@XINDEX':'eax=io.xIndex(eax,edx,ebx,ecx)',
+    'IF@XNINT':'eax=io.xNint(eax)', 'IF@XSIGN':'s[--t]=io.xSign(eax,edx)',
     'IF@NINT':'eax=io.nint(s[t++])',
     'FLUSHUNIT':'s[--t]=0', 'OPPLOF':'I[edx>>2]=0',
     '__CHP':'s[t]=Math.trunc(s[t])',
