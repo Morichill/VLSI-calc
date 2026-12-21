@@ -1,0 +1,9 @@
+<Xdmf Version="3.0"><Domain><Grid Name="Grid"><Geometry GeometryType="XYZ"><DataItem DataType="Float" Dimensions="4 3" Format="XML" Precision="8">
+0.0000000000000000e+00 0.0000000000000000e+00 0.0000000000000000e+00
+2.0000000000000000e+00 0.0000000000000000e+00 0.0000000000000000e+00
+0.0000000000000000e+00 2.0000000000000000e+00 0.0000000000000000e+00
+0.0000000000000000e+00 0.0000000000000000e+00 1.0000000000000000e+00
+</DataItem></Geometry><Topology TopologyType="Triangle" NumberOfElements="2" NodesPerElement="3"><DataItem DataType="Int" Dimensions="2 3" Format="XML" Precision="4">
+0 1 2
+0 3 1
+</DataItem></Topology></Grid></Domain></Xdmf>

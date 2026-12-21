@@ -1,0 +1,4 @@
+.title VLSI
+R1 1 0 1000
+C1 1 0 1e-09
+.end
