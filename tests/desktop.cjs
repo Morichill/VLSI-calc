@@ -16,6 +16,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await app.evaluate(({app})=>app.isPackaged));
     assert(await page.evaluate(()=>compactMode&&result.frameLimit===2048));
     console.log('Working sets KiB',await app.evaluate(({app})=>app.getAppMetrics().map(x=>[x.type,x.memory.workingSetSize])));
+    if(process.argv.includes('--idle'))await require('./idle.cjs').measureIdle(app,'after-project-open');
     await page.click('#materials');
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');
@@ -293,6 +294,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.selectOption('#lang','zh');
     await page.selectOption('#lang','en');
     await page.selectOption('#lang','ru');
+    if(process.argv.includes('--idle'))await require('./idle.cjs').measureIdle(app,'after-labs-close');
     assert.deepEqual(errors,[]);
     console.log('Native runtime',await app.evaluate(()=>[process.platform,process.arch,process.versions.electron]));
     console.log('Packaged UI, project launch, x86 profile, sandbox and three languages passed');

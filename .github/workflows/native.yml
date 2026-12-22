@@ -5,7 +5,11 @@ on:
     branches: [main]
     paths:
       - .github/workflows/native.yml
-      - desktop/package.json
+      - ICECREM.html
+      - src/**
+      - desktop/**
+      - api/**
+      - tests/**
       - tools/desktop.py
 permissions:
   contents: read
@@ -20,6 +24,8 @@ jobs:
             arch: x64
           - os: ubuntu-24.04-arm
             arch: arm64
+          - os: windows-2022
+            arch: x64
           - os: windows-11-arm
             arch: arm64
     runs-on: ${{ matrix.os }}
@@ -39,6 +45,9 @@ jobs:
           python-version: '3.12'
       - name: Install test driver
         run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Clean build and offline numerical regressions
+        if: matrix.os == 'ubuntu-24.04'
+        run: python tests/clean_build.py
       - name: Numerical tests
         run: |
           node --max-old-space-size=96 tests/solver_bench.cjs
@@ -57,16 +66,16 @@ jobs:
           sudo apt-get install -y xvfb xauth ./dist/*.deb
           xvfb-run -a node tests/desktop.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP"
           sudo apt-get remove -y vlsi-studio
-      - name: Install and start Windows ARM64 package
+      - name: Install and start Windows package
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          python tools/desktop.py win32-arm64
+          python tools/desktop.py "win32-$env:VLSI_ARCH"
           if ($LASTEXITCODE) { exit 1 }
-          $setup = Get-ChildItem -Path dist -Filter '*-Setup-arm64.exe' | Select-Object -First 1
+          $setup = Get-ChildItem -Path dist -Filter "*-Setup-$env:VLSI_ARCH.exe" | Select-Object -First 1
           $target = Join-Path $env:RUNNER_TEMP 'VLSI-Test'
           $installer = Start-Process -FilePath $setup.FullName -ArgumentList "/S /D=$target" -Wait -PassThru -WindowStyle Hidden
           if ($installer.ExitCode) { exit 1 }
-          node tests/desktop.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP"
+          node tests/desktop.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP" --idle
           if ($LASTEXITCODE) { exit 1 }
           Start-Process -FilePath "$target\Uninstall.exe" -ArgumentList "/S _?=$target" -Wait -WindowStyle Hidden

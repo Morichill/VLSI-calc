@@ -1,5 +1,5 @@
 """Exercise a clean per-user x64 installation on Windows. Skip existing installations."""
-import hashlib, json, os, subprocess, tempfile, winreg
+import hashlib, json, os, subprocess, sys, tempfile, winreg
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
@@ -114,7 +114,8 @@ with tempfile.TemporaryDirectory(dir=root/'.analysis') as tmp:
         assert (folder/'docs/tools/EPIDGL.md').read_bytes()==(root/'tools/EPIDGL.md').read_bytes()
         exe=folder/'VLSIStudio.exe'
         assert (folder/'resources/app/ICECREM.html').read_bytes()==(root/'ICECREM.html').read_bytes()
-        subprocess.run(['node','tests/desktop.cjs',exe,tmp],cwd=root,check=True,timeout=80)
+        flags = ['--idle'] if '--idle' in sys.argv else []
+        subprocess.run(['node','tests/desktop.cjs',exe,tmp,*flags],cwd=root,check=True,timeout=120)
     finally:
         run(folder/'Uninstall.exe','_?='+str(folder))
     assert location() is None and marker.read_bytes()==b'user' and not (folder/'VLSIStudio.exe').exists()

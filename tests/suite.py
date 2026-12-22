@@ -1,15 +1,62 @@
-"""Run all offline browser regressions on one installed Chromium channel."""
+"""Run offline browser regressions. Use --report for per-script JSON results."""
+import argparse
+import ast
+from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
-root = Path(__file__).resolve().parents[1]
-channel = sys.argv[1] if len(sys.argv) > 1 else "chrome"
-failed = []
-for test in "projects layout route editor inspector document_session navigation branches profile_open macro_files editor_steps macro_session macros debugger journal compat ice_workshop win_reader access profiles axes cursors compare layers fields volume evolution node_table plates wafer film_stack geometry solids mesh1 mesh3 front diffusion linear time_step materials silicon sige sic nitrides mobility arsenides dielectrics metals sheets interfaces crystal stoichiometry thermo phases defects oxide kinetic grains domains xrd beam ranges pearson target tilt channels bca damage erosion pulses lab_languages fick variableD mutual pairFlow ivBalance ted clusters activate segregation fastPaths furnace ambient deal massoud locos rta laserMelt homo hetero regrow transport_languages adsorb evaporate sputter cvd ald pecvd trench copper silicide cmp growth structure coating_languages maskLayout mask_roundtrip maskEdit maskRules abbe photoFilm developCD eBeam wetSi ionEtch cycles litho_languages bands fermiLabSi poissonFV unifiedMu junctionSG trapRates impactField contactIV biasModes heatDevice physics_languages hallBar pnCurve pinStorage gateCap planarIV gateShapes verticalBjt ganChannel powerCell testKeys device_languages device_route squareWell quantumCharge barrierStack wireDot filmLight yeeFilm photoCell stressFilm oxideAging metalLife nano_languages nano_validation measureImport simsSrp factorPlan seriesLab sensitivityLab profileFit tradeoff uncertainty identify validateModel research_languages guided assignment explainFick simulators probeBench labBook headless rfeBridge platformLab replayLab course_languages roadmap next_plan browser services".split():
-    print(f"Running {test} ({channel})", flush=True)
-    if subprocess.run([sys.executable, f"tests/{test}.py", channel], cwd=root).returncode:
-        failed.append(test)
-if failed:
-    sys.exit("Failed: " + ", ".join(failed))
-print("Suite passed", channel)
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = {"science", "sheets_lab"}
+BROWSER_MODULES = FIXTURES | {"playwright.sync_api"}
+
+
+def browser_tests():
+    for path in sorted((ROOT / "tests").glob("*.py")):
+        if path.stem in FIXTURES or path.stem == "readme_images":
+            continue
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"))
+        if any(isinstance(node, ast.ImportFrom) and node.module in BROWSER_MODULES
+               for node in ast.walk(tree)):
+            yield path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("channel", nargs="?", default="chrome")
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+
+    def run_test(path):
+        start = time.monotonic()
+        try:
+            result = subprocess.run([sys.executable, str(path), args.channel], cwd=ROOT,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+            output = result.stdout.decode("utf-8", errors="replace")
+            passed = result.returncode == 0
+        except subprocess.TimeoutExpired:
+            output = "Browser regression timed out after 600 seconds"
+            passed = False
+        row = dict(test=path.stem, passed=passed, seconds=round(time.monotonic() - start, 2))
+        if not passed:
+            row["failure"] = output[-4000:]
+        print(path.stem, "PASS" if row["passed"] else output[-4000:], flush=True)
+        return row
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        rows = list(pool.map(run_test, browser_tests()))
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(dict(channel=args.channel, tests=rows),
+                                          ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{sum(r['passed'] for r in rows)}/{len(rows)} passed")
+    return int(any(not row["passed"] for row in rows))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
