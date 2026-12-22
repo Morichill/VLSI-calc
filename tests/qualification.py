@@ -1,5 +1,5 @@
 """Run all 20 compact scenarios. Never infer physical qualification from a Job limit."""
-import argparse, json, platform, sys, tempfile
+import argparse, hashlib, json, platform, sys, tempfile
 from pathlib import Path
 import psutil
 from startup import trial
@@ -14,14 +14,16 @@ def main(exe,args):
         raise SystemExit('Hardware requirement not met: '+str(host))
     report=dict(host=host,kind='hardware-candidate' if args.hardware else 'restricted-process',
                 version=json.loads(Path('desktop/package.json').read_text())['version'],
-                cpuAffinityCount=2,capMiB=1024,profile='compact',runs=[])
+                cpuAffinityCount=2,capMiB=1024,profile='compact',runs=[],
+                htmlSHA256=hashlib.sha256(Path('ICECREM.html').read_bytes()).hexdigest())
     for j,name in enumerate(cases):
         row=dict(id=2309+10*j,scenario=name,passed=False)
         try:
             r=trial(exe,'compact',name,1024)
             samples=r['samples']
             last=samples[-1]
-            row.update(launchMs=r['launchMs'],peakMiB=r['peakMiB'],commitMiB=r['commitMiB'],
+            row.update(samples=len(samples),processes=r['processes'],compact=r['compact'],cache=r['cache'],
+                       recentChars=r['recentChars'],launchMs=r['launchMs'],peakMiB=r['peakMiB'],commitMiB=r['commitMiB'],
                        maxLagMs=max(s['lagMs'] for s in samples),maxClickMs=max(s['clickMs'] for s in samples),
                        maxInputMs=max(s.get('inputMs',0) for s in samples),
                        maxCancelMs=max(s.get('cancelMs',0) for s in samples),
