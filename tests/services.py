@@ -61,7 +61,7 @@ with sync_playwright() as pw:
     page.click('#export')
     assert 'run.plt' in page.inner_text('#content')
     with page.expect_download() as output:
-        page.get_by_text('run.plt',exact=True).click()
+        page.get_by_role('button',name='run.plt',exact=True).click()
     hpgl=output.value.path().read_bytes()
     assert b'LBICECREM for WINDOWS, Version 4.3' in hpgl and b'SP0;' in hpgl
     page.click('#export')
