@@ -1,7 +1,7 @@
 {
   "name": "vlsi-studio",
   "productName": "VLSI Studio",
-  "version": "0.65.0",
+  "version": "0.66.0",
   "description": "VLSI Studio · ICECREM 4.3",
   "main": "main.cjs",
   "private": true
