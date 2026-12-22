@@ -23,6 +23,15 @@ for(const [j,[sheet,modes,grids]] of models.entries()){
 assert.equal(audit([]).length,60);
 assert.equal(audit(docs).filter(a=>a.state==='review').length,40);
 const sample=docs[0];
+// Archived 0.73 exports have no bandwidth or exposure fields.
+for(const older of [structuredClone(sample),structuredClone(docs[20])]){
+ delete older.input.band;delete older.input.exposure;
+ assert.equal(audit([older]).find(a=>a.id===older.id).state,'review');
+}
+const shifted=structuredClone(docs[20]);
+shifted.input.data='0,310\n'+shifted.input.off/3+',305\n'+shifted.input.off/2+',300';
+shifted.input.exposure=shifted.input.off/20;
+assert.throws(()=>audit([shifted]),/replay/);
 assert.throws(()=>audit([sample,sample]),/duplicate/);
 for(const patch of [{date:'2026-02-31'},{score:42},{limit:-1},{comparison:[]},{meshStudy:[]},
  {units:'nm'},{within:false},{id:5120},{input:{...sample.input,data:''}}]){
@@ -30,7 +39,7 @@ for(const patch of [{date:'2026-02-31'},{score:42},{limit:-1},{comparison:[]},{m
 }
 assert.equal(audit([{...sample,limit:0,within:false}]).find(a=>a.id===5110).state,'outside-tolerance');
 console.log('40 simulated protocol replays on three grids, tampering, duplicate and tolerance checks passed');
-const bench=require('./restricted073.json');
+const bench=require('./restricted074.json');
 if(require('../desktop/package.json').version===bench.version){
  const results=audit([bench]);
  assert.equal(results.filter(a=>a.state==='restricted-only').length,20);
@@ -40,4 +49,9 @@ if(require('../desktop/package.json').version===bench.version){
  const copy=structuredClone(bench);
  copy.runs[1].commitMiB=2048;
  assert.throws(()=>audit([copy]),/performance/);
+ const readings=structuredClone(bench);
+ readings.runs[1].readings[3].lagMs=5000;
+ assert.throws(()=>audit([readings]),/maximum/);
+ readings.runs[1].readings.pop();
+ assert.throws(()=>audit([readings]),/raw readings/);
 }

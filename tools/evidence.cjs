@@ -29,7 +29,7 @@ function observation(doc){
   new Date(doc.date).toISOString().slice(0,10)===doc.date,'metadata');
  ensure(Number.isFinite(doc.limit)&&doc.limit>=0,'tolerance');
  for(const [k,,v,lo,hi] of sheet.fields){
-  if(k==='refine'&&p[k]===undefined)continue; // pre-0.73
+  if(['refine','exposure','band'].includes(k)&&p[k]===undefined)continue; // older records
   const x=p[k];
   ensure(Array.isArray(v)?v.some(([key])=>x===key):typeof v==='number'?Number.isFinite(x)&&x>=lo&&x<=hi:
    typeof x==='string'&&x.length<=48000,'input '+k);
@@ -42,7 +42,7 @@ function observation(doc){
  if(light){
   const c=result.comparison;
   ensure(compare(doc.span_nm,[c[0].nm,c.at(-1).nm])&&compare(doc.bias,c.reduce((s,a)=>s+a.residual,0)/c.length),'spectrum');
- }else ensure(compare(doc.model_us,result.tau)&&compare(doc.observed_us,result.observed)&&
+ }else ensure(compare(doc.model_us,result.cameraTau)&&compare(doc.observed_us,result.observed)&&
   compare(doc.delta_us,result.delta)&&doc.ambient_K===p.T,'cooling');
  if(doc.meshStudy!==undefined)ensure(compare(doc.meshStudy,grids(p,light)),'mesh');
  ensure(doc.within===(score<=doc.limit),'decision');
@@ -60,7 +60,20 @@ function benchmark(doc){
  return doc.runs.map((r,j)=>{
   ensure(r.id===2309+10*j&&r.scenario===scenarios[j],'scenario');
   const bounded=(x,n)=>Number.isFinite(x)&&x>=0&&x<n;
-  const passed=r.samples===5&&r.processes>=3&&r.compact===true&&r.cache===0&&bounded(r.recentChars,900001)&&
+  if(!r.failure){
+   const series=r.readings;
+   ensure(Array.isArray(series)&&series.length===5&&r.samples===series.length,'raw readings');
+   const first=series[0],last=series.at(-1);
+   for(const a of series){
+    ensure(['lagMs','clickMs','heap','nodes','listeners','documents'].every(k=>bounded(a[k],Infinity))&&
+     a.documents===r.documents,'reading values');
+   }
+   for(const [field,key] of [['maxLagMs','lagMs'],['maxClickMs','clickMs'],['maxCancelMs','cancelMs'],['maxInputMs','inputMs']]){
+    ensure(r[field]===Math.max(...series.map(a=>a[key]??0)),'reading maximum '+field);
+   }
+   for(const key of ['heap','nodes','listeners'])ensure(r[key+'Delta']===last[key]-first[key],'reading delta '+key);
+  }
+  const passed=!r.failure&&r.samples===5&&r.processes>=3&&r.compact===true&&r.cache===0&&bounded(r.recentChars,900001)&&
    r.peakMiB>0&&r.peakMiB<850&&r.commitMiB>0&&r.commitMiB<=1024&&r.launchMs>0&&r.launchMs<15000&&
    [r.maxLagMs,r.maxClickMs,r.maxInputMs].every(x=>bounded(x,3000))&&bounded(r.maxCancelMs,1000)&&
    [r.heapDelta,r.nodesDelta,r.listenersDelta,r.documents,r.blankDocuments].every(Number.isFinite)&&

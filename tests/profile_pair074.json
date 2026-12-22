@@ -1,0 +1,26 @@
+[
+  {
+    "htmlSHA256": "a67dc475014ebfd9edf4e6d8fd844e82709e8ef3f4ec8f7df2eb1721144a573b",
+    "peakMiB": 461.6,
+    "commitMiB": 958.7,
+    "numeric": "67e53767cd10c125a7e4708dadd6999de5413ffbe202f30282d594df93d7488f"
+  },
+  {
+    "htmlSHA256": "c501948a988ef30a062928bace04b6b9646cf42104fb60c51ef79ec8100f628b",
+    "peakMiB": 451.1,
+    "commitMiB": 963.1,
+    "numeric": "67e53767cd10c125a7e4708dadd6999de5413ffbe202f30282d594df93d7488f"
+  },
+  {
+    "htmlSHA256": "c501948a988ef30a062928bace04b6b9646cf42104fb60c51ef79ec8100f628b",
+    "peakMiB": 461.8,
+    "commitMiB": 954.6,
+    "numeric": "67e53767cd10c125a7e4708dadd6999de5413ffbe202f30282d594df93d7488f"
+  },
+  {
+    "htmlSHA256": "a67dc475014ebfd9edf4e6d8fd844e82709e8ef3f4ec8f7df2eb1721144a573b",
+    "peakMiB": 458.1,
+    "commitMiB": 960.2,
+    "numeric": "67e53767cd10c125a7e4708dadd6999de5413ffbe202f30282d594df93d7488f"
+  }
+]

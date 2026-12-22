@@ -22,7 +22,7 @@ def main(exe,args):
             r=trial(exe,'compact',name,1024)
             samples=r['samples']
             last=samples[-1]
-            row.update(samples=len(samples),processes=r['processes'],compact=r['compact'],cache=r['cache'],
+            row.update(readings=samples,cpuMs=r['cpuMs'],polls=r['polls'],samples=len(samples),processes=r['processes'],compact=r['compact'],cache=r['cache'],
                        recentChars=r['recentChars'],launchMs=r['launchMs'],peakMiB=r['peakMiB'],commitMiB=r['commitMiB'],
                        maxLagMs=max(s['lagMs'] for s in samples),maxClickMs=max(s['clickMs'] for s in samples),
                        maxInputMs=max(s.get('inputMs',0) for s in samples),
