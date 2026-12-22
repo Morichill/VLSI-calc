@@ -4,7 +4,11 @@
 function observationPanel(r,light){
  const t=labText,p=r.input,index=Number(p.mode),id=(light?5110:5310)+index*10;
  const title=(light?psModes:etDevices)[index].name;
- const axis=light?r.rows.map(row=>row.nm):r.cooling.map(row=>row[0]);
+ const axis=light?r.rows.map(({nm},i)=>{
+  if(!p.band)return nm;
+  const span=p.hi-p.lo-p.band;
+  return p.lo+p.band/2+span*(i+.5)/r.rows.length;
+ }):r.camera.map(row=>row[0]);
  const raw=labNumericLines(p.data,2);
  const info=light?'λ (nm), EQE (0…1)':'t (µs), T (K)';
  const metric=light?'RMSE (EQE)':'|Δτ| (µs)';
@@ -49,7 +53,7 @@ function observationPanel(r,light){
   const record={format:'VLSI-observation/1',id,title,sample:$('obsSample').value.trim(),instrument:$('obsDevice').value.trim(),
    meshStudy:r.meshStudy,date:$('obsDate').value,units:info,source:'user-supplied',input:p,comparison:r.comparison,metric,score,limit,within:score<=limit,
    ...(light?{bias:trSum(r.comparison.map(v=>v.residual))/raw.length,span_nm:[r.comparison[0].nm,r.comparison.at(-1).nm]}:
-    {model_us:r.tau,observed_us:r.observed,delta_us:r.delta,ambient_K:p.T})};
+    {model_us:r.cameraTau,observed_us:r.observed,delta_us:r.delta,ambient_K:p.T})};
   download('observation-'+id+'.json',JSON.stringify(record,null,2),'application/json');
  };
  update();
@@ -65,9 +69,9 @@ function observationGrids(p,light){
   if(light)input.cells=base*f;
   const r=light?psRun(input):etRun(input);
   const change=!previous?null:light?Math.max(...r.rows.map((v,j)=>Math.abs(v.EQE-previous.rows[j].EQE))):
-   r.tau&&previous.tau?Math.abs(previous.tau/r.tau-1):null;
+   r.cameraTau&&previous.cameraTau?Math.abs(previous.cameraTau/r.cameraTau-1):null;
   previous=r;
-  return {grid:light?(97*f)+' / '+input.cells:String(base*f),value:light?r.peak.EQE:r.tau,
+  return {grid:light?(97*f)+' / '+input.cells:String(base*f),value:light?r.peak.EQE:r.cameraTau,
    change,score:light?r.rmse:r.delta==null?null:Math.abs(r.delta)};
  });
 }

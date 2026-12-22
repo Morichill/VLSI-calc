@@ -50137,7 +50137,11 @@ function labMenu(target,items){
 function observationPanel(r,light){
  const t=labText,p=r.input,index=Number(p.mode),id=(light?5110:5310)+index*10;
  const title=(light?psModes:etDevices)[index].name;
- const axis=light?r.rows.map(row=>row.nm):r.cooling.map(row=>row[0]);
+ const axis=light?r.rows.map(({nm},i)=>{
+  if(!p.band)return nm;
+  const span=p.hi-p.lo-p.band;
+  return p.lo+p.band/2+span*(i+.5)/r.rows.length;
+ }):r.camera.map(row=>row[0]);
  const raw=labNumericLines(p.data,2);
  const info=light?'λ (nm), EQE (0…1)':'t (µs), T (K)';
  const metric=light?'RMSE (EQE)':'|Δτ| (µs)';
@@ -50182,7 +50186,7 @@ function observationPanel(r,light){
   const record={format:'VLSI-observation/1',id,title,sample:$('obsSample').value.trim(),instrument:$('obsDevice').value.trim(),
    meshStudy:r.meshStudy,date:$('obsDate').value,units:info,source:'user-supplied',input:p,comparison:r.comparison,metric,score,limit,within:score<=limit,
    ...(light?{bias:trSum(r.comparison.map(v=>v.residual))/raw.length,span_nm:[r.comparison[0].nm,r.comparison.at(-1).nm]}:
-    {model_us:r.tau,observed_us:r.observed,delta_us:r.delta,ambient_K:p.T})};
+    {model_us:r.cameraTau,observed_us:r.observed,delta_us:r.delta,ambient_K:p.T})};
   download('observation-'+id+'.json',JSON.stringify(record,null,2),'application/json');
  };
  update();
@@ -50198,9 +50202,9 @@ function observationGrids(p,light){
   if(light)input.cells=base*f;
   const r=light?psRun(input):etRun(input);
   const change=!previous?null:light?Math.max(...r.rows.map((v,j)=>Math.abs(v.EQE-previous.rows[j].EQE))):
-   r.tau&&previous.tau?Math.abs(previous.tau/r.tau-1):null;
+   r.cameraTau&&previous.cameraTau?Math.abs(previous.cameraTau/r.cameraTau-1):null;
   previous=r;
-  return {grid:light?(97*f)+' / '+input.cells:String(base*f),value:light?r.peak.EQE:r.tau,
+  return {grid:light?(97*f)+' / '+input.cells:String(base*f),value:light?r.peak.EQE:r.cameraTau,
    change,score:light?r.rmse:r.delta==null?null:Math.abs(r.delta)};
  });
 }
@@ -58141,7 +58145,10 @@ function etRun(p){
   const us=6*foster[0].tau_us*(i/100)**3;
   return {us,Z:trSum(foster.map(m=>-m.K_W*Math.expm1(-us/m.tau_us)))};
  });
- let y=w.map(()=>0),time=0,hot={K:p.T},cooling,coolAt;
+ const exposure=p.exposure??0;
+ labCheck(exposure>=0&&exposure<p.off&&(!exposure||data.every(([us])=>us<=p.off-exposure)),
+  '0 ≤ Δt < t off · t + Δt ≤ t off');
+ let y=w.map(()=>0),time=0,hot={K:p.T},cooling,coolAt,cameraAt;
  const rows=[],periods=[];
  function record(on){
   const max=Math.max(...y),i=y.indexOf(max),mean=dot(y,w);
@@ -58166,6 +58173,13 @@ function etRun(p){
    if(!on){
     cooling=[[0,dot(w,y)]];
     const weights=modes.map(({v,start,tau})=>[dot(v,w)*start,tau*1e6]);
+    // Timestamp denotes shutter opening. Integrate each exponential
+    // over the full exposure without subtracting nearly equal temperatures.
+    const aperture=weights.map(([a,t])=>{
+     const x=exposure/t;
+     return [a*(x?-Math.expm1(-x)/x:1),t];
+    });
+    cameraAt=us=>aperture.reduce((sum,[a,t])=>sum+a*Math.exp(-us/t),0);
     coolAt=us=>weights.reduce((sum,[a,t])=>sum+a*Math.exp(-us/t),0);
    }
    record(on);
@@ -58194,11 +58208,16 @@ function etRun(p){
   periods.push({cycle:cycle+1,input,stored,left,right,leftShare:left/out,rightShare:right/out,error});
  }
  const tau=etTau(cooling,coolAt),sampledTau=etTau(cooling),observed=data.length?etTau(data.map(([t,T])=>[t,T-p.T])):null;
+ const camera=exposure?cooling.map(([us])=>{
+  const t=us/p.off*(p.off-exposure);
+  return [t,cameraAt(t)];
+ }):cooling;
+ const cameraTau=exposure?etTau(camera,cameraAt):tau;
  const comparison=data.length?[
-  ...cooling.map(([us,d])=>({us,model:d/cooling[0][1]})),
+  ...camera.map(([us,d])=>({us,model:d/camera[0][1]})),
   ...data.map(([us,T])=>({us,experiment:(T-p.T)/(data[0][1]-p.T)}))
  ].sort((a,b)=>a.us-b.us):[];
- return {rows,step,foster,periods,Rth,hot,tau,sampledTau,comparison,observed,delta:tau!=null&&observed!=null?tau-observed:null,
+ return {rows,step,foster,periods,Rth,hot,tau,camera,cameraTau,sampledTau,comparison,observed,delta:cameraTau!=null&&observed!=null?cameraTau-observed:null,
   balance:Math.max(...periods.map(v=>Math.abs(v.error))),cooling};
 }
 
@@ -58206,9 +58225,9 @@ function etView(r){
  const h=r.hot,t=labText,b=r.periods.at(-1);
  return labMetrics({'T max, K':h.K,'x, µm':h.x_um,'t, µs':h.us,'Rθ, K/W':r.Rth,'max |ΔE/E|':r.balance})+
  depCurve(r.rows,'us',['Tmax','Tavg'],'t, µs','K',h.us)+
- labMetrics({'τ 1/e, µs':r.tau,[t('Термограмма, мкс|Thermogram, µs|热图, µs')]:r.observed,'Δτ, µs':r.delta})+
+ labMetrics({'τ 1/e, µs':r.tau,[t('Камера, мкс|Camera, µs|相机 µs')]:r.cameraTau,[t('Термограмма, мкс|Thermogram, µs|热图, µs')]:r.observed,'Δτ, µs':r.delta})+
  '<small>'+t('Прочерк — нет данных или охлаждение до 1/e не завершилось.|Dash means no data or insufficient cooling to 1/e.|横线表示无数据或未冷却至 1/e。')+'</small>'+
- (r.comparison.length?depCurve(r.comparison,'us',[['model',t('Модель|Model|模型')],['experiment',t('Измерение|Measurement|实测')]],'t, µs','ΔT / ΔT₀',r.tau??-1):'')+
+ (r.comparison.length?depCurve(r.comparison,'us',[['model',t('Модель|Model|模型')],['experiment',t('Измерение|Measurement|实测')]],'t, µs','ΔT / ΔT₀',r.cameraTau??-1):'')+
  depCurve(h.profile,'x_um',['T'],'x, µm','K',h.x_um)+
  '<h4>'+t('Последний период|Final cycle|末周期')+'</h4>'+
  labMetrics({'Q in, J':b.input,'ΔU, J':b.stored,'← %':100*b.leftShare,'→ %':100*b.rightShare})+
@@ -58229,7 +58248,7 @@ physicsLab({
  ['R','R₀, Ω',100,1e-6,1e7],['alpha','α, K⁻¹',.001,-.01,.02],['I','I, mA',8,1e-5,1e6],
  ['x','x₁/L',.5,0,1],['x2','x₂/L',0,0,1],['width','σ/L',.23,.03,2],
  ['on','t on, µs',etDevices[0].on,1e-7,1e10],['off','t off, µs',etDevices[0].off,1e-7,1e10],
- ['cycles','Периоды|Cycles|周期数',3,1,20],['data','CSV · t (µs), T (K)','']],
+ ['cycles','Периоды|Cycles|周期数',3,1,20],['exposure','Экспозиция с начала кадра, мкс|Exposure from frame start, µs|帧起始曝光 µs',0,0,1e10],['data','CSV · t (µs), T (K)','']],
  file:'data',run:etRun,view:etView,mount:r=>observationPanel(r,false),
  setup({id}){
   const el=k=>$(id(k));
@@ -60995,6 +61014,23 @@ function psTransfer(src,count){
  });
  return dst;
 }
+// Rectangular passband, equal photon flux per nm. Split at the midpoint
+// until successive eight-point Gauss estimates agree in absolute EQE.
+function psBand(fn,lo,hi){
+ const x=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363];
+ const w=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function average(a,b){
+  const c=(a+b)/2,d=(b-a)/2;
+  return trSum(x.map((v,j)=>w[j]*(fn(c-d*v)+fn(c+d*v))))/2;
+ }
+ function refine(a,b,base,level){
+  const c=(a+b)/2,left=average(a,c),right=average(c,b),value=(left+right)/2;
+  if(Math.abs(value-base)<1e-8)return value;
+  labCheck(level<7,'Сузьте полосу|Narrow the bandwidth|请减小带宽');
+  return (refine(a,c,left,level+1)+refine(c,b,right,level+1))/2;
+ }
+ return refine(lo,hi,average(lo,hi),0);
+}
 function psRun(p){
  const films=labNumericLines(p.stack,6),measure=labNumericLines(p.data,2);
  labCheck(p.lo<p.hi&&Number.isInteger(p.cells)&&Number.isInteger(p.points),'λ₁ < λ₂ · N ∈ ℕ');
@@ -61040,8 +61076,17 @@ function psRun(p){
   const v=point(w,p.angle,true),normal=p.angle?point(w,0,false):v;
   return {...v,EQE0:normal.EQE,delta:v.EQE-normal.EQE};
  });
+ const band=p.band??0;
+ labCheck(band>=0&&band<p.hi-p.lo,'Δλ < λ₂ − λ₁');
+ let evaluations=0;
+ const instrument=w=>{
+  labCheck(++evaluations<=24000,'Разделите спектр на части|Split the spectrum into parts|请分段处理光谱');
+  return point(w,p.angle,false).EQE;
+ };
  const comparison=measure.map(([nm,observed])=>{
-  const predicted=point(nm,p.angle,false).EQE;
+  const lo=nm-band/2,hi=nm+band/2;
+  labCheck(lo>=p.lo&&hi<=p.hi,'λ₁ ≤ λ ± Δλ/2 ≤ λ₂');
+  const predicted=band?psBand(instrument,lo,hi):instrument(nm);
   return {nm,observed,predicted,residual:predicted-observed};
  }).sort((a,b)=>a.nm-b.nm);
  const rmse=comparison.length?Math.sqrt(trSum(comparison.map(r=>r.residual**2))/comparison.length):null;
@@ -61074,7 +61119,7 @@ nanoLab({
  ['angle','θ, °',45,0,85],['ns','n sub',1.5,1,10],['stack','d, n₁, k₁, n₂, k₂, active',psModes[0].stack],
  ['refine','Оптическая сетка|Optical mesh|光学网格',[['1','97'],['2','194'],['4','388']]],
  ['cells','N z',40,2,800],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
- ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['data','CSV · λ (nm), EQE','']],
+ ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['band','Полоса прибора Δλ, нм|Instrument bandwidth, nm|仪器带宽 nm',0,0,4900],['data','CSV · λ (nm), EQE','']],
  file:'data',run:psRun,view:psView,mount:r=>observationPanel(r,true),
  setup({id}){
   const el=k=>$(id(k));

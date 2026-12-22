@@ -85,7 +85,15 @@ def heat(p):
     for _ in range(p['cycles']):
         peak=(on@np.r_[temp,1])[:-1]
         temp=off@peak
-    tau=brentq(lambda f:w@expm(-K*f*p['off']*1e-6/C)@peak-w@peak/np.e,0,1,xtol=1e-14)*p['off']
+    duration=p['off']-p.get('exposure',0)
+    if p.get('exposure'):
+        # Integral of the matrix exponential over the camera exposure.
+        dt=p['exposure']*1e-6
+        window=C/dt*np.linalg.solve(K,np.eye(n)-expm(-K*dt/C))
+        observed=window@peak
+    else:
+        observed=peak
+    tau=brentq(lambda f:w@expm(-K*f*duration*1e-6/C)@observed-w@observed/np.e,0,1,xtol=1e-14)*duration
     return dict(Rth=w@np.linalg.solve(K,w),peak=p['T']+max(peak),avg=w@peak,tau=tau)
 
 def main():

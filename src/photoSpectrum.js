@@ -42,6 +42,23 @@ function psTransfer(src,count){
  });
  return dst;
 }
+// Rectangular passband, equal photon flux per nm. Split at the midpoint
+// until successive eight-point Gauss estimates agree in absolute EQE.
+function psBand(fn,lo,hi){
+ const x=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363];
+ const w=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+ function average(a,b){
+  const c=(a+b)/2,d=(b-a)/2;
+  return trSum(x.map((v,j)=>w[j]*(fn(c-d*v)+fn(c+d*v))))/2;
+ }
+ function refine(a,b,base,level){
+  const c=(a+b)/2,left=average(a,c),right=average(c,b),value=(left+right)/2;
+  if(Math.abs(value-base)<1e-8)return value;
+  labCheck(level<7,'Сузьте полосу|Narrow the bandwidth|请减小带宽');
+  return (refine(a,c,left,level+1)+refine(c,b,right,level+1))/2;
+ }
+ return refine(lo,hi,average(lo,hi),0);
+}
 function psRun(p){
  const films=labNumericLines(p.stack,6),measure=labNumericLines(p.data,2);
  labCheck(p.lo<p.hi&&Number.isInteger(p.cells)&&Number.isInteger(p.points),'λ₁ < λ₂ · N ∈ ℕ');
@@ -87,8 +104,17 @@ function psRun(p){
   const v=point(w,p.angle,true),normal=p.angle?point(w,0,false):v;
   return {...v,EQE0:normal.EQE,delta:v.EQE-normal.EQE};
  });
+ const band=p.band??0;
+ labCheck(band>=0&&band<p.hi-p.lo,'Δλ < λ₂ − λ₁');
+ let evaluations=0;
+ const instrument=w=>{
+  labCheck(++evaluations<=24000,'Разделите спектр на части|Split the spectrum into parts|请分段处理光谱');
+  return point(w,p.angle,false).EQE;
+ };
  const comparison=measure.map(([nm,observed])=>{
-  const predicted=point(nm,p.angle,false).EQE;
+  const lo=nm-band/2,hi=nm+band/2;
+  labCheck(lo>=p.lo&&hi<=p.hi,'λ₁ ≤ λ ± Δλ/2 ≤ λ₂');
+  const predicted=band?psBand(instrument,lo,hi):instrument(nm);
   return {nm,observed,predicted,residual:predicted-observed};
  }).sort((a,b)=>a.nm-b.nm);
  const rmse=comparison.length?Math.sqrt(trSum(comparison.map(r=>r.residual**2))/comparison.length):null;
@@ -121,7 +147,7 @@ nanoLab({
  ['angle','θ, °',45,0,85],['ns','n sub',1.5,1,10],['stack','d, n₁, k₁, n₂, k₂, active',psModes[0].stack],
  ['refine','Оптическая сетка|Optical mesh|光学网格',[['1','97'],['2','194'],['4','388']]],
  ['cells','N z',40,2,800],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
- ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['data','CSV · λ (nm), EQE','']],
+ ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['band','Полоса прибора Δλ, нм|Instrument bandwidth, nm|仪器带宽 nm',0,0,4900],['data','CSV · λ (nm), EQE','']],
  file:'data',run:psRun,view:psView,mount:r=>observationPanel(r,true),
  setup({id}){
   const el=k=>$(id(k));

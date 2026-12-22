@@ -98,7 +98,10 @@ function etRun(p){
   const us=6*foster[0].tau_us*(i/100)**3;
   return {us,Z:trSum(foster.map(m=>-m.K_W*Math.expm1(-us/m.tau_us)))};
  });
- let y=w.map(()=>0),time=0,hot={K:p.T},cooling,coolAt;
+ const exposure=p.exposure??0;
+ labCheck(exposure>=0&&exposure<p.off&&(!exposure||data.every(([us])=>us<=p.off-exposure)),
+  '0 ≤ Δt < t off · t + Δt ≤ t off');
+ let y=w.map(()=>0),time=0,hot={K:p.T},cooling,coolAt,cameraAt;
  const rows=[],periods=[];
  function record(on){
   const max=Math.max(...y),i=y.indexOf(max),mean=dot(y,w);
@@ -123,6 +126,13 @@ function etRun(p){
    if(!on){
     cooling=[[0,dot(w,y)]];
     const weights=modes.map(({v,start,tau})=>[dot(v,w)*start,tau*1e6]);
+    // Timestamp denotes shutter opening. Integrate each exponential
+    // over the full exposure without subtracting nearly equal temperatures.
+    const aperture=weights.map(([a,t])=>{
+     const x=exposure/t;
+     return [a*(x?-Math.expm1(-x)/x:1),t];
+    });
+    cameraAt=us=>aperture.reduce((sum,[a,t])=>sum+a*Math.exp(-us/t),0);
     coolAt=us=>weights.reduce((sum,[a,t])=>sum+a*Math.exp(-us/t),0);
    }
    record(on);
@@ -151,11 +161,16 @@ function etRun(p){
   periods.push({cycle:cycle+1,input,stored,left,right,leftShare:left/out,rightShare:right/out,error});
  }
  const tau=etTau(cooling,coolAt),sampledTau=etTau(cooling),observed=data.length?etTau(data.map(([t,T])=>[t,T-p.T])):null;
+ const camera=exposure?cooling.map(([us])=>{
+  const t=us/p.off*(p.off-exposure);
+  return [t,cameraAt(t)];
+ }):cooling;
+ const cameraTau=exposure?etTau(camera,cameraAt):tau;
  const comparison=data.length?[
-  ...cooling.map(([us,d])=>({us,model:d/cooling[0][1]})),
+  ...camera.map(([us,d])=>({us,model:d/camera[0][1]})),
   ...data.map(([us,T])=>({us,experiment:(T-p.T)/(data[0][1]-p.T)}))
  ].sort((a,b)=>a.us-b.us):[];
- return {rows,step,foster,periods,Rth,hot,tau,sampledTau,comparison,observed,delta:tau!=null&&observed!=null?tau-observed:null,
+ return {rows,step,foster,periods,Rth,hot,tau,camera,cameraTau,sampledTau,comparison,observed,delta:cameraTau!=null&&observed!=null?cameraTau-observed:null,
   balance:Math.max(...periods.map(v=>Math.abs(v.error))),cooling};
 }
 
@@ -163,9 +178,9 @@ function etView(r){
  const h=r.hot,t=labText,b=r.periods.at(-1);
  return labMetrics({'T max, K':h.K,'x, µm':h.x_um,'t, µs':h.us,'Rθ, K/W':r.Rth,'max |ΔE/E|':r.balance})+
  depCurve(r.rows,'us',['Tmax','Tavg'],'t, µs','K',h.us)+
- labMetrics({'τ 1/e, µs':r.tau,[t('Термограмма, мкс|Thermogram, µs|热图, µs')]:r.observed,'Δτ, µs':r.delta})+
+ labMetrics({'τ 1/e, µs':r.tau,[t('Камера, мкс|Camera, µs|相机 µs')]:r.cameraTau,[t('Термограмма, мкс|Thermogram, µs|热图, µs')]:r.observed,'Δτ, µs':r.delta})+
  '<small>'+t('Прочерк — нет данных или охлаждение до 1/e не завершилось.|Dash means no data or insufficient cooling to 1/e.|横线表示无数据或未冷却至 1/e。')+'</small>'+
- (r.comparison.length?depCurve(r.comparison,'us',[['model',t('Модель|Model|模型')],['experiment',t('Измерение|Measurement|实测')]],'t, µs','ΔT / ΔT₀',r.tau??-1):'')+
+ (r.comparison.length?depCurve(r.comparison,'us',[['model',t('Модель|Model|模型')],['experiment',t('Измерение|Measurement|实测')]],'t, µs','ΔT / ΔT₀',r.cameraTau??-1):'')+
  depCurve(h.profile,'x_um',['T'],'x, µm','K',h.x_um)+
  '<h4>'+t('Последний период|Final cycle|末周期')+'</h4>'+
  labMetrics({'Q in, J':b.input,'ΔU, J':b.stored,'← %':100*b.leftShare,'→ %':100*b.rightShare})+
@@ -186,7 +201,7 @@ physicsLab({
  ['R','R₀, Ω',100,1e-6,1e7],['alpha','α, K⁻¹',.001,-.01,.02],['I','I, mA',8,1e-5,1e6],
  ['x','x₁/L',.5,0,1],['x2','x₂/L',0,0,1],['width','σ/L',.23,.03,2],
  ['on','t on, µs',etDevices[0].on,1e-7,1e10],['off','t off, µs',etDevices[0].off,1e-7,1e10],
- ['cycles','Периоды|Cycles|周期数',3,1,20],['data','CSV · t (µs), T (K)','']],
+ ['cycles','Периоды|Cycles|周期数',3,1,20],['exposure','Экспозиция с начала кадра, мкс|Exposure from frame start, µs|帧起始曝光 µs',0,0,1e10],['data','CSV · t (µs), T (K)','']],
  file:'data',run:etRun,view:etView,mount:r=>observationPanel(r,false),
  setup({id}){
   const el=k=>$(id(k));
