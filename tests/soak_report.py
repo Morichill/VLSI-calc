@@ -50,6 +50,22 @@ def summarize(path):
         row = summary[key]
         readings = " | ".join(f"{row[col]:.2f}" for col in ("first", "last", "p95", "peak"))
         lines.append(f"| {label} | {readings} |")
+    private_path = path.with_name("private.jsonl")
+    if private_path.is_file():
+        # The independent sampler can be appending its last record.
+        completed = private_path.read_bytes().split(b"\n")[:-1]
+        native = [json.loads(line) for line in completed]
+        assert len(native) >= 300, "Insufficient private-memory coverage"
+        private = [row["privateMiB"] for row in native]
+        assert all(math.isfinite(value) and value > 0 for value in private)
+        edge = len(private) // 10
+        early, late = median(private[:edge]), median(private[-edge:])
+        assert late-early < 64, "Private committed memory grew by 64 MiB between edge windows"
+        lines += ["", f"Отдельный замер частной выделенной памяти дерева процессов выполнялся "
+                  f"раз в минуту с {native[0]['time']} по {native[-1]['time']}. "
+                  f"Получено {len(private)} отсчётов. Медианы начального и конечного децилей "
+                  f"составили {early:.2f} и {late:.2f} МиБ, максимум — {max(private):.2f} МиБ. "
+                  "Этот показатель учитывает частную память, временно выгруженную из рабочего набора."]
     lines += ["", f"После прогрева медиана CPU в простое составила "
               f"{median(row['cpuPercentOfCore'] for row in stable):.2f}% одного ядра. "
               f"Максимум за весь прогон — {end['worstIdleCpuPercentOfCore']:.2f}%. "
