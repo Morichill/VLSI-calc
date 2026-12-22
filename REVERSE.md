@@ -672,3 +672,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Win386 numeric runtime
 
 `tools/verify_split.py` records 564 finite floor_, modf_ and frexp_ results through an x87 double store. The stack argument sizes are 8, 12 and 12 bytes. The Win386 exponent rewrite for nonzero subnormals differs from normalized frexp. `tools/verify_itoa.py` now probes ltoa_ and ultoa_ as well. Unlike itoa_ and utoa_, their EDX result contains the ASCII code of the leading digit. Run `node tests/series_memory.cjs` to check the stored bytes and registers.
+
+### Watcom elementary functions
+
+`python tools/verify_math.py` compares 575 finite-domain calls to fabs_, log_, log2_, log10_, exp_ and pow_ with the Win386 image. The C ABI consumes one double or two for pow_. fabs_ also clears the sign bit in the stack argument. `node tests/series_memory.cjs` checks the slot bytes, exact zeros and relative error below 2e-15 for these samples. Math-library rounding, exceptional operands and errno are not fully emulated.

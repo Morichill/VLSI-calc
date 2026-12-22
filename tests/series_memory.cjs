@@ -594,3 +594,18 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(rows.length,'Watcom floor/modf/frexp cases matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const rows=require('./watcom_math.json');
+ let max=0;
+ for(const [op,x,y,value,slot] of rows){
+  buf.writeDoubleLE(x,0x91000);buf.writeDoubleLE(y,0x91008);
+  const observed=io.stackMath(op,0x91000);
+  assert.equal(buf.toString('hex',0x91000,0x91008),slot);
+  if(op==='fabs_'||value===0)assert.equal(observed,value);
+  else max=Math.max(max,Math.abs((observed-value)/value));
+ }
+ assert(max<2e-15);
+ console.log(rows.length,'Watcom real math calls, maximum relative error',max);
+}

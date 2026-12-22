@@ -81,6 +81,16 @@ const io=(()=>{
     }else B.copyWithin(dst,arg,arg+n);
     return [dst,op==='memmove_'&&arg!==dst?16:arg];
   }
+  function stackMath(op,sp){
+    // fabs_ clears the sign in the caller's argument slot before loading it.
+    if(op==='fabs_')B[sp+7]&=127;
+    const x=view.getFloat64(sp,true);
+    if(op==='fabs_')return x;
+    const result=op==='pow_'?Math.pow(x,view.getFloat64(sp+8,true)):
+      ({log_:Math.log,log2_:Math.log2,log10_:Math.log10,exp_:Math.exp})[op](x);
+    if(!Number.isFinite(result))bad();
+    return result;
+  }
   function splitDouble(op,sp){
     const x=view.getFloat64(sp,true);
     if(op==='floor_')return Math.floor(x);
@@ -526,7 +536,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
