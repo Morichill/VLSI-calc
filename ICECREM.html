@@ -521,7 +521,7 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 </div>
 <div id="toolShelf" role="toolbar">
   <button id="shelfPrev" data-i="up" data-tip="shelfPrev"></button>
-  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="activeAreas" data-t="activeAreas"></button><button id="wireLab" data-t="wireLab"></button><button id="sortLab" data-t="sortLab"></button><button id="assemblyLab" data-t="assemblyLab"></button><button id="deviceBench" data-t="deviceBench"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
+  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="activeAreas" data-t="activeAreas"></button><button id="wireLab" data-t="wireLab"></button><button id="qualLab" data-t="qualLab"></button><button id="sortLab" data-t="sortLab"></button><button id="assemblyLab" data-t="assemblyLab"></button><button id="deviceBench" data-t="deviceBench"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
   <button id="shelfNext" data-i="down" data-tip="shelfNext"></button>
 </div>
 <main>
@@ -796,6 +796,50 @@ const io=(()=>{
       if(!v)return 0;
     }
     bad();
+  }
+  // Stack arguments are caller-cleaned. Only the integer/byte subset is lifted.
+  function cSprintf(sp){
+    const dst=at(sp),ptr=at(sp+4);
+    let pos=sp+8,out='';
+    const arg=()=>{const v=at(pos);pos+=4;return v};
+    const bytes=p=>string(p,cLength(p));
+    const fmt=bytes(ptr);
+    for(let i=0;i<fmt.length;){
+      if(fmt[i]!=='%'){out+=fmt[i++];continue}
+      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcs%])/.exec(fmt.slice(i));
+      if(!m)bad();
+      i+=m[0].length;
+      const [,flags,w,p,size,type]=m;
+      const num=s=>s==='*'?arg()|0:Number(s||0);
+      const width=num(w),precision=p===undefined?-1:num(p);
+      if(Math.abs(width)>8192||precision>8192)bad();
+      if(type==='%'){out+='%';continue}
+      const left=width<0||flags.includes('-');
+      let v=arg(),prefix='',body,zero=false;
+      if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
+      else if(type==='c')body=String.fromCharCode(v&255);
+      else if(type==='p')body=v.toString(16).padStart(8,'0');
+      else{
+        const signed=type==='d'||type==='i',alt=flags.includes('#');
+        if(size==='h')v=signed?v<<16>>16:v&65535;
+        else if(signed)v|=0;
+        const radix=type==='o'?8:type.toLowerCase()==='x'?16:10;
+        if(signed)prefix=v<0?'-':flags.includes('+')?'+':flags.includes(' ')?' ':'';
+        if(alt&&radix===16&&v)prefix='0'+type;
+        body=!v&&precision===0?'':Math.abs(v).toString(radix);
+        if(alt&&radix===8&&body)body='0'+body;
+        if(type==='X')body=body.toUpperCase();
+        body=body.padStart(Math.max(0,precision),'0');
+        zero=flags.includes('0')&&precision<0&&!left;
+      }
+      const pad=(zero?'0':' ').repeat(Math.max(0,Math.abs(width)-body.length-prefix.length));
+      out+=left?prefix+body+pad:zero?prefix+pad+body:pad+prefix+body;
+      if(out.length>65535)bad();
+    }
+    if(dst+out.length>=B.length)bad();
+    for(let j=0;j<out.length;j++)B[dst+j]=out.charCodeAt(j);
+    B[dst+out.length]=0;
+    return out.length;
   }
   function cStrtod(ptr,end){
     const len=cLength(ptr);
@@ -1197,7 +1241,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cSprintf,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -49904,7 +49948,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
+function labSheet({name,title,hint,fields,run,view,file,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -49914,8 +49958,8 @@ function labSheet({name,title,hint,fields,run,view,file,sorting,assembly,bench,w
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(sorting||assembly||bench||wires||areas||implant||transport||coating||litho||physics||device||nano||research||course){
-    (sorting?sortMenu:assembly?assemblyMenu:bench?benchMenu:wires?wireMenu:areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
+  if(qual||sorting||assembly||bench||wires||areas||implant||transport||coating||litho||physics||device||nano||research||course){
+    (qual?qualMenu:sorting?sortMenu:assembly?assemblyMenu:bench?benchMenu:wires?wireMenu:areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
@@ -61369,6 +61413,540 @@ nanoLab({
   update(false);el('mode').onchange=()=>update(true);
  }
 });
+
+'use strict';
+// Right endpoints for the empirical plot. Parametric likelihood uses both endpoints.
+const qualStats=(()=>{
+ const ok=labCheck,k=8.617333262e-5,grid=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length;
+ const H10=-Math.log(.9);
+ function empirical(samples){
+  const events=samples.slice().sort((a,b)=>a.time-b.time);
+  let S=1,primary=0,other=0;
+  const rows=[{time:0,S,primary,other,risk:events.length,censored:0}];
+  for(let i=0;i<events.length;){
+   const time=events[i].time,risk=events.length-i;
+   let d=0,b=0,censored=0;
+   while(i<events.length&&events[i].time===time){
+    const type=events[i++].type;
+    if(type==='primary')d++;else if(type==='other')b++;else censored++;
+   }
+   primary+=S*d/risk;other+=S*b/risk;S*=1-(d+b)/risk;
+   rows.push({time,S,primary,other,risk,censored});
+  }
+  return rows;
+ }
+ function minimum(f,lo,hi){
+  for(let i=0;i<31;i++){
+   const a=lo+(hi-lo)/3,b=hi-(hi-lo)/3;
+   if(f(a)<=f(b))hi=b;else lo=a;
+  }
+  return (lo+hi)/2;
+ }
+ // Weibull B10 or lognormal median. A competing event censors the primary lifetime.
+ function estimate(samples,lognormal=false){
+  const obs=samples.map(s=>({l:s.lower?Math.log(s.lower):-Infinity,u:s.time?Math.log(s.time):-Infinity,event:s.type==='primary'}));
+  const failures=obs.filter(a=>a.event),n=failures.length;
+  const through=Math.min(...samples.map(a=>a.time));
+  const noEvent=n===0?{through,lowerSurvival:.05**(1/samples.length)}:null;
+  if(n<2||new Set(failures.map(a=>a.u)).size<2)return {n,noEvent,point:null,low:null,high:null};
+  const center=mean(failures.map(a=>a.u));
+  const ll=(a,b)=>{
+   const shape=Math.exp(b);
+   const logS=t=>t===-Infinity?0:lognormal?lifeLogQ((t-a)/shape):-H10*Math.exp(shape*(t-a));
+   let result=0;
+   for(const o of obs){
+    const upper=logS(o.u);
+    if(!o.event){result-=upper;continue}
+    if(o.l===o.u){
+     const x=o.u-a;
+     result-=lognormal?-.5*(x/shape)**2-b-o.u-.5*Math.log(2*Math.PI):
+      b+Math.log(H10)+shape*x-o.u+upper;
+    }else{
+     const lower=logS(o.l);
+     result-=lower+Math.log(-Math.expm1(upper-lower));
+    }
+   }
+   return Number.isFinite(result)?result:Infinity;
+  };
+  const bAt=a=>minimum(b=>ll(a,b),-3.5,4),cost=a=>ll(a,bAt(a));
+  const a=minimum(cost,center-16,center+8),b=bAt(a),best=ll(a,b);
+  if(!Number.isFinite(best)||b< -3.49||b>3.99)return {n,point:null,low:null,high:null};
+  function bound(dir){
+   let far=a+dir*16,near=a;
+   if(cost(far)-best<1.920729)return null;
+   for(let j=0;j<28;j++){
+    const mid=(near+far)/2;
+    if(cost(mid)-best>1.920729)far=mid;else near=mid;
+   }
+   return Math.exp(near);
+  }
+  const shape=Math.exp(b);
+  return {n,point:Math.exp(a),shape,eta:Math.exp(lognormal?a:a-Math.log(H10)/shape),
+    low:bound(-1),high:bound(1),distribution:lognormal?'lognormal':'weibull'};
+ }
+ function fitStress(series){
+  ok(series.length>=2&&series.every(a=>a.T>0&&a.time>0&&Number.isFinite(a.T+a.time)));
+  const x=series.map(a=>1/(k*a.T)),y=series.map(a=>Math.log(a.time));
+  const u=mean(x),v=mean(y),den=sum(x.map(a=>(a-u)**2));ok(den>0);
+  const Ea=sum(x.map((a,j)=>(a-u)*(y[j]-v)))/den;
+  return {Ea,intercept:v-Ea*u,residual:Math.max(...x.map((a,j)=>Math.abs(y[j]-v-Ea*(a-u))))};
+ }
+ const acceleration=(T,ref,Ea)=>Math.exp(Ea/k*(1/ref-1/T));
+ function planning(p){
+  const n=Math.ceil(Math.log(.05)/Math.log1p(-p.precision));
+  const duration=p.mission/acceleration(p.T,p.useT,p.Ea);
+  const shifts=Math.ceil(n/p.slots),hours=shifts*duration;
+  return {n,duration,shifts,hours,feasible:hours<=p.budget&&p.T<=p.maxT&&p.useT<=p.maxT};
+ }
+ function project(fit,p,elapsed){
+  const arrhenius=acceleration(p.T,p.useT,p.Ea);
+  const power=(p.T/p.useT)**p.exponent;
+  const outside=Math.max(p.T,p.useT,elapsed.peak,elapsed.calibrationPeak||0)>p.maxT;
+  const equivalent=elapsed.equivalent;
+  const exposure=equivalent?p.mission*elapsed.service/equivalent:0;
+  let risk=null;
+  if(!outside&&fit.point!==null&&equivalent>0){
+   risk=fit.distribution==='lognormal'?-Math.expm1(lifeLogQ(Math.log(exposure/fit.eta)/fit.shape)):
+    -Math.expm1(-((exposure/fit.eta)**fit.shape));
+  }
+  return {arrhenius,power,equivalent,exposure,risk,outside};
+ }
+ function observations(text){
+  const lines=text.trim().split(/\r?\n/);ok(lines.shift()==='id,lot,lower,upper,type'&&lines.length>0&&lines.length<=1000);
+  const seen=new Set();
+  return lines.map(line=>{
+   const [id,lot,l,h,type,...rest]=line.trim().split(',');
+   ok(!rest.length&&[id,lot].every(v=>/^[\p{L}\p{N}_][\p{L}\p{N}_./-]{0,80}$/u.test(v))&&
+      !seen.has(id)&&l?.trim()&&h?.trim()&&+l>=0&&+h>0&&+h>=+l&&+h<=1e15&&
+      ['primary','other','censored'].includes(type)&&(!['other','censored'].includes(type)||+l===+h));
+   seen.add(id);return {id,lot,lower:+l,time:+h,type};
+  });
+ }
+ return {grid,sum,mean,empirical,estimate,fitStress,acceleration,planning,project,observations};
+})();
+
+'use strict';
+const qualProcess=(()=>{
+ const ok=labCheck,{grid,sum,mean,acceleration}=qualStats;
+ const clip=x=>Math.min(1,Math.max(0,x)),format='VLSI-qualification/1';
+ // All schedules use hours. A missing read never becomes a failure.
+ function schedule(p){
+  let calendar=0,active=0;
+  const entries=[];
+  const phases=p.schedule?p.schedule.trim().split(/\r?\n/).map(line=>{
+   const cols=line.split(',').map(a=>a.trim());
+   ok(cols.length===4&&cols.every(v=>v!==''&&Number.isFinite(+v)));
+   return cols.map(Number);
+  }):grid(p.cycles*2,j=>[j%2?p.rest:p.on,j%2?0:p.reverse==='yes'&&j%4===2?-1:1,
+    j%2?p.ambient:p.T,p.skip&&(j+1)%p.skip===0?0:1]);
+  ok(phases.length<=512);
+  for(const [dt,level,T,read] of phases){
+   ok(dt>=0&&dt<=1e7&&Math.abs(level)<=10&&T>=150&&T<=800&&(read===0||read===1));
+   if(!dt)continue;
+   const start=calendar;calendar+=dt;
+   if(level)active+=dt;
+   entries.push({start,time:calendar,active,dt,level,T,read:!!read});
+  }
+  ok(entries.length&&active>0);
+  return {entries,calendar,active};
+ }
+ function pulse(p,initial,level,T){
+  const n=96,dt=p.width*1e-9/n;
+  const trace=[];
+  let power=0,temperature=initial,input=0,lost=0,Imax=0,peak=initial,above=0;
+  for(let j=0;j<n;j++){
+   const t=(j+.5)*dt,source=p.voltage*level*(-Math.expm1(-t/(p.rise*1e-9)));
+   const R=p.resistance*Math.max(.1,1+p.tcr*(temperature-300));
+   const I=source/(R+p.series),energy=I*I*R*dt;
+   const next=(temperature+(energy+dt*T/p.rth)/p.capacity)/(1+dt/(p.rth*p.capacity));
+   trace.push(Math.abs(I));power=Math.max(power,I*I*R);
+   input+=energy;lost+=dt*(next-T)/p.rth;
+   if(Math.abs(I*R)>=p.clamp)above+=dt;
+   temperature=next;peak=Math.max(peak,next);Imax=Math.max(Imax,Math.abs(I));
+  }
+  const stored=p.capacity*(temperature-initial);
+  function crossing(f){
+   const j=trace.findIndex(x=>x>=f*Imax);
+   const v=j?trace[j-1]:0;
+   return dt*((j?j-.5:0)+(j?1:.5)*(f*Imax-v)/(trace[j]-v));
+  }
+  const front=Imax?(crossing(.9)-crossing(.1))*1e9:0;
+  return {temperature,peak,power,front,input,lost,stored,error:input-lost-stored,Imax,above};
+ }
+ function advance(g,p,s,a){
+  const level=a.level*p.coupling,on=!!level,drive=Math.abs(level),dt=a.dt;
+  const next={...s},ramp=-Math.expm1(-dt/p.tau);
+  next.T=s.T+(a.T-s.T)*ramp;
+  const before=next.T;
+  if(g===3&&on){
+   next.pulse=pulse(p,next.T,level,a.T);
+   next.T=next.pulse.temperature;
+  }else next.pulse=null;
+  next.peak=Math.max(s.peak,next.T,on?before+p.useT-p.T:0,next.pulse?.peak||0);
+  // Exact mean fixture temperature for a constant setpoint over dt.
+  const local=a.T+(s.T-a.T)*ramp*p.tau/dt,thermal=acceleration(local,p.T,p.Ea);
+  const weight=on?drive**p.exponent:0;
+  const dose=dt*weight*thermal/p.life;
+  next.equivalent+=dt*weight*thermal;
+  if(weight){
+   const serviceT=local+(p.useT-p.T);ok(serviceT>0);
+   next.service+=dt*weight*acceleration(serviceT,p.T,p.Ea);
+  }
+  next.damage+=dose;
+  if(g===0){
+   const capture=on?drive*thermal/p.capture:0,loss=thermal/p.recovery;
+   const target=Math.sign(level)*capture/(capture+loss);
+   next.trap=s.trap+(target-s.trap)*(-Math.expm1(-dt*(capture+loss)));
+   next.damage=s.damage+dose*(1+Math.abs(next.trap));
+  }
+  if(g===1){
+   const loss=clip(s.void);
+   const current=drive/Math.max(.05,1-loss);
+   const growth=on?dt/p.life*thermal*current**p.exponent:0;
+   next.void=1-(1-loss)*Math.exp(-growth);
+   next.damage=s.damage+growth;
+   next.mass+=Math.sign(level)*growth*(1+p.gradient/100);
+   next.creep+=dt*thermal*drive*p.strain/p.life;
+   next.cycles+=+(on&&!s.on);
+  }
+  if(g===2){
+   next.humidity+=(on?p.RH-s.humidity:p.initialRH-s.humidity)*(-Math.expm1(-dt/p.moistureTau));
+   next.strain=Math.max(s.strain,Math.abs(next.T-s.T)*p.cte*1e-6);
+   next.cycles+=+(on&&!s.on);
+   const ratio=p.freq/p.resonance;
+   next.motion=s.motion+(drive*p.acceleration/Math.hypot(1-ratio*ratio,2*p.damping*ratio)-s.motion)*ramp;
+   next.shock=Math.max(s.shock,next.motion);
+   next.damage=s.damage+dose*(1+next.humidity+next.strain);
+  }
+  if(g===3)next.damage=s.damage+(next.pulse?.input||0)/p.energy;
+  if(g===4)next.damage=(next.equivalent/p.life)**p.shape;
+  next.on=on;
+  return Object.assign(next,{time:a.time,active:a.active,bench:a.T,local:level,level:a.level,read:a.read,before});
+ }
+ function path(g,p,program){
+  let s={time:0,active:0,T:p.ambient,peak:p.ambient,bench:p.ambient,level:0,local:0,trap:0,damage:0,
+   void:0,mass:0,creep:0,humidity:p.initialRH||0,cycles:0,motion:0,shock:0,strain:0,
+   on:false,read:true,equivalent:0,service:0,pulse:null};
+  const states=[s];
+  for(const a of program.entries){s=advance(g,p,s,a);states.push(s)}
+  return states;
+ }
+ function metric(g,p,s){
+  const trap=Math.abs(s.trap),d=s.damage;
+  if(g===0)return [p.amplitude*(s.trap+p.permanent*d),100*(-Math.expm1(-d)),p.leakage*Math.exp(Math.min(50,d)),
+    s.active,p.amplitude*trap,p.window*Math.exp(-d),p.polar*Math.exp(-d),p.ratio*Math.exp(-d),
+    100*(trap+p.permanent*d),p.recovery*Math.log1p(trap*100)][+p.mode];
+  if(g===1)return [s.void*p.length,s.mass*p.massScale,p.phase*Math.sqrt(1+d),100*s.void,s.creep,
+   p.crack*(1+p.strain*s.cycles)**2,p.depth*d*p.RH,p.isolation*Math.exp(-d*p.RH),
+   p.area*s.void,p.baseR*s.void/Math.max(.001,1-s.void)][+p.mode];
+  if(g===2)return [100*d,clip((p.cold-s.T)/100),s.active,p.leakage*Math.exp(Math.min(50,s.humidity*d)),
+   s.time,s.cycles,s.strain,s.motion,s.shock,s.motion*p.bend][+p.mode];
+  if(g===3){
+   const a=s.pulse;
+   if(!a&&+p.mode!==6)return 0;
+   return [a?.Imax||0,a?.front||0,p.resistance*Math.max(.1,1+p.tcr*(s.T-300)),
+    a?.Imax||0,(a?.above||0)*1e9,a?.power||0,s.active,
+    (a?.input||0)*1e6,(a?.peak??s.T)-(s.before??s.T),(a?.Imax||0)*p.series][+p.mode];
+  }
+  return 1-Math.exp(-d);
+ }
+ function failureSignal(g,p,s){
+  const i=+p.mode,v=metric(g,p,s);
+  if(g===0)return [Math.abs(v),v,v,s.damage,v,p.window-v,p.polar-v,p.ratio-v,v,v][i];
+  if(g===1)return [v,Math.abs(v),v-p.phase,v,v,v-p.crack,v,p.isolation-v,v,v][i];
+  if(g===2)return [v,v,s.damage,v,s.humidity,s.damage,v,v,v,v][i];
+  if(g===3)return i===6?s.damage:v;
+  return s.damage;
+ }
+ const thresholds=[
+  [45,50,2,1,25,1,10,20,30,12],
+  [4,.6,.35,45,.03,.3,.2,3e8,.5,.5],
+  [80,.3,1,2,.6,1,.0003,2,2,.002],
+  [.4,3,11,.4,10,2,1,1,10,2],
+  [1,1,1,1,1,1,1,1,1,1]
+ ];
+ function cohort(p){
+  if(p.selection){
+   const doc=JSON.parse(p.selection);
+   ok(doc.format==='VLSI-sort/1'&&Array.isArray(doc.decisions)&&doc.decisions.length<=12000);
+   const rows=doc.decisions.filter(a=>a.result==='pass');
+   ok(rows.length&&rows.every(a=>typeof a.id==='string'&&typeof a.lot==='string'&&Number.isFinite(a.value)));
+   ok(new Set(rows.map(a=>a.id)).size===rows.length);
+   const center=mean(rows.map(a=>a.value)),sigma=Math.sqrt(mean(rows.map(a=>(a.value-center)**2)));
+   return rows.slice(0,p.count).map(a=>({id:a.id,lot:a.lot,initial:a.value,z:(a.value-center)/(sigma||1)}));
+  }
+  const rand=sortModel.random(p.seed);
+  return grid(p.count,i=>{
+   const z=rand();return {id:'D'+(i+1),lot:'L'+(1+i%4),initial:1+p.spread*z,z};
+  });
+ }
+ function observe(unit,states,values,limit,other=Infinity){
+  let last=0;
+  for(let j=0;j<states.length;j++){
+   const s=states[j];
+   if(other<=s.time)return {...unit,type:'other',time:other,lower:other};
+   if(!s.read||values[j]===null)continue;
+   if(values[j]>=limit)return {...unit,type:'primary',time:s.time,lower:last};
+   last=s.time;
+  }
+  return {...unit,type:'censored',time:last,lower:last};
+ }
+ function levels(p){
+  const synthetic=!p.levels;
+  const series=synthetic?[-20,0,20].map(t=>({T:p.T+t,time:p.life/acceleration(p.T+t,p.T,p.Ea)})):
+   p.levels.trim().split(/\r?\n/).map(line=>{
+    const f=line.split(',');ok(f.length===2);return {T:+f[0],time:+f[1]};
+   });
+  ok(series.length<=1000);
+  return {synthetic,series,...qualStats.fitStress(series)};
+ }
+ function run(g,p){
+  ok((g!==4||Number.isInteger(p.redundancy))&&[p.count,p.cycles,p.seed,p.skip,p.slots].every(Number.isInteger));
+  const stress=levels(p);
+  if(!stress.synthetic){
+   ok(stress.Ea>0&&stress.Ea<=1.8);
+   p={...p,Ea:stress.Ea};
+  }
+  const program=schedule(p),states=path(g,p,program),end=states.at(-1),i=+p.mode;
+  const limit=p.auto==='yes'?thresholds[g][i]:p.limit;
+  const signals=states.map((s,j)=>j?failureSignal(g,p,s):0);
+  const external=!!p.observations;
+  let seed=(p.seed+271)>>>0;
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)+.5)/4294967296;
+  const samples=external?qualStats.observations(p.observations):cohort(p).map((unit,j,all)=>{
+   const frac=(j+.5)/all.length;
+   let threshold=limit*Math.exp(p.spread*unit.z);
+   if(g===4){
+    threshold=i===3?Math.exp(p.shape*p.sigma*unit.z):
+     -Math.log1p(-frac)*Math.exp(p.spread*unit.z);
+    threshold*=limit;
+   }
+   const other=p.compete>0?-p.life*Math.log(rand())/p.compete:Infinity;
+   return observe({...unit,threshold},states,signals,threshold,other);
+  });
+  const primary=samples.filter(a=>a.type==='primary'),other=samples.filter(a=>a.type==='other');
+  const fit=qualStats.estimate(samples,g===4&&i===3);
+  const empirical=qualStats.empirical(samples),last=empirical.at(-1);
+  const planning=qualStats.planning(p);
+  const projection=qualStats.project(fit,p,{...end,calibrationPeak:stress.synthetic?0:Math.max(...stress.series.map(a=>a.T))});
+  const rows=states.map((s,j)=>({time:s.time,active:s.active,bench:s.bench,T:s.T,
+   level:s.level,local:s.local,read:+s.read,value:metric(g,p,s),signal:signals[j],limit,damage:s.damage,trap:s.trap}));
+  const lots=[...new Set(samples.map(a=>a.lot))];
+  // One-way random effects on log follow-up times, with unequal batch sizes.
+  const groups=lots.map(l=>samples.filter(a=>a.lot===l).map(a=>Math.log1p(a.time)));
+  const grand=mean(groups.flat()),N=samples.length,K=groups.length;
+  const between=sum(groups.map(y=>y.length*(mean(y)-grand)**2));
+  const within=sum(groups.map(y=>{const u=mean(y);return sum(y.map(x=>(x-u)**2))}));
+  const lotVariance=K>1&&N>K?Math.max(0,(between/(K-1)-within/(N-K))*(K-1)/
+    (N-sum(groups.map(y=>y.length**2))/N)):null;
+  const exposure=sum(samples.map(a=>a.time));
+  let value=metric(g,p,end);
+  if(g===4)value=[primary.filter(a=>a.time<=p.early).length/samples.length,exposure?primary.length/exposure:null,
+    fit.point,fit.point,last.primary,lotVariance,stress.Ea,end.equivalent,
+    primary.length/samples.length,1-(1-last.S)**p.redundancy][i];
+  else if(g===0&&i===3||g===2&&[2,4,5].includes(i)||g===3&&i===6){
+   const j=signals.findIndex((v,j)=>v>=limit&&states[j].read);
+   value=j<0?null:g===2&&i===5?states[j].cycles:states[j].time;
+  }else if(g===3||g===2&&i===7)value=Math.max(...rows.slice(1).map(a=>a.value));
+  const counts={primary:primary.length,other:other.length,censored:samples.length-primary.length-other.length};
+  const report={format:'VLSI-qualification/1',group:g,mode:i,automaticApproval:false,
+    source:external?'observations':p.selection?'simulation-from-sort':'simulation',parameters:p,limit,
+    samples,counts,empirical,fit,projection,planning,stress,rows,value};
+  return {value,limit,program,states,samples,fit,counts,empirical,planning,projection,stress,rows,report};
+ }
+ return {schedule,pulse,advance,path,metric,failureSignal,cohort,observe,levels,run};
+})();
+
+'use strict';
+const qualLabels=[
+ [
+  "BTI при смене полярности · дрейф порога · mV|BTI reversal · threshold shift · mV|变极性阈值漂移 · mV",
+  "Горячие носители в импульсе · потеря крутизны · %|Pulsed HCI · gm loss · %|热载流子跨导损失 · %",
+  "Мягкий пробой · ток утечки · nA|Soft breakdown · leakage · nA|软击穿漏电 · nA",
+  "Жёсткий пробой · время отказа · h|Hard breakdown · time · h|硬击穿时间 · h",
+  "Шум одиночной ловушки · амплитуда скачка · mV|Single trap · step · mV|单陷阱跳变 · mV",
+  "Зарядовый износ NAND · окно чтения · V|NAND · window · V|闪存窗口 · V",
+  "Усталость FeFET · поляризация · µC/cm²|FeFET · polarization · µC/cm²|铁电极化 · µC/cm²",
+  "Память ReRAM · отношение сопротивлений · 1|ReRAM · R ratio · 1|阻变电阻比 · 1",
+  "Дефекты SiC MOS · дрейф сопротивления · %|SiC MOS · R drift · %|碳化硅电阻漂移 · %",
+  "Ловушки GaN · время восстановления · h|GaN · recovery · h|氮化镓恢复时间 · h"
+ ],
+ [
+  "Разветвлённая линия Cu · длина пустоты · µm|Cu branch · void length · µm|铜线空洞长度 · µm",
+  "Термомиграция припоя · перенос массы · ng|Solder migration · mass · ng|焊料迁移质量 · ng",
+  "Рост интерметаллида · толщина фазы · µm|Intermetallic · thickness · µm|金属间层厚度 · µm",
+  "Микробамп под током · потеря сечения · %|Bump · area loss · %|微凸点截面损失 · %",
+  "Ползучесть припоя · остаточная деформация · 1|Solder creep · strain · 1|蠕变应变 · 1",
+  "Усталость бонда · длина трещины · µm|Bond fatigue · crack · µm|键合裂纹 · µm",
+  "Коррозия площадки · глубина питтинга · µm|Pad corrosion · pit · µm|焊盘点蚀 · µm",
+  "Дендриты между выводами · сопротивление изоляции · Ω|Dendrites · insulation · Ω|枝晶绝缘电阻 · Ω",
+  "Отрыв клипсы · площадь отслоения · mm²|Clip · delamination · mm²|夹片剥离面积 · mm²",
+  "Старение TIM · рост теплового сопротивления · K/W|TIM · thermal R rise · K/W|导热材料热阻增量 · K/W"
+ ],
+ [
+  "Хранение при высокой температуре · дрейф параметра · %|Hot storage · drift · %|高温存储漂移 · %",
+  "Холодный пуск · доля неудачных запусков · 1|Cold start · failure share · 1|冷启动失效率 · 1",
+  "Работа под смещением HTOL · время выхода за допуск · h|HTOL · time to limit · h|高温偏压寿命 · h",
+  "Влажность под смещением · ток изоляции · nA|Damp bias · leakage · nA|湿热偏压电流 · nA",
+  "Ускоренная влажность HAST · время проникновения · h|HAST · penetration · h|高压湿热渗透 · h",
+  "Термоциклы · циклы до отказа · 1|Cycling · cycles to failure · 1|温度循环寿命 · 1",
+  "Тепловой удар · пиковая деформация · 1|Thermal shock · strain · 1|热冲击应变 · 1",
+  "Вибрация · амплитуда резонанса · g|Vibration · response · g|振动响应 · g",
+  "Механический удар · пиковое ускорение · g|Mechanical shock · peak · g|机械冲击峰值 · g",
+  "Изгиб платы · деформация вывода · 1|Bending · strain · 1|板弯曲应变 · 1"
+ ],
+ [
+  "Разряд HBM · ток защиты · A|HBM · clamp current · A|人体放电电流 · A",
+  "Разряд CDM · фронт тока · ns|CDM · rise time · ns|器件放电上升时间 · ns",
+  "Импульс TLP · динамическое сопротивление · Ω|TLP · dynamic R · Ω|脉冲动态电阻 · Ω",
+  "Защёлкивание CMOS · ток срабатывания · A|Latch-up · trigger · A|闩锁触发 · A",
+  "Скачок питания · длительность перенапряжения · ns|Surge · time above clamp · ns|过压时间 · ns",
+  "Обратная полярность · мощность диода · W|Reverse · power · W|反向功率 · W",
+  "Короткое замыкание IGBT · время выдержки · h|IGBT short · withstand · h|短路耐受 · h",
+  "Лавинная нагрузка MOSFET · энергия рассеяния · µJ|MOS avalanche · energy · µJ|雪崩能量 · µJ",
+  "Циклическая коммутация · размах температуры · K|Switching · swing · K|开关温差 · K",
+  "Инжекция тока на входе · смещение выхода · V|Injection · offset · V|注入偏移 · V"
+ ],
+ [
+  "Ранние отказы · доля отсева · 1|Early · screening fraction · 1|早期失效率 · 1",
+  "Случайные отказы · интенсивность отказов · h⁻¹|Random · failure rate · h⁻¹|随机失效率 · h⁻¹",
+  "Износ Вейбулла · ресурс B10 · h|Weibull · B10 · h|威布尔寿命 · h",
+  "Логнормальный ресурс · медиана срока службы · h|Lognormal · median · h|对数正态中位数 · h",
+  "Несколько причин отказа · накопленная вероятность по причине · 1|Causes · incidence · 1|累积发生率 · 1",
+  "Партийный разброс · дисперсия случайного эффекта · 1|Lots · log-time variance · 1|批次对数方差 · 1",
+  "Ускорение по температуре · энергия активации · eV|Acceleration · activation energy · eV|激活能 · eV",
+  "Ступенчатый стресс · эквивалентная наработка · h|Step stress · equivalent time · h|等效时间 · h",
+  "Полевые возвраты · доля возвратов · 1|Returns · fraction · 1|退货比例 · 1",
+  "Резервирование модуля · вероятность безотказной работы · 1|Redundancy · survival · 1|冗余可靠度 · 1"
+ ]
+];
+const qualTitles=['Старение транзисторов|Transistors|晶体管老化','Соединения|Interconnects|互连退化',
+ 'Климат и механика|Environment|环境与机械','Перегрузки|Overstress|电过载','Срок службы|Lifetime|寿命'];
+function qualView(r,g){
+ const p=r.input,t=labText,n=x=>x==null?'—':labNumber(x,4),f=r.fit,end=r.states.at(-1),proj=r.projection;
+ const label={primary:'Отказ|Failure|失效',other:'Другая причина|Other cause|其他原因',censored:'Наблюдение прервано|Censored|删失'};
+ const state=g===0?['trap','z']:g===2?['T','K']:['damage','D'];
+ const sensory=g===2?[['bench',t('Камера|Chamber|试验箱')],['T',t('Образец|Device|样品')]]:[[state[0],state[1]]];
+ const distribution=g===4&&+p.mode===3?t('Медиана, ч|Median, h|中位数 h'):'B10, h';
+ const source=r.report.source==='observations'?'CSV · '+t('Наблюдения|Observations|观测'):
+  t('Расчётная серия|Simulation|模拟')+(p.selection?' · VLSI-sort':'');
+ const emp=r.empirical.flatMap((a,j,rows)=>j?[{...rows[j-1],time:a.time},a]:[a]);
+ const range=emp.at(-1).time>0;
+ const display=r.rows.slice(1).flatMap((a,j)=>[{...a,time:r.rows[j].time},a]);
+ const curve=g===3?labPlot(r.rows,'time',[['T','T']],'h','K',-1):labPlot(r.rows,'time',sensory,'h',state[1],-1);
+ return '<h3>'+esc(t(qualLabels[g][p.mode]))+'</h3>'+
+ '<strong>'+esc(source)+'</strong> · '+t('Автоматическое подтверждение отключено|No automatic qualification|不自动认证')+
+ (proj.outside?'<p role="alert">'+t('Возможна смена механизма. Прогноз риска отключён.|Possible mechanism change. Risk projection disabled.|失效机理可能改变，已停用风险预测。')+'</p>':'')+
+ labMetrics({[t('Модель|Model|模型')]:r.value,[t('Критерий|Limit|阈值')]:r.limit,
+  [t('Календарь, ч|Calendar, h|总时间 h')]:end.time,[t('Наработка, ч|Active, h|工作 h')]:end.active,
+  [t(label.primary)]:r.counts.primary,[t(label.other)]:r.counts.other,[t(label.censored)]:r.counts.censored})+
+ labMetrics({[distribution]:f.point,'95% · ↓':f.low,'95% · ↑':f.high,'AF · Arrhenius':proj.arrhenius,'AF · n':proj.power,
+  [t('Риск|Risk|风险')]:proj.risk})+
+ (f.noEvent?'<p>'+t('Без отказов. Нижняя граница S при 95%|No failures. 95% lower S bound|无失效。95% 生存率下限')+' · '+n(f.noEvent.lowerSurvival)+' @ '+n(f.noEvent.through)+' h</p>':
+ f.point===null?'<p>'+t('Недостаточно данных для оценки ресурса|Insufficient lifetime data|寿命数据不足')+'</p>':'')+
+ '<div class="measureTools"><button id="qualSave">'+t('Заключение JSON|Report JSON|报告 JSON')+' ↓</button></div>'+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:10px">'+
+ (range?labPlot(emp,'time',[['S','S'],['primary','CIF 1'],['other','CIF 2']],'h','1',-1):'')+
+ labPlot(r.rows,'time',[['signal',t('Признак|Signal|信号')],['limit',t('Критерий|Limit|阈值')]],'h','',-1)+curve+
+ labPlot(display,'time',[['level',t('Стенд|Bench|台架')],['local',t('Элемент|Local|器件')]],'h','×',-1)+'</div>'+
+ '<h4>'+t('План безотказного испытания|Zero-failure plan|零失效计划')+'</h4>'+
+ labMetrics({'N':r.planning.n,'t, h':r.planning.duration,'Σ h':r.planning.hours,
+  [t('В бюджете|Feasible|可执行')]:r.planning.feasible?t('Да|Yes|是'):t('Нет|No|否'),
+  'Ea, eV':r.stress.Ea})+
+ '<small>'+t('Оценка Ea|Ea fit|激活能拟合')+' · '+(r.stress.synthetic?t('Синтетические уровни|Synthetic levels|合成数据'):'CSV → AF')+'</small>'+
+ '<details><summary>'+t('Интервалы наблюдений|Observation intervals|观测区间')+'</summary><div style="max-height:300px;overflow:auto"><table id="qualIntervals">'+
+ '<thead><tr><th>ID</th><th>Lot</th><th>x₀</th><th>L, h</th><th>U, h</th><th>'+t('Исход|Outcome|结果')+'</th></tr></thead><tbody>'+
+ r.samples.map(a=>'<tr><td>'+esc(a.id)+'</td><td>'+esc(a.lot)+'</td><td>'+n(a.initial)+'</td><td>'+n(a.lower)+'</td><td>'+n(a.time)+'</td><td>'+t(label[a.type])+'</td></tr>').join('')+
+ '</tbody></table></div></details>';
+}
+const qualSheets=qualTitles.map((title,g)=>{
+ const name='qual'+g,yes='Да|Yes|是',no='Нет|No|否';
+ const fields=[
+  ['mode','Задача|Case|任务',qualLabels[g].map((s,i)=>[String(i),s])],
+  ['auto','Пример порога|Preset limit|预设阈值',[['yes',yes],['no',no]]],['limit','Порог|Limit|阈值',1,1e-12,1e15],
+  ['T','T, K',398,200,700],['ambient','T₀, K',300,180,600],['on','Стресс, ч|On, h|应力 h',8,.00001,1e6],
+  ['rest','Пауза, ч|Rest, h|暂停 h',4,0,1e6],['cycles','Циклы|Cycles|循环',16,1,256],
+  ['count','N',64,2,500],['life','t₀, h',80,.001,1e7],
+  ['skip','Пропустить каждый k|Skip every k|每 k 次跳过',0,0,512],
+  ['reverse','Смена знака|Reverse sign|反向',[['yes',yes],['no',no]]],
+  ['coupling','Передача ×|Transfer ×|传递系数',1,.01,5],['tau','τ fixture, h',.5,.0001,1e4],
+  ['seed','Seed',71,0,4294967295],['spread','σ ln',.25,0,2],['compete','λ₂ × t₀',.05,0,10],
+  ['Ea','Ea, eV',.35,.001,1.8],['exponent','n',2,.1,8],
+  ['useT','T use, K',330,180,650],['maxT','T max, K',470,250,900],
+  ['mission','Ресурс, ч|Mission, h|任务 h',1000,.001,1e9],
+  ['precision','Риск до|Risk bound|风险上限',.05,.00001,.9],['slots','Мест|Slots|工位',32,1,1e5],
+  ['budget','Бюджет, ч|Budget, h|预算 h',2000,1,1e9],
+  ['schedule','Часы, уровень, K, замер 0/1|Hours, level, K, read 0/1|小时,强度,K,读数 0/1',''],
+  ['levels','Уровни K, ресурс (ч)|Levels K, life (h)|温度 K,寿命 h',''],
+  ['observations','Наблюдения CSV|Observations CSV|观测 CSV',''],
+  ['selection','VLSI-sort JSON','']
+ ];
+ const extras=[
+  [['capture','τ capture, h',4,.001,1e6],['recovery','τ recovery, h',8,.001,1e6],['amplitude','ΔV, mV',60,.01,1e4],
+   ['permanent','β',.4,0,10],['leakage','I₀, nA',1,1e-10,1e6],['window','V₀, V',3,.01,100],['polar','P₀, µC/cm²',20,.1,200],['ratio','Roff/Ron',80,1,1e6]],
+  [['length','L, µm',10,.01,1e5],['massScale','m, ng',1,.01,1e5],['gradient','ΔT, K',20,-100,100],
+   ['phase','h₀, µm',1,.01,1e4],['strain','ε',.03,0,1],['crack','a₀, µm',.5,.001,1e4],['depth','h, µm',1,.01,1e4],
+   ['RH','RH',.6,0,1],['isolation','R₀, Ω',1e9,1,1e13],['area','A, mm²',1,.001,1000],['baseR','Rθ, K/W',.3,.001,1e4]],
+  [['RH','RH',.85,0,1],['initialRH','RH₀',.1,0,1],['moistureTau','τ RH, h',12,.001,1e5],['cte','α, ppm/K',3,.01,300],
+   ['freq','f, Hz',950,1,1e6],['resonance','f₀, Hz',1000,1,1e6],['damping','ζ',.08,.001,1],
+   ['acceleration','a, g',1,.001,1e5],['cold','Tc, K',270,100,400],['leakage','I₀, nA',1,1e-10,1e6],['bend','ε / g',.001,0,1]],
+  [['width','t, ns',100,.1,1e5],['rise','τ, ns',2,.01,1e4],['voltage','U, V',20,.01,2e4],['resistance','R₀, Ω',10,.01,1e5],
+   ['series','Rs, Ω',30,.01,1e5],['tcr','TCR, K⁻¹',.003,0,.01],['rth','Rθ, K/W',150,.1,1e6],
+   ['capacity','Cθ, J/K',1e-8,1e-12,1],['clamp','U*, V',4,.01,1e4],['energy','E*, J',2e-6,1e-12,1]],
+  [['shape','β',1.8,.1,10],['sigma','σ log',.45,.01,2],['early','t early, h',24,.001,1e6],['redundancy','N parallel',2,1,100]]
+ ];
+ fields.splice(10,0,...extras[g]);
+ return {name,title,qual:true,fields,
+  hint:'Учебный расчёт. Без файла создаётся серия. Для наблюдений используйте CSV, для начального разброса — историю отбора JSON.|Teaching model. Default data are simulated. Import observations CSV or selection JSON for initial variation.|教学模型。默认模拟数据。可导入观测 CSV 或分选 JSON。',
+  run:p=>qualProcess.run(g,p),view:r=>qualView(r,g),
+  setup({id,invalidate,calculate}){
+   const field=k=>$(id(k)),grid=field('mode').closest('.labGrid');
+   const visible=()=>field('limit').parentElement.style.display=field('auto').value==='yes'?'none':'';
+   visible();field('auto').onchange=visible;
+   function panel(label,keys){
+    const el=document.createElement('details'),head=document.createElement('summary'),box=document.createElement('div');
+    head.textContent=labText(label);box.className='labGrid';el.append(head,box);
+    for(const k of keys)box.append(field(k).parentElement);
+    grid.after(el);
+   }
+   panel('Серия и данные|Series and data|样本与数据',['levels','observations','selection']);
+   panel('Эксплуатация и бюджет|Use and budget|使用与预算',['Ea','exponent','useT','maxT','mission','precision','slots','budget']);
+   panel('Нагрузка и паузы|Stress and pauses|应力与暂停',['skip','reverse','coupling','tau','seed','spread','compete','schedule']);
+   panel('Модель элемента|Element model|器件模型',extras[g].map(a=>a[0]));
+   const upload=document.createElement('input'),clear=document.createElement('button');
+   upload.type='file';upload.id='qualFile';upload.accept='.csv,.json';
+   clear.textContent=labText('Очистить данные|Clear data|清除数据');
+   grid.after(upload,clear);
+   clear.onclick=()=>{for(const k of ['selection','observations','levels','schedule'])field(k).value='';upload.value='';calculate()};
+   field('selection').maxLength=16000000;
+   upload.onchange=async()=>{
+    invalidate();
+    try{
+     const f=upload.files[0];labCheck(f.size<16000000);
+     const text=await f.text();if(!upload.isConnected||upload.files[0]!==f)return;
+     if(text.trimStart().startsWith('{')){
+      const doc=JSON.parse(text);
+      if(doc.format==='VLSI-sort/1'){field('selection').value=text;field('observations').value=''}
+      else{
+       labCheck(doc.group===g&&doc.format==='VLSI-qualification/1');
+       for(const [k,,def] of fields){
+        const v=doc.parameters[k];
+        labCheck(Array.isArray(def)?def.some(([key])=>key===v):typeof def==='number'?Number.isFinite(v):typeof v==='string');
+       }
+       fields.forEach(([k])=>field(k).value=doc.parameters[k]);visible();
+      }
+     }else{field('observations').value=text;field('selection').value=''}
+     calculate();
+    }catch{$('sheetError').textContent=labText('Проверьте файл и раздел|Check file and section|检查文件和模块')}
+   };
+  },
+  mount(r){$('qualSave').onclick=()=>download(name+'-qualification.json',JSON.stringify(r.report),'application/json')}
+ };
+});
+function qualMenu(target){labMenu(target,Object.fromEntries(qualSheets.map(s=>[s.name+'Lab',s])))}
+strings.qualLab='Ресурс|Lifetime|寿命';
+$('qualLab').onclick=()=>labSheet(qualSheets[0]);
 
 'use strict';
 strings.research='Эксперимент|Experiment|实验';
