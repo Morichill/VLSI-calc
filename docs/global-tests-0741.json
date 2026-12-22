@@ -1,0 +1,3160 @@
+{
+  "application": "7d183d6",
+  "finalTests": "973eba3",
+  "nativeCI": "https://github.com/Morichill/VLSI-calc/actions/runs/51112285256",
+  "browser": {
+    "channel": "chrome",
+    "tests": [
+      {
+        "test": "abbe",
+        "passed": true,
+        "seconds": 15.56
+      },
+      {
+        "test": "access",
+        "passed": true,
+        "seconds": 15.02
+      },
+      {
+        "test": "activate",
+        "passed": true,
+        "seconds": 14.91
+      },
+      {
+        "test": "active_ui",
+        "passed": true,
+        "seconds": 67.3
+      },
+      {
+        "test": "adsorb",
+        "passed": true,
+        "seconds": 14.17
+      },
+      {
+        "test": "ald",
+        "passed": true,
+        "seconds": 13.56
+      },
+      {
+        "test": "ald_cycles",
+        "passed": true,
+        "seconds": 222.66
+      },
+      {
+        "test": "ambient",
+        "passed": true,
+        "seconds": 22.56
+      },
+      {
+        "test": "anneal_series",
+        "passed": true,
+        "seconds": 29.02
+      },
+      {
+        "test": "arsenides",
+        "passed": true,
+        "seconds": 12.14
+      },
+      {
+        "test": "assembly_ui",
+        "passed": true,
+        "seconds": 52.17
+      },
+      {
+        "test": "assignment",
+        "passed": true,
+        "seconds": 11.73
+      },
+      {
+        "test": "axes",
+        "passed": true,
+        "seconds": 11.31
+      },
+      {
+        "test": "bands",
+        "passed": true,
+        "seconds": 10.81
+      },
+      {
+        "test": "barrierStack",
+        "passed": true,
+        "seconds": 12.84
+      },
+      {
+        "test": "bca",
+        "passed": true,
+        "seconds": 12.39
+      },
+      {
+        "test": "beam",
+        "passed": true,
+        "seconds": 18.06
+      },
+      {
+        "test": "biasModes",
+        "passed": true,
+        "seconds": 12.11
+      },
+      {
+        "test": "branches",
+        "passed": true,
+        "seconds": 27.53
+      },
+      {
+        "test": "browser",
+        "passed": true,
+        "seconds": 35.78
+      },
+      {
+        "test": "carrier_path",
+        "passed": true,
+        "seconds": 27.67
+      },
+      {
+        "test": "channels",
+        "passed": true,
+        "seconds": 12.92
+      },
+      {
+        "test": "clusters",
+        "passed": true,
+        "seconds": 13.61
+      },
+      {
+        "test": "cmp",
+        "passed": true,
+        "seconds": 16.39
+      },
+      {
+        "test": "coating_languages",
+        "passed": true,
+        "seconds": 18.09
+      },
+      {
+        "test": "compare",
+        "passed": true,
+        "seconds": 9.89
+      },
+      {
+        "test": "compat",
+        "passed": true,
+        "seconds": 20.06
+      },
+      {
+        "test": "compute_controls",
+        "passed": true,
+        "seconds": 18.44
+      },
+      {
+        "test": "contactIV",
+        "passed": true,
+        "seconds": 9.69
+      },
+      {
+        "test": "copper",
+        "passed": true,
+        "seconds": 11.38
+      },
+      {
+        "test": "course_languages",
+        "passed": true,
+        "seconds": 11.92
+      },
+      {
+        "test": "crystal",
+        "passed": true,
+        "seconds": 9.17
+      },
+      {
+        "test": "cursors",
+        "passed": true,
+        "seconds": 7.84
+      },
+      {
+        "test": "cvd",
+        "passed": true,
+        "seconds": 10.53
+      },
+      {
+        "test": "cvd_flow",
+        "passed": true,
+        "seconds": 17.83
+      },
+      {
+        "test": "cvd_mix",
+        "passed": true,
+        "seconds": 30.31
+      },
+      {
+        "test": "cycles",
+        "passed": true,
+        "seconds": 10.03
+      },
+      {
+        "test": "damage",
+        "passed": true,
+        "seconds": 18.16
+      },
+      {
+        "test": "deal",
+        "passed": true,
+        "seconds": 16.09
+      },
+      {
+        "test": "debugger",
+        "passed": true,
+        "seconds": 14.42
+      },
+      {
+        "test": "defects",
+        "passed": true,
+        "seconds": 14.11
+      },
+      {
+        "test": "developCD",
+        "passed": true,
+        "seconds": 15.05
+      },
+      {
+        "test": "device_bench_ui",
+        "passed": true,
+        "seconds": 41.3
+      },
+      {
+        "test": "device_languages",
+        "passed": true,
+        "seconds": 16.36
+      },
+      {
+        "test": "device_route",
+        "passed": true,
+        "seconds": 15.45
+      },
+      {
+        "test": "dielectrics",
+        "passed": true,
+        "seconds": 24.61
+      },
+      {
+        "test": "diffusion",
+        "passed": true,
+        "seconds": 13.66
+      },
+      {
+        "test": "digital_lab",
+        "passed": true,
+        "seconds": 22.39
+      },
+      {
+        "test": "document_session",
+        "passed": true,
+        "seconds": 47.19
+      },
+      {
+        "test": "domains",
+        "passed": true,
+        "seconds": 11.34
+      },
+      {
+        "test": "eBeam",
+        "passed": true,
+        "seconds": 14.16
+      },
+      {
+        "test": "editor",
+        "passed": true,
+        "seconds": 23.91
+      },
+      {
+        "test": "editor_steps",
+        "passed": true,
+        "seconds": 49.2
+      },
+      {
+        "test": "electro_map",
+        "passed": true,
+        "seconds": 39.14
+      },
+      {
+        "test": "erosion",
+        "passed": true,
+        "seconds": 19.56
+      },
+      {
+        "test": "etch_front",
+        "passed": true,
+        "seconds": 49.34
+      },
+      {
+        "test": "evaporate",
+        "passed": true,
+        "seconds": 28.69
+      },
+      {
+        "test": "evolution",
+        "passed": true,
+        "seconds": 28.52
+      },
+      {
+        "test": "exchange",
+        "passed": true,
+        "seconds": 49.49
+      },
+      {
+        "test": "explainFick",
+        "passed": true,
+        "seconds": 28.5
+      },
+      {
+        "test": "fab_plan",
+        "passed": true,
+        "seconds": 16.67
+      },
+      {
+        "test": "fab_ui",
+        "passed": true,
+        "seconds": 30.69
+      },
+      {
+        "test": "factorPlan",
+        "passed": true,
+        "seconds": 20.38
+      },
+      {
+        "test": "fastPaths",
+        "passed": true,
+        "seconds": 17.62
+      },
+      {
+        "test": "fermiLabSi",
+        "passed": true,
+        "seconds": 9.72
+      },
+      {
+        "test": "fick",
+        "passed": true,
+        "seconds": 11.42
+      },
+      {
+        "test": "fields",
+        "passed": true,
+        "seconds": 10.2
+      },
+      {
+        "test": "film_stack",
+        "passed": true,
+        "seconds": 10.06
+      },
+      {
+        "test": "filmLight",
+        "passed": true,
+        "seconds": 9.52
+      },
+      {
+        "test": "front",
+        "passed": true,
+        "seconds": 8.77
+      },
+      {
+        "test": "furnace",
+        "passed": true,
+        "seconds": 9.78
+      },
+      {
+        "test": "ganChannel",
+        "passed": true,
+        "seconds": 14.19
+      },
+      {
+        "test": "gateCap",
+        "passed": true,
+        "seconds": 10.22
+      },
+      {
+        "test": "gateShapes",
+        "passed": true,
+        "seconds": 8.53
+      },
+      {
+        "test": "geometry",
+        "passed": true,
+        "seconds": 9.59
+      },
+      {
+        "test": "grains",
+        "passed": true,
+        "seconds": 8.52
+      },
+      {
+        "test": "growth",
+        "passed": true,
+        "seconds": 15.88
+      },
+      {
+        "test": "guided",
+        "passed": true,
+        "seconds": 12.25
+      },
+      {
+        "test": "hallBar",
+        "passed": true,
+        "seconds": 11.61
+      },
+      {
+        "test": "headless",
+        "passed": false,
+        "seconds": 7.56,
+        "initialFailure": "Incompatible local NumPy and h5py binaries",
+        "retestPassed": true
+      },
+      {
+        "test": "heatDevice",
+        "passed": true,
+        "seconds": 11.14
+      },
+      {
+        "test": "hetero",
+        "passed": true,
+        "seconds": 10.56
+      },
+      {
+        "test": "homo",
+        "passed": true,
+        "seconds": 9.64
+      },
+      {
+        "test": "ice_workshop",
+        "passed": true,
+        "seconds": 12.64
+      },
+      {
+        "test": "identify",
+        "passed": true,
+        "seconds": 9.38
+      },
+      {
+        "test": "impactField",
+        "passed": true,
+        "seconds": 9.11
+      },
+      {
+        "test": "inspector",
+        "passed": true,
+        "seconds": 9.97
+      },
+      {
+        "test": "interfaces",
+        "passed": true,
+        "seconds": 8.03
+      },
+      {
+        "test": "inverse_lab",
+        "passed": true,
+        "seconds": 23.92
+      },
+      {
+        "test": "io_controls",
+        "passed": true,
+        "seconds": 8.23
+      },
+      {
+        "test": "ion_flight",
+        "passed": true,
+        "seconds": 26.11
+      },
+      {
+        "test": "ionEtch",
+        "passed": true,
+        "seconds": 16.75
+      },
+      {
+        "test": "ivBalance",
+        "passed": true,
+        "seconds": 18.67
+      },
+      {
+        "test": "journal",
+        "passed": true,
+        "seconds": 12.03
+      },
+      {
+        "test": "junctionSG",
+        "passed": true,
+        "seconds": 10.89
+      },
+      {
+        "test": "kinetic",
+        "passed": true,
+        "seconds": 29.03
+      },
+      {
+        "test": "lab_languages",
+        "passed": true,
+        "seconds": 29.58
+      },
+      {
+        "test": "labBook",
+        "passed": true,
+        "seconds": 9.84
+      },
+      {
+        "test": "laserMelt",
+        "passed": true,
+        "seconds": 18.06
+      },
+      {
+        "test": "layers",
+        "passed": true,
+        "seconds": 27.53
+      },
+      {
+        "test": "layout",
+        "passed": true,
+        "seconds": 26.86
+      },
+      {
+        "test": "lesson",
+        "passed": true,
+        "seconds": 37.24
+      },
+      {
+        "test": "linear",
+        "passed": true,
+        "seconds": 11.56
+      },
+      {
+        "test": "litho_languages",
+        "passed": true,
+        "seconds": 24.92
+      },
+      {
+        "test": "locos",
+        "passed": true,
+        "seconds": 12.72
+      },
+      {
+        "test": "macro_files",
+        "passed": true,
+        "seconds": 44.5
+      },
+      {
+        "test": "macro_session",
+        "passed": true,
+        "seconds": 14.41
+      },
+      {
+        "test": "macros",
+        "passed": true,
+        "seconds": 12.42
+      },
+      {
+        "test": "mask_roundtrip",
+        "passed": true,
+        "seconds": 18.78
+      },
+      {
+        "test": "maskEdit",
+        "passed": true,
+        "seconds": 26.39
+      },
+      {
+        "test": "maskLayout",
+        "passed": true,
+        "seconds": 16.77
+      },
+      {
+        "test": "maskRules",
+        "passed": true,
+        "seconds": 10.03
+      },
+      {
+        "test": "massoud",
+        "passed": true,
+        "seconds": 9.17
+      },
+      {
+        "test": "materials",
+        "passed": true,
+        "seconds": 8.22
+      },
+      {
+        "test": "mbe_front",
+        "passed": true,
+        "seconds": 16.84
+      },
+      {
+        "test": "mbe_program",
+        "passed": true,
+        "seconds": 20.38
+      },
+      {
+        "test": "mbe_structure",
+        "passed": true,
+        "seconds": 20.91
+      },
+      {
+        "test": "measureImport",
+        "passed": true,
+        "seconds": 11.66
+      },
+      {
+        "test": "mesh1",
+        "passed": true,
+        "seconds": 7.14
+      },
+      {
+        "test": "mesh3",
+        "passed": true,
+        "seconds": 9.89
+      },
+      {
+        "test": "metalLife",
+        "passed": true,
+        "seconds": 9.48
+      },
+      {
+        "test": "metals",
+        "passed": true,
+        "seconds": 9.22
+      },
+      {
+        "test": "meter",
+        "passed": true,
+        "seconds": 29.94
+      },
+      {
+        "test": "mobility",
+        "passed": true,
+        "seconds": 7.67
+      },
+      {
+        "test": "mutual",
+        "passed": true,
+        "seconds": 10.3
+      },
+      {
+        "test": "nano_languages",
+        "passed": true,
+        "seconds": 16.61
+      },
+      {
+        "test": "nano_validation",
+        "passed": true,
+        "seconds": 12.97
+      },
+      {
+        "test": "navigation",
+        "passed": true,
+        "seconds": 36.51
+      },
+      {
+        "test": "next_plan",
+        "passed": true,
+        "seconds": 6.92
+      },
+      {
+        "test": "nitrides",
+        "passed": true,
+        "seconds": 12.59
+      },
+      {
+        "test": "node_table",
+        "passed": true,
+        "seconds": 15.72
+      },
+      {
+        "test": "observation",
+        "passed": true,
+        "seconds": 93.56
+      },
+      {
+        "test": "oxide",
+        "passed": true,
+        "seconds": 12.0
+      },
+      {
+        "test": "oxideAging",
+        "passed": true,
+        "seconds": 16.02
+      },
+      {
+        "test": "pairFlow",
+        "passed": true,
+        "seconds": 15.34
+      },
+      {
+        "test": "pattern_ui",
+        "passed": true,
+        "seconds": 55.83
+      },
+      {
+        "test": "pearson",
+        "passed": true,
+        "seconds": 17.41
+      },
+      {
+        "test": "pecvd",
+        "passed": true,
+        "seconds": 14.49
+      },
+      {
+        "test": "phases",
+        "passed": true,
+        "seconds": 11.97
+      },
+      {
+        "test": "photo_spectrum",
+        "passed": true,
+        "seconds": 23.01
+      },
+      {
+        "test": "photoCell",
+        "passed": true,
+        "seconds": 10.31
+      },
+      {
+        "test": "photoFilm",
+        "passed": true,
+        "seconds": 11.64
+      },
+      {
+        "test": "physics_languages",
+        "passed": true,
+        "seconds": 13.47
+      },
+      {
+        "test": "pilot",
+        "passed": true,
+        "seconds": 34.0
+      },
+      {
+        "test": "pinStorage",
+        "passed": true,
+        "seconds": 10.08
+      },
+      {
+        "test": "planarIV",
+        "passed": true,
+        "seconds": 10.12
+      },
+      {
+        "test": "plates",
+        "passed": true,
+        "seconds": 15.92
+      },
+      {
+        "test": "platformLab",
+        "passed": true,
+        "seconds": 10.28
+      },
+      {
+        "test": "pnCurve",
+        "passed": true,
+        "seconds": 9.66
+      },
+      {
+        "test": "poissonFV",
+        "passed": true,
+        "seconds": 10.53
+      },
+      {
+        "test": "powerCell",
+        "passed": true,
+        "seconds": 10.66
+      },
+      {
+        "test": "print_queue",
+        "passed": true,
+        "seconds": 68.95
+      },
+      {
+        "test": "print_title",
+        "passed": true,
+        "seconds": 89.16
+      },
+      {
+        "test": "probeBench",
+        "passed": true,
+        "seconds": 11.38
+      },
+      {
+        "test": "profile_open",
+        "passed": true,
+        "seconds": 16.78
+      },
+      {
+        "test": "profileFit",
+        "passed": true,
+        "seconds": 7.69
+      },
+      {
+        "test": "profiles",
+        "passed": true,
+        "seconds": 7.88
+      },
+      {
+        "test": "projects",
+        "passed": true,
+        "seconds": 10.36
+      },
+      {
+        "test": "pulse_heat",
+        "passed": true,
+        "seconds": 19.98
+      },
+      {
+        "test": "pulses",
+        "passed": true,
+        "seconds": 10.41
+      },
+      {
+        "test": "pvd_trace",
+        "passed": true,
+        "seconds": 32.41
+      },
+      {
+        "test": "qualification_ui",
+        "passed": true,
+        "seconds": 46.33
+      },
+      {
+        "test": "quantumCharge",
+        "passed": true,
+        "seconds": 8.39
+      },
+      {
+        "test": "radiation_ui",
+        "passed": true,
+        "seconds": 42.19
+      },
+      {
+        "test": "ranges",
+        "passed": true,
+        "seconds": 10.72
+      },
+      {
+        "test": "regrow",
+        "passed": true,
+        "seconds": 9.08
+      },
+      {
+        "test": "reliability",
+        "passed": true,
+        "seconds": 14.09
+      },
+      {
+        "test": "replayLab",
+        "passed": true,
+        "seconds": 9.53
+      },
+      {
+        "test": "research_languages",
+        "passed": true,
+        "seconds": 13.97
+      },
+      {
+        "test": "reviewer",
+        "passed": true,
+        "seconds": 124.26
+      },
+      {
+        "test": "rfeBridge",
+        "passed": true,
+        "seconds": 7.64
+      },
+      {
+        "test": "roadmap",
+        "passed": true,
+        "seconds": 5.53
+      },
+      {
+        "test": "route",
+        "passed": true,
+        "seconds": 7.25
+      },
+      {
+        "test": "rta",
+        "passed": true,
+        "seconds": 7.42
+      },
+      {
+        "test": "section_stats",
+        "passed": true,
+        "seconds": 17.3
+      },
+      {
+        "test": "segregation",
+        "passed": true,
+        "seconds": 7.52
+      },
+      {
+        "test": "sensitivityLab",
+        "passed": true,
+        "seconds": 7.72
+      },
+      {
+        "test": "seriesLab",
+        "passed": true,
+        "seconds": 15.36
+      },
+      {
+        "test": "services",
+        "passed": false,
+        "seconds": 9.61,
+        "initialFailure": "Ambiguous HPGL export selector",
+        "retestPassed": true
+      },
+      {
+        "test": "sheets",
+        "passed": true,
+        "seconds": 6.66
+      },
+      {
+        "test": "sic",
+        "passed": true,
+        "seconds": 6.22
+      },
+      {
+        "test": "sic_pairs",
+        "passed": true,
+        "seconds": 25.47
+      },
+      {
+        "test": "sic_ui",
+        "passed": true,
+        "seconds": 17.36
+      },
+      {
+        "test": "sige",
+        "passed": true,
+        "seconds": 9.98
+      },
+      {
+        "test": "silicide",
+        "passed": true,
+        "seconds": 14.91
+      },
+      {
+        "test": "silicon",
+        "passed": true,
+        "seconds": 9.97
+      },
+      {
+        "test": "simsSrp",
+        "passed": true,
+        "seconds": 8.2
+      },
+      {
+        "test": "simulators",
+        "passed": true,
+        "seconds": 16.03
+      },
+      {
+        "test": "solids",
+        "passed": true,
+        "seconds": 9.25
+      },
+      {
+        "test": "solver_bench",
+        "passed": true,
+        "seconds": 19.61
+      },
+      {
+        "test": "solver_cache",
+        "passed": true,
+        "seconds": 19.12
+      },
+      {
+        "test": "sort_ui",
+        "passed": true,
+        "seconds": 52.95
+      },
+      {
+        "test": "space_lab",
+        "passed": true,
+        "seconds": 24.56
+      },
+      {
+        "test": "specimen",
+        "passed": true,
+        "seconds": 17.56
+      },
+      {
+        "test": "sputter",
+        "passed": true,
+        "seconds": 10.67
+      },
+      {
+        "test": "squareWell",
+        "passed": true,
+        "seconds": 8.64
+      },
+      {
+        "test": "stoichiometry",
+        "passed": true,
+        "seconds": 8.36
+      },
+      {
+        "test": "stressFilm",
+        "passed": true,
+        "seconds": 8.31
+      },
+      {
+        "test": "structure",
+        "passed": true,
+        "seconds": 8.94
+      },
+      {
+        "test": "target",
+        "passed": true,
+        "seconds": 9.42
+      },
+      {
+        "test": "ted",
+        "passed": true,
+        "seconds": 8.61
+      },
+      {
+        "test": "testKeys",
+        "passed": true,
+        "seconds": 8.7
+      },
+      {
+        "test": "thermo",
+        "passed": true,
+        "seconds": 8.95
+      },
+      {
+        "test": "tilt",
+        "passed": true,
+        "seconds": 25.39
+      },
+      {
+        "test": "time_step",
+        "passed": true,
+        "seconds": 8.09
+      },
+      {
+        "test": "tradeoff",
+        "passed": true,
+        "seconds": 8.25
+      },
+      {
+        "test": "transport_languages",
+        "passed": true,
+        "seconds": 17.55
+      },
+      {
+        "test": "trapRates",
+        "passed": true,
+        "seconds": 7.58
+      },
+      {
+        "test": "trench",
+        "passed": true,
+        "seconds": 9.45
+      },
+      {
+        "test": "uncertainty",
+        "passed": true,
+        "seconds": 10.5
+      },
+      {
+        "test": "unifiedMu",
+        "passed": true,
+        "seconds": 9.59
+      },
+      {
+        "test": "validateModel",
+        "passed": true,
+        "seconds": 11.61
+      },
+      {
+        "test": "variableD",
+        "passed": true,
+        "seconds": 11.3
+      },
+      {
+        "test": "vector_pdf",
+        "passed": true,
+        "seconds": 91.62
+      },
+      {
+        "test": "verticalBjt",
+        "passed": true,
+        "seconds": 8.74
+      },
+      {
+        "test": "view_controls",
+        "passed": true,
+        "seconds": 10.62
+      },
+      {
+        "test": "volume",
+        "passed": true,
+        "seconds": 8.25
+      },
+      {
+        "test": "wafer",
+        "passed": true,
+        "seconds": 9.36
+      },
+      {
+        "test": "wafer_ui",
+        "passed": true,
+        "seconds": 51.44
+      },
+      {
+        "test": "wetSi",
+        "passed": true,
+        "seconds": 12.45
+      },
+      {
+        "test": "win_reader",
+        "passed": true,
+        "seconds": 11.48
+      },
+      {
+        "test": "window_plan",
+        "passed": true,
+        "seconds": 55.33
+      },
+      {
+        "test": "wire_ui",
+        "passed": true,
+        "seconds": 52.59
+      },
+      {
+        "test": "wireDot",
+        "passed": true,
+        "seconds": 11.53
+      },
+      {
+        "test": "xrd",
+        "passed": true,
+        "seconds": 9.69
+      },
+      {
+        "test": "yeeFilm",
+        "passed": true,
+        "seconds": 11.91
+      }
+    ]
+  },
+  "verificationScripts": [
+    {
+      "test": "verify",
+      "passed": true,
+      "seconds": 108.24
+    },
+    {
+      "test": "verify_abort",
+      "passed": true,
+      "seconds": 1.84
+    },
+    {
+      "test": "verify_amorphous",
+      "passed": true,
+      "seconds": 1.16
+    },
+    {
+      "test": "verify_atoi",
+      "passed": true,
+      "seconds": 18.36
+    },
+    {
+      "test": "verify_chop",
+      "passed": true,
+      "seconds": 5.38
+    },
+    {
+      "test": "verify_clock",
+      "passed": true,
+      "seconds": 2.02
+    },
+    {
+      "test": "verify_cmp_double",
+      "passed": true,
+      "seconds": 2.81
+    },
+    {
+      "test": "verify_copy",
+      "passed": true,
+      "seconds": 6.44
+    },
+    {
+      "test": "verify_cumin",
+      "passed": true,
+      "seconds": 7.72
+    },
+    {
+      "test": "verify_doc_window",
+      "passed": true,
+      "seconds": 2.47
+    },
+    {
+      "test": "verify_doses",
+      "passed": true,
+      "seconds": 35.48
+    },
+    {
+      "test": "verify_dpow",
+      "passed": true,
+      "seconds": 2.66
+    },
+    {
+      "test": "verify_electrical",
+      "passed": true,
+      "seconds": 40.64
+    },
+    {
+      "test": "verify_end_abort",
+      "passed": true,
+      "seconds": 2.19
+    },
+    {
+      "test": "verify_epi",
+      "passed": true,
+      "seconds": 33.25
+    },
+    {
+      "test": "verify_epi_kernel",
+      "passed": true,
+      "seconds": 11.41
+    },
+    {
+      "test": "verify_extrema",
+      "passed": true,
+      "seconds": 2.61
+    },
+    {
+      "test": "verify_fcompare",
+      "passed": true,
+      "seconds": 6.34
+    },
+    {
+      "test": "verify_films",
+      "passed": true,
+      "seconds": 71.38
+    },
+    {
+      "test": "verify_find",
+      "passed": true,
+      "seconds": 20.17
+    },
+    {
+      "test": "verify_fortran",
+      "passed": true,
+      "seconds": 7.2
+    },
+    {
+      "test": "verify_fscale",
+      "passed": true,
+      "seconds": 16.91
+    },
+    {
+      "test": "verify_icmp",
+      "passed": true,
+      "seconds": 33.22
+    },
+    {
+      "test": "verify_idiv",
+      "passed": true,
+      "seconds": 4.34
+    },
+    {
+      "test": "verify_implant",
+      "passed": true,
+      "seconds": 7.64
+    },
+    {
+      "test": "verify_index",
+      "passed": true,
+      "seconds": 9.78
+    },
+    {
+      "test": "verify_init",
+      "passed": true,
+      "seconds": 8.24
+    },
+    {
+      "test": "verify_intrinsics",
+      "passed": true,
+      "seconds": 1.44
+    },
+    {
+      "test": "verify_itoa",
+      "passed": true,
+      "seconds": 42.72
+    },
+    {
+      "test": "verify_junctions",
+      "passed": true,
+      "seconds": 36.94
+    },
+    {
+      "test": "verify_macoff",
+      "passed": true,
+      "seconds": 1.8
+    },
+    {
+      "test": "verify_math",
+      "passed": true,
+      "seconds": 22.56
+    },
+    {
+      "test": "verify_memops",
+      "passed": true,
+      "seconds": 17.33
+    },
+    {
+      "test": "verify_mobility",
+      "passed": true,
+      "seconds": 12.78
+    },
+    {
+      "test": "verify_optim",
+      "passed": true,
+      "seconds": 29.42
+    },
+    {
+      "test": "verify_output",
+      "passed": true,
+      "seconds": 3.27
+    },
+    {
+      "test": "verify_oxid1",
+      "passed": true,
+      "seconds": 2.7
+    },
+    {
+      "test": "verify_oxid2",
+      "passed": true,
+      "seconds": 6.5
+    },
+    {
+      "test": "verify_oxidation",
+      "passed": true,
+      "seconds": 59.08
+    },
+    {
+      "test": "verify_oxitri",
+      "passed": true,
+      "seconds": 2.75
+    },
+    {
+      "test": "verify_paint",
+      "passed": true,
+      "seconds": 2.78
+    },
+    {
+      "test": "verify_physics",
+      "passed": true,
+      "seconds": 7.51
+    },
+    {
+      "test": "verify_poisson",
+      "passed": true,
+      "seconds": 38.99
+    },
+    {
+      "test": "verify_portable",
+      "passed": true,
+      "seconds": 5.91
+    },
+    {
+      "test": "verify_print",
+      "passed": true,
+      "seconds": 17.26
+    },
+    {
+      "test": "verify_print_job",
+      "passed": true,
+      "seconds": 4.22
+    },
+    {
+      "test": "verify_print_window",
+      "passed": true,
+      "seconds": 3.41
+    },
+    {
+      "test": "verify_queue",
+      "passed": true,
+      "seconds": 2.24
+    },
+    {
+      "test": "verify_ranges",
+      "passed": true,
+      "seconds": 14.58
+    },
+    {
+      "test": "verify_reader",
+      "passed": true,
+      "seconds": 5.95
+    },
+    {
+      "test": "verify_ref_real",
+      "passed": true,
+      "seconds": 40.39
+    },
+    {
+      "test": "verify_resttl",
+      "passed": true,
+      "seconds": 4.14
+    },
+    {
+      "test": "verify_rounding",
+      "passed": true,
+      "seconds": 5.17
+    },
+    {
+      "test": "verify_rterr",
+      "passed": true,
+      "seconds": 1.36
+    },
+    {
+      "test": "verify_split",
+      "passed": true,
+      "seconds": 12.72
+    },
+    {
+      "test": "verify_sprintf",
+      "passed": true,
+      "seconds": 26.67
+    },
+    {
+      "test": "verify_start_dialog",
+      "passed": true,
+      "seconds": 4.25
+    },
+    {
+      "test": "verify_strerror",
+      "passed": true,
+      "seconds": 3.77
+    },
+    {
+      "test": "verify_strings",
+      "passed": true,
+      "seconds": 10.83
+    },
+    {
+      "test": "verify_strtod",
+      "passed": true,
+      "seconds": 14.39
+    },
+    {
+      "test": "verify_thermal",
+      "passed": true,
+      "seconds": 8.64
+    },
+    {
+      "test": "verify_thermal_calls",
+      "passed": true,
+      "seconds": 1.03
+    },
+    {
+      "test": "verify_threshold",
+      "passed": true,
+      "seconds": 27.12
+    },
+    {
+      "test": "verify_timeline",
+      "passed": true,
+      "seconds": 1.19
+    },
+    {
+      "test": "verify_vector",
+      "passed": true,
+      "seconds": 10.94
+    },
+    {
+      "test": "verify_windows",
+      "passed": true,
+      "seconds": 1.28
+    },
+    {
+      "test": "verify_writer",
+      "passed": true,
+      "seconds": 1.76
+    }
+  ],
+  "restricted": {
+    "host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "physicalCores": 6,
+      "logicalCores": 12,
+      "ramMiB": 12106
+    },
+    "kind": "restricted-process",
+    "version": "0.74.1",
+    "cpuAffinityCount": 2,
+    "capMiB": 1024,
+    "profile": "compact",
+    "runs": [
+      {
+        "id": 2309,
+        "scenario": "start",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 4047,
+            "lagMs": 89,
+            "fileReadMs": 0,
+            "heap": 4366512,
+            "nodes": 1710,
+            "listeners": 242,
+            "documents": 2,
+            "clickMs": 420
+          },
+          {
+            "readyMs": 2630,
+            "lagMs": 0,
+            "fileReadMs": 0,
+            "heap": 4515420,
+            "nodes": 1710,
+            "listeners": 242,
+            "documents": 2,
+            "clickMs": 325
+          },
+          {
+            "readyMs": 1846,
+            "lagMs": 0,
+            "fileReadMs": 0,
+            "heap": 4517008,
+            "nodes": 1710,
+            "listeners": 242,
+            "documents": 2,
+            "clickMs": 184
+          },
+          {
+            "readyMs": 1363,
+            "lagMs": 0,
+            "fileReadMs": 0,
+            "heap": 4513504,
+            "nodes": 1710,
+            "listeners": 242,
+            "documents": 2,
+            "clickMs": 184
+          },
+          {
+            "readyMs": 1519,
+            "lagMs": 0,
+            "fileReadMs": 0,
+            "heap": 4537228,
+            "nodes": 1710,
+            "listeners": 242,
+            "documents": 2,
+            "clickMs": 187
+          }
+        ],
+        "cpuMs": 18734,
+        "polls": 391,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 0,
+        "launchMs": 4047,
+        "peakMiB": 467.4,
+        "commitMiB": 553.5,
+        "maxLagMs": 89,
+        "maxClickMs": 420,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 0,
+        "listenersDelta": 0,
+        "heapDelta": 170716,
+        "numeric": "238d13c013f5e56b03f06358ea599f86611547a1988457032a775830b789c272",
+        "view": null
+      },
+      {
+        "id": 2319,
+        "scenario": "project",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 2381,
+            "lagMs": 45,
+            "fileReadMs": 0,
+            "heap": 10376296,
+            "nodes": 1195,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 379
+          },
+          {
+            "readyMs": 421,
+            "lagMs": 50,
+            "fileReadMs": 28.200000002980232,
+            "heap": 11318296,
+            "nodes": 1442,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 204
+          },
+          {
+            "readyMs": 420,
+            "lagMs": 71,
+            "fileReadMs": 36.20000000298023,
+            "heap": 11423000,
+            "nodes": 1464,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 221
+          },
+          {
+            "readyMs": 445,
+            "lagMs": 71,
+            "fileReadMs": 28.100000001490116,
+            "heap": 11473880,
+            "nodes": 1486,
+            "listeners": 196,
+            "documents": 2,
+            "clickMs": 215
+          },
+          {
+            "readyMs": 1118,
+            "lagMs": 146,
+            "fileReadMs": 66.39999999850988,
+            "heap": 11481616,
+            "nodes": 1370,
+            "listeners": 198,
+            "documents": 2,
+            "clickMs": 213
+          }
+        ],
+        "cpuMs": 10078,
+        "polls": 227,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 0,
+        "launchMs": 2381,
+        "peakMiB": 479.0,
+        "commitMiB": 626.1,
+        "maxLagMs": 146,
+        "maxClickMs": 379,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 175,
+        "listenersDelta": 33,
+        "heapDelta": 1105320,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": null
+      },
+      {
+        "id": 2329,
+        "scenario": "oxidation",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 1667,
+            "lagMs": 119,
+            "fileReadMs": 0,
+            "heap": 5183760,
+            "nodes": 3585,
+            "listeners": 824,
+            "documents": 2,
+            "clickMs": 500
+          },
+          {
+            "readyMs": 1485,
+            "lagMs": 290,
+            "fileReadMs": 0,
+            "heap": 5269388,
+            "nodes": 3683,
+            "listeners": 838,
+            "documents": 2,
+            "clickMs": 263
+          },
+          {
+            "readyMs": 1309,
+            "lagMs": 290,
+            "fileReadMs": 0,
+            "heap": 5366040,
+            "nodes": 3694,
+            "listeners": 839,
+            "documents": 2,
+            "clickMs": 287
+          },
+          {
+            "readyMs": 777,
+            "lagMs": 290,
+            "fileReadMs": 0,
+            "heap": 5397556,
+            "nodes": 3705,
+            "listeners": 840,
+            "documents": 2,
+            "clickMs": 254
+          },
+          {
+            "readyMs": 613,
+            "lagMs": 290,
+            "fileReadMs": 0,
+            "heap": 5412992,
+            "nodes": 3716,
+            "listeners": 841,
+            "documents": 2,
+            "clickMs": 293
+          }
+        ],
+        "cpuMs": 19188,
+        "polls": 381,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 8068,
+        "launchMs": 4800,
+        "peakMiB": 502.3,
+        "commitMiB": 598.0,
+        "maxLagMs": 290,
+        "maxClickMs": 500,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 17,
+        "heapDelta": 229232,
+        "numeric": "416c282c0a45a52bca320be0e277e1bde7de934ca79c49f8676313518602af25",
+        "view": null
+      },
+      {
+        "id": 2339,
+        "scenario": "active",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 1046,
+            "lagMs": 82,
+            "fileReadMs": 0,
+            "heap": 9083480,
+            "nodes": 1185,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 435
+          },
+          {
+            "readyMs": 733,
+            "lagMs": 129,
+            "fileReadMs": 0,
+            "heap": 4987576,
+            "nodes": 1277,
+            "listeners": 191,
+            "documents": 2,
+            "clickMs": 254
+          },
+          {
+            "readyMs": 754,
+            "lagMs": 129,
+            "fileReadMs": 0,
+            "heap": 5039176,
+            "nodes": 1288,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 350
+          },
+          {
+            "readyMs": 738,
+            "lagMs": 129,
+            "fileReadMs": 0,
+            "heap": 5070760,
+            "nodes": 1299,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 274
+          },
+          {
+            "readyMs": 646,
+            "lagMs": 146,
+            "fileReadMs": 0,
+            "heap": 5082940,
+            "nodes": 1310,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 250
+          }
+        ],
+        "cpuMs": 12766,
+        "polls": 283,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 0,
+        "launchMs": 2973,
+        "peakMiB": 511.1,
+        "commitMiB": 684.4,
+        "maxLagMs": 146,
+        "maxClickMs": 435,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 125,
+        "listenersDelta": 16,
+        "heapDelta": -4000540,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": null
+      },
+      {
+        "id": 2349,
+        "scenario": "cancel",
+        "passed": true,
+        "readings": [
+          {
+            "cancelMs": 8.800000004470348,
+            "readyMs": 2695,
+            "lagMs": 87,
+            "fileReadMs": 0,
+            "heap": 5074556,
+            "nodes": 1179,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 389
+          },
+          {
+            "cancelMs": 9.200000002980232,
+            "readyMs": 3205,
+            "lagMs": 158,
+            "fileReadMs": 0,
+            "heap": 5125392,
+            "nodes": 1193,
+            "listeners": 179,
+            "documents": 2,
+            "clickMs": 466
+          },
+          {
+            "cancelMs": 13.200000002980232,
+            "readyMs": 3275,
+            "lagMs": 201,
+            "fileReadMs": 0,
+            "heap": 5154568,
+            "nodes": 1204,
+            "listeners": 180,
+            "documents": 2,
+            "clickMs": 262
+          },
+          {
+            "cancelMs": 14,
+            "readyMs": 2028,
+            "lagMs": 201,
+            "fileReadMs": 0,
+            "heap": 5166448,
+            "nodes": 1215,
+            "listeners": 181,
+            "documents": 2,
+            "clickMs": 209
+          },
+          {
+            "cancelMs": 9,
+            "readyMs": 3120,
+            "lagMs": 201,
+            "fileReadMs": 0,
+            "heap": 5188380,
+            "nodes": 1226,
+            "listeners": 182,
+            "documents": 2,
+            "clickMs": 186
+          }
+        ],
+        "cpuMs": 17156,
+        "polls": 472,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 3489,
+        "peakMiB": 503.7,
+        "commitMiB": 686.5,
+        "maxLagMs": 201,
+        "maxClickMs": 466,
+        "maxInputMs": 0,
+        "maxCancelMs": 14,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 47,
+        "listenersDelta": 4,
+        "heapDelta": 113824,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "214caca8e4c34972c3a50e2d7c8a057cdc41e634c67d01de2741e36aced35321"
+      },
+      {
+        "id": 2359,
+        "scenario": "history",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 635,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 4935264,
+            "nodes": 1177,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 202
+          },
+          {
+            "readyMs": 335,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 5010004,
+            "nodes": 1196,
+            "listeners": 179,
+            "documents": 2,
+            "clickMs": 175
+          },
+          {
+            "readyMs": 271,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 5040388,
+            "nodes": 1207,
+            "listeners": 180,
+            "documents": 2,
+            "clickMs": 182
+          },
+          {
+            "readyMs": 259,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 5056572,
+            "nodes": 1218,
+            "listeners": 181,
+            "documents": 2,
+            "clickMs": 167
+          },
+          {
+            "readyMs": 236,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 5059424,
+            "nodes": 1229,
+            "listeners": 182,
+            "documents": 2,
+            "clickMs": 169
+          }
+        ],
+        "cpuMs": 8516,
+        "polls": 224,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 3385,
+        "peakMiB": 448.8,
+        "commitMiB": 557.2,
+        "maxLagMs": 72,
+        "maxClickMs": 202,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 52,
+        "listenersDelta": 4,
+        "heapDelta": 124160,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "9f48e0ae20528ed1e52d3f0c5a68fb22b1e79c5daeb0d12fb3d8da15fb033004"
+      },
+      {
+        "id": 2369,
+        "scenario": "wafer",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 771,
+            "lagMs": 30,
+            "fileReadMs": 0,
+            "heap": 4952952,
+            "nodes": 1179,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 161
+          },
+          {
+            "readyMs": 535,
+            "lagMs": 46,
+            "fileReadMs": 0,
+            "heap": 5034148,
+            "nodes": 1193,
+            "listeners": 179,
+            "documents": 2,
+            "clickMs": 121
+          },
+          {
+            "readyMs": 521,
+            "lagMs": 46,
+            "fileReadMs": 0,
+            "heap": 5054472,
+            "nodes": 1204,
+            "listeners": 180,
+            "documents": 2,
+            "clickMs": 128
+          },
+          {
+            "readyMs": 591,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 5057116,
+            "nodes": 1215,
+            "listeners": 181,
+            "documents": 2,
+            "clickMs": 129
+          },
+          {
+            "readyMs": 620,
+            "lagMs": 72,
+            "fileReadMs": 0,
+            "heap": 5064684,
+            "nodes": 1226,
+            "listeners": 182,
+            "documents": 2,
+            "clickMs": 160
+          }
+        ],
+        "cpuMs": 10359,
+        "polls": 256,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2403,
+        "peakMiB": 449.2,
+        "commitMiB": 573.2,
+        "maxLagMs": 72,
+        "maxClickMs": 161,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 47,
+        "listenersDelta": 4,
+        "heapDelta": 111732,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "3f19d747c3e1145be9dbd5e93df201a7f17b5ec67a047abd4c5399d691c32661"
+      },
+      {
+        "id": 2379,
+        "scenario": "section",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 577,
+            "lagMs": 18,
+            "fileReadMs": 0,
+            "heap": 4891708,
+            "nodes": 1179,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 192
+          },
+          {
+            "readyMs": 217,
+            "lagMs": 18,
+            "fileReadMs": 0,
+            "heap": 4965436,
+            "nodes": 1193,
+            "listeners": 179,
+            "documents": 2,
+            "clickMs": 120
+          },
+          {
+            "readyMs": 188,
+            "lagMs": 18,
+            "fileReadMs": 0,
+            "heap": 5002116,
+            "nodes": 1204,
+            "listeners": 180,
+            "documents": 2,
+            "clickMs": 169
+          },
+          {
+            "readyMs": 172,
+            "lagMs": 18,
+            "fileReadMs": 0,
+            "heap": 5002972,
+            "nodes": 1215,
+            "listeners": 181,
+            "documents": 2,
+            "clickMs": 121
+          },
+          {
+            "readyMs": 172,
+            "lagMs": 18,
+            "fileReadMs": 0,
+            "heap": 5031712,
+            "nodes": 1226,
+            "listeners": 182,
+            "documents": 2,
+            "clickMs": 129
+          }
+        ],
+        "cpuMs": 6688,
+        "polls": 210,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2370,
+        "peakMiB": 437.8,
+        "commitMiB": 586.7,
+        "maxLagMs": 18,
+        "maxClickMs": 192,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 47,
+        "listenersDelta": 4,
+        "heapDelta": 140004,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "44f55ce09a054dfd319e181596c346c817161e2e79af9d5ca8827bbc836c171d"
+      },
+      {
+        "id": 2389,
+        "scenario": "profiles",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 1263,
+            "lagMs": 88,
+            "fileReadMs": 0,
+            "heap": 5866248,
+            "nodes": 1967,
+            "listeners": 355,
+            "documents": 2,
+            "clickMs": 296
+          },
+          {
+            "readyMs": 558,
+            "lagMs": 88,
+            "fileReadMs": 0,
+            "heap": 5958196,
+            "nodes": 1982,
+            "listeners": 356,
+            "documents": 2,
+            "clickMs": 286
+          },
+          {
+            "readyMs": 567,
+            "lagMs": 88,
+            "fileReadMs": 0,
+            "heap": 5985664,
+            "nodes": 1993,
+            "listeners": 357,
+            "documents": 2,
+            "clickMs": 243
+          },
+          {
+            "readyMs": 571,
+            "lagMs": 88,
+            "fileReadMs": 0,
+            "heap": 5991232,
+            "nodes": 2004,
+            "listeners": 358,
+            "documents": 2,
+            "clickMs": 396
+          },
+          {
+            "readyMs": 616,
+            "lagMs": 88,
+            "fileReadMs": 0,
+            "heap": 5995140,
+            "nodes": 2015,
+            "listeners": 359,
+            "documents": 2,
+            "clickMs": 245
+          }
+        ],
+        "cpuMs": 15922,
+        "polls": 324,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 1463,
+        "launchMs": 5555,
+        "peakMiB": 481.8,
+        "commitMiB": 676.6,
+        "maxLagMs": 88,
+        "maxClickMs": 396,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 48,
+        "listenersDelta": 4,
+        "heapDelta": 128892,
+        "numeric": "67e53767cd10c125a7e4708dadd6999de5413ffbe202f30282d594df93d7488f",
+        "view": "37deca959bc7e52ec42dff8a6699ad361a05b3bd2b6ab18d8c3bee9e2e1009c9"
+      },
+      {
+        "id": 2399,
+        "scenario": "sims",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 142,
+            "readyMs": 905,
+            "lagMs": 57,
+            "fileReadMs": 7.149400000000242,
+            "heap": 5014664,
+            "nodes": 1179,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 212
+          },
+          {
+            "inputMs": 94,
+            "readyMs": 303,
+            "lagMs": 57,
+            "fileReadMs": 3.545900000000074,
+            "heap": 5087808,
+            "nodes": 1193,
+            "listeners": 179,
+            "documents": 2,
+            "clickMs": 261
+          },
+          {
+            "inputMs": 111,
+            "readyMs": 362,
+            "lagMs": 57,
+            "fileReadMs": 3.573500000000422,
+            "heap": 5130540,
+            "nodes": 1209,
+            "listeners": 180,
+            "documents": 2,
+            "clickMs": 151
+          },
+          {
+            "inputMs": 106,
+            "readyMs": 282,
+            "lagMs": 62,
+            "fileReadMs": 3.017399999999725,
+            "heap": 5134100,
+            "nodes": 1220,
+            "listeners": 181,
+            "documents": 2,
+            "clickMs": 160
+          },
+          {
+            "inputMs": 97,
+            "readyMs": 319,
+            "lagMs": 62,
+            "fileReadMs": 2.3156999999991967,
+            "heap": 5155372,
+            "nodes": 1231,
+            "listeners": 182,
+            "documents": 2,
+            "clickMs": 181
+          }
+        ],
+        "cpuMs": 9234,
+        "polls": 247,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2926,
+        "peakMiB": 445.2,
+        "commitMiB": 588.4,
+        "maxLagMs": 62,
+        "maxClickMs": 261,
+        "maxInputMs": 142,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 52,
+        "listenersDelta": 4,
+        "heapDelta": 140708,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "8f1aadedf1b93270763245b0fc97eb810c2fe52ac73c9fb632f1307d2da801c6"
+      },
+      {
+        "id": 2409,
+        "scenario": "gds",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 406,
+            "readyMs": 919,
+            "lagMs": 108,
+            "fileReadMs": 27.7166000000002,
+            "heap": 5324904,
+            "nodes": 1184,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 185
+          },
+          {
+            "inputMs": 250,
+            "readyMs": 405,
+            "lagMs": 108,
+            "fileReadMs": 4.050799999999981,
+            "heap": 5402828,
+            "nodes": 1198,
+            "listeners": 179,
+            "documents": 2,
+            "clickMs": 177
+          },
+          {
+            "inputMs": 284,
+            "readyMs": 515,
+            "lagMs": 120,
+            "fileReadMs": 5.213300000000345,
+            "heap": 5447904,
+            "nodes": 1209,
+            "listeners": 180,
+            "documents": 2,
+            "clickMs": 120
+          },
+          {
+            "inputMs": 258,
+            "readyMs": 438,
+            "lagMs": 120,
+            "fileReadMs": 3.089600000000246,
+            "heap": 5467636,
+            "nodes": 1220,
+            "listeners": 181,
+            "documents": 2,
+            "clickMs": 107
+          },
+          {
+            "inputMs": 245,
+            "readyMs": 416,
+            "lagMs": 120,
+            "fileReadMs": 3.4940999999998894,
+            "heap": 5488988,
+            "nodes": 1231,
+            "listeners": 182,
+            "documents": 2,
+            "clickMs": 153
+          }
+        ],
+        "cpuMs": 9766,
+        "polls": 246,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2480,
+        "peakMiB": 466.0,
+        "commitMiB": 598.6,
+        "maxLagMs": 120,
+        "maxClickMs": 185,
+        "maxInputMs": 406,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 47,
+        "listenersDelta": 4,
+        "heapDelta": 164084,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "c1e2fe3782c3088af90b94c7ced686ef75df6f247e1ac7c7cbedb9fd19173efc"
+      },
+      {
+        "id": 2419,
+        "scenario": "draft",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 664,
+            "readyMs": 747,
+            "lagMs": 49,
+            "fileReadMs": 0,
+            "heap": 6389924,
+            "nodes": 1317,
+            "listeners": 178,
+            "documents": 2,
+            "clickMs": 283
+          },
+          {
+            "inputMs": 470,
+            "readyMs": 515,
+            "lagMs": 87,
+            "fileReadMs": 0,
+            "heap": 6528284,
+            "nodes": 1417,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 180
+          },
+          {
+            "inputMs": 407,
+            "readyMs": 444,
+            "lagMs": 87,
+            "fileReadMs": 0,
+            "heap": 6572660,
+            "nodes": 1428,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 198
+          },
+          {
+            "inputMs": 446,
+            "readyMs": 488,
+            "lagMs": 87,
+            "fileReadMs": 0,
+            "heap": 6588924,
+            "nodes": 1439,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 174
+          },
+          {
+            "inputMs": 399,
+            "readyMs": 432,
+            "lagMs": 87,
+            "fileReadMs": 0,
+            "heap": 6609800,
+            "nodes": 1450,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 162
+          }
+        ],
+        "cpuMs": 11297,
+        "polls": 254,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2958,
+        "peakMiB": 453.3,
+        "commitMiB": 587.6,
+        "maxLagMs": 87,
+        "maxClickMs": 283,
+        "maxInputMs": 664,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 133,
+        "listenersDelta": 17,
+        "heapDelta": 219876,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "e688a059c3ac043d1ba208efc3d16c895e2bd1a04bde0ac531f1a3c02ae89b71"
+      },
+      {
+        "id": 2429,
+        "scenario": "language",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 505,
+            "lagMs": 141,
+            "fileReadMs": 0,
+            "heap": 5062800,
+            "nodes": 2380,
+            "listeners": 504,
+            "documents": 2,
+            "clickMs": 379
+          },
+          {
+            "readyMs": 220,
+            "lagMs": 141,
+            "fileReadMs": 0,
+            "heap": 5227568,
+            "nodes": 2622,
+            "listeners": 518,
+            "documents": 2,
+            "clickMs": 171
+          },
+          {
+            "readyMs": 204,
+            "lagMs": 141,
+            "fileReadMs": 0,
+            "heap": 5287788,
+            "nodes": 2633,
+            "listeners": 519,
+            "documents": 2,
+            "clickMs": 187
+          },
+          {
+            "readyMs": 301,
+            "lagMs": 141,
+            "fileReadMs": 0,
+            "heap": 5298624,
+            "nodes": 2644,
+            "listeners": 520,
+            "documents": 2,
+            "clickMs": 209
+          },
+          {
+            "readyMs": 332,
+            "lagMs": 141,
+            "fileReadMs": 0,
+            "heap": 5310164,
+            "nodes": 2655,
+            "listeners": 521,
+            "documents": 2,
+            "clickMs": 193
+          }
+        ],
+        "cpuMs": 10031,
+        "polls": 249,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 4148,
+        "launchMs": 3332,
+        "peakMiB": 445.5,
+        "commitMiB": 540.2,
+        "maxLagMs": 141,
+        "maxClickMs": 379,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 275,
+        "listenersDelta": 17,
+        "heapDelta": 247364,
+        "numeric": "fac0b655c9d612aa52331133b52e28f2f6101340aeb288b55e95d1ab682f74e1",
+        "view": "b1b4ee37e218b666ba035532cb7396cefbba341efd81c8ff272c6f192cc7f95a"
+      },
+      {
+        "id": 2439,
+        "scenario": "csv",
+        "passed": true,
+        "readings": [
+          {
+            "readyMs": 161,
+            "lagMs": 98,
+            "fileReadMs": 0,
+            "heap": 4093580,
+            "nodes": 1171,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 420
+          },
+          {
+            "readyMs": 93,
+            "lagMs": 98,
+            "fileReadMs": 0,
+            "heap": 4929988,
+            "nodes": 1269,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 179
+          },
+          {
+            "readyMs": 71,
+            "lagMs": 98,
+            "fileReadMs": 0,
+            "heap": 4966768,
+            "nodes": 1280,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 173
+          },
+          {
+            "readyMs": 71,
+            "lagMs": 98,
+            "fileReadMs": 0,
+            "heap": 4996060,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 157
+          },
+          {
+            "readyMs": 79,
+            "lagMs": 98,
+            "fileReadMs": 0,
+            "heap": 5003648,
+            "nodes": 1302,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 179
+          }
+        ],
+        "cpuMs": 7328,
+        "polls": 225,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2738,
+        "peakMiB": 444.4,
+        "commitMiB": 555.6,
+        "maxLagMs": 98,
+        "maxClickMs": 420,
+        "maxInputMs": 0,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 30,
+        "heapDelta": 910068,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "01efe8a605a2859b97be99b613a7fe3ff1a4737d4ea4556f73c99de3e3d95c6e"
+      },
+      {
+        "id": 2449,
+        "scenario": "mesh",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 2444,
+            "readyMs": 2446,
+            "lagMs": 2390,
+            "fileReadMs": 0,
+            "heap": 11275672,
+            "nodes": 1171,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 1656
+          },
+          {
+            "inputMs": 1150,
+            "readyMs": 1150,
+            "lagMs": 2390,
+            "fileReadMs": 0,
+            "heap": 4998984,
+            "nodes": 1269,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 542
+          },
+          {
+            "inputMs": 1424,
+            "readyMs": 1424,
+            "lagMs": 2390,
+            "fileReadMs": 0,
+            "heap": 5036304,
+            "nodes": 1280,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 672
+          },
+          {
+            "inputMs": 1485,
+            "readyMs": 1485,
+            "lagMs": 2390,
+            "fileReadMs": 0,
+            "heap": 5066820,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 528
+          },
+          {
+            "inputMs": 1486,
+            "readyMs": 1486,
+            "lagMs": 2390,
+            "fileReadMs": 0,
+            "heap": 5074980,
+            "nodes": 1302,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 487
+          }
+        ],
+        "cpuMs": 14641,
+        "polls": 536,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 6331,
+        "peakMiB": 441.2,
+        "commitMiB": 558.2,
+        "maxLagMs": 2390,
+        "maxClickMs": 1656,
+        "maxInputMs": 2444,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 30,
+        "heapDelta": -6200692,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "6ce1bcb743aca76eabcf19c710a0790abd2dbdb8d04b8932c05e544cfcbb515a"
+      },
+      {
+        "id": 2459,
+        "scenario": "search",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 687,
+            "readyMs": 688,
+            "lagMs": 542,
+            "fileReadMs": 0,
+            "heap": 4142704,
+            "nodes": 1171,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 2121
+          },
+          {
+            "inputMs": 495,
+            "readyMs": 495,
+            "lagMs": 542,
+            "fileReadMs": 0,
+            "heap": 4980728,
+            "nodes": 1269,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 464
+          },
+          {
+            "inputMs": 286,
+            "readyMs": 286,
+            "lagMs": 542,
+            "fileReadMs": 0,
+            "heap": 5017740,
+            "nodes": 1280,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 280
+          },
+          {
+            "inputMs": 211,
+            "readyMs": 211,
+            "lagMs": 542,
+            "fileReadMs": 0,
+            "heap": 5047728,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 529
+          },
+          {
+            "inputMs": 291,
+            "readyMs": 291,
+            "lagMs": 542,
+            "fileReadMs": 0,
+            "heap": 5060136,
+            "nodes": 1302,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 322
+          }
+        ],
+        "cpuMs": 11734,
+        "polls": 450,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 10749,
+        "peakMiB": 393.4,
+        "commitMiB": 531.3,
+        "maxLagMs": 542,
+        "maxClickMs": 2121,
+        "maxInputMs": 687,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 30,
+        "heapDelta": 917432,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "14264f9e872dc9f954e05e7fdeb30f7bffcb4c01e0817570f46b58671f8e17e7"
+      },
+      {
+        "id": 2469,
+        "scenario": "report",
+        "passed": true,
+        "readings": [
+          {
+            "fileRoundTripMs": 39.503600000000006,
+            "inputMs": 175,
+            "readyMs": 220,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 4089584,
+            "nodes": 1171,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 457
+          },
+          {
+            "fileRoundTripMs": 12.563799999999901,
+            "inputMs": 113,
+            "readyMs": 132,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 4966624,
+            "nodes": 1269,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 224
+          },
+          {
+            "fileRoundTripMs": 13.094599999999446,
+            "inputMs": 96,
+            "readyMs": 117,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 5024368,
+            "nodes": 1280,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 223
+          },
+          {
+            "fileRoundTripMs": 16.785100000000057,
+            "inputMs": 101,
+            "readyMs": 124,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 5050056,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 252
+          },
+          {
+            "fileRoundTripMs": 37.270800000000236,
+            "inputMs": 128,
+            "readyMs": 171,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 5058960,
+            "nodes": 1302,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 198
+          }
+        ],
+        "cpuMs": 7375,
+        "polls": 226,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 3309,
+        "peakMiB": 435.9,
+        "commitMiB": 582.5,
+        "maxLagMs": 63,
+        "maxClickMs": 457,
+        "maxInputMs": 175,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 30,
+        "heapDelta": 969376,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "cd744b3225afe27192a3218a21f40fe35d9e1b8cf7850ca1b4a6e81667defa57"
+      },
+      {
+        "id": 2479,
+        "scenario": "macro",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 243,
+            "readyMs": 248,
+            "lagMs": 198,
+            "fileReadMs": 0,
+            "heap": 4108864,
+            "nodes": 1171,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 996
+          },
+          {
+            "inputMs": 148,
+            "readyMs": 148,
+            "lagMs": 198,
+            "fileReadMs": 0,
+            "heap": 4949792,
+            "nodes": 1269,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 245
+          },
+          {
+            "inputMs": 74,
+            "readyMs": 74,
+            "lagMs": 198,
+            "fileReadMs": 0,
+            "heap": 4986532,
+            "nodes": 1280,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 890
+          },
+          {
+            "inputMs": 57,
+            "readyMs": 58,
+            "lagMs": 198,
+            "fileReadMs": 0,
+            "heap": 5015852,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 273
+          },
+          {
+            "inputMs": 60,
+            "readyMs": 60,
+            "lagMs": 198,
+            "fileReadMs": 0,
+            "heap": 5024020,
+            "nodes": 1302,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 408
+          }
+        ],
+        "cpuMs": 8797,
+        "polls": 249,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 4106,
+        "peakMiB": 428.9,
+        "commitMiB": 562.7,
+        "maxLagMs": 198,
+        "maxClickMs": 996,
+        "maxInputMs": 243,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 30,
+        "heapDelta": 915156,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "38aab390912af08800cc2069471ac866576d2c65d48daa08171f9615a74734cf"
+      },
+      {
+        "id": 2489,
+        "scenario": "materials",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 10,
+            "readyMs": 11,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 4105772,
+            "nodes": 1171,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 387
+          },
+          {
+            "inputMs": 9,
+            "readyMs": 9,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 4944424,
+            "nodes": 1269,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 254
+          },
+          {
+            "inputMs": 15,
+            "readyMs": 15,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 4998152,
+            "nodes": 1280,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 233
+          },
+          {
+            "inputMs": 20,
+            "readyMs": 20,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 5024820,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 218
+          },
+          {
+            "inputMs": 7,
+            "readyMs": 7,
+            "lagMs": 63,
+            "fileReadMs": 0,
+            "heap": 5032652,
+            "nodes": 1302,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 175
+          }
+        ],
+        "cpuMs": 7141,
+        "polls": 190,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 2823,
+        "peakMiB": 417.5,
+        "commitMiB": 562.5,
+        "maxLagMs": 63,
+        "maxClickMs": 387,
+        "maxInputMs": 20,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 131,
+        "listenersDelta": 30,
+        "heapDelta": 926880,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "d8530f0835429fd62e8ca962438dc9b590d39a40365cc3b9ee9876e3dbece65b"
+      },
+      {
+        "id": 2499,
+        "scenario": "warm",
+        "passed": true,
+        "readings": [
+          {
+            "inputMs": 418,
+            "readyMs": 419,
+            "lagMs": 57,
+            "fileReadMs": 0,
+            "heap": 4115520,
+            "nodes": 1177,
+            "listeners": 165,
+            "documents": 2,
+            "clickMs": 404
+          },
+          {
+            "inputMs": 163,
+            "readyMs": 164,
+            "lagMs": 57,
+            "fileReadMs": 0,
+            "heap": 4996240,
+            "nodes": 1275,
+            "listeners": 192,
+            "documents": 2,
+            "clickMs": 162
+          },
+          {
+            "inputMs": 184,
+            "readyMs": 184,
+            "lagMs": 57,
+            "fileReadMs": 0,
+            "heap": 5060568,
+            "nodes": 1286,
+            "listeners": 193,
+            "documents": 2,
+            "clickMs": 203
+          },
+          {
+            "inputMs": 167,
+            "readyMs": 167,
+            "lagMs": 57,
+            "fileReadMs": 0,
+            "heap": 5102536,
+            "nodes": 1291,
+            "listeners": 194,
+            "documents": 2,
+            "clickMs": 196
+          },
+          {
+            "inputMs": 226,
+            "readyMs": 226,
+            "lagMs": 57,
+            "fileReadMs": 0,
+            "heap": 5127200,
+            "nodes": 1313,
+            "listeners": 195,
+            "documents": 2,
+            "clickMs": 189
+          }
+        ],
+        "cpuMs": 8531,
+        "polls": 238,
+        "samples": 5,
+        "processes": 6,
+        "compact": true,
+        "cache": 0,
+        "recentChars": 228,
+        "launchMs": 3219,
+        "peakMiB": 426.1,
+        "commitMiB": 587.8,
+        "maxLagMs": 57,
+        "maxClickMs": 404,
+        "maxInputMs": 418,
+        "maxCancelMs": 0,
+        "frameDocuments": 1,
+        "blankDocuments": 2,
+        "documents": 2,
+        "nodesDelta": 136,
+        "listenersDelta": 30,
+        "heapDelta": 1011680,
+        "numeric": "f59d8a23845f3fc89c37c066c7ea42e791d259d78223bd70aa2edb3d94c6e93d",
+        "view": "1d1e271407b4ed5c72a48cb0ab6897288c8173c5b77b7d9ffaf019f9d366f908"
+      }
+    ],
+    "htmlSHA256": "b0285e934984f154814e0a71dc6a32f500af517c7b5c892d3c03821b5f64c179"
+  },
+  "installedWindowsIdle": [
+    {
+      "phase": "after-project-open",
+      "elapsedMs": 12064.6653,
+      "cpuPercentOfCore": 0.6259518861248473,
+      "workingSetMiB": [
+        400.1328125,
+        392.5234375,
+        392.5546875,
+        378.921875,
+        378.0859375,
+        378.10546875
+      ]
+    },
+    {
+      "phase": "after-labs-close",
+      "elapsedMs": 12054.4883,
+      "cpuPercentOfCore": 1.4787852919480609,
+      "workingSetMiB": [
+        569.23828125,
+        569.46484375,
+        569.46484375,
+        486.5390625,
+        486.5390625,
+        486.5390625
+      ]
+    }
+  ]
+}
