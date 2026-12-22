@@ -159,6 +159,14 @@ const io=(()=>{
     }
     bad();
   }
+  function cStrtod(ptr,end){
+    const len=cLength(ptr);
+    let s='';
+    for(let i=0;i<len;i+=4096)s+=String.fromCharCode(...B.subarray(ptr+i,ptr+Math.min(i+4096,len)));
+    const [value,used]=winDecimal(s);
+    if(end)view.setUint32(end,ptr+used,true);
+    return value;
+  }
   function cAtoi(ptr){
     // 6061C classification table: only HT..CR and ASCII space, then 0..9.
     let c=B[ptr];
@@ -551,7 +559,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

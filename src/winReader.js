@@ -1,6 +1,35 @@
 'use strict';
 // Watcom IsReal_ (0xB914) accepts incomplete mantissas. Conversion is a
 // separate strtod_ step. Keep lexical acceptance distinct from physical bounds.
+// BEGIN Watcom decimal
+function winDecimal(s){
+ const m=/^[ \t-\r]*([+-]?)([0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eEdD]([+-]?[0-9]+))?/.exec(s);
+ if(!m)return [0,0];
+ const end=m[0].length,point=m[2].indexOf('.');
+ const digits=m[2].replace('.','').replace(/^0+/,'');
+ if(!digits)return [0,end];
+ let exponent=Number(m[3]||0)-(point<0?0:m[2].length-point-1)+Math.max(0,digits.length-17);
+ const head=digits.slice(0,17),kept=head.replace(/0+$/,'');
+ exponent+=head.length-kept.length;
+ if(exponent< -325)return [0,end];
+ // The original integer conversion rounds halfway cases upwards.
+ let x=Number(kept);
+ if(kept.length>=16){
+  const n=BigInt(kept);
+  if(BigInt(x)<n&&2n*(n-BigInt(x))===1n<<BigInt(n.toString(2).length-53))x+=2*Number(n-BigInt(x));
+ }
+ if(exponent>308)x=Infinity;
+ else{
+  let k=Math.abs(exponent),scale=1;
+  if(k>308){x/=1e216;k-=216}
+  for(const power of [216,108,54,27,14,8,4,1]){
+   while(k>=power){scale*=Number('1e'+power);k-=power}
+  }
+  x=exponent<0?x/scale:x*scale;
+ }
+ return [m[1]==='-'?-x:x,end];
+}
+// END Watcom decimal
 function winReal(s){
  let point=false,exp=false,occupied=false,power=0;
  for(const c of s){
@@ -84,11 +113,11 @@ function winRead(source){
       if(!field.varied)issue('VOID',line,start,last,value);
       field.empty=true;field.number=0;
      }else if(!winReal(v))issue('REAL',line,start,last,value);
-     else field.number=Math.fround(parseFloat(v)||0);
+     else field.number=Math.fround(winDecimal(v)[0]);
     }else if(type==='F'){field.number=strings++}
     else if(type==='I'){
      if(!/^[+-]?\d*$/.test(v))issue('INT',line,start,last,value);
-     else field.number=Math.trunc(Math.fround(parseFloat(v)||0));
+     else field.number=Math.trunc(Math.fround(winDecimal(v)[0]));
     }else if(type==='L'){
      if(!['TRUE','FALSE'].includes(v))issue('BOOL',line,start,last,value);
      else field.number=+(v==='TRUE');

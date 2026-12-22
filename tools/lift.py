@@ -68,6 +68,7 @@ def operand(x, fp):
     return x
 
 runtime = {
+    'strtod_':'s[--t]=io.cStrtod(eax,edx)',
     **{op:f's[--t]=io.stackMath("{op}",esp); esp+={16 if op=="pow_" else 8}' for op in ('fabs_','log_','log2_','log10_','exp_','pow_')},
     **{op:f's[--t]=io.splitDouble("{op}",esp); esp+={8 if op=="floor_" else 12}' for op in ('floor_','modf_','frexp_')},
     'ltoa_':'[eax,edx]=io.cItoa(eax,edx,ebx,true,true)', 'ultoa_':'[eax,edx]=io.cItoa(eax,edx,ebx,false,true)',
@@ -242,6 +243,7 @@ function invoke(name,args=[]){
     import json
     from watcom_errors import messages
     yield 'const watcomMessages='+json.dumps(messages(data),separators=(',',':'))+';'
+    yield Path("src/winReader.js").read_text(encoding="utf-8-sig").split("// BEGIN Watcom decimal")[1].split("// END Watcom decimal")[0]
     yield Path("tools/records.js").read_text(encoding="utf-8-sig")
     # Only the constant pools and model tables, no executable instructions.
     yield '''function loadCommon(offset,encoded){

@@ -680,3 +680,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Direct x87 Fortran intrinsics
 
 `python tools/verify_intrinsics.py` tests 1,030 inputs through IF@ABS, EXP, LOG, LOG2 and LOG10 and their double-precision aliases. Each pair shares one entry address. A second x87 value checks stack preservation. The error probes stop at RTErr_ and separately record the resumed diagnostic path. LOG2 reports CP-01 directly. LOG and LOG10 distinguish zero and negative arguments before CP-01. Numeric regressions in `tests/series_memory.cjs` use relative tolerance 2e-15 on this sample.
+
+### Decimal input (strtod_)
+
+`python tools/verify_strtod.py` records 498 Win386 return values and end pointers. The lifted runtime and Win386 command reader share `winDecimal`. It keeps 17 significant digits, rolls back incomplete exponents and scales with the original decimal powers. The conversion accepts D exponents even though the separate IsReal_ lexical check for commands does not. Tests compare stored doubles byte-for-byte, including signed underflow. The runtime does not mirror errno.

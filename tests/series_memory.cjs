@@ -636,3 +636,17 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert(max<2e-15);
  console.log(rows.length,'Fortran x87 intrinsics and diagnostics, max relative error',max);
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const rows=require('./watcom_strtod.json');
+ for(const [s,n,hex] of rows){
+  buf.write(s+'\0',0x90000,'ascii');
+  const value=io.cStrtod(0x90000,0x90203);
+  assert.equal(buf.readUInt32LE(0x90203),0x90000+n,s);
+  assert.equal(io.cStrtod(0x90000,0),value);
+  buf.writeDoubleLE(value,0x90100);
+  assert.equal(buf.toString('hex',0x90100,0x90108),hex,s);
+ }
+ console.log(rows.length,'Watcom strtod values and end pointers matched');
+}
