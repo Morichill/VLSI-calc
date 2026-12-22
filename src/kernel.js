@@ -471,6 +471,21 @@ const io=(()=>{
     const flags=I[0x7e6c4>>2]|=0x20;
     return {code,line:'*ERR* '+text,resume:!!(flags&0x80)};
   }
+  function intrinsic(fn,x){
+    const value=({ABS:Math.abs,EXP:Math.exp,LOG:Math.log,LOG2:Math.log2,LOG10:Math.log10})[fn](x);
+    if(Number.isFinite(value))return value;
+    if(!Number.isFinite(x))bad();
+    const math=fn==='EXP'?0x8104:(x===0?0x1080:0x1040)+({LOG:10,LOG2:9,LOG10:11})[fn];
+    const code=fn==='EXP'?0x1801:fn==='LOG2'?0x600:x===0?0x1903:0x1900;
+    io.onRuntimeError?.(code,math,x);
+    for(const n of code===0x600?[code]:[code,0x600]){
+      const diag=io.lastRuntimeError=runtimeError(n);
+      io.trace?.push(['RTErr',math,n]);
+      io.runtimeMessage?.(diag.line);
+      if(!diag.resume){io.runtimeStop?.(diag.line);return value}
+    }
+    return 0;
+  }
   function dpow(x,y){
     const value=Math.pow(x,y);
     const code=x===0?0:x<0&&!Number.isInteger(y)?1:!Number.isFinite(value)?2:null;
@@ -581,7 +596,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

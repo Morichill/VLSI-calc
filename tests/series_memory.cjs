@@ -609,3 +609,30 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  assert(max<2e-15);
  console.log(rows.length,'Watcom real math calls, maximum relative error',max);
 }
+
+{
+ const {io,I}=require('../src/kernel')();
+ const rows=require('./watcom_intrinsics.json');
+ let max=0;
+ for(const [op,x,expected,events,code,resume] of rows){
+  const fn=op.replace(/^IF@D?/,'');
+  const messages=[];
+  let error;
+  io.onRuntimeError=(id,math)=>error=[id,math];
+  io.runtimeMessage=s=>messages.push(s);
+  I[0x7e6c4>>2]=0;
+  const result=io.intrinsic(fn,x);
+  if(code===null){
+   assert.equal(error,undefined);
+   if(expected===0)assert.equal(result,expected);
+   else max=Math.max(max,Math.abs((result-expected)/expected));
+  }else{
+   assert.deepEqual(error,[code,events[0]]);
+   assert.deepEqual(messages,resume[1].slice(0,1));
+   messages.length=0;I[0x7e6c4>>2]=0x80;
+   assert.equal(io.intrinsic(fn,x),resume[0]);assert.deepEqual(messages,resume[1]);
+  }
+ }
+ assert(max<2e-15);
+ console.log(rows.length,'Fortran x87 intrinsics and diagnostics, max relative error',max);
+}

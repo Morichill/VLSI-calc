@@ -676,3 +676,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Watcom elementary functions
 
 `python tools/verify_math.py` compares 575 finite-domain calls to fabs_, log_, log2_, log10_, exp_ and pow_ with the Win386 image. The C ABI consumes one double or two for pow_. fabs_ also clears the sign bit in the stack argument. `node tests/series_memory.cjs` checks the slot bytes, exact zeros and relative error below 2e-15 for these samples. Math-library rounding, exceptional operands and errno are not fully emulated.
+
+### Direct x87 Fortran intrinsics
+
+`python tools/verify_intrinsics.py` tests 1,030 inputs through IF@ABS, EXP, LOG, LOG2 and LOG10 and their double-precision aliases. Each pair shares one entry address. A second x87 value checks stack preservation. The error probes stop at RTErr_ and separately record the resumed diagnostic path. LOG2 reports CP-01 directly. LOG and LOG10 distinguish zero and negative arguments before CP-01. Numeric regressions in `tests/series_memory.cjs` use relative tolerance 2e-15 on this sample.
