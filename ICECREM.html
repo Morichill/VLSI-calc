@@ -521,7 +521,7 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 </div>
 <div id="toolShelf" role="toolbar">
   <button id="shelfPrev" data-i="up" data-tip="shelfPrev"></button>
-  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="activeAreas" data-t="activeAreas"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
+  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="activeAreas" data-t="activeAreas"></button><button id="wireLab" data-t="wireLab"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
   <button id="shelfNext" data-i="down" data-tip="shelfNext"></button>
 </div>
 <main>
@@ -690,7 +690,25 @@ const io=(()=>{
     }else B.copyWithin(dst,arg,arg+n);
     return [dst,op==='memmove_'&&arg!==dst?16:arg];
   }
-  function cItoa(value,dst,radix,signed){
+  function splitDouble(op,sp){
+    const x=view.getFloat64(sp,true);
+    if(op==='floor_')return Math.floor(x);
+    const dst=at(sp+8);
+    if(op==='modf_'){
+      const i=Math.trunc(x);
+      view.setFloat64(dst,i,true);
+      return x-i;
+    }
+    // Win386 replaces the exponent bits even for nonzero subnormals.
+    const temp=new DataView(new ArrayBuffer(8));
+    temp.setFloat64(0,x,true);
+    const hi=temp.getUint32(4,true);
+    view.setInt32(dst,x===0?0:((hi>>>20)&2047)-1022,true);
+    if(x===0)return x;
+    temp.setUint32(4,(hi&0x800fffff)|0x3fe00000,true);
+    return temp.getFloat64(0,true);
+  }
+  function cItoa(value,dst,radix,signed,long=false){
     if(!Number.isInteger(radix)||radix<2||radix>36||!Number.isInteger(dst)||dst<0)bad();
     const num=signed&&radix===10?value|0:value>>>0;
     const digits=num.toString(radix);
@@ -698,7 +716,7 @@ const io=(()=>{
     for(let i=0;i<digits.length;i++)B[dst+i]=digits.charCodeAt(i);
     B[dst+digits.length]=0;
     // Last division leaves the most significant digit in EDX.
-    return [dst,parseInt(digits[num<0?1:0],radix)];
+    return [dst,long?digits.charCodeAt(num<0?1:0):parseInt(digits[num<0?1:0],radix)];
   }
   function cCopy(dst,src,n){
     const bounded=n!==undefined;
@@ -1117,7 +1135,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -49795,7 +49813,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
+function labSheet({name,title,hint,fields,run,view,file,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -49805,8 +49823,8 @@ function labSheet({name,title,hint,fields,run,view,file,areas,implant,transport,
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(areas||implant||transport||coating||litho||physics||device||nano||research||course){
-    (areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
+  if(wires||areas||implant||transport||coating||litho||physics||device||nano||research||course){
+    (wires?wireMenu:areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
@@ -56153,6 +56171,434 @@ function areaMenu(target){
 }
 strings.activeAreas='Активные области|Active areas|有源区';
 $('activeAreas').onclick=()=>labSheet(areaSheets[0]);
+
+'use strict';
+// Dimensions in nm. Sheet resistance in ohms, contact resistivity in ohm µm².
+const wireProcess=(()=>{
+ const ok=labCheck,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const sum=a=>a.reduce((s,x)=>s+x,0),avg=a=>sum(a)/a.length;
+ const format='VLSI-wire/1',dims=['width','length','depth','pitch','gap'];
+ function geometry(p){
+  const n=p.n;
+  ok(Number.isInteger(n)&&n>=3&&n<=7&&n%2===1&&Number.isInteger(p.pick)&&p.pick>=0&&p.pick<n*n);
+  ok(Number.isInteger(p.site)&&p.site>=0&&p.site<n*n);
+  ok(p.width>0&&p.length>0&&p.pitch>p.width&&p.depth>0&&p.gap>0&&p.void>=0&&p.void<1);
+  const measured=p.profile?JSON.parse(p.profile):[];
+  ok(Array.isArray(measured)&&(!measured.length||measured.length===n*n));
+  const parts=arr(n*n,id=>{
+   if(measured.length)ok(Array.isArray(measured[id])&&measured[id].length===2);
+   const [w,t]=measured[id]||[p.width,p.depth];
+   ok([w,t].every(Number.isFinite)&&w>0&&w<p.pitch&&t>0&&t<1e6);
+   const x=(id%n+.5)*p.pitch,y=Math.floor(id/n)*(p.length+p.gap);
+   const fraction=id===p.site?p.void:0,defect=w*t*fraction;
+   const area=w*t-defect,insulator=(p.pitch-w)*t;
+   // Rectangles [xmin,ymin,xmax,ymax]. V1 follows M1, M2 may be misregistered.
+   const via=Math.min(w,p.length)*p.via,cy=y+p.length/2;
+   const layers={M1:[x-w/2,y,x+w/2,y+p.length],V1:[x-via/2,cy-via/2,x+via/2,cy+via/2],
+    M2:[x-w/2+p.offset,y,x+w/2+p.offset,y+p.length]};
+   const overlap=contactArea(layers);
+   ok(overlap>0,'Обрыв V1, полигон |Open via at polygon |通孔断开，编号 '.split('|').map(v=>v+id).join('|'));
+   return {id,x,y,w,t,area,layers,overlap,insulator,defect,voidVolume:defect*p.length/4,
+    net:p.net,levels:['M1','V1','M2'],polygon:[[x-w/2,y],[x+w/2,y],[x+w/2,y+p.length],[x-w/2,y+p.length]]};
+  });
+  for(const a of parts){
+   const col=a.id%n,row=Math.floor(a.id/n);
+   a.neighbors=parts.filter(b=>b!==a&&Math.abs(col-b.id%n)+Math.abs(row-Math.floor(b.id/n))===1).map(b=>b.id);
+   a.density=(a.w+sum(a.neighbors.map(j=>parts[j].w)))/(5*p.pitch);
+  }
+  return parts;
+ }
+ function contactArea({M1,V1,M2}){
+  if(!M1||!V1||!M2)return 0;
+  const span=i=>Math.max(0,Math.min(M1[i+2],V1[i+2],M2[i+2])-Math.max(M1[i],V1[i],M2[i]));
+  return span(0)*span(1);
+ }
+ function assemble(parts,p){
+  const nodes=parts.flatMap(a=>['M1','M2'].map(layer=>({pin:layer+'.'+a.id,layer,net:a.net,id:a.id})));
+  const edges=[];
+  for(const a of parts){
+   if(contactArea(a.layers)>0)edges.push({from:'M1.'+a.id,to:'M2.'+a.id,via:a.id,net:a.net});
+   for(const k of a.neighbors)if(k>a.id){
+    const layer=k===a.id+1?'M1.':'M2.';
+    edges.push({from:layer+a.id,to:layer+k,net:a.net});
+   }
+  }
+  return {nodes,edges,open:parts.filter(a=>!contactArea(a.layers)).map(a=>a.id)};
+ }
+ function audit(parts,p){
+  return parts.length===p.n*p.n&&parts.every((a,j)=>contactArea(a.layers)===a.overlap&&a.id===j&&a.net===p.net&&a.levels.join('/')==='M1/V1/M2'&&
+   Math.abs(a.area+a.insulator+a.defect-p.pitch*a.t)<=1e-8*p.pitch*a.t);
+ }
+ function mesh(p,a,outer=8){
+  return [[0,.375,outer],[.375,.625,24],[.625,1,outer]].flatMap(([start,end,n],j)=>
+    arr(n,k=>({x:(start+(k+.5)*(end-start)/n)*p.length,dx:p.length*(end-start)/n,
+     area:j===1?a.area:a.w*a.t})));
+ }
+ function rho(p,T){const r=p.rho*(1+p.alpha*(T-300));ok(r>0);return r}
+ // Exact transmission-line propagation within each constant section, open far end.
+ function strip(p,a,T,outer){
+  const cells=mesh(p,a,outer);
+  let admittance=0;
+  for(let j=cells.length-1;j>=0;j--){
+   const c=cells[j],r=p.sheet/a.w+rho(p,T)/c.area,g=a.w/(p.rc*1e6);
+   const y0=Math.sqrt(g/r),u=c.dx*Math.sqrt(r*g),t=Math.tanh(u);
+   c.transfer=1/Math.sqrt(r*g);
+   c.ratio=1/(Math.cosh(u)+admittance/y0*Math.sinh(u));
+   admittance=y0*(admittance+y0*t)/(y0+admittance*t);
+   c.Y=admittance;
+  }
+  const R=1/admittance;
+  let v=p.current*R;
+  cells.forEach((c,j)=>{
+   const end=v*c.ratio;
+   c.V=v;c.A=v*c.Y-end*(cells[j+1]?.Y||0);c.J=c.A*1e14/(a.w*c.dx);
+   v=end;
+  });
+  return {R,cells};
+ }
+ // Fixed depth slices. Once a throat closes, deposition stops below that throat.
+ function fill(p,a,T){
+  const n=48,h=a.t/n,v=p.speed*Math.exp(p.activation*11604.5*(1/300-1/T));
+  const side=v*p.side*(1+.25*a.density),times=arr(n,k=>(k+.5)/n);
+  const stop=side>0?a.w/(2*side*(1+p.lip)):Infinity;
+  const history=arr(17,j=>{
+   const time=p.seconds*j/16,t=Math.min(time,stop),bottom=Math.min(a.t,t*v);
+   const widths=times.map(z=>Math.max(0,a.w-2*side*t*(1+p.lip*(1-z))));
+   const free=widths.map((w,k)=>w*Math.max(0,Math.min(h,a.t-bottom-k*h)));
+   const volume=sum(free)*p.length;
+   return {time,bottom,widths,closed:time>=stop,volume,porosity:volume/(a.t*a.w*p.length)};
+  });
+  const last=history.at(-1),sidewall=(a.w-last.widths.at(-1))/2;
+  return {history,sidewall,voidVolume:last.closed?last.volume:0,seam:last.closed?a.t-last.bottom:0};
+ }
+ function cmp(p,a,T){
+  const removal=p.speed*p.seconds*p.pressure*(1+p.loading*(a.density-.5))*Math.sqrt(T/300);
+  const left=Math.max(0,a.t-removal),dish=Math.min(left,removal*a.w/(p.pitch+a.w));
+  return {removal,left,dish,step:left-dish,eps:1+(p.eps-1)*(1-p.pores)};
+ }
+ function lineR(p,a,T){
+  return sum(mesh(p,a).map(c=>rho(p,T)*c.dx/c.area));
+ }
+ // Four terminals (near/far on each conductor). Complex nodal Y, reciprocal pi sections.
+ function ports(p,a,T,f){
+  const w=2*Math.PI*f,l=p.length*1e-9,eps=8.8541878128e-12*p.eps;
+  const delta=Math.sqrt(rho(p,T)*1e-9/(Math.PI*f*1.25663706212e-6))*1e9;
+  const R=lineR(p,a,T)*Math.hypot(1,a.t/(2*delta));
+  const L=2e-7*l*Math.log1p(2*p.length/(a.w+a.t)),C=eps*l*a.w/p.gap;
+  const Cm=eps*l*a.t/(p.pitch-a.w),G=w*C*p.loss;
+  const Y=arr(4,()=>arr(4,()=>[0,0]));
+  function stamp(i,j,re,im){
+   for(const [a,b,k] of [[i,i,1],[j,j,1],[i,j,-1],[j,i,-1]])if(a>=0&&b>=0){
+    Y[a][b][0]+=k*re;Y[a][b][1]+=k*im;
+   }
+  }
+  const d=R*R+(w*L)**2;
+  for(const i of [0,2])stamp(i,i+1,R/d,-w*L/d);
+  for(const i of [0,1,2,3])stamp(i,-1,G/2,w*C/2);
+  for(const i of [0,1])stamp(i,i+2,w*Cm*p.loss/2,w*Cm/2);
+  return {f,R,L,C,Cm,G,Y,net:a.net};
+ }
+ // Solve grounded nodal system by elimination, returning residuals for every node.
+ function power(p,parts,T){
+  const n=parts.length,load=parts.map(a=>p.current*(1+(a.id===p.site?p.extra:0)));
+  let temp=parts.map(()=>T);
+  for(let step=0;step<80;step++){
+   const r=parts.map((a,j)=>lineR(p,a,temp[j])+p.rc*1e6/a.overlap);
+   const mat=parts.map((a,j)=>{
+    const row=Array(n+1).fill(0);
+    row[n]=load[j];row[j]=j%p.n===0?1/r[j]:0;
+    for(const k of a.neighbors){const g=2/(r[j]+r[k]);row[j]+=g;row[k]=-g}
+    return row;
+   });
+   for(let j=0;j<n;j++){
+    for(let i=j+1;i<n;i++)if(mat[i][j]){
+     const factor=mat[i][j]/mat[j][j];
+     for(let k=j;k<=n;k++)mat[i][k]-=factor*mat[j][k];
+    }
+   }
+   const drop=Array(n).fill(0);
+   for(let j=n-1;j>=0;j--){
+    let b=mat[j][n];
+    for(let k=j+1;k<n;k++)b-=drop[k]*mat[j][k];
+    drop[j]=b/mat[j][j];
+   }
+   const nodes=parts.map((a,j)=>{
+    const supply=j%p.n===0?drop[j]/r[j]:0;
+    const currents=a.neighbors.map(k=>2*(drop[j]-drop[k])/(r[j]+r[k]));
+    const heat=supply*supply*r[j]+sum(currents.map(x=>x*x*r[j]/2));
+    return {drop:drop[j],supply,currents,heat,T:temp[j],residual:supply+sum(currents)-load[j]};
+   });
+   const change=nodes.map((a,j)=>T+p.thermal*a.heat-temp[j]);
+   if(Math.max(...change.map(Math.abs))<1e-7)return nodes;
+   temp=temp.map((t,j)=>t+.65*change[j]);
+   ok(temp.every(t=>t<3000),'Перегрев сети|Grid overheated|电网过热');
+  }
+  ok(false,'Нет сходимости|No convergence|未收敛');
+ }
+ function evaluate(g,p,T,detail=false){
+  const parts=geometry(p),i=+p.mode;
+  ok(audit(parts,p));
+  const graph=g===4?power(p,parts,T):null;
+  const detailById=[];
+  const values=parts.map(a=>{
+   const area=a.w*p.length,idx=a.id;
+   let values,data;
+   if(g===0){
+    data=strip(p,a,T);
+    const {R,cells}=data,edge=cells[0],mean=p.current*1e14/area;
+    values=[R*area*1e-6,edge.transfer,edge.J,
+     8.617333262e-5*T*Math.log1p(p.richardson*T*T*area*1e-14/p.saturation),
+     R-p.rc*1e6/area,a.overlap,p.current*R,p.thermal*p.current**2*R,edge.J/mean,R];
+   }else if(g===1){
+    data=fill(p,a,T);
+    const end=data.history.at(-1),v=end.bottom/p.seconds;
+    values=[data.sidewall/a.t,Math.max(0,p.seedMin-data.sidewall),end.bottom,v,
+     1-Math.exp(-p.adsorb*p.seconds*a.w/(a.w+a.t)),p.bath/(1+p.adsorb*p.seconds*a.t/a.w),
+     data.voidVolume,data.seam,(a.w-end.widths[0])/2,
+     Math.sqrt(p.grain**2+p.speed*p.seconds*Math.exp(-p.activation*11604.5/T)*a.t)];
+   }else if(g===2){
+    data=cmp(p,a,T);
+    const {removal,left,dish,step,eps}=data;
+    values=[eps,Math.min(left,removal*p.pores),p.pores*left*(p.pitch-a.w)*p.length,
+     +(step>=p.stop),step,dish,Math.min(a.t,removal),a.density,left-p.stop,left?0:area];
+   }else if(g===3){
+    data=ports(p,a,T,p.freq);
+    const {R,L,C,Cm}=data,w=2*Math.PI*p.freq;
+    values=[Cm,C,R*a.w/p.length,L,2*Math.sqrt(L/(C+2*Cm)),
+     R*Cm*a.density,Cm/(C+Cm+p.shield*C),w*L/R,p.loss,
+     p.alpha/(1+p.alpha*(T-300))];
+   }else{
+    data=graph[idx];
+    const peak=Math.max(data.supply,...data.currents.map(Math.abs)),path=data.drop/(p.current*(1+(idx===p.site?p.extra:0)));
+    const c=p.cap*1e-12,t=p.pulse*1e-9;
+    values=[data.drop,peak,peak*1e14/a.area,Math.max(...data.currents)-Math.min(...data.currents),
+     path,data.drop*(-Math.expm1(-t/(path*c))),p.voltage/path,data.drop,
+     data.drop/Math.hypot(1,2*Math.PI*p.freq*path*c),data.T];
+   }
+   if(detail)detailById.push(data);
+   ok(Number.isFinite(values[i]));
+   return values[i];
+  });
+  return {parts,values,detailById};
+ }
+ function vary(p,key,factor){
+  const changed={...p,[key]:p[key]*factor};
+  if(p.profile&&(key==='depth'||key==='width')){
+   const a=JSON.parse(p.profile);
+   for(const pair of a)pair[key==='depth'?1:0]*=factor;
+   changed.profile=JSON.stringify(a);
+  }
+  return changed;
+ }
+ function rank(g,p,h=.01){
+  const f=(key,x)=>evaluate(g,vary(p,key,x),p.T).values[p.pick];
+  return dims.map(key=>{
+   let delta=key==='width'||key==='pitch'?Math.min(h,(p.pitch-Math.max(...geometry(p).map(a=>a.w)))/(2*p.pitch)):h;
+   if(key==='width'||key==='length'){
+    while(!feasible(vary(p,key,1-delta))&&delta>1e-8)delta*=.5;
+    if(delta<=1e-8)return {key,slope:null};
+   }
+   return {key,slope:(f(key,1+delta)-f(key,1-delta))/(2*delta)};
+  }).sort((a,b)=>Math.abs(b.slope)-Math.abs(a.slope));
+ }
+ function feasible(p){
+  const measured=p.profile?JSON.parse(p.profile):[];
+  return (measured.length?measured:[[p.width,p.depth]]).every(([w])=>
+   w<p.pitch&&Math.abs(p.offset)<(w+Math.min(w,p.length)*p.via)/2);
+ }
+ function run(g,p){
+  const {parts,values,detailById}=evaluate(g,p,p.T,true);
+  const a=parts[p.pick],detail=detailById[p.pick],max=values.indexOf(Math.max(...values));
+  const nominal=evaluate(g,{...p,profile:'',void:0,offset:0},p.T).values;
+  const rows=arr(9,i=>{
+   const T=300+(p.T-300)*i/8+(p.T===300?(i-4)*5:0);
+   return {T,value:evaluate(g,p,T).values[p.pick],rho:rho(p,T)};
+  });
+  const variants=[];
+  for(const key of dims)for(const d of [-1,1]){
+   const factor=1+d*p.spread/100,v=vary(p,key,factor);
+   if(v.width>=v.pitch||!feasible(v))continue;
+   variants.push({key,factor,value:evaluate(g,v,p.T).values[p.pick]});
+  }
+  const extraction=parts.map(b=>({polygon:b.id,net:b.net,model:ports(p,b,p.T,p.freq)}));
+  const spectrum=arr(9,j=>ports(p,a,p.T,p.freq*10**((j-4)*.5)));
+  const aging={format,group:g,parameters:{...p},parts,selected:a.id,current:p.current,temperature:p.T,
+   hot:g===4?detail.T:p.T,baseline:values[p.pick]};
+  return {network:assemble(parts,p),parts,values,nominal,detail,rows,variants,max,extraction,spectrum,aging,sensitivity:rank(g,p)};
+ }
+ return {contactArea,assemble,geometry,audit,mesh,rho,strip,fill,cmp,lineR,ports,power,evaluate,vary,rank,run};
+})();
+
+'use strict';
+const wireLabels=[
+ [
+  "Контакт к n-Si · удельное сопротивление · Ω·µm²|n-Si · apparent resistivity · Ω·µm²|n-Si表观电阻率 · Ω·µm²",
+  "Контакт к p-Si · длина переноса · nm|p-Si · transfer length · nm|p-Si传输长度 · nm",
+  "Контакт к SiGe · краевая плотность тока · A/cm²|SiGe · edge current density · A/cm²|SiGe边缘电流密度 · A/cm²",
+  "Контакт к SiC · высота барьера · eV|SiC · barrier · eV|SiC势垒 · eV",
+  "Контакт к GaN · сопротивление доступа · Ω|GaN · access resistance · Ω|GaN接入电阻 · Ω",
+  "Самосовмещённый контакт · площадь перекрытия · nm²|Self-aligned · overlap · nm²|自对准重叠面积 · nm²",
+  "Вольфрамовая пробка · падение напряжения · V|W plug · voltage · V|钨塞压降 · V",
+  "Кобальтовый контакт · локальный нагрев · K|Co · heating · K|钴接触温升 · K",
+  "Тыльный контакт · неравномерность тока · 1|Backside · current ratio · 1|背面电流比 · 1",
+  "Заглублённая шина · сопротивление ввода · Ω|Buried rail · resistance · Ω|埋轨电阻 · Ω"
+ ],
+ [
+  "Барьер TaN · покрытие боковины · 1|TaN · side coverage · 1|TaN侧壁覆盖 · 1",
+  "Затравка Cu · разрыв на углу · nm|Cu seed · corner gap · nm|铜种子层断点 · nm",
+  "Лайнер Ru · толщина дна · nm|Ru · bottom · nm|Ru底厚 · nm",
+  "Гальваника Cu · скорость заполнения · nm/s|Cu plating · rate · nm/s|铜电镀速率 · nm/s",
+  "Ускоритель в ванне · степень заполнения центров · 1|Accelerator · occupancy · 1|加速剂占比 · 1",
+  "Подавитель осаждения · концентрация у входа · mol/L|Suppressor · inlet · mol/L|抑制剂入口浓度 · mol/L",
+  "Двойной дамаскин · объём пустоты · nm³|Dual damascene · void · nm³|双镶嵌空洞体积 · nm³",
+  "Бесшовное заполнение W · длина шва · nm|W · seam · nm|钨接缝 · nm",
+  "Алюминиевая линия · подрез кромки · nm|Al · undercut · nm|铝边缘侧蚀 · nm",
+  "Отжиг меди · размер зерна · nm|Cu anneal · grain · nm|铜退火晶粒 · nm"
+ ],
+ [
+  "Пористый low-k · эффективная проницаемость · 1|Low-k · permittivity · 1|低介电常数 · 1",
+  "Повреждение плазмой · толщина уплотнения · nm|Plasma · densification · nm|等离子致密层 · nm",
+  "Воздушный зазор · объём воздуха · nm³|Air gap · volume · nm³|气隙体积 · nm³",
+  "Крышка SiCN · непрерывность · 1|SiCN · continuity · 1|SiCN连续性 · 1",
+  "Выравнивание оксида · остаточная ступень · nm|Oxide · step · nm|氧化物台阶 · nm",
+  "Широкая медь · глубина вогнутости · nm|Cu · dishing · nm|铜凹陷 · nm",
+  "Плотный металл · эрозия поля · nm|Metal · erosion · nm|金属侵蚀 · nm",
+  "Фиктивные вставки · плотность заполнения · 1|Dummy · density · 1|填充密度 · 1",
+  "Стоп CMP · запас толщины · nm|CMP · margin · nm|CMP余量 · nm",
+  "Финишная пассивация · площадь вскрытия · nm²|Passivation · opening · nm²|钝化开口 · nm²"
+ ],
+ [
+  "Соседние линии · взаимная ёмкость · F|Adjacent lines · coupling · F|相邻线互容 · F",
+  "Пара слоёв · межслойная ёмкость · F|Layer pair · capacitance · F|层间电容 · F",
+  "Поворот линии · добавочное сопротивление · Ω|Bend · extra R · Ω|弯角附加电阻 · Ω",
+  "Столбик переходов · индуктивность · H|Via stack · L · H|通孔电感 · H",
+  "Дифференциальная пара · волновое сопротивление · Ω|Pair · impedance · Ω|差分阻抗 · Ω",
+  "Тактовая сеть · разброс задержки · s|Clock · skew · s|时钟偏差 · s",
+  "Защитный экран · наводка · 1|Shield · coupling · 1|屏蔽耦合 · 1",
+  "Спиральная катушка · добротность · 1|Coil · Q · 1|线圈品质因数 · 1",
+  "Конденсатор MIM · тангенс потерь · 1|MIM · loss · 1|MIM损耗 · 1",
+  "Резистор тонкой плёнки · температурный коэффициент · K⁻¹|Film · TCR · K⁻¹|薄膜温度系数 · K⁻¹"
+ ],
+ [
+  "Кольцо питания · падение IR · V|Ring · IR drop · V|环形压降 · V",
+  "Сетка верхнего металла · максимальный ток · A|Mesh · peak current · A|网格峰值电流 · A",
+  "Локальная шина · плотность тока · A/cm²|Rail · current density · A/cm²|局部电流密度 · A/cm²",
+  "Массив параллельных via · перекос токов · A|Vias · imbalance · A|通孔电流偏差 · A",
+  "Тыльная разводка · сопротивление пути · Ω|Backside · path R · Ω|背面电阻 · Ω",
+  "Развязывающая ёмкость · просадка · V|Decoupling · sag · V|去耦压降 · V",
+  "Домен сна · бросок тока · A|Sleep · inrush · A|睡眠浪涌 · A",
+  "Опорная земля · сдвиг потенциала · V|Ground · shift · V|地电位偏移 · V",
+  "Питание аналогового блока · амплитуда пульсаций · V|Analog · ripple · V|模拟纹波 · V",
+  "Силовая площадка · температура горячей точки · K|Pad · hot spot · K|焊盘热点 · K"
+ ]
+];
+const wireTitles=['Контакты|Contacts|接触','Заполнение|Filling|填充','Диэлектрики и CMP|Dielectrics and CMP|介质与抛光',
+ 'Паразитные параметры|Parasitics|寄生参数','Питание|Power|供电'];
+const wireSizes={width:'Ширина|Width|宽度',length:'Длина|Length|长度',depth:'Толщина|Thickness|厚度',pitch:'Шаг|Pitch|间距',gap:'Зазор|Gap|间隙'};
+function wireView(r,g){
+ const p=r.input,t=labText,num=v=>labNumber(v,4),j=p.pick,chosen=r.parts[j];
+ const low=Math.min(...r.values),high=Math.max(...r.values);
+ const w=p.n*p.pitch,h=p.n*(p.length+p.gap);
+ const map=r.parts.map((a,k)=>{
+  const x=440*(a.x-a.w/2)/w,y=310*a.y/h,width=440*a.w/w,height=310*p.length/h;
+  const via=a.layers.V1,m2=a.layers.M2;
+  const outline=(b,color)=>'<rect x="'+440*b[0]/w+'" y="'+310*b[1]/h+'" width="'+440*(b[2]-b[0])/w+'" height="'+310*(b[3]-b[1])/h+'" stroke="'+color+'" stroke-dasharray="3 2" fill="none"/>';
+  const f=(r.values[k]-low)/(high-low||1),color='hsl('+(196-167*f)+' 64% '+(36+f*10)+'%)';
+  return '<g data-wire="'+k+'" tabindex="0" role="button" style="cursor:pointer"><title>#'+k+' · '+num(r.values[k])+'</title>'+
+   '<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="'+color+'" stroke="'+(k===j?'#11273c':'none')+'" stroke-width="3"/>'+
+   outline(m2,'#16364c')+outline(via,'#e1f3fc')+
+   '<text x="'+(x+width/2)+'" y="'+(y+height/2+4)+'" fill="white" text-anchor="middle">'+k+'</text></g>';
+ }).join('');
+ const data=r.detail;
+ const graph=[
+  ()=>labPlot(data.cells,'x',[['J','J']],'x, nm','A/cm²',-1),
+  ()=>labPlot(data.history,'time',[['volume',t('Полость|Cavity|空腔')]],'s','nm³',-1),
+  ()=>labPlot(r.parts.map(a=>({x:a.id,h:wireProcess.cmp(p,a,p.T).step})),'x',[['h','CMP']],'ID','nm',-1),
+  ()=>labPlot(r.spectrum.map(a=>({x:Math.log10(a.f),R:a.R})),'x',[['R','R AC']],'log₁₀ Hz','Ω',-1),
+  ()=>labPlot(wireProcess.power(p,r.parts,p.T).map((a,x)=>({x,T:a.T})),'x',[['T','T']],'ID','K',-1)
+ ][g]();
+ const strongest=r.sensitivity[0];
+ return '<h3>'+esc(t(wireLabels[g][p.mode]))+'</h3>'+labMetrics({
+  ['#'+j]:r.values[j],[t('Номинал|Nominal|标称')]:r.nominal[j],
+  [t('Плотность|Density|密度')]:chosen.density,
+  [t('Влияет сильнее|Largest effect|最大影响')]:strongest.slope?t(wireSizes[strongest.key]):'—',
+  [t('Варианты|Variants|变体')]:r.variants.length})+
+  '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><div style="flex:1 1 270px">'+
+  '<svg id="wireMap" width="100%" viewBox="-4 -4 448 316" style="max-height:300px;font-size:12px">'+map+'</svg>'+
+  '<div class="measureTools"><button id="wireMax">max → #'+r.max+'</button><button id="wireSave">'+t('Старение|Aging|老化')+' JSON ↓</button></div>'+
+  '<small id="wirePoly">M1 / V1 / M2 · '+esc(p.net)+' · nm · '+chosen.polygon.map(pt=>pt.map(num).join(', ')).join(' → ')+'</small></div>'+
+  '<div style="flex:2 1 420px">'+graph+labPlot(r.rows,'T',[['value',t('Показатель|Metric|指标')]],'K','',-1)+'</div></div>'+
+  '<details><summary>'+t('Допуски и чувствительность|Tolerances and sensitivity|公差和灵敏度')+'</summary><table><thead><tr><th>nm</th><th>Δ / ln x</th><th>−'+p.spread+'%</th><th>+'+p.spread+'%</th></tr></thead><tbody>'+
+  r.sensitivity.map(a=>'<tr><td>'+t(wireSizes[a.key])+'</td><td>'+(a.slope===null?'—':num(a.slope))+'</td>'+[-1,1].map(sign=>{
+   const v=r.variants.find(b=>b.key===a.key&&Math.sign(b.factor-1)===sign);
+   return '<td>'+(v?num(v.value):'—')+'</td>';
+  }).join('')+'</tr>').join('')+'</tbody></table></details>';
+}
+const wireSheets=wireTitles.map((title,g)=>{
+ const name='wire'+g,fields=[
+  ['mode','Задача|Case|任务',wireLabels[g].map((s,i)=>[String(i),s])],
+  ['n','N × N',3,3,7],['pick','Полигон №|Polygon ID|图形编号',4,0,48],
+  ...Object.keys(wireSizes).map((k,j)=>[k,wireSizes[k].split('|').map(v=>v+', nm').join('|'),[200,1200,100,360,120][j],1,1e5]),
+  ['via','V1 × min(W,L)',.8,.01,1],['offset','Δx M2, nm',0,-1e5,1e5],
+  ['site','Дефект №|Defect ID|缺陷编号',4,0,48],['void','Доля пустоты|Void fraction|空洞比例',.15,0,.99],
+  ['T','T, K',340,250,650],['rho','ρ, nΩ·m',18,1,1e5],['alpha','α, K⁻¹',.0039,0,.01],
+  ['current','I, A',.0001,1e-10,1],['eps','εᵣ',3.9,1,100],['freq','f, Hz',1e9,1,1e14],
+  ['loss','tan δ',.005,0,1],['spread','Разброс ± %|Spread ± %|偏差 ± %',5,.1,80]
+ ];
+ const extra=[
+  ['sheet','R□, Ω',40,.01,1e6,[0]],['rc','ρc, Ω·µm²',.1,.00001,1e4,[0,4]],
+  ['thermal','Rθ, K/W',5000,0,1e7,[0,4]],['saturation','Iₛ, A',1e-12,1e-30,.1,[0]],
+  ['richardson','A*, A/(cm² K²)',146,1,1e4,[0]],['seconds','t, s',12,.001,1e4,[1,2]],
+  ['speed','v, nm/s',4,.001,1e4,[1,2]],['activation','Ea, eV',.06,0,.5,[1]],
+  ['side','vₛ / v',1.2,.01,10,[1]],['lip','Δv / v',.8,0,10,[1]],['grain','d₀, nm',10,1,1000,[1]],
+  ['seedMin','tₘᵢₙ, nm',15,.1,1e4,[1]],['adsorb','k, s⁻¹',.1,0,1e3,[1]],['bath','C, mol/L',.02,0,100,[1]],
+  ['pressure','P / P₀',1,.01,10,[2]],['loading','β',.65,0,1,[2]],['pores','Пористость|Porosity|孔隙率',.3,0,.99,[2]],
+  ['stop','Stop, nm',10,0,1e4,[2]],['shield','Экран × C|Shield × C|屏蔽 × C',2,0,100,[3]],
+  ['extra','ΔI / I',.5,0,10,[4]],['voltage','U, V',1,.01,100,[4]],['cap','C, pF',100,.01,1e6,[4]],['pulse','Δt, ns',.1,.0001,1e6,[4]]
+ ];
+ for(const [k,l,v,a,b,groups] of extra)if(groups.includes(g))fields.push([k,l,v,a,b]);
+ fields.push(['net','Сеть|Net|网络','VDD'],['profile','Сечения JSON · [[ширина, толщина], …], нм|Sections JSON · [[width, thickness], …], nm|截面 JSON · [[宽度, 厚度], …], nm','']);
+ return {name,title,wires:true,fields,
+  hint:'Учебный массив 3×3, 5×5 или 7×7. Нумерация с нуля по строкам. Выберите полигон на карте. Параметры материала задаются вручную.|Teaching array 3×3, 5×5 or 7×7. Select a polygon by zero-based row order. Enter material constants manually.|教学阵列 3×3、5×5 或 7×7。按行从零编号。选择图形并输入材料参数。',
+  run:p=>wireProcess.run(g,p),view:r=>wireView(r,g),
+  setup({id,invalidate,calculate}){
+   const f=document.createElement('input');f.type='file';f.accept='.json';f.id='wireFile';
+   $(id('profile')).parentElement.after(f);
+   f.onchange=async()=>{
+    invalidate();
+    try{
+     const file=f.files[0];labCheck(file.size<500000);
+     const doc=JSON.parse(await file.text());
+     if(!f.isConnected||file!==f.files[0])return;
+     labCheck(doc.format==='VLSI-wire/1'&&doc.group===g);
+     const values=fields.map(([k])=>doc.parameters[k]);
+     labCheck(values.every((v,j)=>Array.isArray(fields[j][2])?fields[j][2].some(([k])=>k===v):
+      typeof fields[j][2]==='number'?Number.isFinite(v):typeof v==='string'));
+     fields.forEach(([k],j)=>$(id(k)).value=values[j]);calculate();
+    }catch{$('sheetError').textContent=labText('Проверьте файл и раздел|Check file and section|检查文件和模块')}
+   };
+  },
+  mount(r){
+   function pick(j){$(name+'_pick').value=j;$('sheetRun').click()}
+   $('wireMax').onclick=()=>pick(r.max);
+   for(const e of $('wireMap').querySelectorAll('g')){
+    e.onclick=()=>pick(e.dataset.wire);
+    e.onkeydown=ev=>{if(ev.key==='Enter')pick(e.dataset.wire)};
+   }
+   $('wireSave').onclick=()=>download(name+'-aging.json',JSON.stringify(r.aging),'application/json');
+  }
+ };
+});
+function wireMenu(target){
+ const el=document.createElement('div');el.className='measureTools labMenu';
+ for(const s of wireSheets){
+  const b=document.createElement('button');b.id=s.name+'Lab';b.textContent=labText(s.title);
+  b.onclick=()=>labSheet(s);el.append(b);
+ }
+ target.prepend(el);
+}
+strings.wireLab='Межсоединения|Interconnects|互连';
+$('wireLab').onclick=()=>labSheet(wireSheets[0]);
 
 'use strict';
 // Quantized row runs keep heat maps compact while the JSON retains full precision.
