@@ -116,6 +116,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#cmpLab');
     assert((await page.locator('#sheetResult svg').count())>=5);
     await page.click('#close');
+    await page.click('#assemblyLab');
+    for(let i=0;i<5;i++){
+      await page.click('#assembly'+i+'Lab');
+      assert(await page.isEnabled('#assemblySave'));
+    }
+    await page.click('#close');
     await page.click('#deviceBench');
     for(let i=0;i<5;i++){
       await page.click('#bench'+i+'Lab');
