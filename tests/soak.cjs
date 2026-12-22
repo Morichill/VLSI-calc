@@ -15,7 +15,7 @@ async function run(){
  try{
   const page=await app.firstWindow(),errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
-  await page.waitForFunction(()=>!!current&&!worker&&!!document.querySelector('#canvas svg'));
+  await page.waitForFunction(()=>typeof current!=='undefined'&&!!current&&!worker&&!!document.querySelector('#canvas svg'));
   const cdp=await page.context().newCDPSession(page);
   const started=performance.now();
   const metrics=()=>app.evaluate(({app})=>app.getAppMetrics().map(p=>({
@@ -77,6 +77,9 @@ async function run(){
   assert(worst<5,'idle CPU exceeded 5% of one core');
   record({event:'pass',cycle,elapsedMs:performance.now()-started,worstIdleCpuPercentOfCore:worst,
     final:previousMetrics});
+ }catch(error){
+  record({event:'fail',message:String(error)});
+  throw error;
  }finally{await app.close()}
 }
 run().catch(error=>{console.error(error);process.exitCode=1});
