@@ -521,7 +521,7 @@ dialog:has(.scienceLab){width:min(1050px,96vw)}
 </div>
 <div id="toolShelf" role="toolbar">
   <button id="shelfPrev" data-i="up" data-tip="shelfPrev"></button>
-  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="activeAreas" data-t="activeAreas"></button><button id="wireLab" data-t="wireLab"></button><button id="assemblyLab" data-t="assemblyLab"></button><button id="deviceBench" data-t="deviceBench"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
+  <div id="studioTools"><button id="materials" data-t="materials"></button><button id="chemLab" data-t="chemLab"></button><span class="divider"></span><button id="implants" data-t="implants"></button><button id="transport" data-t="transport"></button><button id="coatings" data-t="coatings"></button><span class="divider"></span><button id="lithography" data-t="lithography"></button><button id="activeAreas" data-t="activeAreas"></button><button id="wireLab" data-t="wireLab"></button><button id="sortLab" data-t="sortLab"></button><button id="assemblyLab" data-t="assemblyLab"></button><button id="deviceBench" data-t="deviceBench"></button><button id="devicePhysics" data-t="devicePhysics"></button><button id="devices" data-t="devices"></button><button id="nano" data-t="nano"></button><span class="divider"></span><button id="course" data-t="course"></button><button id="research" data-t="research"></button><button id="waferDesign" data-t="waferDesign"></button></div>
   <button id="shelfNext" data-i="down" data-tip="shelfNext"></button>
 </div>
 <main>
@@ -607,6 +607,35 @@ function extendedDifference(a,b,c,d){
 }
 
 const watcomMessages={"1536":"CP-01 program abnormally terminated","3840":"EX-01 zero**J where J <= 0 is not allowed","3841":"EX-02 X**Y where X < 0.0, Y is not of type INTEGER, is not allowed","3842":"EX-03 (0,0)**Y where Y is not real is not allowed","4352":"FM-01 missing delimiter in format string, comma assumed","4353":"FM-02 missing or invalid constant","4354":"FM-03 Ew.dDe format code is not FORTRAN 77 standard","4355":"FM-04 missing decimal point","4356":"FM-05 missing or invalid edit descriptor in format string","4357":"FM-06 unrecognizable edit descriptor in format string","4358":"FM-07 invalid repeat specification","4359":"FM-08 $ or \\ format code is not FORTRAN 77 standard","4360":"FM-09 invalid field modifier","4362":"FM-11 repeat specification not allowed for this format code","4364":"FM-13 no closing quote on apostrophe edit descriptor","4365":"FM-14 field count greater than 256 is invalid","4366":"FM-15 invalid field width specification","4367":"FM-16 Z format code is not FORTRAN 77 standard","4368":"FM-17 FORMAT statement exceeds allotted storage size","4369":"FM-18 format specification not allowed on input","4370":"FM-19 FORMAT missing repeatable edit descriptor","4371":"FM-20 missing constant before X edit descriptor, 1 assumed","5888":"IO-01 BACKSPACE statement requires sequential access mode","5889":"IO-02 input/output is already active","5890":"IO-03 ENDFILE statement requires sequential access mode","5891":"IO-04 formatted connection requires formatted input/output statements","5892":"IO-05 unformatted connection requires unformatted input/output statements","5893":"IO-06 REWIND statement requires sequential access","5894":"IO-07 bad character in input field","5895":"IO-08 BLANK specifier requires FORM specifier to be 'FORMATTED'","5896":"IO-09 system file error - %s1","5897":"IO-10 format specification does not match data type","5898":"IO-11 input item does not match the data type of list variable","5899":"IO-12 internal file is full","5900":"IO-13 RECL specifier is invalid","5901":"IO-14 invalid STATUS specifier in CLOSE statement","5902":"IO-15 unit specified is not connected","5903":"IO-16 attempt to perform data transfer past end of file","5904":"IO-17 invalid RECL specifier/ACCESS specifier combination","5905":"IO-18 REC specifier required in direct access input/output statements","5906":"IO-19 REC specifier not allowed in sequential access input/output statements","5907":"IO-20 %s1 specifier may not change in a subsequent OPEN statement","5908":"IO-21 invalid STATUS specifier for given file","5909":"IO-22 invalid STATUS specifier/FILE specifier combination","5910":"IO-23 record size exceeded during unformatted input/output","5911":"IO-24 unit specified does not exist","5912":"IO-25 REC specifier is invalid","5913":"IO-26 UNIT specifier is invalid","5914":"IO-27 formatted record or format edit descriptor is too large for record size","5915":"IO-28 illegal '%s1=' specifier","5916":"IO-29 invalid CARRIAGECONTROL specifier/FORM specifier combination","5917":"IO-30 i/o operation not consistent with file attributes","5918":"IO-31 symbol %s1 not found in NAMELIST","5919":"IO-32 syntax error during NAMELIST-directed input","5920":"IO-33 subscripting error during NAMELIST-directed i/o","5921":"IO-34 substring error during NAMELIST-directed i/o","5922":"IO-35 BLOCKSIZE specifier is invalid","5923":"IO-36 invalid operation for files with no record structure","6144":"KO-01 floating-point divide by zero","6145":"KO-02 floating-point overflow","6146":"KO-03 floating-point underflow","6147":"KO-04 integer divide by zero","6148":"KO-05 program interrupted from keyboard","6149":"KO-06 integer overflow","6400":"LI-01 argument must be greater than zero","6401":"LI-02 absolute value of argument to arcsine, arccosine must not exceed one","6402":"LI-03 argument must not be negative","6403":"LI-04 argument(s) must not be zero","6404":"LI-05 argument of CHAR must be in the range zero to 255","6408":"LI-09 length of ICHAR argument greater than one","6913":"MO-02 dynamic memory exhausted","6915":"MO-04 attempt to deallocate an unallocated array","6916":"MO-05 attempt to allocate an already allocated array","7169":"PC-02 missing or misplaced opening parenthesis","7171":"PC-04 unmatched parentheses","9218":"SS-03 subscript expression out of range; %s1 does not exist","9219":"SS-04 substring expression (%i1:%i2) is out of range","9730":"SV-03 invalid subscript expression","9736":"SV-09 limit of 65535 elements per dimension has been exceeded"};
+
+function winDecimal(s){
+ const m=/^[ \t-\r]*([+-]?)([0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eEdD]([+-]?[0-9]+))?/.exec(s);
+ if(!m)return [0,0];
+ const end=m[0].length,point=m[2].indexOf('.');
+ const digits=m[2].replace('.','').replace(/^0+/,'');
+ if(!digits)return [0,end];
+ let exponent=Number(m[3]||0)-(point<0?0:m[2].length-point-1)+Math.max(0,digits.length-17);
+ const head=digits.slice(0,17),kept=head.replace(/0+$/,'');
+ exponent+=head.length-kept.length;
+ if(exponent< -325)return [0,end];
+ // The original integer conversion rounds halfway cases upwards.
+ let x=Number(kept);
+ if(kept.length>=16){
+  const n=BigInt(kept);
+  if(BigInt(x)<n&&2n*(n-BigInt(x))===1n<<BigInt(n.toString(2).length-53))x+=2*Number(n-BigInt(x));
+ }
+ if(exponent>308)x=Infinity;
+ else{
+  let k=Math.abs(exponent),scale=1;
+  if(k>308){x/=1e216;k-=216}
+  for(const power of [216,108,54,27,14,8,4,1]){
+   while(k>=power){scale*=Number('1e'+power);k-=power}
+  }
+  x=exponent<0?x/scale:x*scale;
+ }
+ return [m[1]==='-'?-x:x,end];
+}
+
 // Watcom formatted sequential I/O for the lifted interchange routines.
 // Logical units live entirely in memory, never on the host file system.
 const io=(()=>{
@@ -767,6 +796,14 @@ const io=(()=>{
       if(!v)return 0;
     }
     bad();
+  }
+  function cStrtod(ptr,end){
+    const len=cLength(ptr);
+    let s='';
+    for(let i=0;i<len;i+=4096)s+=String.fromCharCode(...B.subarray(ptr+i,ptr+Math.min(i+4096,len)));
+    const [value,used]=winDecimal(s);
+    if(end)view.setUint32(end,ptr+used,true);
+    return value;
   }
   function cAtoi(ptr){
     // 6061C classification table: only HT..CR and ASCII space, then 0..9.
@@ -1160,7 +1197,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
@@ -45483,6 +45520,35 @@ if(typeof module!=="undefined")module.exports=winTable;
 'use strict';
 // Watcom IsReal_ (0xB914) accepts incomplete mantissas. Conversion is a
 // separate strtod_ step. Keep lexical acceptance distinct from physical bounds.
+// BEGIN Watcom decimal
+function winDecimal(s){
+ const m=/^[ \t-\r]*([+-]?)([0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eEdD]([+-]?[0-9]+))?/.exec(s);
+ if(!m)return [0,0];
+ const end=m[0].length,point=m[2].indexOf('.');
+ const digits=m[2].replace('.','').replace(/^0+/,'');
+ if(!digits)return [0,end];
+ let exponent=Number(m[3]||0)-(point<0?0:m[2].length-point-1)+Math.max(0,digits.length-17);
+ const head=digits.slice(0,17),kept=head.replace(/0+$/,'');
+ exponent+=head.length-kept.length;
+ if(exponent< -325)return [0,end];
+ // The original integer conversion rounds halfway cases upwards.
+ let x=Number(kept);
+ if(kept.length>=16){
+  const n=BigInt(kept);
+  if(BigInt(x)<n&&2n*(n-BigInt(x))===1n<<BigInt(n.toString(2).length-53))x+=2*Number(n-BigInt(x));
+ }
+ if(exponent>308)x=Infinity;
+ else{
+  let k=Math.abs(exponent),scale=1;
+  if(k>308){x/=1e216;k-=216}
+  for(const power of [216,108,54,27,14,8,4,1]){
+   while(k>=power){scale*=Number('1e'+power);k-=power}
+  }
+  x=exponent<0?x/scale:x*scale;
+ }
+ return [m[1]==='-'?-x:x,end];
+}
+// END Watcom decimal
 function winReal(s){
  let point=false,exp=false,occupied=false,power=0;
  for(const c of s){
@@ -45566,11 +45632,11 @@ function winRead(source){
       if(!field.varied)issue('VOID',line,start,last,value);
       field.empty=true;field.number=0;
      }else if(!winReal(v))issue('REAL',line,start,last,value);
-     else field.number=Math.fround(parseFloat(v)||0);
+     else field.number=Math.fround(winDecimal(v)[0]);
     }else if(type==='F'){field.number=strings++}
     else if(type==='I'){
      if(!/^[+-]?\d*$/.test(v))issue('INT',line,start,last,value);
-     else field.number=Math.trunc(Math.fround(parseFloat(v)||0));
+     else field.number=Math.trunc(Math.fround(winDecimal(v)[0]));
     }else if(type==='L'){
      if(!['TRUE','FALSE'].includes(v))issue('BOOL',line,start,last,value);
      else field.number=+(v==='TRUE');
@@ -49838,7 +49904,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
+function labSheet({name,title,hint,fields,run,view,file,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -49848,8 +49914,8 @@ function labSheet({name,title,hint,fields,run,view,file,assembly,bench,wires,are
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
     '</div><div class="measureTools"><button id="sheetRun">'+labText('Рассчитать|Calculate|计算')+'</button><button id="sheetJSON">JSON ↓</button><button id="sheetCSV">CSV ↓</button><span id="sheetError" role="alert"></span></div><div id="sheetResult"></div></div>');
-  if(assembly||bench||wires||areas||implant||transport||coating||litho||physics||device||nano||research||course){
-    (assembly?assemblyMenu:bench?benchMenu:wires?wireMenu:areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
+  if(sorting||assembly||bench||wires||areas||implant||transport||coating||litho||physics||device||nano||research||course){
+    (sorting?sortMenu:assembly?assemblyMenu:bench?benchMenu:wires?wireMenu:areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
   let result;
@@ -59879,6 +59945,637 @@ const assemblySheets=assemblyTitles.map((title,g)=>{
 function assemblyMenu(target){labMenu(target,Object.fromEntries(assemblySheets.map(s=>[s.name+'Lab',s])))}
 strings.assemblyLab='Сборка|Assembly|封装';
 $('assemblyLab').onclick=()=>labSheet(assemblySheets[0]);
+
+'use strict';
+// Forward models for the teaching instruments. Electrical signals in mV or scaled ADC units.
+const sortModel=(()=>{
+ const ok=labCheck,arr=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const sum=a=>a.reduce((s,x)=>s+x,0),mean=a=>a[0]+sum(a.map(x=>x-a[0]))/a.length;
+ function vari(a){
+  if(a.length<2)return 0;
+  const u=mean(a);return sum(a.map(x=>(x-u)**2))/(a.length-1);
+ }
+ function random(seed){
+  let x=seed>>>0;
+  const u=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return (x+.5)/4294967296};
+  return ()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+ }
+ // Fresnel amplitudes of air / transparent film / absorbing-free substrate.
+ function psi(d,p){
+  const n=[1,p.index,p.substrate],s=Math.sin(p.angle*Math.PI/180);
+  const c=n.map(x=>Math.sqrt(1-(s/x)**2)),phase=4*Math.PI*n[1]*d*c[1]/p.lambda;
+  function reflected(pol){
+   const y=n.map((x,j)=>pol?x/c[j]:x*c[j]);
+   const a=(y[0]-y[1])/(y[0]+y[1]),b=(y[1]-y[2])/(y[1]+y[2]),cross=2*a*b*Math.cos(phase);
+   return (a*a+b*b+cross)/(1+(a*b)**2+cross);
+  }
+  return Math.atan(Math.sqrt(reflected(true)/reflected(false)))*180/Math.PI;
+ }
+ function transfer(g,i,p){
+  const identity=x=>x;
+  if(g===0)return [
+   x=>psi(x,p),x=>100*((x-1)/(x+1))**2,x=>520.7+p.raman*x,
+   x=>360/Math.PI*Math.asin(p.xray*Math.sqrt(8)/(2*x)),x=>x*p.magnification,
+   x=>Math.hypot(x,p.floor),x=>Math.hypot(x*p.magnification,p.blur),
+   x=>x/p.factor,x=>1000*(-Math.expm1(-x/p.factor)),x=>100*x/p.area
+  ][i];
+  if(g===1)return [
+   x=>x*p.mA*Math.LN2/Math.PI,x=>p.mA*(2*x+p.sheet*p.spacing),identity,
+   x=>p.cap/(1+Math.exp((p.sweep-x)/p.width)),x=>x*1.602176634e-19*p.area*1e12/2.5,
+   x=>x*8.617333262e-2*p.T*Math.log(p.ratio),x=>x*1e-4*p.field*p.mA*p.sheet,
+   x=>x*p.transimpedance*.001,x=>x*p.sweep*1000,x=>x*p.incident
+  ][i];
+  return identity;
+ }
+ function inverse(fn,lo,hi){
+  let last=fn(lo);
+  const right=fn(hi),dir=Math.sign(right-last);
+  const message='Выберите монотонный интервал|Choose a monotone interval|请选择单调区间';
+  ok(lo<hi&&dir&&Number.isFinite(last+right),message);
+  for(let j=1;j<=128;j++){
+   const y=fn(lo+(hi-lo)*j/128);ok((y-last)*dir>0,message);last=y;
+  }
+  return y=>{
+   let a=lo,b=hi;
+   if((y-fn(a))*dir< -1e-10||(y-fn(b))*dir>1e-10)return null;
+   for(let j=0;j<52;j++){
+    const m=(a+b)/2;
+    if((fn(m)-y)*dir<0)a=m;else b=m;
+   }
+   return (a+b)/2;
+  };
+ }
+ function ate(i,bad,p){
+  const trace=[],n=16;
+  const record=(drive,expected,response)=>trace.push({drive,expected,response,fail:expected!==response});
+  const address=p.fault;
+  let value;
+  if(i===4||i===5){
+   const mem=Array(n).fill(0);
+   const write=(a,v)=>{
+    mem[a]=bad&&i===4&&a===address?0:v;
+    if(bad&&i===5&&a===address&&v===1)mem[(a+1)%n]^=1;
+   };
+   for(let j=0;j<n;j++)write(j,0);
+   for(const [reverse,expect,bit] of [[false,0,1],[false,1,0],[true,0,1],[true,1,0],[false,0,null]]){
+    for(let j=0;j<n;j++){
+     const a=reverse?n-1-j:j;
+     record(a,expect,mem[a]);if(bit!==null)write(a,bit);
+    }
+   }
+   value=i===4?(trace.find(t=>t.fail)?.drive??-1):trace.filter(t=>t.fail).length;
+  }else if(i===7||i===8){
+   for(let j=0;j<256;j++){
+    const expected=i===7?Math.floor(j/4):j;
+    const raw=bad&&j>=address*8+32&&j<address*8+40?expected+3:expected;
+    record(j,expected,raw);
+   }
+   value=i===7?Math.max(...trace.map(t=>Math.abs(t.response-t.expected))):
+    +trace.every((t,j)=>!j||t.response>=trace[j-1].response);
+  }else if(i===3){
+   for(let j=0;j<n;j++)record(j,p.delay,p.delay+(bad&&j===address?p.extra:0));
+   value=p.period-Math.max(...trace.map(t=>t.response));
+  }else if(i===1){
+   for(let j=0;j<n;j++)record(j,p.idle,p.idle+(bad&&j===address?p.leak:0));
+   value=Math.max(...trace.map(t=>t.response));
+  }else if(i===9){
+   let reg=0x5a;
+   for(let j=0;j<256;j++){
+    reg=((reg<<1)&255)|(((reg>>7)^(reg>>5)^(reg>>4)^(reg>>3))&1);
+    const bit=reg&1;record(j,bit,bit^(bad&&j%32===address?1:0));
+   }
+   value=trace.filter(t=>t.fail).length/trace.length;
+  }else{
+   for(let j=0;j<n;j++){
+    const drive=1<<j,defect=bad&&j===address;
+    record(drive,drive,defect?(i===6?drive|(1<<((j+1)%n)):0):drive);
+   }
+   value=trace.filter(t=>t.fail).length/(i===2?n:1);
+  }
+  return {value,trace};
+ }
+ const standards=[
+  [[50,10],[1.6,.15],[100,25],[.543,.005],[150,15],[3,.4],[80,8],[1e14,1e13],[5e13,1e13],[3,.5]],
+  [[100,10],[5,1],[2,.4],[.3,.05],[1e11,1e10],[1.5,.15],[800,100],[20,3],[.03,.005],[.35,.04]],
+  [],arr(10,()=>[100,10]),
+  [[50,5],[120,12],[.2,.05],[20,4],[12,3],[.5,.1],[1,.2],[3,.5],[12,2],[5,1]]
+ ];
+ function setup(g,p){
+  const i=+p.mode,fn=transfer(g,i,p);
+  const ateOK=g===2?ate(i,false,p):null,ateBad=g===2?ate(i,true,p):null;
+  const [center,half]=g===2?[ateOK.value,Math.max(1e-6,Math.abs(ateOK.value-ateBad.value)*.25)]:standards[g][i];
+  const target=p.custom==='yes'?p.target:center,tolerance=p.custom==='yes'?p.tolerance:half;
+  const lo=target-4*tolerance,hi=target+4*tolerance;
+  const span=Math.abs(fn(target+tolerance)-fn(target-tolerance))/2;
+  ok(Number.isFinite(span)&&span>0);
+  return {i,fn,lo,hi,target,tolerance,span,ateOK,ateBad,invert:g<2?inverse(fn,lo,hi):x=>x};
+ }
+ return {arr,sum,mean,vari,random,psi,transfer,inverse,ate,setup};
+})();
+
+'use strict';
+const sortProcess=(()=>{
+ const ok=labCheck,{arr,sum,mean,vari,random,setup}=sortModel;
+ const header='kind,fab,lot,wafer,tool,step,x,y,mark,channel,repeat,raw,flag,reference,truth';
+ const flags=['ok','missing','low','high'],bins=['pass','fail','repeat','missing'];
+ function groups(a,key){
+  const map=new Map();
+  for(const item of a){
+   const k=key(item);if(!map.has(k))map.set(k,[]);map.get(k).push(item);
+  }
+  return [...map.values()];
+ }
+ const wafer=a=>[a.fab,a.lot,a.wafer].join('/');
+ const die=a=>wafer(a)+'/'+a.x+'/'+a.y;
+ const channel=a=>a.tool+'/'+a.channel;
+ const provenance=a=>[a.fab,a.lot,a.tool,a.step].join('/');
+ function trace(history,key){
+  return history.observations.filter(a=>provenance(a)===key);
+ }
+ const sign={NE:[1,1],NW:[-1,1],SE:[1,-1],SW:[-1,-1]};
+ function align(a){
+  const [dx,dy]=sign[a.mark];
+  return {...a,x:dx*a.x||0,y:dy*a.y||0,mark:'NE'};
+ }
+ function parse(text){
+  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+  ok(lines.shift()===header&&lines.length>0&&lines.length<=12000,'Проверьте заголовок CSV|Check CSV header|请检查 CSV 表头');
+  const ids=new Set();
+  return lines.map((line,j)=>{
+   const fields=line.split(',').map(x=>x.trim());
+   const [kind,fab,lot,wafer,tool,step,x,y,mark,channel,repeat,raw,flag,reference,truth]=fields;
+   const valid=v=>v!==''&&Number.isFinite(+v)&&Math.abs(+v)<1e30;
+   const id=fields.slice(0,11).join('/');
+   ok(fields.length===15&&!ids.has(id)&&['ref','test'].includes(kind)&&
+    [fab,lot,wafer,tool,step].every(v=>/^[\p{L}\p{N}_][\p{L}\p{N}_.-]{0,62}$/u.test(v))&&
+    [x,y,repeat].every(v=>valid(v)&&Number.isInteger(+v)&&Math.abs(+v)<=1e6)&&+repeat>=0&&
+    Object.hasOwn(sign,mark)&&['A','B'].includes(channel)&&flags.includes(flag)&&
+    (flag==='missing'?raw==='':valid(raw))&&(kind==='ref'?valid(reference):reference==='')&&
+    ['','pass','fail'].includes(truth),'Строка CSV |CSV row |CSV 行 '.split('|').map(v=>v+(j+2)).join('|'));
+   ids.add(id);
+   return {kind,fab,lot,wafer,tool,step,x:+x,y:+y,mark,channel,repeat:+repeat,raw:raw===''?null:+raw,
+    flag,reference:reference===''?null:+reference,truth};
+  });
+ }
+ function csv(rows){
+  const keys=header.split(',');
+  return [header,...rows.map(a=>keys.map(k=>a[k]??'').join(','))].join('\n')+'\n';
+ }
+ function digitize(signal,p){
+  if(signal===null)return {raw:null,flag:'missing'};
+  const flag=signal<p.min?'low':signal>p.max?'high':'ok';
+  const rounded=p.quantum?Math.round(signal/p.quantum)*p.quantum:signal;
+  return {raw:Math.min(p.max,Math.max(p.min,rounded)),flag};
+ }
+ function synthetic(g,p,c){
+  const rand=random(p.seed),rows=[],n=p.size,h=(n-1)/2;
+  const channels=g===4?['A','B']:['A'];
+  function read(info,value,missing){
+   const {tool,channel}=info,offset=p.offset+(tool==='M2'?p.drift:0)+(channel==='B'?p.shift:0);
+   const fixture=g===1?p.probe*p.mA+p.fixture:0;
+   const raw=p.gain*(c.fn(value)+fixture)+offset+p.noise*rand();
+   rows.push({...info,...digitize(missing?null:raw,p)});
+  }
+  for(const tool of ['M1','M2'])for(const ch of channels)for(let k=-1;k<=1;k++){
+   const reference=c.target+c.tolerance*k;
+   for(let j=0;j<p.reps;j++)read({kind:'ref',fab:'REF',lot:'C',wafer:'R',tool,step:p.step,
+    x:k,y:0,mark:'NE',channel:ch,repeat:j,reference,truth:''},reference,false);
+  }
+  for(let f=0;f<2;f++){
+   const fabShift=p.fab*rand();
+   for(let l=0;l<2;l++){
+    const lotShift=p.lot*rand();
+    for(let w=0;w<2;w++){
+     const waferShift=p.wafer*rand(),tool=w?'M2':'M1';
+     for(let y=-h;y<=h;y++)for(let x=-h;x<=h;x++){
+      const index=(y+h)*n+x+h,fail=(index+3*w+l+2*f)%7===0;
+      const hot=Math.exp(-((x-p.hotX)**2+(y-p.hotY)**2)/(2*p.radius**2));
+      const z=fabShift+lotShift+waferShift+p.die*rand()+p.edge*(x*x+y*y)/(2*h*h);
+      for(const ch of channels){
+       const mark=ch==='A'?p.mark:'SW',[dx,dy]=sign[mark];
+       let value=c.target+c.tolerance*Math.max(-3.9,Math.min(3.9,z));
+       if(g===2)value=(fail?c.ateBad:c.ateOK).value;
+       if(g===4)value=c.target+c.tolerance*((ch==='A'?2.8:2.1)*hot+.05*rand());
+       const truth=Math.abs(value-c.target)<=c.tolerance?'pass':'fail';
+       for(let j=0;j<p.reps;j++)read({kind:'test',fab:'F'+(f+1),lot:'L'+(2*f+l+1),wafer:'W'+(w+1),
+        step:p.step,tool,x:x*dx||0,y:y*dy||0,mark,channel:ch,repeat:j,reference:null,truth},
+        value,p.missing>0&&((index+5*w+3*l+2*f)*37%100)<p.missing);
+      }
+     }
+    }
+   }
+  }
+  return rows;
+ }
+ function calibrate(raw,c){
+  const result={};
+  for(const set of groups(raw.filter(a=>a.kind==='ref'&&a.flag==='ok'),channel)){
+   const xs=set.map(a=>c.fn(a.reference)),ys=set.map(a=>a.raw);
+   const u=mean(xs),v=mean(ys),den=sum(xs.map(x=>(x-u)**2));
+   ok(den>0,'Нужны разные эталоны|Use distinct references|需要不同标准样品');
+   const gain=sum(xs.map((x,j)=>(x-u)*(ys[j]-v)))/den;
+   ok(gain>0&&Number.isFinite(gain));
+   result[channel(set[0])]={gain,offset:v-u*gain,count:set.length};
+  }
+  return result;
+ }
+ function classify(x,c,guard){
+  if(x===null)return 'missing';
+  const u=Math.abs(x-c.target)/c.tolerance;
+  return Math.abs(u-1)<=guard+1e-12?'repeat':u<1?'pass':'fail';
+ }
+ function readout(raw,c,p){
+  const calibration=calibrate(raw,c);
+  const marks=new Map();
+  for(const a of raw)if(a.kind==='test'){
+   const k=wafer(a)+'/'+a.channel;
+   if(marks.has(k))ok(marks.get(k)===a.mark,'Разные метки одной карты|Inconsistent map marks|地图标记不一致');
+   marks.set(k,a.mark);
+  }
+  const observations=raw.filter(a=>a.kind==='test').map(a=>{
+   const cal=calibration[channel(a)];ok(cal,'Нет калибровки канала|Missing channel calibration|缺少通道校准');
+   const signal=a.raw===null?null:(a.raw-cal.offset)/cal.gain;
+   const value=a.flag==='ok'?c.invert(signal):null;
+   const result=value!==null?classify(value,c,p.guard):a.flag==='missing'?'missing':'repeat';
+   return {...align(a),signal,value,result};
+  });
+  ok(observations.length>0);
+  const units=groups(observations,a=>die(a)+'/'+a.channel).map(set=>{
+   const a=set[0],valid=set.filter(x=>x.value!==null),values=valid.map(x=>x.value);
+   ok(set.every(x=>x.tool===a.tool&&x.step===a.step&&x.truth===a.truth&&x.mark===a.mark)&&
+      new Set(set.map(x=>x.repeat)).size===set.length);
+   const value=values.length?mean(values):null;
+   const latest=set.reduce((a,b)=>a.repeat>b.repeat?a:b);
+   const result=latest.value===null&&latest.flag!=='missing'?'repeat':classify(value,c,p.guard);
+   return {id:die(a),fab:a.fab,lot:a.lot,wafer:a.wafer,tool:a.tool,step:a.step,x:a.x,y:a.y,
+    channel:a.channel,truth:a.truth,value,result,count:values.length,variance:vari(values),
+    first:set.slice().sort((x,y)=>x.repeat-y.repeat)[0].result};
+  });
+  const dies=units.filter(a=>a.channel==='A');ok(dies.length);
+  const known=new Set(dies.map(a=>a.id));
+  ok(units.every(a=>known.has(a.id)));
+  const usable=dies.filter(a=>a.count);
+  const df=sum(usable.map(a=>a.count-1));
+  const instrument=df?sum(usable.map(a=>a.variance*(a.count-1)))/df:null;
+  const specimen=instrument===null||usable.length<2?null:Math.max(0,vari(usable.map(a=>a.value))-instrument*mean(usable.map(a=>1/a.count)));
+  return {calibration,observations,units,dies,instrument,specimen};
+ }
+ function summary(dies,p,c){
+  const counts=Object.fromEntries(bins.map(b=>[b,dies.filter(a=>a.result===b).length]));
+  const matrix={pass:{pass:0,fail:0,repeat:0,missing:0},fail:{pass:0,fail:0,repeat:0,missing:0}};
+  for(const a of dies)if(a.truth)matrix[a.truth][a.result]++;
+  const review=dies.filter(a=>a.result==='repeat'||a.result==='missing').map(a=>({
+   id:a.id,reason:a.result,priority:a.value===null?2:1/(1+Math.abs(Math.abs(a.value-c.target)/c.tolerance-1))}))
+   .sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id,'en')).slice(0,p.budget);
+  const groupsByTool=groups(dies,provenance).map(rows=>{
+   const {fab,lot,tool,step}=rows[0],pass=rows.filter(a=>a.result==='pass').length;
+   return {fab,lot,tool,step,total:rows.length,pass,yield:pass/rows.length};
+  });
+  return {counts,matrix,review,groupsByTool,yield:counts.pass/dies.length};
+ }
+ // Nested random intercepts. Expected sums of squares include unequal group sizes.
+ function components(dies){
+  const valid=dies.filter(a=>a.value!==null),keys=[()=>'*',a=>a.fab,a=>a.fab+'/'+a.lot,wafer,die];
+  const levels=keys.map(fn=>groups(valid,fn));
+  const sse=levels.map(level=>sum(level.map(a=>vari(a.map(b=>b.value))*(a.length-1))));
+  const trace=(level,k)=>sum(level.map(a=>sum(groups(a,keys[k]).map(b=>b.length*b.length))/a.length));
+  const v=Array(5).fill(null);
+  for(let j=4;j>0;j--){
+   const weight=k=>trace(levels[j],k)-trace(levels[j-1],k);
+   const den=weight(j);
+   if(den>1e-10){
+    let delta=sse[j-1]-sse[j];
+    for(let k=j+1;k<=4;k++)delta-=(v[k]||0)*weight(k);
+    v[j]=Math.max(0,delta/den);
+   }
+  }
+  return {fab:v[1],lot:v[2],wafer:v[3],die:v[4]};
+ }
+ function statistics(dies,c,p){
+  const valid=dies.filter(a=>a.value!==null),pass=dies.filter(a=>a.result==='pass').length;
+  const byWafer=groups(valid,wafer),byTool=groups(valid,a=>a.tool),fields=groups(valid,a=>a.x+'/'+a.y);
+  const fraction=(a,fn)=>a.length?a.filter(fn).length/a.length:null;
+  const byPos=new Map(valid.map(a=>[a.id,a])),pairs=[];
+  const maxRadius=Math.max(...dies.map(a=>Math.hypot(a.x,a.y)));
+  const edge=valid.filter(a=>Math.hypot(a.x,a.y)>=.7*maxRadius);
+  const center=valid.length?mean(valid.map(a=>a.value)):0;
+  for(const a of valid){
+   const b=byPos.get(wafer(a)+'/'+(a.x+1)+'/'+a.y);
+   if(b)pairs.push((a.value-center)*(b.value-center));
+  }
+  const total=vari(valid.map(a=>a.value));
+  const corr=total&&pairs.length?Math.max(0,Math.min(.999999,mean(pairs)/total)):0;
+  const means=byWafer.map(a=>mean(a.map(b=>b.value))),x=(means.length-1)/2;
+  const slope=means.length>1?sum(means.map((u,j)=>(j-x)*u))/sum(means.map((_,j)=>(j-x)**2)):null;
+  const tools=byTool.map(a=>mean(a.map(b=>b.value)));
+  const transitions=valid.filter(a=>a.first!==a.result).length;
+  const repeat=fields.filter(a=>a.length>1);
+  const metrics=[pass/dies.length,corr?-1/Math.log(corr):0,fraction(edge,a=>a.result==='fail'),
+    fraction(repeat,a=>a.filter(b=>b.result==='fail').length>1),
+    fraction(valid.filter(a=>a.truth==='pass'),a=>a.result==='fail'),slope,
+    tools.length>1?Math.max(...tools)-Math.min(...tools):null,
+    total&&repeat.length?sum(fields.map(a=>a.length*(mean(a.map(b=>b.value))-center)**2))/((valid.length-1)*total):null,
+    transitions,Math.floor(p.modules*(pass/dies.length)**p.chips)];
+  return {value:metrics[c.i],means,components:components(dies)};
+ }
+ // Only aligned measurements enter the localization score, never the truth column.
+ function localize(units,c,p){
+  const valid=units.filter(a=>a.value!==null),paired=groups(valid,a=>a.id).filter(a=>a.length===2);
+  if(!paired.length)return {value:null,ranked:[],hypotheses:[]};
+  const points=paired.map(pair=>{
+   const a=pair.find(x=>x.channel==='A'),b=pair.find(x=>x.channel==='B');
+   ok(a.step===b.step);
+   const z=v=>Math.abs(v-c.target)/c.tolerance;
+   return {id:a.id,x:a.x,y:a.y,value:a.value,score:Math.sqrt(z(a.value)*z(b.value))};
+  });
+  const ranked=groups(points,a=>a.x+'/'+a.y).map(set=>({
+    x:set[0].x,y:set[0].y,score:mean(set.map(a=>a.score)),value:mean(set.map(a=>a.value)),count:set.length
+  })).sort((a,b)=>b.score-a.score);
+  const peak=ranked[0];
+  const templates=[
+   ['spot',a=>Math.exp(-((a.x-peak.x)**2+(a.y-peak.y)**2)/(2*p.radius**2))],
+   ['row',a=>Math.exp(-((a.y-peak.y)**2)/(2*p.radius**2))],
+   ['column',a=>Math.exp(-((a.x-peak.x)**2)/(2*p.radius**2))],
+   ['edge',a=>Math.hypot(a.x,a.y)],['uniform',()=>1]
+  ];
+  const hypotheses=templates.map(([name,fn])=>{
+   const den=Math.sqrt(sum(ranked.map(a=>a.score**2))*sum(ranked.map(a=>fn(a)**2)));
+   return {name,fit:den?sum(ranked.map(a=>a.score*fn(a)))/den:0};
+  }).sort((a,b)=>b.fit-a.fit);
+  return {ranked,hypotheses,value:c.i===0?peak.x:c.i===9?Math.abs(peak.value-c.target)/c.tolerance:peak.value};
+ }
+ function retest(raw,id,value,p){
+  const found=raw.filter(a=>a.kind==='test'&&a.channel==='A'&&die(align(a))===id);
+  ok(found.length&&Number.isFinite(value)&&raw.length<12000);
+  const last=found.reduce((a,b)=>a.repeat>b.repeat?a:b);ok(last.repeat<1e6);
+  return raw.concat({...last,repeat:last.repeat+1,...digitize(value,p)});
+ }
+ function run(g,p){
+  ok([p.seed,p.reps,p.budget,p.size,p.fault,p.chips,p.modules,p.hotX,p.hotY].every(Number.isInteger)&&
+   p.size%2===1&&p.max>p.min&&Math.abs(p.hotX)<p.size/2&&Math.abs(p.hotY)<p.size/2&&
+   /^[\p{L}\p{N}_][\p{L}\p{N}_.-]{0,62}$/u.test(p.step));
+  const c=setup(g,p),raw=p.data?parse(p.data):synthetic(g,p,c);
+  if(p.data)for(const a of raw)if(a.raw!==null)ok(a.raw>=p.min&&a.raw<=p.max,'Сигнал вне шкалы АЦП|Signal outside ADC range|信号超出量程');
+  const r=readout(raw,c,p),s=summary(r.dies,p,c);
+  const stats=statistics(r.dies,c,p),location=g===4?localize(r.units,c,p):null;
+  const valid=r.dies.filter(a=>a.value!==null);
+  const metric=g===4?location.value:g===3?stats.value:valid.length?mean(valid.map(a=>a.value)):null;
+  const history={format:'VLSI-sort/1',group:g,mode:c.i,parameters:{...p,data:''},raw,
+    observations:r.observations,decisions:r.dies,review:s.review,calibration:r.calibration,summary:s.groupsByTool};
+  const rows=r.dies.map((a,j)=>({index:j,id:a.id,x:a.x,y:a.y,value:a.value,bin:a.result,count:a.count,
+   lower:c.target-c.tolerance,upper:c.target+c.tolerance}));
+  return {...r,...s,rows,stats,location,history,metric,target:c.target,tolerance:c.tolerance,
+   ateOK:c.ateOK,ateBad:c.ateBad};
+ }
+ return {provenance,trace,retest,header,wafer,die,groups,align,parse,csv,digitize,synthetic,calibrate,classify,readout,summary,components,statistics,localize,run};
+})();
+
+'use strict';
+const sortLabels=[
+ [
+  "Эллипсометрия · толщина плёнки · nm|Ellipsometry · thickness · nm|椭偏膜厚 · nm",
+  "Рефлектометрия · показатель преломления · 1|Reflectometry · index · 1|反射折射率 · 1",
+  "Спектроскопия Raman · напряжение решётки · MPa|Raman · stress · MPa|拉曼应力 · MPa",
+  "Рентгеновская дифракция · параметр решётки · nm|XRD · lattice parameter · nm|衍射晶格参数 · nm",
+  "Профилометрия · высота ступени · nm|Profilometry · step · nm|台阶高度 · nm",
+  "АСМ · шероховатость RMS · nm|AFM · RMS · nm|原子力粗糙度 · nm",
+  "Критический размер по РЭМ · ширина линии · nm|SEM · linewidth · nm|电镜线宽 · nm",
+  "SIMS по глубине · доза примеси · cm⁻²|SIMS · dose · cm⁻²|二次离子剂量 · cm⁻²",
+  "Рентгеновская флуоресценция · поверхностная концентрация · cm⁻²|XRF · concentration · cm⁻²|荧光表面浓度 · cm⁻²",
+  "Акустический микроскоп · площадь расслоения · mm²|Acoustics · delamination · mm²|声学分层面积 · mm²"
+ ],
+ [
+  "Четыре зонда · листовое сопротивление · Ω/□|Four point · sheet R · Ω/□|四探针方阻 · Ω/□",
+  "Цепочка TLM · контактное сопротивление · Ω|TLM · contact R · Ω|接触电阻 · Ω",
+  "Мост Кельвина · падение напряжения · mV|Kelvin · voltage · mV|开尔文电压 · mV",
+  "МОП C–V · напряжение плоских зон · V|MOS C–V · flatband · V|平带电压 · V",
+  "Ловушки по проводимости · плотность состояний · cm⁻²eV⁻¹|Conductance · traps · cm⁻²eV⁻¹|电导陷阱密度 · cm⁻²eV⁻¹",
+  "Диод I–V · коэффициент идеальности · 1|Diode · ideality · 1|二极管理想因子 · 1",
+  "Измерение Холла · подвижность · cm²/Vs|Hall · mobility · cm²/Vs|霍尔迁移率 · cm²/Vs",
+  "Зарядовая накачка · ток рекомбинации · nA|Charge pumping · current · nA|电荷泵电流 · nA",
+  "Импульсная ВАХ · динамическая проводимость · S|Pulse I–V · conductance · S|脉冲电导 · S",
+  "ВЧ-зонды · коэффициент отражения · 1|RF · reflection · 1|射频反射 · 1"
+ ],
+ [
+  "Проверка выводов · число обрывов · 1|Pins · opens · 1|引脚开路 · 1",
+  "Ток покоя · IDDQ · µA|Quiescent current · µA|静态电流 · µA",
+  "Сканирование цепочек · доля обнаруженных дефектов · 1|Scan · detection fraction · 1|扫描检出率 · 1",
+  "Переходные неисправности · запас задержки · ns|Timing · slack · ns|时序裕量 · ns",
+  "Встроенный тест памяти · адрес первой ошибки · 1|BIST · first address · 1|内建自测首错地址 · 1",
+  "Тест March · число ошибок связи · 1|March · coupling errors · 1|耦合错误 · 1",
+  "Граничное сканирование · число замыканий · 1|Boundary scan · shorts · 1|边界扫描短路 · 1",
+  "Проверка АЦП · интегральная нелинейность · LSB|ADC · INL · LSB|模数积分非线性 · LSB",
+  "Проверка ЦАП · монотонность · 1|DAC · monotonic · 1|数模单调性 · 1",
+  "Последовательный интерфейс · частота ошибок битов · 1|Serial · BER · 1|串行误码率 · 1"
+ ],
+ [
+  "Карта годности · доля годных · 1|Map · yield · 1|良率 · 1",
+  "Кластер дефектов · радиус корреляции · die|Cluster · radius · die|缺陷相关半径 · die",
+  "Краевое кольцо · частота брака · 1|Edge · reject rate · 1|边缘失效率 · 1",
+  "Повторяемость ретикла · частота повторов · 1|Reticle · repeat rate · 1|掩模重复率 · 1",
+  "Контрольная карта · доля ложных тревог · 1|Control · false alarms · 1|误报率 · 1",
+  "Дрейф камеры · наклон тренда · Δ/wafer|Chamber · slope · Δ/wafer|腔室漂移 · Δ/wafer",
+  "Сопоставление станков · разность средних · Δ|Tools · difference · Δ|设备均值差 · Δ",
+  "Вклад маски · доля дисперсии · 1|Mask · variance share · 1|掩模方差占比 · 1",
+  "Бины сортировки · переходы между классами · 1|Bin transitions · 1|分选变化 · 1",
+  "Прогноз выхода · число годных модулей · 1|Modules · predicted good · 1|良品模块数 · 1"
+ ],
+ [
+  "Тепловая микроскопия · координата перегрева · X|Thermal · hot spot X · X|热斑横坐标 · X",
+  "Эмиссионное изображение · интенсивность очага · a.u.|Emission · peak · a.u.|发光强度 · a.u.",
+  "Индуцированный ток EBIC · контраст дефекта · 1|EBIC · contrast · 1|电子束对比度 · 1",
+  "Лазерная стимуляция · изменение тока · µA|Laser · current · µA|激光电流 · µA",
+  "Рентгеновская томография · объём поры · µm³|X-ray · pore volume · µm³|孔隙体积 · µm³",
+  "Микрошлиф · толщина трещины · µm|Section · crack · µm|裂纹厚度 · µm",
+  "Сечение FIB · глубина пустоты · µm|FIB · depth · µm|聚焦离子束深度 · µm",
+  "Элементный анализ EDX · содержание загрязнения · %|EDX · impurity · %|元素污染 · %",
+  "Отрыв проволоки · усилие разрушения · mN|Wire pull · force · mN|拉力 · mN",
+  "Сравнение с годным двойником · отклонение сигнатуры · σ|Golden twin · deviation · σ|参考偏差 · σ"
+ ]
+];
+const sortTitles=['Метрология|Metrology|计量','Зонды|Probing|探针','Тестер ATE|ATE|自动测试',
+ 'Выход годных|Yield|良率','Поиск отказа|Localization|故障定位'];
+const sortBins={pass:'Годен|Pass|合格',fail:'Брак|Fail|不合格',repeat:'Повтор|Retest|复测',missing:'Нет данных|Missing|缺测'};
+function sortView(r,g){
+ const p=r.input,t=labText,n=v=>v==null?'—':typeof v==='number'?labNumber(v,5):String(v);
+ const table=(headers,rows)=>'<div style="overflow:auto;max-height:255px"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(v=>'<td>'+esc(n(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const section=(title,body)=>'<details><summary>'+t(title)+'</summary>'+body+'</details>';
+ const peak=r.location?.ranked[0];
+ const hypothesis={spot:'Очаг|Spot|局部',row:'Строка|Row|行',column:'Столбец|Column|列',edge:'Край|Edge|边缘',uniform:'Фон|Uniform|均匀'};
+ const labels=Object.values(sortBins).map(t);
+ const extra=g===2?section('Эталон и неисправность|Golden and faulty|参考与故障',
+  table(['#',t('Стимул|Stimulus|激励'),t('Эталон|Reference|参考'),t('Ответ|Response|响应')],
+   r.ateBad.trace.map((a,j)=>[j,a.drive,r.ateOK.trace[j].response,a.response]))):
+  g===3?labMetrics(Object.fromEntries(Object.entries(r.stats.components).map(([k,x])=>['σ² '+k,x]))):
+  g===4?(peak?labMetrics({'X':peak.x,'Y':peak.y,[t('Гипотеза|Hypothesis|假设')]:t(hypothesis[r.location.hypotheses[0].name])})+
+    table([t('Форма|Shape|形状'),t('Сходство|Similarity|相似度')],r.location.hypotheses.map(a=>[t(hypothesis[a.name]),a.fit])):
+    t('Нужны парные карты A и B|Paired A and B maps required|需要 A 和 B 通道')):'';
+ const summary=Object.fromEntries(Object.entries(r.counts).map(([key,v])=>[t(sortBins[key]),v]));
+ return '<h3>'+esc(t(sortLabels[g][p.mode]))+'</h3>'+
+  labMetrics({[t(g<3?'Среднее A|Mean A|均值 A':'Показатель|Metric|指标')]:r.metric,
+   [t('Выход, %|Yield, %|良率 %')]:r.yield*100,...summary})+
+  '<div class="measureTools"><select id="sortWafer" aria-label="Wafer"></select><select id="sortLayer">'+
+   ['Сортировка|Bins|分选','Отклонение A|Deviation A|偏差 A','Пропуски|Missing|缺测',...(g===4?['Совмещение A+B|Overlay A+B|叠加 A+B']:[])].map((s,i)=>opt(String(i),t(s))).join('')+'</select></div>'+
+  '<div id="sortLegend"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px"><div id="sortMap"></div><div>'+
+  '<h4 id="sortID"></h4><div id="sortInfo"></div><div class="measureTools"><input id="sortReading" type="number" step="any" placeholder="RAW" style="width:115px">'+
+  '<button id="sortAgain">'+t('Добавить отсчёт|Add reading|新增测量')+'</button></div>'+
+  labMetrics({[t('Цель|Target|目标')]:r.target,'±':r.tolerance,[t('σ² прибора|σ² instrument|σ² 仪器')]:r.instrument,
+   [t('σ² образца|σ² sample|σ² 样品')]:r.specimen})+'</div></div>'+
+  '<div class="measureTools"><button id="sortRaw">'+t('Первичные данные|Raw data|原始数据')+' CSV ↓</button><button id="sortSave">'+
+  t('История отбора|Selection history|分选历史')+' JSON ↓</button></div>'+extra+
+  '<div class="measureTools"><label>'+t('Партия, станок, операция|Lot, tool, process|批次、设备、工序')+' <select id="sortTrace"></select></label><button id="sortTraceSave">CSV ↓</button><span id="sortTraceCount"></span></div>'+
+  section('Очередь повторного контроля|Retest queue|复测队列',table(['ID',t('Причина|Reason|原因'),t('Приоритет|Priority|优先级')],r.review.map(a=>[a.id,t(sortBins[a.reason]),a.priority])))+
+  section('Матрица ошибок|Confusion matrix|混淆矩阵',table(['↓ ref',...labels],Object.entries(r.matrix).map(([k,a])=>[t(sortBins[k]),...Object.values(a)])))+
+  section('Калибровка|Calibration|校准',table(['ID','k','b','N'],Object.entries(r.calibration).map(([k,a])=>[k,a.gain,a.offset,a.count])))+
+  section('Партии и оборудование|Lots and tools|批次与设备',table(['Fab','Lot','Tool','Step','N','OK','%'],r.groupsByTool.map(a=>[a.fab,a.lot,a.tool,a.step,a.total,a.pass,a.yield*100])));
+}
+function sortMount(r,g,name){
+ $('sortSource').textContent=labText(r.input.data?'Источник — CSV|Source · CSV|来源 · CSV':'Синтетический пример|Synthetic example|合成示例');
+ const t=labText,raw=r.history.raw,wafer=sortProcess.wafer,sets=sortProcess.groups(r.dies,wafer),select=$('sortWafer');
+ const colors={pass:'#087867',fail:'#ba4436',repeat:'#b07708',missing:'#697787'};
+ const field=$(name+'_data');
+ const tracing=$('sortTrace');
+ tracing.innerHTML=r.groupsByTool.map(a=>opt(sortProcess.provenance(a),sortProcess.provenance(a))).join('');
+ tracing.oninput=e=>e.stopPropagation();
+ tracing.onchange=()=>{
+  const matches=sortProcess.trace(r.history,tracing.value);
+  $('sortTraceCount').textContent='N = '+matches.length;
+  const keys=[...sortProcess.header.split(','),'signal','value','result'];
+  $('sortTraceSave').onclick=()=>matCurveCSV(name+'-trace.csv',
+   matches.map(a=>Object.fromEntries(keys.map(k=>[k,a[k]]))));
+ };
+ tracing.onchange();
+ select.innerHTML=sets.map((a,i)=>opt(String(i),wafer(a[0])+' · '+a[0].tool)).join('');
+ select.value=String(Math.max(0,sets.findIndex(a=>a.some(x=>x.id===field.dataset.focusId))));
+ function draw(){
+  const data=sets[+select.value],layer=$('sortLayer').value;
+  const xs=[...new Set(data.map(a=>a.x))].sort((a,b)=>a-b),ys=[...new Set(data.map(a=>a.y))].sort((a,b)=>b-a);
+  const h=340/Math.max(xs.length,ys.length),map=$('sortMap');
+  $('sortLegend').innerHTML=layer==='0'?Object.entries(colors).map(([k,v])=>'<span style="color:'+v+'">● </span>'+t(sortBins[k])).join('　'):
+   layer==='2'?t('Серый — нет отсчёта|Gray indicates no readings|灰色为缺测'):
+   t('Бирюзовый → красный|Teal → red|青色 → 红色')+' · 0 … 2 × '+t('допуск|tolerance|公差');
+  const xi=new Map(xs.map((x,j)=>[x,j])),yi=new Map(ys.map((y,j)=>[y,j]));
+  const overlay=new Map((r.location?.ranked||[]).map(a=>[a.x+'/'+a.y,a.score]));
+  map.innerHTML='<svg viewBox="0 0 360 360" width="100%" style="max-height:320px">'+data.map((a,j)=>{
+   const score=layer==='3'?overlay.get(a.x+'/'+a.y):a.value===null?null:Math.abs(a.value-r.target)/r.tolerance;
+   const color=layer==='0'?colors[a.result]:layer==='2'?(a.count?'#d1e5e9':colors.missing):
+    score==null?colors.missing:'hsl('+(178-165*Math.min(1,score/2))+' 64% 38%)';
+   return '<g tabindex="0" role="button" data-j="'+j+'" style="cursor:pointer" transform="translate('+(10+xi.get(a.x)*h)+' '+(10+yi.get(a.y)*h)+')"><title>'+esc(a.id+' · '+t(sortBins[a.result]))+'</title>'+
+    '<rect width="'+h+'" height="'+h+'" fill="'+color+'" stroke="#fff"/><text text-anchor="middle" fill="'+(layer==='2'&&a.count?'#28445d':'white')+'" x="'+h/2+'" y="'+h*.57+'" font-size="'+h*.21+'">'+a.x+','+a.y+'</text></g>';
+  }).join('')+'</svg>';
+  function pick(j){
+   const a=data[j];field.dataset.focusId=a.id;
+   for(const node of map.querySelectorAll('rect'))node.setAttribute('stroke','#fff');
+   const node=map.querySelector('[data-j="'+j+'"] rect');node.setAttribute('stroke','#15283c');
+   $('sortID').textContent=a.id+' · '+t(sortBins[a.result]);
+   $('sortInfo').innerHTML=labMetrics({'A':a.value,'N':a.count,Step:a.step,Tool:a.tool})+
+    '<small>'+r.observations.filter(b=>sortProcess.die(b)===a.id).map(b=>b.channel+' #'+b.repeat+' · '+(b.raw===null?'—':labNumber(b.raw))+' '+b.flag).join(' / ')+'</small>';
+   $('sortReading').value='';
+  }
+  for(const node of map.querySelectorAll('g')){
+   node.onclick=()=>pick(+node.dataset.j);node.onkeydown=e=>{if(e.key==='Enter')node.onclick()};
+  }
+  pick(Math.max(0,data.findIndex(a=>a.id===field.dataset.focusId)));
+ }
+ for(const node of [select,$('sortLayer'),$('sortReading')])node.oninput=e=>e.stopPropagation();
+ select.onchange=draw;$('sortLayer').onchange=draw;
+ $('sortAgain').onclick=()=>{
+  const value=$('sortReading').valueAsNumber;
+  if(!Number.isFinite(value))return;
+  try{
+   field.value=sortProcess.csv(sortProcess.retest(raw,field.dataset.focusId,value,r.input));$('sheetRun').click();
+  }catch{$('sheetError').textContent=t('Предел числа записей|Record limit reached|记录数已达上限')}
+ };
+ $('sortRaw').onclick=()=>download(name+'-raw.csv',sortProcess.csv(raw),'text/csv');
+ $('sortSave').onclick=()=>download(name+'-history.json',JSON.stringify(r.history),'application/json');
+ draw();
+}
+const sortSheets=sortTitles.map((title,g)=>{
+ const name='sort'+g;
+ const fields=[
+  ['mode','Задача|Case|任务',sortLabels[g].map((s,i)=>[String(i),s])],
+  ['custom','Нормы|Limits|限值',[['no','Пример|Example|示例'],['yes','Свои|Custom|自定义']]],
+  ['target','Цель|Target|目标',100,-1e20,1e20],['tolerance','Допуск ±|Tolerance ±|公差 ±',10,1e-12,1e20],
+  ['guard','Защитная доля|Guard fraction|保护比例',.1,0,.99],['budget','Повторов|Retest budget|复测数',10,0,500],
+  ['seed','Выборка|Seed|种子',70,0,4294967295],['size','N × N',5,3,9],['reps','Отсчётов|Readings|读数',3,1,6],
+  ['missing','Пропуски, %|Missing, %|缺测 %',4,0,100],['mark','Метка|Fiducial|标记',['NE','NW','SE','SW'].map(x=>[x,x])],
+  ['gain','k',1.2,.001,1000],['offset','b',.2,-1e6,1e6],['drift','Δ M2',.1,-1e6,1e6],
+  ['shift','Δ B',.3,-1e6,1e6],['noise','σ raw',g===2?0:.001,0,1e6],['quantum','Δ ADC',0,0,1e6],
+  ['min','ADC min',-1e9,-1e20,1e20],['max','ADC max',1e9,-1e20,1e20],
+  ['fab','σ fab',.12,0,10],['lot','σ lot',.2,0,10],['wafer','σ wafer',.25,0,10],['die','σ die',.6,0,10],
+  ['edge','Край|Edge|边缘',.55,-4,4],
+  ['step','Операция ID|Process ID|工序 ID','P01'],['data','Первичный CSV|Raw CSV|原始 CSV','']
+ ];
+ const extras=[
+  [['lambda','λ, nm',633,100,2000],['angle','θ, °',65,1,89],['index','n film',1.46,1.01,5],['substrate','n substrate',3.8,1.01,6],
+   ['raman','Δν / MPa',-.002,-1,1],['xray','λ XRD, nm',.15406,.01,.3],['magnification','M',1,.001,1000],
+   ['floor','RMS₀, nm',.5,0,100],['blur','σ SEM, nm',5,0,100],['factor','S',1e14,1,1e20],['area','S, mm²',10,.01,1e4]],
+  [['mA','I, mA',1,.001,1e3],['fixture','V₀, mV',.4,-100,100],['probe','R probe, Ω',2,0,1e3],
+   ['sheet','R□, Ω',100,1,1e5],['spacing','L/W',.1,.001,100],['cap','Cox, pF',100,.01,1e4],
+   ['sweep','V, V',.3,.001,10],['width','ΔV, V',.12,.01,1],['area','S, cm²',.0001,1e-9,1],
+   ['T','T, K',300,50,800],['ratio','I₂/I₁',10,1.01,1e6],['field','B, T',.5,.001,20],
+   ['transimpedance','R, kΩ',10,.1,1e4],['incident','Vin, mV',100,1,1000]],
+  [['fault','Адрес дефекта|Fault address|故障地址',5,0,15],['delay','t, ns',3,.01,1e5],['extra','Δt, ns',4,.01,1e5],
+   ['period','T, ns',6,.01,1e5],['idle','IDDQ, µA',1,.001,1e4],['leak','ΔI, µA',7,.001,1e4]],
+  [['chips','Кристаллов на модуль|Dies per module|每模块芯片数',3,1,100],['modules','Модулей|Modules|模块数',1000,1,1e7]],
+  [['hotX','X',1,-4,4],['hotY','Y',-1,-4,4],['radius','σ XY',.7,.1,10]]
+ ];
+ const defaults={fault:5,chips:3,modules:1000,hotX:1,hotY:-1};
+ fields.splice(6,0,...extras[g]);
+ return {name,title,sorting:true,fields,
+  hint:'Без CSV используется синтетическая серия. Эталонные строки ref задают калибровку. Выберите кристалл на карте для повтора.|Synthetic data unless CSV is loaded. Calibration uses ref rows only. Select a die to retest.|默认使用合成数据。仅使用 ref 行校准。选择芯片复测。',
+  run:p=>sortProcess.run(g,{...defaults,...p}),view:r=>sortView(r,g),mount:r=>sortMount(r,g,name),
+  setup({id,invalidate,calculate}){
+   const data=$(id('data')),grid=data.closest('.labGrid'),custom=$(id('custom'));
+   data.maxLength=2000000;
+   function visible(){
+    for(const k of ['target','tolerance'])$(id(k)).parentElement.style.display=custom.value==='yes'?'':'none';
+   }
+   custom.onchange=visible;visible();
+   const note=document.createElement('small');
+   note.id='sortSource';
+   $(id('mode')).onchange=()=>{
+    if(data.value.trim())note.textContent=labText('Проверьте соответствие CSV выбранной задаче|Check CSV against selected case|请核对 CSV 与任务');
+   };
+   const panel=(title,keys)=>{
+    const el=document.createElement('details'),head=document.createElement('summary'),box=document.createElement('div');
+    head.textContent=labText(title);box.className='labGrid';el.append(head,box);
+    for(const k of keys)box.append($(id(k)).parentElement);
+    grid.after(el);
+   };
+   panel('Первичные данные|Raw data|原始数据',['step','data']);
+   panel('Серия и разброс|Series and variation|批次与变异',['seed','size','reps','missing','mark','fab','lot','wafer','die','edge']);
+   panel('Измерительный тракт|Instrument|仪器',['gain','offset','drift','shift','noise','quantum','min','max']);
+   panel('Параметры модели|Model parameters|模型参数',extras[g].map(a=>a[0]));
+   const upload=document.createElement('input'),clear=document.createElement('button');
+   upload.type='file';upload.id='sortFile';upload.accept='.csv,.json';
+   clear.textContent=labText('Вернуть пример|Reset data|重置数据');
+   grid.after(upload,clear,note);
+   clear.onclick=()=>{data.value='';upload.value='';delete data.dataset.focusId;calculate()};
+   upload.onchange=async()=>{
+    invalidate();
+    try{
+     const f=upload.files[0];labCheck(f.size<16000000);
+     const text=await f.text();if(!upload.isConnected||upload.files[0]!==f)return;
+     if(text.trimStart().startsWith('{')){
+      const doc=JSON.parse(text);labCheck(doc.group===g&&doc.format==='VLSI-sort/1');
+      for(const [k,,def] of fields){
+       const v=doc.parameters[k];
+       labCheck(Array.isArray(def)?def.some(([key])=>key===v):typeof def==='number'?Number.isFinite(v):typeof v==='string');
+      }
+      fields.forEach(([k])=>$(id(k)).value=doc.parameters[k]);visible();
+      data.value=sortProcess.csv(doc.raw);
+     }else data.value=text;
+     delete data.dataset.focusId;calculate();
+    }catch{$('sheetError').textContent=labText('Проверьте файл и раздел|Check file and section|检查文件和模块')}
+   };
+  }
+ };
+});
+function sortMenu(target){labMenu(target,Object.fromEntries(sortSheets.map(s=>[s.name+'Lab',s])))}
+strings.sortLab='Контроль|Test & yield|测试与良率';
+$('sortLab').onclick=()=>labSheet(sortSheets[0]);
 
 'use strict';
 const ncPlus=([a,b],[c,d])=>[a+c,b+d],ncMinus=([a,b],[c,d])=>[a-c,b-d];
