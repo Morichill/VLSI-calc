@@ -21,8 +21,9 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
     for(let u=1;u<=parts;u++)xs.push(width*(i+u/parts)/nx);
   }
   const row=xs.length,plane=row*(ny+1),index=(i,j,k)=>1+i+row*j+plane*k;
+  const surfaces=xs.map(x=>oxide+amplitude*wave(x));
   for(let k=0;k<=nz+1;k++)for(let j=0;j<=ny;j++)for(const x of xs){
-    const surface=oxide+amplitude*wave(x);
+    const surface=surfaces[nodes.length%row];
     nodes.push([x,length*j/ny,k?surface+(depth+oxide-surface)*(k-1)/nz:0]);
   }
   let invalid=0,minAngle=180;
@@ -30,10 +31,16 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
   const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   function face(a,b,c){
-    const u=delta(a,b),v=delta(a,c),w=delta(b,c);
-    const shortest=Math.min(dot(u,u),dot(v,v),dot(w,w));
-    const cosine=shortest===dot(u,u)?dot(v,w):shortest===dot(v,v)?-dot(u,w):dot(u,v);
-    minAngle=Math.min(minAngle,Math.atan2(Math.hypot(...cross(u,v)),cosine)*180/Math.PI);
+    const [ax,ay,az]=nodes[a-1], [bx,by,bz]=nodes[b-1], [cx,cy,cz]=nodes[c-1];
+    const ux=bx-ax,uy=by-ay,uz=bz-az;
+    const vx=cx-ax,vy=cy-ay,vz=cz-az;
+    const wx=cx-bx,wy=cy-by,wz=cz-bz;
+    const uu=ux*ux+uy*uy+uz*uz,vv=vx*vx+vy*vy+vz*vz,ww=wx*wx+wy*wy+wz*wz;
+    const shortest=Math.min(uu,vv,ww);
+    const cosine=shortest===uu?vx*wx+vy*wy+vz*wz:
+      shortest===vv?-(ux*wx+uy*wy+uz*wz):ux*vx+uy*vy+uz*vz;
+    const sine=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx);
+    minAngle=Math.min(minAngle,Math.atan2(sine,cosine)*180/Math.PI);
   }
   function tet(id,tag){
     const [a,b,c,d]=id,det=dot(cross(delta(a,b),delta(a,c)),delta(a,d));
@@ -88,19 +95,56 @@ $('mesh3').onclick=()=>{
   dialog(tr('mesh3'),'<div id="meshBlocks" class="scienceLab"><small>'+tr('gridHelp')+'</small><div class="measureTools">'+
     Object.entries(settings).map(([k,v])=>'<label>'+esc(labels[k]||k)+'<input type="number" step="any" value="'+v+'" id="block_'+k+'"></label>').join('')+
     checkBox('wallPrism',tr('wallPrism'),true)+checkBox('curveMesh',tr('curveMesh'),true)+'</div><div id="blockView"></div><div id="blockInfo"></div><button id="writeMSH">Gmsh ↓</button></div>');
-  let mesh;
+  let mesh,job;
+  const root=$('meshBlocks'),save=$('writeMSH');
+  function finish(m,opt){
+    const point=i=>{const [x,,z]=m.nodes[i-1];return (18+715*x/opt.width)+','+(15+280*z/(opt.depth+opt.oxide))};
+    $('blockView').innerHTML='<svg viewBox="0 0 755 315" width="100%">'+m.section.map(s=>'<polygon points="'+s.id.map(point).join(' ')+'" fill="'+(s.tag===1?'#89ded7':'#b8dafa')+'" stroke="#345a86" stroke-width=".7"/>').join('')+'<path d="M18 15H733 M18 295H733" stroke="#de6b20" stroke-width="3"/></svg>';
+    $('blockInfo').textContent='N = '+m.count+' · '+tr('minMeshAngle')+' '+fmt(m.minAngle,5)+'° · '+tr('badCells')+' '+m.invalid;
+    save.disabled=!!m.invalid;
+  }
+  function fail(){
+    job?.stop();job=null;
+    $('blockView').textContent=tr('contourInvalid');$('blockInfo').textContent='';save.disabled=true;
+  }
   function drawMesh(){
+    job?.stop();job=null;mesh=null;save.disabled=true;
     try{
       const opt=Object.fromEntries(Object.keys(settings).map(k=>[k,$('block_'+k).valueAsNumber]));
       opt.oxide/=1000;opt.amplitude/=1000;
-      mesh=null;
-      mesh=structuredMesh({...opt,prisms:$('wallPrism').checked,refine:$('curveMesh').checked});
-      const point=i=>{const [x,,z]=mesh.nodes[i-1];return (18+715*x/opt.width)+','+(15+280*z/(opt.depth+opt.oxide))};
-      $('blockView').innerHTML='<svg viewBox="0 0 755 315" width="100%">'+mesh.section.map(s=>'<polygon points="'+s.id.map(point).join(' ')+'" fill="'+(s.tag===1?'#89ded7':'#b8dafa')+'" stroke="#345a86" stroke-width=".7"/>').join('')+'<path d="M18 15H733 M18 295H733" stroke="#de6b20" stroke-width="3"/></svg>';
-      $('blockInfo').textContent='N = '+mesh.nodes.length+' · '+tr('minMeshAngle')+' '+fmt(mesh.minAngle,5)+'° · '+tr('badCells')+' '+mesh.invalid;
-      $('writeMSH').disabled=!!mesh.invalid;
-    }catch{$('blockView').textContent=tr('contourInvalid');$('blockInfo').textContent='';$('writeMSH').disabled=true}
+      opt.prisms=$('wallPrism').checked;opt.refine=$('curveMesh').checked;
+      if(opt.nx*opt.ny*(opt.nz+1)<=1000||!Number.isFinite(opt.nx*opt.ny*opt.nz)){
+        mesh=structuredMesh(opt);
+        finish({...mesh,count:mesh.nodes.length},opt);
+        return;
+      }
+      $('blockView').textContent=tr('wait');$('blockInfo').textContent='';
+      const active=job=dialogWorker(root,structuredMesh+'\n'+gmshText+`
+        let mesh;
+        onmessage=({data})=>{
+          try{
+            if(data==='export'){postMessage({file:gmshText(mesh)});return}
+            mesh=structuredMesh(data);
+            const nodes={}, {section,invalid,minAngle}=mesh;
+            for(const {id} of section)for(const i of id)nodes[i-1]=mesh.nodes[i-1];
+            postMessage({nodes,section,invalid,minAngle,count:mesh.nodes.length});
+          }catch{postMessage({failed:true})}
+        };
+      `);
+      active.task.onmessage=({data})=>{
+        if(job!==active||!root.isConnected||!$('dialog').open)return;
+        if(data.failed)fail();
+        else if(data.file){download('mesh.msh',data.file);save.disabled=false}
+        else finish(data,opt);
+      };
+      active.task.onerror=()=>{if(job===active&&root.isConnected&&$('dialog').open)fail()};
+      active.task.postMessage(opt);
+    }catch{fail()}
   }
-  $('meshBlocks').onchange=drawMesh;
-  $('writeMSH').onclick=()=>download('mesh.msh',gmshText(mesh));drawMesh();
+  root.onchange=drawMesh;
+  save.onclick=()=>{
+    if(mesh)download('mesh.msh',gmshText(mesh));
+    else if(job){save.disabled=true;job.task.postMessage('export')}
+  };
+  drawMesh();
 };

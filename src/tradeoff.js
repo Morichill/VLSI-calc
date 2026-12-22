@@ -1,7 +1,12 @@
 'use strict';
 function rsRank(pool){
- const dominates=(a,b)=>a.violation!==b.violation?a.violation<b.violation:
-  a.scores.every((s,i)=>s<=b.scores[i])&&a.scores.some((s,i)=>s<b.scores[i]);
+ function compare(a,b){
+  if(a.violation!==b.violation)return a.violation<b.violation?-1:1;
+  const x=a.scores,y=b.scores;
+  const lower=x[0]<y[0]||x[1]<y[1]||x[2]<y[2];
+  const higher=x[0]>y[0]||x[1]>y[1]||x[2]>y[2];
+  return lower===higher?0:lower?-1:1;
+ }
  // One bit per ordered pair. Preserve ascending successor order for tied fronts.
  const n=pool.length,stride=Math.ceil(n/32);
  const next=new Uint32Array(n*stride),counts=new Uint16Array(n);
@@ -10,8 +15,9 @@ function rsRank(pool){
   counts[j]++;
  }
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-  if(dominates(pool[i],pool[j]))edge(i,j);
-  else if(dominates(pool[j],pool[i]))edge(j,i);
+  const order=compare(pool[i],pool[j]);
+  if(order<0)edge(i,j);
+  else if(order>0)edge(j,i);
  }
  let front=pool.map((_,i)=>i).filter(i=>!counts[i]),rank=0;
  while(front.length){
@@ -44,6 +50,16 @@ researchLab({name:'tradeoff',title:'Фронт Парето|Pareto front|帕累�
  ['ranges','min max','0.3 0.5\n50 300\n10000 40000'],['thermal','B max, K min',50000,1,1e6],['maxT','T max, °C',1080,850,1100],
  ['floor','Xj min, µm',.1,0,10],['ceil','R□ max, Ω',1000,1,1e6],['choice','№',1,1,120],
  ['size','N',48,8,120],['gen','Поколения|Generations|代数',15,1,80],rsSeed],
+ background(p,run){
+  if(p.size*p.size*p.gen<=60000)return;
+  return [rsRank,labCheck,labNumericLines,rsRandom].join('\n')+
+   `\nconst rsNormal=${rsNormal},trGrid=${trGrid},trKB=${trKB},phQ=${phQ};
+   const study={${run}};
+   onmessage=({data})=>{
+     try{postMessage({result:study.run(data)})}
+     catch(e){postMessage({error:e.message})}
+   };`;
+ },
  run({j,r,b,ranges,thermal,maxT,floor,ceil,choice,size,gen,seed}){
   const limits=labNumericLines(ranges,2),rand=rsRandom(seed);
   labCheck(limits.length===3&&limits.every(([l,h])=>h>l)&&[size,gen,choice].every(Number.isInteger));

@@ -63,6 +63,21 @@ function download(name,content,type='text/plain'){
 function dialog(label,html){
   $('dialogTitle').textContent=label;$('content').innerHTML=html;$('dialog').showModal();
 }
+// A transient job belongs to the dialog content that started it.
+function dialogWorker(root,source){
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  let task;
+  try{task=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  const modal=$('dialog');
+  const watcher=new MutationObserver(()=>{if(!root.isConnected||!modal.open)stop()});
+  function stop(){
+    task.terminate();
+    watcher.disconnect();
+  }
+  watcher.observe($('content'),{childList:true});
+  watcher.observe(modal,{attributes:true,attributeFilter:['open']});
+  return {task,stop};
+}
 $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
 // views without touching a replacement dialog opened in the same event.

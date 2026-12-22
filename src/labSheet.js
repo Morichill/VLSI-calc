@@ -33,7 +33,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,view,file,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
+function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -47,8 +47,18 @@ function labSheet({name,title,hint,fields,run,view,file,rad,qual,sorting,assembl
     (rad?radMenu:qual?qualMenu:sorting?sortMenu:assembly?assemblyMenu:bench?benchMenu:wires?wireMenu:areas?areaMenu:course?courseMenu:research?researchMenu:nano?nanoMenu:device?deviceMenu:physics?physicsMenu:litho?lithoMenu:implant?implantMenu:coating?coatingMenu:transportMenu)($('sheetRoot'));
     $(name+'Lab').setAttribute('aria-current','page');
   }
-  let result;
-  const invalidate=()=>{result=undefined;$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
+  let result,job;
+  const root=$('sheetRoot');
+  const invalidate=()=>{job?.stop();job=null;result=undefined;$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
+  const fail=e=>{$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')};
+  function show(p,data){
+      result={input:p,...data};
+      JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
+      $('sheetResult').innerHTML=view(result);
+      if(mount)mount(result);
+      if(p.seed!=null){(docs[active].seeds??={})[name]=p.seed;scheduleDraft()}
+      $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
+  }
   function calculate(){
     invalidate();
     try{
@@ -60,13 +70,22 @@ function labSheet({name,title,hint,fields,run,view,file,rad,qual,sorting,assembl
           labCheck(n>=min&&n<=max,labText(label)+' ∈ ['+min+', '+max+']');p[k]=n;
         }else p[k]=e.value.trim();
       }
-      result={input:p,...run(p)};
-      JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
-      $('sheetResult').innerHTML=view(result);
-      if(mount)mount(result);
-      if(p.seed!=null){(docs[active].seeds??={})[name]=p.seed;scheduleDraft()}
-      $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
-    }catch(e){$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')}
+      const source=background?.(p,run);
+      if(!source){show(p,run(p));return}
+      $('sheetResult').textContent=tr('wait');
+      const current=job=dialogWorker(root,source);
+      const complete=callback=>{
+        if(job!==current||!root.isConnected||!$('dialog').open)return;
+        invalidate();
+        try{callback()}catch(e){fail(e)}
+      };
+      current.task.onmessage=({data})=>complete(()=>{
+        if(data.error)throw new RangeError(data.error);
+        show(p,data.result);
+      });
+      current.task.onerror=e=>complete(()=>fail(e));
+      current.task.postMessage(p);
+    }catch(e){invalidate();fail(e)}
   }
   $('sheetRoot').oninput=invalidate;
   if(file){
