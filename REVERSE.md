@@ -664,3 +664,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ## Watcom 386 · операции с памятью
 
 `memcpy_` (167BEh) копирует по возрастанию адресов блоками по четыре байта, затем по одному байту. При перекрытии это отличается от `memmove_` (1DE0Eh), сохраняющего исходную последовательность. Для совпадающих адресов последняя процедура оставляет EDX, иначе возвращает в нём селектор DS (16 в стенде). `memset_` (167F0h) размножает младший байт EDX на всё слово длиной 32 бита. Проверка исходного образа — `python tools/verify_memops.py`, проверка переноса — `node tests/series_memory.cjs`. Сверены 627 наборов, включая смещения в обе стороны, длины 0–65 с граничными случаями, EAX, EDX, EBX и байты вокруг результата. Предполагаются плоские сегменты и сброшенный флаг направления.
+
+### Watcom strerror_
+
+`python tools/verify_strerror.py` compares 84 calls in the Win386 image with the saved fixture. Codes 0–15 address static ASCIIZ strings starting at 0x6048c. Invalid codes share 0x605bb. `node tests/series_memory.cjs` checks the lifted pointers and bytes. This does not emulate OS error generation.

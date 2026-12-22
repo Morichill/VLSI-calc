@@ -68,6 +68,7 @@ def operand(x, fp):
     return x
 
 runtime = {
+    'strerror_':'eax=io.cError(eax)',
     **{op:f'[eax,edx]=io.byteOp("{op}",eax,edx,ebx)' for op in ('memcpy_','memmove_','memset_')},
     **{op:f'[eax,edx,ebx]=io.compareBytes("{op}",eax,edx,ebx)'
        for op in ('stricmp_','strcmpi_','strnicmp_','memicmp_')},

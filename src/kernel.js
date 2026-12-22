@@ -101,6 +101,15 @@ const io=(()=>{
     }
     return [0,b+n,0];
   }
+  // The Win386 executable owns a contiguous table of NUL-terminated messages.
+  const errorPointers=[];
+  let errorPtr=0x6048c;
+  for(const message of ["Error 0", "No such file or directory", "Argument list too big", "Exec format error", "Bad file number", "Not enough memory", "Permission denied", "File exists", "Cross-device link", "Invalid argument", "File table overflow", "Too many open files", "No space left on device", "Argument too large", "Result too large", "Resource deadlock would occur", "unknown error"]){
+    errorPointers.push(errorPtr);
+    for(const c of message)B[errorPtr++]=c.charCodeAt(0);
+    B[errorPtr++]=0;
+  }
+  function cError(code){return errorPointers[code>>>0]??errorPointers[16]}
   function byteOp(op,dst,arg,n){
     const fill=op==='memset_';
     if(!Number.isInteger(n)||n<0||!Number.isInteger(dst)||dst<0||dst+n>B.length||
@@ -544,7 +553,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,byteOp,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

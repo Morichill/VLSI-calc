@@ -571,3 +571,13 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  }
  console.log(cases.length,'Watcom memcpy/memmove/memset cases matched');
 }
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const cases=require('./watcom_errors.json');
+ for(const [code,address,message] of cases){
+  assert.equal(io.cError(code),address);
+  assert.equal(buf.toString('ascii',address,address+message.length+1),message+'\0');
+ }
+ console.log(cases.length,'Watcom strerror pointers and messages matched');
+}
