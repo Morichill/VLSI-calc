@@ -668,3 +668,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Watcom strerror_
 
 `python tools/verify_strerror.py` compares 84 calls in the Win386 image with the saved fixture. Codes 0–15 address static ASCIIZ strings starting at 0x6048c. Invalid codes share 0x605bb. `node tests/series_memory.cjs` checks the lifted pointers and bytes. This does not emulate OS error generation.
+
+### Win386 numeric runtime
+
+`tools/verify_split.py` records 564 finite floor_, modf_ and frexp_ results through an x87 double store. The stack argument sizes are 8, 12 and 12 bytes. The Win386 exponent rewrite for nonzero subnormals differs from normalized frexp. `tools/verify_itoa.py` now probes ltoa_ and ultoa_ as well. Unlike itoa_ and utoa_, their EDX result contains the ASCII code of the leading digit. Run `node tests/series_memory.cjs` to check the stored bytes and registers.

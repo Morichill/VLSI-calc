@@ -68,6 +68,8 @@ def operand(x, fp):
     return x
 
 runtime = {
+    **{op:f's[--t]=io.splitDouble("{op}",esp); esp+={8 if op=="floor_" else 12}' for op in ('floor_','modf_','frexp_')},
+    'ltoa_':'[eax,edx]=io.cItoa(eax,edx,ebx,true,true)', 'ultoa_':'[eax,edx]=io.cItoa(eax,edx,ebx,false,true)',
     'strerror_':'eax=io.cError(eax)',
     **{op:f'[eax,edx]=io.byteOp("{op}",eax,edx,ebx)' for op in ('memcpy_','memmove_','memset_')},
     **{op:f'[eax,edx,ebx]=io.compareBytes("{op}",eax,edx,ebx)'

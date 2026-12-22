@@ -126,7 +126,25 @@ const io=(()=>{
     }else B.copyWithin(dst,arg,arg+n);
     return [dst,op==='memmove_'&&arg!==dst?16:arg];
   }
-  function cItoa(value,dst,radix,signed){
+  function splitDouble(op,sp){
+    const x=view.getFloat64(sp,true);
+    if(op==='floor_')return Math.floor(x);
+    const dst=at(sp+8);
+    if(op==='modf_'){
+      const i=Math.trunc(x);
+      view.setFloat64(dst,i,true);
+      return x-i;
+    }
+    // Win386 replaces the exponent bits even for nonzero subnormals.
+    const temp=new DataView(new ArrayBuffer(8));
+    temp.setFloat64(0,x,true);
+    const hi=temp.getUint32(4,true);
+    view.setInt32(dst,x===0?0:((hi>>>20)&2047)-1022,true);
+    if(x===0)return x;
+    temp.setUint32(4,(hi&0x800fffff)|0x3fe00000,true);
+    return temp.getFloat64(0,true);
+  }
+  function cItoa(value,dst,radix,signed,long=false){
     if(!Number.isInteger(radix)||radix<2||radix>36||!Number.isInteger(dst)||dst<0)bad();
     const num=signed&&radix===10?value|0:value>>>0;
     const digits=num.toString(radix);
@@ -134,7 +152,7 @@ const io=(()=>{
     for(let i=0;i<digits.length;i++)B[dst+i]=digits.charCodeAt(i);
     B[dst+digits.length]=0;
     // Last division leaves the most significant digit in EDX.
-    return [dst,parseInt(digits[num<0?1:0],radix)];
+    return [dst,long?digits.charCodeAt(num<0?1:0):parseInt(digits[num<0?1:0],radix)];
   }
   function cCopy(dst,src,n){
     const bounded=n!==undefined;
@@ -553,7 +571,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,splitDouble,cItoa,cCopy,cFind,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

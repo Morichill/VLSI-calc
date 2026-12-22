@@ -547,12 +547,12 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  const rows=require('./watcom_itoa.json');
  for(const [op,value,base,s,edx] of rows){
   buf.fill(126,ptr-1,ptr+36);
-  assert.deepEqual(io.cItoa(value|0,ptr,base,op==='itoa_'),[ptr,edx]);
+  assert.deepEqual(io.cItoa(value|0,ptr,base,op==='itoa_'||op==='ltoa_',op.includes('ltoa')),[ptr,edx]);
   assert.equal(buf.toString('latin1',ptr-1,ptr+36),'~'+s+'\0'+'~'.repeat(35-s.length));
  }
  for(const radix of [1,37,-1])assert.throws(()=>io.cItoa(11,ptr,radix,true),/PROFILE/);
  assert.throws(()=>io.cItoa(31,buf.length-2,16,false),/PROFILE/);
- console.log(rows.length,'Watcom itoa and utoa conversions matched');
+ console.log(rows.length,'Watcom integer conversions matched');
 }
 
 {
@@ -580,4 +580,17 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
   assert.equal(buf.toString('ascii',address,address+message.length+1),message+'\0');
  }
  console.log(cases.length,'Watcom strerror pointers and messages matched');
+}
+
+{
+ const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
+ const rows=require('./watcom_split.json');
+ for(const [op,x,ret,out] of rows){
+  buf.write(x,0x91000,'hex');buf.writeUInt32LE(0x90003,0x91008);
+  buf.fill(126,0x90003,0x9000b);
+  buf.writeDoubleLE(io.splitDouble(op,0x91000),0x90100);
+  assert.equal(buf.toString('hex',0x90100,0x90108),ret,op+' '+x);
+  assert.equal(buf.toString('hex',0x90003,0x9000b),out);
+ }
+ console.log(rows.length,'Watcom floor/modf/frexp cases matched');
 }

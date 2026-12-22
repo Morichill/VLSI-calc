@@ -9,7 +9,7 @@ rows=[]
 for radix in range(2,37):
     for value in sorted({0,1,radix-1,radix,radix+1,radix**2-1,radix**2,0x7fffffff,
                          0x80000000,0x80000001,0xdeadbeef,0xffffffff,0xfffffffe}):
-        for op in ('itoa_', 'utoa_'):
+        for op in ('itoa_', 'utoa_', 'ltoa_', 'ultoa_'):
             m.m.mem_write(ptr-1,b'~'*37)
             m.w(R[0],value)
             m.w(R[1],ptr)
@@ -25,4 +25,4 @@ path=Path('tests/watcom_itoa.json')
 raw=(json.dumps(rows)+'\n').encode()
 if '--write' in sys.argv:path.write_bytes(raw)
 assert path.read_bytes()==raw
-print(len(rows),'Watcom itoa/utoa calls')
+print(len(rows),'Watcom integer conversions')
