@@ -17,11 +17,15 @@ with studio() as p:
                 values=[lines[0]+'0.1',lines[len(lines)//2]+'0.3',lines[-1]+'0.2'] if light else ['0,310','1,305','2,300']
                 p.fill('#'+name+'_data','\n'.join(values))
                 p.click('#sheetRun')
+                p.click('#obsGrid')
+                assert p.locator('#obsStudy tbody tr').count()==3
                 assert p.is_disabled('#obsSave')
                 for k,v in [('Sample','S'),('Device','lab'),('Date','2026-01-02'),('Limit','0')]:p.fill('#obs'+k,v)
                 assert p.is_enabled('#obsSave'),(i,p.inner_text('#obsState'))
                 with p.expect_download() as out:p.click('#obsSave')
                 v=json.loads(out.value.path().read_bytes())
+                assert len(v['meshStudy'])==3 and v['meshStudy'][0]['change'] is None
+                assert abs(v['meshStudy'][0]['score']-v['score'])<1e-10
                 assert v['id']==start+i*10 and not v['within'] and v['score']>0
                 p.fill('#obsLimit',str(v['score']*2))
                 with p.expect_download() as out:p.click('#obsSave')

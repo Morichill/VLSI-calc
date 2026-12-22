@@ -72,7 +72,9 @@ function etTau(series,continuous){
  return null;
 }
 function etRun(p){
- const n=16,dx=p.length/n,vol=dx*p.area*1e-18,C=vol*p.cv*1e6;
+ const n=16*Number(p.refine??1);
+ labCheck([16,32,64].includes(n));
+ const dx=p.length/n,vol=dx*p.area*1e-18,C=vol*p.cv*1e6;
  const g=p.k*p.area*1e-6/dx,L=1/(p.left+.5/g),R=1/(p.right+.5/g);
  const dot=(a,b)=>trSum(a.map((x,i)=>x*b[i]));
  const data=labNumericLines(p.data,2);
@@ -177,6 +179,7 @@ physicsLab({
  name:'pulseHeat',title:'Импульсный нагрев|Pulsed heating|脉冲加热',
  hint:'Учебный 1D эквивалент. I — ток импульса. Координаты центров и ширина заданы в долях длины, x₂ = 0 отключает второй центр. CSV охлаждения без заголовка с момента выключения, время в мкс и взвешенная температура в K.|Illustrative 1D equivalent. Pulse current I. Centres and width are fractions of length, x₂ = 0 disables the second. Headerless cooling CSV from switch-off, time in µs and weighted temperature in K.|教学一维等效模型。I 为脉冲电流。中心和宽度均为长度比例，x₂ = 0 关闭第二中心。无标题冷却 CSV 从断电开始，时间单位 µs，加权温度单位 K。',
  fields:[['mode','Устройство|Device|器件',etDevices.map((d,i)=>[String(i),d.name])],
+ ['refine','Тепловая сетка|Thermal mesh|热网格',[['1','16'],['2','32'],['4','64']]],
  ['T','T amb, K',300,100,800],['length','L, µm',100,.01,1e5],['area','A, µm²',200,.001,1e9],
  ['k','κ, W/(m K)',130,.01,5000],['cv','Cv, MJ/(m³ K)',1.65,.01,20],
  ['left','Rθ ←, K/W',120,0,1e7],['right','Rθ →, K/W',100,0,1e7],

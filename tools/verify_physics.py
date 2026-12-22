@@ -7,7 +7,7 @@ import numpy as np
 from scipy.linalg import expm
 from scipy.optimize import brentq
 
-def optics(p, nm):
+def optics(p, nm, continuous=False):
     # Simultaneous boundary conditions on E and H in every medium. Backward
     # amplitudes are defined on right faces to keep evanescent waves bounded.
     films=np.array([list(map(float,row.split())) for row in p['stack'].splitlines()])
@@ -32,7 +32,7 @@ def optics(p, nm):
         sol=np.linalg.solve(M,np.eye(2*size)[0])
         R=abs(sol[1])**2
         T=abs(sol[-2])**2*adm[-1].real/adm[0].real
-        z=np.linspace(0,depth,98)
+        z=np.linspace(0,depth,1+97*int(p.get('refine',1)))
         forward=sol[2*j]*np.exp(1j*wave[j]*z)
         back=sol[2*j+1]*np.exp(1j*wave[j]*(depth-z))
         flux=((forward+back)*np.conj(adm[j]*(forward-back))).real/adm[0].real
@@ -40,12 +40,29 @@ def optics(p, nm):
         edges=np.linspace(0,depth,p['cells']+1)
         bins=-np.diff(np.interp(edges,z,flux))
         collection=np.exp(-(edges[1:]+edges[:-1])/(2000*p['L']))/(1+p['S']/p['velocity'])
-        result.append([R,T,flux[0]-flux[-1],bins@collection])
+        eqe=bins@collection
+        if continuous:
+            # Integrate -P'(z) exp(-cz) by parts. Evaluate each exponential
+            # from its two endpoint values to avoid growing evanescent waves.
+            c=1/(1000*p['L'])
+            beta=1j*wave[j]
+            field=(forward,back)
+            integral=0j
+            for u,du in enumerate((beta,-beta)):
+                for v,dv in enumerate((beta,-beta)):
+                    rate=du+dv.conjugate()-c
+                    first=field[u][0]*field[v][0].conjugate()
+                    last=field[u][-1]*field[v][-1].conjugate()*np.exp(-c*depth)
+                    term=(last-first)/rate if abs(rate*depth)>1e-5 else first*depth*sum(
+                        (rate*depth)**n/f for n,f in enumerate((1,2,6,24,120)))
+                    integral+=term*(1-2*v)*adm[j].conjugate()
+            eqe=(flux[0]-flux[-1]*np.exp(-c*depth)-c*integral.real/adm[0].real)/(1+p['S']/p['velocity'])
+        result.append([R,T,flux[0]-flux[-1],eqe])
     return dict(nm=nm,**dict(zip(['R','T','Aactive','EQE'],np.mean(result,axis=0))))
 
 def heat(p):
     # Direct propagation of the affine heat equation with augmented matrices.
-    n=16
+    n=16*int(p.get('refine',1))
     dx=p['length']*1e-6/n
     area=p['area']*1e-12
     C=p['cv']*1e6*dx*area

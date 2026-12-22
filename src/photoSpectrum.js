@@ -56,7 +56,9 @@ function psRun(p){
   // Competition between extraction and surface loss, then bulk attenuation.
   return {z_nm:z,collection:Math.exp(-z/(1000*p.L))/(1+p.S/p.velocity)};
  });
- const optical=97,absorption=[],generation=[];
+ const optical=97*Number(p.refine??1);
+ labCheck([97,194,388].includes(optical));
+ const absorption=[],generation=[];
  function point(w,angle,save){
   const u=(w-p.lo)/(p.hi-p.lo);
   const stack=films.map(([d,n,k,m,h])=>[d,n+(m-n)*u,k+(h-k)*u]);
@@ -117,7 +119,8 @@ nanoLab({
  fields:[['mode','Структура|Structure|结构',psModes.map((m,i)=>[String(i),m.name])],
  ['lo','λ₁, nm',400,100,5000],['hi','λ₂, nm',1050,100,5000],['points','N λ',101,3,401],
  ['angle','θ, °',45,0,85],['ns','n sub',1.5,1,10],['stack','d, n₁, k₁, n₂, k₂, active',psModes[0].stack],
- ['cells','N z',40,2,200],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
+ ['refine','Оптическая сетка|Optical mesh|光学网格',[['1','97'],['2','194'],['4','388']]],
+ ['cells','N z',40,2,800],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
  ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['data','CSV · λ (nm), EQE','']],
  file:'data',run:psRun,view:psView,mount:r=>observationPanel(r,true),
  setup({id}){

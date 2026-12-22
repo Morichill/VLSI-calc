@@ -797,7 +797,48 @@ const io=(()=>{
     }
     bad();
   }
-  // Stack arguments are caller-cleaned. Only the integer/byte subset is lifted.
+  // Watcom EFG uses nearest-even, a three-place exponent and at most
+  // sixteen significant digits. G selects notation before rounding.
+  function cFloat(x,type,precision,alt){
+    if(!Number.isFinite(x)||precision>32)bad();
+    const mode=type.toLowerCase(),general=mode==='g';
+    let d=precision<0?6:precision;
+    if(general&&d===0)d=1;
+    let e=Number(x.toExponential().split('e')[1]);
+    const scientific=mode==='e'||general&&(e< -4||e>=d);
+    if(general)d-=scientific?1:x>=1?e+1:x?e:0;
+    // __cvt_ estimates the decimal position from frexp, then corrects
+    // it after rounding. At 16 digits the first rounding can be decisive.
+    const binary=x?Math.floor(Math.log2(x))+1:0;
+    const guess=Math.sign(binary)*Math.floor((3*Math.abs(binary)+5)/10);
+    function scaled(shift){
+      let v=x,remaining=Math.abs(shift),scale=1;
+      if(remaining>308){
+        v=shift<0?v/1e216:v*1e216;
+        remaining-=216;
+      }
+      for(const n of [216,108,54,27,14,8,4,1]){
+        while(remaining>=n){scale*=Number('1e'+n);remaining-=n}
+      }
+      const y=shift<0?v/scale:v*scale,base=Math.floor(y);
+      return String(base+Number(y-base>.5||y-base===.5&&base%2===1));
+    }
+    let shift=Math.min(15-e,scientific?d-e:d),digits;
+    if(guess===e&&shift===15-e){
+      const first=scaled(shift+1);
+      if(first.length===16){shift++;digits=first}
+    }
+    digits??=scaled(shift);
+    if(scientific&&digits!=='0')e=digits.length-1-shift;
+    const zeros=d-shift-(scientific?e:0);
+    digits=zeros<0?digits.slice(0,zeros):digits+'0'.repeat(zeros);
+    digits=digits.padStart(d+1,'0');
+    let body=d?digits.slice(0,-d)+'.'+digits.slice(-d):digits+(alt?'.':'');
+    if(general&&!alt&&d)body=body.replace(/\.?0+$/,'');
+    if(scientific)body+=(type===mode?'e':'E')+(e<0?'-':'+')+String(Math.abs(e)).padStart(3,'0');
+    return body;
+  }
+  // Stack arguments are caller-cleaned.
   function cSprintf(sp){
     const dst=at(sp),ptr=at(sp+4);
     let pos=sp+8,out='';
@@ -806,7 +847,7 @@ const io=(()=>{
     const fmt=bytes(ptr);
     for(let i=0;i<fmt.length;){
       if(fmt[i]!=='%'){out+=fmt[i++];continue}
-      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcsn%])/.exec(fmt.slice(i));
+      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcsneEfgG%])/.exec(fmt.slice(i));
       if(!m)bad();
       i+=m[0].length;
       const [,flags,w,p,size,type]=m;
@@ -824,7 +865,14 @@ const io=(()=>{
         continue;
       }
       zero=flags.includes('0')&&!left;
-      if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
+      if('eEfgG'.includes(type)){
+        const value=view.getFloat64(pos-4,true);
+        pos+=4;
+        body=cFloat(Math.abs(value),type,precision,flags.includes('#'));
+        prefix=value<0&&/[1-9]/.test(body)?'-':flags.includes('+')?'+':flags.includes(' ')?' ':'';
+        if(body.length+Number(prefix==='-')+Number(type==='f'&&precision===0&&!flags.includes('#'))>39){prefix='';body='*'.repeat(39)}
+      }
+      else if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
       else if(type==='c')body=String.fromCharCode(v&255);
       else if(type==='p')body=v.toString(16).padStart(Math.max(8,precision),'0');
       else{
@@ -50066,7 +50114,23 @@ function observationPanel(r,light){
  (light?'':labMetrics({'τ (µs)':r.tau,[t('По узлам графика, мкс|Chart interpolation, µs|曲线插值，µs')]:r.sampledTau}))+
  '<div class="labGrid"><label>'+t('Образец|Sample|样品')+' <input id="obsSample" maxlength="96"></label><label>'+t('Прибор|Instrument|仪器')+' <input id="obsDevice" maxlength="96"></label><label>'+t('Дата опыта|Test date|实验日期')+' <input id="obsDate" type="date"></label><label>'+metric+' ≤ <input id="obsLimit" type="number" step="any" min="0"></label></div>'+
  '<div class="measureTools"><button id="obsSave" disabled>'+t('Протокол сверки|Comparison record|比对记录')+' JSON ↓</button><span id="obsState" role="status"></span></div>';
+ const tools=document.createElement('div'),button=document.createElement('button'),output=document.createElement('div');
+ tools.className='measureTools';button.id='obsGrid';
+ button.textContent=t('Сравнить три сетки|Compare three meshes|比较三种网格');
+ output.id='obsStudy';output.setAttribute('role','status');
+ tools.append(button);panel.append(tools,output);
  $('sheetResult').prepend(panel);
+ button.onclick=()=>{
+  try{
+   const study=observationGrids(p,light);
+   const name=light?'EQE':'τ';
+   const label=light?'max |Δ EQE|':'|Δτ| / τ';
+   output.innerHTML='<small>'+t('Изменение решения при сгущении сетки. Допуск измерений оценивается отдельно.|Change under mesh refinement. Measurement tolerance is checked separately.|网格细化引起的变化，测量容差单独评估。')+'</small>'+
+    '<table><thead><tr><th>'+t('Ячейки|Cells|网格')+'</th><th>'+name+(light?' max':' (µs)')+'</th><th>'+label+'</th><th>'+metric+'</th></tr></thead><tbody>'+
+    study.map(a=>'<tr><td>'+a.grid+'</td>'+[a.value,a.change,a.score].map(x=>'<td>'+(x==null?'—':labNumber(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+   r.meshStudy=study;
+  }catch(e){output.textContent=t('Уточнение недоступно для этих параметров|Cannot refine these inputs|无法细化当前参数')}
+ };
  const update=()=>{
   const ready=complete&&$('obsSample').value.trim()&&$('obsDevice').value.trim()&&$('obsDate').value&&$('obsLimit').valueAsNumber>=0;
   $('obsSave').disabled=!ready;
@@ -50080,12 +50144,29 @@ function observationPanel(r,light){
   update();if($('obsSave').disabled)return;
   const limit=$('obsLimit').valueAsNumber;
   const record={format:'VLSI-observation/1',id,title,sample:$('obsSample').value.trim(),instrument:$('obsDevice').value.trim(),
-   date:$('obsDate').value,units:info,source:'user-supplied',input:p,comparison:r.comparison,metric,score,limit,within:score<=limit,
+   meshStudy:r.meshStudy,date:$('obsDate').value,units:info,source:'user-supplied',input:p,comparison:r.comparison,metric,score,limit,within:score<=limit,
    ...(light?{bias:trSum(r.comparison.map(v=>v.residual))/raw.length,span_nm:[r.comparison[0].nm,r.comparison.at(-1).nm]}:
     {model_us:r.tau,observed_us:r.observed,delta_us:r.delta,ambient_K:p.T})};
   download('observation-'+id+'.json',JSON.stringify(record,null,2),'application/json');
  };
  update();
+}
+
+// Refine the collection grid at the same ratio as the optical grid.
+// Keep the original spectral points and observations at all resolutions.
+function observationGrids(p,light){
+ let previous;
+ const base=light?Math.min(200,Math.max(2,Math.round(p.cells/Number(p.refine??1)))):16;
+ return [1,2,4].map(f=>{
+  const input={...p,refine:String(f)};
+  if(light)input.cells=base*f;
+  const r=light?psRun(input):etRun(input);
+  const change=!previous?null:light?Math.max(...r.rows.map((v,j)=>Math.abs(v.EQE-previous.rows[j].EQE))):
+   r.tau&&previous.tau?Math.abs(previous.tau/r.tau-1):null;
+  previous=r;
+  return {grid:light?(97*f)+' / '+input.cells:String(base*f),value:light?r.peak.EQE:r.tau,
+   change,score:light?r.rmse:r.delta==null?null:Math.abs(r.delta)};
+ });
 }
 
 'use strict';
@@ -57998,7 +58079,9 @@ function etTau(series,continuous){
  return null;
 }
 function etRun(p){
- const n=16,dx=p.length/n,vol=dx*p.area*1e-18,C=vol*p.cv*1e6;
+ const n=16*Number(p.refine??1);
+ labCheck([16,32,64].includes(n));
+ const dx=p.length/n,vol=dx*p.area*1e-18,C=vol*p.cv*1e6;
  const g=p.k*p.area*1e-6/dx,L=1/(p.left+.5/g),R=1/(p.right+.5/g);
  const dot=(a,b)=>trSum(a.map((x,i)=>x*b[i]));
  const data=labNumericLines(p.data,2);
@@ -58103,6 +58186,7 @@ physicsLab({
  name:'pulseHeat',title:'Импульсный нагрев|Pulsed heating|脉冲加热',
  hint:'Учебный 1D эквивалент. I — ток импульса. Координаты центров и ширина заданы в долях длины, x₂ = 0 отключает второй центр. CSV охлаждения без заголовка с момента выключения, время в мкс и взвешенная температура в K.|Illustrative 1D equivalent. Pulse current I. Centres and width are fractions of length, x₂ = 0 disables the second. Headerless cooling CSV from switch-off, time in µs and weighted temperature in K.|教学一维等效模型。I 为脉冲电流。中心和宽度均为长度比例，x₂ = 0 关闭第二中心。无标题冷却 CSV 从断电开始，时间单位 µs，加权温度单位 K。',
  fields:[['mode','Устройство|Device|器件',etDevices.map((d,i)=>[String(i),d.name])],
+ ['refine','Тепловая сетка|Thermal mesh|热网格',[['1','16'],['2','32'],['4','64']]],
  ['T','T amb, K',300,100,800],['length','L, µm',100,.01,1e5],['area','A, µm²',200,.001,1e9],
  ['k','κ, W/(m K)',130,.01,5000],['cv','Cv, MJ/(m³ K)',1.65,.01,20],
  ['left','Rθ ←, K/W',120,0,1e7],['right','Rθ →, K/W',100,0,1e7],
@@ -60889,7 +60973,9 @@ function psRun(p){
   // Competition between extraction and surface loss, then bulk attenuation.
   return {z_nm:z,collection:Math.exp(-z/(1000*p.L))/(1+p.S/p.velocity)};
  });
- const optical=97,absorption=[],generation=[];
+ const optical=97*Number(p.refine??1);
+ labCheck([97,194,388].includes(optical));
+ const absorption=[],generation=[];
  function point(w,angle,save){
   const u=(w-p.lo)/(p.hi-p.lo);
   const stack=films.map(([d,n,k,m,h])=>[d,n+(m-n)*u,k+(h-k)*u]);
@@ -60950,7 +61036,8 @@ nanoLab({
  fields:[['mode','Структура|Structure|结构',psModes.map((m,i)=>[String(i),m.name])],
  ['lo','λ₁, nm',400,100,5000],['hi','λ₂, nm',1050,100,5000],['points','N λ',101,3,401],
  ['angle','θ, °',45,0,85],['ns','n sub',1.5,1,10],['stack','d, n₁, k₁, n₂, k₂, active',psModes[0].stack],
- ['cells','N z',40,2,200],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
+ ['refine','Оптическая сетка|Optical mesh|光学网格',[['1','97'],['2','194'],['4','388']]],
+ ['cells','N z',40,2,800],['S','S, cm/s',1000,0,1e9],['velocity','v, cm/s',1e5,1,1e9],
  ['L','L, µm',10,.001,1e5],['flux','Φ, cm⁻² s⁻¹',1e15,1,1e25],['data','CSV · λ (nm), EQE','']],
  file:'data',run:psRun,view:psView,mount:r=>observationPanel(r,true),
  setup({id}){
