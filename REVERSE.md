@@ -692,3 +692,9 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Win386 sprintf_ count and padding
 
 388 calls including 48 combinations of width and precision for c/s/p and 12 count stores. The original keeps zero fill with explicit precision for these three fields. Pointer precision cannot reduce the eight hex digits. %hn writes two bytes, %n and %ln four, including at unaligned addresses. The fixtures check adjacent bytes and the next argument. Floating point output remains unverified.
+
+### Watcom floating point output
+
+The standalone harness must run __setEFGfmt_ (0x16556) before the first floating conversion. It installs the two runtime pointers at 0x64c84 and 0x64c88. Without this startup step the call hits the uninitialized runtime path. The byte formatter now consumes double arguments for f/e/E/g/G, including l, variable precision, alternate form and mixed arguments. _Scale10V_ uses a descending table of decimal powers. Rounding is nearest-even after scaling. The first exponent estimate matters near decimal boundaries. Watcom chooses G notation before rounding, prints three exponent digits and reserves a 39-character conversion buffer.
+
+Run `python tools/verify_sprintf.py` against the local original and `node tests/series_memory.cjs` against the portable kernel. The corpus contains 1,500 calls, including 512 seeded mixed-field trials. Coverage is finite. Precision above 32 and nonfinite values stop with PROFILE. Subnormals, all x87 rounding modes and arbitrary decimal boundaries are not certified.

@@ -233,7 +233,48 @@ const io=(()=>{
     }
     bad();
   }
-  // Stack arguments are caller-cleaned. Only the integer/byte subset is lifted.
+  // Watcom EFG uses nearest-even, a three-place exponent and at most
+  // sixteen significant digits. G selects notation before rounding.
+  function cFloat(x,type,precision,alt){
+    if(!Number.isFinite(x)||precision>32)bad();
+    const mode=type.toLowerCase(),general=mode==='g';
+    let d=precision<0?6:precision;
+    if(general&&d===0)d=1;
+    let e=Number(x.toExponential().split('e')[1]);
+    const scientific=mode==='e'||general&&(e< -4||e>=d);
+    if(general)d-=scientific?1:x>=1?e+1:x?e:0;
+    // __cvt_ estimates the decimal position from frexp, then corrects
+    // it after rounding. At 16 digits the first rounding can be decisive.
+    const binary=x?Math.floor(Math.log2(x))+1:0;
+    const guess=Math.sign(binary)*Math.floor((3*Math.abs(binary)+5)/10);
+    function scaled(shift){
+      let v=x,remaining=Math.abs(shift),scale=1;
+      if(remaining>308){
+        v=shift<0?v/1e216:v*1e216;
+        remaining-=216;
+      }
+      for(const n of [216,108,54,27,14,8,4,1]){
+        while(remaining>=n){scale*=Number('1e'+n);remaining-=n}
+      }
+      const y=shift<0?v/scale:v*scale,base=Math.floor(y);
+      return String(base+Number(y-base>.5||y-base===.5&&base%2===1));
+    }
+    let shift=Math.min(15-e,scientific?d-e:d),digits;
+    if(guess===e&&shift===15-e){
+      const first=scaled(shift+1);
+      if(first.length===16){shift++;digits=first}
+    }
+    digits??=scaled(shift);
+    if(scientific&&digits!=='0')e=digits.length-1-shift;
+    const zeros=d-shift-(scientific?e:0);
+    digits=zeros<0?digits.slice(0,zeros):digits+'0'.repeat(zeros);
+    digits=digits.padStart(d+1,'0');
+    let body=d?digits.slice(0,-d)+'.'+digits.slice(-d):digits+(alt?'.':'');
+    if(general&&!alt&&d)body=body.replace(/\.?0+$/,'');
+    if(scientific)body+=(type===mode?'e':'E')+(e<0?'-':'+')+String(Math.abs(e)).padStart(3,'0');
+    return body;
+  }
+  // Stack arguments are caller-cleaned.
   function cSprintf(sp){
     const dst=at(sp),ptr=at(sp+4);
     let pos=sp+8,out='';
@@ -242,7 +283,7 @@ const io=(()=>{
     const fmt=bytes(ptr);
     for(let i=0;i<fmt.length;){
       if(fmt[i]!=='%'){out+=fmt[i++];continue}
-      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcsn%])/.exec(fmt.slice(i));
+      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcsneEfgG%])/.exec(fmt.slice(i));
       if(!m)bad();
       i+=m[0].length;
       const [,flags,w,p,size,type]=m;
@@ -260,7 +301,14 @@ const io=(()=>{
         continue;
       }
       zero=flags.includes('0')&&!left;
-      if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
+      if('eEfgG'.includes(type)){
+        const value=view.getFloat64(pos-4,true);
+        pos+=4;
+        body=cFloat(Math.abs(value),type,precision,flags.includes('#'));
+        prefix=value<0&&/[1-9]/.test(body)?'-':flags.includes('+')?'+':flags.includes(' ')?' ':'';
+        if(body.length+Number(prefix==='-')+Number(type==='f'&&precision===0&&!flags.includes('#'))>39){prefix='';body='*'.repeat(39)}
+      }
+      else if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
       else if(type==='c')body=String.fromCharCode(v&255);
       else if(type==='p')body=v.toString(16).padStart(Math.max(8,precision),'0');
       else{

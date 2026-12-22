@@ -1,7 +1,8 @@
-"""Sample Win386 integer and byte-string formatting without host I/O."""
+"""Sample Win386 number and byte-string formatting without host I/O."""
 from win386 import Machine,SP,END,R,sym,pack
 from pathlib import Path
 import json,sys
+from struct import unpack
 m=Machine()
 src=0x90200
 m.m.mem_write(src,b'Alpha \xe0\xff\0')
@@ -38,6 +39,25 @@ for size in ['','h','l']:
         m.m.mem_write(0x90301,b'~'*6)
         case('x'*count+'%'+size+'n:%d',0x90301,42)
         examples[-1].append(bytes(m.m.mem_read(0x90301,6)).hex())
+# The Win386 startup routine installs the E/F/G dispatch before formatted I/O.
+m=Machine()
+m.run(sym['__setEFGfmt_'])
+def words(v):
+    return unpack('<II',pack('<d',v))
+for v in [0.,-0.,.5,1.5,2.5,3.5,1.125,-1.125,1.005,1.015,2.675,.125,.99,.012345,
+          .123456789,.000123456,1e-5,-1e-5,9.9999e-5,9.9999,999.99,1000.,1234.,
+          -1.23,1.2345678901234567,1234567.89,1e-12,1e20,1e-100,1e100]:
+    for spec in ['f','.0f','+.2f',' 012.3f','-#10.0f','e','E','#.0e','+012.3E','.15e',
+                 'g','G','#.3g','.0g','+010.3g',' .9G','lg','lf']:
+        case('%'+spec,*words(v))
+    case('[%*.*g] %d',-12,4,*words(v),42)
+    case('%.1f, %e',*words(v),*words(-v))
+# Sweep decimal boundaries independently of the hand-picked cases.
+from random import Random
+rng=Random(73)
+for i in range(512):
+    v=rng.uniform(-1,1)*10.**rng.randrange(-40,41)
+    case('%+014.'+str(i%13)+'f/%#.6g/%.9E',*words(v),*words(v),*words(v))
 path=Path('tests/watcom_sprintf.json')
 data=(json.dumps(examples)+'\n').encode()
 if '--write' in sys.argv:path.write_bytes(data)
