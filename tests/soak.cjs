@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {setTimeout: delay}=require('node:timers/promises');
 const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const {exercise}=require('./compute_cases.cjs');
+const path=require('node:path');
 
 async function run(){
  const [exe,profile,report,hours='6']=process.argv.slice(2);
@@ -19,18 +19,39 @@ async function run(){
   const cdp=await page.context().newCDPSession(page);
   const started=performance.now();
   const metrics=()=>app.evaluate(({app})=>app.getAppMetrics().map(p=>({
-   id:p.pid+':'+p.creationTime,cpu:p.cpu.cumulativeCPUUsage,rss:p.memory.workingSetSize
+   id:p.pid+':'+p.creationTime,type:p.type,cpu:p.cpu.cumulativeCPUUsage,
+   rss:p.memory.workingSetSize,privateKiB:p.memory.privateBytes
   })));
   const mib=2**20;
   let reference,outputs,cycle=0,previousMetrics,worst=0;
   record({event:'start',hours:Number(hours),runtime:await app.evaluate(()=>process.versions.electron)});
   while(performance.now()-started<duration){
    const work=[];
-   for(const name of ['mesh','search']){
+   const exported=async(name,selector)=>{
     const t=performance.now();
-    const result=await exercise(page,name,profile);
-    work.push({name,ms:performance.now()-t,value:result.value});
-   }
+    const file=path.resolve(profile,'export-'+name);
+    await app.evaluate(({session},target)=>{
+     // Set the save path in the desktop process to exercise its real export
+     // without waiting for the operating system's Save As dialog.
+     globalThis.soakExport=new Promise(resolve=>{
+      session.defaultSession.once('will-download',(_,item)=>{
+       item.setSavePath(target);
+       item.once('done',(__,state)=>resolve(state));
+      });
+     });
+    },file);
+    await page.click(selector);
+    const state=await app.evaluate(async()=>{
+     let timer;
+     try{return await Promise.race([globalThis.soakExport,new Promise(resolve=>{
+      timer=setTimeout(()=>resolve('timeout'),30000);
+     })])}finally{clearTimeout(timer);delete globalThis.soakExport}
+    });
+    assert.equal(state,'completed');
+    const value=require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    fs.unlinkSync(file);
+    work.push({name,ms:performance.now()-t,value});
+   };
    await page.click('#profiles');
    await page.click('#mesh3');
    for(const [key,value] of Object.entries({nx:'20',ny:'20',nz:'19'})){
@@ -39,6 +60,7 @@ async function run(){
     await field.press('Tab');
    }
    await page.locator('#writeMSH:enabled').waitFor();
+   await exported('mesh','#writeMSH');
    await page.click('#close');
    await page.click('#research');
    await page.click('#tradeoffLab');
@@ -46,6 +68,7 @@ async function run(){
    await page.fill('#tradeoff_gen','40');
    await page.click('#sheetRun');
    await page.locator('#sheetJSON:enabled').waitFor();
+   await exported('search','#sheetJSON');
    await page.click('#close');
    assert.deepEqual(errors,[]);
    if(!outputs)outputs=work.map(w=>w.value);
@@ -55,15 +78,17 @@ async function run(){
    const idleStart=performance.now(),before=await metrics();
    await delay(duration<300000?6000:25000);
    const after=await metrics(),idleMs=performance.now()-idleStart;
-   const cpu=after.reduce((sum,p)=>sum+p.cpu-(before.find(q=>q.id===p.id)?.cpu||0),0)*100000/idleMs;
+   const cpuByProcess=after.map(p=>({type:p.type,percent:(p.cpu-(before.find(q=>q.id===p.id)?.cpu||0))*100000/idleMs}));
+   const cpu=cpuByProcess.reduce((sum,p)=>sum+p.percent,0);
    const rss=after.reduce((sum,p)=>sum+p.rss,0)/1024;
+   const privateMiB=after.reduce((sum,p)=>sum+p.privateKiB,0)/1024;
    await cdp.send('HeapProfiler.collectGarbage');
    const heap=(await cdp.send('Runtime.getHeapUsage')).usedSize/mib;
    const {nodes,documents,jsEventListeners}=await cdp.send('Memory.getDOMCounters');
-   const point={heap,rss,nodes,documents,jsEventListeners};
+   const point={heap,rss,privateMiB,nodes,documents,jsEventListeners,workers:page.workers().length};
    record({event:'cycle',cycle:++cycle,elapsedMs:performance.now()-started,cpuPercentOfCore:cpu,
-    ...point,work:work.map(({name,ms})=>({name,ms}))});
-   assert(Number.isFinite(cpu)&&cpu>=0&&rss>0&&rss<850);
+    ...point,cpuByProcess,work:work.map(({name,ms})=>({name,ms}))});
+   assert(Number.isFinite(cpu)&&cpu>=0&&rss>0&&rss<850&&privateMiB>0&&point.workers===0);
    worst=Math.max(worst,cpu);
    if(cycle===3)reference=point;
    if(reference){

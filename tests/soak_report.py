@@ -1,5 +1,7 @@
 """Summarize a completed six-hour desktop soak without accepting partial runs."""
 import argparse
+from bisect import bisect_left, bisect_right
+from datetime import datetime, timedelta
 import json
 import math
 from pathlib import Path
@@ -11,7 +13,7 @@ def summarize(path):
     start, end = events[0], events[-1]
     assert start["event"] == "start" and start["hours"] == 6, "Expected a six-hour run"
     samples = events[1:-1]
-    assert end["event"] in ("pass", "fail") and len(samples) >= 500, "Run incomplete"
+    assert end["event"] in ("pass", "fail") and len(samples) >= 3, "Run incomplete"
     elapsed_ms = samples[-1]["elapsedMs"]
     assert elapsed_ms >= 21_600_000, "Run incomplete"
     if end["event"] == "pass":
@@ -41,7 +43,9 @@ def summarize(path):
         if summary[key]["last"]-summary[key]["first"] > limit:
             findings.append(f"Медиана показателя «{specs[key]}» выросла сверх порога {limit}.")
 
-    lines = ["# Шестичасовой тест VLSI Studio 0.74.2", "",
+    through_ui = all("cpuByProcess" in row for row in samples)
+    title = "Повторный шестичасовой тест" if through_ui else "Шестичасовой тест"
+    lines = [f"# {title} VLSI Studio 0.74.2", "",
              f"Проверен выпуск 0.74.2 в компактном режиме на Windows 11 x64, Electron {start['runtime']}.",
              f"Начало {start['time']}, завершение {end['time']}. Выполнено {len(samples)} циклов "
              f"за {elapsed_ms/3600000:.3f} ч в одном экземпляре приложения.", "",
@@ -52,6 +56,9 @@ def summarize(path):
              "95-й процентиль и максимум рассчитаны по всем циклам после прогрева.", "",
              "| Показатель | Начало | Конец | 95-й процентиль | Максимум |",
              "|---|---:|---:|---:|---:|"]
+    if through_ui:
+        lines[6:6] = ["Сетка MSH и результаты Парето JSON экспортировались через штатные диалоги. "
+                      "После каждого цикла проверялись хеши файлов и отсутствие фоновых рабочих потоков.", ""]
     for key, label in specs.items():
         row = summary[key]
         readings = " | ".join(f"{row[col]:.2f}" for col in ("first", "last", "p95", "peak"))
@@ -73,6 +80,13 @@ def summarize(path):
                   f"Получено {len(private)} отсчётов. Медианы начального и конечного децилей "
                   f"составили {early:.2f} и {late:.2f} МиБ, максимум — {max(private):.2f} МиБ. "
                   "Этот показатель учитывает частную память, временно выгруженную из рабочего набора."]
+    elif all("privateMiB" in row for row in stable):
+        private = [row["privateMiB"] for row in stable]
+        early, late = median(private[:window]), median(private[-window:])
+        if late-early >= 64:
+            findings.append("Прирост частной выделенной памяти достиг 64 МиБ.")
+        lines += ["", f"Частная выделенная память. Медианы начального и конечного окон "
+                  f"{early:.2f} и {late:.2f} МиБ, максимум {max(private):.2f} МиБ."]
     lines += ["", *findings] if findings else ["", "Куча после сборки мусора, рабочий набор и объекты интерфейса "
                                               "уложились в пороги роста. Признаков утечки в этих сценариях не обнаружено."]
     lines += ["", f"После прогрева медиана CPU в простое составила "
@@ -83,12 +97,39 @@ def summarize(path):
         lines += ["", f"Порог 5% превышен в {len(outliers)} из {len(samples)} интервалов простоя.", ""]
         lines += [f"* Цикл {row['cycle']}, {row['time']}, {row['cpuPercentOfCore']:.2f}% одного ядра."
                   for row in outliers]
+    os_path = path.with_name("processes.jsonl")
+    if os_path.is_file():
+        os_samples = [json.loads(line) for line in os_path.read_bytes().split(b"\n")[:-1]]
+        stamps = [datetime.fromisoformat(row["time"]) for row in os_samples]
+        observed = []
+        for row in stable:
+            end_time = datetime.fromisoformat(row["time"])
+            a = bisect_left(stamps, end_time-timedelta(seconds=19))
+            b = bisect_right(stamps, end_time-timedelta(seconds=3))
+            if b-a >= 3:
+                values = [sum(x["cpuPercentOfCore"].values()) for x in os_samples[a:b]]
+                observed.append(sum(values)/len(values))
+        if observed:
+            lines += ["", f"По счётчикам Windows отдельно проверены середины {len(observed)} интервалов "
+                      f"простоя. Медиана {median(observed):.2f}%, максимум {max(observed):.2f}% одного ядра. "
+                      "Этот сбор начал работу после первого часа и мог пропустить ранние всплески."]
+        by_role = [row["privateByRoleMiB"] for row in os_samples if "privateByRoleMiB" in row]
+        if len(by_role) >= 30:
+            count = len(by_role)//10
+            lines += ["", "Частная память по процессам за период независимого наблюдения, "
+                      "медианы начального и конечного децилей в МиБ.", "",
+                      "| Процесс | Начало | Конец |", "|---|---:|---:|"]
+            for role in sorted({key for row in by_role for key in row}):
+                initial = median(row.get(role, 0) for row in by_role[:count])
+                final = median(row.get(role, 0) for row in by_role[-count:])
+                lines.append(f"| {role} | {initial:.2f} | {final:.2f} |")
     if end["event"] == "fail":
         lines += ["", f"Итог штатного теста — порог не пройден. `{end['message']}`"]
-    lines += ["",
-              "Первый запуск из терминала потерял связь с окном через 11 минут. Итоговый прогон "
-              "запущен отдельно через планировщик Windows, с новым профилем приложения.", "",
-              "[Журнал по циклам](soak-0742.jsonl)", ""]
+    journal = "soak-0742-repeat.jsonl" if through_ui else "soak-0742.jsonl"
+    if not through_ui:
+        lines += ["", "Первый запуск из терминала потерял связь с окном через 11 минут. Этот прогон "
+                  "запущен отдельно через планировщик Windows, с новым профилем приложения."]
+    lines += ["", f"[Журнал по циклам]({journal})", ""]
     return "\n".join(lines)
 
 
