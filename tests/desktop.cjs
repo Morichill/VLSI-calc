@@ -116,6 +116,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#cmpLab');
     assert((await page.locator('#sheetResult svg').count())>=5);
     await page.click('#close');
+    await page.click('#activeAreas');
+    for(let i=0;i<5;i++){
+      await page.click('#area'+i+'Lab');
+      assert(await page.isEnabled('#areaA'));
+    }
+    await page.click('#close');
     await page.click('#lithography');
     const sample=await page.evaluate(()=>Array.from(maskGds([maskBox(0,0,1,1)],4,2)));
     await page.setInputFiles('#maskFile',{name:'mask.gds',mimeType:'application/octet-stream',buffer:Buffer.from(sample)});
