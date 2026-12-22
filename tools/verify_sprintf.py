@@ -1,0 +1,36 @@
+"""Sample Win386 integer and byte-string formatting without host I/O."""
+from win386 import Machine,SP,END,R,sym,pack
+from pathlib import Path
+import json,sys
+m=Machine()
+src=0x90200
+m.m.mem_write(src,b'Alpha \xe0\xff\0')
+examples=[]
+def case(fmt,*values):
+    m.m.mem_write(0x90000,fmt.encode('ascii')+b'\0')
+    m.m.mem_write(0x91000,b'~'*256)
+    m.w(SP,0xe0000)
+    args=(END,0x91000,0x90000,*values)
+    m.m.mem_write(0xe0000,pack('<'+'I'*len(args),*(i&0xffffffff for i in args)))
+    m.run(sym['sprintf_'])
+    n=m.r(R[0])
+    assert n<255 and m.r(SP)==0xe0004
+    buf=bytes(m.m.mem_read(0x91000,256))
+    assert buf[n:]==b'\0'+b'~'*(255-n)
+    examples.append([fmt,values,buf[:n].hex()])
+for x in [0,1,7,16,32768,65535,0x7fffffff,0x80000000,0xfffc1234,-1]:
+    for spec in ['d','i','+d',' d','08ld','+012.6d','-10d','.0d','hd','u','lu','hu','08u','+u',
+                 'o','#o','#.0o','#.6o','x','X','#08x','#.0x','-#12X','hX','p','c','5c','-4c']:
+        case('['+'%'+spec+']',x)
+    case('A=%.5d, B=%#x / %%',x,x)
+for w in [-14,0,3,14]:
+    for prec in [-1,0,3,12]:
+        case('%*.*s',w,prec,src)
+        case('%*.*d',w,prec,-42)
+for spec in ['s','-10s','12.3s','08s','.0s','10%']:
+    case('%'+spec,src)
+path=Path('tests/watcom_sprintf.json')
+data=(json.dumps(examples)+'\n').encode()
+if '--write' in sys.argv:path.write_bytes(data)
+assert path.read_bytes()==data
+print(len(examples),'Watcom sprintf calls')

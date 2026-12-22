@@ -68,6 +68,7 @@ def operand(x, fp):
     return x
 
 runtime = {
+    'sprintf_':'eax=io.cSprintf(esp)',
     'strtod_':'s[--t]=io.cStrtod(eax,edx)',
     **{op:f's[--t]=io.stackMath("{op}",esp); esp+={16 if op=="pow_" else 8}' for op in ('fabs_','log_','log2_','log10_','exp_','pow_')},
     **{op:f's[--t]=io.splitDouble("{op}",esp); esp+={8 if op=="floor_" else 12}' for op in ('floor_','modf_','frexp_')},

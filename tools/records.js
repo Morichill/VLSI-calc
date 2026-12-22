@@ -159,6 +159,50 @@ const io=(()=>{
     }
     bad();
   }
+  // Stack arguments are caller-cleaned. Only the integer/byte subset is lifted.
+  function cSprintf(sp){
+    const dst=at(sp),ptr=at(sp+4);
+    let pos=sp+8,out='';
+    const arg=()=>{const v=at(pos);pos+=4;return v};
+    const bytes=p=>string(p,cLength(p));
+    const fmt=bytes(ptr);
+    for(let i=0;i<fmt.length;){
+      if(fmt[i]!=='%'){out+=fmt[i++];continue}
+      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcs%])/.exec(fmt.slice(i));
+      if(!m)bad();
+      i+=m[0].length;
+      const [,flags,w,p,size,type]=m;
+      const num=s=>s==='*'?arg()|0:Number(s||0);
+      const width=num(w),precision=p===undefined?-1:num(p);
+      if(Math.abs(width)>8192||precision>8192)bad();
+      if(type==='%'){out+='%';continue}
+      const left=width<0||flags.includes('-');
+      let v=arg(),prefix='',body,zero=false;
+      if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
+      else if(type==='c')body=String.fromCharCode(v&255);
+      else if(type==='p')body=v.toString(16).padStart(8,'0');
+      else{
+        const signed=type==='d'||type==='i',alt=flags.includes('#');
+        if(size==='h')v=signed?v<<16>>16:v&65535;
+        else if(signed)v|=0;
+        const radix=type==='o'?8:type.toLowerCase()==='x'?16:10;
+        if(signed)prefix=v<0?'-':flags.includes('+')?'+':flags.includes(' ')?' ':'';
+        if(alt&&radix===16&&v)prefix='0'+type;
+        body=!v&&precision===0?'':Math.abs(v).toString(radix);
+        if(alt&&radix===8&&body)body='0'+body;
+        if(type==='X')body=body.toUpperCase();
+        body=body.padStart(Math.max(0,precision),'0');
+        zero=flags.includes('0')&&precision<0&&!left;
+      }
+      const pad=(zero?'0':' ').repeat(Math.max(0,Math.abs(width)-body.length-prefix.length));
+      out+=left?prefix+body+pad:zero?prefix+pad+body:pad+prefix+body;
+      if(out.length>65535)bad();
+    }
+    if(dst+out.length>=B.length)bad();
+    for(let j=0;j<out.length;j++)B[dst+j]=out.charCodeAt(j);
+    B[dst+out.length]=0;
+    return out.length;
+  }
   function cStrtod(ptr,end){
     const len=cLength(ptr);
     let s='';
@@ -559,7 +603,7 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cSprintf,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
     io.plot=plot;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;

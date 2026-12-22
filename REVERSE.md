@@ -684,3 +684,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Decimal input (strtod_)
 
 `python tools/verify_strtod.py` records 498 Win386 return values and end pointers. The lifted runtime and Win386 command reader share `winDecimal`. It keeps 17 significant digits, rolls back incomplete exponents and scales with the original decimal powers. The conversion accepts D exponents even though the separate IsReal_ lexical check for commands does not. Tests compare stored doubles byte-for-byte, including signed underflow. The runtime does not mirror errno.
+
+### Win386 sprintf_ byte and integer fields
+
+`python tools/verify_sprintf.py` records 328 calls through 0x12d5f. The caller owns the stack arguments. The formatter supports d/i/u/x/X/o/p/c/s/%, h and l integer widths, flags and dynamic width/precision. The alternate octal form of zero produces two zeros unless precision is zero. `node tests/series_memory.cjs` checks byte counts, complete output including embedded NUL, terminator and guard. Floating formats and other unsupported specifiers stop with PROFILE.
