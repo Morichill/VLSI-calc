@@ -41,6 +41,24 @@ with sync_playwright() as pw:
     assert p.locator('.runLine').count()==6
     p.click('#clearRuns')
     assert p.locator('.runLine').count()==2
+    # Cross-check the envelope on staggered grids using the cursor interpolator.
+    p.evaluate("""()=>{
+      comparedCurves=()=>Array.from({length:3},(_,j)=>({
+        x:[0,1,2,3].map(x=>x+j*.25),y:[2,5,1,3].map(y=>y+j),
+        refs:[],no:0,ox:0,name:'P'+j,symbol:'P',temperature:900+j
+      }));
+      $('seriesLab').onclick();
+    }""")
+    p.check('#ribbon')
+    for base in range(3):
+        p.select_option('#labBase',str(base))
+        assert p.evaluate("""()=>{
+          const rows=comparedCurves(),base=rows[+$('labBase').value];
+          const xs=base.x.filter(x=>x>=.5&&x<=3);
+          const edge=f=>xs.map(x=>[78+x/3.5*706,205-180*f(...rows.map(s=>meterValue(s,x,false)))/7].join(','));
+          return document.querySelector('.rangeBand').getAttribute('points')===
+            edge(Math.max).concat(edge(Math.min).reverse()).join(' ');
+        }""")
     assert not errors,errors
     print('Comparison checks 0131–0140 passed')
     b.close()

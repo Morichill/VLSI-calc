@@ -71,11 +71,12 @@ $('seriesLab').onclick=()=>{
     const axis='<path d="M78 25V205H784 M78 115H784" stroke="#ccd6e1" fill="none"/>'+title(4,27,exp(ymax))+title(5,118,exp(ymax/2))+title(78,221,fmt(min))+title(706,221,fmt(max)+' '+tr('um'));
     const make=(v,h,cls)=>'<svg class="'+cls+'" viewBox="0 0 800 '+h+'" width="100%" xmlns="http://www.w3.org/2000/svg">'+v+'</svg>';
     let svg=axis+title(78,14,symbol+' · '+unit);
-    const overlap=base.x.filter(x=>rows.every(s=>x>=s.x[0]&&x<=s.x.at(-1)));
-    if($('ribbon').checked&&overlap.length){
-      const edge=fn=>overlap.map(x=>X(x)+','+Y(fn(...rows.map(s=>meterValue(s,x,false)))));
-      svg+='<polygon class="rangeBand" fill="#95b9ed" opacity=".36" points="'+edge(Math.max).concat(edge(Math.min).reverse()).join(' ')+'"/>';
-    }
+    const drawBand=$('ribbon').checked;
+    const commonStart=Math.max(...rows.map(s=>s.x[0]));
+    const commonEnd=Math.min(...rows.map(s=>s.x.at(-1)));
+    const upper=drawBand?Float64Array.from(base.y):null;
+    const lower=drawBand?Float64Array.from(base.y):null;
+    const bandPosition=svg.length;
     const links=new Map();let minis='';
     for(const s of rows){
       let line=path(s.x.map((x,i)=>[x,Y(s.y[i])]),s.color,'runLine');
@@ -103,11 +104,30 @@ $('seriesLab').onclick=()=>{
         while(j<s.x.length&&s.x[j]<x)j++;
         if(j===s.x.length)break;
         const v=x===s.x[j]||!j?s.y[j]:s.y[j-1]+(s.y[j]-s.y[j-1])*((x-s.x[j-1])/(s.x[j]-s.x[j-1]));
+        if(drawBand){
+          upper[i]=Math.max(upper[i],v);
+          lower[i]=Math.min(lower[i],v);
+        }
         values[i]=v-base.y[i];span=Math.max(span,Math.abs(values[i]));
         if(first<0)first=i;
         end=i+1;
       }
       diff.push({color:s.color,values,first,end});
+    }
+    if(drawBand){
+      const points=[];
+      for(let i=0;i<base.x.length;i++){
+        const x=base.x[i];
+        if(x>=commonStart&&x<=commonEnd)points.push(X(x)+','+Y(upper[i]));
+      }
+      if(points.length){
+        for(let i=base.x.length-1;i>=0;i--){
+          const x=base.x[i];
+          if(x>=commonStart&&x<=commonEnd)points.push(X(x)+','+Y(lower[i]));
+        }
+        const band='<polygon class="rangeBand" fill="#95b9ed" opacity=".36" points="'+points.join(' ')+'"/>';
+        svg=svg.slice(0,bandPosition)+band+svg.slice(bandPosition);
+      }
     }
     svg+=title(78,247,'Δ · '+unit+' · '+tr('comparedTo')+' '+base.name)+title(3,265,exp(span))+title(3,369,'−'+exp(span))+'<path d="M78 260V370 M78 315H784" stroke="#99afc2"/>';
     for(const s of diff){
