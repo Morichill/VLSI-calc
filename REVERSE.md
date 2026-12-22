@@ -687,14 +687,20 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 
 ### Win386 sprintf_ byte and integer fields
 
-`python tools/verify_sprintf.py` records 328 calls through 0x12d5f. The caller owns the stack arguments. The formatter supports d/i/u/x/X/o/p/c/s/%, h and l integer widths, flags and dynamic width/precision. The alternate octal form of zero produces two zeros unless precision is zero. `node tests/series_memory.cjs` checks byte counts, complete output including embedded NUL, terminator and guard. Floating formats and other unsupported specifiers stop with PROFILE.
+`python tools/verify_sprintf.py` records 328 calls through 0x12d5f. The caller owns the stack arguments. The formatter supports d/i/u/x/X/o/p/c/s/%, h and l integer widths, flags and dynamic width/precision. The alternate octal form of zero produces two zeros unless precision is zero. `node tests/series_memory.cjs` checks byte counts, complete output including embedded NUL, terminator and guard. Unsupported specifiers stop with PROFILE.
 
 ### Win386 sprintf_ count and padding
 
-388 calls including 48 combinations of width and precision for c/s/p and 12 count stores. The original keeps zero fill with explicit precision for these three fields. Pointer precision cannot reduce the eight hex digits. %hn writes two bytes, %n and %ln four, including at unaligned addresses. The fixtures check adjacent bytes and the next argument. Floating point output remains unverified.
+388 calls including 48 combinations of width and precision for c/s/p and 12 count stores. The original keeps zero fill with explicit precision for these three fields. Pointer precision cannot reduce the eight hex digits. %hn writes two bytes, %n and %ln four, including at unaligned addresses. The fixtures check adjacent bytes and the next argument. See the later floating point tests below.
 
 ### Watcom floating point output
 
 The standalone harness must run __setEFGfmt_ (0x16556) before the first floating conversion. It installs the two runtime pointers at 0x64c84 and 0x64c88. Without this startup step the call hits the uninitialized runtime path. The byte formatter now consumes double arguments for f/e/E/g/G, including l, variable precision, alternate form and mixed arguments. _Scale10V_ uses a descending table of decimal powers. Rounding is nearest-even after scaling. The first exponent estimate matters near decimal boundaries. Watcom chooses G notation before rounding, prints three exponent digits and reserves a 39-character conversion buffer.
 
-Run `python tools/verify_sprintf.py` against the local original and `node tests/series_memory.cjs` against the portable kernel. The corpus contains 1,500 calls, including 512 seeded mixed-field trials. Coverage is finite. Precision above 32 and nonfinite values stop with PROFILE. Subnormals, all x87 rounding modes and arbitrary decimal boundaries are not certified.
+Run `python tools/verify_sprintf.py` against the local original and `node tests/series_memory.cjs` against the portable kernel. The corpus contains 1,500 calls, including 512 seeded mixed-field trials. Coverage is finite. Precision above 32 for finite values stops with PROFILE. Subnormals, all x87 rounding modes and arbitrary decimal boundaries are not certified.
+
+### PrintPrint_ entry through return · 0.74
+
+`python tools/verify_print_job.py` executes the complete procedure from 0x10e84 with the original StartPrintJob_, FormFeed_ and sprintf_. GetPrintDC_ and OS functions are substituted. Compare the 120 captured traces with `node tests/print_matrix.cjs`. The first StartPage precedes GetClipBox, then EndPage and another StartPage precede the first heading. The PDF preview only includes data pages. StartDoc returning zero differs from returning -1. With an abort flag set during TextOut the original still iterates the records before AbortDoc. GlobalLock failure leaves the procedure directly after the message box. Only the diagnostic trace models this early exit. No host resources are allocated.
+
+The job JSON includes a simulated call list. It does not report real driver status. The print matrix harness also uses native sprintf for headers. The Watcom corpus now includes 36 infinity and signed quiet NaN cases (1,536 calls total). Extreme subnormals, signaling NaNs and high precisions remain unverified.

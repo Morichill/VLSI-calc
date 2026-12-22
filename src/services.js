@@ -254,11 +254,17 @@ function winProof(file){
     '<label><input type="checkbox" id="winActual">'+labText('Фактическое число страниц|Actual page total|实际总页数')+'</label>'+
     '<button id="winAbort">'+labText('Отменить задание|Cancel job|取消任务')+'</button>'+
     '<span id="winOrder" role="status"></span>';
+  const diagnostics=document.createElement('details');
+  diagnostics.innerHTML='<summary>'+labText('Вызовы Win386 · имитация|Win386 calls · simulation|Win386 调用模拟')+'</summary>'+
+    '<select id="winStatus">'+[['ok','Печать|Print|打印'],['abort','Отмена в процессе|Cancel during output|输出中取消'],
+     ['error','Ошибка StartDoc|StartDoc error|StartDoc 错误'],['abort-start','Отмена при запуске|Cancel at start|启动时取消'],
+     ['no-dc','Нет принтера|No printer|无打印机'],['lock','Ошибка памяти|Memory error|内存错误']]
+     .map(([k,label])=>opt(k,labText(label))).join('')+'</select><pre id="winTrace" style="max-height:180px;overflow:auto"></pre>';
   const diff=document.createElement('details');
   diff.innerHTML='<summary>'+labText('Сравнение с PDF · карта расхождений|PDF comparison · difference image|PDF 对比 · 差异图')+'</summary>'+
     '<p>'+labText('Откройте PNG из проверки print_title.py. Белые пиксели выходят за допуск 0,7 мм.|Open a PNG from print_title.py. White pixels exceed the 0.7 mm tolerance.|打开 print_title.py 生成的 PNG。白色像素超出 0.7 毫米公差。')+'</p>'+
     '<input id="winDiff" type="file" accept="image/png"><div style="overflow:auto;max-height:38vh"><img id="winMap" hidden style="max-width:none;image-rendering:pixelated" alt="PDF Δ"></div>';
-  $('winCount').before(controls,queueControls,diff);
+  $('winCount').before(controls,queueControls,diagnostics,diff);
   $('winDiff').onchange=()=>{
     const file=$('winDiff').files[0],image=$('winMap');
     image.hidden=true;
@@ -268,7 +274,14 @@ function winProof(file){
     reader.readAsDataURL(file);
   };
   let cancelled=false,job,queue,sheets,layout,calibration=false,markup='',previousTitle='';
+  function previewTrace(){
+    if(!diagnostics.open||!queue?.length){$('winTrace').textContent='';return}
+    const calls=winJobTrace(queue.map(q=>q.page),$('winStatus').value);
+    $('winTrace').textContent=calls.map(a=>Array.isArray(a)?a.join(' '):a).join('\n');
+  }
+  diagnostics.ontoggle=$('winStatus').onchange=previewTrace;
   function range(){
+    queue=[];previewTrace();
     $('winPreview').replaceChildren();sheets=[];
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
     const copies=$('winCopies').valueAsNumber;
@@ -276,7 +289,7 @@ function winProof(file){
     $('winJob').disabled=$('winPrint').disabled=$('winSave').disabled=!valid;
     $('winOrder').textContent=cancelled?labText('Задание отменено|Job cancelled|任务已取消'):'';
     if(!valid)return;
-    queue=winQueue(job,first,last,copies,$('winActual').checked);
+    queue=winQueue(job,first,last,copies,$('winActual').checked);previewTrace();
     $('winOrder').textContent=labText('Листов|Sheets|张')+' '+queue.length+' · '+labText('Строк на последнем|Rows on last|末页行数')+' '+queue.at(-1).rows;
     const {font,step,inset,contentWidth,margin,width,height}=layout;
     const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
@@ -344,7 +357,7 @@ function winProof(file){
     const first=$('winFirst').valueAsNumber,last=$('winLast').valueAsNumber;
     const record={version:2,source:$('winQueueTest').checked?'PLOT 17':$('winSample').checked?'80+ / OUT / µm':file.name,calibration:calibration||$('winQueueTest').checked||$('winSample').checked,wrap:$('winWrap').checked,stock:s.size,clipped:job.clipped,layout,first,last,toleranceMm:0.7,
       copies:$('winCopies').valueAsNumber,actualTotal:$('winActual').checked,declared:job.declared,total:job.pages.length,
-      order:queue.map(({number,copy,rows})=>({number,copy,rows})),pages:queue.map(q=>q.page),printer:null,driver:null,measuredOffsetMm:null,accepted:null};
+      order:queue.map(({number,copy,rows})=>({number,copy,rows})),pages:queue.map(q=>q.page),simulation:{status:$('winStatus').value,calls:winJobTrace(queue.map(q=>q.page),$('winStatus').value)},printer:null,driver:null,measuredOffsetMm:null,accepted:null};
     download(file.name+'.win386.json',JSON.stringify(record,null,2),'application/json');
   };
   $('winRows').oninput=update;$('winFirst').oninput=$('winLast').oninput=range;update();

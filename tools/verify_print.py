@@ -32,18 +32,12 @@ def original(lines,clip,height,leading):
     def start():
         pages.append([])
         m.ret(1,1)
-    def fmt():
-        dest,pattern,page,total=[m.word(m.r(SP)+4*i) for i in range(1,5)]
-        buf=(m.string(pattern)%(page,total)).encode('ascii')
-        m.m.mem_write(dest,buf+b'\0')
-        m.ret(len(buf))
     def output():
         n,ptr,y,x=[m.word(m.r(SP)+4*i) for i in range(1,5)]
         pages[-1].append([x,y,m.string(ptr,n).encode('latin1').decode('cp1251') if n else ''])
         m.ret(1,5)
     m.hook('ENDPAGE',lambda:m.ret(1,1))
     m.hook('STARTPAGE',start)
-    m.hook('sprintf_',fmt)
     m.hook('TEXTOUT',output)
     m.run(0x10f04,0x11095)
     return pages

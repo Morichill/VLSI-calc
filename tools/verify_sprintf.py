@@ -58,6 +58,9 @@ rng=Random(73)
 for i in range(512):
     v=rng.uniform(-1,1)*10.**rng.randrange(-40,41)
     case('%+014.'+str(i%13)+'f/%#.6g/%.9E',*words(v),*words(v),*words(v))
+for high in (0x7ff00000,0xfff00000,0x7ff80000,0xfff80000):
+    for fmt in ['%f','%+.2f','%+010e','%E','%g','%G','%#.0g','%-10.4f','% 8G']:
+        case(fmt,0,high)
 path=Path('tests/watcom_sprintf.json')
 data=(json.dumps(examples)+'\n').encode()
 if '--write' in sys.argv:path.write_bytes(data)

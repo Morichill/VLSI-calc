@@ -92,3 +92,36 @@ function winQueue(job,first,last,copies,actual){
  return queue;
 }
 if(typeof module!=='undefined')Object.assign(module.exports,{queue:winQueue,queueSample:winQueueSample});
+
+// PrintPrint_ enters with an implicit first page. Preserve that handshake in
+// diagnostics only: browser printing must not emit a blank sheet.
+function winJobTrace(pages,status='ok'){
+ const calls=['_COVER_MAKEPROCINSTANCE','_COVER_MAKEPROCINSTANCE','GetPrintDC_'];
+ if(status!=='no-dc'){
+  calls.push('_COVER_CREATEDIALOG',['ENABLEWINDOW',0],'SETABORTPROC','GETWINDOWTEXT','STARTDOC');
+  let aborted=status==='abort-start';
+  if(status==='error')calls.push(['MESSAGEBOX','printman error','Icecrem',48]);
+  else if(!aborted){
+   calls.push('STARTPAGE','GETCLIPBOX','GETTEXTMETRICS','GLOBALLOCK');
+   if(status==='lock'){
+    calls.push('GETFOCUS',['MESSAGEBOX','Not enough memory','Open Print ...',0]);
+    return calls;
+   }
+   for(const page of pages){
+    calls.push('ENDPAGE','STARTPAGE');
+    for(const [x,y,text] of page){
+     calls.push(['TEXTOUT',x,y,text]);
+     if(status==='abort'&&y>0)aborted=true;
+    }
+   }
+   calls.push('GLOBALUNLOCK','ENDPAGE');
+  }
+  calls.push(['ENABLEWINDOW',1]);
+  if(aborted)calls.push('ABORTDOC');
+  else calls.push('ENDDOC','DESTROYWINDOW');
+  calls.push('DELETEDC');
+ }
+ calls.push('_COVER_FREEPROCINSTANCE','_COVER_FREEPROCINSTANCE');
+ return calls;
+}
+if(typeof module!=='undefined')module.exports.trace=winJobTrace;

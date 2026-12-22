@@ -304,8 +304,11 @@ const io=(()=>{
       if('eEfgG'.includes(type)){
         const value=view.getFloat64(pos-4,true);
         pos+=4;
-        body=cFloat(Math.abs(value),type,precision,flags.includes('#'));
-        prefix=value<0&&/[1-9]/.test(body)?'-':flags.includes('+')?'+':flags.includes(' ')?' ':'';
+        const finite=Number.isFinite(value);
+        body=finite?cFloat(Math.abs(value),type,precision,flags.includes('#')):Number.isNaN(value)?'nan':'inf';
+        // A NaN loses its sign in ordinary numeric comparisons.
+        const negative=finite?value<0&&/[1-9]/.test(body):view.getInt32(pos-4,true)<0;
+        prefix=negative?'-':flags.includes('+')?'+':flags.includes(' ')?' ':'';
         if(body.length+Number(prefix==='-')+Number(type==='f'&&precision===0&&!flags.includes('#'))>39){prefix='';body='*'.repeat(39)}
       }
       else if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);

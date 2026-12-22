@@ -31,6 +31,14 @@ with sync_playwright() as pw:
         p.fill('#winCopies','2')
         p.check('#winActual')
         job=json.loads(download('#winJob'))
+        assert job['simulation']['calls'].count('STARTPAGE')==5
+        p.locator('details:has(#winStatus) summary').click()
+        p.select_option('#winStatus','abort')
+        assert 'ABORTDOC' in p.inner_text('#winTrace')
+        p.select_option('#winStatus','lock')
+        assert 'Not enough memory' in p.inner_text('#winTrace')
+        p.select_option('#winStatus','ok')
+        p.locator('details:has(#winStatus) summary').click()
         assert job['declared']==2 and job['total']==3
         assert job['order']==[dict(number=i,copy=c,rows=8 if i==2 else 1) for c in [1,2] for i in [2,3]]
         assert len(download('#winBuffer'))==81*17

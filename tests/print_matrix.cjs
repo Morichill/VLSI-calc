@@ -29,3 +29,10 @@ for(const {dpi,rows,n,stepDots,pages} of require('./print_queue.json')){
   assert.deepEqual(job.pages,pages);
 }
 console.log('18 native page boundaries and collated ranges passed');
+
+const jobs=require('./print_jobs.json');
+for(const {lines,rows,status,trace} of jobs){
+ const job=print(lines.map(line=>line+'\r\n').join(''),rows*12,10,2);
+ assert.deepEqual(print.trace(job.pages,status),trace,status+' '+rows+' '+lines.length);
+}
+console.log(jobs.length,'complete Win386 print job traces passed');
