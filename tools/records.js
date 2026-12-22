@@ -168,7 +168,7 @@ const io=(()=>{
     const fmt=bytes(ptr);
     for(let i=0;i<fmt.length;){
       if(fmt[i]!=='%'){out+=fmt[i++];continue}
-      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcs%])/.exec(fmt.slice(i));
+      const m=/^%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?([hl]?)([diuoxXpcsn%])/.exec(fmt.slice(i));
       if(!m)bad();
       i+=m[0].length;
       const [,flags,w,p,size,type]=m;
@@ -178,9 +178,17 @@ const io=(()=>{
       if(type==='%'){out+='%';continue}
       const left=width<0||flags.includes('-');
       let v=arg(),prefix='',body,zero=false;
+      if(type==='n'){
+        const short=size==='h';
+        if(v+(short?2:4)>B.length)bad();
+        if(short)view.setUint16(v,out.length,true);
+        else view.setUint32(v,out.length,true);
+        continue;
+      }
+      zero=flags.includes('0')&&!left;
       if(type==='s')body=bytes(v).slice(0,precision<0?undefined:precision);
       else if(type==='c')body=String.fromCharCode(v&255);
-      else if(type==='p')body=v.toString(16).padStart(8,'0');
+      else if(type==='p')body=v.toString(16).padStart(Math.max(8,precision),'0');
       else{
         const signed=type==='d'||type==='i',alt=flags.includes('#');
         if(size==='h')v=signed?v<<16>>16:v&65535;

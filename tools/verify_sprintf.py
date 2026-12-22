@@ -29,6 +29,15 @@ for w in [-14,0,3,14]:
         case('%*.*d',w,prec,-42)
 for spec in ['s','-10s','12.3s','08s','.0s','10%']:
     case('%'+spec,src)
+for width in ['12','012','-012','1']:
+    for precision in ['','.0','.3','.11']:
+        for spec in 'csp':
+            case('%'+width+precision+spec,src)
+for size in ['','h','l']:
+    for count in [0,1,7,63]:
+        m.m.mem_write(0x90301,b'~'*6)
+        case('x'*count+'%'+size+'n:%d',0x90301,42)
+        examples[-1].append(bytes(m.m.mem_read(0x90301,6)).hex())
 path=Path('tests/watcom_sprintf.json')
 data=(json.dumps(examples)+'\n').encode()
 if '--write' in sys.argv:path.write_bytes(data)

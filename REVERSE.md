@@ -688,3 +688,7 @@ strlen_ (1749E) считает байты до первого нуля. strcmp_ 
 ### Win386 sprintf_ byte and integer fields
 
 `python tools/verify_sprintf.py` records 328 calls through 0x12d5f. The caller owns the stack arguments. The formatter supports d/i/u/x/X/o/p/c/s/%, h and l integer widths, flags and dynamic width/precision. The alternate octal form of zero produces two zeros unless precision is zero. `node tests/series_memory.cjs` checks byte counts, complete output including embedded NUL, terminator and guard. Floating formats and other unsupported specifiers stop with PROFILE.
+
+### Win386 sprintf_ count and padding
+
+388 calls including 48 combinations of width and precision for c/s/p and 12 count stores. The original keeps zero fill with explicit precision for these three fields. Pointer precision cannot reduce the eight hex digits. %hn writes two bytes, %n and %ln four, including at unaligned addresses. The fixtures check adjacent bytes and the next argument. Floating point output remains unverified.

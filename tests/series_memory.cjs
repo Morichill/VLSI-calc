@@ -655,11 +655,13 @@ console.log('18 CMPWRT double stores, guard bytes and reloads matched');
  const {io,I}=require('../src/kernel')(),buf=Buffer.from(I.buffer);
  const rows=require('./watcom_sprintf.json');
  buf.write('Alpha \xe0\xff\0',0x90200,'latin1');
- for(const [fmt,args,hex] of rows){
+ for(const [fmt,args,hex,count] of rows){
+  buf.fill(126,0x90301,0x90307);
   buf.write(fmt+'\0',0x90000,'ascii');
   buf.fill(126,0x91000,0x91100);
   [0x91000,0x90000,...args].forEach((a,i)=>buf.writeUInt32LE(a>>>0,0xe0004+i*4));
   const n=io.cSprintf(0xe0004);
+  if(count)assert.equal(buf.toString('hex',0x90301,0x90307),count);
   assert.equal(buf.toString('hex',0x91000,0x91000+n),hex,fmt+' '+args);
   assert.equal(buf[0x91000+n],0);assert.equal(buf[0x91001+n],126);
  }
