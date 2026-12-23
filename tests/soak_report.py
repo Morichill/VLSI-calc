@@ -65,10 +65,12 @@ def summarize(path, journal=None, version="0.74.2"):
                       "После каждого цикла проверялись хеши файлов и отсутствие фоновых рабочих потоков.", ""]
     if "workload" in samples[0]:
         done = sum(row["workload"] == "completed" for row in samples)
+        hidden = sum(row["workload"] == "completed-hidden" for row in samples)
         locked = sum(row["workload"] == "locked" for row in samples)
         interrupted = sum(row["workload"] == "interrupted-by-lock" for row in samples)
         lines[6:6] = [f"Полные рабочие циклы с экспортом — {done}. Замеры простоя при "
-                      f"заблокированном экране — {locked}. Циклы, прерванные блокировкой, — {interrupted}.", ""]
+                      f"заблокированном экране — {locked}. Циклы, прерванные блокировкой, — {interrupted}. "
+                      f"Контрольный экспорт через команды интерфейса при старте под блокировкой — {hidden}.", ""]
     for key, label in specs.items():
         row = summary[key]
         readings = " | ".join(f"{row[col]:.2f}" for col in ("first", "last", "p95", "peak"))

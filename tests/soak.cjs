@@ -38,7 +38,6 @@ async function run(){
    null,{polling:100});
   const isLocked=()=>app.evaluate(({powerMonitor})=>
    globalThis.soakNativeLocked||powerMonitor.getSystemIdleState(1)==='locked');
-  const click=selector=>page.click(selector,{timeout:4000});
   const cdp=await page.context().newCDPSession(page);
   const started=performance.now();
   const metrics=async()=>{
@@ -83,33 +82,46 @@ async function run(){
     work.push({name,ms:performance.now()-t,value});
    };
    let workload='locked';
-   if(!await isLocked()){
+   const lockedAtStart=await isLocked();
+   // Validate the workload once even if the unattended machine starts
+   // locked. All following locked cycles sample ordinary idle behaviour.
+   const hiddenCheck=lockedAtStart&&cycle===0;
+   if(!lockedAtStart||hiddenCheck){
     const workStart=Date.now();
+    const click=selector=>hiddenCheck?page.evaluate(q=>document.querySelector(q).click(),selector):
+     page.click(selector,{timeout:4000});
     try{
      await page.evaluate(()=>{
       if($('dialog').open)$('dialog').close();
       $('profiles').click();
      });
      await click('#mesh3');
-     for(const [key,value] of Object.entries({nx:'20',ny:'20',nz:'19'})){
-      const field=page.locator('#block_'+key);
-      await field.fill(value,{timeout:4000});
-      await field.press('Tab',{timeout:4000});
-     }
+     if(hiddenCheck)await page.evaluate(()=>{
+      for(const key of ['nx','ny','nz'])$('block_'+key).value=key==='nz'?19:20;
+      $('block_nz').dispatchEvent(new Event('change',{bubbles:true}));
+     });
+     else for(const [key,value] of Object.entries({nx:'20',ny:'20',nz:'19'})){
+       const field=page.locator('#block_'+key);
+       await field.fill(value,{timeout:4000});
+       await field.press('Tab',{timeout:4000});
+      }
      await page.locator('#writeMSH:enabled').waitFor({state:'attached',timeout:10000});
      await exported('mesh','#writeMSH');
      await click('#close');
      await click('#research');
      await click('#tradeoffLab');
-     await page.fill('#tradeoff_size','120',{timeout:4000});
-     await page.fill('#tradeoff_gen','40',{timeout:4000});
+     if(hiddenCheck)await page.evaluate(()=>{$('tradeoff_size').value=120;$('tradeoff_gen').value=40});
+     else{
+      await page.fill('#tradeoff_size','120',{timeout:4000});
+      await page.fill('#tradeoff_gen','40',{timeout:4000});
+     }
      await click('#sheetRun');
      await page.locator('#sheetJSON:enabled').waitFor({state:'attached',timeout:10000});
      await exported('search','#sheetJSON');
      await click('#close');
      if(!outputs)outputs=work.map(w=>w.value);
      else assert.deepEqual(work.map(w=>w.value),outputs);
-     workload='completed';
+     workload=hiddenCheck?'completed-hidden':'completed';
     }catch(error){
      const interrupted=await app.evaluate((_,since)=>globalThis.soakPowerEvents.some(row=>
       !row.injected&&row.event==='lock-screen'&&row.when>=since),workStart);
