@@ -20,7 +20,8 @@ async function run(){
  const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+profile]});
  const record=row=>fs.appendFileSync(report,JSON.stringify({time:new Date().toISOString(),...row})+'\n');
  try{
-  await app.evaluate(({powerMonitor})=>{
+  await app.evaluate(({powerMonitor,powerSaveBlocker})=>{
+   powerSaveBlocker.start('prevent-app-suspension');
    const log=globalThis.soakPowerEvents=[];
    globalThis.soakNativeLocked=powerMonitor.getSystemIdleState(1)==='locked';
    for(const event of ['suspend','resume','on-ac','on-battery','lock-screen','unlock-screen','speed-limit-change']){
@@ -185,6 +186,10 @@ async function run(){
  }catch(error){
   record({event:'fail',message:String(error)});
   throw error;
- }finally{await app.close()}
+ }finally{
+  const child=app.process();
+  const closed=await Promise.race([app.close().then(()=>true),delay(10000,false,{ref:false})]);
+  if(!closed&&child.exitCode===null&&child.signalCode===null)child.kill();
+ }
 }
 run().catch(error=>{console.error(error);process.exitCode=1});
