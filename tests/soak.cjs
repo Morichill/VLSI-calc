@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {setTimeout: delay}=require('node:timers/promises');
-const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+const playwright=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const path=require('node:path');
 const {execFile}=require('node:child_process');
 const {promisify}=require('node:util');
@@ -15,9 +15,11 @@ async function run(){
  const duration=Number(hours)*3600000;
  const transitionInterval=Number(transitionEvery);
  const osCpu=process.platform==='win32'&&process.env.VLSI_SOAK_OS_CPU==='1';
+ const nativeLaunch=process.env.VLSI_SOAK_NATIVE_LAUNCH==='1';
  assert(Number.isFinite(duration)&&duration>=60000);
  assert(Number.isInteger(transitionInterval)&&transitionInterval>=0);
- const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+profile]});
+ const app=nativeLaunch?await require('./native_desktop.cjs').launchNative(exe,profile,playwright):
+  await playwright._electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+profile]});
  const record=row=>fs.appendFileSync(report,JSON.stringify({time:new Date().toISOString(),...row})+'\n');
  try{
   await app.evaluate(({powerMonitor,powerSaveBlocker})=>{
@@ -40,6 +42,10 @@ async function run(){
   const isLocked=()=>app.evaluate(({powerMonitor})=>
    globalThis.soakNativeLocked||powerMonitor.getSystemIdleState(1)==='locked');
   const cdp=await page.context().newCDPSession(page);
+  if(nativeLaunch)assert(await app.evaluate(({app})=>[
+   'disable-background-timer-throttling','disable-backgrounding-occluded-windows',
+   'disable-renderer-backgrounding'
+  ].every(flag=>!app.commandLine.hasSwitch(flag))));
   const started=performance.now();
   const metrics=async()=>{
    const snapshot=await cpuSnapshot(app);
@@ -54,7 +60,7 @@ async function run(){
   const mib=2**20;
   let reference,outputs,cycle=0,previousMetrics,worst=0;
   record({event:'start',hours:Number(hours),runtime:await app.evaluate(()=>process.versions.electron),
-   revision:process.env.VLSI_SOAK_REVISION,transitionInterval,cpuSource:osCpu?'windows':'electron'});
+   revision:process.env.VLSI_SOAK_REVISION,transitionInterval,cpuSource:osCpu?'windows':'electron',nativeLaunch});
   while(performance.now()-started<duration){
    const work=[];
    const exported=async(name,selector)=>{

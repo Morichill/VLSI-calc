@@ -60,6 +60,8 @@ def summarize(path, journal=None, version="0.74.2"):
         lines[2] += f" Код приложения `{start['revision']}`."
     if start.get("cpuSource") == "windows":
         lines[2] += " CPU измерен по накопленным пользовательскому и системному счётчикам Windows."
+    if start.get("nativeLaunch"):
+        lines[2] += " Приложение запущено с обычным фоновым ограничением Chromium."
     if through_ui:
         lines[6:6] = ["Сетка MSH и результаты Парето JSON экспортировались через штатные диалоги. "
                       "После каждого цикла проверялись хеши файлов и отсутствие фоновых рабочих потоков.", ""]
