@@ -5,12 +5,16 @@ const fs=require('node:fs');
 const {setTimeout: delay}=require('node:timers/promises');
 const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const path=require('node:path');
+const {execFile}=require('node:child_process');
+const {promisify}=require('node:util');
 const {cpuSnapshot,cpuWindow}=require('./cpu_window.cjs');
+const exec=promisify(execFile);
 
 async function run(){
  const [exe,profile,report,hours='6',transitionEvery='0']=process.argv.slice(2);
  const duration=Number(hours)*3600000;
  const transitionInterval=Number(transitionEvery);
+ const osCpu=process.platform==='win32'&&process.env.VLSI_SOAK_OS_CPU==='1';
  assert(Number.isFinite(duration)&&duration>=60000);
  assert(Number.isInteger(transitionInterval)&&transitionInterval>=0);
  const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+profile]});
@@ -37,11 +41,20 @@ async function run(){
   const click=selector=>page.click(selector,{timeout:4000});
   const cdp=await page.context().newCDPSession(page);
   const started=performance.now();
-  const metrics=()=>cpuSnapshot(app);
+  const metrics=async()=>{
+   const snapshot=await cpuSnapshot(app);
+   if(!osCpu)return snapshot;
+   const {stdout}=await exec(process.env.VLSI_SOAK_PYTHON||'python',
+    [path.join(__dirname,'windows_cpu.py'),...snapshot.processes.map(p=>String(p.pid))],
+    {timeout:10000,windowsHide:true});
+   const native=JSON.parse(stdout);
+   const byPid=new Map(snapshot.processes.map(p=>[p.pid,p]));
+   return {...snapshot,...native,processes:native.processes.map(p=>({...byPid.get(p.pid),...p}))};
+  };
   const mib=2**20;
   let reference,outputs,cycle=0,previousMetrics,worst=0;
   record({event:'start',hours:Number(hours),runtime:await app.evaluate(()=>process.versions.electron),
-   revision:process.env.VLSI_SOAK_REVISION,transitionInterval});
+   revision:process.env.VLSI_SOAK_REVISION,transitionInterval,cpuSource:osCpu?'windows':'electron'});
   while(performance.now()-started<duration){
    const work=[];
    const exported=async(name,selector)=>{
