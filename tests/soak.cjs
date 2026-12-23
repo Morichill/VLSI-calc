@@ -5,6 +5,7 @@ const fs=require('node:fs');
 const {setTimeout: delay}=require('node:timers/promises');
 const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const path=require('node:path');
+const {cpuSnapshot,cpuWindow}=require('./cpu_window.cjs');
 
 async function run(){
  const [exe,profile,report,hours='6']=process.argv.slice(2);
@@ -18,13 +19,11 @@ async function run(){
   await page.waitForFunction(()=>typeof current!=='undefined'&&!!current&&!worker&&!!document.querySelector('#canvas svg'));
   const cdp=await page.context().newCDPSession(page);
   const started=performance.now();
-  const metrics=()=>app.evaluate(({app})=>app.getAppMetrics().map(p=>({
-   id:p.pid+':'+p.creationTime,type:p.type,cpu:p.cpu.cumulativeCPUUsage,
-   rss:p.memory.workingSetSize,privateKiB:p.memory.privateBytes
-  })));
+  const metrics=()=>cpuSnapshot(app);
   const mib=2**20;
   let reference,outputs,cycle=0,previousMetrics,worst=0;
-  record({event:'start',hours:Number(hours),runtime:await app.evaluate(()=>process.versions.electron)});
+  record({event:'start',hours:Number(hours),runtime:await app.evaluate(()=>process.versions.electron),
+   revision:process.env.VLSI_SOAK_REVISION});
   while(performance.now()-started<duration){
    const work=[];
    const exported=async(name,selector)=>{
@@ -75,21 +74,21 @@ async function run(){
    else assert.deepEqual(work.map(w=>w.value),outputs);
 
    await delay(5000);
-   const idleStart=performance.now(),before=await metrics();
+   const before=await metrics();
    await delay(duration<300000?6000:25000);
-   const after=await metrics(),idleMs=performance.now()-idleStart;
-   const cpuByProcess=after.map(p=>({type:p.type,percent:(p.cpu-(before.find(q=>q.id===p.id)?.cpu||0))*100000/idleMs}));
-   const cpu=cpuByProcess.reduce((sum,p)=>sum+p.percent,0);
-   const rss=after.reduce((sum,p)=>sum+p.rss,0)/1024;
-   const privateMiB=after.reduce((sum,p)=>sum+p.privateKiB,0)/1024;
+   const after=await metrics();
+   const idle=cpuWindow(before,after);
+   const rss=after.processes.reduce((sum,p)=>sum+p.rss,0)/1024;
+   const privateMiB=after.processes.reduce((sum,p)=>sum+p.privateKiB,0)/1024;
    await cdp.send('HeapProfiler.collectGarbage');
    const heap=(await cdp.send('Runtime.getHeapUsage')).usedSize/mib;
    const {nodes,documents,jsEventListeners}=await cdp.send('Memory.getDOMCounters');
    const point={heap,rss,privateMiB,nodes,documents,jsEventListeners,workers:page.workers().length};
-   record({event:'cycle',cycle:++cycle,elapsedMs:performance.now()-started,cpuPercentOfCore:cpu,
-    ...point,cpuByProcess,work:work.map(({name,ms})=>({name,ms}))});
-   assert(Number.isFinite(cpu)&&cpu>=0&&rss>0&&rss<850&&privateMiB>0&&point.workers===0);
-   worst=Math.max(worst,cpu);
+   record({event:'cycle',cycle:++cycle,elapsedMs:performance.now()-started,cpuPercentOfCore:idle.percent,
+    ...point,idleMs:idle.elapsedMs,cpuByProcess:idle.processes,exitedDuringIdle:idle.exited,
+    work:work.map(({name,ms})=>({name,ms}))});
+   assert(Number.isFinite(idle.percent)&&idle.percent>=0&&rss>0&&rss<850&&privateMiB>0&&point.workers===0);
+   worst=Math.max(worst,idle.percent);
    if(cycle===3)reference=point;
    if(reference){
     assert(heap-reference.heap<8&&nodes-reference.nodes<500&&jsEventListeners-reference.jsEventListeners<100);

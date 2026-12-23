@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {cpuWindow}=require('./cpu_window.cjs');
+const processRow=(pid,birth,cpu)=>({pid,birth,cpu,type:'Tab',privateKiB:1024});
+const before={time:50,wall:1000,processes:[processRow(1,100,4),processRow(2,200,7)]};
+const end=(rows)=>({time:25050,wall:26000,processes:rows});
+const result=cpuWindow(before,end([processRow(1,100,4.025),processRow(2,1400,.125)]));
+assert(Math.abs(result.percent-.6)<1e-10);
+assert.equal(result.processes[0].new,false);
+assert.equal(result.processes[1].new,true);
+assert.deepEqual(result.exited,[{pid:2,type:'Tab'}]);
+assert.throws(()=>cpuWindow(before,end([processRow(3,400,4.25)])),/had no baseline/);
+assert.throws(()=>cpuWindow(before,end([processRow(1,100,3.8)])),/Invalid CPU delta/);
+console.log('Idle CPU snapshot differences, process birth, reuse and missing baseline passed');
