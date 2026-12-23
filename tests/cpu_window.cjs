@@ -5,6 +5,7 @@ async function cpuSnapshot(app){
  return app.evaluate(({app})=>({
   time:performance.now(),
   wall:Date.now(),
+  powerEvents:globalThis.soakPowerEvents?.slice()||[],
   processes:app.getAppMetrics().map(p=>({
    pid:p.pid,birth:p.creationTime,type:p.type,cpu:p.cpu.cumulativeCPUUsage,
    rss:p.memory.workingSetSize,privateKiB:p.memory.privateBytes
@@ -27,7 +28,8 @@ function cpuWindow(before,after){
    new:!previous,privateMiB:p.privateKiB/1024};
  });
  const exited=before.processes.filter(p=>!after.processes.some(q=>q.pid===p.pid&&q.birth===p.birth));
- return {processes,exited:exited.map(({pid,type})=>({pid,type})),
+ const powerEvents=(after.powerEvents||[]).filter(event=>event.when>=before.wall-5000);
+ return {processes,powerEvents,exited:exited.map(({pid,type})=>({pid,type})),
   percent:processes.reduce((sum,p)=>sum+p.percent,0),elapsedMs:elapsed};
 }
 

@@ -14,6 +14,15 @@ async function run(){
  const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+profile]});
  const record=row=>fs.appendFileSync(report,JSON.stringify({time:new Date().toISOString(),...row})+'\n');
  try{
+  await app.evaluate(({powerMonitor})=>{
+   const log=globalThis.soakPowerEvents=[];
+   for(const event of ['suspend','resume','on-ac','on-battery','lock-screen','unlock-screen','speed-limit-change']){
+    powerMonitor.on(event,()=>{
+     log.push({event,when:Date.now()});
+     if(log.length>256)log.shift();
+    });
+   }
+  });
   const page=await app.firstWindow(),errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
   await page.waitForFunction(()=>typeof current!=='undefined'&&!!current&&!worker&&!!document.querySelector('#canvas svg'));
@@ -86,6 +95,7 @@ async function run(){
    const point={heap,rss,privateMiB,nodes,documents,jsEventListeners,workers:page.workers().length};
    record({event:'cycle',cycle:++cycle,elapsedMs:performance.now()-started,cpuPercentOfCore:idle.percent,
     ...point,idleMs:idle.elapsedMs,cpuByProcess:idle.processes,exitedDuringIdle:idle.exited,
+    powerEvents:idle.powerEvents,
     work:work.map(({name,ms})=>({name,ms}))});
    assert(Number.isFinite(idle.percent)&&idle.percent>=0&&rss>0&&rss<850&&privateMiB>0&&point.workers===0);
    worst=Math.max(worst,idle.percent);
