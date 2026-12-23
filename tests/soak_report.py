@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 
 
-def summarize(path):
+def summarize(path, journal=None):
     events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     start, end = events[0], events[-1]
     assert start["event"] == "start" and start["hours"] == 6, "Expected a six-hour run"
@@ -56,6 +56,8 @@ def summarize(path):
              "95-й процентиль и максимум рассчитаны по всем циклам после прогрева.", "",
              "| Показатель | Начало | Конец | 95-й процентиль | Максимум |",
              "|---|---:|---:|---:|---:|"]
+    if "revision" in start:
+        lines[2] += f" Код приложения `{start['revision']}`."
     if through_ui:
         lines[6:6] = ["Сетка MSH и результаты Парето JSON экспортировались через штатные диалоги. "
                       "После каждого цикла проверялись хеши файлов и отсутствие фоновых рабочих потоков.", ""]
@@ -87,6 +89,15 @@ def summarize(path):
             findings.append("Прирост частной выделенной памяти достиг 64 МиБ.")
         lines += ["", f"Частная выделенная память. Медианы начального и конечного окон "
                   f"{early:.2f} и {late:.2f} МиБ, максимум {max(private):.2f} МиБ."]
+    if all(all("privateMiB" in proc for proc in row.get("cpuByProcess", [])) and
+           row.get("cpuByProcess") for row in stable):
+        types = sorted({proc["type"] for row in stable for proc in row["cpuByProcess"]})
+        lines += ["", "| Процесс | Частная память в начале, МиБ | В конце, МиБ |",
+                  "|---|---:|---:|"]
+        for kind in types:
+            values = [sum(proc["privateMiB"] for proc in row["cpuByProcess"]
+                          if proc["type"] == kind) for row in stable]
+            lines.append(f"| {kind} | {median(values[:window]):.2f} | {median(values[-window:]):.2f} |")
     lines += ["", *findings] if findings else ["", "Куча после сборки мусора, рабочий набор и объекты интерфейса "
                                               "уложились в пороги роста. Признаков утечки в этих сценариях не обнаружено."]
     lines += ["", f"После прогрева медиана CPU в простое составила "
@@ -97,6 +108,12 @@ def summarize(path):
         lines += ["", f"Порог 5% превышен в {len(outliers)} из {len(samples)} интервалов простоя.", ""]
         lines += [f"* Цикл {row['cycle']}, {row['time']}, {row['cpuPercentOfCore']:.2f}% одного ядра."
                   for row in outliers]
+    transitions = [row for row in samples if row.get("powerEvents")]
+    if transitions:
+        lines += ["", "Системные события в окнах простоя и за пять секунд до них.", ""]
+        for row in transitions:
+            events = ", ".join(sorted({event["event"] for event in row["powerEvents"]}))
+            lines.append(f"* Цикл {row['cycle']}, {events}, {row['cpuPercentOfCore']:.2f}% одного ядра.")
     os_path = path.with_name("processes.jsonl")
     if os_path.is_file():
         os_samples = [json.loads(line) for line in os_path.read_bytes().split(b"\n")[:-1]]
@@ -125,7 +142,7 @@ def summarize(path):
                 lines.append(f"| {role} | {initial:.2f} | {final:.2f} |")
     if end["event"] == "fail":
         lines += ["", f"Итог штатного теста — порог не пройден. `{end['message']}`"]
-    journal = "soak-0742-repeat.jsonl" if through_ui else "soak-0742.jsonl"
+    journal = journal or ("soak-0742-repeat.jsonl" if through_ui else "soak-0742.jsonl")
     if not through_ui:
         lines += ["", "Первый запуск из терминала потерял связь с окном через 11 минут. Этот прогон "
                   "запущен отдельно через планировщик Windows, с новым профилем приложения."]
@@ -137,5 +154,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("samples", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--journal")
     args = parser.parse_args()
-    args.report.write_bytes(summarize(args.samples).encode())
+    args.report.write_bytes(summarize(args.samples, args.journal).encode())
