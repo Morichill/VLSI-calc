@@ -108,12 +108,20 @@ def summarize(path, journal=None):
         lines += ["", f"Порог 5% превышен в {len(outliers)} из {len(samples)} интервалов простоя.", ""]
         lines += [f"* Цикл {row['cycle']}, {row['time']}, {row['cpuPercentOfCore']:.2f}% одного ядра."
                   for row in outliers]
-    transitions = [row for row in samples if row.get("powerEvents")]
+    transitions = [
+        (row, sorted({event["event"] for event in row.get("powerEvents", [])
+                      if event["event"] != "speed-limit-change"})) for row in samples
+    ]
+    transitions = [(row, events) for row, events in transitions if events]
     if transitions:
         lines += ["", "Системные события в окнах простоя и за пять секунд до них.", ""]
-        for row in transitions:
-            events = ", ".join(sorted({event["event"] for event in row["powerEvents"]}))
-            lines.append(f"* Цикл {row['cycle']}, {events}, {row['cpuPercentOfCore']:.2f}% одного ядра.")
+        for row, events in transitions:
+            lines.append(f"* Цикл {row['cycle']}, {', '.join(events)}, {row['cpuPercentOfCore']:.2f}% одного ядра.")
+        unchanged = {row["cycle"] for row, _ in transitions}
+        steady = [row["cpuPercentOfCore"] for row in samples if row["cycle"] not in unchanged]
+        if steady:
+            lines += ["", f"В {len(steady)} окнах без этих событий CPU достигал {max(steady):.2f}% одного ядра. "
+                      "Исходный максимум и статус порога приведены по всем окнам."]
     os_path = path.with_name("processes.jsonl")
     if os_path.is_file():
         os_samples = [json.loads(line) for line in os_path.read_bytes().split(b"\n")[:-1]]
