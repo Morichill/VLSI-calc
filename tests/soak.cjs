@@ -30,7 +30,11 @@ async function run(){
   });
   const page=await app.firstWindow(),errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
-  await page.waitForFunction(()=>typeof current!=='undefined'&&!!current&&!worker&&!!document.querySelector('#canvas svg'));
+  await page.waitForFunction(()=>typeof current!=='undefined'&&!!current&&!worker&&!!document.querySelector('#canvas svg'),
+   null,{polling:100});
+  const isLocked=()=>app.evaluate(({powerMonitor})=>
+   globalThis.soakNativeLocked||powerMonitor.getSystemIdleState(1)==='locked');
+  const click=selector=>page.click(selector,{timeout:4000});
   const cdp=await page.context().newCDPSession(page);
   const started=performance.now();
   const metrics=()=>cpuSnapshot(app);
@@ -53,7 +57,7 @@ async function run(){
       });
      });
     },file);
-    await page.click(selector);
+    await page.evaluate(selector=>document.querySelector(selector).click(),selector);
     const state=await app.evaluate(async()=>{
      let timer;
      try{return await Promise.race([globalThis.soakExport,new Promise(resolve=>{
@@ -65,27 +69,43 @@ async function run(){
     fs.unlinkSync(file);
     work.push({name,ms:performance.now()-t,value});
    };
-   await page.click('#profiles');
-   await page.click('#mesh3');
-   for(const [key,value] of Object.entries({nx:'20',ny:'20',nz:'19'})){
-    const field=page.locator('#block_'+key);
-    await field.fill(value);
-    await field.press('Tab');
+   let workload='locked';
+   if(!await isLocked()){
+    const workStart=Date.now();
+    try{
+     await page.evaluate(()=>{
+      if($('dialog').open)$('dialog').close();
+      $('profiles').click();
+     });
+     await click('#mesh3');
+     for(const [key,value] of Object.entries({nx:'20',ny:'20',nz:'19'})){
+      const field=page.locator('#block_'+key);
+      await field.fill(value,{timeout:4000});
+      await field.press('Tab',{timeout:4000});
+     }
+     await page.locator('#writeMSH:enabled').waitFor({state:'attached',timeout:10000});
+     await exported('mesh','#writeMSH');
+     await click('#close');
+     await click('#research');
+     await click('#tradeoffLab');
+     await page.fill('#tradeoff_size','120',{timeout:4000});
+     await page.fill('#tradeoff_gen','40',{timeout:4000});
+     await click('#sheetRun');
+     await page.locator('#sheetJSON:enabled').waitFor({state:'attached',timeout:10000});
+     await exported('search','#sheetJSON');
+     await click('#close');
+     if(!outputs)outputs=work.map(w=>w.value);
+     else assert.deepEqual(work.map(w=>w.value),outputs);
+     workload='completed';
+    }catch(error){
+     const interrupted=await app.evaluate((_,since)=>globalThis.soakPowerEvents.some(row=>
+      !row.injected&&row.event==='lock-screen'&&row.when>=since),workStart);
+     if(error.name!=='TimeoutError'||!interrupted)throw error;
+     await page.evaluate(()=>{if($('dialog').open)$('dialog').close()});
+     workload='interrupted-by-lock';
+    }
    }
-   await page.locator('#writeMSH:enabled').waitFor();
-   await exported('mesh','#writeMSH');
-   await page.click('#close');
-   await page.click('#research');
-   await page.click('#tradeoffLab');
-   await page.fill('#tradeoff_size','120');
-   await page.fill('#tradeoff_gen','40');
-   await page.click('#sheetRun');
-   await page.locator('#sheetJSON:enabled').waitFor();
-   await exported('search','#sheetJSON');
-   await page.click('#close');
    assert.deepEqual(errors,[]);
-   if(!outputs)outputs=work.map(w=>w.value);
-   else assert.deepEqual(work.map(w=>w.value),outputs);
 
    await delay(5000);
    const before=await metrics();
@@ -120,7 +140,7 @@ async function run(){
    const point={heap,rss,privateMiB,nodes,documents,jsEventListeners,workers:page.workers().length};
    record({event:'cycle',cycle:++cycle,elapsedMs:performance.now()-started,cpuPercentOfCore:idle.percent,
     ...point,idleMs:idle.elapsedMs,cpuByProcess:idle.processes,exitedDuringIdle:idle.exited,
-    powerEvents:idle.powerEvents,
+    powerEvents:idle.powerEvents,workload,
     work:work.map(({name,ms})=>({name,ms}))});
    assert(Number.isFinite(idle.percent)&&idle.percent>=0&&rss>0&&rss<850&&privateMiB>0&&point.workers===0);
    worst=Math.max(worst,idle.percent);
@@ -133,6 +153,7 @@ async function run(){
    previousMetrics=point;
   }
   assert(cycle>=3);
+  assert(outputs,'no completed workload cycle while unlocked');
   assert(worst<5,'idle CPU exceeded 5% of one core');
   record({event:'pass',cycle,elapsedMs:performance.now()-started,worstIdleCpuPercentOfCore:worst,
     final:previousMetrics});
