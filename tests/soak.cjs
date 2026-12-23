@@ -18,8 +18,11 @@ async function run(){
  try{
   await app.evaluate(({powerMonitor})=>{
    const log=globalThis.soakPowerEvents=[];
+   globalThis.soakNativeLocked=powerMonitor.getSystemIdleState(1)==='locked';
    for(const event of ['suspend','resume','on-ac','on-battery','lock-screen','unlock-screen','speed-limit-change']){
     powerMonitor.on(event,()=>{
+     if(!globalThis.soakInjectingPower&&['lock-screen','unlock-screen'].includes(event))
+      globalThis.soakNativeLocked=event==='lock-screen';
      log.push({event,when:Date.now(),injected:!!globalThis.soakInjectingPower});
      if(log.length>256)log.shift();
     });
@@ -89,6 +92,9 @@ async function run(){
    const idleDuration=duration<300000?6000:25000;
    if(transitionInterval&&(cycle+1)%transitionInterval===0){
     const emit=event=>app.evaluate(({powerMonitor},event)=>{
+     // Never let a test notification replace actual Windows lock state.
+     if(['lock-screen','unlock-screen'].includes(event)&&
+        (globalThis.soakNativeLocked||powerMonitor.getSystemIdleState(1)==='locked'))return;
      globalThis.soakInjectingPower=true;
      try{powerMonitor.emit(event)}finally{globalThis.soakInjectingPower=false}
     },event);
