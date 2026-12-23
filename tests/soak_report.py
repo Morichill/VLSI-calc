@@ -64,7 +64,8 @@ def summarize(path, journal=None, version="0.74.2"):
         lines[2] += " Приложение запущено с обычным фоновым ограничением Chromium."
     if through_ui:
         lines[6:6] = ["Сетка MSH и результаты Парето JSON экспортировались через штатные диалоги. "
-                      "После каждого цикла проверялись хеши файлов и отсутствие фоновых рабочих потоков.", ""]
+                      "Хеши файлов сравнивались после каждого полного экспорта. "
+                      "Фоновые рабочие потоки проверялись во всех измерительных циклах.", ""]
     if "workload" in samples[0]:
         done = sum(row["workload"] == "completed" for row in samples)
         hidden = sum(row["workload"] == "completed-hidden" for row in samples)
