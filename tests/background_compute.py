@@ -9,6 +9,12 @@ with studio() as p:
         p.fill('#block_' + axis, value)
         p.press('#block_' + axis, 'Tab')
     p.wait_for_selector('#writeMSH:enabled')
+    p.evaluate("""()=>{const save=download;window.meshExportBytes=null;
+        download=(name,content,type)=>{
+            if(name==='mesh.msh'&&content instanceof Blob)window.meshExportBytes=content.size;
+            save(name,content,type);
+        }
+    }""")
     with p.expect_download() as save:
         p.click('#writeMSH')
     text = save.value.path().read_text(encoding='utf8')
@@ -16,6 +22,7 @@ with studio() as p:
         oxide:$('block_oxide').valueAsNumber/1000,depth:3,nx:20,ny:20,nz:19,
         amplitude:0,prisms:true,refine:true}))""")
     assert text == expected
+    assert p.evaluate("window.meshExportBytes") == len(text.encode('utf8'))
     # Invalidate the pending export before its worker can reply.
     p.evaluate("""()=>{$('writeMSH').click();$('close').click()}""")
     p.click('#research')

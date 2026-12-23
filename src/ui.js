@@ -57,7 +57,8 @@ const exp=x=>x===0?'0':x.toExponential(2).replace('+','');
 const time=s=>s?.replace('min',' '+tr('min'));
 function download(name,content,type='text/plain'){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+  const blob=content instanceof Blob?content:new Blob([content],{type:type+';charset=utf-8'});
+  a.href=URL.createObjectURL(blob);
   a.download=name.replace(/^.*[\\/]/,'');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function dialog(label,html){

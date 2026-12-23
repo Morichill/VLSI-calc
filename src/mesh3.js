@@ -123,7 +123,10 @@ $('mesh3').onclick=()=>{
         let mesh;
         onmessage=({data})=>{
           try{
-            if(data==='export'){postMessage({file:gmshText(mesh)});return}
+            if(data==='export'){
+              postMessage({file:new Blob([gmshText(mesh)],{type:'text/plain;charset=utf-8'})});
+              return;
+            }
             mesh=structuredMesh(data);
             const nodes={}, {section,invalid,minAngle}=mesh;
             for(const {id} of section)for(const i of id)nodes[i-1]=mesh.nodes[i-1];
