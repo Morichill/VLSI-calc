@@ -30,4 +30,28 @@ with studio() as p:
     result = json.loads(save.value.path().read_bytes())
     assert result['input']['gen'] == 41
     assert result == p.evaluate("""p=>({input:p,...researchSheets.tradeoffLab.run(p)})""", result['input'])
+    p.wait_for_function("() => docs[active].seeds.tradeoff===123")
+    assert p.evaluate("""async()=>{
+        await new Promise(resolve=>setTimeout(resolve,350));
+        const save=Storage.prototype.setItem;
+        let writes=0;
+        Storage.prototype.setItem=function(key,value){
+            if(key===draftKey)writes++;
+            return save.call(this,key,value);
+        };
+        try{
+            const ready=async()=>{
+                while($('sheetJSON').disabled)await new Promise(resolve=>setTimeout(resolve,10));
+                await new Promise(resolve=>setTimeout(resolve,350));
+            };
+            const saved=JSON.parse(localStorage.getItem(draftKey));
+            $('sheetRun').click();
+            await ready();
+            if(writes!==0||saved.routes[active].seeds.tradeoff!==123)return false;
+            $('tradeoff_seed').value=124;
+            $('sheetRun').click();
+            await ready();
+            return writes===1&&JSON.parse(localStorage.getItem(draftKey)).routes[active].seeds.tradeoff===124;
+        }finally{Storage.prototype.setItem=save}
+    }""")
 print('Background mesh export, cancellation and seeded Pareto result passed')

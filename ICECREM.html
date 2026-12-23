@@ -50098,7 +50098,10 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
       JSON.stringify(result,(_,v)=>{labCheck(typeof v!=='number'||Number.isFinite(v));return v});
       $('sheetResult').innerHTML=view(result);
       if(mount)mount(result);
-      if(p.seed!=null){(docs[active].seeds??={})[name]=p.seed;scheduleDraft()}
+      if(p.seed!=null&&docs[active].seeds?.[name]!==p.seed){
+        (docs[active].seeds??={})[name]=p.seed;
+        scheduleDraft();
+      }
       $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
   }
   function calculate(){
