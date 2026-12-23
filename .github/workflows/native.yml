@@ -78,4 +78,6 @@ jobs:
           if ($installer.ExitCode) { exit 1 }
           node tests/desktop.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP" --idle
           if ($LASTEXITCODE) { exit 1 }
+          node tests/power_transitions.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP\power-profile"
+          if ($LASTEXITCODE) { exit 1 }
           Start-Process -FilePath "$target\Uninstall.exe" -ArgumentList "/S _?=$target" -Wait -WindowStyle Hidden

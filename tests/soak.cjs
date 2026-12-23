@@ -8,9 +8,11 @@ const path=require('node:path');
 const {cpuSnapshot,cpuWindow}=require('./cpu_window.cjs');
 
 async function run(){
- const [exe,profile,report,hours='6']=process.argv.slice(2);
+ const [exe,profile,report,hours='6',transitionEvery='0']=process.argv.slice(2);
  const duration=Number(hours)*3600000;
+ const transitionInterval=Number(transitionEvery);
  assert(Number.isFinite(duration)&&duration>=60000);
+ assert(Number.isInteger(transitionInterval)&&transitionInterval>=0);
  const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+profile]});
  const record=row=>fs.appendFileSync(report,JSON.stringify({time:new Date().toISOString(),...row})+'\n');
  try{
@@ -18,7 +20,7 @@ async function run(){
    const log=globalThis.soakPowerEvents=[];
    for(const event of ['suspend','resume','on-ac','on-battery','lock-screen','unlock-screen','speed-limit-change']){
     powerMonitor.on(event,()=>{
-     log.push({event,when:Date.now()});
+     log.push({event,when:Date.now(),injected:!!globalThis.soakInjectingPower});
      if(log.length>256)log.shift();
     });
    }
@@ -32,7 +34,7 @@ async function run(){
   const mib=2**20;
   let reference,outputs,cycle=0,previousMetrics,worst=0;
   record({event:'start',hours:Number(hours),runtime:await app.evaluate(()=>process.versions.electron),
-   revision:process.env.VLSI_SOAK_REVISION});
+   revision:process.env.VLSI_SOAK_REVISION,transitionInterval});
   while(performance.now()-started<duration){
    const work=[];
    const exported=async(name,selector)=>{
@@ -84,7 +86,24 @@ async function run(){
 
    await delay(5000);
    const before=await metrics();
-   await delay(duration<300000?6000:25000);
+   const idleDuration=duration<300000?6000:25000;
+   if(transitionInterval&&(cycle+1)%transitionInterval===0){
+    const emit=event=>app.evaluate(({powerMonitor},event)=>{
+     globalThis.soakInjectingPower=true;
+     try{powerMonitor.emit(event)}finally{globalThis.soakInjectingPower=false}
+    },event);
+    await delay(2000);
+    if((cycle+1)/transitionInterval%2){
+     await emit('lock-screen');
+     await delay(2000);
+     await emit('unlock-screen');
+    }else{
+     await emit('on-battery');
+     await delay(2000);
+     await emit('on-ac');
+    }
+    await delay(idleDuration-4000);
+   }else await delay(idleDuration);
    const after=await metrics();
    const idle=cpuWindow(before,after);
    const rss=after.processes.reduce((sum,p)=>sum+p.rss,0)/1024;

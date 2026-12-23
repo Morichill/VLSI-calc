@@ -1,0 +1,56 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+
+async function run(){
+ const [exe,profile]=process.argv.slice(2);
+ const app=await _electron.launch({executablePath:exe,args:['--vlsi-compact','--user-data-dir='+path.resolve(profile)]});
+ try{
+  const page=await app.firstWindow();
+  const fail=[];
+  page.on('pageerror',error=>fail.push(String(error)));
+  await page.waitForFunction(()=>typeof current!=='undefined'&&!!current&&!worker&&!!document.querySelector('#canvas svg'));
+  const emit=event=>app.evaluate(({powerMonitor},event)=>powerMonitor.emit(event),event);
+  const win=await app.browserWindow(page);
+  await page.evaluate(()=>{
+   const save=Storage.prototype.setItem;
+   window.draftWrites=0;
+   Storage.prototype.setItem=function(key,value){
+    if(key===draftKey)window.draftWrites++;
+    return save.call(this,key,value);
+   };
+   scheduleDraft();
+  });
+  await page.waitForFunction(()=>window.draftWrites===1);
+  await emit('lock-screen');
+  assert.equal(await win.evaluate(w=>w.isVisible()),false);
+  await emit('lock-screen');
+  await emit('unlock-screen');
+  assert.equal(await win.evaluate(w=>w.isVisible()),true);
+  assert.equal(await page.evaluate(()=>window.draftWrites),1);
+  await page.evaluate(()=>{projectName='Edited before lock';scheduleDraft()});
+  await emit('lock-screen');
+  await page.waitForFunction(()=>window.draftWrites===2,null,{polling:100});
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem(draftKey)).name),'Edited before lock');
+  await emit('unlock-screen');
+  assert.equal(await win.evaluate(w=>w.isVisible()),true);
+  await page.click('#research');
+  await page.click('#spaceLab');
+  await page.click('#spacePlay');
+  assert.equal(await page.locator('#spacePlay').textContent(),'Ⅱ');
+  await emit('on-battery');
+  await page.waitForFunction(()=>$('spacePlay').textContent==='▶');
+  const at=await page.locator('#spaceTime').inputValue();
+  await emit('on-ac');
+  assert.equal(await page.locator('#spaceTime').inputValue(),at);
+  await page.click('#close');
+  await win.evaluate(w=>w.minimize());
+  await emit('lock-screen');
+  await emit('unlock-screen');
+  assert.equal(await win.evaluate(w=>w.isMinimized()),true);
+  assert.deepEqual(fail,[]);
+  console.log('Lock visibility, pending draft, clean draft, minimization and power playback passed');
+ }finally{await app.close()}
+}
+run().catch(error=>{console.error(error);process.exitCode=1});
