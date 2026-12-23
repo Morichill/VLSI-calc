@@ -1,5 +1,5 @@
 'use strict';
-const {app,BrowserWindow,Menu,session,dialog} = require('electron');
+const {app,BrowserWindow,Menu,session,dialog,powerMonitor} = require('electron');
 const os=require('node:os');
 const compact=!process.argv.includes('--vlsi-full')&&(process.argv.includes('--vlsi-compact')||
   os.totalmem()<=4.5*1024**3||os.availableParallelism()<=2);
@@ -10,7 +10,7 @@ const url=pathToFileURL(path.join(__dirname,'ICECREM.html')).href;
 app.setName('VLSI Studio');
 app.setAppUserModelId('Morichill.VLSIStudio');
 const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
-let primary,ready=false;
+let primary,ready=false,screenLocked=false,restoreAfterUnlock=false;
 const queue=[];
 function enqueue(argv,cwd){
   const file=argv.slice(1).find(s=>!s.startsWith('-')&&/\.vlsi$/i.test(s));
@@ -36,7 +36,7 @@ if(!app.requestSingleInstanceLock())app.quit();
 else{
   enqueue(process.argv,process.cwd());
   app.on('second-instance',(_,args,cwd)=>{
-    if(primary){if(primary.isMinimized())primary.restore();primary.focus()}
+    if(primary&&!screenLocked){if(primary.isMinimized())primary.restore();primary.focus()}
     enqueue(args,cwd);
   });
   app.on('web-contents-created',(_,web)=>{
@@ -57,7 +57,26 @@ else{
       webPreferences:{additionalArguments:compact?['--vlsi-compact']:[],preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
     primary.on('page-title-updated',e=>e.preventDefault());
     primary.on('closed',()=>app.quit());
-    primary.once('ready-to-show',()=>{primary.maximize();primary.show()});
+    primary.once('ready-to-show',()=>{
+      if(screenLocked){restoreAfterUnlock=true;return}
+      primary.maximize();primary.show();
+    });
+    const pauseMotion=locked=>primary.webContents.send('vlsi-pause-motion',locked);
+    powerMonitor.on('on-ac',()=>pauseMotion(false));
+    powerMonitor.on('on-battery',()=>pauseMotion(false));
+    powerMonitor.on('lock-screen',()=>{
+      if(screenLocked)return;
+      screenLocked=true;
+      pauseMotion(true);
+      restoreAfterUnlock=primary.isVisible()&&!primary.isMinimized();
+      if(restoreAfterUnlock)primary.hide();
+    });
+    powerMonitor.on('unlock-screen',()=>{
+      if(!screenLocked)return;
+      screenLocked=false;
+      if(restoreAfterUnlock)primary.showInactive();
+      restoreAfterUnlock=false;
+    });
     primary.webContents.once('did-finish-load',()=>{ready=true;openFiles()});
     primary.loadURL(url).catch(e=>{dialog.showErrorBox(title,e.message);app.quit()});
   });

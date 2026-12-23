@@ -237,6 +237,8 @@ function spMount(r){
   spDraw(canvas,g,s,r.input.mode);read();
  }
  function stop(){clearInterval(timer);timer=0;play.textContent='▶'}
+ canvas.dataset.motion='';
+ canvas.addEventListener('pause-motion',()=>{if(timer)stop()});
  slider.oninput=e=>{e.stopPropagation();stop();draw(+slider.value)};
  play.onclick=()=>{
   if(timer){stop();return}

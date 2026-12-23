@@ -11,7 +11,7 @@ const draftKey='vlsi.session.1',recentKey='vlsi.recent.1',autoKey='vlsi.autosave
 const recentLimit=900000;
 const bytesOf=s=>new Blob([s]).size;
 const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount');
-let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,automatic=true,recovery=null,recent=[];
+let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,draftPending=false,automatic=true,recovery=null,recent=[];
 try{
   automatic=localStorage.getItem(autoKey)!=='off';
   // Keep only a presence flag until the explicit restore.
@@ -38,10 +38,12 @@ function projectState(){
   return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds}))};
 }
 function scheduleDraft(){
+  draftPending=true;
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
 }
 function saveDraft(){
-  if(!automatic||recovery||!docs.length)return;
+  clearTimeout(draftTimer);
+  if(!draftPending||!automatic||recovery||!docs.length)return;
   try{
     const state=projectState();
     // Skip serializing known oversized drafts. Keep the last recoverable copy.
@@ -51,7 +53,7 @@ function saveDraft(){
       for(const text of Object.values(route.files))chars+=text.length;
       if(chars>5*1024*1024)throw RangeError('draft');
     }
-    localStorage.setItem(draftKey,JSON.stringify(state));$('draftNote').textContent='';
+    localStorage.setItem(draftKey,JSON.stringify(state));draftPending=false;$('draftNote').textContent='';
   }
   catch{$('draftNote').textContent=tr('draftError')}
 }
@@ -147,7 +149,7 @@ $('recover').onclick=()=>{
     const raw=localStorage.getItem(draftKey);
     if(hydrate(raw)){
       // The saved copy already exists. Resume autosaving on the next edit.
-      clearTimeout(draftTimer);recovery=null;renderTabs();
+      clearTimeout(draftTimer);draftPending=false;recovery=null;renderTabs();
     }
   }
   catch{failProject()}

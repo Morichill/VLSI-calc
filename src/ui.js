@@ -64,6 +64,13 @@ function download(name,content,type='text/plain'){
 function dialog(label,html){
   $('dialogTitle').textContent=label;$('content').innerHTML=html;$('dialog').showModal();
 }
+// Only the active visualization owns a playback callback. Replacing the
+// dialog drops it even when the previous content did not receive a close.
+function pauseMotion(){
+  $('content').querySelector('[data-motion]')?.dispatchEvent(new Event('pause-motion'));
+}
+window.studioDesktop?.onPauseMotion?.(locked=>{pauseMotion();if(locked)saveDraft()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMotion()});
 // A transient job belongs to the dialog content that started it.
 function dialogWorker(root,source){
   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));

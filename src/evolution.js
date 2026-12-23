@@ -31,6 +31,8 @@ $('evolve').onclick=()=>{
   const sync=()=>{$('syncEvo').innerHTML=opt('','—')+options+(heldMotion?opt('held',heldMotion.name):'')};
   sync();
   function stop(){cancelAnimationFrame(timer);timer=0;$('playMotion').textContent='▶'}
+  $('motion').dataset.motion='';
+  $('motion').addEventListener('pause-motion',()=>{if(timer)stop()});
   $('dialog').addEventListener('close',stop,{once:true});
   function labelFrame(f){return fmt(f.time,7)+' '+tr('min')+' · '+(f.plots?'PLOT '+(f.plots[0]+1):f.kind)+' · '+f.line}
   function chart(fs,f,caption){
