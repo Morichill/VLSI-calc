@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 
 
-def summarize(path, journal=None):
+def summarize(path, journal=None, version="0.74.2"):
     events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     start, end = events[0], events[-1]
     assert start["event"] == "start" and start["hours"] == 6, "Expected a six-hour run"
@@ -45,8 +45,8 @@ def summarize(path, journal=None):
 
     through_ui = all("cpuByProcess" in row for row in samples)
     title = "Повторный шестичасовой тест" if through_ui else "Шестичасовой тест"
-    lines = [f"# {title} VLSI Studio 0.74.2", "",
-             f"Проверен выпуск 0.74.2 в компактном режиме на Windows 11 x64, Electron {start['runtime']}.",
+    lines = [f"# {title} VLSI Studio {version}", "",
+             f"Проверен выпуск {version} в компактном режиме на Windows 11 x64, Electron {start['runtime']}.",
              f"Начало {start['time']}, завершение {end['time']}. Выполнено {len(samples)} циклов "
              f"за {elapsed_ms/3600000:.3f} ч в одном экземпляре приложения.", "",
              "В каждом цикле повторялись расчёт сетки и поиск Парето, открытие и закрытие диалогов "
@@ -108,20 +108,29 @@ def summarize(path, journal=None):
         lines += ["", f"Порог 5% превышен в {len(outliers)} из {len(samples)} интервалов простоя.", ""]
         lines += [f"* Цикл {row['cycle']}, {row['time']}, {row['cpuPercentOfCore']:.2f}% одного ядра."
                   for row in outliers]
-    transitions = [
-        (row, sorted({event["event"] for event in row.get("powerEvents", [])
-                      if event["event"] != "speed-limit-change"})) for row in samples
-    ]
-    transitions = [(row, events) for row, events in transitions if events]
-    if transitions:
-        lines += ["", "Системные события в окнах простоя и за пять секунд до них.", ""]
-        for row, events in transitions:
-            lines.append(f"* Цикл {row['cycle']}, {', '.join(events)}, {row['cpuPercentOfCore']:.2f}% одного ядра.")
-        unchanged = {row["cycle"] for row, _ in transitions}
-        steady = [row["cpuPercentOfCore"] for row in samples if row["cycle"] not in unchanged]
-        if steady:
-            lines += ["", f"В {len(steady)} окнах без этих событий CPU достигал {max(steady):.2f}% одного ядра. "
-                      "Исходный максимум и статус порога приведены по всем окнам."]
+    groups = {"Без переходов": [], "Поданные тестом": [], "Полученные от ОС": []}
+    for row in samples:
+        events = [event for event in row.get("powerEvents", []) if event["event"] != "speed-limit-change"]
+        if not events:
+            groups["Без переходов"].append(row)
+        if any(event.get("injected", False) for event in events):
+            groups["Поданные тестом"].append(row)
+        if any(not event.get("injected", False) for event in events):
+            groups["Полученные от ОС"].append(row)
+    if any(groups[key] for key in ("Поданные тестом","Полученные от ОС")):
+        lines += ["", "Учитываются события внутри измерительного окна и за пять секунд до него. "
+                  "Окно может содержать события из обеих групп. Статус порога рассчитан по всем окнам.", "",
+                  "| Источник событий | Окна | Максимум CPU, % одного ядра |",
+                  "|---|---:|---:|"]
+        for label, rows in groups.items():
+            peak = f"{max(row['cpuPercentOfCore'] for row in rows):.2f}" if rows else "—"
+            lines.append(f"| {label} | {len(rows)} | {peak} |")
+        for label in ("Поданные тестом","Полученные от ОС"):
+            for row in groups[label]:
+                if row["cpuPercentOfCore"] >= 5:
+                    events = sorted({event["event"] for event in row.get("powerEvents", [])
+                                     if event["event"] != "speed-limit-change"})
+                    lines += ["", f"Цикл {row['cycle']}, {label.lower()}, {', '.join(events)}."]
     os_path = path.with_name("processes.jsonl")
     if os_path.is_file():
         os_samples = [json.loads(line) for line in os_path.read_bytes().split(b"\n")[:-1]]
@@ -163,5 +172,6 @@ if __name__ == "__main__":
     parser.add_argument("samples", type=Path)
     parser.add_argument("report", type=Path)
     parser.add_argument("--journal")
+    parser.add_argument("--version", default="0.74.2")
     args = parser.parse_args()
-    args.report.write_bytes(summarize(args.samples, args.journal).encode())
+    args.report.write_bytes(summarize(args.samples, args.journal, args.version).encode())
