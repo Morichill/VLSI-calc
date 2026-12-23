@@ -1,0 +1,527 @@
+{
+  "rendererPrivateByProbe": {
+    "mesh": {
+      "cycles": 220,
+      "medianFirstMiB": 115.005859375,
+      "medianLastMiB": 111.3828125,
+      "maximumMiB": 124.1328125,
+      "durationSeconds": 257.382
+    },
+    "search": {
+      "cycles": 220,
+      "medianFirstMiB": 66.248046875,
+      "medianLastMiB": 63.123046875,
+      "maximumMiB": 80.875,
+      "durationSeconds": 199.278,
+      "largestIdleWindow": {
+        "time": "2026-12-23T06:11:54.168Z",
+        "cycle": 1,
+        "processes": [
+          {
+            "type": "Browser",
+            "pid": 4468,
+            "birth": 1798006310930.578,
+            "percent": 2.5302888640173076,
+            "new": false,
+            "privateMiB": 39.2265625
+          },
+          {
+            "type": "GPU",
+            "pid": 30148,
+            "birth": 1798006311236.078,
+            "percent": 42.411034065352645,
+            "new": false,
+            "privateMiB": 244.78125
+          },
+          {
+            "type": "Utility",
+            "pid": 9540,
+            "birth": 1798006311251.327,
+            "percent": 0,
+            "new": false,
+            "privateMiB": 11.46484375
+          },
+          {
+            "type": "Tab",
+            "pid": 21396,
+            "birth": 1798006311370.721,
+            "percent": 2.95239577556294,
+            "new": false,
+            "privateMiB": 80.875
+          }
+        ],
+        "exited": [],
+        "percent": 47.893718704932894,
+        "elapsedMs": 807.6153000000004
+      }
+    },
+    "legacy": {
+      "cycles": 220,
+      "medianFirstMiB": 171.4140625,
+      "medianLastMiB": 174.779296875,
+      "maximumMiB": 181.15234375,
+      "durationSeconds": 513.528,
+      "largestIdleWindow": {
+        "time": "2026-12-23T06:19:56.443Z",
+        "cycle": 127,
+        "processes": [
+          {
+            "type": "Browser",
+            "pid": 23512,
+            "birth": 1798006515110.324,
+            "percent": 2.2504699459581343,
+            "new": false,
+            "privateMiB": 34.8515625
+          },
+          {
+            "type": "GPU",
+            "pid": 18064,
+            "birth": 1798006515445.841,
+            "percent": 8.161434174873019,
+            "new": false,
+            "privateMiB": 172.9296875
+          },
+          {
+            "type": "Utility",
+            "pid": 13568,
+            "birth": 1798006515489.468,
+            "percent": 0.055938548148548185,
+            "new": false,
+            "privateMiB": 11.25
+          },
+          {
+            "type": "Tab",
+            "pid": 17076,
+            "birth": 1798006515564.062,
+            "percent": 3.0630705887300036,
+            "new": false,
+            "privateMiB": 169.45703125
+          }
+        ],
+        "exited": [],
+        "percent": 13.530913257709704,
+        "elapsedMs": 804.4541999999783
+      }
+    },
+    "idle": {
+      "cycles": 20,
+      "medianFirstMiB": 60.51953125,
+      "medianLastMiB": 58.677734375,
+      "maximumMiB": 72.70703125,
+      "durationSeconds": 209.494,
+      "largestIdleWindow": {
+        "time": "2026-12-23T06:24:29.648Z",
+        "cycle": 3,
+        "processes": [
+          {
+            "type": "Browser",
+            "pid": 23176,
+            "birth": 1798007034900.4,
+            "percent": 0.22992337353408243,
+            "new": false,
+            "privateMiB": 35.36328125
+          },
+          {
+            "type": "GPU",
+            "pid": 14512,
+            "birth": 1798007035074.684,
+            "percent": 0.017407080007469926,
+            "new": false,
+            "privateMiB": 135.09765625
+          },
+          {
+            "type": "Utility",
+            "pid": 23408,
+            "birth": 1798007035098.667,
+            "percent": 0.005413685169787588,
+            "new": false,
+            "privateMiB": 11.45703125
+          },
+          {
+            "type": "Tab",
+            "pid": 22780,
+            "birth": 1798007035189.621,
+            "percent": 1.162792944499037,
+            "new": false,
+            "privateMiB": 60.51953125
+          }
+        ],
+        "exited": [],
+        "percent": 1.4155370832103769,
+        "elapsedMs": 6003.304400000001
+      }
+    },
+    "visibility": {
+      "cycles": 20,
+      "medianFirstMiB": 61.138671875,
+      "medianLastMiB": 63.279296875,
+      "maximumMiB": 73.63671875,
+      "durationSeconds": 225.507,
+      "largestIdleWindow": {
+        "time": "2026-12-23T06:31:01.058Z",
+        "cycle": 17,
+        "processes": [
+          {
+            "type": "Browser",
+            "pid": 17324,
+            "birth": 1798007257801.337,
+            "percent": 1.7188166142011243,
+            "new": false,
+            "privateMiB": 32.24609375
+          },
+          {
+            "type": "GPU",
+            "pid": 25988,
+            "birth": 1798007257977.21,
+            "percent": 3.4672180232969203,
+            "new": false,
+            "privateMiB": 206.71875
+          },
+          {
+            "type": "Utility",
+            "pid": 2120,
+            "birth": 1798007257987.789,
+            "percent": 0.0007329566302730106,
+            "new": false,
+            "privateMiB": 11.07421875
+          },
+          {
+            "type": "Tab",
+            "pid": 25880,
+            "birth": 1798007258075.765,
+            "percent": 2.7362936818621972,
+            "new": false,
+            "privateMiB": 63.09765625
+          }
+        ],
+        "exited": [],
+        "percent": 7.923061275990515,
+        "elapsedMs": 6003.083700000017
+      }
+    },
+    "legacyPaced": {
+      "cycles": 130,
+      "medianFirstMiB": 116.33203125,
+      "medianLastMiB": 127.265625,
+      "maximumMiB": 141.5625,
+      "durationSeconds": 4077.923,
+      "largestIdleWindow": {
+        "time": "2026-12-23T06:22:02.661Z",
+        "cycle": 19,
+        "processes": [
+          {
+            "type": "Browser",
+            "pid": 13416,
+            "birth": 1798006288441.901,
+            "percent": 1.5576763269406555,
+            "new": false,
+            "privateMiB": 36
+          },
+          {
+            "type": "GPU",
+            "pid": 14404,
+            "birth": 1798006288742.302,
+            "percent": 2.0156425157559887,
+            "new": false,
+            "privateMiB": 155.4609375
+          },
+          {
+            "type": "Utility",
+            "pid": 13492,
+            "birth": 1798006288756.502,
+            "percent": 0.008745424298322845,
+            "new": false,
+            "privateMiB": 11.24609375
+          },
+          {
+            "type": "Tab",
+            "pid": 13964,
+            "birth": 1798006288837.616,
+            "percent": 1.8467827152110314,
+            "new": false,
+            "privateMiB": 118.19921875
+          }
+        ],
+        "exited": [],
+        "percent": 5.428846982205998,
+        "elapsedMs": 25030.232099999906
+      }
+    }
+  },
+  "systemPowerSourceChangeUtc": [
+    "2026-12-23T06:22:01Z",
+    "2026-12-23T07:14:30Z"
+  ],
+  "longRunCpuSpikes": {
+    "resource-paced": [
+      {
+        "time": "2026-12-23T06:22:02.661Z",
+        "cycle": 19,
+        "idleCpu": {
+          "processes": [
+            {
+              "type": "Browser",
+              "pid": 13416,
+              "birth": 1798006288441.901,
+              "percent": 1.5576763269406555,
+              "new": false,
+              "privateMiB": 36
+            },
+            {
+              "type": "GPU",
+              "pid": 14404,
+              "birth": 1798006288742.302,
+              "percent": 2.0156425157559887,
+              "new": false,
+              "privateMiB": 155.4609375
+            },
+            {
+              "type": "Utility",
+              "pid": 13492,
+              "birth": 1798006288756.502,
+              "percent": 0.008745424298322845,
+              "new": false,
+              "privateMiB": 11.24609375
+            },
+            {
+              "type": "Tab",
+              "pid": 13964,
+              "birth": 1798006288837.616,
+              "percent": 1.8467827152110314,
+              "new": false,
+              "privateMiB": 118.19921875
+            }
+          ],
+          "exited": [],
+          "percent": 5.428846982205998,
+          "elapsedMs": 25030.232099999906
+        },
+        "cpuPercentOfCore": 5.428846982205998
+      },
+      {
+        "time": "2026-12-23T07:14:48.823Z",
+        "cycle": 120,
+        "idleCpu": {
+          "processes": [
+            {
+              "type": "Browser",
+              "pid": 13416,
+              "birth": 1798006288441.901,
+              "percent": 1.9105219772271356,
+              "new": false,
+              "privateMiB": 36.66015625
+            },
+            {
+              "type": "GPU",
+              "pid": 14404,
+              "birth": 1798006288742.302,
+              "percent": 1.7015080240551714,
+              "new": false,
+              "privateMiB": 140.13671875
+            },
+            {
+              "type": "Utility",
+              "pid": 13492,
+              "birth": 1798006288756.502,
+              "percent": 0.005322623675970245,
+              "new": false,
+              "privateMiB": 11.10546875
+            },
+            {
+              "type": "Tab",
+              "pid": 13964,
+              "birth": 1798006288837.616,
+              "percent": 1.543888781239013,
+              "new": false,
+              "privateMiB": 125.56640625
+            }
+          ],
+          "exited": [],
+          "percent": 5.1612414061972895,
+          "elapsedMs": 25006.46449999977
+        },
+        "cpuPercentOfCore": 5.1612414061972895
+      }
+    ],
+    "resource-verification": [
+      {
+        "time": "2026-12-23T06:22:03.305Z",
+        "cycle": 19,
+        "idleMs": 25267.44960000005,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 20216,
+            "birth": 1798006274032.263,
+            "percent": 1.7568452971209245,
+            "new": false,
+            "privateMiB": 34.921875
+          },
+          {
+            "type": "GPU",
+            "pid": 4360,
+            "birth": 1798006274269.097,
+            "percent": 1.908332687443052,
+            "new": false,
+            "privateMiB": 126.0234375
+          },
+          {
+            "type": "Utility",
+            "pid": 27312,
+            "birth": 1798006274291.412,
+            "percent": 0.014231748977150353,
+            "new": false,
+            "privateMiB": 11.15234375
+          },
+          {
+            "type": "Tab",
+            "pid": 11952,
+            "birth": 1798006274399.316,
+            "percent": 2.5046255558772264,
+            "new": false,
+            "privateMiB": 89.7890625
+          }
+        ],
+        "cpuPercentOfCore": 6.184035289418353
+      },
+      {
+        "time": "2026-12-23T07:14:39.422Z",
+        "cycle": 119,
+        "idleMs": 25017.72869999986,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 20216,
+            "birth": 1798006274032.263,
+            "percent": 2.439661918629749,
+            "new": false,
+            "privateMiB": 37.81640625
+          },
+          {
+            "type": "GPU",
+            "pid": 4360,
+            "birth": 1798006274269.097,
+            "percent": 2.6897245871884863,
+            "new": false,
+            "privateMiB": 140.82421875
+          },
+          {
+            "type": "Utility",
+            "pid": 27312,
+            "birth": 1798006274291.412,
+            "percent": 0.006479405142801762,
+            "new": false,
+            "privateMiB": 11.04296875
+          },
+          {
+            "type": "Tab",
+            "pid": 11952,
+            "birth": 1798006274399.316,
+            "percent": 2.3118605487155888,
+            "new": false,
+            "privateMiB": 89.51953125
+          }
+        ],
+        "cpuPercentOfCore": 7.447726459676626
+      }
+    ],
+    "resource-verification-final": [
+      {
+        "time": "2026-12-23T07:14:39.412Z",
+        "cycle": 86,
+        "idleMs": 25016.875299999956,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 25544,
+            "birth": 1798007333615.6,
+            "percent": 2.5509900511036143,
+            "new": false,
+            "privateMiB": 35.92578125
+          },
+          {
+            "type": "GPU",
+            "pid": 3496,
+            "birth": 1798007333830.257,
+            "percent": 2.7563314431998758,
+            "new": false,
+            "privateMiB": 145.515625
+          },
+          {
+            "type": "Utility",
+            "pid": 9388,
+            "birth": 1798007333844.279,
+            "percent": 0.004816748636869185,
+            "new": false,
+            "privateMiB": 11.19140625
+          },
+          {
+            "type": "Tab",
+            "pid": 5812,
+            "birth": 1798007333940.513,
+            "percent": 2.461762280919268,
+            "new": false,
+            "privateMiB": 86.44140625
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "on-ac",
+            "when": 1798010070753
+          }
+        ],
+        "cpuPercentOfCore": 7.773900523859627
+      },
+      {
+        "time": "2026-12-23T08:57:07.146Z",
+        "cycle": 281,
+        "idleMs": 25077.76889999956,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 25544,
+            "birth": 1798007333615.6,
+            "percent": 2.5866176635833704,
+            "new": false,
+            "privateMiB": 41.484375
+          },
+          {
+            "type": "GPU",
+            "pid": 3496,
+            "birth": 1798007333830.257,
+            "percent": 2.3556242277996184,
+            "new": false,
+            "privateMiB": 147.7109375
+          },
+          {
+            "type": "Utility",
+            "pid": 9388,
+            "birth": 1798007333844.279,
+            "percent": 0.005096147129739818,
+            "new": false,
+            "privateMiB": 11.1796875
+          },
+          {
+            "type": "Tab",
+            "pid": 5812,
+            "birth": 1798007333940.513,
+            "percent": 2.4808985300122823,
+            "new": false,
+            "privateMiB": 92.81640625
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "lock-screen",
+            "when": 1798016200692
+          },
+          {
+            "event": "lock-screen",
+            "when": 1798016200694
+          }
+        ],
+        "cpuPercentOfCore": 7.42823656852501
+      }
+    ]
+  }
+}
