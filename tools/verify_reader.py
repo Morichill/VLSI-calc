@@ -72,6 +72,9 @@ def verify():
         'GRID DXSI=1\nXMAX=2 ','PLOT\nGRID DXSI=   ',
         'GRID DXSI=1\n\t','TITLE TITLE="a" ','GRID DXSI=1 PLOT',
         'GRID DXSI=1 PLOT ','GRID DXSI','GRID DXSI ',
+        'GRID XMAX=', 'GRID XMAX=\t', 'GRID XMAX=2',
+        'END ', 'PLOT \t', 'GRID\n\tDXSI=.01',
+        'TITLE TITLE=""', 'GRID DXSI=1\r\nXMAX=2 ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

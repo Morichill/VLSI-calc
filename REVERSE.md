@@ -744,3 +744,7 @@ Ten new comparisons exercise EOF after whitespace, embedded NUL, bare CR before 
 ### EOF token boundary coverage · 0.74.13
 
 Eight additional inputs cover trailing tabs, quoted arguments followed by spaces, orphaned keywords, and incomplete assignments after a completed command. The original and portable diagnostic mode agree on 150 inputs, 221 command records and 164 packed fields in successful cases.
+
+### EOF assignments and empty strings · 0.74.14
+
+Eight additional inputs cover XMAX without an argument, a bare END, keyword continuations across line endings, and an empty quoted TITLE. The differential corpus now covers 158 inputs, 225 command records and 164 packed fields in successful cases.
