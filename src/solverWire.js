@@ -5,6 +5,10 @@
 function solverInputs(source,attachments){
   return /FILE|REFFIL|MACRO|\{\{/i.test(source)?attachments:{};
 }
+function solverBatchSummary(result){
+ const plot=result.plots.at(-1);
+ return {stages:result.plots.length,oxideUm:plot?.ox??null,nodes:plot?.x.length??0};
+}
 function packThermalFrames(result){
   const frames=result.frames;
   if(!frames||frames.length<512)return null;

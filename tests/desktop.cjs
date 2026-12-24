@@ -37,6 +37,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.waitForSelector('input[name=draftCopy][value="1"]');
     assert(await page.isEnabled('#draftRestore'));
     await page.click('#close');
+    await page.click('#services');
+    await page.click('[data-action="batchQueue"]');
+    await page.setInputFiles('#batchFile',path.resolve('examples/batch/oxidation.json'));
+    await page.waitForSelector('#batchRun:enabled');
+    await page.click('#batchRun');
+    await page.waitForSelector('[data-job=cool][data-state=done]');
+    assert.equal(await page.locator('[data-job=blocked]').getAttribute('data-state'),'blocked');
+    await page.click('#close');
     await page.click('#materials');
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');

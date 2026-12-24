@@ -79,7 +79,7 @@
 onmessage=e=>{
   if(e.data?.sweep)return rsJob(e);
   try{
-    const [source,files,record,watch,legacyDate,stamp,compact,transfer,wantPassport]=e.data;
+    const [source,files,record,watch,legacyDate,stamp,compact,transfer,wantPassport,batch]=e.data;
     let lastUpdate=-Infinity;
     function progress(i,n,cmd,detail){
       const now=performance.now();
@@ -88,7 +88,8 @@ onmessage=e=>{
     }
     const parameters=wantPassport?{}:null;
     const result=simulate(source,files,progress,()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch,compact,parameters);
-    if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
+    if(batch)postMessage({batch:solverBatchSummary(result)});
+    else if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
     else{
       const values=transfer&&packThermalFrames(result);
       if(values)postMessage({result,values,parameters},[values.buffer]);

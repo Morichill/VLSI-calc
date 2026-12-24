@@ -1,0 +1,10 @@
+{
+  "format":"VLSI.batch-queue/1",
+  "parallel":2,
+  "jobs":[
+    {"id":"hot","priority":20,"after":[],"source":"GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nOXIDIZE MODE=\"Dry oxidation\" TEMP=1050 TIME=10\nPLOT","files":{}},
+    {"id":"missing","priority":10,"after":[],"source":"MACRO FILE=missing.mac\nPLOT","files":{}},
+    {"id":"blocked","priority":30,"after":["missing"],"source":"GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15\nPLOT","files":{}},
+    {"id":"cool","priority":0,"after":["hot"],"source":"GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nOXIDIZE MODE=\"Dry oxidation\" TEMP=1000 TIME=10\nPLOT","files":{}}
+  ]
+}
