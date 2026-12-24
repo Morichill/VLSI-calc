@@ -83,6 +83,10 @@ def verify():
         'OXIDIZE TIME=10min\t', 'OXIDIZE TEMP=1050oC\nTIME=10min\t',
         'DIFFUSE TIME=10min ', 'PRINT ALL=TRUE\t', 'SUBSTR ELEM=B ',
         'TITLE TITLE="temperature"',
+        'EPITAXY ELEM=Ge', 'EPITAXY TEMP=1050oC\nTIME=10min ',
+        'EPITAXY TIME=5min TEMP=1000oC ', 'EPITAXY TIME=5min\t',
+        'EPITAXY ELEM=\n', 'EPITAXY ELEM= ', 'PLOT PAPER=TRUE\t',
+        'PRINT ALL=TRUE\nFILE="run.txt"',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

@@ -756,3 +756,7 @@ Eight cases extend the raw EOF corpus with unit-bearing and varied fields, void 
 ### Diagnostic order at raw EOF · 0.74.16
 
 The original checks the pending command before emitting the zero-column EOF sentinel. The portable diagnostic mode now reports an unknown command ahead of that sentinel. Eight additional cases exercise temperature and time suffixes, keyword continuations and diagnostics. The corpus now compares 174 inputs, 241 command records and 165 packed fields.
+
+### EPITAXY and printing tokens at raw EOF · 0.74.17
+
+Eight additional comparisons exercise EPITAXY temperature and time suffixes, missing arguments with and without a final delimiter, and PLOT/PRINT continuation fields. The corpus now compares 182 inputs, 248 command records and 165 packed fields in successful cases.
