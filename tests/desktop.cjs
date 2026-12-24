@@ -88,6 +88,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#coatings');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#mbeShuttersLab');
+    assert((await page.innerText('#mbeShutterLayers')).includes('0.85'));
+    assert(await page.isEnabled('#sheetCSV'));
     await page.click('#sectionStatsLab');
     assert.equal(await page.locator('#sectionStats_metric option').count(),20);
     await page.selectOption('#sectionStats_metric','grain');

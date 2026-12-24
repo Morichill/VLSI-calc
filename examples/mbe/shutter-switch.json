@@ -1,0 +1,13 @@
+{
+  "format":"VLSI.mbe-shutters/1",
+  "sources":{
+    "Si":{"fluxMlS":1,"delayS":0.2,"responseS":0.1},
+    "Ge":{"fluxMlS":1,"delayS":0.2,"responseS":0.1}
+  },
+  "layers":[
+    {"name":"Si buffer","endS":2,"open":["Si"]},
+    {"name":"Ge layer","endS":4,"open":["Ge"]}
+  ],
+  "tailS":1,
+  "samples":120
+}

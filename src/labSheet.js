@@ -93,7 +93,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
   $('sheetRoot').oninput=invalidate;
   if(file){
     const dest=$(id(file)),upload=document.createElement('input');
-    upload.type='file';upload.accept=name==='ted'?'.json':'.csv,.txt,.dat';upload.id='sheetFile';
+    upload.type='file';upload.accept=name==='ted'||file==='spec'?'.json':'.csv,.txt,.dat';upload.id='sheetFile';
     dest.parentElement.after(upload);
     upload.onchange=async()=>{
       const f=upload.files[0];if(!f)return;
