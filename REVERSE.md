@@ -728,3 +728,7 @@ The original executable and portable reader agree on eight additional inputs cov
 ### NUL bytes within ReadProcessFile_ tokens · 0.74.9
 
 The original scans the full token for delimiter handling, length limits and diagnostic spans. The stored command, keyword or argument ends at its first NUL byte. The portable reader now preserves this distinction. Eleven additional scenarios cover unquoted and quoted values, empty values, keyword lookup and diagnostics for overlong tokens. The corpus now compares 106 inputs, 172 command records and 155 packed fields. Bare CR separators in nonstandard input still differ in line numbering.
+
+### CR and LF in ReadProcessFile_ · 0.74.10
+
+The original resets the column at bare CR and advances the reported line number at LF. An asterisk comment starting in column one continues until LF. The portable reader now tracks legacy diagnostic lines separately from source rows, and its writer distinguishes fields from different command records even when their reported line is the same. Eleven cases exercise mixed line endings, comments and syntax errors. The differential corpus compares 117 inputs, 196 command records and 159 packed fields.

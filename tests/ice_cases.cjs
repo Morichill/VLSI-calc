@@ -14,4 +14,9 @@ for(const item of vm.runInContext('iceCases',ctx)){
   }
  }
 }
+const legacy=ctx.winRead('GRID DXSI=1\rGRID DXSI=2\nPLOT\n');
+assert.equal(legacy.records[1][0][2],1);
+assert.deepEqual(ctx.winRead(ctx.winWrite('GRID DXSI=1\rGRID DXSI=2\nPLOT\n')).packed,legacy.packed);
+const original='* comment\rGRID DXSI=1\nPLOT\n';
+assert.equal(ctx.winCompile(original,ctx.winRead(original)),'* comment\n*GRID DXSI=1\nPLOT\n');
 console.log('1501–1700 · 40 Win386 streams matched');

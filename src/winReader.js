@@ -45,16 +45,22 @@ function winReal(s){
 }
 function winRead(source){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
- const records=[],errors=[],fields=[],packed=[];
+ const records=[],errors=[],fields=[],packed=[],commentRows=[];
  let strings=0;
- const issue=(code,line,col,end,token)=>{
-  if(errors.length<10)errors.push({code,line,col,end,token});
+ const issue=(code,row,line,col,end,token)=>{
+  if(errors.length<10)errors.push({code,row,line,col,end,token});
  };
- let record=null;
- const lines=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
- for(let pos=0;pos<lines.length&&errors.length<10;pos++){
-  const line=pos+1,s=lines[pos];
-  if(s.startsWith('*'))continue;
+ let record=null,line=1,row=0,comment=false;
+ for(const [,s,separator] of source.replace(/^\uFEFF/,'').matchAll(/([^\r\n]*)(\r\n|\r|\n|$)/g)){
+  if(errors.length>=10)break;
+  row++;
+  // CR resets the scan column. Only LF advances the legacy line counter or ends a comment.
+  if(comment||s.startsWith('*')){
+   if(comment)commentRows.push(row);
+   comment=separator==='\r';
+   if(separator.endsWith('\n'))line++;
+   continue;
+  }
   let j=0,column=1,seen=false;
   const take=()=>{column+=s[j++]==='\t'?8-(column-1)%8:1};
   const space=()=>{while(s[j]===' '||s[j]==='\t')take()};
@@ -70,29 +76,30 @@ function winRead(source){
    let value='',start=0,last=0,offset=0;
    if(pair){
     take();space();start=column;offset=j;
-    if(j===s.length){issue('ASSIGN',line,col,end,key);break}
+    if(j===s.length){issue('ASSIGN',row,line,col,end,key);break}
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
      // ReadProcessFile_ reports an unterminated quoted argument by line only.
-     if(j===s.length){issue('QUOTE',line,0,0,key);break}
+     if(j===s.length){issue('QUOTE',row,line,0,0,key);break}
      take();
     }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
     value=s.slice(offset,j);last=column-1;
-    if(value.length>98){issue('LONG_ARG',line,start,last,value);value=' '}
+    if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    }
-   if(key.length>8)issue('LONG_KEY',line,col,end,key);
+   if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(!pair||!record){
-    if(seen)issue('TRAIL',line,col,end,key);
+    if(seen)issue('TRAIL',row,line,col,end,key);
     record=[];records.push(record);
    }
    // The original checks byte spans before reading the NUL-terminated fields.
-   record.push({key:key.length>8?' ':key.split('\0',1)[0],value:value.split('\0',1)[0],line,col,end,start,last,offset});
+   record.push({key:key.length>8?' ':key.split('\0',1)[0],value:value.split('\0',1)[0],row,line,col,end,start,last,offset});
    seen=true;
   }
+  if(separator.endsWith('\n'))line++;
  }
- for(const list of records){
+ for(const [commandIndex,list] of records.entries()){
   const [first,...args]=list,cmd=first.key.replace(/[a-z]/g,c=>c.toUpperCase());
-  const bad=(v,code)=>issue(code,v.line,v.col,v.end,v.key);
+  const bad=(v,code)=>issue(code,v.row,v.line,v.col,v.end,v.key);
   if(!Object.hasOwn(rows,cmd)){bad(first,'CMD');continue}
   const groups=rows[cmd],seen=new Set();
   let option=0;
@@ -100,12 +107,12 @@ function winRead(source){
   for(const [gi,group] of groups.entries()){
    if(gi>0&&gi!==(cmd==='DATA'?option-6:option))continue;
    for(const item of args){
-    const {key,value,line,start,last}=item;
+    const {key,value,row,line,start,last}=item;
     if(!Object.hasOwn(group,key))continue;
     if(seen.has(key)){bad(item,'DUP');continue}
     seen.add(key);
     const [type,unit,id,slot]=group[key];
-    const field={cmd,key,line,start,last,type,unit,id,slot,offset:item.offset,value};
+    const field={cmd,key,row,line,start,last,type,unit,id,slot,commandIndex,offset:item.offset,value};
     fields.push(field);
     let v=value;
     if(type==='R'){
@@ -113,20 +120,20 @@ function winRead(source){
      if(field.varied)v=v.slice(0,-3);
      if(unit!=='-'&&v.endsWith(unit))v=v.slice(0,-unit.length);
      if(v==='[void]'){
-      if(!field.varied)issue('VOID',line,start,last,value);
+      if(!field.varied)issue('VOID',row,line,start,last,value);
       field.empty=true;field.number=0;
-     }else if(!winReal(v))issue('REAL',line,start,last,value);
+     }else if(!winReal(v))issue('REAL',row,line,start,last,value);
      else field.number=Math.fround(winDecimal(v)[0]);
     }else if(type==='F'){field.number=strings++}
     else if(type==='I'){
-     if(!/^[+-]?\d*$/.test(v))issue('INT',line,start,last,value);
+     if(!/^[+-]?\d*$/.test(v))issue('INT',row,line,start,last,value);
      else field.number=Math.trunc(Math.fround(winDecimal(v)[0]));
     }else if(type==='L'){
-     if(!['TRUE','FALSE'].includes(v))issue('BOOL',line,start,last,value);
+     if(!['TRUE','FALSE'].includes(v))issue('BOOL',row,line,start,last,value);
      else field.number=+(v==='TRUE');
     }else if(type==='B'){
      if(v.startsWith('"'))v=v.slice(1,-1);
-     if(!Object.hasOwn(combos[unit],v))issue('BOX',line,start,last,value);
+     if(!Object.hasOwn(combos[unit],v))issue('BOX',row,line,start,last,value);
      else{
       field.number=combos[unit][v];
       if(!gi&&key===(cmd==='XMODEL'?'MODEL':'MODE'))option=field.number;
@@ -137,21 +144,22 @@ function winRead(source){
   }
   for(const v of args)if(!seen.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- errors.sort((a,b)=>a.line-b.line||a.col-b.col);
- return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed};
+ errors.sort((a,b)=>a.row-b.row||a.col-b.col);
+ return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows};
 }
 // Normalize Watcom-only literals for the expression parser without changing
 // source lines, file names, or study markers in the editable document.
 function winCompile(source,parsed){
  const rows=source.split(/\r\n?|\n/);
+ for(const row of parsed.commentRows)rows[row-1]='*'+rows[row-1];
  for(const f of parsed.fields.slice().sort((a,b)=>b.offset-a.offset)){
   if(!['R','I'].includes(f.type)||f.empty)continue;
-  const {line,offset,value,unit,varied,number}=f;
+  const {row,offset,value,unit,varied,number}=f;
   const suffix=(unit!=='-'&&value.endsWith(unit+(varied?'[S]':''))?unit:'')+(varied?'[S]':'');
   const raw=value.slice(0,value.length-suffix.length);
   if(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(raw))continue;
-  const row=rows[line-1];
-  rows[line-1]=row.slice(0,offset)+number+suffix+row.slice(offset+value.length);
+  const text=rows[row-1];
+  rows[row-1]=text.slice(0,offset)+number+suffix+text.slice(offset+value.length);
  }
  return rows.join('\n');
 }

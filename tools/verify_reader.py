@@ -49,6 +49,17 @@ def verify():
         'TITLE TITLE="a"\x00tail\nPLOT','GRID DXSI="1\x00blah" XMAX=2',
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
+    texts.extend([
+        'GRID DXSI=1\rPLOT\r', 'GRID DXSI=1\r\rPLOT\r\n',
+        '* comment\rGRID DXSI=1\r\nPLOT\r\n',
+        'GRID DXSI=1\rTITLE TITLE="unfinished\rPLOT\r\n',
+        'GRID DXSI=1\rDXSI=2\nPLOT\n',
+        'GRID DXSI=1\r* note\rPLOT\n',
+        'GRID DXSI=1\r  * note\rPLOT\n',
+        'GRID DXSI=1\r\n\rDXSI=2\rPLOT\n',
+        'GRID\rDXSI=\rXMAX=2\nPLOT\n','GRID\r\\\rPLOT\n',
+        'GRID DXSI=1\r\nPLOT\n',
+    ])
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(texts).encode()))
     keys={'Duplicate':'DUP','Unrecognizable key':'KEY','Unrecognizable command':'CMD',
