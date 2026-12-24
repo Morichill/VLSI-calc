@@ -1,0 +1,72 @@
+{
+  "format": "VLSI.recipe-branches/1",
+  "base": {
+    "id": "base",
+    "parent": null,
+    "operations": [
+      {
+        "id": "grid",
+        "text": "GRID DXSI=.01 XMAX=2"
+      },
+      {
+        "id": "substrate",
+        "text": "SUBSTR ELEM=B CONC=1e15 ORNT=111"
+      },
+      {
+        "id": "oxidation",
+        "text": "OXIDIZE MODE=\"Dry oxidation\" TEMP=1050 TIME=10"
+      },
+      {
+        "id": "plot",
+        "text": "PLOT"
+      }
+    ],
+    "files": {}
+  },
+  "left": {
+    "id": "left",
+    "parent": "base",
+    "operations": [
+      {
+        "id": "grid",
+        "text": "GRID DXSI=.01 XMAX=2"
+      },
+      {
+        "id": "substrate",
+        "text": "SUBSTR ELEM=B CONC=1e15 ORNT=111"
+      },
+      {
+        "id": "oxidation",
+        "text": "OXIDIZE MODE=\"Dry oxidation\" TEMP=1000 TIME=10"
+      },
+      {
+        "id": "plot",
+        "text": "PLOT"
+      }
+    ],
+    "files": {}
+  },
+  "right": {
+    "id": "right",
+    "parent": "base",
+    "operations": [
+      {
+        "id": "grid",
+        "text": "GRID DXSI=.01 XMAX=2"
+      },
+      {
+        "id": "substrate",
+        "text": "SUBSTR ELEM=B CONC=1e15 ORNT=111"
+      },
+      {
+        "id": "oxidation",
+        "text": "OXIDIZE MODE=\"Dry oxidation\" TEMP=1050 TIME=20"
+      },
+      {
+        "id": "plot",
+        "text": "PLOT"
+      }
+    ],
+    "files": {}
+  }
+}

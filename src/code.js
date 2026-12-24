@@ -7,15 +7,6 @@ const extraKeys={MACRO:{FILE:'*'},'STAT-R':{FILE:'*'},'STAT-W':{FILE:'*'},'STAT-
 const commands=Object.keys({...iceCatalog,...extraKeys});
 const fieldSpec=cmd=>Object.assign(Object.create(null),...((Object.hasOwn(iceCatalog,cmd)&&iceCatalog[cmd])||[]),extraKeys[cmd]);
 const unitChoices={um:['um','nm'],keV:['keV','eV'],min:['min','s','h'],oC:['oC','°C'],'cm^-3':['cm^-3','cm-3'],'cm^-2':['cm^-2','cm-2']};
-function iceFields(raw){
-  const fields=[];
-  for(const m of raw.matchAll(/^[ \t]*[#!*].*$|"[^"\n]*"|([\w/-]+)([ \t]*=[ \t]*)("[^"\n]*"|[^\s"]+)/gm)){
-    if(!m[1])continue;
-    const start=m.index+m[1].length+m[2].length,quoted=m[3].startsWith('"');
-    fields.push({key:m[1].toUpperCase(),index:m.index,start,end:start+m[3].length,quoted,value:quoted?m[3].slice(1,-1):m[3]});
-  }
-  return fields;
-}
 function updateFields(raw,values){
   for(const f of iceFields(raw).reverse()){
     if(!Object.hasOwn(values,f.key)||f.value===values[f.key])continue;

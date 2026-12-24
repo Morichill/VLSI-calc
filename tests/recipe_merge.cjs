@@ -1,0 +1,45 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {readRecipeBranches,mergeRecipeBranches,makeRecipePatch,applyRecipePatch}=require('../src/recipeMerge');
+const sample=()=>JSON.parse(fs.readFileSync('examples/branches/oxidation.json','utf8'));
+
+(async()=>{
+ const clean=sample();
+ assert.equal(readRecipeBranches(clean).left.parent,'base');
+ const missing=sample();delete missing.left.operations[2].id;
+ assert.throws(()=>readRecipeBranches(missing),{message:'left.operations.2.id'});
+ const detached=sample();detached.right.parent='unknown';
+ assert.throws(()=>readRecipeBranches(detached),{message:'right.parent'});
+ const merged=mergeRecipeBranches(clean);
+ assert.deepEqual(merged.conflicts,[]);
+ assert.match(merged.operations[2].text,/TEMP=1000 TIME=20/);
+ const patch=await makeRecipePatch(clean);
+ assert.deepEqual(Object.keys(patch.operations),['oxidation']);
+ assert.match((await applyRecipePatch(clean.base,patch)).source,/TEMP=1000 TIME=20/);
+ const edited=sample();edited.base.operations[0].text='GRID DXSI=.01 XMAX=4';
+ await assert.rejects(applyRecipePatch(edited.base,patch),{message:'baseSHA256'});
+ const clash=sample();
+ clash.right.operations[2].text=clash.right.operations[2].text.replace('1050','950');
+ assert.deepEqual(mergeRecipeBranches(clash).conflicts.map(c=>c.key),['oxidation:TEMP']);
+ await assert.rejects(makeRecipePatch(clash),{message:'conflicts'});
+ assert.match(mergeRecipeBranches(clash,{'oxidation:TEMP':'right'}).operations[2].text,/TEMP=950 TIME=20/);
+ const moved=sample();
+ [moved.left.operations[0],moved.left.operations[1]]=[moved.left.operations[1],moved.left.operations[0]];
+ moved.left.files['anneal.mac']='left';
+ moved.right.files['anneal.mac']='right';
+ assert.deepEqual(mergeRecipeBranches(moved).conflicts.map(c=>c.key),['file:anneal.mac']);
+ const movedPatch=await makeRecipePatch(moved,{'file:anneal.mac':'left'});
+ const combined=await applyRecipePatch(moved.base,movedPatch);
+ assert.match(combined.source,/^SUBSTR/);
+ assert.equal(combined.files['anneal.mac'],'left');
+ const deleted=sample();
+ deleted.left.operations.splice(2,1);
+ assert.equal(mergeRecipeBranches(deleted).conflicts[0].key,'oxidation');
+ const reversed=sample();
+ reversed.left.operations.reverse();
+ [reversed.right.operations[0],reversed.right.operations[1]]=[reversed.right.operations[1],reversed.right.operations[0]];
+ assert.equal(mergeRecipeBranches(reversed).conflicts[0].key,'$order');
+ console.log('Recipe parents, operation IDs, parameter merge, order, attachments and patch round trip passed');
+})().catch(error=>{console.error(error);process.exitCode=1});
