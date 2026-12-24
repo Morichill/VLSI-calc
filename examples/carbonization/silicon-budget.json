@@ -1,0 +1,11 @@
+{
+  "format":"VLSI.carbonization-budget/1",
+  "initialSiNm":100,
+  "sticking":0.6,
+  "stepsPerInterval":100,
+  "kinetics":{"referenceK":1350,"linearNmS":0.18,"parabolicNm2S":0.65,"linearEv":1.2,"parabolicEv":2.1},
+  "program":[
+    {"timeS":0,"temperatureK":1350,"carbonFluxCm2S":2e15},
+    {"timeS":100,"temperatureK":1350,"carbonFluxCm2S":2e15}
+  ]
+}

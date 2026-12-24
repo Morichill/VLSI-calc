@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({$(){return {}},strings:{},compactMode:true});
-for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonize','sicPairs','vacuumGrowth','pvdTrace','aldCycles','filmStructure','sectionStats']){
+for(const file of ['labSheet','xrd','transport','hetero','coatings','filmStack','growth','epiGrowth','mbeFront','mbeProgram','mbeStructure','cvdFlow','cvdMix','carbonizeStep','carbonize','sicPairs','vacuumGrowth','pvdTrace','aldCycles','filmStructure','sectionStats']){
  vm.runInContext(fs.readFileSync('src/'+file+'.js','utf8'),ctx,{filename:file+'.js'});
 }
 const models=vm.runInContext('growthModels',ctx);
