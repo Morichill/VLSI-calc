@@ -60,15 +60,24 @@ def verify():
         'GRID\rDXSI=\rXMAX=2\nPLOT\n','GRID\r\\\rPLOT\n',
         'GRID DXSI=1\r\nPLOT\n',
     ])
-    script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"
-    results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(texts).encode()))
+    inputs=[dict(text=text,legacyEOF=False) for text in texts]
+    inputs.extend(dict(text=text,legacyEOF=True) for text in [
+        'PLOT','PLOT ','PLOT\r','GRID DXSI=1','GRID DXSI=1 ','GRID DXSI=',
+        'GRID DXSI=1\nPLOT','GRID DXSI=1\nDXSI=2','TITLE TITLE="a"',
+        'TITLE TITLE="a','TITLE TITLE="a"TAIL','GRID DXSI=1 XMAX=2',
+        'GRID DXSI=1 XMAX=2 ','PLOT\nGRID DXSI=','GRID DXSI=1\nXMAX=2\t',
+    ])
+    script="""const read=require('./src/winReader');
+    console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
+    results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))
     keys={'Duplicate':'DUP','Unrecognizable key':'KEY','Unrecognizable command':'CMD',
           'Real':'REAL','Integer':'INT','Logical':'BOOL','Invalid combo':'BOX',
           '[S]':'VOID','Key belongs':'INACTIVE','closing double quotes':'QUOTE',
           'Command found after keywords':'TRAIL',"Command trailed by '='":'ASSIGN',
           'Command name too long':'LONG_KEY','Key name too long':'LONG_KEY','Argument too long':'LONG_ARG'}
     count=fields=0
-    for text,result in zip(texts,results):
+    for spec,result in zip(inputs,results):
+        text=spec['text']
         packed=[]
         status,records,errors=parse(text,packed)
         assert records==result['records'],(text[:50],[(a,b) for a,b in zip(records,result['records']) if a!=b][:1])
@@ -83,6 +92,6 @@ def verify():
             assert len(packed)==len(result['packed'])
             fields+=sum(len(row[1]) for row in packed)
         count+=len(records)
-    print('Win386 reader:',len(texts),'files,',count,'commands,',fields,'packed fields and error positions matched')
+    print('Win386 reader:',len(inputs),'files,',count,'commands,',fields,'packed fields and error positions matched')
 
 if __name__=='__main__':verify()

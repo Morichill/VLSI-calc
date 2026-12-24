@@ -43,7 +43,7 @@ function winReal(s){
  }
  return true;
 }
-function winRead(source){
+function winRead(source,{legacyEOF=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
  const records=[],errors=[],fields=[],packed=[],commentRows=[];
  let strings=0;
@@ -61,11 +61,16 @@ function winRead(source){
    if(separator.endsWith('\n'))line++;
    continue;
   }
+  const atEOF=legacyEOF&&!separator;
   let j=0,column=1,seen=false;
   const take=()=>{column+=s[j++]==='\t'?8-(column-1)%8:1};
   const space=()=>{while(s[j]===' '||s[j]==='\t')take()};
-  while(j<s.length&&errors.length<10){
-   space();if(j===s.length)break;
+  while((j<s.length||atEOF)&&errors.length<10){
+   space();
+   if(j===s.length){
+    if(atEOF&&seen)issue('TRAIL',row,line,0,0,'');
+    break;
+   }
    const col=column,a=j;
    // The original always consumes a first token byte, even when it is '='.
    take();
@@ -76,15 +81,31 @@ function winRead(source){
    let value='',start=0,last=0,offset=0;
    if(pair){
     take();space();start=column;offset=j;
-    if(j===s.length){issue('ASSIGN',row,line,col,end,key);break}
+    if(j===s.length){
+     if(atEOF&&record)records.pop();
+     issue('ASSIGN',row,line,col,end,key);break;
+    }
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
      // ReadProcessFile_ reports an unterminated quoted argument by line only.
-     if(j===s.length){issue('QUOTE',row,line,0,0,key);break}
+     if(j===s.length){
+      if(atEOF&&record)records.pop();
+      issue('QUOTE',row,line,0,0,key);break;
+     }
      take();
-    }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
+    }else{
+     while(j<s.length&&!/[ \t]/.test(s[j]))take();
+     if(atEOF&&j===s.length){
+      if(seen)issue('TRAIL',row,line,col,end,key);
+      break;
+     }
+    }
     value=s.slice(offset,j);last=column-1;
     if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
+   }
+   if(atEOF&&!pair&&j===s.length){
+    if(seen)issue('TRAIL',row,line,col,end,key);
+    break;
    }
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(!pair||!record){

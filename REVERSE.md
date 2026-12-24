@@ -732,3 +732,7 @@ The original scans the full token for delimiter handling, length limits and diag
 ### CR and LF in ReadProcessFile_ · 0.74.10
 
 The original resets the column at bare CR and advances the reported line number at LF. An asterisk comment starting in column one continues until LF. The portable reader now tracks legacy diagnostic lines separately from source rows, and its writer distinguishes fields from different command records even when their reported line is the same. Eleven cases exercise mixed line endings, comments and syntax errors. The differential corpus compares 117 inputs, 196 command records and 159 packed fields.
+
+### End of file in ReadProcessFile_ · 0.74.11
+
+The original may drop an undelimited final token at EOF, or report a command-after-keywords diagnostic for an unfinished final command. A missing or unterminated argument at EOF leaves its pending command uncommitted. The compatibility dialog offers a Win386 EOF diagnostic mode. Recipe execution still treats the end of editor text as a line ending. Fifteen EOF cases bring the corpus to 132 inputs, 207 command records and 161 packed fields. A terminal comment with no newline did not return in the original harness and is outside this comparison.

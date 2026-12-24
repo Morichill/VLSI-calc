@@ -1,5 +1,5 @@
 'use strict';
-let strictICE=false;
+let strictICE=false,legacyReadEOF=false;
 Object.assign(strings,{
  compat:'Совместимость ICECREM 4.3|ICECREM 4.3 compatibility|ICECREM 4.3 兼容性',strict:'Строгий режим по таблице ICE 4.3|Strict ICE 4.3 catalog mode|严格 ICE 4.3 目录模式',dialect:'Расширения и неизвестные поля|Extensions and unknown fields|扩展和未知字段',codes:'Коды команд|Command codes|命令代码',resets:'Сбросы RESTTL|RESTTL resets|RESTTL 重置',branches:'Покрытие ветвей JS|JS branch coverage|JS 分支覆盖率',checks:'Контрольные снимки x87 и JS|x87 and JS snapshots|x87 与 JS 快照',
  limits:'До 400 узлов и 6 примесей, 20 варьируемых параметров, 40 строк чувствительности. Для ANPASS до 10 кривых и 405 точек суммарно.|Up to 400 nodes, 6 dopants, 20 variables, 40 sensitivity rows. ANPASS supports up to 10 curves and 405 points in total.|最多 400 个节点、6 种杂质、20 个变量、40 行灵敏度。ANPASS 最多 10 条曲线，共 405 点。',
@@ -32,7 +32,7 @@ function fillWinFields(fields,done){
  };
 }
 function compatDialog(){
-  const parsed=winRead($('editor').value),extra=extensions($('editor').value,parsed);
+  const parsed=winRead($('editor').value,{legacyEOF:legacyReadEOF}),extra=extensions($('editor').value,parsed);
   const rows=(a)=>'<table>'+a.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>';
   const section=(key,html)=>'<details id="compat-'+key+'"><summary>'+tr(key)+'</summary>'+html+'</details>';
   const floats=[];
@@ -45,7 +45,9 @@ function compatDialog(){
   const compare=[['EX','№','ICE',tr('compareAddress'),'x87 → f32','JS → f32']];
   for(const [ex,j,n,count,samples] of verification.checks)for(const [a,x,y] of samples)compare.push([ex,j,n+' ('+count+')',a,x,y]);
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
-  dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
+  dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+checkBox('legacyReadEOF',
+    labText('Диагностика конца файла как в Win386|Use Win386 end-of-file diagnostics|使用 Win386 文件结尾诊断'),legacyReadEOF)+
+    '<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
     kernelPanel()+recReport()+editorReport()+documentReport()+navigationReport()+branchReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
     '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
@@ -56,4 +58,5 @@ function compatDialog(){
   $('checkKernel').onclick=checkKernel;
   $('iceBench').onclick=iceWorkshop;
   $('strictICE').onchange=e=>{strictICE=e.target.checked;$('services').classList.toggle('strict',strictICE)};
+  $('legacyReadEOF').onchange=e=>{legacyReadEOF=e.target.checked;compatDialog();$('legacyReadEOF').focus()};
 }

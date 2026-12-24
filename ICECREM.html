@@ -45671,7 +45671,7 @@ function winReal(s){
  }
  return true;
 }
-function winRead(source){
+function winRead(source,{legacyEOF=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
  const records=[],errors=[],fields=[],packed=[],commentRows=[];
  let strings=0;
@@ -45689,11 +45689,16 @@ function winRead(source){
    if(separator.endsWith('\n'))line++;
    continue;
   }
+  const atEOF=legacyEOF&&!separator;
   let j=0,column=1,seen=false;
   const take=()=>{column+=s[j++]==='\t'?8-(column-1)%8:1};
   const space=()=>{while(s[j]===' '||s[j]==='\t')take()};
-  while(j<s.length&&errors.length<10){
-   space();if(j===s.length)break;
+  while((j<s.length||atEOF)&&errors.length<10){
+   space();
+   if(j===s.length){
+    if(atEOF&&seen)issue('TRAIL',row,line,0,0,'');
+    break;
+   }
    const col=column,a=j;
    // The original always consumes a first token byte, even when it is '='.
    take();
@@ -45704,15 +45709,31 @@ function winRead(source){
    let value='',start=0,last=0,offset=0;
    if(pair){
     take();space();start=column;offset=j;
-    if(j===s.length){issue('ASSIGN',row,line,col,end,key);break}
+    if(j===s.length){
+     if(atEOF&&record)records.pop();
+     issue('ASSIGN',row,line,col,end,key);break;
+    }
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
      // ReadProcessFile_ reports an unterminated quoted argument by line only.
-     if(j===s.length){issue('QUOTE',row,line,0,0,key);break}
+     if(j===s.length){
+      if(atEOF&&record)records.pop();
+      issue('QUOTE',row,line,0,0,key);break;
+     }
      take();
-    }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
+    }else{
+     while(j<s.length&&!/[ \t]/.test(s[j]))take();
+     if(atEOF&&j===s.length){
+      if(seen)issue('TRAIL',row,line,col,end,key);
+      break;
+     }
+    }
     value=s.slice(offset,j);last=column-1;
     if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
+   }
+   if(atEOF&&!pair&&j===s.length){
+    if(seen)issue('TRAIL',row,line,col,end,key);
+    break;
    }
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(!pair||!record){
@@ -71149,7 +71170,7 @@ function checkKernel(){
 }
 
 'use strict';
-let strictICE=false;
+let strictICE=false,legacyReadEOF=false;
 Object.assign(strings,{
  compat:'Совместимость ICECREM 4.3|ICECREM 4.3 compatibility|ICECREM 4.3 兼容性',strict:'Строгий режим по таблице ICE 4.3|Strict ICE 4.3 catalog mode|严格 ICE 4.3 目录模式',dialect:'Расширения и неизвестные поля|Extensions and unknown fields|扩展和未知字段',codes:'Коды команд|Command codes|命令代码',resets:'Сбросы RESTTL|RESTTL resets|RESTTL 重置',branches:'Покрытие ветвей JS|JS branch coverage|JS 分支覆盖率',checks:'Контрольные снимки x87 и JS|x87 and JS snapshots|x87 与 JS 快照',
  limits:'До 400 узлов и 6 примесей, 20 варьируемых параметров, 40 строк чувствительности. Для ANPASS до 10 кривых и 405 точек суммарно.|Up to 400 nodes, 6 dopants, 20 variables, 40 sensitivity rows. ANPASS supports up to 10 curves and 405 points in total.|最多 400 个节点、6 种杂质、20 个变量、40 行灵敏度。ANPASS 最多 10 条曲线，共 405 点。',
@@ -71182,7 +71203,7 @@ function fillWinFields(fields,done){
  };
 }
 function compatDialog(){
-  const parsed=winRead($('editor').value),extra=extensions($('editor').value,parsed);
+  const parsed=winRead($('editor').value,{legacyEOF:legacyReadEOF}),extra=extensions($('editor').value,parsed);
   const rows=(a)=>'<table>'+a.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>';
   const section=(key,html)=>'<details id="compat-'+key+'"><summary>'+tr(key)+'</summary>'+html+'</details>';
   const floats=[];
@@ -71195,7 +71216,9 @@ function compatDialog(){
   const compare=[['EX','№','ICE',tr('compareAddress'),'x87 → f32','JS → f32']];
   for(const [ex,j,n,count,samples] of verification.checks)for(const [a,x,y] of samples)compare.push([ex,j,n+' ('+count+')',a,x,y]);
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
-  dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+'<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
+  dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+checkBox('legacyReadEOF',
+    labText('Диагностика конца файла как в Win386|Use Win386 end-of-file diagnostics|使用 Win386 文件结尾诊断'),legacyReadEOF)+
+    '<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
     kernelPanel()+recReport()+editorReport()+documentReport()+navigationReport()+branchReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+
     '<details id="winRecords"><summary>Win386 · '+parsed.records.length+' / '+parsed.fields.length+'</summary>'+rows([['#','ICE','KEY','TYPE','ID','SLOT','VALUE','FP32'],...parsed.fields.map(v=>[v.line,v.cmd,v.key,v.type,v.id,v.slot,v.value,v.number??''])])+'</details>'+
@@ -71206,6 +71229,7 @@ function compatDialog(){
   $('checkKernel').onclick=checkKernel;
   $('iceBench').onclick=iceWorkshop;
   $('strictICE').onchange=e=>{strictICE=e.target.checked;$('services').classList.toggle('strict',strictICE)};
+  $('legacyReadEOF').onchange=e=>{legacyReadEOF=e.target.checked;compatDialog();$('legacyReadEOF').focus()};
 }
 
 'use strict';
