@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const body=['labSheet','transport','research','measureImport','digitalLab'].map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n');
+const body=['labSheet','transport','research','profileUnits','measureImport','digitalLab'].map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n');
 const [run,example,protocol,methods]=Function('strings','$',body+'\nreturn [dlRun,dlExample,dlProtocol,dlMethods]')({},()=>({}));
 const close=(a,b)=>assert(Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),a+' vs '+b);
 const config=i=>({mode:String(i),limit:3,...example(i)});

@@ -264,6 +264,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#research');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.setInputFiles('#rawFile',path.resolve('examples/units/profile-m.csv'));
+    await page.waitForFunction(()=>$('measureImport_data').raw?.name==='profile-m.csv');
+    await page.selectOption('#measureImport_xu','1000000');
+    await page.selectOption('#measureImport_yu','1e-6');
+    await page.click('#sheetRun');
+    assert((await page.innerText('#measureUnitView')).includes('0.25'));
+    assert(await page.isEnabled('#measureUnitCSV'));
     await page.click('#windowPlanLab');
     assert.equal(await page.locator('#windowPlan_mode option').count(),20);
     assert(await page.isVisible('#wpHTML'));
