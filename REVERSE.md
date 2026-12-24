@@ -752,3 +752,7 @@ Eight additional inputs cover XMAX without an argument, a bare END, keyword cont
 ### EOF unit suffix and sensitivity marker coverage · 0.74.15
 
 Eight cases extend the raw EOF corpus with unit-bearing and varied fields, void sensitivity values, an incomplete exponent across a line break and a quoted title before a tab. The differential coverage reaches 166 inputs, 233 command records and 165 packed fields in successful cases.
+
+### Diagnostic order at raw EOF · 0.74.16
+
+The original checks the pending command before emitting the zero-column EOF sentinel. The portable diagnostic mode now reports an unknown command ahead of that sentinel. Eight additional cases exercise temperature and time suffixes, keyword continuations and diagnostics. The corpus now compares 174 inputs, 241 command records and 165 packed fields.

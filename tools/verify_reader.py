@@ -79,6 +79,10 @@ def verify():
         'GRID DXSI=2UM[S] XMAX=1', 'GRID DXSI=[void][S] XMAX=1.0',
         'GRID DXSI=+1e-3um[S]\nXMAX=1.5um ', 'GRID DXSI=2um[S]\t',
         'GRID DXSI=1e-\nXMAX=1', 'TITLE TITLE="A B"\t',
+        'OXIDIZE TIME=10min TEMP=1050oC', 'OXIDIZE TIME=10min\nTEMP=1050oC ',
+        'OXIDIZE TIME=10min\t', 'OXIDIZE TEMP=1050oC\nTIME=10min\t',
+        'DIFFUSE TIME=10min ', 'PRINT ALL=TRUE\t', 'SUBSTR ELEM=B ',
+        'TITLE TITLE="temperature"',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

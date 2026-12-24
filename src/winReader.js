@@ -165,7 +165,9 @@ function winRead(source,{legacyEOF=false}={}){
   }
   for(const v of args)if(!seen.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- errors.sort((a,b)=>a.row-b.row||a.col-b.col);
+ // Win386 emits the zero-column EOF sentinel after checking the pending command.
+ const diagnosticColumn=e=>e.code==='TRAIL'&&e.col===0?Infinity:e.col;
+ errors.sort((a,b)=>a.row-b.row||diagnosticColumn(a)-diagnosticColumn(b));
  return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows};
 }
 // Normalize Watcom-only literals for the expression parser without changing
