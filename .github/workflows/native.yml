@@ -64,6 +64,7 @@ jobs:
           node tests/profile_units.cjs
           node tests/training_export.cjs
           node tests/batch_queue.cjs
+          node tests/adaptive_diffusion.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

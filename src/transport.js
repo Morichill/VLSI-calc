@@ -1,8 +1,10 @@
 'use strict';
-strings.transport='Перенос|Transport|输运';
-$('transport').onclick=()=>labSheet(fickSheet);
+if(typeof strings!=='undefined'){
+ strings.transport='Перенос|Transport|输运';
+ $('transport').onclick=()=>labSheet(fickSheet);
+}
 function transportMenu(target){
-  labMenu(target,{fickLab:fickSheet,variableDLab:variableDSheet,mutualLab:mutualSheet,pairFlowLab:pairFlowSheet,ivBalanceLab:ivBalanceSheet,tedLab:tedSheet,clustersLab:clustersSheet,activateLab:activateSheet,segregationLab:segregationSheet,fastPathsLab:fastPathsSheet,furnaceLab:furnaceSheet,annealSeriesLab:annealSeriesSheet,ambientLab:ambientSheet,dealLab:dealSheet,massoudLab:massoudSheet,locosLab:locosSheet,rtaLab:rtaSheet,laserMeltLab:laserMeltSheet,homoLab:homoSheet,heteroLab:heteroSheet,regrowLab:regrowSheet,mbeLab:{...coatingSheets.mbeLab,coating:false,transport:true},epiCvdLab:{...coatingSheets.epiCvdLab,coating:false,transport:true},carbonizeLab:{...coatingSheets.carbonizeLab,coating:false,transport:true}});
+  labMenu(target,{fickLab:fickSheet,adaptiveDiffusionLab:adaptiveDiffusionSheet,variableDLab:variableDSheet,mutualLab:mutualSheet,pairFlowLab:pairFlowSheet,ivBalanceLab:ivBalanceSheet,tedLab:tedSheet,clustersLab:clustersSheet,activateLab:activateSheet,segregationLab:segregationSheet,fastPathsLab:fastPathsSheet,furnaceLab:furnaceSheet,annealSeriesLab:annealSeriesSheet,ambientLab:ambientSheet,dealLab:dealSheet,massoudLab:massoudSheet,locosLab:locosSheet,rtaLab:rtaSheet,laserMeltLab:laserMeltSheet,homoLab:homoSheet,heteroLab:heteroSheet,regrowLab:regrowSheet,mbeLab:{...coatingSheets.mbeLab,coating:false,transport:true},epiCvdLab:{...coatingSheets.epiCvdLab,coating:false,transport:true},carbonizeLab:{...coatingSheets.carbonizeLab,coating:false,transport:true}});
 }
 const trKB=8.617333262e-5;
 const trGrid=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
@@ -17,11 +19,16 @@ const trGauss=(x,m,s)=>Math.exp(-.5*((x-m)/s)**2);
 // Directed conductances also cover an equilibrium concentration jump at one face.
 function trAdvance(c,h,dt,u,v=u,left=null,right=null){
   const n=c.length,a=Array(n).fill(0),b=Array(n).fill(1),d=Array(n).fill(0),y=c.slice(),k=dt/h;
+  const weights=Array.isArray(h)?h.map(width=>dt/width):null;
   for(let i=0;i<n-1;i++){
-    const p=k*(typeof u==='number'?u:u[i]),q=k*(typeof v==='number'?v:v[i]);
-    b[i]+=p;d[i]=-q;a[i+1]=-p;b[i+1]+=q;
+    const p=typeof u==='number'?u:u[i],q=typeof v==='number'?v:v[i];
+    const kl=weights?.[i]??k,kr=weights?.[i+1]??k;
+    b[i]+=kl*p;d[i]=-kl*q;a[i+1]=-kr*p;b[i+1]+=kr*q;
   }
-  for(const [i,bc] of [[0,left],[n-1,right]])if(bc){b[i]+=k*bc[0];y[i]+=k*bc[1]}
+  for(const [i,bc] of [[0,left],[n-1,right]])if(bc){
+    const w=weights?.[i]??k;
+    b[i]+=w*bc[0];y[i]+=w*bc[1];
+  }
   for(let i=1;i<n;i++){
     const r=a[i]/b[i-1];b[i]-=r*d[i-1];y[i]-=r*y[i-1];
   }
@@ -29,6 +36,7 @@ function trAdvance(c,h,dt,u,v=u,left=null,right=null){
   for(let i=n-2;i>=0;i--)y[i]=(y[i]-d[i]*y[i+1])/b[i];
   return y;
 }
+if(typeof module!=='undefined')module.exports={trAdvance};
 function trJunction(x,c,level){
   for(let i=c.length-1;i>0;i--)if(c[i]<level&&c[i-1]>=level)
     return x[i-1]+(x[i]-x[i-1])*(level-c[i-1])/(c[i]-c[i-1]);
