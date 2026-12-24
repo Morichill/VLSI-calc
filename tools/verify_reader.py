@@ -33,6 +33,11 @@ def verify():
         'ABCDEFGHI','GRID ABCDEFGHI=1 XMAX=2','ABCDEFGHI XYZ=1','GRID ABCDEFGHI =',
         'GRID DXSI=.01 =2','GRID DXSI=1 = 2','GRID DXSI=.1\n\t=2','==a','==',
         'GRID DXSI==1','TITLE TITLE="a"TAIL','TITLE TITLE='+'a'*98,'TITLE TITLE='+'a'*99,
+        'GRID ABCDEFGHI='+'a'*99,'ABCDEFGHI='+'a'*99,'GRID ABCDEFGHI="unterminated',
+        'GRID SOMETHING','GRID DXSI=.01 = PLOT','GRID DXSI=.01\n=abc=def',
+        'GRID DXSI=.01\nTITLE TITLE="a""b"','TITLE TITLE='+'a'*99+' XMAX=2',
+        'GRID ABCDEFGHI=1 ABCDEFGHI=2','GRID DXSI=1\nBOGUS KEY=1\nGRID DXSI=.02',
+        'TITLE TITLE="ends here" PLOT','GRID\nDXSI=1\n\tXXXXXXXXX = 2',
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"

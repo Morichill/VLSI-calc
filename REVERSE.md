@@ -716,3 +716,7 @@ The original ReadProcessFile_ reports an unterminated quoted argument by line on
 ### Reader token boundaries · 0.74.6
 
 ReadProcessFile_ retains a blank token in the record after reporting a command or keyword name longer than eight bytes. The printable diagnostic still shows the original extent. An equals sign at the first byte of a token is read as part of that token. A subsequent equals sign can introduce its argument. The portable reader now preserves both behaviours. The expanded differential corpus compares 75 input streams, 127 command records and 136 packed fields. This covers the tested reader paths of ICECREM 4.3.
+
+### Reader diagnostic precedence and recovery · 0.74.7
+
+The differential corpus adds joint keyword/argument overflows, an unclosed value after an overlong keyword, a quoted value immediately followed by another token, and recovery across an invalid command and continuation lines. The original and portable reader agreed on 87 input streams, 147 command records and 136 packed fields in successful cases. This extends tested reader coverage and leaves the limits of the Win386 shell and hardware printing separate.
