@@ -9,7 +9,8 @@ function passportCanonical(value){
 }
 
 async function passportSHA(text){
-  const digest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  const bytes=typeof text==='string'?new TextEncoder().encode(text):text;
+  const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
   return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
@@ -65,5 +66,5 @@ function passportDifferences(before,after){
   return rows;
 }
 
-if(typeof module!=='undefined')module.exports={makeCalculationPassport,passportCanonical,
+if(typeof module!=='undefined')module.exports={makeCalculationPassport,passportCanonical,passportSHA,
   readCalculationPassport,passportDifferences};

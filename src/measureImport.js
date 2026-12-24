@@ -10,14 +10,14 @@ function rsSplit(line,sep){
  labCheck(!quoted);return [...cols,v.trim()];
 }
 function rsRead(text,sep){
- const lines=text.split(/\r\n?|\n/).filter(x=>x.trim());
+ const lines=text.split(/\r\n?|\n/).map((text,index)=>({text,line:index+1})).filter(row=>row.text.trim());
  labCheck(lines.length>0);
- if(sep==='auto')sep=[';','\t',','].find(s=>rsSplit(lines[0],s).length>1);
+ if(sep==='auto')sep=[';','\t',','].find(s=>rsSplit(lines[0].text,s).length>1);
  if(sep==='tab')sep='\t';
  labCheck(sep);
- const table=lines.map(l=>rsSplit(l,sep));
+ const table=lines.map(row=>rsSplit(row.text,sep));
  labCheck(table[0].length<=128&&table.every(row=>row.length===table[0].length));
- return {sep,table};
+ return {sep,table,lines:lines.map(row=>row.line)};
 }
 function rsDecode(bytes,code){
  if(code==='auto')code=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'utf-8';
@@ -25,6 +25,19 @@ function rsDecode(bytes,code){
  catch(e){throw new RangeError('Кодировка|Encoding|编码')}
 }
 const rsColumns=[['x','X',1],['y','Y',2],['lo','−σ / ±σ',3],['hi','+σ',0],['wafer','Пластина|Wafer|晶圆',0],['die','Кристалл|Die|芯片',0]];
+const measureMetadata={source:'Источник|Source|来源',author:'Автор|Author|作者',
+ date:'Дата измерения|Measurement date|测量日期',license:'Лицензия или условия использования|Licence or terms of use|许可或使用条件'};
+function measurementLineageView(r){
+ if(!r.lineage)return '<small id="measurementLineage">'+
+  labText('Происхождение не задано.|Provenance has not been supplied.|尚未填写来源。')+'</small>';
+ const [source,transform]=r.lineage.nodes;
+ const labels=[labText('Файл|File|文件'),labText('Преобразование|Transformation|转换'),labText('График|Plot|图表')];
+ return '<section id="measurementLineage"><p>'+labels[0]+' '+esc(source.displayName)+' · '+esc(source.encoding)+
+  ' → '+labels[1]+' '+esc(JSON.stringify(transform.columns))+' → '+labels[2]+' · µm / cm⁻³</p>'+
+  labMetrics(Object.fromEntries(Object.entries(measureMetadata).map(([key,label])=>[labText(label),source[key]])))+
+  rsTable(r.lineage.origins.map(({line},i)=>({row:i+1,line,x:r.rows[i].x,y:r.rows[i].y})))+
+  '<button id="measurementPackage">measurement.vlsidata.json ↓</button><span id="measurementPackageStatus" role="status"></span></section>';
+}
 researchLab({name:'measureImport',title:'Импорт измерений|Import measurements|导入测量',
  hint:'Номера столбцов от 1, 0 отключает поле. Проверьте предпросмотр перед расчётом. Авто выбирает UTF или Windows-1251.|Column numbers start at 1, 0 disables a field. Check preview before calculation. Auto tries UTF then Windows-1251.|列号从1开始，0表示禁用。计算前请检查预览。自动选择 UTF 或 Windows-1251。',
  fields:[['code','Кодировка|Encoding|编码',['auto','utf-8','windows-1251','gb18030','utf-16le','utf-16be'].map(x=>[x,x])],
@@ -36,6 +49,11 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
   const field=k=>$(id(k)),box=field('data');
   box.parentNode.insertAdjacentHTML('beforebegin','<input type="file" id="rawFile"><div class="labWide" id="rawPreview"></div>');
   const file=$('rawFile'),preview=$('rawPreview');
+  preview.insertAdjacentHTML('afterend','<details class="labWide"><summary>'+
+    labText('Происхождение данных|Data provenance|数据来源')+'</summary><div class="labGrid">'+
+    Object.entries(measureMetadata).map(([key,label])=>'<label>'+labText(label)+
+     '<input type="'+(key==='date'?'date':'text')+'" maxlength="240" id="measureOrigin_'+key+'"></label>').join('')+
+    '</div></details>');
   const save=rsButton('rawSave','Исходник ↓|Original ↓|原文件 ↓',()=>download(box.raw.name,box.raw.bytes,'application/octet-stream'));
   save.disabled=true;
   function inspect(){
@@ -52,6 +70,7 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
   }
   file.onchange=async()=>{
    const f=file.files[0];if(!f)return;
+   invalidate();preview.replaceChildren();
    box.value='';box.raw=null;save.disabled=true;
    if(f.size>48000){preview.replaceChildren();$('sheetError').textContent='max 48 kB';return}
    const bytes=new Uint8Array(await f.arrayBuffer());
@@ -71,7 +90,8 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
   inspect();
  },
  run(p){
-  const raw=$('measureImport_data').raw,{sep,table}=rsRead(p.data,p.sep),groups=new Map();
+  const box=$('measureImport_data'),raw=box.raw;
+  const {sep,table,lines}=rsRead(raw?box.value:p.data,p.sep),groups=new Map();
   const indices=rsColumns.map(([k])=>p[k]).filter(Boolean);
   labCheck(Number.isInteger(p.skip)&&table.length>p.skip&&indices.every(i=>Number.isInteger(i)&&i<=table[0].length)&&new Set(indices).size===indices.length&&(!p.hi||p.lo));
   const rows=table.slice(p.skip).map(c=>{
@@ -85,9 +105,31 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
    const g=groups.get(key);if(limit)g.limits++;else g.values.push(y);
    return {x,y,minus,plus,limit,wafer,die,group:g.group};
   });
-  return {rows,sep,original:raw?{name:raw.name,encoding:raw.encoding,base64:btoa(String.fromCharCode(...raw.bytes))}:null,
+  const original=raw?{name:raw.name,encoding:raw.encoding,base64:measurementBase64(raw.bytes)}:null;
+  const meta=Object.fromEntries(Object.keys(measureMetadata).map(key=>[key,$('measureOrigin_'+key).value.trim()]));
+  let lineage=null;
+  if(Object.values(meta).some(Boolean)){
+   const columns=Object.fromEntries(rsColumns.map(([key])=>[key,p[key]]));
+   try{lineage=measurementLineage(meta,original||{name:'input.txt',encoding:'utf-8'},
+    {sep,skip:p.skip,columns,xFactor:+p.xu,yFactor:+p.yu},lines.slice(p.skip))}
+   catch(e){throw new RangeError(measureMetadata[e.message]||e.message)}
+  }
+  return {rows,sep,original,lineage,
    groups:[...groups.values()].map(({values,...g})=>({...g,n:values.length,mean:values.length?depMean(values):null}))};
  },
  view:r=>labMetrics({N:r.rows.length,G:r.groups.length})+(r.rows.length===1?dvSvg(dvLabel(360,90,'Y = '+r.rows[0].y)):
- depCurve(r.rows.map((v,i)=>({...v,i:i+1})),'i',['y'],'#','cm⁻³'))+rsTable(r.rows)+rsTable(r.groups)
+ depCurve(r.rows.map((v,i)=>({...v,i:i+1})),'i',['y'],'#','cm⁻³'))+rsTable(r.rows)+rsTable(r.groups)+measurementLineageView(r),
+ mount(r){
+  if(!r.lineage)return;
+  const button=$('measurementPackage'),status=$('measurementPackageStatus');
+  button.onclick=async()=>{
+   button.disabled=true;
+   try{
+    const raw=r.original?.base64??measurementBase64(new TextEncoder().encode(r.input.data));
+    const pack=await makeMeasurementPackage(r.lineage,r.rows,raw);
+    if(button.isConnected)download('measurement.vlsidata.json',JSON.stringify(pack,null,2)+'\n','application/json');
+   }catch(e){if(status.isConnected)status.textContent=labText('Ошибка экспорта|Export failed|导出失败')+' · '+e.message}
+   finally{button.disabled=false}
+  };
+ }
 });
