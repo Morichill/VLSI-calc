@@ -73,7 +73,8 @@ function winRead(source){
     if(j===s.length){issue('ASSIGN',line,col,end,key);break}
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
-     if(j===s.length){issue('QUOTE',line,start,column-1,key);break}
+     // ReadProcessFile_ reports an unterminated quoted argument by line only.
+     if(j===s.length){issue('QUOTE',line,0,0,key);break}
      take();
     }else while(j<s.length&&!/[ \t]/.test(s[j]))take();
     value=s.slice(offset,j);last=column-1;

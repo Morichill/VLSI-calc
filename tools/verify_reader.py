@@ -26,13 +26,18 @@ def verify():
         'GRID DXSI=+0.01um XMAX=2','GRID DXSI=.01\n\tXMAX = 2',
         'SUBSTR ELEM=B CONC=1e15\nOXIDIZE TIME=10 TEMP=1050\nPLOT',
         'GRID DXSI=.01 XMAX=2\nEND\nGRID DXSI=.02 XMAX=4',
+        'GRID DXSI=".1','TITLE TITLE="unfinished','GRID DXSI=.1\nXMAX="2',
+        '  * leading comment','\t* leading comment','GRID DXSI = .1\n\nXMAX=2',
+        'GRID dxsi=.1 XMAX=2','GRID DXSI=.1 XMAX=2 PLOT','GRID DXSI=',
+        'TITLE TITLE="A" XMAX=2','GRID DXSI=1.e2 XMAX=2','TITLE TITLE="A=B"',
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(texts).encode()))
     keys={'Duplicate':'DUP','Unrecognizable key':'KEY','Unrecognizable command':'CMD',
           'Real':'REAL','Integer':'INT','Logical':'BOOL','Invalid combo':'BOX',
-          '[S]':'VOID','Key belongs':'INACTIVE'}
+          '[S]':'VOID','Key belongs':'INACTIVE','closing double quotes':'QUOTE',
+          'Command found after keywords':'TRAIL',"Command trailed by '='":'ASSIGN'}
     count=fields=0
     for text,result in zip(texts,results):
         packed=[]

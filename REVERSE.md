@@ -708,3 +708,7 @@ The job JSON includes a simulated call list. It does not report real driver stat
 ### Reader corpus extension · 0.74.4
 
 The differential harness now includes reordered fields, tabs in continuation lines, a signed numeric value with suffix, a comment between commands, a dry-oxidation recipe and text after END. The supplied original and the portable reader agreed on 50 streams, including 93 command records and 130 packed fields in successful cases. This extends coverage of the reader. It does not certify the full Win386 interface.
+
+### Reader diagnostics for unterminated quotes · 0.74.5
+
+The original ReadProcessFile_ reports an unterminated quoted argument by line only, with zero column fields. The portable reader now returns the same line-level diagnostic rather than assigning a column span. Three differential cases exercise an unclosed value in GRID, TITLE and a continuation line. The expanded corpus compares 62 input streams, 110 command records and 135 packed fields. This is coverage of the original file reader. Full Win386 compatibility remains open.

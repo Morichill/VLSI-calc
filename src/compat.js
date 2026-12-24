@@ -16,7 +16,7 @@ const winDiagnostics={
  INACTIVE:'Неактивное подменю|Inactive submenu|未激活子菜单'
 };
 function extensions(text,parsed=winRead(text)){
- return parsed.errors.map(v=>({line:v.line,name:v.col+'–'+v.end+' · '+labText(winDiagnostics[v.code])+' · '+v.token.replaceAll('|','¦')}));
+ return parsed.errors.map(v=>({line:v.line,name:(v.col?v.col+'–'+v.end+' · ':'')+labText(winDiagnostics[v.code])+' · '+v.token.replaceAll('|','¦')}));
 }
 function fillWinFields(fields,done){
  dialog('ICECREM 4.3 · [void]',fields.map(({cmd,key,line,unit},i)=>
