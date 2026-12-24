@@ -245,6 +245,7 @@ function cancel(){
 }
 function mark(){
   forgetCalculationPassport();
+  clearCalculationCacheStatus();
   invalidateNavigation();delete recState().trial;
   debugStop=null;docs[active].stale=true;remember();cancel();scheduleDraft();changed=true;lastError='';result=null;statusText();stages();draw();
 }
@@ -264,7 +265,7 @@ function statusText(){
 }
 function run(record=null,until=null,stopAt=null,watch=null){
   const view=docs[active].pendingView;delete docs[active].pendingView;
-  if(edited)$('apply')?.click();cancel();flow();if(!record){forgetCalculationPassport();result=null}lastError='';hidden.clear();
+  if(edited)$('apply')?.click();cancel();flow();if(!record){forgetCalculationPassport();clearCalculationCacheStatus();result=null}lastError='';hidden.clear();
   runUntil=until;liveStep=null;lastOrigin=null;
   if(!record){rememberRun(until,stopAt,watch);debugStop=stopAt}
   const revision=docs[active];
@@ -289,17 +290,8 @@ function run(record=null,until=null,stopAt=null,watch=null){
   const attachments=solverInputs(payload,files);
   const passportInput=!record?{source:payload,files:{...attachments},strict:strictICE,compact:compactMode,
     watch:watch?structuredClone(watch):null}:null;
-  try{worker=takeSolver()}catch(e){lastError=tr('failed')+' · '+e.message}
-  statusText();stages();draw();
-  if(!worker){saveRunError();return}
-  const running=worker;
-  worker.onmessage=({data})=>{
-    if(running!==worker)return;
-    if(data.cmd){
-      if(trace&&data.detail?.op)trace.events.push(data.detail.op);
-      liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd)+(data.detail?.percent!=null?' · '+data.detail.percent+'%':'');statusText();refreshProgress();return}
-    if(!data.error&&!record&&!watch&&payload.length<=65536&&Object.keys(files).length===0)restSolver();
-    else cancel();
+  const cached=cacheCandidate(payload,attachments,expanded,!!(record||until!=null||stopAt||watch));
+  function finish(data){
     lastError=data.error||'';lastOrigin=lastError?expanded.lines[Number(lastError.split('|')[0])-1]:null;saveRunError();refreshProgress();
     if(trace){
       delete navigation().watch;
@@ -318,6 +310,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     result=data.result;
     if(result&&data.parameters)rememberCalculationPassport(result,passportInput,data.parameters);
     if(data.values)restoreThermalFrames(result,data.values);
+    recordCacheEvent(cached,{result,parameters:data.parameters});
     if(result)result.runLabel=runLabel(payload,files);
     if(result){docs[active].stale=false;if(!edited)flow()}
     const style=result?.plots.at(-1)?.plotStyle||{};
@@ -328,8 +321,22 @@ function run(record=null,until=null,stopAt=null,watch=null){
       if([...$(key).options].some(o=>o.value===choice))$(key).value=choice;
     }
     draw();
+  }
+  if(cached?.status==='hit'){finish(structuredClone(calculationCacheEntry.data));return}
+  try{worker=takeSolver()}catch(e){lastError=tr('failed')+' · '+e.message}
+  statusText();stages();draw();
+  if(!worker){recordCacheEvent(cached,{});saveRunError();return}
+  const running=worker;
+  worker.onmessage=({data})=>{
+    if(running!==worker)return;
+    if(data.cmd){
+      if(trace&&data.detail?.op)trace.events.push(data.detail.op);
+      liveStep=data;progress=(data.i+1)+' / '+data.n+'  ·  '+tr(data.cmd)+(data.detail?.percent!=null?' · '+data.detail.percent+'%':'');statusText();refreshProgress();return}
+    if(!data.error&&!record&&!watch&&payload.length<=65536&&Object.keys(files).length===0)restSolver();
+    else cancel();
+    finish(data);
   };
-  worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');saveRunError();statusText();draw()};
+  worker.onerror=e=>{if(running!==worker)return;cancel();recordCacheEvent(cached,{});lastError=e.message||tr('failed');saveRunError();statusText();draw()};
   worker.postMessage([payload,attachments,record,watch,strictICE,null,compactMode,true,!record]);
 }
 $('run').onclick=()=>{
