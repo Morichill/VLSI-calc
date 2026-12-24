@@ -85,7 +85,8 @@ function winRead(source){
     if(seen)issue('TRAIL',line,col,end,key);
     record=[];records.push(record);
    }
-   record.push({key:key.length>8?' ':key,value,line,col,end,start,last,offset});
+   // The original checks byte spans before reading the NUL-terminated fields.
+   record.push({key:key.length>8?' ':key.split('\0',1)[0],value:value.split('\0',1)[0],line,col,end,start,last,offset});
    seen=true;
   }
  }

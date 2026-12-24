@@ -42,6 +42,11 @@ def verify():
         'GRID DXSI=1e+ XMAX=2','GRID DXSI=1e--2','GRID DXSI=-.125',
         'DATA FILE="scan points.txt" NV1=2','PLOT SCREEN=TRUE PAPER=FALSE',
         'PLOT SCREEN=FALSE\nPAPER=TRUE\nPRINT ALL=FALSE',
+        'GRID DXSI=.01\x00XMAX=2\nPLOT','GRID DXSI=.01\x00 XMAX=2',
+        'GRID DXSI=\x00\nPLOT','TITLE TITLE="a\x00b"\nPLOT',
+        'GRID\x00A DXSI=1','GRID\x00ABCDE DXSI=1','GRID DXSI\x00XX=1',
+        'GRID X\x00MAX=2','GRID DXSI=1\x00'+'x'*100,
+        'TITLE TITLE="a"\x00tail\nPLOT','GRID DXSI="1\x00blah" XMAX=2',
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"

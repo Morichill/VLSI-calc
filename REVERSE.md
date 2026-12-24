@@ -724,3 +724,7 @@ The differential corpus adds joint keyword/argument overflows, an unclosed value
 ### Numbers and print-related keywords in ReadProcessFile_ · 0.74.8
 
 The original executable and portable reader agree on eight additional inputs covering signed zero, numeric suffixes, explicit positive and malformed exponents, a quoted DATA filename with spaces, and PLOT/PRINT keyword combinations across continuation lines. The differential corpus now covers 95 inputs, 156 command records and 148 packed fields in successful cases.
+
+### NUL bytes within ReadProcessFile_ tokens · 0.74.9
+
+The original scans the full token for delimiter handling, length limits and diagnostic spans. The stored command, keyword or argument ends at its first NUL byte. The portable reader now preserves this distinction. Eleven additional scenarios cover unquoted and quoted values, empty values, keyword lookup and diagnostics for overlong tokens. The corpus now compares 106 inputs, 172 command records and 155 packed fields. Bare CR separators in nonstandard input still differ in line numbering.
