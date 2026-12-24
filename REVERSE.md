@@ -760,3 +760,7 @@ The original checks the pending command before emitting the zero-column EOF sent
 ### EPITAXY and printing tokens at raw EOF · 0.74.17
 
 Eight additional comparisons exercise EPITAXY temperature and time suffixes, missing arguments with and without a final delimiter, and PLOT/PRINT continuation fields. The corpus now compares 182 inputs, 248 command records and 165 packed fields in successful cases.
+
+### Growth and deposition units at raw EOF · 0.74.18
+
+Eight additional cases cover EPITAXY growth-rate and dopant-pressure suffixes, DEPOSIT thickness, and PLOT/PRINT records at raw EOF. The corpus compares 190 inputs, 256 command records and 167 packed fields in successful cases.

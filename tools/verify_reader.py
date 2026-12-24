@@ -87,6 +87,10 @@ def verify():
         'EPITAXY TIME=5min TEMP=1000oC ', 'EPITAXY TIME=5min\t',
         'EPITAXY ELEM=\n', 'EPITAXY ELEM= ', 'PLOT PAPER=TRUE\t',
         'PRINT ALL=TRUE\nFILE="run.txt"',
+        'EPITAXY GROWTHR=.2um/min TIME=5min ', 'EPITAXY TEMP=1000oC\nGROWTHR=.2um/min ',
+        'EPITAXY DOTPRES=1e-6bar\t', 'EPITAXY TIME=.1min\nTEMP=900oC',
+        'DEPOSIT OXTHI=.02um ', 'DEPOSIT OXTHI=.02um\nPLOT',
+        'PLOT PAPER=FALSE SCREEN=TRUE ', 'PRINT ALL=TRUE\nFILE="reactor.txt"\t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
