@@ -16,6 +16,7 @@ paths = [
     "src/draftRecovery.js", "examples/recovery/dry-oxidation.json",
     "src/profileUnits.js", "examples/units/profile-um.csv", "examples/units/profile-m.csv",
     "src/trainingExport.js", "examples/training/private-profile.csv",
+    "src/batchQueue.js", "examples/batch/oxidation.json",
     "api/run.cjs", "api/vlsi.py", "api/profile_archive.py", "api/example.ipynb", "api/pn.json", "api/project-v1.schema.json",
     "src/engine.js", "src/kernel.js", "src/paths.js", "src/macros.js",
     "ICECREM.html", "preview.png", "README.md", "GUIDE.md", "REVERSE.md", "PRINT-TEST.md", "PERFORMANCE.md", "tools/EPIDGL.md", "src/vendor/NOTICE.md", "roadmap/BSU-1500.html", "roadmap/BSU-7500.html", "roadmap/1501-7500.md", "roadmap/next.json",
