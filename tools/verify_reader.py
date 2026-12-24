@@ -38,6 +38,10 @@ def verify():
         'GRID DXSI=.01\nTITLE TITLE="a""b"','TITLE TITLE='+'a'*99+' XMAX=2',
         'GRID ABCDEFGHI=1 ABCDEFGHI=2','GRID DXSI=1\nBOGUS KEY=1\nGRID DXSI=.02',
         'TITLE TITLE="ends here" PLOT','GRID\nDXSI=1\n\tXXXXXXXXX = 2',
+        'GRID DXSI=-0 XMAX=1e+2','GRID DXSI=1.2e+01um XMAX=.5',
+        'GRID DXSI=1e+ XMAX=2','GRID DXSI=1e--2','GRID DXSI=-.125',
+        'DATA FILE="scan points.txt" NV1=2','PLOT SCREEN=TRUE PAPER=FALSE',
+        'PLOT SCREEN=FALSE\nPAPER=TRUE\nPRINT ALL=FALSE',
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"

@@ -720,3 +720,7 @@ ReadProcessFile_ retains a blank token in the record after reporting a command o
 ### Reader diagnostic precedence and recovery · 0.74.7
 
 The differential corpus adds joint keyword/argument overflows, an unclosed value after an overlong keyword, a quoted value immediately followed by another token, and recovery across an invalid command and continuation lines. The original and portable reader agreed on 87 input streams, 147 command records and 136 packed fields in successful cases. This extends tested reader coverage and leaves the limits of the Win386 shell and hardware printing separate.
+
+### Numbers and print-related keywords in ReadProcessFile_ · 0.74.8
+
+The original executable and portable reader agree on eight additional inputs covering signed zero, numeric suffixes, explicit positive and malformed exponents, a quoted DATA filename with spaces, and PLOT/PRINT keyword combinations across continuation lines. The differential corpus now covers 95 inputs, 156 command records and 148 packed fields in successful cases.
