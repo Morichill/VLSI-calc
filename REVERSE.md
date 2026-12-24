@@ -740,3 +740,7 @@ The original may drop an undelimited final token at EOF, or report a command-aft
 ### EOF diagnostic coverage · 0.74.12
 
 Ten new comparisons exercise EOF after whitespace, embedded NUL, bare CR before the final field, and incomplete assignments after a completed command. The original and portable diagnostic mode agree on 142 inputs, 213 command records and 163 packed fields in successful cases.
+
+### EOF token boundary coverage · 0.74.13
+
+Eight additional inputs cover trailing tabs, quoted arguments followed by spaces, orphaned keywords, and incomplete assignments after a completed command. The original and portable diagnostic mode agree on 150 inputs, 221 command records and 164 packed fields in successful cases.
