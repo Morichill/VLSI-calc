@@ -79,19 +79,20 @@
 onmessage=e=>{
   if(e.data?.sweep)return rsJob(e);
   try{
-    const [source,files,record,watch,legacyDate,stamp,compact,transfer]=e.data;
+    const [source,files,record,watch,legacyDate,stamp,compact,transfer,wantPassport]=e.data;
     let lastUpdate=-Infinity;
     function progress(i,n,cmd,detail){
       const now=performance.now();
       if(compact&&!watch&&i>0&&i<n-1&&now-lastUpdate<100)return;
       lastUpdate=now;postMessage({i,n,cmd,detail});
     }
-    const result=simulate(source,files,progress,()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch,compact);
+    const parameters=wantPassport?{}:null;
+    const result=simulate(source,files,progress,()=>{const k=iceKernel();k.io.legacyDate=legacyDate;if(stamp)k.io.now=new Date(...stamp);return k},record,watch,compact,parameters);
     if(record)postMessage({file:result.saved.find(s=>s.name===record.name)});
     else{
       const values=transfer&&packThermalFrames(result);
-      if(values)postMessage({result,values},[values.buffer]);
-      else postMessage({result});
+      if(values)postMessage({result,values,parameters},[values.buffer]);
+      else postMessage({result,parameters});
     }
   }catch(error){postMessage({error:error.message})}
 };

@@ -31,6 +31,7 @@ function serviceMenu(){
   if(edited)$('apply')?.click();
   const actions={toolbox:()=>{$('dialog').close();$('add').click()},macro:()=>macroDialog(),macroTrace:traceDialog,debuggerLabel:debugDialog,errorsBack:errorHistory,compat:compatDialog,statusIO:stateDialog,
     runTo:()=>{$('dialog').close();run(null,selectedStep()?.end??null)},progress:progressDialog,logbook:logDialog,
+    calculationPassport:calculationPassportDialog,
     docConfig:()=>commandDialog('DOCUMENT'),printParams:()=>commandDialog('PLOT'),printMask:()=>printColumns(),printing:printSetup,
     info:()=>dialog(tr('info'),'<h3>VLSI Studio · ICECREM 4.3</h3><p>ICECREM for WINDOWS · 22.05.1996 · FhG-IIS-B</p><p>'+tr('guide2')+'</p><p>SHA-256 · icecrem.exe</p><code>40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae</code>')};
   dialog(tr('services'),Object.keys(actions).map(k=>'<button class="choice" data-action="'+k+'">'+icon(k==='printing'?'printer':k==='macro'?'code':k==='info'?'help':'PARAMS')+tr(k)+'</button>').join(''));

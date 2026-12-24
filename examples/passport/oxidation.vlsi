@@ -1,0 +1,13 @@
+{
+  "format": "VLSI-Studio",
+  "version": 1,
+  "name": "Dry oxidation passport",
+  "active": 0,
+  "routes": [
+    {
+      "name": "oxide.ice",
+      "source": "GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nMACRO FILE=oxidation.mac\nPLOT",
+      "files": {"oxidation.mac": "OXIDIZE MODE=\"Dry oxidation\" TEMP=1050 TIME=10"}
+    }
+  ]
+}

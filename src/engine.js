@@ -1,7 +1,7 @@
 'use strict';
 const inputPath=typeof module!=='undefined'?require('./paths').iceKey:iceKey;
 // Addresses below refer to the flat Win386 load image, in bytes.
-function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null,frameLimit=50000){
+function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null,frameLimit=50000,parameters=null){
   files=Object.assign(Object.create(null),files);
   const {invoke,F,I,io}=kernelFactory();
   const ip=(a,v)=>v===undefined?I[a>>2]:(I[a>>2]=v);
@@ -33,7 +33,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     for(const k in p)if(!keys.split(' ').includes(k))fail('KEY',k);
   }
   function num(k,unit='',min=-1e29,max=1e29,def){
-    if(!(k in p)&&def!==undefined)return def;
+    if(!(k in p)&&def!==undefined)return measured(def);
     const m=String(p[k]).match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:[eEdD][+-]?\d+)?)(.*)$/);
     if(!m)fail('VALUE',k);
     let x=Number(m[1].replace(/[dD]/,'e'));
@@ -44,7 +44,11 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       x*=factor;
     }
     if(!(x>=min&&x<=max))fail('VALUE',k);
-    return x;
+    return measured(x);
+    function measured(value){
+      if(parameters)parameters[line+':'+k]={value,unit:unit||'1'};
+      return value;
+    }
   }
   function parse(){
     source.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((row,index)=>{
@@ -781,7 +785,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
 
 // Keep each replay independent, including material constants. Use the original
 // search and sensitivity routines on the final state of the selected prefix.
-function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,compact=false){
+function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,compact=false,parameters=null){
   files=Object.fromEntries(Object.entries(files).map(([k,v])=>[inputPath(k),v]));
   const expand=typeof module!=='undefined'?require('./macros'):expandICE;
   const expanded=expand(source,files,inputPath);
@@ -817,7 +821,7 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
   }
   const plain=recipe(null);
   const initial=commands.length?I.slice():null;
-  const result=processFlow(plain,files,progress,()=>kernel,record,watch,null,compact?2048:50000);
+  const result=processFlow(plain,files,progress,()=>kernel,record,watch,null,compact?2048:50000,parameters);
   if(record)return result;
   result.studies=[];
   result.macros=macroLog;

@@ -244,6 +244,7 @@ function cancel(){
   worker?.terminate();worker=null;progress='';
 }
 function mark(){
+  forgetCalculationPassport();
   invalidateNavigation();delete recState().trial;
   debugStop=null;docs[active].stale=true;remember();cancel();scheduleDraft();changed=true;lastError='';result=null;statusText();stages();draw();
 }
@@ -263,7 +264,7 @@ function statusText(){
 }
 function run(record=null,until=null,stopAt=null,watch=null){
   const view=docs[active].pendingView;delete docs[active].pendingView;
-  if(edited)$('apply')?.click();cancel();flow();if(!record)result=null;lastError='';hidden.clear();
+  if(edited)$('apply')?.click();cancel();flow();if(!record){forgetCalculationPassport();result=null}lastError='';hidden.clear();
   runUntil=until;liveStep=null;lastOrigin=null;
   if(!record){rememberRun(until,stopAt,watch);debugStop=stopAt}
   const revision=docs[active];
@@ -285,6 +286,9 @@ function run(record=null,until=null,stopAt=null,watch=null){
   catch(e){lastError=e.message;if(trace)trace.reason=lastError;saveRunError();statusText();stages();draw();return}
   if(trace)trace.expanded=expanded;
   const payload=record?.source??(debugStop?expanded.lines.slice(0,debugStop.limit).map(row=>row.text).join('\n'):input);
+  const attachments=solverInputs(payload,files);
+  const passportInput=!record?{source:payload,files:{...attachments},strict:strictICE,compact:compactMode,
+    watch:watch?structuredClone(watch):null}:null;
   try{worker=takeSolver()}catch(e){lastError=tr('failed')+' · '+e.message}
   statusText();stages();draw();
   if(!worker){saveRunError();return}
@@ -312,6 +316,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
       statusText();draw();return;
     }
     result=data.result;
+    if(result&&data.parameters)rememberCalculationPassport(result,passportInput,data.parameters);
     if(data.values)restoreThermalFrames(result,data.values);
     if(result)result.runLabel=runLabel(payload,files);
     if(result){docs[active].stale=false;if(!edited)flow()}
@@ -325,7 +330,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
     draw();
   };
   worker.onerror=e=>{if(running!==worker)return;cancel();lastError=e.message||tr('failed');saveRunError();statusText();draw()};
-  worker.postMessage([payload,solverInputs(payload,files),record,watch,strictICE,null,compactMode,true]);
+  worker.postMessage([payload,attachments,record,watch,strictICE,null,compactMode,true,!record]);
 }
 $('run').onclick=()=>{
   if(worker)return interruptRun();
