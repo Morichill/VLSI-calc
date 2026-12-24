@@ -21,6 +21,11 @@ def verify():
         'GRID DXSI=2[S]um','PLOT PAPER=FALSE[S]','PARAMS NDEC=1[S]',
         'PARAMS NDEC=4','GRID DXSI = .03 XMAX = 2','PLOT PAPER=TRUE SCREEN=FALSE',
         'GRID DXSI=1\nXMAX=1\nDXSI=1','SUBSTR ELEM=boron','ABCDEF','GRID DXSI=1e',
+        'GRID XMAX=2 DXSI=.01','GRID DXSI=.01 XMAX=2\nSUBSTR ORNT=111 CONC=1e15 ELEM=B\nPLOT',
+        'grid dxsi=.01 xmax=2\n  ! comment\nPLOT',
+        'GRID DXSI=+0.01um XMAX=2','GRID DXSI=.01\n\tXMAX = 2',
+        'SUBSTR ELEM=B CONC=1e15\nOXIDIZE TIME=10 TEMP=1050\nPLOT',
+        'GRID DXSI=.01 XMAX=2\nEND\nGRID DXSI=.02 XMAX=4',
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"

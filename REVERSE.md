@@ -704,3 +704,7 @@ Run `python tools/verify_sprintf.py` against the local original and `node tests/
 `python tools/verify_print_job.py` executes the complete procedure from 0x10e84 with the original StartPrintJob_, FormFeed_ and sprintf_. GetPrintDC_ and OS functions are substituted. Compare the 120 captured traces with `node tests/print_matrix.cjs`. The first StartPage precedes GetClipBox, then EndPage and another StartPage precede the first heading. The PDF preview only includes data pages. StartDoc returning zero differs from returning -1. With an abort flag set during TextOut the original still iterates the records before AbortDoc. GlobalLock failure leaves the procedure directly after the message box. Only the diagnostic trace models this early exit. No host resources are allocated.
 
 The job JSON includes a simulated call list. It does not report real driver status. The print matrix harness also uses native sprintf for headers. The Watcom corpus now includes 36 infinity and signed quiet NaN cases (1,536 calls total). Extreme subnormals, signaling NaNs and high precisions remain unverified.
+
+### Reader corpus extension · 0.74.4
+
+The differential harness now includes reordered fields, tabs in continuation lines, a signed numeric value with suffix, a comment between commands, a dry-oxidation recipe and text after END. The supplied original and the portable reader agreed on 50 streams, including 93 command records and 130 packed fields in successful cases. This extends coverage of the reader. It does not certify the full Win386 interface.
