@@ -11,6 +11,7 @@ paths = [
     "roadmap/22531-23530.md", "examples/passport/oxidation.vlsi", "examples/provenance/profile.csv",
     "src/measurementProvenance.js", "src/calculationPassport.js",
     "examples/branches/oxidation.json", "src/recipeMerge.js", "src/recipeFields.js",
+    "src/calculationCache.js",
     "api/run.cjs", "api/vlsi.py", "api/example.ipynb", "api/pn.json", "api/project-v1.schema.json",
     "src/engine.js", "src/kernel.js", "src/paths.js", "src/macros.js",
     "ICECREM.html", "preview.png", "README.md", "GUIDE.md", "REVERSE.md", "PRINT-TEST.md", "PERFORMANCE.md", "tools/EPIDGL.md", "src/vendor/NOTICE.md", "roadmap/BSU-1500.html", "roadmap/BSU-7500.html", "roadmap/1501-7500.md", "roadmap/next.json",
