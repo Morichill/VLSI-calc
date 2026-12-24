@@ -712,3 +712,7 @@ The differential harness now includes reordered fields, tabs in continuation lin
 ### Reader diagnostics for unterminated quotes · 0.74.5
 
 The original ReadProcessFile_ reports an unterminated quoted argument by line only, with zero column fields. The portable reader now returns the same line-level diagnostic rather than assigning a column span. Three differential cases exercise an unclosed value in GRID, TITLE and a continuation line. The expanded corpus compares 62 input streams, 110 command records and 135 packed fields. This is coverage of the original file reader. Full Win386 compatibility remains open.
+
+### Reader token boundaries · 0.74.6
+
+ReadProcessFile_ retains a blank token in the record after reporting a command or keyword name longer than eight bytes. The printable diagnostic still shows the original extent. An equals sign at the first byte of a token is read as part of that token. A subsequent equals sign can introduce its argument. The portable reader now preserves both behaviours. The expanded differential corpus compares 75 input streams, 127 command records and 136 packed fields. This covers the tested reader paths of ICECREM 4.3.

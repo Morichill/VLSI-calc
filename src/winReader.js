@@ -61,10 +61,10 @@ function winRead(source){
   while(j<s.length&&errors.length<10){
    space();if(j===s.length)break;
    const col=column,a=j;
+   // The original always consumes a first token byte, even when it is '='.
+   take();
    while(j<s.length&&!/[ \t=]/.test(s[j]))take();
    const key=s.slice(a,j),end=column-1;
-   if(!key){issue('ASSIGN',line,col,col,'=');break}
-   if(key.length>8)issue('LONG_KEY',line,col,end,key);
    space();
    const pair=s[j]==='=';
    let value='',start=0,last=0,offset=0;
@@ -80,11 +80,12 @@ function winRead(source){
     value=s.slice(offset,j);last=column-1;
     if(value.length>98){issue('LONG_ARG',line,start,last,value);value=' '}
    }
+   if(key.length>8)issue('LONG_KEY',line,col,end,key);
    if(!pair||!record){
     if(seen)issue('TRAIL',line,col,end,key);
     record=[];records.push(record);
    }
-   record.push({key,value,line,col,end,start,last,offset});
+   record.push({key:key.length>8?' ':key,value,line,col,end,start,last,offset});
    seen=true;
   }
  }

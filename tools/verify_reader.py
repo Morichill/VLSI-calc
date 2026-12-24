@@ -30,6 +30,9 @@ def verify():
         '  * leading comment','\t* leading comment','GRID DXSI = .1\n\nXMAX=2',
         'GRID dxsi=.1 XMAX=2','GRID DXSI=.1 XMAX=2 PLOT','GRID DXSI=',
         'TITLE TITLE="A" XMAX=2','GRID DXSI=1.e2 XMAX=2','TITLE TITLE="A=B"',
+        'ABCDEFGHI','GRID ABCDEFGHI=1 XMAX=2','ABCDEFGHI XYZ=1','GRID ABCDEFGHI =',
+        'GRID DXSI=.01 =2','GRID DXSI=1 = 2','GRID DXSI=.1\n\t=2','==a','==',
+        'GRID DXSI==1','TITLE TITLE="a"TAIL','TITLE TITLE='+'a'*98,'TITLE TITLE='+'a'*99,
     ]
     texts=[s.replace('\r','').rstrip('\n').replace('\n','\r\n')+'\r\n' for s in cases]
     script="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winReader'))))"
@@ -37,7 +40,8 @@ def verify():
     keys={'Duplicate':'DUP','Unrecognizable key':'KEY','Unrecognizable command':'CMD',
           'Real':'REAL','Integer':'INT','Logical':'BOOL','Invalid combo':'BOX',
           '[S]':'VOID','Key belongs':'INACTIVE','closing double quotes':'QUOTE',
-          'Command found after keywords':'TRAIL',"Command trailed by '='":'ASSIGN'}
+          'Command found after keywords':'TRAIL',"Command trailed by '='":'ASSIGN',
+          'Command name too long':'LONG_KEY','Key name too long':'LONG_KEY','Argument too long':'LONG_ARG'}
     count=fields=0
     for text,result in zip(texts,results):
         packed=[]
