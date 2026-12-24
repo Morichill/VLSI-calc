@@ -72,6 +72,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#adaptiveDiffusionLab');
     await page.waitForSelector('#adaptiveBalance[data-after="12"]');
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#multiSegregationLab');
+    await page.waitForSelector('#multiSegBalance[data-interfaces="2"]');
+    assert((await page.innerText('#multiSegInterfaces')).includes('0.61'));
     await page.click('#annealSeriesLab');
     assert.equal(await page.locator('#annealSeries_pair option').count(),20);
     assert(await page.isEnabled('#sheetJSON'));

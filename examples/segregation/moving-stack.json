@@ -1,0 +1,11 @@
+{
+  "format":"VLSI.multi-segregation/1",
+  "seconds":120,
+  "steps":60,
+  "layers":[
+    {"material":"SiO2","thicknessUm":0.2,"dCm2S":1e-14,"initialCm3":3e18,"cells":12},
+    {"material":"Si","thicknessUm":0.45,"dCm2S":1e-13,"initialCm3":1e18,"cells":24},
+    {"material":"SiGe","thicknessUm":0.35,"dCm2S":3e-14,"initialCm3":2e18,"cells":16}
+  ],
+  "interfaces":[{"ratio":2,"finalUm":0.24},{"ratio":0.5,"finalUm":0.61}]
+}
