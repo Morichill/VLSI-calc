@@ -50,6 +50,7 @@ jobs:
         run: python tests/clean_build.py
       - name: Numerical tests
         run: |
+          node tests/calculation_passport.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
