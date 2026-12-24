@@ -23,6 +23,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert((await page.innerText('#archiveSummary')).includes('B'));
     assert(await page.isEnabled('#archiveExport'));
     await page.click('#close');
+    await page.click('#services');
+    await page.click('[data-action="projectTemplates"]');
+    assert(await page.isDisabled('#templateApply'));
+    await page.setInputFiles('#templateOpen',path.resolve('examples/templates/dry-oxidation.json'));
+    await page.waitForSelector('[data-field=temperature][aria-invalid=true]');
+    await page.click('#templateSample');
+    assert(await page.isEnabled('#templateApply'));
+    await page.click('#close');
     await page.click('#materials');
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');

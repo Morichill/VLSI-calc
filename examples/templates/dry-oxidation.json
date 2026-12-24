@@ -1,0 +1,15 @@
+{
+  "format": "VLSI.project-template/1",
+  "id": "dry-oxidation",
+  "revision": 1,
+  "model": "ICECREM/4.3",
+  "name": "Dry oxidation on silicon",
+  "source": "GRID DXSI=.01 XMAX=2\nSUBSTR ELEM=B CONC=1e15 ORNT=111\nMACRO FILE=oxidation.mac\nPLOT",
+  "fields": [
+    {"id": "temperature", "unit": "°C", "min": 950, "max": 1100},
+    {"id": "minutes", "unit": "min", "min": 5, "max": 30, "default": 10}
+  ],
+  "files": {"oxidation.mac": "OXIDIZE MODE=\"Dry oxidation\" TEMP={{temperature}} TIME={{minutes}}"},
+  "values": {},
+  "sample": {"values": {"temperature": 1050}, "oxideUm": 0.02577113, "toleranceUm": 0.0000001}
+}
