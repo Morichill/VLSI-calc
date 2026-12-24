@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {readCvdDepletion,solveCvdDepletion}=require('../src/cvdDepletion');
+const spec=readCvdDepletion(fs.readFileSync('examples/cvd/depleted-channel.json','utf8'));
+const solve=p=>solveCvdDepletion(JSON.stringify(p));
+const near=(a,b)=>assert(Math.abs(a-b)<=1e-12*Math.max(Math.abs(b),1e-12),a+' != '+b);
+assert.throws(()=>readCvdDepletion(JSON.stringify({...spec,flowM3S:undefined})),{message:'flowM3S'});
+assert.throws(()=>readCvdDepletion(JSON.stringify({...spec,channel:{...spec.channel,heightM:undefined}})),
+ {message:'channel.heightM'});
+assert.throws(()=>readCvdDepletion(JSON.stringify({...spec,inletMoleFraction:.2})),{message:'inletMoleFraction'});
+const r=solve(spec);
+near(r.transport.exponent,1);near(r.transport.residenceS,2.5);
+near(r.balance.inletMolS,2e-6);
+near(r.balance.outletMolS,2e-6/Math.E);
+near(r.balance.inletMolS,r.balance.outletMolS+r.balance.reactedMolS);
+near(r.rows[0].thicknessNm,48);
+near(r.rows.at(-1).thicknessNm,48/Math.E);
+const no=solve({...spec,reaction:{...spec.reaction,surfaceRefMS:0}});
+assert(no.rows.every(row=>row.moleFraction===spec.inletMoleFraction&&row.thicknessNm===0));
+assert.equal(no.balance.reactedMolS,0);
+assert.equal(no.balance.inletMolS,no.balance.outletMolS);
+const fast=solve({...spec,flowM3S:2*spec.flowM3S});
+near(fast.rows.at(-1).thicknessNm,48/Math.sqrt(Math.E));
+const both=solve({...spec,channel:{...spec.channel,reactiveWalls:2}});
+near(both.rows.at(-1).thicknessNm,48/(Math.E*Math.E));
+console.log('CVD channel schema, analytical reactant balance, inert case and change of flow passed');

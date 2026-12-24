@@ -68,6 +68,7 @@ jobs:
           node tests/multi_segregation.cjs
           node tests/radial_anneal.cjs
           node tests/mbe_shutters.cjs
+          node tests/cvd_depletion.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

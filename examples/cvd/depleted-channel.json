@@ -1,0 +1,12 @@
+{
+  "format":"VLSI.cvd-depletion/1",
+  "flowM3S":0.0001,
+  "pressurePa":8314.462618,
+  "inletMoleFraction":0.02,
+  "temperatureK":1000,
+  "durationS":100,
+  "channel":{"lengthM":0.5,"widthM":0.1,"heightM":0.005,"reactiveWalls":1},
+  "reaction":{"referenceK":1000,"surfaceRefMS":0.004,"activationEv":0.8,"transferMS":0.004,
+              "filmYield":1,"filmMolarVolumeM3Mol":0.000012},
+  "samples":51
+}

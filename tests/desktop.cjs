@@ -91,6 +91,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#mbeShuttersLab');
     assert((await page.innerText('#mbeShutterLayers')).includes('0.85'));
     assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#cvdDepletionLab');
+    assert((await page.innerText('#cvdDepletionBalance')).includes('0.176582'));
+    assert(await page.isEnabled('#sheetCSV'));
     await page.click('#sectionStatsLab');
     assert.equal(await page.locator('#sectionStats_metric option').count(),20);
     await page.selectOption('#sectionStats_metric','grain');
