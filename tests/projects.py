@@ -64,6 +64,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     assert '3.00e15' in page.inner_text('#metrics'),page.inner_text('#metrics')
     page.reload()
     page.click('#recover')
+    page.click('#draftRestore')
     ready()
     assert '3.00e15' in page.inner_text('#metrics'),page.inner_text('#metrics')
     page.click('#project')

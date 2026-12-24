@@ -7,15 +7,15 @@ Object.assign(strings,{
  dataHint:'Перетащите профиль на DATA или PARAMS в дереве. Для переноса всех вкладок и данных сохраните .vlsi.|Drop a profile on DATA or PARAMS in the tree. Save .vlsi to include all tabs and data.|将数据拖到 DATA 或 PARAMS。使用 .vlsi 保存所有标签及数据。',
  clearHistory:'Очистить историю|Clear history|清除历史',draft:'Автосохранение на этом компьютере|Autosave on this computer|在此设备自动保存',discardDraft:'Удалить черновик|Delete draft|删除草稿',projectName:'Имя проекта|Project name|项目名',sourceFolder:'Папка ссылки|Linked directory|关联目录',linked:'Привязано файлов|Files linked|已关联文件',
 });
-const draftKey='vlsi.session.1',recentKey='vlsi.recent.1',autoKey='vlsi.autosave.1';
+const recentKey='vlsi.recent.1',autoKey='vlsi.autosave.1';
 const recentLimit=900000;
 const bytesOf=s=>new Blob([s]).size;
 const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount');
-let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,draftPending=false,automatic=true,recovery=null,recent=[];
+let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,draftPending=false,automatic=true,recovery=null,recent=[],draftWritten;
 try{
   automatic=localStorage.getItem(autoKey)!=='off';
   // Keep only a presence flag until the explicit restore.
-  recovery=!!localStorage.getItem(draftKey);
+  recovery=localStorage.getItem(draftHeadKey)!==null||localStorage.getItem(draftLegacyKey)!==null;
   recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
   if(!Array.isArray(recent)||recent.length>5||recent.reduce((n,v)=>n+(v?.raw?.length??Infinity),0)>recentLimit)recent=[];
 }catch{automatic=false}
@@ -53,12 +53,16 @@ function saveDraft(){
       for(const text of Object.values(route.files))chars+=text.length;
       if(chars>5*1024*1024)throw RangeError('draft');
     }
-    localStorage.setItem(draftKey,JSON.stringify(state));draftPending=false;$('draftNote').textContent='';
+    draftWritten=storeDraft(localStorage,state,crypto.randomUUID(),new Date().toISOString(),draftWritten);
+    draftPending=false;$('draftNote').textContent='';
   }
   catch{$('draftNote').textContent=tr('draftError')}
 }
 window.addEventListener('pagehide',saveDraft);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()});
+window.addEventListener('storage',e=>{
+  if(e.key===null||e.key===draftHeadKey||e.key===draftWritten?.ref)draftWritten=undefined;
+});
 function renderTabs(){
   const list=docs.map((d,i)=>({name:i===active?fileName:d.name,dirty:i===active?changed:d.changed}));
   const html=list.map(({name,dirty},i)=>'<button role="tab" aria-selected="'+(active===i)+'" data-tab="'+i+'" title="'+esc(name)+'">'+(dirty?'● ':'')+esc(name)+'</button>').join('');
@@ -144,16 +148,7 @@ function keepVersion(raw){
     localStorage.setItem(recentKey,JSON.stringify(cache));
   }catch{$('draftNote').textContent=tr('draftError')}
 }
-$('recover').onclick=()=>{
-  try{
-    const raw=localStorage.getItem(draftKey);
-    if(hydrate(raw)){
-      // The saved copy already exists. Resume autosaving on the next edit.
-      clearTimeout(draftTimer);draftPending=false;recovery=null;renderTabs();
-    }
-  }
-  catch{failProject()}
-};
+$('recover').onclick=draftRecoveryDialog;
 async function fileList(chosen){
   const input=Object.create(null);
   for(const f of chosen){
@@ -240,7 +235,7 @@ function projectDialog(note=''){
     '<div class="actions">'+btn('attach','addFiles')+'<select aria-label="'+tr('sourceFolder')+'" id="refPath">'+(folders.length?folders:['']).map(p=>opt(p,p||'./')).join('')+'</select>'+btn('rebind','relink')+'</div><p>'+esc(note)+'</p>'+
     '<input type="file" id="folderInput" webkitdirectory multiple hidden><input type="file" id="projectInput" accept=".vlsi" hidden><input type="file" id="dataInput" multiple hidden>'+
     '<h3>'+tr('recent')+'</h3>'+recent.map((r,i)=>'<button class="choice" data-recent="'+i+'">'+esc(r.name)+' · '+new Date(r.date).toLocaleString()+'</button>').join('')+
-    '<div class="actions"><label><input id="autoSave" type="checkbox" '+(automatic?'checked':'')+'>'+tr('draft')+'</label>'+btn('clearRecent','clearHistory')+btn('clearDraft','discardDraft')+'</div>');
+    '<div class="actions"><label><input id="autoSave" type="checkbox" '+(automatic?'checked':'')+'>'+tr('draft')+'</label>'+btn('openDrafts','drafts')+btn('clearRecent','clearHistory')+btn('clearDraft','discardDraft')+'</div>');
   $('writeProject').parentNode.insertAdjacentHTML('afterend',btn('journal','journal'));
   $('journal').onclick=journalDialog;
   $('writeProject').onclick=()=>{
@@ -250,7 +245,12 @@ function projectDialog(note=''){
     keepVersion(raw);renderTabs();scheduleDraft();$('dialog').close();
   };
   $('clearRecent').onclick=()=>{recent=[];try{localStorage.removeItem(recentKey)}catch{}projectDialog()};
-  $('clearDraft').onclick=()=>{recovery=null;try{localStorage.removeItem(draftKey)}catch{}renderTabs();$('dialog').close()};
+  $('openDrafts').onclick=draftRecoveryDialog;
+  $('clearDraft').onclick=()=>{
+    try{clearDraftCopies(localStorage)}catch{projectDialog(tr('draftError'));return}
+    clearTimeout(draftTimer);draftPending=false;recovery=null;draftWritten=undefined;
+    renderTabs();$('dialog').close();
+  };
   $('autoSave').onchange=()=>{
     automatic=$('autoSave').checked;
     try{localStorage.setItem(autoKey,automatic?'on':'off')}catch{}

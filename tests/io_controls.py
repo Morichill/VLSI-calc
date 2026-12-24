@@ -24,13 +24,14 @@ with studio() as p:
     }"""
     )
     p.evaluate("""()=>{
-        localStorage.setItem(draftKey,'not json');
+        localStorage.setItem(draftLegacyKey,'not json');
         recovery=true;renderTabs();
     }""")
     p.click('#recover')
     assert p.is_visible('#dialog')
+    assert p.is_disabled('#draftRestore')
     p.click('#close')
-    assert p.evaluate("recovery&&localStorage.getItem(draftKey)==='not json'")
+    assert p.evaluate("recovery&&localStorage.getItem(draftLegacyKey)==='not json'")
     p.click('#research')
     p.click('#simsSrpLab')
     p.set_input_files('#sheetFile',dict(name='too.csv',mimeType='text/csv',buffer=b'x'*48001))

@@ -43,11 +43,12 @@ async function exercise(p,scenario,dir){
     await p.evaluate(()=>{
       const state=projectState();
       state.routes[0].files={'trace.dat':'0123456789'.repeat(150000)};
-      localStorage.setItem(draftKey,JSON.stringify(state));
+      localStorage.setItem(draftLegacyKey,JSON.stringify(state));
       recovery=true;renderTabs();
     });
     const t=performance.now();
     await p.click('#recover');
+    await p.click('#draftRestore');
     await p.waitForFunction(()=>!worker&&!!current&&$('recover').hidden);
     const value=await p.evaluate(()=>[files['trace.dat'].length,files['trace.dat'].slice(-10),projectName,docs.length]);
     assert.deepEqual(value,[1500000,'0123456789','bench',1]);

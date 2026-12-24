@@ -17,7 +17,7 @@ async function run(){
    const save=Storage.prototype.setItem;
    window.draftWrites=0;
    Storage.prototype.setItem=function(key,value){
-    if(key===draftKey)window.draftWrites++;
+    if(key===draftHeadKey)window.draftWrites++;
     return save.call(this,key,value);
    };
    scheduleDraft();
@@ -32,7 +32,7 @@ async function run(){
   await page.evaluate(()=>{projectName='Edited before lock';scheduleDraft()});
   await emit('lock-screen');
   await page.waitForFunction(()=>window.draftWrites===2,null,{polling:100});
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem(draftKey)).name),'Edited before lock');
+  assert.equal(await page.evaluate(()=>draftCopies(localStorage).copies[0].record.project.name),'Edited before lock');
   await emit('unlock-screen');
   assert.equal(await win.evaluate(w=>w.isVisible()),true);
   await page.click('#research');

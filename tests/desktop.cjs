@@ -31,6 +31,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#templateSample');
     assert(await page.isEnabled('#templateApply'));
     await page.click('#close');
+    await page.click('#project');
+    await page.click('#openDrafts');
+    await page.setInputFiles('#draftImport',path.resolve('examples/recovery/dry-oxidation.json'));
+    await page.waitForSelector('input[name=draftCopy][value="1"]');
+    assert(await page.isEnabled('#draftRestore'));
+    await page.click('#close');
     await page.click('#materials');
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');

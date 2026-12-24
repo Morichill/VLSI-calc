@@ -43,7 +43,7 @@ with studio() as p:
         const save=Storage.prototype.setItem;
         let writes=0;
         Storage.prototype.setItem=function(key,value){
-            if(key===draftKey)writes++;
+            if(key===draftHeadKey)writes++;
             return save.call(this,key,value);
         };
         try{
@@ -51,14 +51,15 @@ with studio() as p:
                 while($('sheetJSON').disabled)await new Promise(resolve=>setTimeout(resolve,10));
                 await new Promise(resolve=>setTimeout(resolve,350));
             };
-            const saved=JSON.parse(localStorage.getItem(draftKey));
+            const currentDraft=()=>draftCopies(localStorage).copies[0].record.project;
+            const saved=currentDraft();
             $('sheetRun').click();
             await ready();
             if(writes!==0||saved.routes[active].seeds.tradeoff!==123)return false;
             $('tradeoff_seed').value=124;
             $('sheetRun').click();
             await ready();
-            return writes===1&&JSON.parse(localStorage.getItem(draftKey)).routes[active].seeds.tradeoff===124;
+            return writes===1&&currentDraft().routes[active].seeds.tradeoff===124;
         }finally{Storage.prototype.setItem=save}
     }""")
 print('Background mesh export, cancellation and seeded Pareto result passed')
