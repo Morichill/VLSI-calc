@@ -50,6 +50,32 @@ function measurementUnitView({units,rows}){
  })))+'<div class="actions"><button id="measureUnitJSON">profile-units.json ↓</button>'+
   '<button id="measureUnitCSV">profile-units.csv ↓</button></div></section>';
 }
+function trainingExportView(){
+ const t=labText;
+ return '<details id="trainingExport"><summary>'+t('Обезличивание учебных данных|De-identify training data|教学数据去标识化')+
+  '</summary><p>'+t('Проверьте числовые данные перед публикацией. Исходный файл в пакет не входит.|Review numeric values before publishing. The package excludes the source file.|发布前请检查数值。数据包不含源文件。')+
+  '</p><label>'+t('Имена пластин и кристаллов|Wafer and die names|晶圆与芯片名称')+
+  ' <select id="trainingNames">'+opt('aliases',t('Псевдонимы|Aliases|别名'))+opt('remove',t('Удалить|Remove|移除'))+
+  '</select></label><div id="trainingPreview"></div><button id="trainingSave" disabled>training-profile.json ↓</button></details>';
+}
+function mountTrainingExport(r){
+ const t=labText,preview=$('trainingPreview'),save=$('trainingSave'),names=$('trainingNames');
+ let payload;
+ function show(){
+  payload=null;save.disabled=true;
+  try{
+   payload=makeTrainingPackage(r,{sampleNames:names.value,author:'remove',absolutePaths:'remove'});
+   const {fields}=payload.protocol;
+   preview.innerHTML='<p>'+t('Поля публикации|Publication changes|发布变更')+' · '+esc(fields.join(', '))+'</p>'+
+    rsTable(payload.rows.slice(0,5).map(({display,wafer,die,group})=>({wafer,die,group,...display})));
+   save.disabled=false;
+  }catch(e){preview.textContent=e.message}
+ }
+ const details=$('trainingExport');
+ details.ontoggle=()=>{if(details.isConnected&&details.open)show()};
+ names.oninput=e=>{e.stopPropagation();show()};
+ save.onclick=()=>{if(payload)download('training-profile.json',JSON.stringify(payload,null,2)+'\n','application/json')};
+}
 researchLab({name:'measureImport',title:'Импорт измерений|Import measurements|导入测量',
  hint:'Номера столбцов от 1, 0 отключает поле. Проверьте предпросмотр перед расчётом. Авто выбирает UTF или Windows-1251.|Column numbers start at 1, 0 disables a field. Check preview before calculation. Auto tries UTF then Windows-1251.|列号从1开始，0表示禁用。计算前请检查预览。自动选择 UTF 或 Windows-1251。',
  fields:[['code','Кодировка|Encoding|编码',['auto','utf-8','windows-1251','gb18030','utf-16le','utf-16be'].map(x=>[x,x])],
@@ -142,11 +168,12 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
  },
  view:r=>labMetrics({N:r.rows.length,G:r.groups.length})+(r.rows.length===1?dvSvg(dvLabel(360,90,'Y = '+r.rows[0].y)):
  depCurve(r.rows.map((v,i)=>({...v,i:i+1})),'i',['y'],'#','cm⁻³'))+
- measurementUnitView(r.unitReport)+rsTable(r.rows)+rsTable(r.groups)+measurementLineageView(r),
+ measurementUnitView(r.unitReport)+rsTable(r.rows)+rsTable(r.groups)+measurementLineageView(r)+trainingExportView(),
  mount(r){
   $('measureUnitStatus').textContent='';
   $('measureUnitJSON').onclick=()=>download('profile-units.json',JSON.stringify(r.unitReport,null,2)+'\n','application/json');
   $('measureUnitCSV').onclick=()=>download('profile-units.csv',profileUnitsCSV(r.unitReport),'text/csv');
+  mountTrainingExport(r);
   if(!r.lineage)return;
   const button=$('measurementPackage'),status=$('measurementPackageStatus');
   button.onclick=async()=>{

@@ -271,6 +271,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sheetRun');
     assert((await page.innerText('#measureUnitView')).includes('0.25'));
     assert(await page.isEnabled('#measureUnitCSV'));
+    await page.click('#trainingExport summary');
+    await page.waitForSelector('#trainingSave:enabled');
+    assert((await page.innerText('#trainingPreview')).includes('metadata.author'));
     await page.click('#windowPlanLab');
     assert.equal(await page.locator('#windowPlan_mode option').count(),20);
     assert(await page.isVisible('#wpHTML'));
