@@ -51,6 +51,7 @@ jobs:
       - name: Numerical tests
         run: |
           node tests/calculation_passport.cjs
+          node tests/measurement_provenance.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
