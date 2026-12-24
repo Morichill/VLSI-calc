@@ -17,6 +17,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.evaluate(()=>compactMode&&result.frameLimit===2048));
     console.log('Working sets KiB',await app.evaluate(({app})=>app.getAppMetrics().map(x=>[x.type,x.memory.workingSetSize])));
     if(process.argv.includes('--idle'))await require('./idle.cjs').measureIdle(app,'after-project-open');
+    await page.click('#services');
+    await page.click('[data-action="profileArchive"]');
+    assert.equal(await page.locator('#archiveStage option').count(),1);
+    assert((await page.innerText('#archiveSummary')).includes('B'));
+    assert(await page.isEnabled('#archiveExport'));
+    await page.click('#close');
     await page.click('#materials');
     await page.selectOption('#matList','AlGaN.wz');
     await page.click('#matCommit');

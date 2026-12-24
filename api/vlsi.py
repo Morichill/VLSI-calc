@@ -25,19 +25,11 @@ def arrays(run, stage=-1, channel='y'):
     return np.asarray(r['x']), np.asarray([v[channel] for v in r['curves']], dtype=np.float64)
 
 def save_hdf(run, path):
-    import h5py
-    with h5py.File(path, 'w') as h:
-        h.attrs['environment'] = json.dumps(run['environment'])
-        for index, stage in enumerate(run['result']['plots']):
-            group = h.create_group(str(index))
-            x, chemical = arrays(run, index)
-            group.create_dataset('x_um', data=x)
-            group.create_dataset('chemical_cm3', data=chemical)
-            group.create_dataset('active_cm3', data=arrays(run,index,'active')[1])
-            group.attrs['elements'] = [r['symbol'] for r in stage['curves']]
-            if stage.get('electric',{}):
-                group.create_dataset('sigma_S_cm', data=stage['electric']['sigma'])
-                group.attrs['first_si'] = stage['no']
+    if __package__:
+        from .profile_archive import archive_from_run, write_hdf
+    else:
+        from profile_archive import archive_from_run, write_hdf
+    write_hdf(archive_from_run(run), path)
 
 if __name__ == '__main__':
     try:
