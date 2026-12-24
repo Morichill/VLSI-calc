@@ -1,0 +1,309 @@
+{
+  "power-soak0743": {
+    "metadata": {
+      "time": "2026-12-23T13:52:27.573Z",
+      "event": "start",
+      "hours": 6,
+      "runtime": "45.8.2",
+      "revision": "d1a6db4",
+      "transitionInterval": 8
+    },
+    "windows": [
+      {
+        "time": "2026-12-23T13:56:41.832Z",
+        "cycle": 8,
+        "cpuPercentOfCore": 0.8754526742318111,
+        "idleMs": 25047.84170000002,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 13244,
+            "birth": 1798033945255.25,
+            "percent": 0.2522892022269528,
+            "new": false,
+            "privateMiB": 36.77734375
+          },
+          {
+            "type": "GPU",
+            "pid": 8976,
+            "birth": 1798033945512.975,
+            "percent": 0.3787312341565949,
+            "new": false,
+            "privateMiB": 137.92578125
+          },
+          {
+            "type": "Utility",
+            "pid": 27308,
+            "birth": 1798033945517.401,
+            "percent": 0.00448342022219029,
+            "new": false,
+            "privateMiB": 11.01171875
+          },
+          {
+            "type": "Tab",
+            "pid": 28060,
+            "birth": 1798033945664.153,
+            "percent": 0.23994881762607315,
+            "new": false,
+            "privateMiB": 79.97265625
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "lock-screen",
+            "when": 1798034173431,
+            "injected": false
+          },
+          {
+            "event": "lock-screen",
+            "when": 1798034173431,
+            "injected": false
+          },
+          {
+            "event": "lock-screen",
+            "when": 1798034178769,
+            "injected": true
+          },
+          {
+            "event": "unlock-screen",
+            "when": 1798034180783,
+            "injected": true
+          }
+        ]
+      },
+      {
+        "time": "2026-12-23T14:46:51.677Z",
+        "cycle": 103,
+        "cpuPercentOfCore": 0.7401273659190121,
+        "idleMs": 25020.288199999835,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 13244,
+            "birth": 1798033945255.25,
+            "percent": 0.6836292157498216,
+            "new": false,
+            "privateMiB": 39.921875
+          },
+          {
+            "type": "GPU",
+            "pid": 8976,
+            "birth": 1798033945512.975,
+            "percent": 0.026334628711423967,
+            "new": false,
+            "privateMiB": 163.3515625
+          },
+          {
+            "type": "Utility",
+            "pid": 27308,
+            "birth": 1798033945517.401,
+            "percent": 0.0050159294328193,
+            "new": false,
+            "privateMiB": 11.12109375
+          },
+          {
+            "type": "Tab",
+            "pid": 28060,
+            "birth": 1798033945664.153,
+            "percent": 0.025147592024947193,
+            "new": false,
+            "privateMiB": 96.82421875
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "unlock-screen",
+            "when": 1798037191696,
+            "injected": false
+          },
+          {
+            "event": "unlock-screen",
+            "when": 1798037191704,
+            "injected": false
+          }
+        ]
+      }
+    ]
+  },
+  "power-soak0743-final": {
+    "metadata": {
+      "time": "2026-12-23T14:01:04.685Z",
+      "event": "start",
+      "hours": 6,
+      "runtime": "45.8.2",
+      "revision": "d1a6db4",
+      "transitionInterval": 8
+    },
+    "windows": [
+      {
+        "time": "2026-12-23T14:46:59.582Z",
+        "cycle": 87,
+        "cpuPercentOfCore": 0.8778269025154507,
+        "idleMs": 25012.562200000044,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 12788,
+            "birth": 1798034460177.832,
+            "percent": 0.7542609929021922,
+            "new": false,
+            "privateMiB": 36.8515625
+          },
+          {
+            "type": "GPU",
+            "pid": 23188,
+            "birth": 1798034460709.282,
+            "percent": 0.056619549355878755,
+            "new": false,
+            "privateMiB": 144.7265625
+          },
+          {
+            "type": "Utility",
+            "pid": 27572,
+            "birth": 1798034460709.032,
+            "percent": 0.006208880112250251,
+            "new": false,
+            "privateMiB": 11.1875
+          },
+          {
+            "type": "Tab",
+            "pid": 19696,
+            "birth": 1798034460924.845,
+            "percent": 0.06073748014512951,
+            "new": false,
+            "privateMiB": 97.25390625
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "unlock-screen",
+            "when": 1798037191659,
+            "injected": false
+          },
+          {
+            "event": "unlock-screen",
+            "when": 1798037191661,
+            "injected": false
+          }
+        ]
+      },
+      {
+        "time": "2026-12-23T14:50:40.950Z",
+        "cycle": 94,
+        "cpuPercentOfCore": 0.4402999092443996,
+        "idleMs": 25014.54069999978,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 12788,
+            "birth": 1798034460177.832,
+            "percent": 0.36704651546931977,
+            "new": false,
+            "privateMiB": 36.484375
+          },
+          {
+            "type": "GPU",
+            "pid": 23188,
+            "birth": 1798034460709.282,
+            "percent": 0.041763709057425547,
+            "new": false,
+            "privateMiB": 171.34375
+          },
+          {
+            "type": "Utility",
+            "pid": 27572,
+            "birth": 1798034460709.032,
+            "percent": 0.0052969191635009,
+            "new": false,
+            "privateMiB": 11.2109375
+          },
+          {
+            "type": "Tab",
+            "pid": 19696,
+            "birth": 1798034460924.845,
+            "percent": 0.0261927655541534,
+            "new": false,
+            "privateMiB": 100.21875
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "lock-screen",
+            "when": 1798037434314,
+            "injected": false
+          },
+          {
+            "event": "lock-screen",
+            "when": 1798037434315,
+            "injected": false
+          }
+        ]
+      }
+    ]
+  },
+  "power-soak0743-awake": {
+    "metadata": {
+      "time": "2026-12-23T19:14:38.582Z",
+      "event": "start",
+      "hours": 6,
+      "runtime": "45.8.2",
+      "revision": "d1a6db4",
+      "transitionInterval": 8,
+      "cpuSource": "windows"
+    },
+    "windows": [
+      {
+        "time": "2026-12-23T19:19:53.647Z",
+        "cycle": 10,
+        "cpuPercentOfCore": 3.532920972449923,
+        "idleMs": 25209.310000002384,
+        "cpuByProcess": [
+          {
+            "type": "Browser",
+            "pid": 8524,
+            "birth": 1798053276017.0566,
+            "percent": 0.18594320907631176,
+            "new": false,
+            "privateMiB": 33.99609375
+          },
+          {
+            "type": "GPU",
+            "pid": 31128,
+            "birth": 1798053276577.166,
+            "percent": 1.9214131604552214,
+            "new": false,
+            "privateMiB": 146.6484375
+          },
+          {
+            "type": "Utility",
+            "pid": 30848,
+            "birth": 1798053276602.0127,
+            "percent": 0,
+            "new": false,
+            "privateMiB": 11.1796875
+          },
+          {
+            "type": "Tab",
+            "pid": 19208,
+            "birth": 1798053276823.1233,
+            "percent": 1.4255646029183902,
+            "new": false,
+            "privateMiB": 95.05078125
+          }
+        ],
+        "powerEvents": [
+          {
+            "event": "lock-screen",
+            "when": 1798053578803,
+            "injected": false
+          },
+          {
+            "event": "lock-screen",
+            "when": 1798053578809,
+            "injected": false
+          }
+        ]
+      }
+    ]
+  }
+}
