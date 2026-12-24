@@ -748,3 +748,7 @@ Eight additional inputs cover trailing tabs, quoted arguments followed by spaces
 ### EOF assignments and empty strings · 0.74.14
 
 Eight additional inputs cover XMAX without an argument, a bare END, keyword continuations across line endings, and an empty quoted TITLE. The differential corpus now covers 158 inputs, 225 command records and 164 packed fields in successful cases.
+
+### EOF unit suffix and sensitivity marker coverage · 0.74.15
+
+Eight cases extend the raw EOF corpus with unit-bearing and varied fields, void sensitivity values, an incomplete exponent across a line break and a quoted title before a tab. The differential coverage reaches 166 inputs, 233 command records and 165 packed fields in successful cases.
