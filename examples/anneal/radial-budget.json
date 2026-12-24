@@ -1,0 +1,11 @@
+{
+  "format":"VLSI.radial-anneal/1",
+  "radiusMm":100,
+  "activationEv":1.2,
+  "referenceK":1100,
+  "rings":20,
+  "profile":[
+    {"timeS":0,"centerK":1100,"edgeK":1000},
+    {"timeS":120,"centerK":1100,"edgeK":1000}
+  ]
+}

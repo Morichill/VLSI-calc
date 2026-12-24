@@ -78,6 +78,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#annealSeriesLab');
     assert.equal(await page.locator('#annealSeries_pair option').count(),20);
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#radialAnnealLab');
+    assert.equal(await page.locator('#radialAnnealMaps svg').count(),2);
+    assert((await page.innerText('#radialAnnealMaps')).includes('33.8366'));
     await page.click('#dealLab');
     assert(await page.isEnabled('#sheetJSON'));
     await page.click('#regrowLab');
