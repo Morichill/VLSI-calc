@@ -22,6 +22,7 @@ paths = [
     "src/radialAnneal.js", "examples/anneal/radial-budget.json",
     "src/mbeShutters.js", "examples/mbe/shutter-switch.json",
     "src/cvdDepletion.js", "examples/cvd/depleted-channel.json",
+    "src/carbonizeBudget.js", "src/carbonizeStep.js", "examples/carbonization/silicon-budget.json",
     "api/run.cjs", "api/vlsi.py", "api/profile_archive.py", "api/example.ipynb", "api/pn.json", "api/project-v1.schema.json",
     "src/engine.js", "src/kernel.js", "src/paths.js", "src/macros.js",
     "ICECREM.html", "preview.png", "README.md", "GUIDE.md", "REVERSE.md", "PRINT-TEST.md", "PERFORMANCE.md", "tools/EPIDGL.md", "src/vendor/NOTICE.md", "roadmap/BSU-1500.html", "roadmap/BSU-7500.html", "roadmap/1501-7500.md", "roadmap/next.json",
