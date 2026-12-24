@@ -91,6 +91,10 @@ def verify():
         'EPITAXY DOTPRES=1e-6bar\t', 'EPITAXY TIME=.1min\nTEMP=900oC',
         'DEPOSIT OXTHI=.02um ', 'DEPOSIT OXTHI=.02um\nPLOT',
         'PLOT PAPER=FALSE SCREEN=TRUE ', 'PRINT ALL=TRUE\nFILE="reactor.txt"\t',
+        'OXIDIZE TIME=20min MODE="Dry oxidation" ', 'OXIDIZE TEMP=1100oC\nTIME=1min ',
+        'DEPOSIT OXTHI=0um\t', 'ETCH OXTHI=.02um ', 'ETCH OXTHI=.02um\nEND',
+        'GRID XMAX=1.5um\nDXSI=.01um\t', 'PLOT PAPER=TRUE\nSCREEN=TRUE ',
+        'PRINT FILE="conversion.txt"\t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

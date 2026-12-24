@@ -764,3 +764,7 @@ Eight additional comparisons exercise EPITAXY temperature and time suffixes, mis
 ### Growth and deposition units at raw EOF · 0.74.18
 
 Eight additional cases cover EPITAXY growth-rate and dopant-pressure suffixes, DEPOSIT thickness, and PLOT/PRINT records at raw EOF. The corpus compares 190 inputs, 256 command records and 167 packed fields in successful cases.
+
+### Oxidation and etch fields at raw EOF · 0.74.19
+
+Eight comparisons add oxidation mode and temperature continuations, zero deposition thickness, etch termination, grid spacing and print settings. The differential corpus compares 198 inputs, 264 command records and 168 packed fields in successful cases.
