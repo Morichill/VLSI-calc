@@ -67,6 +67,9 @@ def summarize(path, journal=None, version="0.74.2"):
                       "Хеши файлов сравнивались после каждого полного экспорта. "
                       "Фоновые рабочие потоки проверялись во всех измерительных циклах.", ""]
     if "workload" in samples[0]:
+        lines[5] = ("В каждом измерительном окне замерялся простой. Расчёты и экспорт "
+                    "выполнялись в рабочих циклах. Куча измерялась после принудительной сборки мусора. "
+                    "Суммарный рабочий набор может включать общие страницы нескольких процессов.")
         done = sum(row["workload"] == "completed" for row in samples)
         hidden = sum(row["workload"] == "completed-hidden" for row in samples)
         locked = sum(row["workload"] == "locked" for row in samples)
