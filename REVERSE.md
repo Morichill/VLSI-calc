@@ -736,3 +736,7 @@ The original resets the column at bare CR and advances the reported line number 
 ### End of file in ReadProcessFile_ · 0.74.11
 
 The original may drop an undelimited final token at EOF, or report a command-after-keywords diagnostic for an unfinished final command. A missing or unterminated argument at EOF leaves its pending command uncommitted. The compatibility dialog offers a Win386 EOF diagnostic mode. Recipe execution still treats the end of editor text as a line ending. Fifteen EOF cases bring the corpus to 132 inputs, 207 command records and 161 packed fields. A terminal comment with no newline did not return in the original harness and is outside this comparison.
+
+### EOF diagnostic coverage · 0.74.12
+
+Ten new comparisons exercise EOF after whitespace, embedded NUL, bare CR before the final field, and incomplete assignments after a completed command. The original and portable diagnostic mode agree on 142 inputs, 213 command records and 163 packed fields in successful cases.
