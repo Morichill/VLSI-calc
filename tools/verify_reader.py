@@ -107,6 +107,10 @@ def verify():
         'DEPOSIT OXTHI=.08um\t', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
         'TITLE TITLE="annealing" ', 'PRINT ALL=TRUE FILE="anneal.txt"\t',
         'ETCH OXTHI=.04um\t', 'END  ',
+        'GRID XMAX=2.5um\nDXSI=.025um ', 'OXIDIZE TIME=8min TEMP=900oC\t',
+        'SUBSTR ELEM=B\nORNT=111 ', 'DEPOSIT OXTHI=.09um\t',
+        'TITLE TITLE="grain texture" ', 'PRINT ALL=TRUE FILE="grain.txt"\t',
+        'ETCH OXTHI=.06um\t', 'END   ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

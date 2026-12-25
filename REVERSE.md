@@ -780,3 +780,7 @@ Eight additional raw EOF comparisons cover grid and epitaxy units, print setting
 ### Anneal and film thickness command inputs · 0.74.22
 
 Eight additional raw EOF comparisons cover oxidation time, temperature and film thickness fields, plot controls and print settings. The corpus now compares 222 inputs, 285 command records and 168 packed fields in successful cases.
+
+### Anneal and texture exercise commands · 0.74.23
+
+Eight additional raw EOF cases cover substrate orientation, oxidation, deposition and print fields. The corpus now compares 230 inputs, 292 command records and 168 packed fields in successful cases.
