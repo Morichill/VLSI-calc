@@ -788,3 +788,7 @@ Eight additional raw EOF cases cover substrate orientation, oxidation, depositio
 ### MOS-related parser inputs · 0.74.24
 
 Eight raw EOF comparisons add interface-charge parameters, oxide deposition thickness and substrate, plot and print fields. The corpus now compares 238 inputs, 299 command records and 168 packed fields in successful cases.
+
+### Contact study parser inputs · 0.74.25
+
+Eight raw EOF comparisons exercise substrate concentration and orientation, fixed interface charge, oxide thickness and plot/print fields. The corpus now compares 246 inputs, 306 command records and 168 packed fields in successful cases. The native print job comparison still passes 120 traces.

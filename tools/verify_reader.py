@@ -115,6 +115,10 @@ def verify():
         'SUBSTR CONC=1e16cm^-3\nELEM=B ', 'DEPOSIT OXTHI=.01um\t',
         'TITLE TITLE="MOS CV" ', 'PRINT ALL=TRUE FILE="cv.txt"\t',
         'GRID XMAX=4um\nDXSI=.04um ', 'END\t ',
+        'SUBSTR ELEM=N\nCONC=4e15cm^-3 ', 'SUBSTR ORNT=100\t',
+        'DOCUMENT NSS=9e9cm^-2\t', 'TITLE TITLE="SiC contact IV" ',
+        'PLOT SCREEN=TRUE\nPAPER=FALSE ', 'PRINT ALL=FALSE FILE="schottky.txt"\t',
+        'DEPOSIT OXTHI=.002um ', 'END  \t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
