@@ -1,0 +1,8 @@
+{
+  "format":"VLSI.ebeam-rotation/1",
+  "source":{"xMm":8,"yMm":0,"heightMm":30,"exponent":2,"rateNmMm2S":1000},
+  "holder":{"radiusMm":20,"initialDeg":0,"rpm":2},
+  "mask":{"shape":"circle","heightMm":10,"xMm":3,"yMm":0,"radiusMm":14},
+  "durationS":60,
+  "samples":41
+}

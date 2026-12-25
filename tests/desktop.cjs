@@ -100,6 +100,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#magnetronGeometryLab');
     assert.equal(await page.locator('#magnetronMaps svg').count(),3);
     assert(await page.isEnabled('#sheetCSV'));
+    await page.click('#ebeamRotationLab');
+    assert(await page.isVisible('#ebeamRotationSummary'));
+    assert(await page.isEnabled('#ebeamTurnsCSV'));
     await page.click('#sectionStatsLab');
     assert.equal(await page.locator('#sectionStats_metric option').count(),20);
     await page.selectOption('#sectionStats_metric','grain');
