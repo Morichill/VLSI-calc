@@ -784,3 +784,7 @@ Eight additional raw EOF comparisons cover oxidation time, temperature and film 
 ### Anneal and texture exercise commands · 0.74.23
 
 Eight additional raw EOF cases cover substrate orientation, oxidation, deposition and print fields. The corpus now compares 230 inputs, 292 command records and 168 packed fields in successful cases.
+
+### MOS-related parser inputs · 0.74.24
+
+Eight raw EOF comparisons add interface-charge parameters, oxide deposition thickness and substrate, plot and print fields. The corpus now compares 238 inputs, 299 command records and 168 packed fields in successful cases.

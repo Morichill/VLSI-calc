@@ -111,6 +111,10 @@ def verify():
         'SUBSTR ELEM=B\nORNT=111 ', 'DEPOSIT OXTHI=.09um\t',
         'TITLE TITLE="grain texture" ', 'PRINT ALL=TRUE FILE="grain.txt"\t',
         'ETCH OXTHI=.06um\t', 'END   ',
+        'DOCUMENT NSS=5e10cm^-2 ', 'DOCUMENT NSS=0\t',
+        'SUBSTR CONC=1e16cm^-3\nELEM=B ', 'DEPOSIT OXTHI=.01um\t',
+        'TITLE TITLE="MOS CV" ', 'PRINT ALL=TRUE FILE="cv.txt"\t',
+        'GRID XMAX=4um\nDXSI=.04um ', 'END\t ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
