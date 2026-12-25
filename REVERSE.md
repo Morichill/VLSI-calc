@@ -800,3 +800,7 @@ Eight raw EOF comparisons exercise thin oxide deposition and etch, grid pitch, o
 ### Power diode study parser inputs · 0.74.27
 
 Eight raw EOF comparisons exercise substrate and concentration, grid spacing, oxide thickness and plot or print commands. The corpus now compares 262 inputs, 320 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### MOSFET self-heating study parser inputs · 0.74.28
+
+Eight raw EOF comparisons exercise substrate and interface charge, oxide thickness, grid and output commands. The corpus now compares 270 inputs, 327 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.

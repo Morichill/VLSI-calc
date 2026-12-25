@@ -127,6 +127,10 @@ def verify():
         'SUBSTR CONC=8e15cm^-3\t', 'TITLE TITLE="power diode" ',
         'PLOT PAPER=FALSE\nSCREEN=TRUE\t', 'PRINT ALL=TRUE FILE="power-diode.txt"\t',
         'DEPOSIT OXTHI=.12um ', 'END \t\t',
+        'GRID XMAX=1.2um\nDXSI=.012um\t', 'DOCUMENT NSS=7e10cm^-2 ',
+        'SUBSTR CONC=2e16cm^-3\nORNT=100 ', 'DEPOSIT OXTHI=.025um\t',
+        'TITLE TITLE="MOS self heating" ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
+        'PRINT ALL=FALSE FILE="mos-heat.txt" ', 'END\t  ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
