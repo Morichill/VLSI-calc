@@ -776,3 +776,7 @@ Eight additional EOF cases cover grid dimensions, epitaxy continuation, zero dep
 ### Epitaxy and evaporation command inputs · 0.74.21
 
 Eight additional raw EOF comparisons cover grid and epitaxy units, print settings and end-of-file delimiters. The corpus now compares 214 inputs, 278 command records and 168 packed fields in successful cases.
+
+### Anneal and film thickness command inputs · 0.74.22
+
+Eight additional raw EOF comparisons cover oxidation time, temperature and film thickness fields, plot controls and print settings. The corpus now compares 222 inputs, 285 command records and 168 packed fields in successful cases.

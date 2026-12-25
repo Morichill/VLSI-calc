@@ -103,6 +103,10 @@ def verify():
         'DEPOSIT OXTHI=.05um\t', 'PLOT PAPER=TRUE\nSCREEN=FALSE\t',
         'TITLE TITLE="evaporation" ', 'PRINT ALL=FALSE FILE="film.txt" ',
         'ETCH OXTHI=.03um\t', 'END \t',
+        'OXIDIZE TIME=5min TEMP=950oC\t', 'GRID XMAX=.5um\nDXSI=.005um ',
+        'DEPOSIT OXTHI=.08um\t', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
+        'TITLE TITLE="annealing" ', 'PRINT ALL=TRUE FILE="anneal.txt"\t',
+        'ETCH OXTHI=.04um\t', 'END  ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
