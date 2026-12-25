@@ -1,0 +1,49 @@
+{
+  "format": "VLSI.sic-contact-iv/1",
+  "areaCm2": 0.0027,
+  "temperatureK": 300,
+  "richardsonAcm2K2": 146,
+  "ideality": 1.08,
+  "points": [
+    {
+      "currentA": 1e-10,
+      "voltageV": 0.436404323364
+    },
+    {
+      "currentA": 1e-09,
+      "voltageV": 0.500292879121
+    },
+    {
+      "currentA": 1e-08,
+      "voltageV": 0.564881584388
+    },
+    {
+      "currentA": 1e-07,
+      "voltageV": 0.628821748026
+    },
+    {
+      "currentA": 1e-06,
+      "voltageV": 0.6935764917
+    },
+    {
+      "currentA": 1e-05,
+      "voltageV": 0.757827035379
+    },
+    {
+      "currentA": 0.0001,
+      "voltageV": 0.823635579058
+    },
+    {
+      "currentA": 0.001,
+      "voltageV": 0.904374122737
+    },
+    {
+      "currentA": 0.005,
+      "voltageV": 1.021009886391
+    },
+    {
+      "currentA": 0.01,
+      "voltageV": 1.130562666416
+    }
+  ]
+}

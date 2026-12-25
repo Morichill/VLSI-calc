@@ -6,13 +6,16 @@ const sicRefs=[
  ['Ti / 4H-SiC',1.27,0,146,.0027],
  ['Ni₂Si / 4H-SiC',1.60,0,146,.0027]
 ];
+function sicThermionicSaturation(area,richardson,T,barrier,thermalVoltage){
+ return area*richardson*T*T*Math.exp(-barrier/thermalVoltage);
+}
 function sicBarrier(p){
  const k=8.617333262145e-5,I=p.uA*1e-6,G=p.G*1e-6,C=p.C*1e-9;
  const lo=p.T-10,hi=p.T+10;
  function diode(T,current=I){
   const u=k*T,phi=p.phi-p.sigma**2/(2*u);
   labCheck(phi>0,'Нефизический барьер|Nonphysical barrier|无效势垒');
-  const Is=p.area*p.A*T*T*Math.exp(-phi/u);
+  const Is=sicThermionicSaturation(p.area,p.A,T,phi,u);
   const ratio=current/Is,ln=Math.log1p(ratio);
   const slope=2/T+phi/(u*T)-p.sigma**2/(2*u*u*T);
   const V=p.n*u*ln+current*p.R;

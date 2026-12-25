@@ -258,6 +258,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#mosInterfaceLab');
     assert(await page.isVisible('#mosInterfaceSummary'));
     assert.equal(await page.locator('#mosInterfaceResiduals tbody tr').count(),2);
+    await page.click('#sicContactFitLab');
+    assert(await page.isVisible('#sicContactFitSummary'));
+    assert.equal(await page.locator('#sicContactFitRegions p').count(),2);
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');
