@@ -1,0 +1,9 @@
+{
+  "format":"VLSI.magnetron-geometry/1",
+  "target":{"radiusMm":12,"xMm":0,"yMm":0,"heightMm":20,"exponent":1,"rateNmMm2S":1000},
+  "substrate":{"spanMm":24,"trenchWidthMm":6,"trenchDepthMm":4},
+  "durationS":60,
+  "grid":17,
+  "radialBins":12,
+  "azimuthBins":48
+}

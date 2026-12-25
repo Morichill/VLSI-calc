@@ -97,6 +97,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#carbonizeBudgetLab');
     assert((await page.innerText('#carbonBudgetSummary')).includes('5.53048'));
     assert.equal(await page.locator('#carbonBudgetProfile tbody tr').count(),2);
+    await page.click('#magnetronGeometryLab');
+    assert.equal(await page.locator('#magnetronMaps svg').count(),3);
+    assert(await page.isEnabled('#sheetCSV'));
     await page.click('#sectionStatsLab');
     assert.equal(await page.locator('#sectionStats_metric option').count(),20);
     await page.selectOption('#sectionStats_metric','grain');
