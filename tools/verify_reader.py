@@ -123,6 +123,10 @@ def verify():
         'ETCH OXTHI=.045um ', 'TITLE TITLE="bolometer membrane"\t',
         'PLOT PAPER=TRUE\nSCREEN=FALSE ', 'PRINT ALL=TRUE FILE="membrane.txt" ',
         'OXIDIZE TEMP=1000oC\nTIME=3min ', 'END \t ',
+        'GRID XMAX=7um\nDXSI=.1um ', 'SUBSTR ORNT=111\nELEM=P ',
+        'SUBSTR CONC=8e15cm^-3\t', 'TITLE TITLE="power diode" ',
+        'PLOT PAPER=FALSE\nSCREEN=TRUE\t', 'PRINT ALL=TRUE FILE="power-diode.txt"\t',
+        'DEPOSIT OXTHI=.12um ', 'END \t\t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
