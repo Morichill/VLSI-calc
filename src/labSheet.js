@@ -26,10 +26,13 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   }
   svg+=txt(413,249,xlabel)+txt(10,18,ylabel,'start');
   if(mark>=a&&mark<=b)svg+='<path d="M'+X(mark)+' 38V206" stroke="#bd590b" stroke-dasharray="5 3"/>';
-  lines.forEach(([k,label],j)=>{
+  lines.forEach(([k,label,style],j)=>{
     const color=labColors[j%labColors.length],left=170+j*580/lines.length;
-    svg+='<path d="M'+left+' 15h20" stroke="'+color+'" stroke-width="3"/>'+txt(left+24,19,label,'start')+
-      '<polyline stroke="'+color+'" stroke-width="2" fill="none" points="'+rows.filter(v=>Number.isFinite(v[k])).map(r=>X(r[x]).toFixed(2)+','+Y(r[k]).toFixed(2)).join(' ')+'"/>';
+    const data=rows.filter(v=>Number.isFinite(v[k]));
+    const dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="'+color+'"/>';
+    svg+=(style==='points'?dot(left+10,15):'<path d="M'+left+' 15h20" stroke="'+color+'" stroke-width="3"/>')+txt(left+24,19,label,'start')+
+      (style==='points'?data.map(r=>dot(X(r[x]).toFixed(2),Y(r[k]).toFixed(2))).join(''):
+       '<polyline stroke="'+color+'" stroke-width="2" fill="none" points="'+data.map(r=>X(r[x]).toFixed(2)+','+Y(r[k]).toFixed(2)).join(' ')+'"/>');
   });
   return svg+'</svg>';
 }

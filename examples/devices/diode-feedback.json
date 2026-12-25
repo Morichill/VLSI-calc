@@ -1,0 +1,14 @@
+{
+  "format": "VLSI.diode-feedback/1",
+  "ambientK": 300,
+  "loadResistanceOhm": 1,
+  "thermalResistanceKW": 140,
+  "voltageV": [0, 0.4, 0.8, 1.2, 1.6, 2],
+  "iv": [
+    {"temperatureK": 300, "currentA": [0, 0.01, 0.02, 0.03, 0.04, 0.05]},
+    {"temperatureK": 320, "currentA": [0, 0.01, 0.02, 0.03, 0.04, 0.05]},
+    {"temperatureK": 360, "currentA": [0, 0.34, 0.68, 1.02, 1.36, 1.7]},
+    {"temperatureK": 460, "currentA": [0, 0.36, 0.72, 1.08, 1.44, 1.8]}
+  ],
+  "supplySweep": {"minV": 0.5, "maxV": 2, "points": 61}
+}

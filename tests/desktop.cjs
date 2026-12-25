@@ -264,6 +264,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#bolometerMembraneLab');
     assert(await page.isVisible('#bolometerSummary'));
     assert.equal(await page.locator('#bolometerLosses tbody tr').count(),3);
+    await page.click('#diodeFeedbackLab');
+    assert(await page.isVisible('#diodeFeedbackSummary'));
+    assert.equal(await page.locator('#diodeFeedbackPoints tbody tr').count(),129);
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');
