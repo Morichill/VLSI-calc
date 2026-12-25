@@ -772,3 +772,7 @@ Eight comparisons add oxidation mode and temperature continuations, zero deposit
 ### Deposition-related continuation coverage · 0.74.20
 
 Eight additional EOF cases cover grid dimensions, epitaxy continuation, zero deposited thickness, etch suffixes and print controls. The original and portable diagnostic mode agree on 206 inputs, 271 command records and 168 packed fields in successful cases.
+
+### Epitaxy and evaporation command inputs · 0.74.21
+
+Eight additional raw EOF comparisons cover grid and epitaxy units, print settings and end-of-file delimiters. The corpus now compares 214 inputs, 278 command records and 168 packed fields in successful cases.
