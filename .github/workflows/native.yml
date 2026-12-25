@@ -78,6 +78,7 @@ jobs:
           node tests/sic_contact_fit.cjs
           node tests/bolometer_membrane.cjs
           node tests/diode_feedback.cjs
+          node tests/mos_self_heat.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
@@ -91,7 +92,8 @@ jobs:
           uname -m
           python tools/desktop.py "linux-$VLSI_ARCH"
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth ./dist/*.deb
+          sudo apt-get install -y xvfb xauth ngspice ./dist/*.deb
+          node tests/mos_self_heat.cjs --spice
           xvfb-run -a node tests/desktop.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP"
           sudo apt-get remove -y vlsi-studio
       - name: Install and start Windows package

@@ -267,6 +267,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#diodeFeedbackLab');
     assert(await page.isVisible('#diodeFeedbackSummary'));
     assert.equal(await page.locator('#diodeFeedbackPoints tbody tr').count(),129);
+    await page.click('#mosSelfHeatLab');
+    assert(await page.isVisible('#mosSelfHeatSummary'));
+    assert.equal(await page.locator('#mosSelfHeatMap rect').count(),561);
+    assert(await page.isEnabled('#mosSelfHeatSpice'));
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');

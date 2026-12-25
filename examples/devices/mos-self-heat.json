@@ -1,0 +1,15 @@
+{
+  "format": "VLSI.mos-self-heat/1",
+  "ambientK": 300,
+  "maxTemperatureK": 375,
+  "thresholdV": 2,
+  "beta300AV2": 1.5,
+  "mobilityExponent": 1.5,
+  "heatingEnabled": true,
+  "foster": [
+    {"resistanceKW": 0.6, "timeS": 0.0007},
+    {"resistanceKW": 1.4, "timeS": 0.045}
+  ],
+  "gate": {"minV": 1, "maxV": 6, "points": 11},
+  "drain": {"minV": 0, "maxV": 5, "points": 51}
+}
