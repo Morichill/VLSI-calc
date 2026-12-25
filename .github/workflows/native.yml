@@ -76,6 +76,7 @@ jobs:
           node tests/grain_texture.cjs
           node tests/mos_interface.cjs
           node tests/sic_contact_fit.cjs
+          node tests/bolometer_membrane.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

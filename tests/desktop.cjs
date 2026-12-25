@@ -261,6 +261,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sicContactFitLab');
     assert(await page.isVisible('#sicContactFitSummary'));
     assert.equal(await page.locator('#sicContactFitRegions p').count(),2);
+    await page.click('#bolometerMembraneLab');
+    assert(await page.isVisible('#bolometerSummary'));
+    assert.equal(await page.locator('#bolometerLosses tbody tr').count(),3);
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');

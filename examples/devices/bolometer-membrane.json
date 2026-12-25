@@ -1,0 +1,26 @@
+{
+  "format": "VLSI.bolometer-membrane/1",
+  "widthUm": 25,
+  "lengthUm": 25,
+  "ambientK": 300,
+  "couplingWK": 3e-7,
+  "otherLossWK": {"absorber": 1e-8, "sensor": 2e-8},
+  "layers": [
+    {"node": "absorber", "thicknessNm": 75, "heatCapacityJm3K": 3000000, "n": 2.4, "k": 1.2},
+    {"node": "sensor", "thicknessNm": 150, "heatCapacityJm3K": 2600000, "n": 2.6, "k": 0.06},
+    {"node": "sensor", "thicknessNm": 450, "heatCapacityJm3K": 1900000, "n": 1.9, "k": 0}
+  ],
+  "supports": [
+    {"node": "sensor", "count": 2, "widthUm": 1.4, "thicknessUm": 0.35, "lengthUm": 28, "conductivityWmK": 2.4}
+  ],
+  "spectrum": [
+    {"wavelengthUm": 8, "irradianceWm2Um": 1.8},
+    {"wavelengthUm": 9, "irradianceWm2Um": 2.6},
+    {"wavelengthUm": 10, "irradianceWm2Um": 3.2},
+    {"wavelengthUm": 11, "irradianceWm2Um": 3.1},
+    {"wavelengthUm": 12, "irradianceWm2Um": 2.8},
+    {"wavelengthUm": 13, "irradianceWm2Um": 2.5},
+    {"wavelengthUm": 14, "irradianceWm2Um": 2}
+  ],
+  "calibrationBand": {"minHz": 1, "maxHz": 10000, "points": 61}
+}
