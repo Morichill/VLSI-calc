@@ -792,3 +792,7 @@ Eight raw EOF comparisons add interface-charge parameters, oxide deposition thic
 ### Contact study parser inputs · 0.74.25
 
 Eight raw EOF comparisons exercise substrate concentration and orientation, fixed interface charge, oxide thickness and plot/print fields. The corpus now compares 246 inputs, 306 command records and 168 packed fields in successful cases. The native print job comparison still passes 120 traces.
+
+### Membrane study parser inputs · 0.74.26
+
+Eight raw EOF comparisons exercise thin oxide deposition and etch, grid pitch, oxidation, and plot or print commands. The corpus now compares 254 inputs, 313 command records and 168 packed fields in successful cases. There are also 120 matching Win386 print job traces.

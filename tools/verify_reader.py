@@ -119,6 +119,10 @@ def verify():
         'DOCUMENT NSS=9e9cm^-2\t', 'TITLE TITLE="SiC contact IV" ',
         'PLOT SCREEN=TRUE\nPAPER=FALSE ', 'PRINT ALL=FALSE FILE="schottky.txt"\t',
         'DEPOSIT OXTHI=.002um ', 'END  \t',
+        'GRID XMAX=.25um\nDXSI=.005um ', 'DEPOSIT OXTHI=.15um\t',
+        'ETCH OXTHI=.045um ', 'TITLE TITLE="bolometer membrane"\t',
+        'PLOT PAPER=TRUE\nSCREEN=FALSE ', 'PRINT ALL=TRUE FILE="membrane.txt" ',
+        'OXIDIZE TEMP=1000oC\nTIME=3min ', 'END \t ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
