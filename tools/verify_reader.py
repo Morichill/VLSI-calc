@@ -135,6 +135,10 @@ def verify():
         'GRID XMAX=1.8um\nDXSI=.018um ', 'SUBSTR ELEM=B\nCONC=5e16cm^-3 ',
         'PLOT PAPER=FALSE SCREEN=TRUE ', 'PRINT ALL=FALSE\nFILE="noise.txt"\t',
         'DEPOSIT OXTHI=.035um ', 'END \t\t ',
+        'GRID XMAX=1.6um\nDXSI=.016um ', 'DOCUMENT NSS=9e10cm^-2\t',
+        'SUBSTR CONC=6e15cm^-3\nELEM=P ', 'TITLE TITLE="photodiode ac" ',
+        'DEPOSIT OXTHI=.018um\t', 'PLOT PAPER=TRUE\nSCREEN=TRUE ',
+        'PRINT ALL=TRUE FILE="photodiode.txt"\t', 'END \t \t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

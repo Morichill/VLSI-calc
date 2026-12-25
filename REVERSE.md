@@ -808,3 +808,7 @@ Eight raw EOF comparisons exercise substrate and interface charge, oxide thickne
 ### Contact noise study parser inputs · 0.74.29
 
 Eight raw EOF comparisons exercise substrate concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 278 inputs, 334 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### Photodiode AC study parser inputs · 0.74.30
+
+Eight raw EOF comparisons exercise substrate concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 286 inputs, 341 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
