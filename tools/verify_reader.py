@@ -131,6 +131,10 @@ def verify():
         'SUBSTR CONC=2e16cm^-3\nORNT=100 ', 'DEPOSIT OXTHI=.025um\t',
         'TITLE TITLE="MOS self heating" ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
         'PRINT ALL=FALSE FILE="mos-heat.txt" ', 'END\t  ',
+        'TITLE TITLE="contact noise"\t', 'DOCUMENT NSS=4e11cm^-2 ',
+        'GRID XMAX=1.8um\nDXSI=.018um ', 'SUBSTR ELEM=B\nCONC=5e16cm^-3 ',
+        'PLOT PAPER=FALSE SCREEN=TRUE ', 'PRINT ALL=FALSE\nFILE="noise.txt"\t',
+        'DEPOSIT OXTHI=.035um ', 'END \t\t ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

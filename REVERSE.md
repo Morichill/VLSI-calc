@@ -804,3 +804,7 @@ Eight raw EOF comparisons exercise substrate and concentration, grid spacing, ox
 ### MOSFET self-heating study parser inputs · 0.74.28
 
 Eight raw EOF comparisons exercise substrate and interface charge, oxide thickness, grid and output commands. The corpus now compares 270 inputs, 327 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### Contact noise study parser inputs · 0.74.29
+
+Eight raw EOF comparisons exercise substrate concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 278 inputs, 334 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
