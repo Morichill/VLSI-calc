@@ -255,6 +255,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#sheetResult svg').count(),3);
     await page.click('#close');
     await page.click('#devices');
+    await page.click('#mosInterfaceLab');
+    assert(await page.isVisible('#mosInterfaceSummary'));
+    assert.equal(await page.locator('#mosInterfaceResiduals tbody tr').count(),2);
+    await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');
     assert(await page.isEnabled('#sheetJSON'));

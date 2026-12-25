@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const body=['labSheet','coatings','transport','physics','devices','gateCap','mosInterface']
+ .map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n');
+const [read,solve,baseline]=Function('strings','$',body+'\nreturn [readMosInterface,solveMosInterface,gateCapModel]')({},()=>({}));
+const p=read(fs.readFileSync('examples/devices/mos-interface.json','utf8'));
+const run=spec=>solve(JSON.stringify(spec));
+assert.throws(()=>run({...p,oxideNm:undefined}),{message:'oxideNm'});
+assert.throws(()=>run({...p,frequenciesHz:[100,100]}),{message:'frequenciesHz'});
+assert.throws(()=>run({...p,trapDensityCm2Ev:undefined}),{message:'trapDensityCm2Ev'});
+const no=run({...p,trapDensityCm2Ev:0});
+assert(no.rows.every(r=>r.baselineFcm2===r.capacitanceFcm2&&r.conductanceScm2===0));
+const old=baseline({T:300,N:-1e16,tox:10,gate:'Al',Nf:1e11,Dit:0});
+assert.equal(no.rows[0].capacitanceFcm2,old.solve(-1).HF);
+const r=run(p),atZero=r.rows.filter(v=>v.voltageV===0),ox=r.oxideCapacitanceFcm2;
+assert(atZero[0].capacitanceFcm2>atZero[2].capacitanceFcm2);
+const hf=baseline({T:300,N:-1e16,tox:10,gate:'Al',Nf:1e11,Dit:1e12}).solve(0).HF;
+const Cs=ox*hf/(ox-hf),q=1.602176634e-19;
+const w=2*Math.PI*100*.0001,cp=Cs+q*1e12/(1+w*w),gp=q*1e12*w/(1+w*w);
+const expected=ox-ox*ox*(ox+cp)/((ox+cp)**2+gp*gp);
+assert(Math.abs(atZero[0].capacitanceFcm2-expected)<1e-20);
+assert.equal(r.residuals[1].residualFcm2,1.2e-7-atZero[0].capacitanceFcm2);
+console.log('MOS interface schema, zero-density baseline and complex-series reference passed');

@@ -1,0 +1,14 @@
+{
+  "format":"VLSI.mos-interface/1",
+  "temperatureK":300,
+  "oxideNm":10,
+  "dopingCm3":-1e16,
+  "gate":"Al",
+  "fixedChargeCm2":1e11,
+  "trapDensityCm2Ev":1e12,
+  "trapTimeS":0.0001,
+  "frequenciesHz":[100,10000,1000000],
+  "sweep":{"minV":-1,"maxV":1,"points":101},
+  "observations":[{"frequencyHz":100,"voltageV":-0.6,"capacitanceFcm2":1.5e-7},
+                  {"frequencyHz":100,"voltageV":0,"capacitanceFcm2":1.2e-7}]
+}

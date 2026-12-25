@@ -74,6 +74,7 @@ jobs:
           node tests/ebeam_rotation.cjs
           node tests/porous_densification.cjs
           node tests/grain_texture.cjs
+          node tests/mos_interface.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

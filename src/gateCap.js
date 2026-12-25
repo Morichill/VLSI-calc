@@ -1,10 +1,5 @@
 'use strict';
-deviceLab({name:'gateCap',title:'МОП-конденсатор|MOS capacitor|MOS 电容',
- hint:'N положительно для n-Si. Из этапа берутся оксид, объёмное легирование последнего узла, пороги ICECREM. Однородный Si, статистика Больцмана. Высокая частота — замороженные ловушки и ограничение ширины обеднения при 2φF. Dit извлекается в середине обеднения. A, D, I — накопление, обеднение, инверсия.|Positive N for n-Si. Stage supplies oxide, last-node bulk doping and ICECREM thresholds. Uniform Boltzmann Si. High frequency freezes traps and caps depletion at 2φF. Dit extracted at mid-depletion. A, D, I denote accumulation, depletion and inversion.|正 N 表示 n 型硅。工步提供氧化层厚度、末节点掺杂和 ICECREM 阈值。均匀硅采用玻尔兹曼统计。高频下陷阱冻结，耗尽宽度限制在 2φF。耗尽中点提取 Dit。A、D、I 分别为积累、耗尽和反型。',
- fields:[dvRoute,phTemp,['N','N, cm⁻³',-1e16,-1e21,1e21],['tox','SiO₂, nm',10,.2,500],['gate','Затвор|Gate|栅极',[['Al','Al'],['n','n⁺'],['p','p⁺']]],['Nf','Qf/q, cm⁻²',1e11,-1e13,1e13],['Dit','Dit, cm⁻² eV⁻¹',1e11,0,1e14],['V','Vg, V',1,-20,20]],
- run({source,T,N,tox,gate,Nf,Dit,V}){
-  const route=source==='route'?dvProfile():null;
-  if(route){N=route.rows.at(-1).N;tox=route.ox*1000}
+function gateCapModel({T,N,tox,gate,Nf,Dit}){
   const {ni,Eg,Nc,Nv}=phSi(T),vt=trKB*T,eps=11.7*phEps,M=Math.abs(N),s=-Math.sign(N);
   labCheck(M>ni&&tox>0,'Нужны оксид и легированный кремний.|Oxide and doped silicon required.|需要氧化层和掺杂硅。');
   const phi=vt*Math.log(M/ni),Cox=3.9*phEps/(tox*1e-7),Cit=phQ*Dit,shift=-phQ*Nf/Cox;
@@ -34,9 +29,19 @@ deviceLab({name:'gateCap',title:'МОП-конденсатор|MOS capacitor|MOS
   }
   const span=2*vt+Math.max(2,2*phi+1);
   const solve=v=>point(phRoot(z=>s*(voltage(z)-v),-span,span));
+  return {Cox,shift,Vfb,Vth,phi,thresholds,solve,extracted:point(phi).highLow};
+}
+deviceLab({name:'gateCap',title:'МОП-конденсатор|MOS capacitor|MOS 电容',
+ hint:'N положительно для n-Si. Из этапа берутся оксид, объёмное легирование последнего узла, пороги ICECREM. Однородный Si, статистика Больцмана. Высокая частота — замороженные ловушки и ограничение ширины обеднения при 2φF. Dit извлекается в середине обеднения. A, D, I — накопление, обеднение, инверсия.|Positive N for n-Si. Stage supplies oxide, last-node bulk doping and ICECREM thresholds. Uniform Boltzmann Si. High frequency freezes traps and caps depletion at 2φF. Dit extracted at mid-depletion. A, D, I denote accumulation, depletion and inversion.|正 N 表示 n 型硅。工步提供氧化层厚度、末节点掺杂和 ICECREM 阈值。均匀硅采用玻尔兹曼统计。高频下陷阱冻结，耗尽宽度限制在 2φF。耗尽中点提取 Dit。A、D、I 分别为积累、耗尽和反型。',
+ fields:[dvRoute,phTemp,['N','N, cm⁻³',-1e16,-1e21,1e21],['tox','SiO₂, nm',10,.2,500],['gate','Затвор|Gate|栅极',[['Al','Al'],['n','n⁺'],['p','p⁺']]],['Nf','Qf/q, cm⁻²',1e11,-1e13,1e13],['Dit','Dit, cm⁻² eV⁻¹',1e11,0,1e14],['V','Vg, V',1,-20,20]],
+ run({source,T,N,tox,gate,Nf,Dit,V}){
+  const route=source==='route'?dvProfile():null;
+  if(route){N=route.rows.at(-1).N;tox=route.ox*1000}
+  const {solve,...model}=gateCapModel({T,N,tox,gate,Nf,Dit});
+  const {Vfb,Vth}=model;
   const lo=Math.min(Vfb,Vth,V)-1,hi=Math.max(Vfb,Vth,V)+1;
   const rows=trGrid(241,i=>solve(lo+(hi-lo)*i/240));
-  return {rows,Cox,shift,Vfb,Vth,phi,thresholds,original:route?.vth??null,N,tox,stage:route?.stage??null,point:solve(V),extracted:point(phi).highLow};
+  return {rows,...model,original:route?.vth??null,N,tox,stage:route?.stage??null,point:solve(V)};
  },
  view(r){return labMetrics({'№':r.stage,'SiO₂, nm':r.tox,'N, cm⁻³':r.N,'Cox, F/cm²':r.Cox,'Vfb, V':r.Vfb,'ΔVf, V':r.shift,'Vth, V':r.Vth,'ψs, V':r.point.psi,'Qinv, C/cm²':r.point.Qinv,'Dit H/L':r.extracted,'A/D/I':r.point.mode})+
  labMetrics({'Al, V':r.thresholds.Al,'n⁺':r.thresholds.n,'p⁺':r.thresholds.p,...(r.original?{'UTH Al':r.original[0],'UTH n⁺':r.original[1],'UTH p⁺':r.original[2]}:{})})+
