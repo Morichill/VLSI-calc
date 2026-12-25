@@ -106,6 +106,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#porousDensificationLab');
     assert((await page.innerText('#densificationSummary')).includes('75'));
     assert(await page.isEnabled('#densificationLayer'));
+    await page.click('#grainTextureLab');
+    assert(await page.isVisible('#grainTextureMap'));
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#sectionStatsLab');
     assert.equal(await page.locator('#sectionStats_metric option').count(),20);
     await page.selectOption('#sectionStats_metric','grain');

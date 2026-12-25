@@ -1,0 +1,10 @@
+{
+  "format":"VLSI.grain-texture/1",
+  "referenceK":1000,
+  "activationEv":1.1,
+  "orientations":[{"id":"o100","growthNm2S":100},{"id":"o111","growthNm2S":25}],
+  "cohorts":[{"orientation":"o100","diameterNm":20,"countFraction":0.6},{"orientation":"o111","diameterNm":30,"countFraction":0.4}],
+  "profile":[{"timeS":0,"temperatureK":1000},{"timeS":10,"temperatureK":1000}],
+  "stepsPerInterval":20,
+  "sizeBins":16
+}
