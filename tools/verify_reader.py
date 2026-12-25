@@ -95,6 +95,10 @@ def verify():
         'DEPOSIT OXTHI=0um\t', 'ETCH OXTHI=.02um ', 'ETCH OXTHI=.02um\nEND',
         'GRID XMAX=1.5um\nDXSI=.01um\t', 'PLOT PAPER=TRUE\nSCREEN=TRUE ',
         'PRINT FILE="conversion.txt"\t',
+        'GRID XMAX=1um DXSI=.01um ', 'EPITAXY ELEM=Ge\nGROWTHR=.2um/min ',
+        'DEPOSIT OXTHI=0um ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
+        'TITLE TITLE="magnetron" ', 'PRINT ALL=TRUE FILE="pvd.txt" ',
+        'ETCH OXTHI=.02um\t', 'END\t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

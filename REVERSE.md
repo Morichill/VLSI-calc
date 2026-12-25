@@ -768,3 +768,7 @@ Eight additional cases cover EPITAXY growth-rate and dopant-pressure suffixes, D
 ### Oxidation and etch fields at raw EOF · 0.74.19
 
 Eight comparisons add oxidation mode and temperature continuations, zero deposition thickness, etch termination, grid spacing and print settings. The differential corpus compares 198 inputs, 264 command records and 168 packed fields in successful cases.
+
+### Deposition-related continuation coverage · 0.74.20
+
+Eight additional EOF cases cover grid dimensions, epitaxy continuation, zero deposited thickness, etch suffixes and print controls. The original and portable diagnostic mode agree on 206 inputs, 271 command records and 168 packed fields in successful cases.
