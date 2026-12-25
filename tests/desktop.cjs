@@ -271,6 +271,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#mosSelfHeatSummary'));
     assert.equal(await page.locator('#mosSelfHeatMap rect').count(),561);
     assert(await page.isEnabled('#mosSelfHeatSpice'));
+    await page.click('#contactNoiseLab');
+    assert(await page.isVisible('#contactNoiseSummary'));
+    assert.equal(await page.locator('#sheetResult svg').count(),3);
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');

@@ -1,0 +1,68 @@
+{
+  "format": "VLSI.contact-noise/1",
+  "temperatureK": 300,
+  "biasV": 0.1,
+  "band": {
+    "minHz": 2,
+    "maxHz": 1000
+  },
+  "cornerHz": 60,
+  "spectrum": [
+    {
+      "frequencyHz": 1,
+      "psdA2PerHz": 8.699861149680644e-23
+    },
+    {
+      "frequencyHz": 2,
+      "psdA2PerHz": 4.699445061043285e-23
+    },
+    {
+      "frequencyHz": 4,
+      "psdA2PerHz": 2.697787610619469e-23
+    },
+    {
+      "frequencyHz": 8,
+      "psdA2PerHz": 1.691266375545852e-23
+    },
+    {
+      "frequencyHz": 15,
+      "psdA2PerHz": 1.203921568627451e-23
+    },
+    {
+      "frequencyHz": 30,
+      "psdA2PerHz": 8.666666666666666e-24
+    },
+    {
+      "frequencyHz": 60,
+      "psdA2PerHz": 5.833333333333332e-24
+    },
+    {
+      "frequencyHz": 120,
+      "psdA2PerHz": 3.666666666666667e-24
+    },
+    {
+      "frequencyHz": 240,
+      "psdA2PerHz": 2.627450980392157e-24
+    },
+    {
+      "frequencyHz": 480,
+      "psdA2PerHz": 2.243589743589743e-24
+    },
+    {
+      "frequencyHz": 750,
+      "psdA2PerHz": 2.138463169051404e-24
+    },
+    {
+      "frequencyHz": 1000,
+      "psdA2PerHz": 2.097935432443205e-24
+    },
+    {
+      "frequencyHz": 1500,
+      "psdA2PerHz": 2.061320553780617e-24
+    },
+    {
+      "frequencyHz": 2000,
+      "psdA2PerHz": 2.044495953641722e-24
+    }
+  ]
+}

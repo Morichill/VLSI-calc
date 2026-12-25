@@ -79,6 +79,7 @@ jobs:
           node tests/bolometer_membrane.cjs
           node tests/diode_feedback.cjs
           node tests/mos_self_heat.cjs
+          node tests/contact_noise.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
