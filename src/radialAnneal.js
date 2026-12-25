@@ -61,4 +61,4 @@ function solveRadialAnneal(raw){
  return {format:'VLSI.radial-anneal-result/1',units:radialAnnealUnits,conditions,radiusMm:radius,temperatureMaps:maps,rows};
 }
 
-if(typeof module!=='undefined')module.exports={readRadialAnneal,solveRadialAnneal};
+if(typeof module!=='undefined')module.exports={readRadialAnneal,solveRadialAnneal,annealBudget,radialKB};

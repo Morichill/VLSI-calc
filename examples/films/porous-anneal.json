@@ -1,0 +1,12 @@
+{
+  "format":"VLSI.porous-densification/1",
+  "material":"SiO2",
+  "initialPorosity":0.4,
+  "initialThicknessNm":100,
+  "solidDensityGcm3":2.2,
+  "boundary":"clamped",
+  "kinetics":{"referenceK":1000,"rateRefS":0.011552453009332421,"activationEv":1.1},
+  "calibration":{"minK":900,"maxK":1100},
+  "profile":[{"timeS":0,"temperatureK":1000},{"timeS":60,"temperatureK":1000}],
+  "stepsPerInterval":24
+}
