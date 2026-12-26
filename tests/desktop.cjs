@@ -277,6 +277,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#photodiodeACLab');
     assert(await page.isVisible('#photodiodeACSummary'));
     assert.equal(await page.locator('#photodiodeACBranches tbody tr').count(),3);
+    await page.click('#piezoresistiveBridgeLab');
+    assert(await page.isVisible('#piezoresistiveSummary'));
+    assert.equal(await page.locator('#piezoresistiveArms tbody tr').count(),4);
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');

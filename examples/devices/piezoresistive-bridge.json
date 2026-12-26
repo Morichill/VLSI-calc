@@ -1,0 +1,20 @@
+{
+  "format": "VLSI.piezoresistive-bridge/1",
+  "supplyV": 5,
+  "crystalAngleDeg": 0,
+  "response": [[100, -30, 0], [-30, 100, 0], [0, 0, 60]],
+  "field": {
+    "xUm": [0, 100],
+    "yUm": [0, 100],
+    "strain": [
+      [[0.0001, 0, 0], [0.0001, 0, 0]],
+      [[0.0001, 0, 0], [0.0001, 0, 0]]
+    ]
+  },
+  "arms": [
+    {"resistanceOhm": 1000, "xUm": 25, "yUm": 25, "lengthUm": 20, "angleDeg": 0},
+    {"resistanceOhm": 1000, "xUm": 25, "yUm": 75, "lengthUm": 20, "angleDeg": 90},
+    {"resistanceOhm": 1000, "xUm": 75, "yUm": 25, "lengthUm": 20, "angleDeg": 90},
+    {"resistanceOhm": 1000, "xUm": 75, "yUm": 75, "lengthUm": 20, "angleDeg": 0}
+  ]
+}

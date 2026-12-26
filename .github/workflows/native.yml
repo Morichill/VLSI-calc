@@ -81,6 +81,7 @@ jobs:
           node tests/mos_self_heat.cjs
           node tests/contact_noise.cjs
           node tests/photodiode_ac.cjs
+          node tests/piezoresistive_bridge.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
