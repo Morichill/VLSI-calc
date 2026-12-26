@@ -167,6 +167,10 @@ def verify():
         'TITLE TITLE="monte carlo"\t', 'DOCUMENT NSS=5e9cm^-2 ',
         'DEPOSIT OXTHI=.03um ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
         'PRINT ALL=FALSE FILE="mc.txt"\t', 'END  \t  ',
+        'GRID XMAX=1.4um\nDXSI=.014um ', 'SUBSTR ORNT=111\nCONC=5e16cm^-3 ',
+        'TITLE TITLE="global sensitivity"\t', 'DOCUMENT NSS=7e9cm^-2 ',
+        'DEPOSIT OXTHI=.018um ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
+        'PRINT ALL=TRUE FILE="sobol.txt"\t', 'END \t \t ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
