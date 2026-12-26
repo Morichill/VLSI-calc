@@ -1,0 +1,21 @@
+{
+  "format": "VLSI.model-corners/1",
+  "revision": "demo_v1",
+  "seed": 2026,
+  "samples": 256,
+  "maxCorners": 6,
+  "supplyV": 1.2,
+  "distributions": {
+    "thresholdV": {"type": "triangular", "min": 0.35, "nominal": 0.48, "max": 0.63},
+    "betaAV2": {"type": "uniform", "min": 0.00055, "nominal": 0.00075, "max": 0.00095},
+    "loadPf": {"type": "triangular", "min": 0.12, "nominal": 0.2, "max": 0.35}
+  },
+  "targets": [
+    {"metric": "currentA", "tail": "low", "probability": 0.05, "tolerance": 0.015},
+    {"metric": "currentA", "tail": "high", "probability": 0.05, "tolerance": 0.015},
+    {"metric": "delayS", "tail": "low", "probability": 0.05, "tolerance": 0.015},
+    {"metric": "delayS", "tail": "high", "probability": 0.05, "tolerance": 0.015},
+    {"metric": "energyJ", "tail": "low", "probability": 0.05, "tolerance": 0.015},
+    {"metric": "energyJ", "tail": "high", "probability": 0.05, "tolerance": 0.015}
+  ]
+}

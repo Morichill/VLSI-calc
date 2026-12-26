@@ -83,6 +83,7 @@ jobs:
           node tests/photodiode_ac.cjs
           node tests/piezoresistive_bridge.cjs
           node tests/wafer_variation.cjs
+          node tests/model_corners.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
@@ -98,6 +99,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth ngspice ./dist/*.deb
           node tests/mos_self_heat.cjs --spice
+          node tests/model_corners.cjs --spice
           xvfb-run -a node tests/desktop.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP"
           sudo apt-get remove -y vlsi-studio
       - name: Install and start Windows package

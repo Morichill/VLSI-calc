@@ -285,6 +285,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#waferVariationMaps svg').count(),4);
     await page.selectOption('#waferVariationDie','D09-09');
     assert.equal(await page.locator('#waferVariationMaps rect[stroke-width="2"]').count(),4);
+    await page.click('#modelCornersLab');
+    assert(await page.isVisible('#modelCornersSummary'));
+    assert.equal(await page.locator('#modelCornersCoverage tbody tr').count(),6);
+    assert(await page.isEnabled('#modelCornersSpice'));
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');
