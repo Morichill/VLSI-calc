@@ -1,0 +1,41 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const src=fs.readFileSync('src/waferRegistration.js','utf8');
+const solve=Function(src+'\nreturn solveWaferRegistration')();
+const spec=JSON.parse(fs.readFileSync('examples/devices/wafer-registration.json','utf8'));
+const run=p=>solve(JSON.stringify(p));
+const near=(a,b,tol=1e-10)=>assert(Math.abs(a-b)<tol,a+' ≠ '+b);
+const r=run(spec);
+assert.deepEqual(r.conditions,spec);
+assert.equal(r.uncertainty.inlierCount,6);
+assert.deepEqual(r.rows.filter(row=>!row.inlier).map(row=>row.id),['M7']);
+near(r.transform.rotationDeg,12);
+near(r.transform.scale,1.015);
+near(r.transform.translation[0],1.2);
+near(r.transform.translation[1],-.8);
+near(r.uncertainty.centerSE,0);
+const matrix=r.transform.matrix;
+assert(matrix[0][0]*matrix[1][1]-matrix[0][1]*matrix[1][0]<0);
+for(const row of r.rows){
+ near(matrix[0][0]*row.sourceX+matrix[0][1]*row.sourceY+r.transform.translation[0],row.alignedX);
+ near(matrix[1][0]*row.sourceX+matrix[1][1]*row.sourceY+r.transform.translation[1],row.alignedY);
+}
+const up=run({...spec,sourceAxes:'x-right-y-up',marks:spec.marks.map(m=>({...m,source:[m.source[0],-m.source[1]]}))});
+near(up.transform.rotationDeg,12);
+near(up.transform.scale,1.015);
+assert(up.transform.matrix[1][1]>0);
+const noise=structuredClone(spec);
+noise.marks[0].reference[0]+=.01;
+const perturbed=run(noise);
+assert(perturbed.uncertainty.residualSigma>0);
+const accepted=perturbed.rows.filter(row=>row.inlier);
+const referenceSigma=Math.sqrt(accepted.reduce((s,row)=>s+row.residual**2,0)/(2*accepted.length-4));
+near(perturbed.uncertainty.residualSigma,referenceSigma);
+near(perturbed.uncertainty.centerSE,referenceSigma/Math.sqrt(6));
+assert.throws(()=>run({...spec,sourceAxes:undefined}),{message:'sourceAxes'});
+assert.throws(()=>run({...spec,marks:[...spec.marks,spec.marks[0]]}),{message:'marks.id'});
+assert.throws(()=>run({...spec,sourceAxes:'x-right-y-up'}),{message:'consensus'});
+assert.throws(()=>run({...spec,marks:spec.marks.map(m=>({...m,source:[0,0]}))}),{message:'consensus'});
+console.log('Wafer registration rotation, matrix convention, outlier, uncertainty and input limits passed');

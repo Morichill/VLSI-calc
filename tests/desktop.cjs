@@ -403,6 +403,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#calibrationTransferLab');
     assert(await page.isVisible('#calibrationTransferSummary'));
     assert.equal(await page.locator('#calibrationTransferFolds tbody tr').count(),3);
+    await page.click('#waferRegistrationLab');
+    assert(await page.isVisible('#waferRegistrationSummary'));
+    assert.equal(await page.locator('#waferRegistrationRows tbody tr').count(),7);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
