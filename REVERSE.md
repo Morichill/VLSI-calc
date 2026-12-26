@@ -816,3 +816,7 @@ Eight raw EOF comparisons exercise substrate concentration, interface charge, ox
 ### Piezoresistive bridge study parser inputs · 0.74.31
 
 Eight raw EOF comparisons exercise substrate orientation, interface charge, oxide thickness, grid and output commands. The corpus now compares 294 inputs, 348 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### Wafer variation study parser inputs · 0.74.32
+
+Eight raw EOF comparisons exercise substrate orientation and concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 302 inputs, 355 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.

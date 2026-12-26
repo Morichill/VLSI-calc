@@ -143,6 +143,10 @@ def verify():
         'DOCUMENT NSS=1e10cm^-2\t', 'TITLE TITLE="piezoresistive bridge" ',
         'PLOT PAPER=FALSE\nSCREEN=TRUE\t', 'PRINT ALL=TRUE FILE="bridge.txt" ',
         'DEPOSIT OXTHI=.045um\t', 'END \t  ',
+        'GRID XMAX=3.9um\nDXSI=.039um ', 'SUBSTR ORNT=100\nCONC=2e17cm^-3 ',
+        'TITLE TITLE="wafer variation"\t', 'DOCUMENT NSS=5e9cm^-2 ',
+        'DEPOSIT OXTHI=.006um ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
+        'PRINT ALL=TRUE FILE="wafer.txt"\t', 'END \t\t  ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
