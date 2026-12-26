@@ -1,0 +1,106 @@
+{
+  "format": "VLSI.joint-calibration/1",
+  "referenceK": 600,
+  "maxControlRmseSigma": 1.5,
+  "series": [
+    {
+      "id": "film_A",
+      "split": "fit",
+      "weight": 1,
+      "rateAtReferencePerS": null,
+      "points": [
+        {
+          "temperatureK": 510,
+          "ratePerS": 0.0007306431731083852,
+          "sigmaLn": 0.03
+        },
+        {
+          "temperatureK": 560,
+          "ratePerS": 0.003865475272038114,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 610,
+          "ratePerS": 0.01556303554011348,
+          "sigmaLn": 0.03
+        },
+        {
+          "temperatureK": 660,
+          "ratePerS": 0.05073825250530516,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 710,
+          "ratePerS": 0.1400519658635388,
+          "sigmaLn": 0.03
+        }
+      ]
+    },
+    {
+      "id": "film_B",
+      "split": "fit",
+      "weight": 2,
+      "rateAtReferencePerS": null,
+      "points": [
+        {
+          "temperatureK": 520,
+          "ratePerS": 0.002876525776752961,
+          "sigmaLn": 0.03
+        },
+        {
+          "temperatureK": 570,
+          "ratePerS": 0.01432199702481885,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 620,
+          "ratePerS": 0.05504244401278424,
+          "sigmaLn": 0.03
+        },
+        {
+          "temperatureK": 670,
+          "ratePerS": 0.1730310562483142,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 730,
+          "ratePerS": 0.5560195883248774,
+          "sigmaLn": 0.03
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "split": "control",
+      "weight": 1,
+      "rateAtReferencePerS": 0.024,
+      "points": [
+        {
+          "temperatureK": 530,
+          "ratePerS": 0.003014403049903969,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 580,
+          "ratePerS": 0.01375186210418796,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 630,
+          "ratePerS": 0.05262906332051298,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 680,
+          "ratePerS": 0.1512415628685588,
+          "sigmaLn": 0.04
+        },
+        {
+          "temperatureK": 720,
+          "ratePerS": 0.3408031985409078,
+          "sigmaLn": 0.04
+        }
+      ]
+    }
+  ]
+}

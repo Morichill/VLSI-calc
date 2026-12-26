@@ -370,6 +370,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#solverBench_mode option').count(),20);
     assert(await page.isEnabled('#sheetCSV'));
     assert.equal(await page.locator('#sheetResult svg').count(),4);
+    await page.click('#jointCalibrationLab');
+    assert(await page.isVisible('#jointCalibrationSummary'));
+    assert.equal(await page.locator('#jointCalibrationSeries tbody tr').count(),3);
+    await page.selectOption('#jointCalibrationSelect','film_A');
+    assert.equal(await page.locator('#jointCalibrationPlots svg').count(),2);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
