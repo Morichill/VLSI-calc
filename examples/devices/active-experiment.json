@@ -1,0 +1,16 @@
+{
+  "format": "VLSI.active-experiment/1",
+  "costUnit": "min",
+  "controls": [{"id": "temperature", "unit": "degC"}],
+  "parameters": [
+    {"id": "reference", "mean": 100, "unit": "ohm"},
+    {"id": "slope", "mean": 2, "unit": "ohm"}
+  ],
+  "uncertaintyFactor": [[0, 0], [0, 2]],
+  "candidates": [
+    {"id": "reference_repeat", "settings": [850], "unit": "ohm", "cost": 1, "noiseSigma": 1, "intercept": 0, "sensitivity": [1, 0]},
+    {"id": "hot", "settings": [950], "unit": "ohm", "cost": 2, "noiseSigma": 1, "intercept": 0, "sensitivity": [1, 2]},
+    {"id": "hot_repeat", "settings": [950], "unit": "ohm", "cost": 3, "noiseSigma": 1, "intercept": 0, "sensitivity": [1, 2]},
+    {"id": "cool", "settings": [800], "unit": "ohm", "cost": 1, "noiseSigma": 1, "intercept": 0, "sensitivity": [1, -1]}
+  ]
+}
