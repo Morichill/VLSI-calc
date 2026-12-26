@@ -151,6 +151,10 @@ def verify():
         'TITLE TITLE="model corners"\t', 'DOCUMENT NSS=4e9cm^-2 ',
         'DEPOSIT OXTHI=.004um ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
         'PRINT ALL=FALSE FILE="corners.txt"\t', 'END   \t',
+        'GRID XMAX=1.1um\nDXSI=.011um ', 'SUBSTR ORNT=111\nCONC=8e15cm^-3 ',
+        'TITLE TITLE="joint calibration"\t', 'DOCUMENT NSS=9e9cm^-2 ',
+        'OXIDIZE TEMP=900oC\nTIME=6min ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
+        'PRINT ALL=TRUE FILE="calibration.txt"\t', 'END  \t ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
