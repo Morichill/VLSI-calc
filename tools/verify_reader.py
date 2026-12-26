@@ -183,6 +183,14 @@ def verify():
         'OXIDIZE TEMP=850oC\r\nTIME=10min ',
         'OXIDIZE TEMP=950oC\r\nTIME=10min',
         'TITLE TITLE="experiment = 2"\r\nPRINT FILE="experiment B.txt"\t',
+        'XMODEL MODE="Dry oxidation" MODEL="Deal-Grove oxidation model" ',
+        'XMODEL MODE="Dry oxidation"\r\nMODEL="Power-law oxidation"\t',
+        'XMODEL MODE="Wet oxidation"\nMODEL="Power-law oxidation"',
+        'XMODEL MODE="Dry oxidation" MODEL="Power-law oxidation"\r\nOXIDIZE TEMP=1000oC TIME=10min ',
+        'XMODEL MODE="Dry oxidation" MODEL="invalid variant" ',
+        'XMODEL MODE="Dry oxidation"\nMODEL= ',
+        'OXIDIZE MODE="Dry oxidation"\r\nTEMP=1000oC\nTIME=10min ',
+        'PLOT PAPER=FALSE SCREEN=TRUE\r\nW-RIGHT=2um ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
