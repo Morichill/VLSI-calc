@@ -393,6 +393,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#activeExperimentLab');
     assert(await page.isVisible('#activeExperimentSummary'));
     assert.equal(await page.locator('#activeExperimentQueue tbody tr').count(),4);
+    await page.click('#multiFidelityLab');
+    assert(await page.isVisible('#multiFidelitySummary'));
+    assert.equal(await page.locator('#multiFidelityDelta svg polyline').count(),1);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

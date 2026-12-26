@@ -1,0 +1,50 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const sources=['furnace','multiFidelity'].map(name=>fs.readFileSync('src/'+name+'.js','utf8')).join('\n');
+const solve=Function(sources+'\nreturn solveMultiFidelity')();
+const spec=JSON.parse(fs.readFileSync('examples/devices/multi-fidelity-oxidation.json','utf8'));
+const run=p=>solve(JSON.stringify(p));
+const near=(actual,expected)=>assert(Math.abs(actual-expected)<1e-10,actual+' ≠ '+expected);
+const r=run(spec);
+assert.deepEqual(r.conditions,spec);
+assert.deepEqual(r.overlap,[2,8]);
+assert.equal(r.validation.total,3);
+assert.equal(r.validation.compared,2);
+assert(r.validation.correctedRMSE<r.validation.fastRMSE);
+assert.equal(r.rows.find(row=>row.x===9).correction,null);
+const original=require('../src/oxidationRef.json').filter(p=>p.orientation===100&&p.gas==='Dry'&&p.T_C===1000);
+const sample=(mode,x)=>{
+ const trace=original.find(p=>p.mode===mode).steps;
+ const hi=trace.findIndex(row=>row[0]>=x);
+ const [x0,y0]=trace[hi-1],[x1,y1]=trace[hi];
+ return y0+(y1-y0)/(x1-x0)*(x-x0);
+};
+for(const [x,y] of spec.fast.samples)near(y,sample(1,x));
+for(const [x,y] of [...spec.detailed.samples,...spec.checks])near(y,sample(2,x));
+const delta=x=>sample(2,x)-sample(1,x);
+near(r.rows.find(row=>row.x===3).correction,(2*delta(2)+delta(5))/3);
+near(r.rows.find(row=>row.x===3).corrected,(sample(1,2)+sample(1,4))/2+(2*delta(2)+delta(5))/3);
+
+const equal={...spec,fast:{...spec.fast,samples:[[1,4],[4,10],[9,20]]},
+ detailed:{...spec.detailed,samples:[[2,6],[5,12],[8,18]]},checks:[[3,8],[6,14]]};
+const same=run(equal);
+assert(same.anchors.every(([,delta])=>delta===0));
+assert.equal(same.validation.correctedRMSE,0);
+const clipped=run({...equal,fast:{...equal.fast,samples:[[3,8],[7,16]]}});
+assert.deepEqual(clipped.overlap,[3,7]);
+assert.deepEqual(clipped.anchors,[[3,0],[5,0],[7,0]]);
+const touching=run({...equal,fast:{...equal.fast,samples:[[8,17],[9,20]]}});
+assert.deepEqual(touching.overlap,[8,8]);
+assert.equal(touching.rows.find(row=>row.x===8).corrected,18);
+assert.equal(touching.rows.find(row=>row.x===9).corrected,null);
+const disjoint=run({...equal,fast:{...equal.fast,samples:[[10,22],[12,26]]}});
+assert.equal(disjoint.overlap,null);
+assert(disjoint.rows.every(row=>row.corrected===null));
+assert.equal(disjoint.validation.correctedRMSE,null);
+assert.throws(()=>run({...spec,detailed:undefined}),{message:'detailed.id'});
+assert.throws(()=>run({...spec,detailed:{...spec.detailed,quantityUnit:'um'}}),{message:'detailed.quantityUnit'});
+assert.throws(()=>run({...spec,checks:[[5,9]]}),{message:'checks.0.0'});
+assert.throws(()=>run({...spec,fast:{...spec.fast,samples:[[2,1],[2,2]]}}),{message:'fast.samples.1.0'});
+console.log('Multi-fidelity original traces, corrections, holdout and domain limits passed');

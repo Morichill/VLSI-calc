@@ -91,6 +91,7 @@ jobs:
           node tests/global_sensitivity.cjs
           node tests/robust_optimization.cjs
           node tests/active_experiment.cjs
+          node tests/multi_fidelity.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
