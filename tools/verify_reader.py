@@ -191,6 +191,14 @@ def verify():
         'XMODEL MODE="Dry oxidation"\nMODEL= ',
         'OXIDIZE MODE="Dry oxidation"\r\nTEMP=1000oC\nTIME=10min ',
         'PLOT PAPER=FALSE SCREEN=TRUE\r\nW-RIGHT=2um ',
+        'OPTIMIZE PROFILE=TRUE\r\nMXSTEP=12 ',
+        'OPTIMIZE GLOBAL=TRUE SILENT=TRUE\nACCUR=.05 ',
+        'OPTIMIZE NCALL=8\t',
+        'OPTIMIZE VTH=.7V GATE="N-Poly"\r\nOXTHI=.02um ',
+        'OPTIMIZE CLEAR=TRUE\nMXSTEP= ',
+        'SENSITIV DO=TRUE\r\nSILENT=TRUE\t',
+        'SENSITIV CLEAR=TRUE\nDO=FALSE ',
+        'OPTIMIZE SIGNIF=1e-3\r\nMXSTEP=10\r\nEND ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

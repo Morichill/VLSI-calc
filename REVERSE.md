@@ -856,3 +856,7 @@ Eight raw EOF comparisons exercise macro transitions and rejection of the Studio
 ### Multi-fidelity oxidation input comparison · 0.74.41
 
 Eight raw EOF comparisons exercise XMODEL selection, invalid and missing model arguments, OXIDIZE and PLOT with mixed line endings. The corpus now compares 374 inputs, 422 command records, 170 packed fields and error positions. All 120 Win386 print job traces still pass. The multi-fidelity example samples the original dry Si(100) oxidation histories of XMODEL 1 and 2 at 1000 °C.
+
+### Optimization budget comparison · 0.74.42
+
+Eight raw EOF comparisons exercise OPTIMIZE and SENSITIV options, continuations and rejected or incomplete arguments. The reader corpus covers 382 inputs, 429 command records, 172 packed fields and error positions. The OPTIM verifier adds MXSTEP=4 to the MXSTEP=20 runs and matches 122 optimizer workspace snapshots, directions and stop or bounds states across one to three variables. All 120 Win386 print job traces still pass. The timed search uses a seeded uniform sequence and its own checkpoint format.

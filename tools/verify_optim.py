@@ -36,10 +36,10 @@ def original(state):
 def verify(folder):
     count = 0
     for dim in (1, 2, 3):
-        for goal in ('.03', '.08'):
+        for goal, budget in (('.03', 20), ('.08', 20), ('.08', 4)):
             recipe = ('GRID DXSI=.02 XMAX=3;SUBSTR ELEM=B CONC=1e15' + '[S]' * (dim >= 2)
                       + ';DEPOSIT OXTHI=.05um[S]' + ';ETCH OXTHI=.02um[S]' * (dim == 3)
-                      + ';OPTIMIZE OXTHI=' + goal + 'um MXSTEP=20')
+                      + f';OPTIMIZE OXTHI={goal}um MXSTEP={budget}')
             calls = subprocess.check_output(['node', 'tests/capture.js', folder, recipe], text=True)
             entries = json.loads(subprocess.check_output(['node', '-e', JS, recipe]))
             ids = [i for i, line in enumerate(calls.splitlines()) if json.loads(line)['name'] == 'OPTIM']
