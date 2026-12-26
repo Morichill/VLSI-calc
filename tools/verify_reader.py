@@ -159,6 +159,10 @@ def verify():
         'TITLE TITLE="sensitivity spectrum"\t', 'DOCUMENT NSS=8e9cm^-2 ',
         'DEPOSIT OXTHI=.02um ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
         'PRINT ALL=FALSE FILE="spectrum.txt"\t', 'END  \t  ',
+        'GRID XMAX=1.7um\nDXSI=.017um ', 'SUBSTR ORNT=111\nCONC=7e16cm^-3 ',
+        'TITLE TITLE="likelihood profile"\t', 'DOCUMENT NSS=9e9cm^-2 ',
+        'OXIDIZE TEMP=1000oC\nTIME=7min ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
+        'PRINT ALL=TRUE FILE="profile.txt"\t', 'END  \t \t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
