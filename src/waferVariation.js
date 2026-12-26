@@ -2,15 +2,15 @@
 
 const waferVariationKeys=['oxideNm','dopingCm3','gateLengthNm'];
 
-function waferVariationMix(correlation){
- const L=[[0,0,0],[0,0,0],[0,0,0]];
- for(let i=0;i<3;i++)for(let j=0;j<=i;j++){
+function correlationCholesky(correlation,error='correlation'){
+ const n=correlation.length,L=Array.from({length:n},()=>Array(n).fill(0));
+ for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
   const value=correlation[i][j]-L[i].slice(0,j).reduce((sum,v,k)=>sum+v*L[j][k],0);
   if(i===j){
-   if(value< -1e-12)throw Error('correlation');
+   if(value< -1e-12)throw Error(error);
    L[i][j]=Math.sqrt(Math.max(0,value));
   }else if(L[j][j]>0)L[i][j]=value/L[j][j];
-  else if(Math.abs(value)>1e-12)throw Error('correlation');
+  else if(Math.abs(value)>1e-12)throw Error(error);
  }
  return L;
 }
@@ -54,7 +54,7 @@ function readWaferVariation(raw){
 function solveWaferVariation(raw){
  const conditions=readWaferVariation(raw);
  const {diameterMm,gridSize:n,edgeMm,seed,correlationLengthMm,process,correlation,device}=conditions;
- const L=waferVariationMix(correlation),rng=rsRandom(seed),pitchMm=diameterMm/n,radius=diameterMm/2-edgeMm;
+ const L=correlationCholesky(correlation),rng=rsRandom(seed),pitchMm=diameterMm/n,radius=diameterMm/2-edgeMm;
  function axis(length){
   return length?{rho:Math.exp(-pitchMm/length),gain:Math.sqrt(-Math.expm1(-2*pitchMm/length))}:{rho:0,gain:1};
  }

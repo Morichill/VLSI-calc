@@ -381,6 +381,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#likelihoodProfileLab');
     assert(await page.isVisible('#likelihoodProfileSummary'));
     assert.equal(await page.locator('#likelihoodProfileInterval tbody tr').count(),2);
+    await page.click('#correlatedMonteCarloLab');
+    assert(await page.isVisible('#correlatedMonteCarloSummary'));
+    assert.equal(await page.locator('#correlatedMonteCarloAchieved tbody tr').count(),3);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

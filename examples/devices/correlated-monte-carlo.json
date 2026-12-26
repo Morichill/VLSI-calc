@@ -1,0 +1,11 @@
+{
+  "format": "VLSI.correlated-monte-carlo/1",
+  "seed": 2026,
+  "samples": 4096,
+  "parameters": [
+    {"id": "thickness", "unit": "nm", "distribution": "normal", "mean": 6},
+    {"id": "resistance", "unit": "ohm", "distribution": "lognormal", "mean": 1000},
+    {"id": "critical_length", "unit": "nm", "distribution": "lognormal", "mean": 180}
+  ],
+  "covariance": [[0.04, 8, -0.5], [8, 6400, 100], [-0.5, 100, 25]]
+}
