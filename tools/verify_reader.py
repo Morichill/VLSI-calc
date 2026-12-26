@@ -199,6 +199,14 @@ def verify():
         'SENSITIV DO=TRUE\r\nSILENT=TRUE\t',
         'SENSITIV CLEAR=TRUE\nDO=FALSE ',
         'OPTIMIZE SIGNIF=1e-3\r\nMXSTEP=10\r\nEND ',
+        'DATA MODE="Load: Experimental profiles"\r\nFILE="run A.dat" ',
+        'DATA MODE="Save: Experimental data format" FILE="run B.dat"\t',
+        'DATA MODE="Load: Internal status file"\nFILE="batch A.dat" ',
+        'DATA MODE="Save: Internal status file"\r\nFILE="batch B.dat"',
+        'DATA MODE="Load: Profiles for high-temperature II"\nFILE="run C.dat" ',
+        'DATA MODE="unknown"\r\nFILE="run D.dat" ',
+        'DATA MODE="Load: Experimental profiles"\nFILE="unfinished',
+        'DATA FILE="a=b.dat" MODE="Load: Experimental profiles"\r\nPLOT SCREEN=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
