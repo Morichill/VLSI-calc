@@ -280,6 +280,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#piezoresistiveBridgeLab');
     assert(await page.isVisible('#piezoresistiveSummary'));
     assert.equal(await page.locator('#piezoresistiveArms tbody tr').count(),4);
+    await page.click('#waferVariationLab');
+    assert(await page.isVisible('#waferVariationSummary'));
+    assert.equal(await page.locator('#waferVariationMaps svg').count(),4);
+    await page.selectOption('#waferVariationDie','D09-09');
+    assert.equal(await page.locator('#waferVariationMaps rect[stroke-width="2"]').count(),4);
     await page.click('#hallBarLab');
     await page.selectOption('#hallBar_source','route');
     await page.click('#sheetRun');

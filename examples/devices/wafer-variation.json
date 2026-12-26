@@ -1,0 +1,22 @@
+{
+  "format": "VLSI.wafer-variation/1",
+  "diameterMm": 150,
+  "edgeMm": 4,
+  "gridSize": 17,
+  "seed": 2026,
+  "correlationLengthMm": {"x": 22, "y": 14},
+  "process": {
+    "oxideNm": {"nominal": 6, "logSigma": 0.04},
+    "dopingCm3": {"nominal": 2e17, "logSigma": 0.1},
+    "gateLengthNm": {"nominal": 180, "logSigma": 0.03}
+  },
+  "correlation": [[1, 0.65, -0.25], [0.65, 1, -0.15], [-0.25, -0.15, 1]],
+  "device": {
+    "thresholdV": 0.55,
+    "gateBiasV": 1.2,
+    "nominalCurrentA": 0.00025,
+    "nominalCapacitanceF": 4e-15,
+    "thresholdVPerLnDoping": 0.08,
+    "mobilityDopingExponent": 0.2
+  }
+}
