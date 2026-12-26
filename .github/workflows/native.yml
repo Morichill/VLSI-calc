@@ -86,6 +86,7 @@ jobs:
           node tests/model_corners.cjs
           node tests/joint_calibration.cjs
           node tests/sensitivity_spectrum.cjs
+          node tests/likelihood_profile.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

@@ -378,6 +378,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sensitivitySpectrumLab');
     assert(await page.isVisible('#sensitivitySpectrumSummary'));
     assert.equal(await page.locator('#sensitivitySpectrumModes tbody tr').count(),3);
+    await page.click('#likelihoodProfileLab');
+    assert(await page.isVisible('#likelihoodProfileSummary'));
+    assert.equal(await page.locator('#likelihoodProfileInterval tbody tr').count(),2);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

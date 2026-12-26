@@ -1,0 +1,89 @@
+{
+  "format": "VLSI.likelihood-profile/1",
+  "referenceK": 600,
+  "activationEv": {
+    "min": 0.65,
+    "max": 1
+  },
+  "deltaChi2": 3.841458820694124,
+  "target": {
+    "kind": "activation"
+  },
+  "grid": {
+    "min": 0.65,
+    "max": 1,
+    "points": 101
+  },
+  "series": [
+    {
+      "id": "film_A",
+      "logRate": {
+        "min": -4,
+        "max": 4
+      },
+      "weight": 1,
+      "points": [
+        {
+          "temperatureK": 510,
+          "ratePerS": 0.02735826167600922,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 560,
+          "ratePerS": 0.1447391666504684,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 610,
+          "ratePerS": 0.5827435531465578,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 660,
+          "ratePerS": 1.899847203277232,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 710,
+          "ratePerS": 5.244117062003697,
+          "sigmaLn": 0.1
+        }
+      ]
+    },
+    {
+      "id": "film_B",
+      "logRate": {
+        "min": -4,
+        "max": 4
+      },
+      "weight": 2,
+      "points": [
+        {
+          "temperatureK": 520,
+          "ratePerS": 0.1119252184578257,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 570,
+          "ratePerS": 0.5572669150785943,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 620,
+          "ratePerS": 2.141693851788696,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 670,
+          "ratePerS": 6.732614366641261,
+          "sigmaLn": 0.1
+        },
+        {
+          "temperatureK": 730,
+          "ratePerS": 21.63464495713325,
+          "sigmaLn": 0.1
+        }
+      ]
+    }
+  ]
+}
