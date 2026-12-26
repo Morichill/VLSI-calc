@@ -92,6 +92,7 @@ jobs:
           node tests/robust_optimization.cjs
           node tests/active_experiment.cjs
           node tests/multi_fidelity.cjs
+          node tests/timed_optimization.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

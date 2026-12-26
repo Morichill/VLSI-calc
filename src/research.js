@@ -11,9 +11,16 @@ function rsTable(rows,limit=20){
  rows.slice(0,limit).map(row=>'<tr><td>'+Object.values(row).map(cell).join('</td><td>')+'</td></tr>').join('')+'</tbody></table></div>';
 }
 const rsSeed=['seed','Зерно|Seed|种子',123,1,4294967295];
-function rsRandom(seed){
+function rsRandom(seed,skip=0){
  labCheck(Number.isInteger(seed));
- return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)+.5)/4294967296;
+ const multiplier=1664525,increment=1013904223;
+ // Compose powers of the affine transition modulo 2^32 to seek without replaying draws.
+ for(let scale=multiplier,offset=increment;skip;skip=Math.floor(skip/2)){
+  if(skip%2)seed=(Math.imul(seed,scale)+offset)>>>0;
+  offset=(Math.imul(offset,scale)+offset)>>>0;
+  scale=Math.imul(scale,scale)>>>0;
+ }
+ return ()=>((seed=(Math.imul(seed,multiplier)+increment)>>>0)+.5)/4294967296;
 }
 function rsShuffle(a,rng){
  for(let i=a.length-1;i>0;i--){const j=Math.floor((i+1)*rng());[a[i],a[j]]=[a[j],a[i]]}
