@@ -828,3 +828,7 @@ Eight raw EOF comparisons exercise substrate orientation and concentration, inte
 ### Joint calibration study parser inputs · 0.74.34
 
 Eight raw EOF comparisons exercise substrate orientation and concentration, interface charge, oxidation, grid and output commands. The corpus now compares 318 inputs, 369 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### Sensitivity spectrum study parser inputs · 0.74.35
+
+Eight raw EOF comparisons exercise substrate orientation and concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 326 inputs, 376 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
