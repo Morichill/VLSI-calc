@@ -171,6 +171,10 @@ def verify():
         'TITLE TITLE="global sensitivity"\t', 'DOCUMENT NSS=7e9cm^-2 ',
         'DEPOSIT OXTHI=.018um ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
         'PRINT ALL=TRUE FILE="sobol.txt"\t', 'END \t \t ',
+        'GRID XMAX=1.75um\nDXSI=.0175um ', 'SUBSTR ORNT=100\nCONC=4.5e16cm^-3 ',
+        'TITLE TITLE="robust optimization"\t', 'DOCUMENT NSS=4e9cm^-2 ',
+        'OXIDIZE TEMP=925oC\nTIME=4min ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
+        'PRINT ALL=TRUE FILE="robust.txt"\t', 'END \t  \t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
