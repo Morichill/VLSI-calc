@@ -384,6 +384,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#correlatedMonteCarloLab');
     assert(await page.isVisible('#correlatedMonteCarloSummary'));
     assert.equal(await page.locator('#correlatedMonteCarloAchieved tbody tr').count(),3);
+    await page.click('#globalSensitivityLab');
+    assert(await page.isVisible('#globalSensitivitySummary'));
+    assert.equal(await page.locator('#globalSensitivityPairs tbody tr').count(),3);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
