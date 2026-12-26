@@ -375,6 +375,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#jointCalibrationSeries tbody tr').count(),3);
     await page.selectOption('#jointCalibrationSelect','film_A');
     assert.equal(await page.locator('#jointCalibrationPlots svg').count(),2);
+    await page.click('#sensitivitySpectrumLab');
+    assert(await page.isVisible('#sensitivitySpectrumSummary'));
+    assert.equal(await page.locator('#sensitivitySpectrumModes tbody tr').count(),3);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

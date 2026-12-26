@@ -1,0 +1,134 @@
+{
+  "format": "VLSI.sensitivity-spectrum/1",
+  "relativeTolerance": 1e-08,
+  "noiseThreshold": 1,
+  "stepTolerance": 0.05,
+  "parameters": [
+    {
+      "id": "offset_A",
+      "unit": "mV",
+      "min": -1,
+      "max": 1,
+      "nominal": 0,
+      "step": 0.125
+    },
+    {
+      "id": "offset_B",
+      "unit": "mV",
+      "min": -1,
+      "max": 1,
+      "nominal": 0,
+      "step": 0.125
+    },
+    {
+      "id": "contrast",
+      "unit": "mV",
+      "min": -1,
+      "max": 1,
+      "nominal": 0,
+      "step": 0.125
+    }
+  ],
+  "observations": [
+    {
+      "id": "run_1",
+      "unit": "mV",
+      "sigma": 0.5,
+      "samples": [
+        {
+          "minus": 4.875,
+          "plus": 5.125,
+          "halfMinus": 4.9375,
+          "halfPlus": 5.0625
+        },
+        {
+          "minus": 4.875,
+          "plus": 5.125,
+          "halfMinus": 4.9375,
+          "halfPlus": 5.0625
+        },
+        {
+          "minus": 4.875,
+          "plus": 5.125,
+          "halfMinus": 4.9375,
+          "halfPlus": 5.0625
+        }
+      ]
+    },
+    {
+      "id": "run_2",
+      "unit": "mV",
+      "sigma": 0.5,
+      "samples": [
+        {
+          "minus": 5.875,
+          "plus": 6.125,
+          "halfMinus": 5.9375,
+          "halfPlus": 6.0625
+        },
+        {
+          "minus": 5.875,
+          "plus": 6.125,
+          "halfMinus": 5.9375,
+          "halfPlus": 6.0625
+        },
+        {
+          "minus": 6.125,
+          "plus": 5.875,
+          "halfMinus": 6.0625,
+          "halfPlus": 5.9375
+        }
+      ]
+    },
+    {
+      "id": "run_3",
+      "unit": "mV",
+      "sigma": 0.5,
+      "samples": [
+        {
+          "minus": 6.875,
+          "plus": 7.125,
+          "halfMinus": 6.9375,
+          "halfPlus": 7.0625
+        },
+        {
+          "minus": 6.875,
+          "plus": 7.125,
+          "halfMinus": 6.9375,
+          "halfPlus": 7.0625
+        },
+        {
+          "minus": 6.875,
+          "plus": 7.125,
+          "halfMinus": 6.9375,
+          "halfPlus": 7.0625
+        }
+      ]
+    },
+    {
+      "id": "run_4",
+      "unit": "mV",
+      "sigma": 0.5,
+      "samples": [
+        {
+          "minus": 7.875,
+          "plus": 8.125,
+          "halfMinus": 7.9375,
+          "halfPlus": 8.0625
+        },
+        {
+          "minus": 7.875,
+          "plus": 8.125,
+          "halfMinus": 7.9375,
+          "halfPlus": 8.0625
+        },
+        {
+          "minus": 8.125,
+          "plus": 7.875,
+          "halfMinus": 8.0625,
+          "halfPlus": 7.9375
+        }
+      ]
+    }
+  ]
+}
