@@ -387,6 +387,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#globalSensitivityLab');
     assert(await page.isVisible('#globalSensitivitySummary'));
     assert.equal(await page.locator('#globalSensitivityPairs tbody tr').count(),3);
+    await page.click('#robustOptimizationLab');
+    assert(await page.isVisible('#robustOptimizationSummary'));
+    assert.equal(await page.locator('#robustOptimizationFronts tbody tr').count(),12);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

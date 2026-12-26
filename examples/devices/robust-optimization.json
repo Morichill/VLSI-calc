@@ -1,0 +1,25 @@
+{
+  "format": "VLSI.robust-optimization/1",
+  "seed": 2026,
+  "samples": 512,
+  "quantile": 0.9,
+  "maxViolationRate": 0.1,
+  "inputs": [
+    {"id": "dose_scale", "unit": "1", "min": 0.5, "max": 1.5, "levels": 7, "tolerance": 0.12},
+    {"id": "thermal_scale", "unit": "1", "min": 0.5, "max": 1.5, "levels": 9, "tolerance": 0.1}
+  ],
+  "objectives": [
+    {"id": "resistance", "unit": "ohm", "direction": "min", "lower": null, "upper": 154, "offset": 170,
+     "terms": [
+       {"coefficient": -60, "powers": [1, 0]},
+       {"coefficient": -35, "powers": [0, 1]},
+       {"coefficient": 40, "powers": [2, 0]},
+       {"coefficient": 20, "powers": [1, 1]}
+     ]},
+    {"id": "budget", "unit": "K_min", "direction": "min", "lower": null, "upper": 20, "offset": 0,
+     "terms": [
+       {"coefficient": 4, "powers": [1, 0]},
+       {"coefficient": 12, "powers": [0, 1]}
+     ]}
+  ]
+}

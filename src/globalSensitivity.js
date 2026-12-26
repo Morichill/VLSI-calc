@@ -44,15 +44,10 @@ function readGlobalSensitivity(raw){
  return {format:p.format,seed,budget,bootstrap,inputs,model:{id:modelId,outputUnit,offset,terms}};
 }
 
-function solveGlobalSensitivity(raw){
- const conditions=readGlobalSensitivity(raw),{seed,budget,bootstrap,inputs,model}=conditions;
- const d=inputs.length,pairs=[];
- for(let i=0;i<d;i++)for(let j=i+1;j<d;j++)pairs.push([i,j]);
- const perRow=2+d+pairs.length,n=Math.floor(budget/perRow),rng=rsRandom(seed);
- const terms=model.terms.map(term=>({coefficient:term.coefficient,
+function compilePolynomialResponse(formula){
+ const terms=formula.map(term=>({coefficient:term.coefficient,
   active:term.powers.flatMap((power,i)=>power?[[i,power]]:[])}));
- // The constant offset is stored separately so small variations survive export.
- function response(x){
+ return function response(x){
   let sum=0;
   for(const term of terms){
    let value=term.coefficient;
@@ -60,7 +55,16 @@ function solveGlobalSensitivity(raw){
    sum+=value;
   }
   return sum;
- }
+ };
+}
+
+function solveGlobalSensitivity(raw){
+ const conditions=readGlobalSensitivity(raw),{seed,budget,bootstrap,inputs,model}=conditions;
+ const d=inputs.length,pairs=[];
+ for(let i=0;i<d;i++)for(let j=i+1;j<d;j++)pairs.push([i,j]);
+ const perRow=2+d+pairs.length,n=Math.floor(budget/perRow),rng=rsRandom(seed);
+ // The constant offset is stored separately so small variations survive export.
+ const response=compilePolynomialResponse(model.terms);
  let anchor=0;
  const draw=()=>inputs.map(p=>p.min+(p.max-p.min)*rng());
  const aa=new Float64Array(n),bb=new Float64Array(n);

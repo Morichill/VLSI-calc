@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const src=['research','tradeoff','globalSensitivity','robustOptimization'].map(n=>fs.readFileSync('src/'+n+'.js','utf8')).join('\n');
+const [parse,solve]=Function('strings','$','labCheck',src+'\nreturn [readRobustOptimization,solveRobustOptimization]')({},()=>({}),assert);
+const raw=fs.readFileSync('examples/devices/robust-optimization.json','utf8');
+const spec=parse(raw),run=p=>solve(JSON.stringify(p));
+assert.throws(()=>run({...spec,maxViolationRate:undefined}),{message:'maxViolationRate'});
+assert.throws(()=>run({...spec,inputs:spec.inputs.map(p=>({...p,tolerance:undefined}))}),{message:'inputs.0.tolerance'});
+assert.throws(()=>run({...spec,inputs:spec.inputs.map(p=>({...p,levels:20}))}),{message:'inputs.levels'});
+assert.throws(()=>run({...spec,objectives:undefined}),{message:'objectives'});
+const r=solve(raw);
+assert.deepEqual(r,solve(raw));
+assert.equal(r.sampleLayout.candidates,63);
+assert.equal(r.sampleLayout.uncertainEvaluations,63*512);
+assert.notDeepEqual(r.nominalFront,r.robustFront);
+assert(r.nominalFront.includes('C009')&&!r.robustFront.includes('C009'));
+assert(r.robustFront.includes('C012')&&!r.nominalFront.includes('C012'));
+assert(r.rows.every(row=>!row.robustFront||row.violationProbability<=.1));
+const c=r.rows.find(row=>row.id==='C030');
+assert.equal(c.recipe_dose_scale,1);
+assert.equal(c.recipe_thermal_scale,.75);
+assert.equal(c.nominal_budget,13);
+assert.equal(c.nominal_resistance,138.75);
+let seed=spec.seed;
+const uniform=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)+.5)/4294967296;
+const draws=Array.from({length:spec.samples},()=>{
+ const x=1+.12*(2*uniform()-1),y=.75+.1*(2*uniform()-1);
+ return {resistance:170-60*x-35*y+40*x*x+20*x*y,budget:4*x+12*y};
+});
+const failures=draws.filter(v=>v.resistance>154||v.budget>20).length;
+assert.equal(c.violationProbability,failures/spec.samples);
+for(const key of ['resistance','budget']){
+ const values=draws.map(v=>v[key]).sort((a,b)=>a-b),rank=.9*(values.length-1),lo=Math.floor(rank);
+ const reference=values[lo]+(rank-lo)*(values[lo+1]-values[lo]);
+ assert(Math.abs(c['robust_'+key]-reference)<1e-10);
+}
+const fixed=run({...spec,maxViolationRate:1,inputs:spec.inputs.map(p=>({...p,tolerance:0}))});
+assert.deepEqual(fixed.robustFront,fixed.nominalFront);
+assert.equal(fixed.sampleLayout.uncertainEvaluations,0);
+assert(fixed.rows.every(row=>row.nominal_resistance===row.robust_resistance&&row.nominal_budget===row.robust_budget));
+const empty=run({...spec,maxViolationRate:0,objectives:spec.objectives.map(p=>({...p,upper:0}))});
+assert.equal(empty.robustFront.length,0);
+assert.equal(empty.nominalFront.length,0);
+console.log('Robust Pareto fronts, common-sample quantiles, joint violations and deterministic limit passed');
