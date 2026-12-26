@@ -848,3 +848,7 @@ Eight raw EOF comparisons exercise substrate orientation and concentration, inte
 ### Robust optimization study parser inputs · 0.74.39
 
 Eight raw EOF comparisons exercise substrate orientation and concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 358 inputs, 404 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### Experiment queue parser inputs · 0.74.40
+
+Eight raw EOF comparisons exercise macro transitions and rejection of the Studio-only MACRO FILE keyword, quoted paths, mixed CRLF and LF continuations, output flags and oxidation. The corpus now compares 366 inputs, 414 command records, 170 packed fields and error positions. All 120 Win386 print job traces still pass.

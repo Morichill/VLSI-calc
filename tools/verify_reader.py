@@ -175,6 +175,14 @@ def verify():
         'TITLE TITLE="robust optimization"\t', 'DOCUMENT NSS=4e9cm^-2 ',
         'OXIDIZE TEMP=925oC\nTIME=4min ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
         'PRINT ALL=TRUE FILE="robust.txt"\t', 'END \t  \t',
+        'MACRO\r\nTITLE TITLE="experiment A"\r\nEND ',
+        'MACRO FILE="experiment A.mac"\t',
+        'DATA FILE="experiment A.dat"\nNV1=2 ',
+        'PRINT FILE="experiment A.txt"\r\nALL=FALSE ',
+        'PLOT PAPER=TRUE\r\nSCREEN=FALSE\t',
+        'OXIDIZE TEMP=850oC\r\nTIME=10min ',
+        'OXIDIZE TEMP=950oC\r\nTIME=10min',
+        'TITLE TITLE="experiment = 2"\r\nPRINT FILE="experiment B.txt"\t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
