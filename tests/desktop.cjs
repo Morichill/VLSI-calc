@@ -400,6 +400,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#timedOptimizationSummary'));
     assert.equal(await page.locator('#timedOptimizationBest tbody tr').count(),1);
     assert(await page.isEnabled('#timedOptimizationResume'));
+    await page.click('#calibrationTransferLab');
+    assert(await page.isVisible('#calibrationTransferSummary'));
+    assert.equal(await page.locator('#calibrationTransferFolds tbody tr').count(),3);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

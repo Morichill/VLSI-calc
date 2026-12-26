@@ -1,0 +1,20 @@
+{
+  "format": "VLSI.calibration-transfer/1",
+  "groupBy": "batch",
+  "units": {"x": "V", "y": "nm"},
+  "errorScale": 2,
+  "maxRmse": 2,
+  "training": [
+    {"sample": "A1", "batch": "A", "source": "Line_A", "mode": "cool", "x": 1, "y": 11},
+    {"sample": "A1", "batch": "A", "source": "Line_A", "mode": "cool", "x": 1, "y": 11},
+    {"sample": "A2", "batch": "A", "source": "Line_A", "mode": "hot", "x": 2, "y": 13},
+    {"sample": "B1", "batch": "B", "source": "Line_B", "mode": "cool", "x": 1, "y": 12},
+    {"sample": "B2", "batch": "B", "source": "Line_B", "mode": "hot", "x": 2, "y": 14},
+    {"sample": "C1", "batch": "C", "source": "Line_C", "mode": "cool", "x": 1, "y": 13},
+    {"sample": "C2", "batch": "C", "source": "Line_C", "mode": "hot", "x": 2, "y": 15}
+  ],
+  "external": [
+    {"sample": "D1", "batch": "D", "source": "Line_D", "mode": "cool", "x": 1, "y": 15},
+    {"sample": "D2", "batch": "D", "source": "Line_D", "mode": "hot", "x": 2.5, "y": 18}
+  ]
+}

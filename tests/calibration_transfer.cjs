@@ -1,0 +1,34 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const src=fs.readFileSync('src/calibrationTransfer.js','utf8');
+const solve=Function(src+'\nreturn solveCalibrationTransfer')();
+const spec=JSON.parse(fs.readFileSync('examples/devices/calibration-transfer.json','utf8'));
+const run=p=>solve(JSON.stringify(p));
+const near=(actual,expected)=>assert(Math.abs(actual-expected)<1e-12,actual+' ≠ '+expected);
+const result=run(spec);
+const scores=Object.fromEntries(result.summaries.filter(row=>row.source===null).map(row=>[row.split,row]));
+assert.deepEqual(result.conditions,spec);
+near(scores.training.rmse,Math.sqrt(2/3));
+near(scores.holdout.rmse,Math.sqrt(1.5));
+near(scores.external.rmse,3);
+near(scores.external.normalisedRmse,1.5);
+assert.equal(scores.external.outsideMeasurements,1);
+assert.equal(scores.holdout.passes,true);
+assert.equal(scores.external.passes,false);
+assert.deepEqual(result.folds.map(row=>row.group),['A','B','C']);
+for(const fold of result.folds)assert(fold.holdoutSamples.every(id=>!fold.trainingSamples.includes(id)));
+const a1=result.rows.filter(row=>row.split==='holdout'&&row.sample==='A1');
+assert.equal(a1.length,2);
+assert(a1.every(row=>row.fold==='A'&&row.residual===-1.5));
+assert.deepEqual(result.folds[0].holdoutSamples,['A1','A2']);
+assert.equal(run({...spec,groupBy:'source'}).folds[0].group,'Line_A');
+assert.throws(()=>run({...spec,training:undefined}),{message:'training'});
+assert.throws(()=>run({...spec,groupBy:undefined}),{message:'groupBy'});
+assert.throws(()=>run({...spec,external:[{...spec.external[0],sample:'A1'}]}),{message:'external.0.sample'});
+assert.throws(()=>run({...spec,external:[{...spec.external[0],batch:'A'}]}),{message:'external.0.batch'});
+assert.throws(()=>run({...spec,training:[...spec.training,{...spec.training[0],batch:'B'}]}),{message:'training.7.sample'});
+assert.throws(()=>run({...spec,training:spec.training.map(row=>({...row,x:row.batch==='A'?row.x:1}))}),
+ {message:'fold.A.fit'});
+console.log('Calibration transfer affine reference, repeats, excluded groups, external data and units passed');
