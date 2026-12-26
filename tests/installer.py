@@ -1,5 +1,5 @@
 """Exercise a clean per-user x64 installation on Windows. Skip existing installations."""
-import hashlib, json, os, subprocess, sys, tempfile, winreg
+import hashlib, json, os, subprocess, sys, tempfile, time, winreg
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
@@ -15,6 +15,7 @@ setup=root/'dist'/f'VLSI-Studio-{version}-Setup-x64.exe'
 first=setup
 first_version=version
 previous={
+    '0.74.41':'d4941008f2e1ea3bfec6c1580eb13fc9840408db3249b4d66d4abbfe1fded7eb',
     '0.74.40':'5ebe961f2422e576f9eb5fdebf0596fb57a4f9ec53e8b60ccea35f4be402e963',
     '0.74.39':'6aa39fb688ba6d78195918989788e8ce105b6ab5da0b7c680e137595c2c677f5',
     '0.74.38':'ad8f3cddde996ddf4f92982bbc6570d59ff48af98168d7335fe5ec59746ad1b8',
@@ -140,6 +141,18 @@ def installed_version():
 def run(exe,args):
     # NSIS expects /D and _?= unquoted and last, including when the directory contains spaces.
     subprocess.run(f'"{exe}" /S {args}',check=True,timeout=150,creationflags=subprocess.CREATE_NO_WINDOW)
+def wait_for_image_release(exe):
+    deadline = time.monotonic() + 15
+    while True:
+        try:
+            with exe.open('r+b'):
+                return
+        except FileNotFoundError:
+            return
+        except PermissionError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(.2)
 with tempfile.TemporaryDirectory(dir=root/'.analysis') as tmp:
     folder=Path(tmp)/'Тест VLSI'
     run(first,'/D='+str(folder))
@@ -157,6 +170,7 @@ with tempfile.TemporaryDirectory(dir=root/'.analysis') as tmp:
         flags = ['--idle'] if '--idle' in sys.argv else []
         subprocess.run(['node','tests/desktop.cjs',exe,tmp,*flags],cwd=root,check=True,timeout=120)
     finally:
+        wait_for_image_release(folder/'VLSIStudio.exe')
         run(folder/'Uninstall.exe','_?='+str(folder))
     assert location() is None and marker.read_bytes()==b'user' and not (folder/'VLSIStudio.exe').exists()
 print('Installation, in-place update and uninstall passed',first_version,'->',version)
