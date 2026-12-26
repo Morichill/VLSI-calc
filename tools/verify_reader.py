@@ -139,6 +139,10 @@ def verify():
         'SUBSTR CONC=6e15cm^-3\nELEM=P ', 'TITLE TITLE="photodiode ac" ',
         'DEPOSIT OXTHI=.018um\t', 'PLOT PAPER=TRUE\nSCREEN=TRUE ',
         'PRINT ALL=TRUE FILE="photodiode.txt"\t', 'END \t \t',
+        'GRID XMAX=2.8um\nDXSI=.028um ', 'SUBSTR ORNT=110\nELEM=B ',
+        'DOCUMENT NSS=1e10cm^-2\t', 'TITLE TITLE="piezoresistive bridge" ',
+        'PLOT PAPER=FALSE\nSCREEN=TRUE\t', 'PRINT ALL=TRUE FILE="bridge.txt" ',
+        'DEPOSIT OXTHI=.045um\t', 'END \t  ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
