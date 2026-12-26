@@ -864,3 +864,7 @@ Eight raw EOF comparisons exercise OPTIMIZE and SENSITIV options, continuations 
 ### Experimental profile input comparison · 0.74.43
 
 Eight raw EOF comparisons exercise DATA modes for experimental profiles, internal status and high-temperature profiles, quoted paths, mixed line endings and invalid or unfinished arguments. The reader corpus covers 390 inputs, 437 command records, 172 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom records and the MACOFF transitions 98/99.
+
+### Plot viewport input comparison · 0.74.44
+
+Eight raw EOF comparisons exercise PLOT left and right limits, NEW, WHENLAST, OVERWRT, quoted PLOTFIL paths and invalid or incomplete arguments. The reader corpus covers 398 inputs, 445 command records, 174 packed fields and error positions. All 120 Win386 print job traces, 32 OpenPrintWnd_ traces and formatted Watcom records still pass.

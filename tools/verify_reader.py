@@ -207,6 +207,14 @@ def verify():
         'DATA MODE="unknown"\r\nFILE="run D.dat" ',
         'DATA MODE="Load: Experimental profiles"\nFILE="unfinished',
         'DATA FILE="a=b.dat" MODE="Load: Experimental profiles"\r\nPLOT SCREEN=TRUE ',
+        'PLOT SCREEN=TRUE\r\nFULL-L=FALSE W-LEFT=.02um ',
+        'PLOT FULL-R=FALSE\nW-RIGHT=2.5um SCREEN=TRUE\t',
+        'PLOT NEW=TRUE\r\nWHENLAST=FALSE ',
+        'PLOT PLOTFIL="wafer map.plt"\nOVERWRT=TRUE ',
+        'PLOT OVERWRT=FALSE PLOTFIL="wafer=ref.plt"',
+        'PLOT W-LEFT=\r\nW-RIGHT=2um ',
+        'PLOT FULL-R=MAYBE\t',
+        'PLOT PAPER=TRUE\nSCREEN=FALSE\r\nEND ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
