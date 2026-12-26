@@ -820,3 +820,7 @@ Eight raw EOF comparisons exercise substrate orientation, interface charge, oxid
 ### Wafer variation study parser inputs · 0.74.32
 
 Eight raw EOF comparisons exercise substrate orientation and concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 302 inputs, 355 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.
+
+### Parametric model corner study parser inputs · 0.74.33
+
+Eight raw EOF comparisons exercise substrate orientation and concentration, interface charge, oxide thickness, grid and output commands. The corpus now compares 310 inputs, 362 command records and 168 packed fields in successful cases. The Win386 print job comparison passes all 120 traces.

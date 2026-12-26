@@ -147,6 +147,10 @@ def verify():
         'TITLE TITLE="wafer variation"\t', 'DOCUMENT NSS=5e9cm^-2 ',
         'DEPOSIT OXTHI=.006um ', 'PLOT PAPER=TRUE\nSCREEN=TRUE\t',
         'PRINT ALL=TRUE FILE="wafer.txt"\t', 'END \t\t  ',
+        'GRID XMAX=1.5um\nDXSI=.015um ', 'SUBSTR ORNT=111\nCONC=4e16cm^-3 ',
+        'TITLE TITLE="model corners"\t', 'DOCUMENT NSS=4e9cm^-2 ',
+        'DEPOSIT OXTHI=.004um ', 'PLOT PAPER=FALSE\nSCREEN=TRUE\t',
+        'PRINT ALL=FALSE FILE="corners.txt"\t', 'END   \t',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
