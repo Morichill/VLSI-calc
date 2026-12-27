@@ -409,6 +409,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#spectrumBackgroundLab');
     assert(await page.isVisible('#spectrumBackgroundSummary'));
     assert.equal(await page.locator('#sheetResult svg').count(),3);
+    await page.click('#simsDepthLab');
+    assert(await page.isVisible('#simsDepthSummary'));
+    assert.equal(await page.locator('#simsDepthPlot polyline').count(),2);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

@@ -1,0 +1,7 @@
+{
+  "format":"VLSI.sims-depth/1",
+  "anchors":[[0,0],[20,20],[40,40]],
+  "profile":[[0,0],[19,0],[20,1e18],[21,0],[40,0]],
+  "gridPoints":41,
+  "sigmaNm":2
+}
