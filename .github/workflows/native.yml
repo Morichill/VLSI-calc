@@ -97,6 +97,7 @@ jobs:
           node tests/wafer_registration.cjs
           node tests/spectrum_background.cjs
           node tests/sims_depth.cjs
+          node tests/ellipsometry_fit.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

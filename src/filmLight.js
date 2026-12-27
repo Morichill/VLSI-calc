@@ -44,6 +44,11 @@ function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
  }
  return result;
 }
+function nqEllipsometry(s,p){
+ const rho=ncAbs(s)>1e-24?ncScale(ncDiv(p,s),-1):null;
+ return {Psi:rho?Math.atan(Math.sqrt(ncAbs(rho)))*180/Math.PI:null,
+  Delta:rho?(Math.atan2(rho[1],rho[0])*180/Math.PI+360)%360:null};
+}
 nanoLab({name:'filmLight',title:'Тонкие плёнки|Thin-film optics|薄膜光学',
  hint:'Сверху воздух. Каждая строка стека — d (нм), n, k. Пара 0 0 берёт n,k из таблицы λ,n,k без экстраполяции. Подложка прозрачна. Ψ, Δ и поле относятся к первому проходу. Подбор толщины дополнительного слоя nAR на λ₀ для неполяризованного света.|Air incidence. Each film row is d (nm), n, k. Use 0 0 for tabulated λ,n,k without extrapolation. Transparent substrate. Ψ, Δ and field refer to first pass. Extra top coating nAR optimized at λ₀ for unpolarized light.|空气入射。各层输入 d (nm)、n、k。0 0 表示插值表 λ,n,k，不外推。透明衬底。Ψ、Δ 和场对应首次入射。在 λ₀ 优化非偏振光减反层 nAR 厚度。',
  fields:[['layers','d, n, k','95 1.45 0\n50 0 0'],['data','λ, n, k','400 2.2 .05\n550 2 .02\n800 1.9 .01'],['ns','ns',1.52,1,5],['w','λ₀, nm',550,100,4000],['angle','θ, °',35,0,85],['pol','s / p',[['s','s'],['p','p']]],['mode','Подложка|Substrate|衬底',[['bulk','∞'],['back','Некогерентная|Incoherent|非相干']]],['ar','nAR',1.38,1,4]],file:'data',
@@ -55,8 +60,7 @@ nanoLab({name:'filmLight',title:'Тонкие плёнки|Thin-film optics|薄�
   function spectrum(l){
    const s=nqOptics(stack(l),l,angle,ns,'s',back),p=nqOptics(stack(l),l,angle,ns,'p',back);
    const {R,T,A}=pol==='s'?s:p;
-   const rho=ncAbs(s.amp)>1e-24?ncScale(ncDiv(p.amp,s.amp),-1):null;
-   return {l,Rs:s.R,Rp:p.R,R,T,A,error:R+T+A-1,Psi:rho?Math.atan(Math.sqrt(ncAbs(rho)))*180/Math.PI:null,Delta:rho?(Math.atan2(rho[1],rho[0])*180/Math.PI+360)%360:null};
+   return {l,Rs:s.R,Rp:p.R,R,T,A,error:R+T+A-1,...nqEllipsometry(s.amp,p.amp)};
   }
   const rows=trGrid(161,i=>spectrum(a[0][0]+(a.at(-1)[0]-a[0][0])*i/160));
   const front=stack(w),field=nqOptics(front,w,angle,ns,pol,back,true).field;

@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const code=['barrierStack','filmLight','ellipsometryFit'].map(x=>fs.readFileSync('src/'+x+'.js','utf8').split('nanoLab({')[0]).join('\n');
+const nano=fs.readFileSync('src/nano.js','utf8').split('const nqCount=')[0];
+const [solve,optics,angles]=Function('strings','$','trSum',nano+code+'\nreturn [solveEllipsometryFit,nqOptics,nqEllipsometry]')({},()=>({}),
+ rows=>rows.reduce((s,v)=>s+v,0));
+const spec=JSON.parse(fs.readFileSync('examples/devices/ellipsometry-fit.json','utf8'));
+const run=p=>solve(JSON.stringify(p));
+const r=run(spec);
+assert.deepEqual(r.conditions,spec);
+assert.deepEqual(r.wavelengthRangeNm,[420,740]);
+assert.deepEqual(r.anglesDeg,[55,68]);
+assert(Math.abs(r.fit.thicknessNm-120)<1e-5);
+assert(Math.abs(r.fit.cauchyA-1.46)<1e-7);
+assert(r.fit.chi2<1e-12 && Number.isFinite(r.fit.correlation));
+assert(r.rows.every(row=>Math.abs(row.residualDeltaDeg)<1e-6));
+const limited=run({...spec,thicknessNm:[45,100]});
+assert(limited.fit.ambiguous && limited.fit.boundary && limited.fit.chi2>1);
+const samples=[55,55.01].flatMap(a=>[550,550.01].map(w=>{
+ const film=[[120,1.46+.004/(w/1000)**2,0]];
+ const {Psi,Delta}=angles(optics(film,w,a,1.52,'s').amp,optics(film,w,a,1.52,'p').amp);
+ return [w,a,Psi,Delta];
+}));
+const alias=run({...spec,thicknessNm:[65,1020],samples});
+assert(alias.fit.ambiguous && !alias.fit.boundary);
+assert(alias.alternatives.some(m=>m.thicknessNm>300 && m.deltaChi2<1));
+assert.throws(()=>run({...spec,cauchyBUm2:undefined}),{message:'cauchyBUm2'});
+assert.throws(()=>run({...spec,samples:spec.samples.slice(0,4)}),{message:'samples.angles'});
+console.log('Ellipsometry independent spectral reference, joint fit and ambiguity warning passed');

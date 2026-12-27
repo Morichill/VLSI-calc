@@ -64544,6 +64544,11 @@ function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
  }
  return result;
 }
+function nqEllipsometry(s,p){
+ const rho=ncAbs(s)>1e-24?ncScale(ncDiv(p,s),-1):null;
+ return {Psi:rho?Math.atan(Math.sqrt(ncAbs(rho)))*180/Math.PI:null,
+  Delta:rho?(Math.atan2(rho[1],rho[0])*180/Math.PI+360)%360:null};
+}
 nanoLab({name:'filmLight',title:'Тонкие плёнки|Thin-film optics|薄膜光学',
  hint:'Сверху воздух. Каждая строка стека — d (нм), n, k. Пара 0 0 берёт n,k из таблицы λ,n,k без экстраполяции. Подложка прозрачна. Ψ, Δ и поле относятся к первому проходу. Подбор толщины дополнительного слоя nAR на λ₀ для неполяризованного света.|Air incidence. Each film row is d (nm), n, k. Use 0 0 for tabulated λ,n,k without extrapolation. Transparent substrate. Ψ, Δ and field refer to first pass. Extra top coating nAR optimized at λ₀ for unpolarized light.|空气入射。各层输入 d (nm)、n、k。0 0 表示插值表 λ,n,k，不外推。透明衬底。Ψ、Δ 和场对应首次入射。在 λ₀ 优化非偏振光减反层 nAR 厚度。',
  fields:[['layers','d, n, k','95 1.45 0\n50 0 0'],['data','λ, n, k','400 2.2 .05\n550 2 .02\n800 1.9 .01'],['ns','ns',1.52,1,5],['w','λ₀, nm',550,100,4000],['angle','θ, °',35,0,85],['pol','s / p',[['s','s'],['p','p']]],['mode','Подложка|Substrate|衬底',[['bulk','∞'],['back','Некогерентная|Incoherent|非相干']]],['ar','nAR',1.38,1,4]],file:'data',
@@ -64555,8 +64560,7 @@ nanoLab({name:'filmLight',title:'Тонкие плёнки|Thin-film optics|薄�
   function spectrum(l){
    const s=nqOptics(stack(l),l,angle,ns,'s',back),p=nqOptics(stack(l),l,angle,ns,'p',back);
    const {R,T,A}=pol==='s'?s:p;
-   const rho=ncAbs(s.amp)>1e-24?ncScale(ncDiv(p.amp,s.amp),-1):null;
-   return {l,Rs:s.R,Rp:p.R,R,T,A,error:R+T+A-1,Psi:rho?Math.atan(Math.sqrt(ncAbs(rho)))*180/Math.PI:null,Delta:rho?(Math.atan2(rho[1],rho[0])*180/Math.PI+360)%360:null};
+   return {l,Rs:s.R,Rp:p.R,R,T,A,error:R+T+A-1,...nqEllipsometry(s.amp,p.amp)};
   }
   const rows=trGrid(161,i=>spectrum(a[0][0]+(a.at(-1)[0]-a[0][0])*i/160));
   const front=stack(w),field=nqOptics(front,w,angle,ns,pol,back,true).field;
@@ -66354,6 +66358,143 @@ function rsButton(id,label,action){
  const b=document.createElement('button');b.id=id;b.textContent=labText(label);b.onclick=action;
  $('sheetRun').parentNode.append(b);return b;
 }
+
+'use strict';
+
+function readEllipsometryFit(raw){
+ if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
+ let p;
+ try{p=JSON.parse(raw)}catch{throw new RangeError('JSON')}
+ if(p?.format!=='VLSI.ellipsometry-fit/1')throw new RangeError('format');
+ const number=(v,min,max,key)=>{
+  if(!Number.isFinite(v)||v<min||v>max)throw new RangeError(key);
+  return v;
+ };
+ function range(v,min,max,key){
+  if(!Array.isArray(v)||v.length!==2)throw new RangeError(key);
+  const lo=number(v[0],min,max,key+'.0'),hi=number(v[1],lo+1e-6,max,key+'.1');
+  return [lo,hi];
+ }
+ const substrateIndex=number(p.substrateIndex,1.05,6,'substrateIndex');
+ const thicknessNm=range(p.thicknessNm,1,2000,'thicknessNm');
+ const cauchyA=range(p.cauchyA,1.01,4,'cauchyA');
+ const cauchyBUm2=number(p.cauchyBUm2,0,.2,'cauchyBUm2');
+ const sigmaPsiDeg=number(p.sigmaPsiDeg,.001,30,'sigmaPsiDeg');
+ const sigmaDeltaDeg=number(p.sigmaDeltaDeg,.001,30,'sigmaDeltaDeg');
+ const ambiguityDeltaChi2=number(p.ambiguityDeltaChi2,0,100,'ambiguityDeltaChi2');
+ if(!Array.isArray(p.samples)||p.samples.length<4||p.samples.length>64)throw new RangeError('samples');
+ const samples=p.samples.map((row,i)=>{
+  const key='samples.'+i;
+  if(!Array.isArray(row)||row.length!==4)throw new RangeError(key);
+  return [number(row[0],350,2000,key+'.0'),number(row[1],10,85,key+'.1'),
+   number(row[2],.01,89.99,key+'.2'),number(row[3],0,360,key+'.3')];
+ });
+ const angles=new Set(samples.map(row=>row[1]));
+ if(angles.size<2||angles.size>6)throw new RangeError('samples.angles');
+ if(new Set(samples.map(row=>row[0]+'/'+row[1])).size!==samples.length)throw new RangeError('samples.duplicate');
+ return {format:p.format,substrateIndex,thicknessNm,cauchyA,cauchyBUm2,sigmaPsiDeg,sigmaDeltaDeg,ambiguityDeltaChi2,samples};
+}
+
+function solveEllipsometryFit(raw){
+ const conditions=readEllipsometryFit(raw);
+ const {substrateIndex,thicknessNm,cauchyA,cauchyBUm2,sigmaPsiDeg,sigmaDeltaDeg,samples}=conditions;
+ const widths=[thicknessNm[1]-thicknessNm[0],cauchyA[1]-cauchyA[0]];
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const wrap=x=>((x+180)%360+360)%360-180;
+ const parameters=([x,y])=>({thicknessNm:thicknessNm[0]+widths[0]*x,cauchyA:cauchyA[0]+widths[1]*y});
+ function predict(point,[wavelengthNm,angleDeg,psiDeg,deltaDeg]){
+  const {thicknessNm,cauchyA}=parameters(point);
+  const film=[[thicknessNm,cauchyA+cauchyBUm2/(wavelengthNm/1000)**2,0]];
+  const s=nqOptics(film,wavelengthNm,angleDeg,substrateIndex,'s').amp;
+  const p=nqOptics(film,wavelengthNm,angleDeg,substrateIndex,'p').amp;
+  const {Psi,Delta}=nqEllipsometry(s,p);
+  return {wavelengthNm,angleDeg,psiDeg,deltaDeg,predictedPsiDeg:Psi,predictedDeltaDeg:Delta,
+   residualPsiDeg:Psi===null?null:psiDeg-Psi,residualDeltaDeg:Delta===null?null:wrap(deltaDeg-Delta)};
+ }
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+ function evaluate(point){
+  const rows=samples.map(row=>predict(point,row));
+  const invalid=rows.some(row=>row.residualPsiDeg===null||row.predictedPsiDeg<1e-10);
+  const residual=rows.flatMap(row=>[row.residualPsiDeg/sigmaPsiDeg,row.residualDeltaDeg/sigmaDeltaDeg]);
+  return {point,rows,residual,chi2:invalid?Infinity:dot(residual,residual)};
+ }
+ function derivatives(point){
+  const h=1e-5;
+  return point.map((x,axis)=>{
+   const left=point.slice(),right=point.slice();
+   left[axis]=clamp(x-h);right[axis]=clamp(x+h);
+   const a=evaluate(left),b=evaluate(right),step=right[axis]-left[axis];
+   return a.residual.map((v,i)=>(i%2?wrap((b.residual[i]-v)*sigmaDeltaDeg)/sigmaDeltaDeg:b.residual[i]-v)/step);
+  });
+ }
+ const size=[61,17],width=size[1];
+ const grid=Array.from({length:size[0]*width},(_,i)=>{
+  const point=[Math.floor(i/width)/(size[0]-1),(i%width)/(width-1)];
+  return {point,chi2:evaluate(point).chi2};
+ });
+ const starts=grid.filter((item,i)=>Number.isFinite(item.chi2)&&[-1,0,1].every(dx=>[-1,0,1].every(dy=>{
+  const x=Math.floor(i/width)+dx,y=i%width+dy;
+  return x<0||x>=size[0]||y<0||y>=width||item.chi2<=grid[x*width+y].chi2;
+ }))).sort((a,b)=>a.chi2-b.chi2).slice(0,10);
+ function refine(start){
+  let best=evaluate(start.point);
+  for(let i=0;i<30;i++){
+   const [u,v]=derivatives(best.point),a=dot(u,u),b=dot(u,v),c=dot(v,v),d=a*c-b*b;
+   if(!(d>1e-14*a*c))break;
+   const j=dot(u,best.residual),k=dot(v,best.residual),step=[(b*k-c*j)/d,(b*j-a*k)/d];
+   let next=best;
+   for(let scale=1;scale>=1/128;scale/=2){
+    const trial=evaluate(best.point.map((x,i)=>clamp(x+scale*step[i])));
+    if(trial.chi2<best.chi2){next=trial;break}
+   }
+   if(best.chi2-next.chi2<=1e-12){best=next;break}
+   best=next;
+  }
+  return best;
+ }
+ const minima=starts.map(refine).sort((a,b)=>a.chi2-b.chi2);
+ if(!minima.length)throw new RangeError('optical.fit');
+ const distinct=minima.filter((m,i)=>!minima.slice(0,i).some(n=>
+  Math.hypot(m.point[0]-n.point[0],m.point[1]-n.point[1])<.001));
+ const best=distinct[0],alternatives=distinct.slice(1).map(m=>({...parameters(m.point),chi2:m.chi2,deltaChi2:m.chi2-best.chi2}));
+ const [u,v]=derivatives(best.point),a=dot(u,u),b=dot(u,v),c=dot(v,v);
+ const correlation=a*c>0?Math.max(-1,Math.min(1,-b/Math.sqrt(a*c))):null;
+ const boundary=best.point.some(v=>v<1e-6||v>1-1e-6);
+ const ambiguous=boundary||correlation===null||Math.abs(correlation)>.995||
+  alternatives.some(m=>m.deltaChi2<=conditions.ambiguityDeltaChi2);
+ const waves=samples.map(row=>row[0]);
+ return {format:'VLSI.ellipsometry-fit-result/1',method:'single-film-cauchy-multi-angle/1',conditions,
+  units:{thickness:'nm',wavelength:'nm',angle:'deg',cauchyB:'um^2'},
+  wavelengthRangeNm:[Math.min(...waves),Math.max(...waves)],anglesDeg:[...new Set(samples.map(row=>row[1]))].sort((a,b)=>a-b),
+  fit:{...parameters(best.point),cauchyBUm2,chi2:best.chi2,correlation,boundary,ambiguous},alternatives,rows:best.rows};
+}
+
+'use strict';
+
+researchLab({
+ name:'ellipsometryFit',title:'Толщина по эллипсометрии|Ellipsometry thickness fit|椭偏膜厚拟合',
+ hint:'Один прозрачный слой. Совместная подгонка толщины и коэффициента Коши A по нескольким углам.|One transparent layer. Fit thickness and Cauchy A jointly across incidence angles.|单层透明膜，联合多入射角拟合厚度及柯西系数 A。',
+ fields:[['spec','Спектры, углы и модель · JSON|Spectra, angles and model · JSON|光谱、角度和模型 · JSON',"{\n  \"format\": \"VLSI.ellipsometry-fit/1\",\n  \"substrateIndex\": 1.52,\n  \"thicknessNm\": [\n    45,\n    220\n  ],\n  \"cauchyA\": [\n    1.33,\n    1.63\n  ],\n  \"cauchyBUm2\": 0.004,\n  \"sigmaPsiDeg\": 0.05,\n  \"sigmaDeltaDeg\": 0.1,\n  \"ambiguityDeltaChi2\": 6,\n  \"samples\": [\n    [\n      420,\n      55,\n      1.68060106267,\n      141.93624010684\n    ],\n    [\n      510,\n      55,\n      0.68513567006,\n      107.11266840104\n    ],\n    [\n      620,\n      55,\n      0.38255738513,\n      314.03784432417\n    ],\n    [\n      740,\n      55,\n      1.04006946641,\n      274.9080751149\n    ],\n    [\n      420,\n      68,\n      18.75764244454,\n      2.7649816198\n    ],\n    [\n      510,\n      68,\n      19.59474061035,\n      0.98100547663\n    ],\n    [\n      620,\n      68,\n      19.81635982276,\n      358.43001550543\n    ],\n    [\n      740,\n      68,\n      19.59885262768,\n      356.5925801874\n    ]\n  ]\n}\n"]],
+ file:'spec',
+ run({spec}){return solveEllipsometryFit(spec)},
+ view(r){
+  const t=labText,{fit}=r;
+  const summary=labMetrics({
+   [t('Толщина|Thickness|厚度')+' · nm']:fit.thicknessNm,'Cauchy A':fit.cauchyA,
+   'Cauchy B · µm²':fit.cauchyBUm2,'χ²':fit.chi2,
+   [t('Корреляция d, A|d, A correlation|d 与 A 相关性')]:fit.correlation
+  });
+  const plots=r.anglesDeg.map(angle=>{
+   const rows=r.rows.filter(row=>row.angleDeg===angle).sort((a,b)=>a.wavelengthNm-b.wavelengthNm);
+   if(rows.length<2)return '';
+   return labPlot(rows,'wavelengthNm',[['residualPsiDeg','Ψ'],['residualDeltaDeg','Δ']],
+    t('Длина волны|Wavelength|波长')+' · nm',angle+'° · '+t('Остатки|Residuals|残差')+' · °');
+  }).join('');
+  const warning=fit.ambiguous?'<p role="status">'+t('Проверьте неоднозначность по альтернативам, границам и корреляции.|Check alternatives, bounds and correlation for ambiguity.|请检查备选解、边界及相关性。')+'</p>':'';
+  return '<div id="ellipsometryFitSummary">'+summary+'</div>'+warning+
+   '<div id="ellipsometryFitResiduals">'+plots+'</div>'+rsTable(r.alternatives);
+ }
+});
 
 'use strict';
 
