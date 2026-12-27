@@ -876,3 +876,7 @@ Eight original reader comparisons add DATA profile modes and numeric fields, quo
 ### Depth profile reader comparison · 0.74.46
 
 Eight original reader comparisons add DATA profile settings and quoted filenames, incomplete arguments, and GRID and PLOT depth limits. The corpus covers 414 inputs, 461 commands, 174 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Film thickness reader comparison · 0.74.47
+
+Eight original reader comparisons add DEPOSIT parameters, invalid thickness input, ETCH and DATA/PLOT export options. The corpus covers 422 inputs, 470 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.

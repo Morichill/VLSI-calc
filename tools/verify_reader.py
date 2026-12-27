@@ -231,6 +231,14 @@ def verify():
         'DATA FILE="SIMS.dat"\nNL1= ',
         'GRID XMAX=.08um\r\nDXSI=.001um ',
         'PLOT W-RIGHT=.08um\nSCREEN=TRUE ',
+        'DEPOSIT OXTHI=.12um\t',
+        'DEPOSIT OXTHI=.12um\r\nNOELEM=0 ',
+        'DEPOSIT OXTHI=.12um\nELEM1=B CONC1=1e16cm^-3 ',
+        'DEPOSIT OXTHI=bad\t',
+        'ETCH OXTHI=.02um\r\nEND ',
+        'TITLE TITLE="ellipsometry fit"\nPLOT SCREEN=TRUE ',
+        'DATA MODE="Save: Experimental data format"\r\nFILE="film fit.dat" ',
+        'PLOT PLOTFIL="thickness fit.plt"\nPAPER=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
