@@ -215,6 +215,14 @@ def verify():
         'PLOT W-LEFT=\r\nW-RIGHT=2um ',
         'PLOT FULL-R=MAYBE\t',
         'PLOT PAPER=TRUE\nSCREEN=FALSE\r\nEND ',
+        'DATA MODE="Load: Experimental profiles"\r\nFILE="dark scan.dat" ',
+        'DATA MODE="Save: Experimental data format"\nFILE="corrected scan.dat" ',
+        'DATA FILE="reference scan.dat"\r\nNV1=2 NL1=4 ',
+        'DATA FILE="work scan.dat"\nDRV1=1.5\t',
+        'DATA FILE="dark=result.dat"\r\nNV2=2 ',
+        'DATA FILE="reference scan.dat"\nNV1=bad ',
+        'DATA FILE="work scan.dat"\r\nYMAX=3um ',
+        'TITLE TITLE="background correction"\r\nPLOT SCREEN=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
