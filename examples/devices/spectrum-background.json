@@ -1,0 +1,8 @@
+{
+  "format":"VLSI.spectrum-background/1",
+  "sensitivityUnit":"A/W",
+  "referenceFloor":2,
+  "dark":{"exposureSeconds":2,"samples":[[400,20],[500,40],[600,60]]},
+  "reference":{"exposureSeconds":4,"samples":[[400,440,0.2],[600,520,0.6]]},
+  "working":{"exposureSeconds":1,"samples":[[400,60],[450,65],[500,70],[550,75],[600,80],[650,85]]}
+}
