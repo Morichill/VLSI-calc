@@ -223,6 +223,14 @@ def verify():
         'DATA FILE="reference scan.dat"\nNV1=bad ',
         'DATA FILE="work scan.dat"\r\nYMAX=3um ',
         'TITLE TITLE="background correction"\r\nPLOT SCREEN=TRUE ',
+        'DATA MODE="Load: Experimental profiles"\r\nFILE="SIMS depth profile.dat" ',
+        'DATA FILE="depth profile.dat"\nNV1=1 NL1=12 ',
+        'DATA FILE="SIMS.dat"\r\nYPOS=.04um ',
+        'DATA FILE="SIMS.dat"\nIGNVRSN=FALSE\t',
+        'DATA FILE="SIMS.dat"\r\nNOOXDOT=TRUE ',
+        'DATA FILE="SIMS.dat"\nNL1= ',
+        'GRID XMAX=.08um\r\nDXSI=.001um ',
+        'PLOT W-RIGHT=.08um\nSCREEN=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

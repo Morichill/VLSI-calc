@@ -872,3 +872,7 @@ Eight raw EOF comparisons exercise PLOT left and right limits, NEW, WHENLAST, OV
 ### Background measurement input comparison · 0.74.45
 
 Eight original reader comparisons add DATA profile modes and numeric fields, quoted filenames, continuation lines, and invalid input. The corpus covers 406 inputs, 454 commands, 174 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Depth profile reader comparison · 0.74.46
+
+Eight original reader comparisons add DATA profile settings and quoted filenames, incomplete arguments, and GRID and PLOT depth limits. The corpus covers 414 inputs, 461 commands, 174 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
