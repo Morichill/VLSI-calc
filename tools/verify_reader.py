@@ -311,6 +311,14 @@ def verify():
         'DATA MODE="Save: High temperature profile"\r\nFILE="package heat.dat" ',
         'PRINT ALL=TRUE\r\nFILE="heat balance.txt" ',
         'PRINT FILE="unfinished heat report ',
+        'TITLE TITLE="dielectric stack"\nDOCUMENT RESULTS=TRUE ',
+        'DEPOSIT OXTHI=.27um\r\nNOELEM=0 ',
+        'DEPOSIT OXTHI=.27um\nELEM1=B CONC1=2e16cm^-3 ',
+        'DEPOSIT OXTHI=bad\r\nNOELEM=0 ',
+        'OXIDIZE MODE="Dry oxidation"\nTEMP=945oC TIME=6min ',
+        'DOCUMENT NSS=9.5e10cm^-2\r\nRESULTS=TRUE ',
+        'DATA MODE="Save: Internal status"\nFILE="dielectric stack.dat" ',
+        'PRINT ALL=TRUE\r\nFILE="dielectric summary.txt" ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

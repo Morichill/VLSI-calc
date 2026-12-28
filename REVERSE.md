@@ -916,3 +916,7 @@ Eight original reader comparisons add electrical DOCUMENT settings, duplicate ke
 ### Thermal process and report inputs · 0.74.56
 
 Eight original reader comparisons add DIFFUSE time and temperature settings, OXIDIZE, thermal DATA export, TITLE and PRINT records, and malformed or unfinished arguments. The reader corpus covers 494 inputs, 550 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
+
+### Dielectric stack and report inputs · 0.74.57
+
+Eight original reader comparisons add DEPOSIT parameters, an invalid thickness, OXIDIZE, electrical DOCUMENT fields, DATA export, TITLE and PRINT records. The reader corpus covers 502 inputs, 559 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
