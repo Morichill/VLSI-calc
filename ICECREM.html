@@ -69220,9 +69220,7 @@ function exPreview(i,v){
  return '<h4>'+esc(exRules[i])+'</h4><small>'+esc(limits)+'</small>'+chart;
 }
 function exSave(name,bytes){
- const a=document.createElement('a');a.download=name;
- a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ download(name,new Blob([bytes],{type:'application/octet-stream'}));
 }
 function exMount(r){
  const i=+r.input.mode,t=labText,root=$('sheetResult');
