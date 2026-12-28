@@ -263,6 +263,14 @@ def verify():
         'PRINT ALL=TRUE\r\nFILE="temperature IV.txt" ',
         'TITLE TITLE="temperature sweep"\r\nPLOT SCREEN=TRUE ',
         'DATA MODE="Save: Experimental data format"\nFILE="IV thermal series.dat" ',
+        'DATA MODE="Load: Experimental profiles"\r\nFILE="below detection.dat" ',
+        'DATA MODE="Load: Experimental profiles"\nFILE="upper range.dat" ',
+        'DATA MODE="Save: Experimental data format"\r\nFILE="LOD study.dat" ',
+        'DATA FILE="LOD input.dat"\nNV1=0 ',
+        'DATA FILE="LOD input.dat"\r\nNV1=bad ',
+        'DATA FILE="LOD input.dat"\nYPOS=.005um ',
+        'PRINT ALL=TRUE\r\nFILE="LOD summary.txt" ',
+        'TITLE TITLE="detection limit"\nPLOT SCREEN=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

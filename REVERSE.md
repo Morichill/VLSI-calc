@@ -892,3 +892,7 @@ Eight original reader comparisons add surface-profile GRID values, PLOT bounds a
 ### Temperature and electrical reporting input comparison · 0.74.50
 
 Eight original reader comparisons add DIFFUSE temperatures, DOCUMENT mobility and reporting fields, invalid arguments and quoted DATA/PRINT paths. The corpus covers 446 inputs, 498 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Detection-limit data and report inputs · 0.74.51
+
+Eight original reader comparisons add experimental DATA load and save modes, quoted paths, valid and invalid NV1 fields, YPOS and report output. The corpus covers 454 inputs, 507 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
