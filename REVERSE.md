@@ -908,3 +908,7 @@ Eight original reader comparisons add measurement report TITLE and DOCUMENT reco
 ### Thermal field and reporting inputs · 0.74.54
 
 Eight original reader comparisons add GRID and PLOT bounds, DIFFUSE inputs, DATA export, TITLE and PRINT records, and malformed or incomplete arguments. The reader corpus covers 478 inputs, 533 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records.
+
+### Electrical model and report inputs · 0.74.55
+
+Eight original reader comparisons add electrical DOCUMENT settings, duplicate keywords, invalid and incomplete arguments, and TITLE, DATA and PRINT records. The reader corpus covers 486 inputs, 542 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.

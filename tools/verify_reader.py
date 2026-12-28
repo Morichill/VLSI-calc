@@ -295,6 +295,14 @@ def verify():
         'PLOT LEFT=0um\r\nRIGHT=2um ',
         'PLOT RIGHT= ',
         'TITLE TITLE="thermal transfer"\r\nPRINT ALL=TRUE ',
+        'TITLE TITLE="port reference planes"\nDOCUMENT RESULTS=TRUE ',
+        'DOCUMENT NSS=1.5e10cm^-2\r\nRESULTS=TRUE ',
+        'DOCUMENT N-MODEL="Masetti et al."\nP-MODEL="Masetti et al." ',
+        'DOCUMENT NSS=bad ',
+        'DOCUMENT COMMAND=FALSE\r\nCOMMAND=TRUE ',
+        'DATA MODE="Save: Internal status"\nFILE="port result.dat" ',
+        'PRINT ALL=TRUE\r\nFILE="device impedance.txt" ',
+        'PLOT SCREEN=TRUE\nDOCUMENT RESULTS= ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
