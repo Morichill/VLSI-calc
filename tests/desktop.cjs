@@ -415,6 +415,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#ellipsometryFitLab');
     assert(await page.isVisible('#ellipsometryFitSummary'));
     assert.equal(await page.locator('#ellipsometryFitResiduals svg').count(),2);
+    await page.click('#dislocationMapLab');
+    assert(await page.isVisible('#dislocationMapSummary'));
+    assert.equal(await page.locator('#dislocationContours [data-object]').count(),3);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

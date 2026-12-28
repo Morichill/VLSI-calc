@@ -66361,6 +66361,118 @@ function rsButton(id,label,action){
 
 'use strict';
 
+function solveDislocationMap(raw){
+ if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
+ let p;
+ try{p=JSON.parse(raw)}catch{throw new RangeError('JSON')}
+ if(p?.format!=='VLSI.dislocation-map/1')throw new RangeError('format');
+ const number=(v,min,max,key,integer=false)=>{
+  if(!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw new RangeError(key);
+  return v;
+ };
+ const pixelUm=number(p.pixelUm,.001,1000,'pixelUm');
+ const threshold=number(p.threshold,0,255,'threshold',true);
+ const minPixels=number(p.minPixels,1,4096,'minPixels',true);
+ const heatBin=number(p.heatBin,1,256,'heatBin',true);
+ if(!Array.isArray(p.tiles)||!p.tiles.length||p.tiles.length>16)throw new RangeError('tiles');
+ const tiles=p.tiles.map((tile,i)=>{
+  const key='tiles.'+i,x=number(tile?.x,0,255,key+'.x',true),y=number(tile?.y,0,255,key+'.y',true);
+  const width=number(tile.width,1,256-x,key+'.width',true),height=number(tile.height,1,256-y,key+'.height',true);
+  if(!Array.isArray(tile.pixels)||tile.pixels.length!==width*height)throw new RangeError(key+'.pixels');
+  if(!Array.isArray(tile.mask)||tile.mask.length!==height||
+   !tile.mask.every(row=>typeof row==='string'&&row.length===width&&/^[01]+$/.test(row)))throw new RangeError(key+'.mask');
+  return {x,y,width,height,mask:tile.mask,pixels:tile.pixels.map((v,j)=>number(v,0,255,key+'.pixels.'+j,true))};
+ });
+ const width=Math.max(...tiles.map(t=>t.x+t.width)),height=Math.max(...tiles.map(t=>t.y+t.height));
+ const observed=new Uint8Array(width*height),signal=new Uint8Array(width*height);
+ for(const tile of tiles)for(let y=0;y<tile.height;y++)for(let x=0;x<tile.width;x++){
+  if(tile.mask[y][x]==='0')continue;
+  const i=(tile.y+y)*width+tile.x+x;
+  observed[i]=1;
+  if(tile.pixels[y*tile.width+x]>=threshold)signal[i]=1;
+ }
+ const areaPixels=observed.reduce((sum,v)=>sum+v,0);
+ if(!areaPixels)throw new RangeError('mask.empty');
+ const pixelAreaUm2=pixelUm*pixelUm;
+ const density=(count,pixels)=>count*1e8/(pixels*pixelAreaUm2);
+ const across=Math.ceil(width/heatBin),down=Math.ceil(height/heatBin);
+ const bins=Array.from({length:across*down},(_,i)=>({x:i%across*heatBin,y:Math.floor(i/across)*heatBin,pixels:0,count:0}));
+ const binAt=(x,y)=>bins[Math.floor(y/heatBin)*across+Math.floor(x/heatBin)];
+ const rows=[],contours=[],visited=new Uint8Array(signal.length);
+ const edges=[[0,-1,'h1'],[1,0,'v1'],[0,1,'h1'],[-1,0,'v1']];
+ for(let i=0;i<signal.length;i++){
+  const x=i%width,y=Math.floor(i/width);
+  if(observed[i])binAt(x,y).pixels++;
+  if(!signal[i]||visited[i])continue;
+  const queue=[i],boundary=[];
+  visited[i]=1;
+  let sumX=0,sumY=0,touchesMask=false;
+  for(let head=0;head<queue.length;head++){
+   const j=queue[head],x=j%width,y=Math.floor(j/width);
+   sumX+=x+.5;sumY+=y+.5;
+   for(const [dx,dy,segment] of edges){
+    const nx=x+dx,ny=y+dy,k=ny*width+nx;
+    const inside=nx>=0&&nx<width&&ny>=0&&ny<height;
+    if(!inside||!signal[k]){
+     boundary.push('M'+(x+Math.max(0,dx))+' '+(y+Math.max(0,dy))+segment);
+     if(!inside||!observed[k])touchesMask=true;
+    }else if(!visited[k]){visited[k]=1;queue.push(k)}
+   }
+  }
+  const pixels=queue.length;
+  if(pixels<minPixels)continue;
+  const cx=sumX/pixels,cy=sumY/pixels,id=rows.length+1;
+  const distance=j=>(j%width+.5-cx)**2+(Math.floor(j/width)+.5-cy)**2;
+  const representative=queue.reduce((best,j)=>distance(j)<distance(best)?j:best);
+  binAt(representative%width,Math.floor(representative/width)).count++;
+  rows.push({id,xUm:cx*pixelUm,yUm:cy*pixelUm,pixels,areaUm2:pixels*pixelAreaUm2,touchesMask});
+  contours.push({id,path:boundary.join('')});
+ }
+ const observedMask=Array.from({length:height},(_,y)=>observed.subarray(y*width,(y+1)*width).join(''));
+ const heat=bins.filter(bin=>bin.pixels).map(bin=>({...bin,width:Math.min(heatBin,width-bin.x),
+  height:Math.min(heatBin,height-bin.y),densityPerCm2:density(bin.count,bin.pixels)}));
+ return {format:'VLSI.dislocation-map-result/1',method:'aligned-threshold-union-4-connected/1',
+  conditions:{pixelUm,threshold,minPixels,heatBin,tiles},units:{position:'um',area:'um^2',density:'cm^-2'},
+  width,height,observedMask,areaPixels,areaUm2:areaPixels*pixelAreaUm2,densityPerCm2:density(rows.length,areaPixels),heat,contours,rows};
+}
+
+'use strict';
+
+researchLab({
+ name:'dislocationMap',title:'Плотность дислокаций по картам|Dislocation density from maps|缺陷图位错密度',
+ hint:'Выровненные кадры, маска наблюдения и порог яркости.|Aligned tiles, observation mask and intensity threshold.|对齐图块、观测掩膜和亮度阈值。',
+ fields:[['spec','Кадры и параметры · JSON|Tiles and settings · JSON|图块与参数 · JSON',"{\n  \"format\": \"VLSI.dislocation-map/1\",\n  \"pixelUm\": 2,\n  \"threshold\": 180,\n  \"minPixels\": 1,\n  \"heatBin\": 5,\n  \"tiles\": [\n    {\n      \"x\": 0,\n      \"y\": 0,\n      \"width\": 6,\n      \"height\": 5,\n      \"mask\": [\n        \"011111\",\n        \"111111\",\n        \"111111\",\n        \"111111\",\n        \"111111\"\n      ],\n      \"pixels\": [\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        220,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        220,\n        220,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10\n      ]\n    },\n    {\n      \"x\": 4,\n      \"y\": 0,\n      \"width\": 6,\n      \"height\": 5,\n      \"mask\": [\n        \"111111\",\n        \"111111\",\n        \"111111\",\n        \"111111\",\n        \"111111\"\n      ],\n      \"pixels\": [\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        220,\n        220,\n        220,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        220,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10,\n        10\n      ]\n    }\n  ]\n}\n"]],
+ file:'spec',
+ run({spec}){
+  try{return solveDislocationMap(spec)}
+  catch(e){
+   if(e.message!=='mask.empty')throw e;
+   throw new RangeError('Маска не содержит наблюдаемой площади.|The mask contains no observed area.|掩膜中没有观测区域。');
+  }
+ },
+ view(r){
+  const t=labText,max=Math.max(1,...r.heat.map(b=>b.densityPerCm2));
+  const svg=(id,label,body)=>'<svg id="'+id+'" role="img" aria-label="'+esc(label)+
+   '" viewBox="0 0 '+r.width+' '+r.height+'" style="max-width:440px;width:100%;height:auto">'+body+'</svg>';
+  const mask=r.observedMask.map((row,y)=>[...row.matchAll(/1+/g)].map(m=>
+   'M'+m.index+' '+y+'h'+m[0].length+'v1h-'+m[0].length+'z').join('')).join('');
+  const outlines=svg('dislocationContours',t('Контуры объектов|Object contours|对象轮廓'),
+   '<path fill="#dbe4eb" d="'+mask+'"/>'+r.contours.map(c=>'<path data-object="'+c.id+
+   '" d="'+c.path+'" fill="none" stroke="#07595c" stroke-width=".15"><title>#'+c.id+'</title></path>').join(''));
+  const heat=svg('dislocationHeat',t('Плотность по ячейкам|Density by bin|分箱密度'),
+   '<defs><clipPath id="dislocationHeatMask"><path d="'+mask+'"/></clipPath></defs><g clip-path="url(#dislocationHeatMask)">'+
+   r.heat.map(b=>'<rect x="'+b.x+'" y="'+b.y+'" width="'+b.width+'" height="'+b.height+
+   '" fill="#07595c" fill-opacity="'+(.09+.91*b.densityPerCm2/max)+'"><title>'+
+   labNumber(b.densityPerCm2)+' cm⁻²</title></rect>').join('')+'</g>');
+  return '<div id="dislocationMapSummary">'+labMetrics({
+   [t('Объекты|Objects|对象')]:r.rows.length,[t('Площадь|Area|面积')+' · µm²']:r.areaUm2,
+   [t('Плотность|Density|密度')+' · cm⁻²']:r.densityPerCm2
+  })+'</div><div style="display:flex;flex-wrap:wrap;gap:12px">'+outlines+heat+'</div>'+rsTable(r.rows);
+ }
+});
+
+'use strict';
+
 function readEllipsometryFit(raw){
  if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
  let p;
