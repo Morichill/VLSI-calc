@@ -896,3 +896,7 @@ Eight original reader comparisons add DIFFUSE temperatures, DOCUMENT mobility an
 ### Detection-limit data and report inputs · 0.74.51
 
 Eight original reader comparisons add experimental DATA load and save modes, quoted paths, valid and invalid NV1 fields, YPOS and report output. The corpus covers 454 inputs, 507 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Repeat measurement and report inputs · 0.74.52
+
+Eight original reader comparisons add DATA import and export settings, quoted repeat-measurement filenames, valid and invalid NL1 fields, and document and report output. The corpus covers 462 inputs, 516 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.

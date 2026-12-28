@@ -271,6 +271,14 @@ def verify():
         'DATA FILE="LOD input.dat"\nYPOS=.005um ',
         'PRINT ALL=TRUE\r\nFILE="LOD summary.txt" ',
         'TITLE TITLE="detection limit"\nPLOT SCREEN=TRUE ',
+        'DATA MODE="Load: Experimental profiles"\r\nFILE="operator A run 1.dat" ',
+        'DATA MODE="Load: Experimental profiles"\nFILE="operator B run 2.dat" ',
+        'DATA MODE="Save: Experimental data format"\r\nFILE="crossed study.dat" ',
+        'DATA FILE="repeats.dat"\nNL1=1 ',
+        'DATA FILE="repeats.dat"\r\nNL1=bad ',
+        'DOCUMENT RESULTS=TRUE\nCOMMAND=TRUE ',
+        'PRINT ALL=TRUE\r\nFILE="repeatability.txt" ',
+        'TITLE TITLE="measurement repeats"\nPLOT SCREEN=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
