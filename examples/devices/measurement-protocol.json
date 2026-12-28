@@ -1,0 +1,12 @@
+{
+  "format":"VLSI.measurement-protocol/1",
+  "protocolId":"oxide-teaching-01",
+  "measuredOn":"2026-04-15",
+  "instrument":{"id":"ELL-01","method":"ellipsometry"},
+  "reference":{"id":"REF-120","certificate":"TEACHING-CERT-01"},
+  "calibration":{"id":"CAL-ELL-01","instrumentId":"ELL-01","referenceId":"REF-120",
+    "validFrom":"2026-04-01","validThrough":"2026-04-30"},
+  "observation":{"specimen":"S-01","quantity":"oxide thickness","unit":"nm","value":121.5},
+  "model":{"calculationId":"f9fa243634b793611eed08f48e84120853ad5322987056d7f0e2b9d25810e778",
+    "specimen":"S-01","quantity":"oxide thickness","unit":"nm","value":120}
+}

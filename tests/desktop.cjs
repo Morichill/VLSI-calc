@@ -427,6 +427,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#detectionLimitsSummary svg').count(),2);
     await page.click('#methodReproducibilityLab');
     assert.equal(await page.locator('#methodReproducibilityTable tbody tr').count(),8);
+    await page.click('#measurementProtocolLab');
+    assert(await page.isVisible('#measurementProtocolSummary'));
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
