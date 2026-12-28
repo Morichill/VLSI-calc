@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const [parse,solve]=Function(fs.readFileSync('src/contactNoise.js','utf8')+
+const [parse,solve]=Function(fs.readFileSync('src/nonnegativeFit.js','utf8')+fs.readFileSync('src/contactNoise.js','utf8')+
  '\nreturn [readContactNoise,solveContactNoise]')();
 const raw=fs.readFileSync('examples/devices/contact-noise.json','utf8');
 const spec=parse(raw),run=p=>solve(JSON.stringify(p));
