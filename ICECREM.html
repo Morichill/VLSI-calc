@@ -66368,20 +66368,20 @@ function renormalizeCircuitPort(matrix,ports,key){
  const scale=([a,b],v)=>[a*v,b*v];
  const multiply=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
  const divide=([a,b],[c,d])=>scale(multiply([a,b],[c,-d]),1/(c*c+d*d));
- const coeff=ports.map(({referenceOhm,targetOhm})=>{
+ const coefficients=ports.map(({referenceOhm,targetOhm})=>{
   const ratio=Math.sqrt(referenceOhm/targetOhm);
-  return [(ratio+1/ratio)*.5,(ratio-1/ratio)*.5];
+  return {direct:(ratio+1/ratio)*.5,cross:(ratio-1/ratio)*.5};
  });
- const transform=(wave)=>matrix.map((value,i)=>{
-  const pair=coeff[i%2],diagonal=i===0||i===3;
-  return add(scale(value,pair[1-wave]),[diagonal?pair[wave]:0,0]);
+ const transform=(identityTerm,matrixTerm)=>matrix.map((value,i)=>{
+  const coeff=coefficients[i%2],diagonal=i===0||i===3;
+  return add(scale(value,coeff[matrixTerm]),[diagonal?coeff[identityTerm]:0,0]);
  });
  // Matrices use column order S11, S21, S12, S22. B' = N a and A' = M a.
- const [a,c,b,d]=transform(0);
+ const [a,c,b,d]=transform('direct','cross');
  const det=subtract(multiply(a,d),multiply(b,c));
  const size=Math.max(...[a,b,c,d].map(v=>Math.hypot(...v)));
  if(Math.hypot(...det)<=1e-12*size*size)throw new RangeError(key+' impedance transformation');
- const [e,g,f,h]=transform(1);
+ const [e,g,f,h]=transform('cross','direct');
  return [
   subtract(multiply(e,d),multiply(f,c)),
   subtract(multiply(g,d),multiply(h,c)),
