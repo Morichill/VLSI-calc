@@ -1,0 +1,38 @@
+name: Build v0.74.50 release assets
+on:
+  push:
+    branches: [release-build/v0.74.50]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a8128b5fac28a8cb6724ce9139c0eca5d590e0ac
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/desktop.py
+      - run: python tests/distributions.py
+      - name: Upload to existing draft
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $release = gh release view v0.74.50 --repo Morichill/VLSI-calc --json isDraft,targetCommitish | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$release.isDraft -or $release.targetCommitish -ne 'a8128b5fac28a8cb6724ce9139c0eca5d590e0ac') { throw 'Unexpected release target' }
+          Get-Content dist/SHA256SUMS.txt
+          Get-FileHash ICECREM-portable.zip
+          $files = @(Get-ChildItem dist -File | Where-Object { $_.Name -match '0\.74\.50|^SHA256SUMS\.txt$' } | ForEach-Object FullName)
+          if ($files.Count -ne 5) { throw 'Unexpected asset count' }
+          gh release upload v0.74.50 @files ICECREM-portable.zip --repo Morichill/VLSI-calc --clobber
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
