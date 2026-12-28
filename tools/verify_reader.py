@@ -303,6 +303,14 @@ def verify():
         'DATA MODE="Save: Internal status"\nFILE="port result.dat" ',
         'PRINT ALL=TRUE\r\nFILE="device impedance.txt" ',
         'PLOT SCREEN=TRUE\nDOCUMENT RESULTS= ',
+        'TITLE TITLE="package power map"\r\nPLOT PAPER=TRUE ',
+        'DIFFUSE TIME=7min\nTEMP=875oC ',
+        'DIFFUSE TEMP=875oC\r\nTEMP2=925oC TIME=7min ',
+        'DIFFUSE TIME=bad ',
+        'OXIDIZE MODE="Dry oxidation"\nTEMP=910oC TIME=5min ',
+        'DATA MODE="Save: High temperature profile"\r\nFILE="package heat.dat" ',
+        'PRINT ALL=TRUE\r\nFILE="heat balance.txt" ',
+        'PRINT FILE="unfinished heat report ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

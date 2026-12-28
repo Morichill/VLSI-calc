@@ -912,3 +912,7 @@ Eight original reader comparisons add GRID and PLOT bounds, DIFFUSE inputs, DATA
 ### Electrical model and report inputs · 0.74.55
 
 Eight original reader comparisons add electrical DOCUMENT settings, duplicate keywords, invalid and incomplete arguments, and TITLE, DATA and PRINT records. The reader corpus covers 486 inputs, 542 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
+
+### Thermal process and report inputs · 0.74.56
+
+Eight original reader comparisons add DIFFUSE time and temperature settings, OXIDIZE, thermal DATA export, TITLE and PRINT records, and malformed or unfinished arguments. The reader corpus covers 494 inputs, 550 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
