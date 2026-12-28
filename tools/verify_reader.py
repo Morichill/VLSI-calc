@@ -287,6 +287,14 @@ def verify():
         'DOCUMENT RESULTS=TRUE\r\nCOMMAND=TRUE ',
         'DOCUMENT RESULTS=FALSE\nCOMMAND=bad ',
         'PRINT ALL=TRUE\r\nFILE="protocol.txt" ',
+        'GRID TOP=0um\r\nBOTTOM=2um ',
+        'DIFFUSE TEMP=1050\nTIME=7 ',
+        'DIFFUSE TEMP=900\r\nTEMP2=1050 TIME=12 ',
+        'DIFFUSE TEMP=bad ',
+        'DATA MODE="Save: High temperature profile"\nFILE="thermal field.dat" ',
+        'PLOT LEFT=0um\r\nRIGHT=2um ',
+        'PLOT RIGHT= ',
+        'TITLE TITLE="thermal transfer"\r\nPRINT ALL=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
