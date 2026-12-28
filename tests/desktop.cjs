@@ -429,6 +429,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#methodReproducibilityTable tbody tr').count(),8);
     await page.click('#measurementProtocolLab');
     assert(await page.isVisible('#measurementProtocolSummary'));
+    await page.click('#thermalExchangeLab');
+    assert(await page.isVisible('#thermalExchangeSummary'));
+    assert.equal(await page.locator('#thermalExchangeError rect').count(),4);
+    assert(await page.isEnabled('#thermalExchangeHdf'));
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
