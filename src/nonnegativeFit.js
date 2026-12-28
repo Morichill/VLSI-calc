@@ -38,3 +38,5 @@ function fitNonnegativeColumns(columns,values,unresolved){
  }
  return best;
 }
+
+if(typeof module!=='undefined'&&module.exports)module.exports={fitNonnegativeColumns};

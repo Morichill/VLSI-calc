@@ -1,0 +1,60 @@
+{
+  "format": "VLSI.dielectric-dispersion/1",
+  "material": "Example dielectric layer",
+  "temperatureK": 303.15,
+  "band": {
+    "minHz": 100000.0,
+    "maxHz": 50000000.0
+  },
+  "relaxationSeconds": [
+    1.5915494309189534e-08,
+    1.5915494309189535e-07
+  ],
+  "samples": [
+    {
+      "frequencyHz": 100000.0,
+      "epsilonReal": 6.977572787275728,
+      "epsilonImag": -0.23777077737770774
+    },
+    {
+      "frequencyHz": 200000.0,
+      "epsilonReal": 6.912861778365577,
+      "epsilonImag": -0.46268031249038843
+    },
+    {
+      "frequencyHz": 500000.0,
+      "epsilonReal": 6.5462593516209475,
+      "epsilonImag": -0.9748129675810474
+    },
+    {
+      "frequencyHz": 1000000.0,
+      "epsilonReal": 5.860148514851485,
+      "epsilonImag": -1.2735148514851484
+    },
+    {
+      "frequencyHz": 2000000.0,
+      "epsilonReal": 5.142307692307693,
+      "epsilonImag": -1.1884615384615385
+    },
+    {
+      "frequencyHz": 5000000.0,
+      "epsilonReal": 4.536538461538461,
+      "epsilonImag": -1.0326923076923076
+    },
+    {
+      "frequencyHz": 10000000.0,
+      "epsilonReal": 4.022277227722772,
+      "epsilonImag": -0.9727722772277227
+    },
+    {
+      "frequencyHz": 20000000.0,
+      "epsilonReal": 3.5556109725685787,
+      "epsilonImag": -0.712219451371571
+    },
+    {
+      "frequencyHz": 50000000.0,
+      "epsilonReal": 3.30859194783625,
+      "epsilonImag": -0.3334435456586596
+    }
+  ]
+}
