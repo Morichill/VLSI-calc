@@ -1,38 +1,40 @@
-name: Build v0.74.50 release assets
+name: Verify and publish v0.74.50 release
 on:
   push:
     branches: [release-build/v0.74.50]
 permissions:
   contents: write
 jobs:
-  package:
-    runs-on: windows-2022
-    timeout-minutes: 18
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     env:
-      PYTHONUTF8: 1
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Morichill/VLSI-calc
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: a8128b5fac28a8cb6724ce9139c0eca5d590e0ac
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python tools/desktop.py
-      - run: python tests/distributions.py
-      - name: Upload to existing draft
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify draft assets and publish
+        shell: bash
         run: |
-          $release = gh release view v0.74.50 --repo Morichill/VLSI-calc --json isDraft,targetCommitish | ConvertFrom-Json
-          if ($LASTEXITCODE -or !$release.isDraft -or $release.targetCommitish -ne 'a8128b5fac28a8cb6724ce9139c0eca5d590e0ac') { throw 'Unexpected release target' }
-          Get-Content dist/SHA256SUMS.txt
-          Get-FileHash ICECREM-portable.zip
-          $files = @(Get-ChildItem dist -File | Where-Object { $_.Name -match '0\.74\.50|^SHA256SUMS\.txt$' } | ForEach-Object FullName)
-          if ($files.Count -ne 5) { throw 'Unexpected asset count' }
-          gh release upload v0.74.50 @files ICECREM-portable.zip --repo Morichill/VLSI-calc --clobber
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          release_id=$(gh api repos/Morichill/VLSI-calc/releases --jq '.[] | select(.tag_name == "v0.74.50" and .target_commitish == "a8128b5fac28a8cb6724ce9139c0eca5d590e0ac") | .id')
+          test -n "$release_id"
+          gh api "repos/Morichill/VLSI-calc/releases/$release_id/assets" > assets.json
+          gh release download v0.74.50 -p SHA256SUMS.txt -p ICECREM-portable.zip
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          assets={a['name']:a for a in json.loads(Path('assets.json').read_text()) if a['state']=='uploaded'}
+          checks=dict(row.split()[::-1] for row in Path('SHA256SUMS.txt').read_text().splitlines())
+          expected={f'VLSI-Studio-0.74.50-Setup-{a}.exe' for a in ('x64','arm64')}
+          expected|={f'vlsi-studio_0.74.50_{a}.deb' for a in ('amd64','arm64')}
+          small={'SHA256SUMS.txt','ICECREM-portable.zip'}
+          assert set(checks)==expected and set(assets)==expected|small
+          for name in small:
+              file=Path(name)
+              assert file.stat().st_size==assets[name]['size']
+              checks[name]=hashlib.sha256(file.read_bytes()).hexdigest()
+          for name,digest in checks.items():
+              assert assets[name]['digest']=='sha256:'+digest
+              print('Verified',name)
+          PY
+          gh release edit v0.74.50 --draft=false
