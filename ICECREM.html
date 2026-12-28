@@ -69806,9 +69806,13 @@ function measurementBase64(bytes){
  return btoa(text);
 }
 
+function measurementBytes(base64){
+ return Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+}
+
 async function makeMeasurementPackage(graph,rows,base64){
  const source=checkMeasurementLineage(graph,rows.length);
- const sha256=await measurementHash(Uint8Array.from(atob(base64),c=>c.charCodeAt(0)));
+ const sha256=await measurementHash(measurementBytes(base64));
  return {manifest:{format:'VLSI.measurement/1',lineage:graph,sourceSHA256:sha256},
   files:{[source.path]:base64},rows};
 }
@@ -69819,7 +69823,7 @@ async function readMeasurementPackage(text){
  const source=checkMeasurementLineage(manifest.lineage,rows.length);
  if(!files||!Object.hasOwn(files,source.path))throw Error('files.'+source.path);
  if(typeof files[source.path]!=='string'||Object.keys(files).length!==1)throw Error('files');
- const bytes=Uint8Array.from(atob(files[source.path]),c=>c.charCodeAt(0));
+ const bytes=measurementBytes(files[source.path]);
  if(await measurementHash(bytes)!==manifest.sourceSHA256)throw Error('sourceSHA256');
  return {manifest,rows,bytes};
 }
