@@ -66474,7 +66474,10 @@ function thermalHdf(result,template){
  let offset=header.length;
  for(const [name,[data,shape]] of entries){
   const [dimensions,layout]=template.positions[name];
-  [...shape,...shape].forEach((size,i)=>view.setUint32(dimensions+8*i,size,true));
+  shape.forEach((size,i)=>{
+   view.setUint32(dimensions+8*i,size,true);
+   view.setUint32(dimensions+8*(shape.length+i),size,true);
+  });
   view.setUint32(layout,offset,true);
   view.setUint32(layout+8,8*data.length,true);
   for(const value of data){
