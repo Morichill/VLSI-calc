@@ -279,6 +279,14 @@ def verify():
         'DOCUMENT RESULTS=TRUE\nCOMMAND=TRUE ',
         'PRINT ALL=TRUE\r\nFILE="repeatability.txt" ',
         'TITLE TITLE="measurement repeats"\nPLOT SCREEN=TRUE ',
+        'TITLE TITLE="calibration protocol"\r\nPLOT SCREEN=TRUE ',
+        'DATA MODE="Load: Experimental profiles"\r\nFILE="reference standard.dat" ',
+        'DATA MODE="Save: Experimental data format"\nFILE="calibration results.dat" ',
+        'DATA FILE="instrument report.dat"\nNL1=2 ',
+        'DATA FILE="reference standard.dat"\r\nNV1=bad ',
+        'DOCUMENT RESULTS=TRUE\r\nCOMMAND=TRUE ',
+        'DOCUMENT RESULTS=FALSE\nCOMMAND=bad ',
+        'PRINT ALL=TRUE\r\nFILE="protocol.txt" ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

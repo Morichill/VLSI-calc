@@ -900,3 +900,7 @@ Eight original reader comparisons add experimental DATA load and save modes, quo
 ### Repeat measurement and report inputs · 0.74.52
 
 Eight original reader comparisons add DATA import and export settings, quoted repeat-measurement filenames, valid and invalid NL1 fields, and document and report output. The corpus covers 462 inputs, 516 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Measurement protocol and report inputs · 0.74.53
+
+Eight original reader comparisons add measurement report TITLE and DOCUMENT records, DATA settings, PRINT paths, and malformed or incomplete input. The corpus covers 470 inputs, 525 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records (194 and 584 checks).
