@@ -418,6 +418,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#dislocationMapLab');
     assert(await page.isVisible('#dislocationMapSummary'));
     assert.equal(await page.locator('#dislocationContours [data-object]').count(),3);
+    await page.click('#afmRoughnessLab');
+    assert(await page.isVisible('#afmCorrectedMap'));
+    assert(await page.isVisible('#afmRoughnessSummary'));
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

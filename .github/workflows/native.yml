@@ -99,6 +99,7 @@ jobs:
           node tests/sims_depth.cjs
           node tests/ellipsometry_fit.cjs
           node tests/dislocation_map.cjs
+          node tests/afm_roughness.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js
