@@ -3,122 +3,54 @@ import base64, hashlib, json, re, shutil, subprocess
 from tempfile import NamedTemporaryFile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
+bundled_examples = {
+    'adaptiveDiffusionUI.js': ('examples/diffusion/closed-boron.json', "/*ADAPTIVE_EXAMPLE*/''"),
+    'multiSegregationUI.js': ('examples/segregation/moving-stack.json', "/*MULTISEG_EXAMPLE*/''"),
+    'radialAnnealUI.js': ('examples/anneal/radial-budget.json', "/*RADIAL_EXAMPLE*/''"),
+    'mbeShuttersUI.js': ('examples/mbe/shutter-switch.json', "/*SHUTTER_EXAMPLE*/''"),
+    'cvdDepletionUI.js': ('examples/cvd/depleted-channel.json', "/*DEPLETION_EXAMPLE*/''"),
+    'carbonizeBudgetUI.js': ('examples/carbonization/silicon-budget.json', "/*CARBON_BUDGET_EXAMPLE*/''"),
+    'magnetronGeometryUI.js': ('examples/pvd/magnetron-trench.json', "/*MAGNETRON_EXAMPLE*/''"),
+    'ebeamRotationUI.js': ('examples/pvd/ebeam-rotation.json', "/*EBEAM_ROTATION_EXAMPLE*/''"),
+    'porousDensificationUI.js': ('examples/films/porous-anneal.json', "/*DENSIFICATION_EXAMPLE*/''"),
+    'grainTextureUI.js': ('examples/films/grain-texture.json', "/*GRAIN_TEXTURE_EXAMPLE*/''"),
+    'mosInterfaceUI.js': ('examples/devices/mos-interface.json', "/*MOS_INTERFACE_EXAMPLE*/''"),
+    'sicContactFitUI.js': ('examples/devices/sic-contact-iv.json', "/*SIC_CONTACT_FIT_EXAMPLE*/''"),
+    'bolometerMembraneUI.js': ('examples/devices/bolometer-membrane.json', "/*BOLOMETER_MEMBRANE_EXAMPLE*/''"),
+    'diodeFeedbackUI.js': ('examples/devices/diode-feedback.json', "/*DIODE_FEEDBACK_EXAMPLE*/''"),
+    'mosSelfHeatUI.js': ('examples/devices/mos-self-heat.json', "/*MOS_SELF_HEAT_EXAMPLE*/''"),
+    'contactNoiseUI.js': ('examples/devices/contact-noise.json', "/*CONTACT_NOISE_EXAMPLE*/''"),
+    'photodiodeACUI.js': ('examples/devices/photodiode-ac.json', "/*PHOTODIODE_AC_EXAMPLE*/''"),
+    'piezoresistiveBridgeUI.js': ('examples/devices/piezoresistive-bridge.json', "/*PIEZORESISTIVE_EXAMPLE*/''"),
+    'waferVariationUI.js': ('examples/devices/wafer-variation.json', "/*WAFER_VARIATION_EXAMPLE*/''"),
+    'modelCornersUI.js': ('examples/devices/model-corners.json', "/*MODEL_CORNERS_EXAMPLE*/''"),
+    'jointCalibrationUI.js': ('examples/devices/joint-calibration.json', "/*JOINT_CALIBRATION_EXAMPLE*/''"),
+    'sensitivitySpectrumUI.js': ('examples/devices/sensitivity-spectrum.json', "/*SENSITIVITY_SPECTRUM_EXAMPLE*/''"),
+    'likelihoodProfileUI.js': ('examples/devices/likelihood-profile.json', "/*LIKELIHOOD_PROFILE_EXAMPLE*/''"),
+    'correlatedMonteCarloUI.js': ('examples/devices/correlated-monte-carlo.json', "/*CORRELATED_MONTE_CARLO_EXAMPLE*/''"),
+    'globalSensitivityUI.js': ('examples/devices/global-sensitivity.json', "/*GLOBAL_SENSITIVITY_EXAMPLE*/''"),
+    'robustOptimizationUI.js': ('examples/devices/robust-optimization.json', "/*ROBUST_OPTIMIZATION_EXAMPLE*/''"),
+    'activeExperimentUI.js': ('examples/devices/active-experiment.json', "/*ACTIVE_EXPERIMENT_EXAMPLE*/''"),
+    'multiFidelityUI.js': ('examples/devices/multi-fidelity-oxidation.json', "/*MULTI_FIDELITY_EXAMPLE*/''"),
+    'timedOptimizationUI.js': ('examples/devices/timed-optimization.json', "/*TIMED_OPTIMIZATION_EXAMPLE*/''"),
+    'calibrationTransferUI.js': ('examples/devices/calibration-transfer.json', "/*CALIBRATION_TRANSFER_EXAMPLE*/''"),
+    'waferRegistrationUI.js': ('examples/devices/wafer-registration.json', "/*WAFER_REGISTRATION_EXAMPLE*/''"),
+    'spectrumBackgroundUI.js': ('examples/devices/spectrum-background.json', "/*SPECTRUM_BACKGROUND_EXAMPLE*/''"),
+    'simsDepthUI.js': ('examples/devices/sims-depth.json', "/*SIMS_DEPTH_EXAMPLE*/''"),
+    'ellipsometryFitUI.js': ('examples/devices/ellipsometry-fit.json', "/*ELLIPSOMETRY_FIT_EXAMPLE*/''"),
+    'dislocationMapUI.js': ('examples/devices/dislocation-map.json', "/*DISLOCATION_MAP_EXAMPLE*/''"),
+    'afmRoughnessUI.js': ('examples/devices/afm-roughness.json', "/*AFM_ROUGHNESS_EXAMPLE*/''"),
+    'temperatureIVUI.js': ('examples/devices/temperature-iv.json', "/*TEMPERATURE_IV_EXAMPLE*/''"),
+    'detectionLimitsUI.js': ('examples/devices/detection-limits.json', "/*DETECTION_LIMITS_EXAMPLE*/''"),
+}
+
 def read(name):
     text=(root/'src'/name).read_text(encoding='utf-8-sig')
-    if name=='adaptiveDiffusionUI.js':
-        sample=(root/'examples/diffusion/closed-boron.json').read_text(encoding='utf-8')
-        text=text.replace("/*ADAPTIVE_EXAMPLE*/''",json.dumps(sample))
-    if name=='multiSegregationUI.js':
-        sample=(root/'examples/segregation/moving-stack.json').read_text(encoding='utf-8')
-        text=text.replace("/*MULTISEG_EXAMPLE*/''",json.dumps(sample))
-    if name=='radialAnnealUI.js':
-        sample=(root/'examples/anneal/radial-budget.json').read_text(encoding='utf-8')
-        text=text.replace("/*RADIAL_EXAMPLE*/''",json.dumps(sample))
-    if name=='mbeShuttersUI.js':
-        sample=(root/'examples/mbe/shutter-switch.json').read_text(encoding='utf-8')
-        text=text.replace("/*SHUTTER_EXAMPLE*/''",json.dumps(sample))
-    if name=='cvdDepletionUI.js':
-        sample=(root/'examples/cvd/depleted-channel.json').read_text(encoding='utf-8')
-        text=text.replace("/*DEPLETION_EXAMPLE*/''",json.dumps(sample))
-    if name=='carbonizeBudgetUI.js':
-        sample=(root/'examples/carbonization/silicon-budget.json').read_text(encoding='utf-8')
-        text=text.replace("/*CARBON_BUDGET_EXAMPLE*/''",json.dumps(sample))
-    if name=='magnetronGeometryUI.js':
-        sample=(root/'examples/pvd/magnetron-trench.json').read_text(encoding='utf-8')
-        text=text.replace("/*MAGNETRON_EXAMPLE*/''",json.dumps(sample))
-    if name=='ebeamRotationUI.js':
-        sample=(root/'examples/pvd/ebeam-rotation.json').read_text(encoding='utf-8')
-        text=text.replace("/*EBEAM_ROTATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='porousDensificationUI.js':
-        sample=(root/'examples/films/porous-anneal.json').read_text(encoding='utf-8')
-        text=text.replace("/*DENSIFICATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='grainTextureUI.js':
-        sample=(root/'examples/films/grain-texture.json').read_text(encoding='utf-8')
-        text=text.replace("/*GRAIN_TEXTURE_EXAMPLE*/''",json.dumps(sample))
-    if name=='mosInterfaceUI.js':
-        sample=(root/'examples/devices/mos-interface.json').read_text(encoding='utf-8')
-        text=text.replace("/*MOS_INTERFACE_EXAMPLE*/''",json.dumps(sample))
-    if name=='sicContactFitUI.js':
-        sample=(root/'examples/devices/sic-contact-iv.json').read_text(encoding='utf-8')
-        text=text.replace("/*SIC_CONTACT_FIT_EXAMPLE*/''",json.dumps(sample))
-    if name=='bolometerMembraneUI.js':
-        sample=(root/'examples/devices/bolometer-membrane.json').read_text(encoding='utf-8')
-        text=text.replace("/*BOLOMETER_MEMBRANE_EXAMPLE*/''",json.dumps(sample))
-    if name=='diodeFeedbackUI.js':
-        sample=(root/'examples/devices/diode-feedback.json').read_text(encoding='utf-8')
-        text=text.replace("/*DIODE_FEEDBACK_EXAMPLE*/''",json.dumps(sample))
-    if name=='mosSelfHeatUI.js':
-        sample=(root/'examples/devices/mos-self-heat.json').read_text(encoding='utf-8')
-        text=text.replace("/*MOS_SELF_HEAT_EXAMPLE*/''",json.dumps(sample))
-    if name=='contactNoiseUI.js':
-        sample=(root/'examples/devices/contact-noise.json').read_text(encoding='utf-8')
-        text=text.replace("/*CONTACT_NOISE_EXAMPLE*/''",json.dumps(sample))
-    if name=='photodiodeACUI.js':
-        sample=(root/'examples/devices/photodiode-ac.json').read_text(encoding='utf-8')
-        text=text.replace("/*PHOTODIODE_AC_EXAMPLE*/''",json.dumps(sample))
-    if name=='piezoresistiveBridgeUI.js':
-        sample=(root/'examples/devices/piezoresistive-bridge.json').read_text(encoding='utf-8')
-        text=text.replace("/*PIEZORESISTIVE_EXAMPLE*/''",json.dumps(sample))
-    if name=='waferVariationUI.js':
-        sample=(root/'examples/devices/wafer-variation.json').read_text(encoding='utf-8')
-        text=text.replace("/*WAFER_VARIATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='modelCornersUI.js':
-        sample=(root/'examples/devices/model-corners.json').read_text(encoding='utf-8')
-        text=text.replace("/*MODEL_CORNERS_EXAMPLE*/''",json.dumps(sample))
-    if name=='jointCalibrationUI.js':
-        sample=(root/'examples/devices/joint-calibration.json').read_text(encoding='utf-8')
-        text=text.replace("/*JOINT_CALIBRATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='sensitivitySpectrumUI.js':
-        sample=(root/'examples/devices/sensitivity-spectrum.json').read_text(encoding='utf-8')
-        text=text.replace("/*SENSITIVITY_SPECTRUM_EXAMPLE*/''",json.dumps(sample))
-    if name=='likelihoodProfileUI.js':
-        sample=(root/'examples/devices/likelihood-profile.json').read_text(encoding='utf-8')
-        text=text.replace("/*LIKELIHOOD_PROFILE_EXAMPLE*/''",json.dumps(sample))
-    if name=='correlatedMonteCarloUI.js':
-        sample=(root/'examples/devices/correlated-monte-carlo.json').read_text(encoding='utf-8')
-        text=text.replace("/*CORRELATED_MONTE_CARLO_EXAMPLE*/''",json.dumps(sample))
-    if name=='globalSensitivityUI.js':
-        sample=(root/'examples/devices/global-sensitivity.json').read_text(encoding='utf-8')
-        text=text.replace("/*GLOBAL_SENSITIVITY_EXAMPLE*/''",json.dumps(sample))
-    if name=='robustOptimizationUI.js':
-        sample=(root/'examples/devices/robust-optimization.json').read_text(encoding='utf-8')
-        text=text.replace("/*ROBUST_OPTIMIZATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='activeExperimentUI.js':
-        sample=(root/'examples/devices/active-experiment.json').read_text(encoding='utf-8')
-        text=text.replace("/*ACTIVE_EXPERIMENT_EXAMPLE*/''",json.dumps(sample))
-    if name=='multiFidelityUI.js':
-        sample=(root/'examples/devices/multi-fidelity-oxidation.json').read_text(encoding='utf-8')
-        text=text.replace("/*MULTI_FIDELITY_EXAMPLE*/''",json.dumps(sample))
-    if name=='timedOptimizationUI.js':
-        sample=(root/'examples/devices/timed-optimization.json').read_text(encoding='utf-8')
-        text=text.replace("/*TIMED_OPTIMIZATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='calibrationTransferUI.js':
-        sample=(root/'examples/devices/calibration-transfer.json').read_text(encoding='utf-8')
-        text=text.replace("/*CALIBRATION_TRANSFER_EXAMPLE*/''",json.dumps(sample))
-    if name=='waferRegistrationUI.js':
-        sample=(root/'examples/devices/wafer-registration.json').read_text(encoding='utf-8')
-        text=text.replace("/*WAFER_REGISTRATION_EXAMPLE*/''",json.dumps(sample))
-    if name=='spectrumBackgroundUI.js':
-        sample=(root/'examples/devices/spectrum-background.json').read_text(encoding='utf-8')
-        text=text.replace("/*SPECTRUM_BACKGROUND_EXAMPLE*/''",json.dumps(sample))
-    if name=='simsDepthUI.js':
-        sample=(root/'examples/devices/sims-depth.json').read_text(encoding='utf-8')
-        text=text.replace("/*SIMS_DEPTH_EXAMPLE*/''",json.dumps(sample))
-    if name=='ellipsometryFitUI.js':
-        sample=(root/'examples/devices/ellipsometry-fit.json').read_text(encoding='utf-8')
-        text=text.replace("/*ELLIPSOMETRY_FIT_EXAMPLE*/''",json.dumps(sample))
-    if name=='dislocationMapUI.js':
-        sample=(root/'examples/devices/dislocation-map.json').read_text(encoding='utf-8')
-        text=text.replace("/*DISLOCATION_MAP_EXAMPLE*/''",json.dumps(sample))
-    if name=='afmRoughnessUI.js':
-        sample=(root/'examples/devices/afm-roughness.json').read_text(encoding='utf-8')
-        text=text.replace("/*AFM_ROUGHNESS_EXAMPLE*/''",json.dumps(sample))
-    if name=='temperatureIVUI.js':
-        sample=(root/'examples/devices/temperature-iv.json').read_text(encoding='utf-8')
-        text=text.replace("/*TEMPERATURE_IV_EXAMPLE*/''",json.dumps(sample))
-    if name=='detectionLimitsUI.js':
-        sample=(root/'examples/devices/detection-limits.json').read_text(encoding='utf-8')
-        text=text.replace("/*DETECTION_LIMITS_EXAMPLE*/''",json.dumps(sample))
+    example = bundled_examples.get(name)
+    if example is not None:
+        path, placeholder = example
+        sample = (root / path).read_text(encoding='utf-8')
+        text = text.replace(placeholder, json.dumps(sample))
     if name=='exchange.js':
         files='top.gds top.oas top.cif top.dxf top.svg surface.stl surface.obj surface.vtu surface.xdmf surface.msh profile.h5 profile.nc profile.npy profile.csv profile.tsv route.vlsi passive.cir reflection.s1p resonance_rf.csv report.ipynb'.split()
         fixtures={f:base64.b64encode((root/'examples'/'exchange'/f).read_bytes()).decode() for f in files}
