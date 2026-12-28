@@ -1,0 +1,17 @@
+{
+  "format": "VLSI.em-package-heat/1",
+  "grid": {"coordinateUnit": "mm", "xEdges": [0, 1, 3], "yEdges": [0, 2], "zEdges": [0, 1, 2]},
+  "ports": [
+    {"id": "RF A", "frequencyHz": 2450000000, "incidentW": 8, "absorbedFraction": 0.5, "relativeDensity": [2, 1, 0, 0]},
+    {"id": "RF B", "frequencyHz": 2450000000, "incidentW": 4, "absorbedFraction": 0.25, "relativeDensity": [0, 0, 2, 1]}
+  ],
+  "calibration": {
+    "sensor": "T1",
+    "ambientK": 300,
+    "minAbsorbedW": 1,
+    "maxAbsorbedW": 6,
+    "minFrequencyHz": 2400000000,
+    "maxFrequencyHz": 2500000000,
+    "responseKPerW": [2, 4, 8, 6]
+  }
+}
