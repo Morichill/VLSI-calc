@@ -102,6 +102,7 @@ jobs:
           node tests/afm_roughness.cjs
           node tests/temperature_iv.cjs
           node tests/detection_limits.cjs
+          node tests/method_reproducibility.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

@@ -1,0 +1,78 @@
+{
+  "format": "VLSI.method-reproducibility/1",
+  "unit": "nm",
+  "cells": [
+    {
+      "sample": "S1",
+      "operator": "A",
+      "instrument": "I1",
+      "readings": [
+        9,
+        11
+      ]
+    },
+    {
+      "sample": "S1",
+      "operator": "A",
+      "instrument": "I2",
+      "readings": [
+        11,
+        13
+      ]
+    },
+    {
+      "sample": "S1",
+      "operator": "B",
+      "instrument": "I1",
+      "readings": [
+        9,
+        11
+      ]
+    },
+    {
+      "sample": "S1",
+      "operator": "B",
+      "instrument": "I2",
+      "readings": [
+        11,
+        13
+      ]
+    },
+    {
+      "sample": "S2",
+      "operator": "A",
+      "instrument": "I1",
+      "readings": [
+        13,
+        15
+      ]
+    },
+    {
+      "sample": "S2",
+      "operator": "A",
+      "instrument": "I2",
+      "readings": [
+        15,
+        17
+      ]
+    },
+    {
+      "sample": "S2",
+      "operator": "B",
+      "instrument": "I1",
+      "readings": [
+        13,
+        15
+      ]
+    },
+    {
+      "sample": "S2",
+      "operator": "B",
+      "instrument": "I2",
+      "readings": [
+        15,
+        17
+      ]
+    }
+  ]
+}
