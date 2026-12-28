@@ -433,6 +433,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#thermalExchangeSummary'));
     assert.equal(await page.locator('#thermalExchangeError rect').count(),4);
     assert(await page.isEnabled('#thermalExchangeHdf'));
+    await page.click('#circuitPortLab');
+    assert(await page.isVisible('#circuitPortSummary'));
+    assert.equal(await page.locator('#circuitPortSmith polyline').count(),2);
+    assert(await page.isEnabled('#circuitPortTouchstone'));
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

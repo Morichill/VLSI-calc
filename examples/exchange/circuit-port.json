@@ -1,0 +1,15 @@
+{
+  "format": "VLSI.circuit-port/1",
+  "frequencyUnit": "GHz",
+  "lengthUnit": "mm",
+  "commonPlane": 0,
+  "ports": [
+    {"referenceOhm": 50, "targetOhm": 50, "plane": -25, "orientation": 1, "velocityMps": 200000000},
+    {"referenceOhm": 50, "targetOhm": 75, "plane": 25, "orientation": -1, "velocityMps": 200000000}
+  ],
+  "samples": [
+    {"frequency": 1, "s": [[0, 0], [0.5, 0], [0.5, 0], [0, 0]]},
+    {"frequency": 2, "s": [[0, 0], [0.5, 0], [0.5, 0], [0, 0]]},
+    {"frequency": 3, "s": [[0, 0], [0.5, 0], [0.5, 0], [0, 0]]}
+  ]
+}
