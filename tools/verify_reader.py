@@ -247,6 +247,14 @@ def verify():
         'TITLE TITLE="defect map overlap"\nPLOT SCREEN=TRUE ',
         'PLOT PLOTFIL="dislocation map.plt"\r\nSCREEN=TRUE ',
         'DATA MODE="Save: Experimental data format"\nFILE="defect profile.dat" ',
+        'GRID XMAX=.25um\r\nDXSI=.005um ',
+        'GRID XMAX=.25um\nDXSI=bad ',
+        'PLOT W-LEFT=.01um\r\nW-RIGHT=.25um ',
+        'PLOT PLOTFIL="AFM surface.plt"\nSCREEN=TRUE ',
+        'PLOT PLOTFIL="AFM=surface.plt"\t',
+        'DATA MODE="Save: Experimental data format"\r\nFILE="AFM profile.dat" ',
+        'DATA FILE="AFM profile.dat"\nYPOS=.005um ',
+        'TITLE TITLE="AFM plane removal"\r\nPLOT SCREEN=TRUE ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""

@@ -884,3 +884,7 @@ Eight original reader comparisons add DEPOSIT parameters, invalid thickness inpu
 ### Etch and metrology input comparison · 0.74.48
 
 Eight original reader comparisons add valid, malformed and repeated ETCH fields, substrate setup and DATA/PLOT outputs. The corpus covers 430 inputs, 480 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Surface profile input comparison · 0.74.49
+
+Eight original reader comparisons add surface-profile GRID values, PLOT bounds and quoted paths, plus DATA and TITLE records. The corpus covers 438 inputs, 489 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
