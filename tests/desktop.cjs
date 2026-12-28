@@ -421,6 +421,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#afmRoughnessLab');
     assert(await page.isVisible('#afmCorrectedMap'));
     assert(await page.isVisible('#afmRoughnessSummary'));
+    await page.click('#temperatureIVLab');
+    assert.equal(await page.locator('#temperatureIVSummary svg').count(),4);
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

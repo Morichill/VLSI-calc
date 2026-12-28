@@ -1,0 +1,14 @@
+{
+  "format":"VLSI.temperature-iv/1",
+  "warmupSeconds":10,
+  "instrument":{"absoluteErrorA":0.000001,"relativeError":0.01},
+  "excludeVoltage":[[0.4,0.6]],
+  "series":[
+    {"id":"cold","ambientK":298,
+     "forward":[[-1,-0.0001,5],[0,0,12],[1,0.001,14]],
+     "reverse":[[1,0.0009,20],[0.5,0.00045,22],[0,-0.00002,24],[-1,-0.00012,26]]},
+    {"id":"hot","ambientK":348,
+     "forward":[[-1,-0.0002,14],[0,0,16],[1,0.002,18]],
+     "reverse":[[1,0.0018,20],[0,-0.00004,22],[-1,-0.00025,24]]}
+  ]
+}
