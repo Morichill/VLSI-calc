@@ -66361,6 +66361,120 @@ function rsButton(id,label,action){
 
 'use strict';
 
+function solveDetectionLimits(raw){
+ if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
+ let p;
+ try{p=JSON.parse(raw)}catch{throw new RangeError('JSON')}
+ if(p?.format==='VLSI.detection-limits-result/1')p=p.conditions;
+ if(p?.format!=='VLSI.detection-limits/1')throw new RangeError('format');
+ const number=(v,min,max,key)=>{
+  if(!Number.isFinite(v)||v<min||v>max)throw new RangeError(key);
+  return v===0?0:v;
+ };
+ if(!Array.isArray(p.channels)||!p.channels.length||p.channels.length>12)throw new RangeError('channels');
+ const channels=p.channels.map((channel,i)=>{
+  const key='channels.'+i;
+  if(typeof channel?.id!=='string'||!/^[A-Za-z0-9_-]{1,32}$/.test(channel.id))throw new RangeError(key+'.id');
+  if(typeof channel.unit!=='string'||!/^[\p{L}\p{N}][\p{L}\p{N} .·/^_-]{0,19}$/u.test(channel.unit))throw new RangeError(key+'.unit');
+  const lower=number(channel.lower,-1e12,1e12,key+'.lower');
+  const upper=number(channel.upper,lower,1e12,key+'.upper');
+  if(upper===lower)throw new RangeError(key+'.upper');
+  const sigma=number(channel.sigma,1e-12,1e12,key+'.sigma');
+  if(!Array.isArray(channel.samples)||!channel.samples.length||channel.samples.length>256)throw new RangeError(key+'.samples');
+  const samples=channel.samples.map((row,j)=>{
+   const path=key+'.samples.'+j;
+   if(!['exact','left','right'].includes(row?.censor))throw new RangeError(path+'.censor');
+   return row.censor==='exact'?{censor:row.censor,value:number(row.value,lower,upper,path+'.value')}:{censor:row.censor};
+  });
+  return {id:channel.id,unit:channel.unit,lower,upper,sigma,samples};
+ });
+ if(new Set(channels.map(c=>c.id)).size!==channels.length)throw new RangeError('channels.id');
+ const rows=[],summary=[];
+ for(const {id,unit,lower,upper,sigma,samples} of channels){
+  const counts={exact:0,left:0,right:0};
+  for(const [i,row] of samples.entries()){
+   counts[row.censor]++;
+   rows.push({channel:id,unit,index:i+1,censor:row.censor,value:row.value??null,
+    lower:row.censor==='left'?null:row.value??upper,upper:row.censor==='right'?null:row.value??lower});
+  }
+  // With a known scale the censored-normal log likelihood is concave in the mean.
+  const score=mean=>samples.reduce((sum,row)=>{
+   if(row.censor==='left')return sum-detectionMills((lower-mean)/sigma);
+   if(row.censor==='right')return sum+detectionMills((mean-upper)/sigma);
+   return sum+(row.value-mean)/sigma;
+  },0);
+  let mean=null;
+  if(counts.exact||counts.left&&counts.right){
+   // A conservative bracket also covers very imbalanced channels.
+   let a=lower-64*sigma,b=upper+64*sigma;
+   for(let i=0;i<100;i++){
+    const midpoint=a+(b-a)/2;
+    if(score(midpoint)>0)a=midpoint;
+    else b=midpoint;
+   }
+   mean=a+(b-a)/2;
+  }
+  summary.push({id,unit,sigma,lower,upper,counts,mean});
+ }
+ return {format:'VLSI.detection-limits-result/1',method:'censored-normal-known-sigma/1',
+  conditions:{format:p.format,channels},summary,rows};
+}
+
+function detectionMills(x){
+ if(x<-3){
+  const z=-x;
+  let tail=0;
+  for(let i=32;i>=1;i--)tail=i/(z+tail);
+  return z+tail;
+ }
+ const density=Math.exp(-.5*x*x)/Math.sqrt(2*Math.PI);
+ if(x>3)return density/(1-density/detectionMills(-x));
+ let term=x,integral=x;
+ for(let i=1;i<=38;i++){
+  term*=(-.5*x*x/i)*(2*i-1)/(2*i+1);
+  integral+=term;
+ }
+ return density/(.5+integral/Math.sqrt(2*Math.PI));
+}
+
+'use strict';
+
+researchLab({
+ name:'detectionLimits',title:'Контроль предела обнаружения|Detection-limit control|检出限控制',
+ hint:'Оценка среднего при заданном σ с учётом отсчётов ниже порога и выше диапазона.|Estimate the mean at a known σ using readings below detection and above range.|在已知 σ 下估计均值，纳入低于检出限和超量程的读数。',
+ fields:[['spec','Каналы и типы наблюдений · JSON|Channels and observation types · JSON|通道和观测类型 · JSON',"{\n  \"format\":\"VLSI.detection-limits/1\",\n  \"channels\":[\n    {\"id\":\"channel-A\",\"unit\":\"mV\",\"lower\":1,\"upper\":5,\"sigma\":1,\n     \"samples\":[{\"censor\":\"left\"},{\"censor\":\"exact\",\"value\":2},{\"censor\":\"exact\",\"value\":4},{\"censor\":\"right\"}]},\n    {\"id\":\"channel-B\",\"unit\":\"mV\",\"lower\":0.5,\"upper\":10,\"sigma\":0.2,\n     \"samples\":[{\"censor\":\"left\"},{\"censor\":\"left\"}]}\n  ]\n}\n"]],
+ file:'spec',
+ run({spec}){return solveDetectionLimits(spec)},
+ setup({result}){
+  rsButton('detectionLimitsInput','JSON наблюдений ↓|Observations JSON ↓|观测 JSON ↓',()=>{
+   const current=result();
+   if(current)download('detection-observations.json',JSON.stringify(current.conditions),'application/json');
+  });
+ },
+ view(r){
+  const t=labText;
+  const labels=[t('Измерено|Measured|实测'),t('Ниже порога|Below detection|低于检出限'),t('Выше диапазона|Above range|高于量程')];
+  const sections=r.summary.map(s=>{
+   const rows=r.rows.filter(row=>row.channel===s.id).map(row=>({...row,below:row.censor==='left'?row.upper:null,
+    above:row.censor==='right'?row.lower:null,estimate:s.mean}));
+   // A duplicate position at the right margin lets the common chart display a single observation.
+   if(rows.length===1)rows.push({index:2,estimate:s.mean});
+   const chart=labPlot(rows,'index',[
+    ['value',labels[0],'points'],['below',labels[1],'points'],['above',labels[2],'points'],
+    ['estimate',t('Среднее|Mean|均值')]],t('Отсчёт|Reading|读数'),s.unit);
+   const values=labMetrics({
+    [labels[0]]:s.counts.exact,[labels[1]]:s.counts.left,[labels[2]]:s.counts.right,
+    [t('Оценка среднего|Estimated mean|估计均值')+' · '+s.unit]:s.mean
+   });
+   return '<section><h3>'+esc(s.id)+'</h3>'+values+
+    (s.mean===null?'<p role="status">'+t('При цензурировании только с одной стороны конечная оценка среднего отсутствует.|One-sided censoring alone gives no finite mean estimate.|仅有单侧删失时无有限均值估计。')+'</p>':'')+chart+'</section>';
+  });
+  return '<div id="detectionLimitsSummary">'+sections.join('')+'</div>';
+ }
+});
+
+'use strict';
+
 function solveTemperatureIV(raw){
  if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
  let p;

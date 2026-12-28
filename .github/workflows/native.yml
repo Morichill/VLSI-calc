@@ -101,6 +101,7 @@ jobs:
           node tests/dislocation_map.cjs
           node tests/afm_roughness.cjs
           node tests/temperature_iv.cjs
+          node tests/detection_limits.cjs
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

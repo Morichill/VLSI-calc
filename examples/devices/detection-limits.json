@@ -1,0 +1,9 @@
+{
+  "format":"VLSI.detection-limits/1",
+  "channels":[
+    {"id":"channel-A","unit":"mV","lower":1,"upper":5,"sigma":1,
+     "samples":[{"censor":"left"},{"censor":"exact","value":2},{"censor":"exact","value":4},{"censor":"right"}]},
+    {"id":"channel-B","unit":"mV","lower":0.5,"upper":10,"sigma":0.2,
+     "samples":[{"censor":"left"},{"censor":"left"}]}
+  ]
+}
