@@ -880,3 +880,7 @@ Eight original reader comparisons add DATA profile settings and quoted filenames
 ### Film thickness reader comparison · 0.74.47
 
 Eight original reader comparisons add DEPOSIT parameters, invalid thickness input, ETCH and DATA/PLOT export options. The corpus covers 422 inputs, 470 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Etch and metrology input comparison · 0.74.48
+
+Eight original reader comparisons add valid, malformed and repeated ETCH fields, substrate setup and DATA/PLOT outputs. The corpus covers 430 inputs, 480 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.

@@ -239,6 +239,14 @@ def verify():
         'TITLE TITLE="ellipsometry fit"\nPLOT SCREEN=TRUE ',
         'DATA MODE="Save: Experimental data format"\r\nFILE="film fit.dat" ',
         'PLOT PLOTFIL="thickness fit.plt"\nPAPER=TRUE ',
+        'ETCH OXTHI=.001um\r\nPLOT SCREEN=TRUE ',
+        'ETCH OXTHI=bad\t',
+        'ETCH OXTHI=.02um\nOXTHI=.03um ',
+        'ETCH OXTHI=\r\nEND ',
+        'SUBSTR ORNT=111\r\nCONC=8e15cm^-3 ',
+        'TITLE TITLE="defect map overlap"\nPLOT SCREEN=TRUE ',
+        'PLOT PLOTFIL="dislocation map.plt"\r\nSCREEN=TRUE ',
+        'DATA MODE="Save: Experimental data format"\nFILE="defect profile.dat" ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
