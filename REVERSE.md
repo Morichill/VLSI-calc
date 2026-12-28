@@ -888,3 +888,7 @@ Eight original reader comparisons add valid, malformed and repeated ETCH fields,
 ### Surface profile input comparison · 0.74.49
 
 Eight original reader comparisons add surface-profile GRID values, PLOT bounds and quoted paths, plus DATA and TITLE records. The corpus covers 438 inputs, 489 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.
+
+### Temperature and electrical reporting input comparison · 0.74.50
+
+Eight original reader comparisons add DIFFUSE temperatures, DOCUMENT mobility and reporting fields, invalid arguments and quoted DATA/PRINT paths. The corpus covers 446 inputs, 498 commands, 175 packed fields and error positions. All 120 Win386 print job traces and the Watcom formatted record comparison still pass.

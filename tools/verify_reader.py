@@ -255,6 +255,14 @@ def verify():
         'DATA MODE="Save: Experimental data format"\r\nFILE="AFM profile.dat" ',
         'DATA FILE="AFM profile.dat"\nYPOS=.005um ',
         'TITLE TITLE="AFM plane removal"\r\nPLOT SCREEN=TRUE ',
+        'DIFFUSE TIME=2min\r\nTEMP=850oC ',
+        'DIFFUSE TEMP=bad\t',
+        'DOCUMENT N-MODEL="Masetti et al."\r\nRESULTS=TRUE ',
+        'DOCUMENT P-MODEL="Masetti et al."\nNSS=2e10cm^-2 ',
+        'DOCUMENT RESULTS=bad\t',
+        'PRINT ALL=TRUE\r\nFILE="temperature IV.txt" ',
+        'TITLE TITLE="temperature sweep"\r\nPLOT SCREEN=TRUE ',
+        'DATA MODE="Save: Experimental data format"\nFILE="IV thermal series.dat" ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
