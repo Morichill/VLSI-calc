@@ -28,7 +28,7 @@ function nqOpticalTransfer(list,draw){
  }
  return {R,T,A,amp,field};
 }
-function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
+function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false,averagedLayer=null){
  const s=Math.sin(angle*Math.PI/180),stack=[[0,1,0],...layers,[0,ns,0]];
  const media=stack.map(([d,n,k])=>{
   const e=[n*n-k*k,2*n*k],u=e[0]-s*s,H=Math.hypot(u,e[1]);
@@ -36,6 +36,15 @@ function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
   const y=pol==='s'?z:ncDiv(e,z);
   return {d,y,q:ncScale(z,2*Math.PI/wave)};
  });
+ if(averagedLayer!==null){
+  // The lossless spacer joins two coherent stacks without retaining its phase.
+  const index=averagedLayer+1,spacer={...media[index],d:0};
+  const left=[...media.slice(0,index),spacer],right=[spacer,...media.slice(index+1)];
+  const front=nqOpticalTransfer(left,false),reverse=nqOpticalTransfer(left.slice().reverse(),false);
+  const tail=nqOpticalTransfer(right,false),circulating=front.T/(1-reverse.R*tail.R);
+  return {R:front.R+circulating*tail.R*reverse.T,T:circulating*tail.T,
+   A:front.A+circulating*(tail.A+tail.R*reverse.A)};
+ }
  const result=nqOpticalTransfer(media,profile);
  if(back){
   const reverse=nqOpticalTransfer(media.slice().reverse(),false),a=media[0].y,b=media.at(-1).y;

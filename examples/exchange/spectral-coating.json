@@ -1,0 +1,10 @@
+{
+  "format": "VLSI.spectral-coating/1",
+  "wavelengthNm": {"min": 500, "max": 700, "count": 5},
+  "angleDeg": {"min": 0, "max": 60, "count": 5},
+  "polarization": "unpolarized",
+  "coherence": "coherent",
+  "averagedLayer": 0,
+  "substrateN": 2.25,
+  "layers": [{"thicknessNm": 100, "n": 1.5, "k": 0}]
+}

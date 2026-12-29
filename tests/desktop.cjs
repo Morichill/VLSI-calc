@@ -449,6 +449,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#interfaceDeformationSummary'));
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#spectralCoatingLab');
+    assert(await page.isVisible('#spectralCoatingSummary'));
+    assert.equal(await page.locator('#spectralCoatingMaps svg').count(),3);
+    await page.click('#spectralCoatingMode');
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');

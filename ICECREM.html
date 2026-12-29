@@ -64532,7 +64532,7 @@ function nqOpticalTransfer(list,draw){
  }
  return {R,T,A,amp,field};
 }
-function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
+function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false,averagedLayer=null){
  const s=Math.sin(angle*Math.PI/180),stack=[[0,1,0],...layers,[0,ns,0]];
  const media=stack.map(([d,n,k])=>{
   const e=[n*n-k*k,2*n*k],u=e[0]-s*s,H=Math.hypot(u,e[1]);
@@ -64540,6 +64540,15 @@ function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
   const y=pol==='s'?z:ncDiv(e,z);
   return {d,y,q:ncScale(z,2*Math.PI/wave)};
  });
+ if(averagedLayer!==null){
+  // The lossless spacer joins two coherent stacks without retaining its phase.
+  const index=averagedLayer+1,spacer={...media[index],d:0};
+  const left=[...media.slice(0,index),spacer],right=[spacer,...media.slice(index+1)];
+  const front=nqOpticalTransfer(left,false),reverse=nqOpticalTransfer(left.slice().reverse(),false);
+  const tail=nqOpticalTransfer(right,false),circulating=front.T/(1-reverse.R*tail.R);
+  return {R:front.R+circulating*tail.R*reverse.T,T:circulating*tail.T,
+   A:front.A+circulating*(tail.A+tail.R*reverse.A)};
+ }
  const result=nqOpticalTransfer(media,profile);
  if(back){
   const reverse=nqOpticalTransfer(media.slice().reverse(),false),a=media[0].y,b=media.at(-1).y;
@@ -66362,6 +66371,137 @@ function rsButton(id,label,action){
  const b=document.createElement('button');b.id=id;b.textContent=labText(label);b.onclick=action;
  $('sheetRun').parentNode.append(b);return b;
 }
+
+'use strict';
+
+function solveSpectralCoating(raw,optics=nqOptics){
+ if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
+ let input;
+ try{input=JSON.parse(raw)}catch{throw new RangeError('JSON')}
+ if(input?.format==='VLSI.spectral-coating-result/1')input=input.conditions;
+ if(input?.format!=='VLSI.spectral-coating/1')throw new RangeError('format');
+ const number=(v,min,max,key)=>{
+  if(!Number.isFinite(v)||v<min||v>max)throw new RangeError(key);
+  return v;
+ };
+ function range(key,min,max){
+  const r=input[key];
+  const start=number(r?.min,min,max,key+'.min'),end=number(r?.max,start,max,key+'.max');
+  const count=number(r?.count,1,41,key+'.count');
+  if(!Number.isInteger(count)||(count===1?start!==end:start===end))throw new RangeError(key+'.count');
+  return Array.from({length:count},(_,i)=>i===count-1?end:start+(end-start)*i/(count-1));
+ }
+ const wavelengths=range('wavelengthNm',100,1e6),angles=range('angleDeg',0,85);
+ if(wavelengths.length*angles.length>1024)throw new RangeError('grid size');
+ const substrateN=number(input.substrateN,1,10,'substrateN');
+ const {polarization,coherence}=input;
+ if(!['s','p','unpolarized'].includes(polarization))throw new RangeError('polarization');
+ if(!['coherent','phase-averaged'].includes(coherence))throw new RangeError('coherence');
+ if(!Array.isArray(input.layers)||input.layers.length<1||input.layers.length>16)throw new RangeError('layers');
+ const spacer=coherence==='phase-averaged'?input.averagedLayer:null;
+ if(coherence==='phase-averaged'&&(!Number.isInteger(spacer)||spacer<0||spacer>=input.layers.length))
+  throw new RangeError('averagedLayer');
+ const stack=input.layers.map((layer,i)=>{
+  const key='layers['+i+']',thickness=number(layer?.thicknessNm,1e-4,1e9,key+'.thicknessNm');
+  if(layer.spectrum===undefined){
+   const n=number(layer.n,1,20,key+'.n'),k=number(layer.k,0,20,key+'.k');
+   if(i===spacer&&k!==0)throw new RangeError(key+'.k · averaged layer must be lossless');
+   return ()=>[thickness,n,k];
+  }
+  if(layer.n!==undefined||layer.k!==undefined)throw new RangeError(key+'.spectrum');
+  if(!Array.isArray(layer.spectrum)||layer.spectrum.length<2||layer.spectrum.length>200)
+   throw new RangeError(key+'.spectrum');
+  const knots=layer.spectrum.map((point,j)=>{
+   const row=key+'.spectrum['+j+']';
+   if(!Array.isArray(point)||point.length!==3)throw new RangeError(row);
+   const [wave,n,k]=point;
+   number(wave,100,1e6,row+'.wavelengthNm');
+   if(j&&wave<=layer.spectrum[j-1][0])throw new RangeError(row+'.wavelengthNm order');
+   number(n,1,20,row+'.n');
+   number(k,0,i===spacer?0:20,row+'.k');
+   return point;
+  });
+  if(wavelengths[0]<knots[0][0]||wavelengths.at(-1)>knots.at(-1)[0])throw new RangeError(key+'.spectrum coverage');
+  return wave=>{
+   const upper=knots.findIndex(point=>point[0]>=wave);
+   if(upper===0)return [thickness,...knots[0].slice(1)];
+   const [lo,n0,k0]=knots[upper-1],[hi,n1,k1]=knots[upper],fraction=(wave-lo)/(hi-lo);
+   return [thickness,n0+(n1-n0)*fraction,k0+(k1-k0)*fraction];
+  };
+ });
+ const films=wavelengths.map(wave=>stack.map(layer=>layer(wave)));
+ const rows=angles.flatMap(angleDeg=>wavelengths.map((wavelengthNm,i)=>{
+  const calc=pol=>optics(films[i],wavelengthNm,angleDeg,substrateN,pol,false,false,spacer);
+  let {R,T,A}=calc(polarization==='p'?'p':'s');
+  if(polarization==='unpolarized'){
+   const p=calc('p');
+   R=(R+p.R)/2;T=(T+p.T)/2;A=(A+p.A)/2;
+  }
+  const residual=R+T+A-1, tolerance=1e-8;
+  if(![R,T,A,residual].every(Number.isFinite)||Math.min(R,T,A)<-tolerance||Math.abs(residual)>tolerance)
+   throw new RangeError('optical balance · '+angleDeg+' °, '+wavelengthNm+' nm');
+  return {angleDeg,wavelengthNm,R,T,A,residual};
+ }));
+ return {format:'VLSI.spectral-coating-result/1',conditions:input,units:{wavelengthNm:'nm',angleDeg:'deg',R:'1',T:'1',A:'1'},
+  wavelengths,angles,rows,maximumBalanceError:Math.max(...rows.map(p=>Math.abs(p.residual)))};
+}
+
+'use strict';
+
+function spectralCoatingMap(result,key,label){
+ const {wavelengths,angles,rows}=result,nx=wavelengths.length,ny=angles.length;
+ const left=45,top=12,w=228,h=135,dx=w/nx,dy=h/ny;
+ const color=value=>{
+  const p=Math.max(0,Math.min(1,value));
+  return 'rgb('+[246-234*p,249-136*p,252-118*p].map(Math.round).join(' ')+')';
+ };
+ const txt=(x,y,text,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+esc(text)+'</text>';
+ const cells=rows.map((r,i)=>{
+  const x=left+(i%nx)*dx,y=top+(ny-1-Math.floor(i/nx))*dy;
+  return '<rect data-value="'+r[key]+'" x="'+x+'" y="'+y+'" width="'+dx+'" height="'+dy+'" fill="'+color(r[key])+'"><title>'+
+   esc(labNumber(r.wavelengthNm)+' nm · '+labNumber(r.angleDeg)+'° · '+key+' '+labNumber(r[key]))+'</title></rect>';
+ }).join('');
+ const ticks=txt(left,164,labNumber(wavelengths[0]))+
+  (nx>1?txt(left+w,164,labNumber(wavelengths.at(-1))):'')+
+  txt(40,top+h,labNumber(angles[0]),'end')+(ny>1?txt(40,top+9,labNumber(angles.at(-1)),'end'):'');
+ return '<div><h4>'+label+'</h4><svg data-map="'+key+'" role="img" aria-label="'+label+
+  '" viewBox="0 0 295 208" width="100%" style="max-height:250px;font-size:10px;fill:currentColor">'+
+  cells+ticks+txt(159,180,'λ · nm')+txt(6,87,'θ · °','start')+
+  '<defs><linearGradient id="spectralScale'+key+'"><stop stop-color="'+color(0)+'"/>'+
+  '<stop offset="1" stop-color="'+color(1)+'"/></linearGradient></defs>'+
+  '<rect x="45" y="188" width="228" height="9" fill="url(#spectralScale'+key+')" stroke="#7993a6"/>'+
+  txt(39,196,'0','end')+txt(278,196,'1','start')+'</svg></div>';
+}
+
+researchLab({
+ name:'spectralCoating',title:'Спектральный отклик покрытия|Spectral coating response|涂层光谱响应',
+ hint:'Отражение, пропускание и поглощение по углу и длине волны.|Reflection, transmission and absorption across angle and wavelength.|随角度和波长变化的反射率、透射率和吸收率。',
+ fields:[['spec','Оптический стек · JSON|Optical stack · JSON|光学叠层 · JSON',"{\n  \"format\": \"VLSI.spectral-coating/1\",\n  \"wavelengthNm\": {\"min\": 500, \"max\": 700, \"count\": 5},\n  \"angleDeg\": {\"min\": 0, \"max\": 60, \"count\": 5},\n  \"polarization\": \"unpolarized\",\n  \"coherence\": \"coherent\",\n  \"averagedLayer\": 0,\n  \"substrateN\": 2.25,\n  \"layers\": [{\"thicknessNm\": 100, \"n\": 1.5, \"k\": 0}]\n}\n"]],
+ file:'spec',
+ run:({spec})=>({...solveSpectralCoating(spec),input:undefined}),
+ view(result){
+  const t=labText,c=result.conditions,point=result.rows[Math.floor(result.wavelengths.length/2)];
+  const mode=c.coherence==='coherent'?t('Когерентный|Coherent|相干'):t('Фазовое усреднение|Phase averaged|相位平均');
+  const other=c.coherence==='coherent'?t('Усреднить фазу|Average phase|平均相位'):t('Когерентный расчёт|Use coherent model|使用相干模型');
+  const button=Number.isInteger(c.averagedLayer)?'<button id="spectralCoatingMode">'+other+'</button>':'';
+  return '<div id="spectralCoatingSummary">'+labMetrics({
+   [t('Режим|Mode|模式')]:mode,[t('Поляризация|Polarization|偏振')]:c.polarization,
+   'λ · nm':point.wavelengthNm,'θ · °':point.angleDeg,R:point.R,T:point.T,A:point.A,
+   [t('Макс. невязка|Maximum balance error|最大平衡误差')]:result.maximumBalanceError
+  })+'</div>'+button+'<div id="spectralCoatingMaps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">'+
+   spectralCoatingMap(result,'R',t('Отражение|Reflection|反射'))+
+   spectralCoatingMap(result,'T',t('Пропускание|Transmission|透射'))+
+   spectralCoatingMap(result,'A',t('Поглощение|Absorption|吸收'))+'</div>';
+ },
+ mount(result){
+  const button=$('spectralCoatingMode');
+  if(button)button.onclick=()=>{
+   const c=result.conditions,coherence=c.coherence==='coherent'?'phase-averaged':'coherent';
+   $('spectralCoating_spec').value=JSON.stringify({...c,coherence},null,2);
+   $('sheetRun').click();
+  };
+ }
+});
 
 'use strict';
 
