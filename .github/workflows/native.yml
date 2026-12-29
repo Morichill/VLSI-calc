@@ -112,6 +112,7 @@ jobs:
           python tests/dielectric_dispersion_exchange.py
           python tests/interface_deformation_exchange.py
           python tests/spectral_coating_exchange.py
+          python tests/material_passport.py
           node tests/external_calc.cjs
           python tests/mesh_assembly_exchange.py
           python tests/barrier_study.py

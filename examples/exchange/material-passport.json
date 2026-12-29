@@ -1,0 +1,40 @@
+{
+  "format": "VLSI.material-packet/1",
+  "temperatureK": 400,
+  "left": {
+    "format": "VLSI.material-passport/1",
+    "material": "Si.demo",
+    "formula": "Si",
+    "revision": 1,
+    "pressure": {"unit": "kPa", "value": 100},
+    "phases": [
+      {"id": "diamond", "temperatureUnit": "K", "range": [300, 1687], "properties": [
+        {"kind": "density", "unit": "g/cm^3", "source": "Synthetic example, revision 1", "table": [[300, 2.329], [800, 2.300]]},
+        {"kind": "thermalConductivity", "unit": "W/(m*K)", "source": "Synthetic example, revision 1", "table": [[300, 150], [500, 90]]},
+        {"kind": "elasticModulus", "unit": "GPa", "source": "Synthetic example, revision 1", "table": [[300, 130]]}
+      ]},
+      {"id": "liquid", "temperatureUnit": "K", "range": [1687, 1800], "properties": []}
+    ],
+    "transitions": [
+      {"from": "diamond", "to": "liquid", "temperature": 1687, "unit": "K", "source": "Synthetic phase marker, revision 1"}
+    ]
+  },
+  "right": {
+    "format": "VLSI.material-passport/1",
+    "material": "Si.demo",
+    "formula": "Si",
+    "revision": 2,
+    "pressure": {"unit": "bar", "value": 1},
+    "phases": [
+      {"id": "diamond", "temperatureUnit": "degC", "range": [26.85, 1416.85], "properties": [
+        {"kind": "density", "unit": "kg/m^3", "source": "Synthetic example, revision 2", "table": [[26.85, 2330], [526.85, 2305]]},
+        {"kind": "thermalConductivity", "unit": "W/(cm*K)", "source": "Synthetic example, revision 2", "table": [[26.85, 1.45], [226.85, 0.85], [526.85, 0.60]]},
+        {"kind": "heatCapacity", "unit": "J/(g*K)", "source": "Synthetic example, revision 2", "table": [[26.85, 0.7], [526.85, 0.8]]}
+      ]},
+      {"id": "liquid", "temperatureUnit": "K", "range": [1690, 1800], "properties": []}
+    ],
+    "transitions": [
+      {"from": "diamond", "to": "liquid", "temperature": 1416.85, "unit": "degC", "source": "Synthetic phase marker, revision 2"}
+    ]
+  }
+}

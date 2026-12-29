@@ -64,6 +64,7 @@ paths = [
     "examples/exchange/interface-deformation.json",
     "examples/exchange/mesh-assembly.json",
     "examples/devices/barrier-study.json",
+    "examples/exchange/material-passport.json",
     "examples/exchange/external-resistor.json",
     "examples/exchange/spectral-coating.json",
     "api/run.cjs", "api/vlsi.py", "api/profile_archive.py", "api/example.ipynb", "api/pn.json", "api/project-v1.schema.json",

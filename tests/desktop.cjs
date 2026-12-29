@@ -449,6 +449,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#interfaceDeformationSummary'));
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#materialPassportLab');
+    assert(await page.isVisible('#materialPassportSummary'));
+    assert.match(await page.innerText('#materialPassportProperties'),/115/);
+    await page.click('#materialPassportSave');
+    assert.equal(await page.evaluate(()=>projectState().routes[0].materialPassport.right.revision),2);
     await page.click('#externalCalcLab');
     await require('./external_calc_desktop.cjs')(page,app,dir);
     await page.click('#barrierStudyLab');
