@@ -48,7 +48,8 @@ function solveThermalExchange(raw){
  const source=thermalGrid(spec,'source',offset),target=thermalGrid(spec,'target',[0,0]);
  const rawSource=spec.source;
  if(rawSource.temperatureUnit!=='K'&&rawSource.temperatureUnit!=='degC')throw new RangeError('source.temperatureUnit');
- const kelvin=rawSource.temperatureUnit==='degC'?273.15:0;
+ const offsetK=typeof module==='undefined'?temperatureOffsetK:require('./profileUnits').temperatureOffsetK;
+ const kelvin=offsetK(rawSource.temperatureUnit);
  function field(name,shift,min,max){
   const values=rawSource[name];
   if(!Array.isArray(values)||values.length!==source.nx*source.ny||

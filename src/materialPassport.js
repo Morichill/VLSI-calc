@@ -31,7 +31,8 @@ function passportNumber(value,field,lo,hi){
 }
 function passportKelvin(value,unit,field){
  passportCheck(unit==='K'||unit==='degC',field+'.unit');
- const k=unit==='K'?value:value+273.15;
+ const offset=typeof module==='undefined'?temperatureOffsetK:require('./profileUnits').temperatureOffsetK;
+ const k=unit==='K'?value:value+offset(unit);
  passportCheck(Number.isFinite(value),field);
  return passportNumber(k,field,0,50000);
 }

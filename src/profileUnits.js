@@ -16,6 +16,8 @@ const profileUnitSelectors={
 };
 const profileUnitTargets={x:{dimension:'length',displayUnit:'um'},y:{dimension:'number-density',displayUnit:'cm^-3'}};
 
+function temperatureOffsetK(unit){return unit==='degC'?273.15:0}
+
 function profileUnitOptions(axis){
  return Array.from(profileUnitSelectors[axis],([key,unit])=>[key,profileUnitCatalog[unit].label]);
 }
@@ -92,5 +94,5 @@ function profileUnitsCSV({units,rows}){
 }
 
 if(typeof module!=='undefined'&&module.exports)module.exports={
- profileUnitsFormat,profileUnitsForImport,checkProfileUnits,profileScale,profileConverter,readProfileUnitReport,profileUnitsCSV,shiftDecimalExponent
+ profileUnitsFormat,profileUnitsForImport,checkProfileUnits,profileScale,profileConverter,readProfileUnitReport,profileUnitsCSV,shiftDecimalExponent,temperatureOffsetK
 };
