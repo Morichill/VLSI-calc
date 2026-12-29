@@ -69678,7 +69678,6 @@ function exMesh(i,text,mesh){
  const points=mesh?.points||[],faces=mesh?.faces||[];
  const nums=s=>s.trim().split(/\s+/).map(exNum);
  const list=a=>a.map(v=>v.join(' ')).join('\n');
- const indexed=(a,kind)=>a.map((v,j)=>[j+1,...(kind?[2,2,0,0]:[]),...v.map(x=>kind?x+1:x)]);
  if(i===5){
   if(mesh)return 'solid\n'+faces.map(f=>{
    const tri=f.map(j=>points[j]);
@@ -69704,7 +69703,11 @@ function exMesh(i,text,mesh){
   }
  }else if(i===9){
   const prefix='$MeshFormat\n2.2 0 8\n$EndMeshFormat\n$Nodes\n';
-  if(mesh)return prefix+points.length+'\n'+list(indexed(points,false))+'\n$EndNodes\n$Elements\n'+faces.length+'\n'+list(indexed(faces,true))+'\n$EndElements\n';
+  if(mesh){
+   const nodes=points.map((point,i)=>[i+1,...point]);
+   const elements=faces.map((face,i)=>[i+1,2,2,0,0,...face.map(index=>index+1)]);
+   return prefix+nodes.length+'\n'+list(nodes)+'\n$EndNodes\n$Elements\n'+elements.length+'\n'+list(elements)+'\n$EndElements\n';
+  }
   exCheck(text.startsWith(prefix));
   const lines=text.slice(prefix.length).trim().split('\n');let pos=0;
   for(const block of [points,faces]){
