@@ -71,20 +71,23 @@ function pauseMotion(){
 }
 window.studioDesktop?.onPauseMotion?.(locked=>{pauseMotion();if(locked)saveDraft()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMotion()});
-// A transient job belongs to the dialog content that started it.
+// Release resources when a sheet is closed or replaced.
+function dialogLifetime(root,dispose){
+  const modal=$('dialog');
+  const watcher=new MutationObserver(()=>{if(!root.isConnected||!modal.open)stop()});
+  function stop(){
+    watcher.disconnect();
+    dispose();
+  }
+  watcher.observe($('content'),{childList:true});
+  watcher.observe(modal,{attributes:true,attributeFilter:['open']});
+  return stop;
+}
 function dialogWorker(root,source){
   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
   let task;
   try{task=new Worker(url)}finally{URL.revokeObjectURL(url)}
-  const modal=$('dialog');
-  const watcher=new MutationObserver(()=>{if(!root.isConnected||!modal.open)stop()});
-  function stop(){
-    task.terminate();
-    watcher.disconnect();
-  }
-  watcher.observe($('content'),{childList:true});
-  watcher.observe(modal,{attributes:true,attributeFilter:['open']});
-  return {task,stop};
+  return {task,stop:dialogLifetime(root,()=>task.terminate())};
 }
 $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
