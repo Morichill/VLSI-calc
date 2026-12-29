@@ -109,19 +109,17 @@ function winRead(source,{legacyEOF=false}={}){
      take();
     }else{
      while(j<s.length&&!/[ \t]/.test(s[j]))take();
-     if(atEOF&&j===s.length){
-      if(seen)eofTrail=[row,line,col,end,key];
-      break;
-     }
     }
     value=s.slice(offset,j);last=column-1;
    }
-   if(atEOF&&!pair&&j===s.length){
+   // Win386 reports overlong tokens before deciding whether EOF
+   // terminates the current token. The closing quote is a terminator.
+   if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
+   if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
+   if(atEOF&&j===s.length&&(!pair||s[offset]!=='"')){
     if(seen)eofTrail=[row,line,col,end,key];
     break;
    }
-   if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
-   if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    if(!pair||!record){
     flush();
     if(seen)issue('TRAIL',row,line,col,end,key);

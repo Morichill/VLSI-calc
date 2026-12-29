@@ -367,6 +367,15 @@ def verify():
         'GRID DXSI=bad XMAX=bad YPOS=bad\r\n'*5+'PLOT SCREEN=TRUE\r\n',
     ]
     inputs.extend(dict(text=s,legacyEOF=False,multiple=True) for s in repeat_quotes)
+    eof_lengths=[
+        'GRID DXSI=bad TOOLONGNAME', 'GRID DXSI=bad TOOLONGNAME=1',
+        'GRID DXSI=bad TOOLONGNAME='+'a'*99,
+        'GRID DXSI=bad FILE='+'a'*99,
+        'TITLE TITLE="a" TOOLONGNAME=1', 'TITLE FILE='+'a'*98,
+        'TITLE FILE='+'a'*99, 'TOOLONGNAME', 'TOOLONGNAME=1',
+        'TOOLONGNAME='+'a'*99, 'TITLE TOOLONGNAME='
+    ]
+    inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in eof_lengths)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

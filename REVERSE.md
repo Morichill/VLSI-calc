@@ -940,3 +940,7 @@ The Win386 reader emits a line diagnostic followed by the column of the opening 
 ### Reader diagnostic capacity · 0.74.62
 
 ReadProcessFile_ uses one report slot for an ordinary error and two for an unterminated quote with its opening column. The original tests the exact slot boundary, including the case where a two-line message advances the count from eight to ten. The reader now captures a pending command at the point where Win386 hands it to CheckInputLine_. Eight threshold cases compare whole diagnostic sequences and captured command groups. The corpus covers 545 inputs, 677 commands and 175 packed fields.
+
+### Length checks at the end of a stream · 0.74.63
+
+Win386 checks the length of a command, keyword or unquoted argument before deciding whether the last token is complete. In legacy EOF mode the reader now issues the length diagnostics before flushing the pending command and reporting a trailing token. Comparison adds eleven inputs, including the 98/99 byte argument boundary, missing arguments and diagnostics after a bad real value. The corpus covers 556 inputs, 684 commands and 175 packed fields.
