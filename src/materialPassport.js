@@ -139,6 +139,6 @@ function compareMaterialPacket(raw){
   transitions:passportCompareTransitions(a.transitions,b.transitions),phases};
 }
 function readRouteMaterialPacket(packet){
- return packet===undefined?undefined:compareMaterialPacket(JSON.stringify(packet)).packet;
+ return packet==null?undefined:compareMaterialPacket(JSON.stringify(packet)).packet;
 }
 if(typeof module!=='undefined')module.exports={compareMaterialPacket,readRouteMaterialPacket};

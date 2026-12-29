@@ -13,6 +13,7 @@ const report=run(),field=(r,k)=>r.rows.find(x=>x.kind===k);
 assert.deepEqual(report.packet,example);
 assert.deepEqual(readRouteMaterialPacket(report.packet),example);
 assert.equal(readRouteMaterialPacket(undefined),undefined);
+assert.equal(readRouteMaterialPacket(null),undefined);
 assert.equal(report.pressurePa,100000);
 assert.deepEqual(report.phases[0],{id:'diamond',old:[300,1687],current:[300,1690]});
 assert.equal(report.transitions[0].delta,3);
