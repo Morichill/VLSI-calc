@@ -347,6 +347,15 @@ def verify():
         'GRID DXSI=bad\nPLOT SCREEN=bad\nGRID TOP=bad',
     ]
     inputs.extend(dict(text=s+'\r\n',legacyEOF=False,multiple=True) for s in multiple)
+    quotes=[
+        ('TITLE TITLE=\t"unterminated\r\n',False),
+        ('GRID DXSI=1\r\n\tTITLE\tTITLE= "a',True),
+        ('GRID DXSI=1\r\nTITLE TITLE =  "x\r\n',False),
+        ('TITLE TITLE="quoted" \r\nDATA FILE="unterminated\r\n',False),
+        ('GRID DXSI=1\rDATA\tFILE="a\r\n',False),
+        ('TITLE TITLE=\t"unfinished',True),
+    ]
+    inputs.extend(dict(text=s,legacyEOF=eof) for s,eof in quotes)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))
@@ -362,6 +371,8 @@ def verify():
         status,records,errors=parse(text,packed)
         assert records==result['records'],(text[:50],[(a,b) for a,b in zip(records,result['records']) if a!=b][:1])
         if status:
+            opening_columns=[e[1] for e in errors if 'starting in column' in e[0]]
+            assert [e['argumentColumn'] for e in result['errors'] if e['code']=='QUOTE']==opening_columns,(text,errors,result['errors'])
             if spec.get('multiple'):
                 actual=[[e[k] for k in ('code','line','col','end')] for e in result['errors']]
                 expected=[[next(k for s,k in keys.items() if msg.split(': ')[-1].startswith(s)),*span]

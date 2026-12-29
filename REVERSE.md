@@ -932,3 +932,7 @@ Eight original reader comparisons add DEPOSIT parameters, an invalid thickness, 
 ### Diagnostic ordering · 0.74.60
 
 The Win386 reader emits token length diagnostics before checking the pending command, then checks recognized values before reporting unknown keys. A malformed number or logical literal does not reserve the keyword against a later assignment. The new reader flushes each command at the next command token or EOF. Thirteen fixtures compare the complete ordered sequence of error codes, lines and column spans against ReadProcessFile_ and CheckInputLine_. The full comparison covers 531 inputs, 595 commands and 175 packed fields. MACOFF steps 98/99, PRIOUT and EXPFMT [194, 584], 120 print jobs and 32 print windows also passed. These comparisons do not exercise physical printer drivers or capture real shell events.
+
+### Opening column for unterminated quotes · 0.74.61
+
+The Win386 reader emits a line diagnostic followed by the column of the opening quote. The parser now preserves the second coordinate and shows it in the compatibility panel. Six added inputs exercise tab stops, continuation across CR, ordinary line endings and EOF. Reader comparison covers 537 inputs, 603 commands and 175 packed fields.

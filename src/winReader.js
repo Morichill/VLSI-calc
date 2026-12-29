@@ -47,8 +47,8 @@ function winRead(source,{legacyEOF=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
  const records=[],errors=[],fields=[],packed=[],commentRows=[];
  let strings=0;
- const issue=(code,row,line,col,end,token)=>{
-  if(errors.length<10)errors.push({code,row,line,col,end,token});
+ const issue=(code,row,line,col,end,token,argumentColumn)=>{
+  if(errors.length<10)errors.push({code,row,line,col,end,token,...(argumentColumn?{argumentColumn}:{})});
  };
  let record=null,line=1,row=0,comment=false,eofTrail=null;
  for(const [,s,separator] of source.replace(/^\uFEFF/,'').matchAll(/([^\r\n]*)(\r\n|\r|\n|$)/g)){
@@ -87,10 +87,10 @@ function winRead(source,{legacyEOF=false}={}){
     }
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
-     // ReadProcessFile_ reports an unterminated quoted argument by line only.
+     // Win386 reports the line and adds the opening column in a continuation.
      if(j===s.length){
       if(atEOF&&record)records.pop();
-      issue('QUOTE',row,line,0,0,key);break;
+      issue('QUOTE',row,line,0,0,key,start);break;
      }
      take();
     }else{
