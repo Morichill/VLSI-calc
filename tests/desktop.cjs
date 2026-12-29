@@ -449,6 +449,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#interfaceDeformationSummary'));
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#meshAssemblyLab');
+    assert(await page.isVisible('#meshAssemblySummary'));
+    assert(await page.isEnabled('#assemblyExport'));
     await page.click('#spectralCoatingLab');
     assert(await page.isVisible('#spectralCoatingSummary'));
     assert.equal(await page.locator('#spectralCoatingMaps svg').count(),3);

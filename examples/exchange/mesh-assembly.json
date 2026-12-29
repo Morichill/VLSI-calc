@@ -1,0 +1,15 @@
+{
+  "format":"VLSI.mesh-assembly/1", "unit":"um", "order":"gmsh-1",
+  "nodes":[[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,0,1],[0,1,1],[0,0,2]],
+  "materials":[{"tag":11,"name":"Si bulk"},{"tag":22,"name":"3C-SiC"}],
+  "cells":[
+    {"type":"prism6","material":11,"vertices":[1,2,3,4,5,6]},
+    {"type":"tet4","material":22,"vertices":[4,5,6,7]}
+  ],
+  "surfaces":[
+    {"tag":101,"name":"Back","materials":[11],"faces":[[1,3,2]]},
+    {"tag":102,"name":"Side Si","materials":[11],"faces":[[1,2,5,4],[2,3,6,5],[3,1,4,6]]},
+    {"tag":103,"name":"Si-SiC","materials":[11,22],"faces":[[4,5,6]]},
+    {"tag":104,"name":"Side SiC","materials":[22],"faces":[[4,5,7],[5,6,7],[6,4,7]]}
+  ]
+}

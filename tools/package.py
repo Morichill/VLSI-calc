@@ -62,6 +62,7 @@ paths = [
     "examples/exchange/em-package-heat.json",
     "examples/exchange/dielectric-dispersion.json",
     "examples/exchange/interface-deformation.json",
+    "examples/exchange/mesh-assembly.json",
     "examples/exchange/spectral-coating.json",
     "api/run.cjs", "api/vlsi.py", "api/profile_archive.py", "api/example.ipynb", "api/pn.json", "api/project-v1.schema.json",
     "src/engine.js", "src/kernel.js", "src/paths.js", "src/macros.js",
