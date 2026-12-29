@@ -52,6 +52,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
   }
   let result,job;
   const root=$('sheetRoot');
+  const isCurrent=task=>job===task&&root.isConnected&&$('dialog').open;
   const invalidate=()=>{job?.stop();job=null;result=undefined;$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
   const fail=e=>{$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')};
   function show(p,data){
@@ -84,7 +85,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
         const current=job={stop};
         $('sheetResult').textContent=tr('wait');
         const finish=callback=>{
-          if(job!==current||signal.signal.aborted||!root.isConnected||!$('dialog').open)return;
+          if(!isCurrent(current)||signal.signal.aborted)return;
           stop();
           job=null;
           try{callback()}catch(e){invalidate();fail(e)}
@@ -97,7 +98,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
       $('sheetResult').textContent=tr('wait');
       const current=job=dialogWorker(root,source);
       const complete=callback=>{
-        if(job!==current||!root.isConnected||!$('dialog').open)return;
+        if(!isCurrent(current))return;
         invalidate();
         try{callback()}catch(e){fail(e)}
       };
