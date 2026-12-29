@@ -182,6 +182,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     }
     await page.click('#close');
     await page.click('#qualLab');
+    await page.click('#thermalCyclingLab');
+    assert(await page.isVisible('#thermalCycleHistogram'));
+    assert.equal(await page.locator('#thermalCycleHistogram tr[data-low="20"]').getAttribute('data-count'),'4');
+    await page.click('#qual0Lab');
     for(let i=0;i<5;i++){
       await page.click('#qual'+i+'Lab');
       assert(await page.isEnabled('#qualSave'));
