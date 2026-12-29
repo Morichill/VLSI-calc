@@ -1,9 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
+const path=require('node:path');
 const {spawnSync}=require('node:child_process');
 const {readExternalArchive}=require('../desktop/externalContract.cjs');
-module.exports=async page=>{
+module.exports=async (page,app,dir)=>{
  const input=page.locator('#externalCalc_spec');
  const raw=await input.inputValue();
  const job=JSON.parse(raw);
@@ -12,9 +13,23 @@ module.exports=async page=>{
  await page.waitForSelector('#externalResult');
  assert.match(await page.innerText('#externalResult'),/0\.002/);
  assert.equal(await page.locator('#externalJournal tbody tr').count(),4);
- const download=page.waitForEvent('download');
+ const archivePath=path.resolve(dir,'external-calc-archive.json');
+ await app.evaluate(({session},target)=>{
+  globalThis.externalExport=new Promise(resolve=>{
+   session.defaultSession.once('will-download',(_,item)=>{
+    item.setSavePath(target);
+    item.once('done',(__,state)=>resolve(state));
+   });
+  });
+ },archivePath);
  await page.click('#sheetJSON');
- const archivePath=await (await download).path();
+ const state=await app.evaluate(async()=>{
+  let timer;
+  try{return await Promise.race([globalThis.externalExport,new Promise(resolve=>{
+   timer=setTimeout(()=>resolve('timeout'),30000);
+  })])}finally{clearTimeout(timer);delete globalThis.externalExport}
+ });
+ assert.equal(state,'completed');
  const reference=spawnSync(process.env.PYTHON||'python',['tests/external_calc_exchange.py',archivePath],{encoding:'utf8'});
  assert.equal(reference.status,0,reference.stderr||reference.error?.message);
  const buffer=await fs.readFile(archivePath);

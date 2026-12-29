@@ -450,7 +450,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
     assert(await page.isEnabled('#sheetJSON'));
     await page.click('#externalCalcLab');
-    await require('./external_calc_desktop.cjs')(page);
+    await require('./external_calc_desktop.cjs')(page,app,dir);
     await page.click('#barrierStudyLab');
     assert(await page.isVisible('#barrierStudySummary'));
     await page.selectOption('#barrierPreset','well');
