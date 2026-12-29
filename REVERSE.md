@@ -928,3 +928,7 @@ Eight original reader comparisons add GRID extents and mesh spacing, a malformed
 ### Optical coating and reporting inputs · 0.74.59
 
 Eight original reader comparisons add DEPOSIT parameters, an invalid thickness, XMODEL and OXIDIZE records, DATA export, PLOT bounds, TITLE and PRINT records. The reader corpus covers 518 inputs, 578 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
+
+### Diagnostic ordering · 0.74.60
+
+The Win386 reader emits token length diagnostics before checking the pending command, then checks recognized values before reporting unknown keys. A malformed number or logical literal does not reserve the keyword against a later assignment. The new reader flushes each command at the next command token or EOF. Thirteen fixtures compare the complete ordered sequence of error codes, lines and column spans against ReadProcessFile_ and CheckInputLine_. The full comparison covers 531 inputs, 595 commands and 175 packed fields. MACOFF steps 98/99, PRIOUT and EXPFMT [194, 584], 120 print jobs and 32 print windows also passed. These comparisons do not exercise physical printer drivers or capture real shell events.

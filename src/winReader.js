@@ -50,7 +50,7 @@ function winRead(source,{legacyEOF=false}={}){
  const issue=(code,row,line,col,end,token)=>{
   if(errors.length<10)errors.push({code,row,line,col,end,token});
  };
- let record=null,line=1,row=0,comment=false;
+ let record=null,line=1,row=0,comment=false,eofTrail=null;
  for(const [,s,separator] of source.replace(/^\uFEFF/,'').matchAll(/([^\r\n]*)(\r\n|\r|\n|$)/g)){
   if(errors.length>=10)break;
   row++;
@@ -68,7 +68,7 @@ function winRead(source,{legacyEOF=false}={}){
   while((j<s.length||atEOF)&&errors.length<10){
    space();
    if(j===s.length){
-    if(atEOF&&seen)issue('TRAIL',row,line,0,0,'');
+    if(atEOF&&seen)eofTrail=[row,line,0,0,''];
     break;
    }
    const col=column,a=j;
@@ -96,19 +96,20 @@ function winRead(source,{legacyEOF=false}={}){
     }else{
      while(j<s.length&&!/[ \t]/.test(s[j]))take();
      if(atEOF&&j===s.length){
-      if(seen)issue('TRAIL',row,line,col,end,key);
+      if(seen)eofTrail=[row,line,col,end,key];
       break;
      }
     }
     value=s.slice(offset,j);last=column-1;
-    if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    }
    if(atEOF&&!pair&&j===s.length){
-    if(seen)issue('TRAIL',row,line,col,end,key);
+    if(seen)eofTrail=[row,line,col,end,key];
     break;
    }
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
+   if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    if(!pair||!record){
+    if(record)checkCommand(record,records.length-1);
     if(seen)issue('TRAIL',row,line,col,end,key);
     record=[];records.push(record);
    }
@@ -118,11 +119,15 @@ function winRead(source,{legacyEOF=false}={}){
   }
   if(separator.endsWith('\n'))line++;
  }
- for(const [commandIndex,list] of records.entries()){
+ // ReadProcessFile_ checks a command when it sees the next command token,
+ // after lexical errors but before reporting trailing tokens on that line.
+ if(record&&records.at(-1)===record)checkCommand(record,records.length-1);
+ if(eofTrail)issue('TRAIL',...eofTrail);
+ function checkCommand(list,commandIndex){
   const [first,...args]=list,cmd=first.key.replace(/[a-z]/g,c=>c.toUpperCase());
   const bad=(v,code)=>issue(code,v.row,v.line,v.col,v.end,v.key);
-  if(!Object.hasOwn(rows,cmd)){bad(first,'CMD');continue}
-  const groups=rows[cmd],seen=new Set();
+  if(!Object.hasOwn(rows,cmd)){bad(first,'CMD');return}
+  const groups=rows[cmd],recognized=new Set(),assigned=new Set();
   let option=0;
   const entry=[Object.keys(rows).indexOf(cmd)+1,[]];packed.push(entry);
   for(const [gi,group] of groups.entries()){
@@ -130,8 +135,8 @@ function winRead(source,{legacyEOF=false}={}){
    for(const item of args){
     const {key,value,row,line,start,last}=item;
     if(!Object.hasOwn(group,key))continue;
-    if(seen.has(key)){bad(item,'DUP');continue}
-    seen.add(key);
+    recognized.add(key);
+    if(assigned.has(key)){bad(item,'DUP');continue}
     const [type,unit,id,slot]=group[key];
     const field={cmd,key,row,line,start,last,type,unit,id,slot,commandIndex,offset:item.offset,value};
     fields.push(field);
@@ -160,14 +165,12 @@ function winRead(source,{legacyEOF=false}={}){
       if(!gi&&key===(cmd==='XMODEL'?'MODEL':'MODE'))option=field.number;
      }
     }
+    if(field.number!==undefined&&(!field.empty||field.varied))assigned.add(key);
     entry[1].push([id,field.number,field.empty?2:field.varied?1:0]);
    }
   }
-  for(const v of args)if(!seen.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
+  for(const v of args)if(!recognized.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- // Win386 emits the zero-column EOF sentinel after checking the pending command.
- const diagnosticColumn=e=>e.code==='TRAIL'&&e.col===0?Infinity:e.col;
- errors.sort((a,b)=>a.row-b.row||diagnosticColumn(a)-diagnosticColumn(b));
  return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows};
 }
 // Normalize Watcom-only literals for the expression parser without changing

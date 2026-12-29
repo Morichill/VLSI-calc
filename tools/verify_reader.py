@@ -336,6 +336,17 @@ def verify():
         'PLOT LEFT=0um\nRIGHT=.2um ',
         'PRINT ALL=TRUE\r\nFILE="optical coating report.txt" ',
     ])
+    # Compare complete message sequences, not only the first diagnostic.
+    multiple=[
+        'GRID DXSI=bad ABCDEFGHI=1', 'GRID DXSI=bad\nABCDEFGHX=2',
+        'grid dxsi=2\tXMAX=bad', 'GRID BAD=1\nDXSI=bad',
+        'GRID DXSI=bad\nXMAX=', 'GRID BAD=1 DXSI=2 DXSI=3',
+        'GRID DXSI=bad DXSI=3 DXSI=1', 'GRID DXSI=bad DXSI=bad',
+        'GRID DXSI=bad PLOT', 'GRID DXSI=bad\nPLOT VERYLONGNAME=1',
+        'PLOT SCREEN=bad SCREEN=TRUE', 'PARAMS NDEC=abc NDEC=2',
+        'GRID DXSI=bad\nPLOT SCREEN=bad\nGRID TOP=bad',
+    ]
+    inputs.extend(dict(text=s+'\r\n',legacyEOF=False,multiple=True) for s in multiple)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))
@@ -351,6 +362,11 @@ def verify():
         status,records,errors=parse(text,packed)
         assert records==result['records'],(text[:50],[(a,b) for a,b in zip(records,result['records']) if a!=b][:1])
         if status:
+            if spec.get('multiple'):
+                actual=[[e[k] for k in ('code','line','col','end')] for e in result['errors']]
+                expected=[[next(k for s,k in keys.items() if msg.split(': ')[-1].startswith(s)),*span]
+                          for msg,*span in errors]
+                assert actual==expected,(text,actual,expected)
             msg,line,col,end=errors[0]
             key=next(k for s,k in keys.items() if msg.split(': ')[-1].startswith(s))
             assert result['errors'] and [result['errors'][0][j] for j in ('code','line','col','end')]==[key,line,col,end],(text,errors,result['errors'])
