@@ -1,0 +1,14 @@
+{
+  "format": "VLSI.external-job/1",
+  "solver": {"id": "vlsi-resistor", "version": "1.0.0"},
+  "control": "resistor",
+  "timeoutMs": 5000,
+  "inputs": [
+    {"name": "voltage", "unit": "V", "value": 2},
+    {"name": "resistance", "unit": "Ohm", "value": 1000}
+  ],
+  "outputs": [
+    {"name": "current", "unit": "A"},
+    {"name": "power", "unit": "W"}
+  ]
+}

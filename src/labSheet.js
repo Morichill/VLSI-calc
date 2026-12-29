@@ -36,7 +36,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount}){
+function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -63,7 +63,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
         (docs[active].seeds??={})[name]=p.seed;
         scheduleDraft();
       }
-      $('sheetJSON').disabled=false;$('sheetCSV').disabled=!result.rows?.length;
+      $('sheetJSON').disabled=result.exportable===false;$('sheetCSV').disabled=!result.rows?.length;
   }
   function calculate(){
     invalidate();
@@ -77,7 +77,23 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
         }else p[k]=e.value.trim();
       }
       const source=background?.(p,run);
-      if(!source){show(p,run(p));return}
+      if(!source){
+        if(!manual){show(p,run(p));return}
+        const signal=new AbortController();
+        const stop=dialogLifetime(root,()=>signal.abort());
+        const current=job={stop};
+        $('sheetResult').textContent=tr('wait');
+        const finish=callback=>{
+          if(job!==current||signal.signal.aborted||!root.isConnected||!$('dialog').open)return;
+          stop();
+          job=null;
+          try{callback()}catch(e){invalidate();fail(e)}
+        };
+        Promise.resolve().then(()=>run(p,signal.signal)).then(
+          data=>finish(()=>show(p,data)),
+          error=>finish(()=>fail(error)));
+        return;
+      }
       $('sheetResult').textContent=tr('wait');
       const current=job=dialogWorker(root,source);
       const complete=callback=>{
@@ -102,7 +118,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
       const f=upload.files[0];if(!f)return;
       if(f.size>48000){invalidate();$('sheetError').textContent='max 48 kB';return}
       const content=await f.text();
-      if(dest.isConnected&&upload.files[0]===f){dest.value=content;calculate()}
+      if(dest.isConnected&&upload.files[0]===f){dest.value=content;if(manual)invalidate();else calculate()}
     };
   }
   $('sheetRun').onclick=calculate;
@@ -110,7 +126,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
   $('sheetCSV').onclick=()=>matCurveCSV(name+'.csv',result.rows);
   if($(id('seed'))&&docs[active].seeds?.[name]!=null)$(id('seed')).value=docs[active].seeds[name];
   if(setup)setup({id,calculate,invalidate,result:()=>result});
-  calculate();
+  if(manual)invalidate();else calculate();
   $('content').scrollTop=0;
 }
 function labMenu(target,items){

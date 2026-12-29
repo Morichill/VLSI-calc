@@ -1,17 +1,50 @@
 'use strict';
-const {app,BrowserWindow,Menu,session,dialog,powerMonitor} = require('electron');
+const {app,BrowserWindow,Menu,session,dialog,powerMonitor,ipcMain} = require('electron');
 const os=require('node:os');
 const compact=!process.argv.includes('--vlsi-full')&&(process.argv.includes('--vlsi-compact')||
   os.totalmem()<=4.5*1024**3||os.availableParallelism()<=2);
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
+const {runExternalJob}=require('./externalRun.cjs');
 const url=pathToFileURL(path.join(__dirname,'ICECREM.html')).href;
 app.setName('VLSI Studio');
 app.setAppUserModelId('Morichill.VLSIStudio');
 const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
 let primary,ready=false,screenLocked=false,restoreAfterUnlock=false;
 const queue=[];
+let selectedSolver,externalJob;
+function trustedSheet(event){
+  return event.sender===primary?.webContents&&event.senderFrame?.url===url&&
+    event.senderFrame===event.sender.mainFrame;
+}
+function externalHandlers(){
+  ipcMain.handle('vlsi-solver-select',async event=>{
+    if(!trustedSheet(event)||externalJob)return null;
+    const choice=await dialog.showOpenDialog(primary,{properties:['openFile']});
+    if(choice.canceled||!trustedSheet(event))return null;
+    const executable=choice.filePaths[0];
+    if(process.platform==='win32'&&path.extname(executable).toLowerCase()!=='.exe')return {error:'executable'};
+    selectedSolver=executable;
+    return {name:path.basename(executable)};
+  });
+  ipcMain.handle('vlsi-solver-run',async (event,raw,bundled)=>{
+    if(!trustedSheet(event))return {error:'unavailable',stages:[]};
+    if(externalJob)return {error:'busy',stages:[]};
+    if(bundled!==true&&!selectedSolver)return {error:'executable',stages:[]};
+    const env={...process.env};
+    delete env.ELECTRON_RUN_AS_NODE;
+    delete env.NODE_OPTIONS;
+    const command=bundled===true?
+      {executable:process.execPath,args:[path.join(__dirname,'referenceResistor.cjs')],env:{...env,ELECTRON_RUN_AS_NODE:'1'}}:
+      {executable:selectedSolver,args:[],env};
+    const controller=externalJob=new AbortController();
+    try{return await runExternalJob(raw,command,controller.signal)}
+    finally{externalJob=null}
+  });
+  ipcMain.on('vlsi-solver-cancel',event=>{if(trustedSheet(event))externalJob?.abort()});
+  app.on('before-quit',()=>externalJob?.abort());
+}
 function enqueue(argv,cwd){
   const file=argv.slice(1).find(s=>!s.startsWith('-')&&/\.vlsi$/i.test(s));
   if(file)queue.push(path.resolve(cwd,file));
@@ -47,6 +80,7 @@ else{
       {action:'deny'});
   });
   app.whenReady().then(()=>{
+    externalHandlers();
     Menu.setApplicationMenu(null);
     const local=session.defaultSession;
     local.setPermissionRequestHandler((wc,p,cb)=>cb(false));
