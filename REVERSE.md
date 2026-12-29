@@ -936,3 +936,7 @@ The Win386 reader emits token length diagnostics before checking the pending com
 ### Opening column for unterminated quotes · 0.74.61
 
 The Win386 reader emits a line diagnostic followed by the column of the opening quote. The parser now preserves the second coordinate and shows it in the compatibility panel. Six added inputs exercise tab stops, continuation across CR, ordinary line endings and EOF. Reader comparison covers 537 inputs, 603 commands and 175 packed fields.
+
+### Reader diagnostic capacity · 0.74.62
+
+ReadProcessFile_ uses one report slot for an ordinary error and two for an unterminated quote with its opening column. The original tests the exact slot boundary, including the case where a two-line message advances the count from eight to ten. The reader now captures a pending command at the point where Win386 hands it to CheckInputLine_. Eight threshold cases compare whole diagnostic sequences and captured command groups. The corpus covers 545 inputs, 677 commands and 175 packed fields.

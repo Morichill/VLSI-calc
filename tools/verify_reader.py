@@ -356,6 +356,17 @@ def verify():
         ('TITLE TITLE=\t"unfinished',True),
     ]
     inputs.extend(dict(text=s,legacyEOF=eof) for s,eof in quotes)
+    repeat_quotes=[
+        'TITLE TITLE="unfinished\r\n'*12+'PLOT SCREEN=TRUE\r\n',
+        'GRID XMAX=\r\n'*8+'TITLE TITLE="unfinished\r\n'*5+'PRINT ALL=TRUE\r\n',
+        'GRID XMAX=\r\n'*9+'TITLE TITLE="unfinished\r\n'*5+'PRINT ALL=TRUE\r\n',
+        'TITLE\tTITLE= "unfinished\n'*11+'TITLE TITLE="closed"\n',
+        ('TITLE TITLE="unfinished\r\nGRID DXSI=bad\r\n'*5)+'PLOT SCREEN=TRUE\r\n',
+        'GRID DXSI=bad\r\n'*10+'PLOT SCREEN=TRUE\r\n',
+        'GRID ABCDEFGHI=1\r\n'*6+'PLOT SCREEN=TRUE\r\n',
+        'GRID DXSI=bad XMAX=bad YPOS=bad\r\n'*5+'PLOT SCREEN=TRUE\r\n',
+    ]
+    inputs.extend(dict(text=s,legacyEOF=False,multiple=True) for s in repeat_quotes)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))
@@ -376,7 +387,7 @@ def verify():
             if spec.get('multiple'):
                 actual=[[e[k] for k in ('code','line','col','end')] for e in result['errors']]
                 expected=[[next(k for s,k in keys.items() if msg.split(': ')[-1].startswith(s)),*span]
-                          for msg,*span in errors]
+                          for msg,*span in errors if 'starting in column' not in msg]
                 assert actual==expected,(text,actual,expected)
             msg,line,col,end=errors[0]
             key=next(k for s,k in keys.items() if msg.split(': ')[-1].startswith(s))

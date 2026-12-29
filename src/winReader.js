@@ -46,13 +46,27 @@ function winReal(s){
 function winRead(source,{legacyEOF=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
  const records=[],errors=[],fields=[],packed=[],commentRows=[];
- let strings=0;
+ let strings=0,diagnosticLines=0;
+ const stop=Symbol('diagnostic limit');
  const issue=(code,row,line,col,end,token,argumentColumn)=>{
-  if(errors.length<10)errors.push({code,row,line,col,end,token,...(argumentColumn?{argumentColumn}:{})});
+  // The quote error requires two report lines. Win386 tests the exact
+  // last occupied slot for that diagnostic, so a pair from slot 8 skips 9.
+  const width=code==='QUOTE'?2:1;
+  if(diagnosticLines=== (width===2?9:10))throw stop;
+  diagnosticLines+=width;
+  errors.push({code,row,line,col,end,token,...(argumentColumn?{argumentColumn}:{})});
  };
  let record=null,line=1,row=0,comment=false,eofTrail=null;
+ function flush(){
+  if(!record)return;
+  const pending=record;
+  record=null;
+  const commandIndex=records.length;
+  records.push(pending);
+  checkCommand(pending,commandIndex);
+ }
+ try{
  for(const [,s,separator] of source.replace(/^\uFEFF/,'').matchAll(/([^\r\n]*)(\r\n|\r|\n|$)/g)){
-  if(errors.length>=10)break;
   row++;
   // CR resets the scan column. Only LF advances the legacy line counter or ends a comment.
   if(comment||s.startsWith('*')){
@@ -65,7 +79,7 @@ function winRead(source,{legacyEOF=false}={}){
   let j=0,column=1,seen=false;
   const take=()=>{column+=s[j++]==='\t'?8-(column-1)%8:1};
   const space=()=>{while(s[j]===' '||s[j]==='\t')take()};
-  while((j<s.length||atEOF)&&errors.length<10){
+  while(j<s.length||atEOF){
    space();
    if(j===s.length){
     if(atEOF&&seen)eofTrail=[row,line,0,0,''];
@@ -82,14 +96,14 @@ function winRead(source,{legacyEOF=false}={}){
    if(pair){
     take();space();start=column;offset=j;
     if(j===s.length){
-     if(atEOF&&record)records.pop();
+     if(atEOF)record=null;
      issue('ASSIGN',row,line,col,end,key);break;
     }
     if(s[j]==='"'){
      take();while(j<s.length&&s[j]!=='"')take();
      // Win386 reports the line and adds the opening column in a continuation.
      if(j===s.length){
-      if(atEOF&&record)records.pop();
+      if(atEOF)record=null;
       issue('QUOTE',row,line,0,0,key,start);break;
      }
      take();
@@ -109,9 +123,9 @@ function winRead(source,{legacyEOF=false}={}){
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    if(!pair||!record){
-    if(record)checkCommand(record,records.length-1);
+    flush();
     if(seen)issue('TRAIL',row,line,col,end,key);
-    record=[];records.push(record);
+    record=[];
    }
    // The original checks byte spans before reading the NUL-terminated fields.
    record.push({key:key.length>8?' ':key.split('\0',1)[0],value:value.split('\0',1)[0],row,line,col,end,start,last,offset});
@@ -121,8 +135,9 @@ function winRead(source,{legacyEOF=false}={}){
  }
  // ReadProcessFile_ checks a command when it sees the next command token,
  // after lexical errors but before reporting trailing tokens on that line.
- if(record&&records.at(-1)===record)checkCommand(record,records.length-1);
+ flush();
  if(eofTrail)issue('TRAIL',...eofTrail);
+ }catch(error){if(error!==stop)throw error}
  function checkCommand(list,commandIndex){
   const [first,...args]=list,cmd=first.key.replace(/[a-z]/g,c=>c.toUpperCase());
   const bad=(v,code)=>issue(code,v.row,v.line,v.col,v.end,v.key);
