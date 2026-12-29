@@ -1,4 +1,33 @@
 'use strict';
+function nqOpticalTransfer(list,draw){
+ // Transfer of forward/backward amplitudes, rescaled by exp(iδ) per film.
+ let f=ncOne,b=ncZero,scale=ncOne;
+ const load=[];
+ for(let i=list.length-2;i>=0;i--){
+  const l=list[i],r=list[i+1],p=ncPhase(r.q,r.d),u=ncDiv(r.y,l.y);
+  const plus=ncScale(ncPlus(ncOne,u),.5),minus=ncScale(ncMinus(ncOne,u),.5);
+  const g=ncMul(b,ncMul(p,p));
+  [f,b]=[ncPlus(ncMul(plus,f),ncMul(minus,g)),ncPlus(ncMul(minus,f),ncMul(plus,g))];
+  scale=ncMul(scale,p);load[i]=ncDiv(b,f);
+ }
+ const amp=ncDiv(b,f),R=ncAbs(amp),T=ncAbs(ncDiv(scale,f))*list.at(-1).y[0]/list[0].y[0];
+ let F=ncOne,x=0,A=0;
+ const field=[];
+ for(let i=1;i<list.length-1;i++){
+  const {y,q,d}=list[i],p=ncPhase(q,d),tail=ncMul(load[i],p);
+  F=ncDiv(ncMul(F,ncPlus(ncOne,load[i-1])),ncPlus(ncOne,ncMul(tail,p)));
+  const evaluate=z=>{
+   const a=ncMul(F,ncPhase(q,z)),b=ncMul(F,ncMul(tail,ncPhase(q,d-z)));
+   const E=ncPlus(a,b),H=ncMul(y,ncMinus(a,b));
+   return {x:x+z,I:ncAbs(E),flux:nqDot(E,H)/list[0].y[0]};
+  };
+  A+=evaluate(0).flux-evaluate(d).flux;
+  if(typeof draw==='function')draw(i-1,evaluate);
+  else if(draw)for(let j=0;j<=40;j++)field.push(evaluate(d*j/40));
+  F=ncMul(F,p);x+=d;
+ }
+ return {R,T,A,amp,field};
+}
 function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
  const s=Math.sin(angle*Math.PI/180),stack=[[0,1,0],...layers,[0,ns,0]];
  const media=stack.map(([d,n,k])=>{
@@ -7,38 +36,9 @@ function nqOptics(layers,wave,angle,ns,pol,back=false,profile=false){
   const y=pol==='s'?z:ncDiv(e,z);
   return {d,y,q:ncScale(z,2*Math.PI/wave)};
  });
- function transfer(list,draw){
-  // Transfer of forward/backward amplitudes, rescaled by exp(iδ) per film.
-  let f=ncOne,b=ncZero,scale=ncOne;
-  const load=[];
-  for(let i=list.length-2;i>=0;i--){
-   const l=list[i],r=list[i+1],p=ncPhase(r.q,r.d),u=ncDiv(r.y,l.y);
-   const plus=ncScale(ncPlus(ncOne,u),.5),minus=ncScale(ncMinus(ncOne,u),.5);
-   const g=ncMul(b,ncMul(p,p));
-   [f,b]=[ncPlus(ncMul(plus,f),ncMul(minus,g)),ncPlus(ncMul(minus,f),ncMul(plus,g))];
-   scale=ncMul(scale,p);load[i]=ncDiv(b,f);
-  }
-  const amp=ncDiv(b,f),R=ncAbs(amp),T=ncAbs(ncDiv(scale,f))*list.at(-1).y[0]/list[0].y[0];
-  let F=ncOne,x=0,A=0;
-  const field=[];
-  for(let i=1;i<list.length-1;i++){
-   const {y,q,d}=list[i],p=ncPhase(q,d),tail=ncMul(load[i],p);
-   F=ncDiv(ncMul(F,ncPlus(ncOne,load[i-1])),ncPlus(ncOne,ncMul(tail,p)));
-   const evaluate=z=>{
-    const a=ncMul(F,ncPhase(q,z)),b=ncMul(F,ncMul(tail,ncPhase(q,d-z)));
-    const E=ncPlus(a,b),H=ncMul(y,ncMinus(a,b));
-    return {x:x+z,I:ncAbs(E),flux:nqDot(E,H)/list[0].y[0]};
-   };
-   A+=evaluate(0).flux-evaluate(d).flux;
-   if(typeof draw==='function')draw(i-1,evaluate);
-   else if(draw)for(let j=0;j<=40;j++)field.push(evaluate(d*j/40));
-   F=ncMul(F,p);x+=d;
-  }
-  return {R,T,A,amp,field};
- }
- const result=transfer(media,profile);
+ const result=nqOpticalTransfer(media,profile);
  if(back){
-  const reverse=transfer(media.slice().reverse(),false),a=media[0].y,b=media.at(-1).y;
+  const reverse=nqOpticalTransfer(media.slice().reverse(),false),a=media[0].y,b=media.at(-1).y;
   const rb=ncAbs(ncDiv(ncMinus(b,a),ncPlus(b,a))),pass=result.T/(1-reverse.R*rb);
   result.R+=pass*rb*reverse.T;result.A+=pass*rb*reverse.A;result.T=pass*(1-rb);
  }
