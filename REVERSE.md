@@ -920,3 +920,7 @@ Eight original reader comparisons add DIFFUSE time and temperature settings, OXI
 ### Dielectric stack and report inputs · 0.74.57
 
 Eight original reader comparisons add DEPOSIT parameters, an invalid thickness, OXIDIZE, electrical DOCUMENT fields, DATA export, TITLE and PRINT records. The reader corpus covers 502 inputs, 559 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
+
+### Interface geometry and reporting inputs · 0.74.58
+
+Eight original reader comparisons add GRID extents and mesh spacing, a malformed extent, DEPOSIT and DATA settings, PLOT bounds, TITLE and PRINT records. The reader corpus covers 510 inputs, 568 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.

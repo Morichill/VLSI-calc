@@ -319,6 +319,14 @@ def verify():
         'DOCUMENT NSS=9.5e10cm^-2\r\nRESULTS=TRUE ',
         'DATA MODE="Save: Internal status"\nFILE="dielectric stack.dat" ',
         'PRINT ALL=TRUE\r\nFILE="dielectric summary.txt" ',
+        'TITLE TITLE="interface geometry"\nPLOT SCREEN=TRUE ',
+        'GRID XMAX=1.2um\r\nDXSI=.024um ',
+        'GRID TOP=0um\nBOTTOM=1.5um ',
+        'GRID XMAX=bad ',
+        'DEPOSIT OXTHI=.08um\r\nNOELEM=0 ',
+        'DATA MODE="Save: Internal status"\nFILE="interface geometry.dat" ',
+        'PLOT LEFT=0um\r\nRIGHT=1.2um ',
+        'PRINT ALL=TRUE\nFILE="deformation report.txt" ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
