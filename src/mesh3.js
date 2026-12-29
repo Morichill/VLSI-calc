@@ -76,16 +76,19 @@ function structuredMesh({width,length,oxide,depth,nx,ny,nz,amplitude,prisms,refi
   }
   return {nodes,elements,section,invalid,minAngle,xs};
 }
-function gmshText(g){
-  const rows=['$MeshFormat','2.2 0 8','$EndMeshFormat','$PhysicalNames','5','3 1 "SiO2"','3 2 "Si"','2 101 "Top"','2 102 "Back"','2 103 "SiO2-Si"','$EndPhysicalNames','$Nodes',g.nodes.length];
-  g.nodes.forEach((p,i)=>rows.push([i+1,...p].join(' ')));
-  rows.push('$EndNodes','$Elements',g.elements.length);
-  // Stable Gmsh ordering for the six element groups produced above.
+function gmshText({nodes,elements},
+  names=[[3,1,'SiO2'],[3,2,'Si'],[2,101,'Top'],[2,102,'Back'],[2,103,'SiO2-Si']],
+  groups=[[2,101],[2,102],[2,103],[4,1],[4,2],[6,1]]){
+  const rows=['$MeshFormat','2.2 0 8','$EndMeshFormat','$PhysicalNames',names.length];
+  for(const [dimension,tag,name] of names)rows.push(dimension+' '+tag+' "'+name+'"');
+  rows.push('$EndPhysicalNames','$Nodes',nodes.length);
+  nodes.forEach((p,i)=>rows.push([i+1,...p].join(' ')));
+  rows.push('$EndNodes','$Elements',elements.length);
   let n=0;
-  for(const [type,tag] of [[2,101],[2,102],[2,103],[4,1],[4,2],[6,1]]){
-    for(const e of g.elements)if(e.type===type&&e.tag===tag)rows.push([++n,type,2,tag,tag,...e.id].join(' '));
+  for(const [type,tag] of groups){
+    for(const e of elements)if(e.type===type&&e.tag===tag)rows.push([++n,type,2,tag,tag,...e.id].join(' '));
   }
-  if(n!==g.elements.length)throw Error('contourInvalid');
+  if(n!==elements.length)throw Error('contourInvalid');
   rows.push('$EndElements','');
   return rows.join('\n');
 }
