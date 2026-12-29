@@ -944,3 +944,7 @@ ReadProcessFile_ uses one report slot for an ordinary error and two for an unter
 ### Length checks at the end of a stream · 0.74.63
 
 Win386 checks the length of a command, keyword or unquoted argument before deciding whether the last token is complete. In legacy EOF mode the reader now issues the length diagnostics before flushing the pending command and reporting a trailing token. Comparison adds eleven inputs, including the 98/99 byte argument boundary, missing arguments and diagnostics after a bad real value. The corpus covers 556 inputs, 684 commands and 175 packed fields.
+
+### ICE file numeric output · 0.74.64
+
+ProcessFileWrite_ uses the same Watcom EFG routine as formatted Fortran output. The portable ICE writer now uses that formatter for the decimal representation, including precision below one and the choice of notation before rounding. A value of 999999.5 is written as 1000000 in this case. Sixteen process files, including eight added examples, match 3430 bytes from the original writer. The portable writer quotes arguments that contain tabs to preserve read-back. The original omits the quotes for fields that contain tabs without spaces.

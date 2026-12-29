@@ -1,10 +1,8 @@
 'use strict';
-// Watcom sprintf("%g") uses six significant digits and three exponent digits.
 function winGeneral(x){
- if(!x)return '0';
- const [mant,power]=x.toExponential(5).split('e'),e=+power;
- if(e>=-4&&e<6)return String(Number(x.toPrecision(6)));
- return String(Number(mant))+'e'+(e<0?'-':'+')+String(Math.abs(e)).padStart(3,'0');
+ const magnitude=typeof module==='undefined'?watcomMagnitude:require('./watcomFloat');
+ const body=Number.isFinite(x)?magnitude(Math.abs(x),'g',-1,false):'inf';
+ return x<0?'-'+body:body;
 }
 function winWrite(text){
  const read=typeof module!=='undefined'?require('./winReader'):winRead;

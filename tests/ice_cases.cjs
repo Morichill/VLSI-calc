@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx=vm.createContext({TextDecoder,console});
-for(const name of ['winTable','winReader','iceCases','iceWorkshop','winWriter'])
+for(const name of ['winTable','winReader','iceCases','iceWorkshop','watcomFloat','winWriter'])
  vm.runInContext(fs.readFileSync('src/'+name+'.js','utf8'),ctx);
 for(const item of vm.runInContext('iceCases',ctx)){
  for(const v of item.variants){

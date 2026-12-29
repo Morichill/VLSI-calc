@@ -245,6 +245,7 @@ function invoke(name,args=[]){
     from watcom_errors import messages
     yield 'const watcomMessages='+json.dumps(messages(data),separators=(',',':'))+';'
     yield Path("src/winReader.js").read_text(encoding="utf-8-sig").split("// BEGIN Watcom decimal")[1].split("// END Watcom decimal")[0]
+    yield Path("src/watcomFloat.js").read_text(encoding="utf-8-sig").split("// BEGIN Watcom EFG")[1].split("// END Watcom EFG")[0]
     yield Path("tools/records.js").read_text(encoding="utf-8-sig")
     # Only the constant pools and model tables, no executable instructions.
     yield '''function loadCommon(offset,encoded){

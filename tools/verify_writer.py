@@ -31,6 +31,14 @@ texts=[Path('Icecrem/ex%d.ice'%n).read_text().strip() for n in [7,8,9]]+[
  'GRID DXSI=1e-5 XMAX=1e6\nSUBSTR ELEM=Boron CONC=2e15\nPRINT ALL=TRUE\nEND',
  'TITLE TITLE="Title with spaces"\nIMPLANT ELEM=Phosphorus ENERGY=50 DOSE=1e-6 SI-RANG=.00001 SI-STDV=.35\nPARAMS NDEC=5 TOTAL=TRUE',
  'DATA FILE="test.sta" MODE="Save: Internal status file"\nMACRO',
+ 'GRID DXSI=.1234565 XMAX=999999.5',
+ 'GRID DXSI=-0 XMAX=1e-30',
+ 'OXIDIZE TIME=7.5min TEMP=875oC\nTRTE=.1234565',
+ 'OXIDIZE TEMP=875oC TRTE=12.34565 TIME=7min\nOXIDIZE MODE="Dry oxidation" TIME=1e-5min TEMP=1075oC',
+ 'TITLE TITLE="temperature with spaces"\nPLOT PLOTFIL="thermal cycling report.plt" SCREEN=TRUE',
+ 'GRID DXSI=1.234565um XMAX=0.00009999995um',
+ 'GRID DXSI=1.25e-4um XMAX=99999.95um',
+ 'DEPOSIT OXTHI=.001um[S] NOELEM=1 ELEM1=Boron CONC1=1.234565e20cm^-3[S]',
  'PLOT PAPER=TRUE SCREEN=FALSE PLOTFIL="a b.plt"\nSUBSTR ELEM="Boron" ORNT=111 CONC=3e15']
 js="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winWriter'))))"
 got=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(texts).encode()))
@@ -38,3 +46,12 @@ for src,out in zip(texts,got,strict=True):
     original=write(src)
     assert original==out,[(x,y) for x,y in zip(original.splitlines(),out.splitlines()) if x!=y][:2]
 print(len(texts),'files,',sum(len(x) for x in got),'bytes match native ProcessFileWrite_')
+
+# Native output omits quotes around a tab-only separator. Retain the quotes
+# in portable output so the saved string is accepted by the process reader.
+tabbed='TITLE TITLE="thermal\tprofile"'
+assert write(tabbed)=='TITLE    TITLE=thermal\tprofile \r\n'
+portable=subprocess.check_output(
+    ['node','-e',"process.stdout.write(require('./src/winWriter')(JSON.parse(require('fs').readFileSync(0,'utf8'))))"],
+    input=json.dumps(tabbed).encode())
+assert portable==b'TITLE    TITLE="thermal\tprofile" \r\n'
