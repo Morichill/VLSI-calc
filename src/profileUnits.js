@@ -42,6 +42,13 @@ function profileUnitsForImport(x,y){
 const profileMagnitude=({sourceUnit,displayUnit})=>profileUnitCatalog[sourceUnit].power-profileUnitCatalog[displayUnit].power;
 const profileScale=descriptor=>10**profileMagnitude(descriptor);
 
+// Shift the exponent before converting to float to avoid an extra rounding step.
+function shiftDecimalExponent(value,power){
+ if(power===0)return value;
+ const [mantissa,exponent='0']=String(value).split('e');
+ return Number(mantissa+'e'+(Number(exponent)+power));
+}
+
 function profileConverter(units){
  const descriptors=checkProfileUnits(units);
  const powers=Object.fromEntries(Object.entries(descriptors).map(([axis,v])=>[axis,profileMagnitude(v)]));
@@ -52,9 +59,7 @@ function profileConverter(units){
    if((field==='minus'||field==='plus')&&value===null){result[field]=null;continue}
    if(!Number.isFinite(value)||((field==='minus'||field==='plus')&&value<0))throw Error(key+'.'+field);
    const power=powers[field==='x'?'x':'y'];
-   // Shift the decimal exponent before converting to float to avoid an extra rounding step.
-   const [mantissa,exponent='0']=String(value).split('e');
-   const converted=power===0?value:Number(mantissa+'e'+(Number(exponent)+power));
+   const converted=shiftDecimalExponent(value,power);
    if(!Number.isFinite(converted))throw Error(key+'.'+field);
    result[field]=converted;
   }
@@ -87,5 +92,5 @@ function profileUnitsCSV({units,rows}){
 }
 
 if(typeof module!=='undefined'&&module.exports)module.exports={
- profileUnitsFormat,profileUnitsForImport,checkProfileUnits,profileScale,profileConverter,readProfileUnitReport,profileUnitsCSV
+ profileUnitsFormat,profileUnitsForImport,checkProfileUnits,profileScale,profileConverter,readProfileUnitReport,profileUnitsCSV,shiftDecimalExponent
 };
