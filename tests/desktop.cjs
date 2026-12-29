@@ -449,6 +449,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#interfaceDeformationSummary'));
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#barrierStudyLab');
+    assert(await page.isVisible('#barrierStudySummary'));
+    await page.selectOption('#barrierPreset','well');
+    assert(await page.isVisible('#barrierStudyLevels'));
     await page.click('#meshAssemblyLab');
     assert(await page.isVisible('#meshAssemblySummary'));
     assert(await page.isEnabled('#assemblyExport'));

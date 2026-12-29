@@ -66377,6 +66377,253 @@ function rsButton(id,label,action){
 
 'use strict';
 
+function barrierRequire(ok,key){
+ if(!ok)throw new RangeError(key);
+}
+function barrierNumber(x,lo,hi,key){
+ barrierRequire(Number.isFinite(x)&&x>=lo&&x<=hi,key);
+ return x;
+}
+function barrierList(list,min,max,key){
+ barrierRequire(Array.isArray(list)&&list.length>=min&&list.length<=max,key);
+ return list;
+}
+function barrierLine(points){
+ const mean=f=>trSum(points.map(([x,y])=>f(x,y)))/points.length;
+ const x0=mean(x=>x),y0=mean((x,y)=>y);
+ const slope=mean((x,y)=>(x-x0)*(y-y0))/mean(x=>(x-x0)**2);
+ const intercept=y0-slope*x0;
+ const rmse=Math.sqrt(mean((x,y)=>(y-intercept-slope*x)**2));
+ barrierRequire(Number.isFinite(rmse),'regression');
+ return {slope,intercept,rmse};
+}
+function barrierPrefactor(p){
+ return barrierNumber(p.areaCm2,1e-12,100,'areaCm2')*
+  barrierNumber(p.richardsonAcm2K2,.001,10000,'richardsonAcm2K2');
+}
+function cheungSeries(p){
+ const prefactor=barrierPrefactor(p);
+ const rows=barrierList(p.series,1,32,'series').map((s,i)=>{
+  const path='series['+i+']';
+  const temperatureK=barrierNumber(s?.temperatureK,20,1500,path+'.temperatureK');
+  const vt=trKB*temperatureK,scale=prefactor*temperatureK**2;
+  const points=barrierList(s.iv,5,256,path+'.iv');
+  const derivatives=[];
+  for(const [j,point] of points.entries()){
+   const key=path+'.iv['+j+']';
+   barrierList(point,2,2,key);
+   const I=barrierNumber(point[0],1e-20,100,key+'.I'),V=barrierNumber(point[1],0,100,key+'.V');
+   if(!j)continue;
+   const [lastI,lastV]=points[j-1];
+   barrierRequire(I>lastI&&V>lastV,key+' increasing I,V');
+   // The logarithmic mean makes the secant exact for V = c + n Vt ln I + Rs I.
+   const step=Math.log1p((I-lastI)/lastI);
+   derivatives.push([(I-lastI)/step,(V-lastV)/step]);
+  }
+  const derivative=barrierLine(derivatives),ideality=derivative.intercept/vt;
+  const H=barrierLine(points.map(([I,V])=>[I,V-ideality*vt*Math.log(I/scale)]));
+  const barrierEv=H.intercept/ideality;
+  barrierRequire(ideality>0&&derivative.slope>=-1e-7&&H.slope>=-1e-7&&barrierEv>0&&barrierEv<10,path+' Cheung');
+  const saturationA=scale*Math.exp(-barrierEv/vt);
+  barrierRequire(saturationA>0&&points[0][0]>=100*saturationA,path+' I < 100 Is');
+  const publishedEv=p.reference==='Ni-SiC-Si'?({286:.67,448:.73}[temperatureK]??null):null;
+  return {temperatureK,barrierEv,ideality,rsSlopeOhm:Math.max(0,derivative.slope),rsHOhm:Math.max(0,H.slope),
+   saturationA,derivativeRmseV:derivative.rmse,hRmseV:H.rmse,publishedEv,
+   deltaMeV:publishedEv==null?null:1000*(barrierEv-publishedEv)};
+ }).sort((a,b)=>a.temperatureK-b.temperatureK);
+ barrierRequire(new Set(rows.map(r=>r.temperatureK)).size===rows.length,'temperatureK duplicate');
+ let gaussian=null;
+ if(rows.length>=3){
+  const fit=barrierLine(rows.map(r=>[.5/(trKB*r.temperatureK),r.barrierEv]));
+  if(fit.slope<=0)gaussian={meanEv:fit.intercept,sigmaEv:Math.sqrt(-fit.slope),rmseEv:fit.rmse};
+ }
+ return {rows,gaussian};
+}
+
+function annealBarriers(p){
+ const T=barrierNumber(p.temperatureK,20,1500,'temperatureK'),scale=barrierPrefactor(p)*T*T;
+ const rows=barrierList(p.annealC_IsA,1,256,'annealC_IsA').map((point,i)=>{
+  const key='annealC_IsA['+i+']';
+  barrierList(point,2,2,key);
+  const annealC=barrierNumber(point[0],0,1500,key+'.annealC');
+  const saturationA=barrierNumber(point[1],1e-30,100,key+'.Is');
+  const barrierEv=trKB*T*Math.log(scale/saturationA);
+  barrierRequire(barrierEv>0,key+'.Is');
+  // Ni/n-Si (111), 7 s. No interpolation between published process windows.
+  let low=null,high=null;
+  if(p.reference==='Ni-Si-111-7s'){
+   low=high=({200:.66,250:.60,300:.59})[annealC]??null;
+   if(annealC>=350&&annealC<=550){low=.62;high=.64}
+  }
+  const deltaMeV=low===null?null:1000*(barrierEv-Math.min(high,Math.max(low,barrierEv)));
+  return {annealC,saturationA,barrierEv,low,high,deltaMeV};
+ });
+ return {rows};
+}
+
+function barrierWell(p){
+ const step=barrierNumber(p.monolayerNm,.05,1,'monolayerNm');
+ const field=barrierNumber(p.fieldKVcm,-100,100,'fieldKVcm');
+ const layers=barrierList(p.layers,3,32,'layers');
+ let count=0;
+ layers.forEach((s,i)=>{
+  const key='layers['+i+']';
+  barrierRequire(Number.isInteger(s?.ml)&&s.ml>=1,key+'.ml');
+  count+=s.ml;
+  barrierNumber(s.mass,.005,3,key+'.mass');
+  barrierNumber(s.edgeMeV,-3000,3000,key+'.edgeMeV');
+ });
+ barrierRequire(count>=6&&count<=512,'monolayers');
+ function solve(sub){
+  const h=step/sub,rows=[],mass=[];
+  for(const s of layers)for(let j=0;j<s.ml*sub;j++){
+   const zNm=(rows.length+.5)*h;
+   rows.push({zNm,edgeMeV:s.edgeMeV-.1*field*zNm});
+   mass.push(s.mass);
+  }
+  const ceiling=Math.min(layers[0].edgeMeV,layers.at(-1).edgeMeV-.1*field*step*count);
+  const levels=nqModes(rows.map(r=>r.edgeMeV/1000),mass,h,4,false,ceiling/1000).map(m=>1000*m.E);
+  return {rows,levels};
+ }
+ const coarse=solve(2),fine=solve(4);
+ const levelsMeV=fine.levels;
+ const shiftMeV=levelsMeV.map((e,i)=>coarse.levels[i]==null?null:e-coarse.levels[i]);
+ return {rows:fine.rows,levelsMeV,shiftMeV,widthNm:step*count,
+  gapMeV:levelsMeV.length<2?null:levelsMeV[1]-levelsMeV[0]};
+}
+
+function barrierScreening(p){
+ const T=barrierNumber(p.temperatureK,.1,100,'temperatureK');
+ const eps=8.8541878128e-14*barrierNumber(p.epsilonR,1,100,'epsilonR');
+ const N=barrierNumber(p.acceptorsCm3,1e10,1e21,'acceptorsCm3');
+ const K=barrierNumber(p.compensation,0,.1,'compensation');
+ const potentials=barrierList(p.potentialV,1,256,'potentialV');
+ const measured=p.measuredNfCm2;
+ if(measured!==undefined)barrierList(measured,potentials.length,potentials.length,'measuredNfCm2');
+ const rows=potentials.map((v,i)=>{
+  const key='potentialV['+i+']';
+  barrierNumber(v,-10,10,key);
+  barrierRequire(Math.abs(v)>=10*trKB*T,key+' abs(qV) < 10 kT');
+  const factor=1-Math.sign(v)*K,spaceChargeCm3=N*factor;
+  const widthCm=Math.sqrt(2*eps*Math.abs(v)/(1.602176634e-19*spaceChargeCm3));
+  const capacitanceNfCm2=1e9*eps/widthCm;
+  const observed=measured===undefined?null:barrierNumber(measured[i],1e-12,1e9,'measuredNfCm2['+i+']');
+  const inferredCm3=observed===null?null:N*(observed/capacitanceNfCm2)**2;
+  return {potentialV:v,spaceChargeCm3,widthNm:widthCm*1e7,capacitanceNfCm2,observed,inferredCm3};
+ }).sort((a,b)=>a.potentialV-b.potentialV);
+ return {rows};
+}
+
+function barrierPatches(p){
+ const vt=trKB*barrierNumber(p.temperatureK,50,1500,'temperatureK');
+ const base=barrierNumber(p.baseEv,.001,5,'baseEv'),patch=barrierNumber(p.patchEv,.001,5,'patchEv');
+ const rows=barrierList(p.damagedFraction,1,256,'damagedFraction').map((f,i)=>{
+  barrierNumber(f,0,1,'damagedFraction['+i+']');
+  // Log sum of the two parallel currents. Endpoints also work for deep barriers.
+  const a=Math.log1p(-f)-base/vt,b=Math.log(f)-patch/vt,top=Math.max(a,b);
+  const logCurrent=top+Math.log(Math.exp(a-top)+Math.exp(b-top));
+  return {fraction:f,barrierEv:-vt*logCurrent,patchCurrentFraction:Math.exp(b-logCurrent),
+   log10CurrentRatio:(logCurrent+base/vt)/Math.LN10};
+ }).sort((a,b)=>a.fraction-b.fraction);
+ return {rows};
+}
+
+function solveBarrierStudy(raw){
+ barrierRequire(typeof raw==='string'&&raw.length<=48000,'size');
+ let p;
+ try{p=JSON.parse(raw)}catch{throw new RangeError('JSON')}
+ if(p?.format==='VLSI.barrier-result/1')p=p.conditions;
+ if(p?.format==='VLSI.barrier-examples/1')p=p.examples?.[0];
+ barrierRequire(p?.format==='VLSI.barrier-study/1','format');
+ const methods={cheung:cheungSeries,anneal:annealBarriers,well:barrierWell,screening:barrierScreening,patches:barrierPatches};
+ barrierRequire(typeof p.method==='string'&&Object.hasOwn(methods,p.method),'method');
+ barrierRequire(['synthetic','model','measured'].includes(p.source),'source');
+ if(p.reference!==undefined)barrierRequire(p.reference===({cheung:'Ni-SiC-Si',anneal:'Ni-Si-111-7s'})[p.method],'reference');
+ if(p.source==='measured')barrierRequire(p.method==='cheung'||p.method==='anneal'||
+  (p.method==='screening'&&p.measuredNfCm2!==undefined),'source');
+ return {format:'VLSI.barrier-result/1',conditions:p,...methods[p.method](p)};
+}
+
+'use strict';
+const barrierExamples=JSON.parse("{\n  \"format\": \"VLSI.barrier-examples/1\",\n  \"examples\": [\n    {\n      \"format\": \"VLSI.barrier-study/1\",\n      \"method\": \"cheung\",\n      \"reference\": \"Ni-SiC-Si\",\n      \"source\": \"synthetic\",\n      \"areaCm2\": 0.0027,\n      \"richardsonAcm2K2\": 43.21,\n      \"series\": [\n        {\n          \"temperatureK\": 286,\n          \"iv\": [\n            [0.0001, 0.243291778573],\n            [0.00015, 0.254543848943],\n            [0.000225, 0.265825919313],\n            [0.0003, 0.273856819614],\n            [0.0005, 0.288197160713],\n            [0.0008, 0.301530690587],\n            [0.0011, 0.310680982272]\n          ]\n        },\n        {\n          \"temperatureK\": 320,\n          \"iv\": [\n            [0.0001, 0.193915362723],\n            [0.00015, 0.206497958941],\n            [0.000225, 0.219110555159],\n            [0.0003, 0.228085478573],\n            [0.0005, 0.244102083998],\n            [0.0008, 0.258977921619],\n            [0.0011, 0.269173213015]\n          ]\n        },\n        {\n          \"temperatureK\": 350,\n          \"iv\": [\n            [0.00025950183, 0.179288279186],\n            [0.00038925274, 0.193140569458],\n            [0.00058387911, 0.207070710715],\n            [0.00077850548, 0.217022147343],\n            [0.0012975091, 0.234900613003],\n            [0.0020760146, 0.251711517652],\n            [0.0028545201, 0.263403074512]\n          ]\n        },\n        {\n          \"temperatureK\": 400,\n          \"iv\": [\n            [0.0039108282, 0.209237995627],\n            [0.0058662423, 0.22723773782],\n            [0.0087993635, 0.246410728752],\n            [0.011732485, 0.261036629916],\n            [0.019554141, 0.290143372582],\n            [0.031286626, 0.322367152101],\n            [0.04301911, 0.348740246473]\n          ]\n        },\n        {\n          \"temperatureK\": 448,\n          \"iv\": [\n            [0.033382571, 0.269149487249],\n            [0.050073856, 0.306710663522],\n            [0.075110785, 0.354286613604],\n            [0.10014771, 0.396769814944],\n            [0.16691285, 0.498975230539],\n            [0.26706057, 0.639474668827],\n            [0.36720828, 0.77342132834]\n          ]\n        }\n      ]\n    },\n    {\n      \"format\": \"VLSI.barrier-study/1\",\n      \"method\": \"anneal\",\n      \"reference\": \"Ni-Si-111-7s\",\n      \"source\": \"synthetic\",\n      \"areaCm2\": 0.001,\n      \"richardsonAcm2K2\": 112,\n      \"temperatureK\": 300,\n      \"annealC_IsA\": [\n        [200, 8.240404378e-08],\n        [250, 8.3927475759e-07],\n        [300, 1.23565368151e-06],\n        [350, 3.8718537892e-07],\n        [450, 1.7862150183e-07],\n        [550, 2.6298219306e-07]\n      ]\n    },\n    {\n      \"format\": \"VLSI.barrier-study/1\",\n      \"method\": \"well\",\n      \"source\": \"model\",\n      \"monolayerNm\": 0.2825,\n      \"fieldKVcm\": 0,\n      \"layers\": [\n        {\n          \"ml\": 50,\n          \"edgeMeV\": 154.2,\n          \"mass\": 0.079\n        },\n        {\n          \"ml\": 22,\n          \"edgeMeV\": 20.5,\n          \"mass\": 0.069\n        },\n        {\n          \"ml\": 7,\n          \"edgeMeV\": 0,\n          \"mass\": 0.067\n        },\n        {\n          \"ml\": 25,\n          \"edgeMeV\": 20.5,\n          \"mass\": 0.069\n        },\n        {\n          \"ml\": 50,\n          \"edgeMeV\": 154.2,\n          \"mass\": 0.079\n        }\n      ]\n    },\n    {\n      \"format\": \"VLSI.barrier-study/1\",\n      \"method\": \"screening\",\n      \"source\": \"model\",\n      \"temperatureK\": 10,\n      \"epsilonR\": 11.7,\n      \"acceptorsCm3\": 1e+17,\n      \"compensation\": 0.01,\n      \"potentialV\": [\n        -0.3,\n        -0.2,\n        -0.1,\n        -0.05,\n        0.05,\n        0.1,\n        0.2,\n        0.3\n      ]\n    },\n    {\n      \"format\": \"VLSI.barrier-study/1\",\n      \"method\": \"patches\",\n      \"source\": \"model\",\n      \"temperatureK\": 300,\n      \"baseEv\": 0.7,\n      \"patchEv\": 0.53,\n      \"damagedFraction\": [\n        0,\n        0.046,\n        0.28,\n        1\n      ]\n    }\n  ]\n}\n").examples;
+const barrierTitles={
+ cheung:'Метод Чонга · Ni/SiC/Si|Cheung method · Ni/SiC/Si|Cheung 法 · Ni/SiC/Si',
+ anneal:'Быстрый отжиг · Ni/n-Si|Rapid anneal · Ni/n-Si|快速退火 · Ni/n-Si',
+ well:'Составная яма · GaAs/AlGaAs|Composite well · GaAs/AlGaAs|复合量子阱 · GaAs/AlGaAs',
+ screening:'Экранирование · p-Si:B|Screening · p-Si:B|屏蔽 · p-Si:B',
+ patches:'Неоднородная площадь|Parallel regions|并联区域'
+};
+const barrierNotes={
+ cheung:'Чонг · пары [I, V] на прямой ветви. Полонский и Гайдук дают для Ni/SiC/Si 0,67 и 0,73 эВ на краях диапазона. Сверяйте обе оценки Rs. Форма ВАХ в примере синтетическая.|Cheung · forward [I, V] pairs. Palonski and Gaiduk report 0.67 and 0.73 eV at the Ni/SiC/Si endpoints. Compare both Rs estimates. Example I–V curves are synthetic.|正向 [I, V] 数据。Ni/SiC/Si 文献端点为 0.67 和 0.73 eV。比较两种 Rs 估计。示例曲线为合成数据。',
+ anneal:'Соловьёв и Пилипенко · Ni/n-Si (111), 7 с. Введите [°C, Is в А]. Токи примера синтетические.|Solovyov and Pilipenko · Ni/n-Si (111), 7 s. Supply [°C, Is in A]. Example currents are synthetic.|Ni/n-Si (111)，7 秒。输入 [°C, Is (A)]。示例电流为合成值。',
+ well:'Ушаков и соавт. · в примере фрагмент 22/7/25 монослоёв. Внешние слои заданы для изолированной ямы. Показаны до четырёх уровней и сдвиг при удвоении разрешения. Усиление лазера не рассчитывается.|Ushakov et al. · 22/7/25 monolayer fragment with added cladding for an isolated well. Up to four levels and shifts on grid doubling. No laser gain calculation.|22/7/25 单层片段，添加外层形成孤立阱。显示最多四个能级和网格加密后的变化。不计算激光增益。',
+ screening:'Поклонский и соавт. · сильное поле, abs(qV) ≥ 10 kT. При смене знака потенциала меняется заряд примесей. Показана удельная ёмкость.|Poklonski et al. · strong field, abs(qV) ≥ 10 kT. Impurity charge depends on potential polarity. Capacitance per area.|强场近似，abs(qV) ≥ 10 kT。杂质电荷取决于电势极性。显示单位面积电容。',
+ patches:'По мотивам работы Углова · доля повреждений не определяет электрическую активность. Два проводящих участка с одинаковой A* и заданными барьерами. Высоты в примере условные.|Inspired by Uglov · surface damage alone cannot determine electrical activity. Two conducting regions share A*. Example barriers are assumed.|受 Uglov 工作启发。损伤面积不能直接确定电活性。两个导电区域的 A* 相同。势垒为假设值。'
+};
+researchLab({
+ name:'barrierStudy',title:'Барьеры структур|Structure barriers|结构势垒',
+ hint:'Выберите пример или откройте JSON. При смене примера ввод заменяется. Сохраните параметры перед переключением.|Choose an example or load JSON. Switching examples replaces inputs. Save parameters first.|选择示例或加载 JSON。切换示例前请保存参数。',
+ fields:[['spec','Параметры и наблюдения · JSON|Inputs and observations · JSON|参数和观测 · JSON',JSON.stringify(barrierExamples[0],null,2)]],
+ file:'spec',
+ setup({id,calculate}){
+  const area=$(id('spec')),t=labText;
+  const select=document.createElement('select');
+  select.id='barrierPreset';
+  select.setAttribute('aria-label',t('Пример|Example|示例'));
+  for(const [key,title] of Object.entries(barrierTitles))select.add(new Option(t(title),key));
+  area.parentElement.before(select);
+  area.rows=6;
+  select.onchange=()=>{
+   area.value=JSON.stringify(barrierExamples.find(p=>p.method===select.value),null,2);
+   $('sheetFile').value='';
+   calculate();
+  };
+ },
+ run:({spec})=>({...solveBarrierStudy(spec),input:undefined}),
+ view(r){
+  const t=labText,{method,source}=r.conditions;
+  const origins={synthetic:'Синтетические данные|Synthetic data|合成数据',model:'Модель|Model|模型',measured:'Измерения пользователя|User measurements|用户测量'};
+  const heading='<div id="barrierStudySummary"><b>'+t(barrierTitles[method])+' · '+t(origins[source])+'</b><p>'+t(barrierNotes[method])+
+   '</p><button id="barrierInputs">'+t('Сохранить параметры|Save inputs|保存参数')+' ↓</button></div>';
+  if(method==='well'){
+   const levels=r.levelsMeV.map((e,i)=>({n:i+1,'E · meV':e,'Δgrid · meV':r.shiftMeV[i]}));
+   return heading+'<div id="barrierStudyLevels">'+labMetrics({'L · nm':r.widthNm,'E₂ − E₁ · meV':r.gapMeV})+
+    (levels.length?rsTable(levels):t('Нет уровней ниже краёв|No levels below edges|无低于边缘的能级'))+'</div>'+
+    labPlot(r.rows,'zNm',[['edgeMeV','Ec']],'z · nm','meV');
+  }
+  const metrics={},rows=r.rows;
+  let x,y,labels;
+  if(method==='cheung'){
+   const g=r.gaussian;
+   if(g)Object.assign(metrics,{'Φ₀ · eV':g.meanEv,'σ · meV':1000*g.sigmaEv,'RMSE · meV':1000*g.rmseEv});
+   else metrics['Φ₀, σ']=t('Нужны ≥3 температуры и неположительный наклон|Need ≥3 temperatures and a nonpositive slope|需要至少三个温度和非正斜率');
+   x='temperatureK';y='barrierEv';
+   labels=['T · K','Φ · eV','n','Rs(dV) · Ω','Rs(H) · Ω','Is · A','RMSE(dV) · V','RMSE(H) · V','Φ ref · eV','Δ · meV'];
+  }else if(method==='anneal'){
+   x='annealC';y='barrierEv';
+   labels=['T · °C','Is · A','Φ · eV','ref ↓ · eV','ref ↑ · eV','Δ · meV'];
+  }else if(method==='screening'){
+   labels=['φs · V','N± · cm⁻³','Λ · nm','C/S · nF/cm²','Cobs/S · nF/cm²','N(C) · cm⁻³'];
+   x='potentialV';y='capacitanceNfCm2';
+  }else{
+   x='fraction';y='barrierEv';
+   labels=['S₂/S','Φ · eV','I₂/I','log₁₀(I/I₀)'];
+  }
+  const keys=Object.keys(rows[0]);
+  const table=rows.map(row=>Object.fromEntries(keys.map((k,i)=>[labels[i],row[k]])));
+  const series=[[y,labels[keys.indexOf(y)],'points']];
+  if(method==='screening'&&rows[0].observed!=null)series.push(['observed','Cobs/S','points']);
+  const plot=rows.some(a=>a[x]!==rows[0][x])?labPlot(rows,x,series,labels[0],method==='screening'?'nF/cm²':'eV'):'';
+  return heading+'<div id="barrierMetrics">'+labMetrics(metrics)+'</div><div id="barrierTable">'+rsTable(table,rows.length)+'</div>'+plot;
+ },
+ mount(r){
+  $('barrierPreset').value=r.conditions.method;
+  $('barrierInputs').onclick=()=>download('barrier-input.json',JSON.stringify(r.conditions),'application/json');
+ }
+});
+
+'use strict';
+
 // Gmsh linear cells. Each face is wound outwards for a positive Jacobian.
 const assemblyTypes={
  tet4:{type:4,size:4,faces:[[0,2,1],[0,1,3],[1,2,3],[2,0,3]]},
