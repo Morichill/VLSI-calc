@@ -924,3 +924,7 @@ Eight original reader comparisons add DEPOSIT parameters, an invalid thickness, 
 ### Interface geometry and reporting inputs · 0.74.58
 
 Eight original reader comparisons add GRID extents and mesh spacing, a malformed extent, DEPOSIT and DATA settings, PLOT bounds, TITLE and PRINT records. The reader corpus covers 510 inputs, 568 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.
+
+### Optical coating and reporting inputs · 0.74.59
+
+Eight original reader comparisons add DEPOSIT parameters, an invalid thickness, XMODEL and OXIDIZE records, DATA export, PLOT bounds, TITLE and PRINT records. The reader corpus covers 518 inputs, 578 commands, 175 packed fields and error positions. All 120 Win386 print job traces still pass, along with formatted Watcom PRIOUT and EXPFMT records and the MACOFF transitions 98/99.

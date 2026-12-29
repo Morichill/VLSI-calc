@@ -327,6 +327,14 @@ def verify():
         'DATA MODE="Save: Internal status"\nFILE="interface geometry.dat" ',
         'PLOT LEFT=0um\r\nRIGHT=1.2um ',
         'PRINT ALL=TRUE\nFILE="deformation report.txt" ',
+        'TITLE TITLE="spectral coating"\r\nPLOT SCREEN=TRUE ',
+        'DEPOSIT OXTHI=.10um\r\nNOELEM=0 ',
+        'DEPOSIT OXTHI=.10um\nELEM1=B CONC1=5e15cm^-3 ',
+        'DEPOSIT OXTHI=bad\r\nNOELEM=0 ',
+        'XMODEL MODE="Dry oxidation" MODEL="Power-law oxidation"\nOXIDIZE TIME=5min TEMP=950oC ',
+        'DATA MODE="Save: Experimental data format"\r\nFILE="coating spectrum.dat" ',
+        'PLOT LEFT=0um\nRIGHT=.2um ',
+        'PRINT ALL=TRUE\r\nFILE="optical coating report.txt" ',
     ])
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
