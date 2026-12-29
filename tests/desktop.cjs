@@ -449,6 +449,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#interfaceDeformationSummary'));
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
     assert(await page.isEnabled('#sheetJSON'));
+    await page.click('#sharedComponentsLab');
+    await page.locator('[data-ui=tab-inputs]').press('ArrowRight');
+    assert(await page.isVisible('[data-ui=R]'));
+    assert(Math.abs(Number(await page.locator('[data-ui=R]').getAttribute('data-value'))-.04)<1e-14);
+    await page.locator('[data-ui=tab-results]').press('ArrowLeft');
+    await page.locator('[data-ui=nExit]').fill('2');
+    assert.equal(await page.locator('[data-ui=status]').getAttribute('data-state'),'pending');
+    await page.locator('[data-ui=nExit]').press('Control+Enter');
+    assert(Math.abs(Number(await page.locator('[data-ui=R]').getAttribute('data-value'))-1/9)<1e-14);
     await page.click('#materialPassportLab');
     assert(await page.isVisible('#materialPassportSummary'));
     assert.match(await page.innerText('#materialPassportProperties'),/115/);

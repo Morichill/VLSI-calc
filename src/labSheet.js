@@ -133,7 +133,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
 function labMenu(target,items){
   const menu=document.createElement('div');menu.className='measureTools labMenu';
   for(const [id,build] of Object.entries(items)){
-    const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=()=>labSheet(build);menu.append(b);
+    const b=document.createElement('button');b.id=id;b.textContent=labText(build.title);b.onclick=build.open??(()=>labSheet(build));menu.append(b);
   }
   const search=document.createElement('input'),list=document.createElement('div');
   search.type='search';search.placeholder=labText('Найти инструмент|Find tool|查找工具');
