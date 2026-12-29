@@ -66365,6 +66365,147 @@ function rsButton(id,label,action){
 
 'use strict';
 
+function solveInterfaceDeformation(raw){
+ if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
+ let spec;
+ try{spec=JSON.parse(raw)}catch{throw new RangeError('JSON')}
+ if(spec?.format==='VLSI.interface-deformation-result/1')spec=spec.conditions;
+ if(spec?.format!=='VLSI.interface-deformation/1')throw new RangeError('format');
+ const scales={nm:1e-3,um:1,mm:1e3,m:1e6};
+ const scale=key=>{
+  const unit=spec[key];
+  if(typeof unit!=='string'||!Object.hasOwn(scales,unit))throw new RangeError(key);
+  return scales[unit];
+ };
+ const coordinates=scale('coordinateUnit'),displacements=scale('displacementUnit');
+ const vector=(v,n,key,factor)=>{
+  if(!Array.isArray(v)||v.length!==n||v.some(x=>!Number.isFinite(x)||Math.abs(x*factor)>1e8))
+   throw new RangeError(key);
+  return v.map(x=>x*factor);
+ };
+ const list=(v,min,max,key)=>{
+  if(!Array.isArray(v)||v.length<min||v.length>max)throw new RangeError(key);
+  return v;
+ };
+ const indices=(v,n,count,key)=>{
+  if(!Array.isArray(v)||v.length!==n||new Set(v).size!==n||
+     v.some(i=>!Number.isInteger(i)||i<0||i>=count))throw new RangeError(key);
+  return v;
+ };
+ if(spec.registration?.method!=='project-xy')throw new RangeError('registration.method');
+ const [offsetX,offsetY]=vector(spec.registration.offset,2,'registration.offset',coordinates);
+ const domain=spec.surface,region=spec.region;
+ const surface=list(domain?.points,3,640,'surface.points').map((p,i)=>vector(p,2,'surface.points['+i+']',coordinates));
+ const field=list(domain.displacement,surface.length,surface.length,'surface.displacement')
+  .map((p,i)=>vector(p,3,'surface.displacement['+i+']',displacements));
+ const triangles=list(domain.triangles,1,640,'surface.triangles').map((face,i)=>{
+  const nodes=indices(face,3,surface.length,'surface.triangles['+i+']');
+  const [[ax,ay],[bx,by],[cx,cy]]=nodes.map(j=>surface[j]);
+  const ux=bx-ax,uy=by-ay,vx=cx-ax,vy=cy-ay;
+  const det=ux*vy-uy*vx;
+  if(Math.abs(det)<=1e-12*Math.max(ux*ux+uy*uy,vx*vx+vy*vy,(cx-bx)**2+(cy-by)**2))
+   throw new RangeError('surface.triangles['+i+'] degenerate');
+  return {nodes,ax,ay,ux,uy,vx,vy,det};
+ });
+ const rest=list(region?.points,3,640,'region.points').map((p,i)=>vector(p,3,'region.points['+i+']',coordinates));
+ const connectivity=list(region.triangles,1,640,'region.triangles')
+  .map((face,i)=>indices(face,3,rest.length,'region.triangles['+i+']'));
+ const thicknessPairs=list(region.thicknessPairs,1,320,'region.thicknessPairs')
+  .map((pair,i)=>indices(pair,2,rest.length,'region.thicknessPairs['+i+']'));
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+ const tolerance=1e-9;
+ const journal=rest.map(([x,y],node)=>{
+  const registeredXYUm=[x+offsetX,y+offsetY];
+  const key='region.points['+node+']';
+  let match;
+  for(const [triangle,{nodes,ax,ay,ux,uy,vx,vy,det}] of triangles.entries()){
+   const dx=registeredXYUm[0]-ax,dy=registeredXYUm[1]-ay;
+   const b=(dx*vy-dy*vx)/det,c=(ux*dy-uy*dx)/det,a=1-b-c;
+   if(Math.min(a,b,c)<-tolerance)continue;
+   const weights=[a,b,c].map(w=>Math.max(0,w)),total=weights[0]+weights[1]+weights[2];
+   const barycentric=weights.map(w=>w/total);
+   const deltaUm=field[nodes[0]].map((v,j)=>v*barycentric[0]+field[nodes[1]][j]*barycentric[1]+field[nodes[2]][j]*barycentric[2]);
+   const interior=Math.min(a,b,c)>tolerance;
+   if(!match)match={node,registeredXYUm,triangle,barycentric,deltaUm,interior};
+   else{
+    const scale=Math.max(1,...deltaUm.map(Math.abs),...match.deltaUm.map(Math.abs));
+    if(interior||match.interior||distance(deltaUm,match.deltaUm)>tolerance*scale)throw new RangeError(key+' ambiguous');
+   }
+  }
+  if(!match)throw new RangeError(key+' outside surface');
+  const {interior,...entry}=match;
+  return entry;
+ });
+ const deformed=rest.map((point,i)=>point.map((v,j)=>v+journal[i].deltaUm[j]));
+ function validateFaces(points,suffix){
+  for(const [i,[ia,ib,ic]] of connectivity.entries()){
+   const [a,b,c]=[points[ia],points[ib],points[ic]];
+   const [u,v,w]=b.map((x,j)=>x-a[j]),[p,q,r]=c.map((x,j)=>x-a[j]);
+   const area=Math.hypot(v*r-w*q,w*p-u*r,u*q-v*p);
+   if(area<=1e-12*Math.max(distance(a,b),distance(a,c),distance(b,c))**2)
+    throw new RangeError('region.triangles['+i+'] '+suffix);
+  }
+ }
+ validateFaces(rest,'degenerate');
+ validateFaces(deformed,'collapsed');
+ const rows=thicknessPairs.map(([a,b],pair)=>{
+  const beforeUm=distance(rest[a],rest[b]),afterUm=distance(deformed[a],deformed[b]);
+  if(beforeUm===0||afterUm===0)throw new RangeError('region.thicknessPairs['+pair+'] collapsed');
+  return {pair,a,b,beforeUm,afterUm,changeUm:afterUm-beforeUm};
+ });
+ return {format:'VLSI.interface-deformation-result/1',conditions:spec,coordinateUnit:'um',
+  mesh:{points:deformed,triangles:connectivity},originalPoints:rest,journal,rows,
+  maximumDisplacementUm:Math.max(...journal.map(j=>Math.hypot(...j.deltaUm))),
+  maximumThicknessChangeUm:Math.max(...rows.map(p=>Math.abs(p.changeUm)))};
+}
+
+if(typeof module!=='undefined'&&module.exports)module.exports={solveInterfaceDeformation};
+
+'use strict';
+
+function interfaceDeformationOverlay({originalPoints,mesh}){
+ const t=labText;
+ const project=points=>points.map(([x,y,z])=>[x+.42*y,z+.25*y]);
+ const before=project(originalPoints),after=project(mesh.points);
+ const combined=before.concat(after),xs=combined.map(p=>p[0]),ys=combined.map(p=>p[1]);
+ const x0=Math.min(...xs),y0=Math.min(...ys),width=Math.max(...xs)-x0,height=Math.max(...ys)-y0;
+ const zoom=Math.min(560/(width||1),240/(height||1));
+ const x=v=>300+(v-x0-width/2)*zoom,y=v=>140-(v-y0-height/2)*zoom;
+ const draw=(positions,id,color,dash='')=>'<g id="'+id+'" stroke="'+color+'" stroke-width="1.7" fill="none" '+dash+'>'+
+  mesh.triangles.map(triangle=>'<polygon points="'+triangle.map(i=>{
+   const [u,v]=positions[i];
+   return x(u).toFixed(3)+','+y(v).toFixed(3);
+  }).join(' ')+'"/>').join('')+'</g>';
+ const label=t('Наложение исходной и деформированной сеток|Original and deformed mesh overlay|原始网格与变形网格叠加');
+ return '<h4>'+label+'</h4><div>'+t('Синяя пунктирная · исходная|Blue dashed · original|蓝色虚线 · 原始')+' · '+
+  t('Оранжевая · деформированная|Orange · deformed|橙色 · 变形')+'</div>'+
+  '<svg id="interfaceDeformationOverlay" role="img" aria-label="'+label+'" viewBox="0 0 600 280" width="100%" style="max-height:300px">'+
+  draw(before,'interfaceOriginal','#1858a5','stroke-dasharray="6 4"')+draw(after,'interfaceDeformed','#c2471b')+'</svg>';
+}
+
+researchLab({
+ name:'interfaceDeformation',title:'Деформация интерфейсов|Interface deformation|界面变形',
+ hint:'Перенос узловых перемещений на геометрию чувствительной области.|Transfer nodal displacements to the sensitive region mesh.|将节点位移传递到敏感区域网格。',
+ fields:[['spec','Поверхность и сетка · JSON|Surface and mesh · JSON|表面与网格 · JSON',"{\n  \"format\": \"VLSI.interface-deformation/1\",\n  \"coordinateUnit\": \"um\",\n  \"displacementUnit\": \"nm\",\n  \"registration\": {\"method\": \"project-xy\", \"offset\": [0.5, -0.25]},\n  \"surface\": {\n    \"points\": [[0, 0], [4, 0], [4, 4], [0, 4]],\n    \"triangles\": [[0, 1, 2], [0, 2, 3]],\n    \"displacement\": [[100, -200, 300], [100, -200, 300], [100, -200, 300], [100, -200, 300]]\n  },\n  \"region\": {\n    \"points\": [[0.5, 1.25, 0], [2.5, 1.25, 0], [0.5, 3.25, 0], [2.5, 3.25, 0],\n               [0.5, 1.25, 0.8], [2.5, 1.25, 0.8], [0.5, 3.25, 0.8], [2.5, 3.25, 0.8]],\n    \"triangles\": [[0, 1, 3], [0, 3, 2], [4, 5, 7], [4, 7, 6], [0, 1, 5], [0, 5, 4]],\n    \"thicknessPairs\": [[0, 4], [1, 5], [2, 6], [3, 7]]\n  }\n}\n"]],
+ file:'spec',
+ run:({spec})=>({...solveInterfaceDeformation(spec),input:undefined}),
+ view(result){
+  const t=labText;
+  const rows=result.rows.map(row=>({
+   [t('Узлы|Nodes|节点')]:row.a+' → '+row.b,
+   [t('До · мкм|Before · µm|变形前 · µm')]:row.beforeUm,
+   [t('После · мкм|After · µm|变形后 · µm')]:row.afterUm
+  }));
+  return '<div id="interfaceDeformationSummary">'+labMetrics({
+   [t('Узлы|Nodes|节点')]:result.mesh.points.length,
+   [t('Макс. перемещение · мкм|Maximum displacement · µm|最大位移 · µm')]:result.maximumDisplacementUm,
+   [t('Макс. изменение толщины · мкм|Maximum thickness change · µm|最大厚度变化 · µm')]:result.maximumThicknessChangeUm
+  })+'</div>'+interfaceDeformationOverlay(result)+'<div id="interfaceDeformationThickness">'+rsTable(rows)+'</div>';
+ }
+});
+
+'use strict';
+
 function solveDielectricDispersion(raw,fit=fitNonnegativeColumns){
  if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
  let input;

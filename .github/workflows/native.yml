@@ -110,6 +110,7 @@ jobs:
           node tests/circuit_port.cjs
           python tests/em_package_heat_exchange.py
           python tests/dielectric_dispersion_exchange.py
+          python tests/interface_deformation_exchange.py
           node --max-old-space-size=96 tests/solver_bench.cjs
           node tests/engine.js
           node tests/advanced.js

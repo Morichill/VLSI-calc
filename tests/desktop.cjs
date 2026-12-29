@@ -445,6 +445,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#dielectricDispersionSummary'));
     assert.equal(await page.locator('#dielectricDispersionPlots svg').count(),3);
     assert(await page.isEnabled('#dielectricDispersionMaterial'));
+    await page.click('#interfaceDeformationLab');
+    assert(await page.isVisible('#interfaceDeformationSummary'));
+    assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);
+    assert(await page.isEnabled('#sheetJSON'));
     await page.click('#validateModelLab');
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
