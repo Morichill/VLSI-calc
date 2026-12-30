@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a0ae6dcc11d1f735f49c4cba41ec4ee57e30c657
+          ref: 1576fdc9fab8442bd211d0e8255684109452910b
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -30,11 +30,11 @@ jobs:
         run: |
           gh release view v0.74.66 --repo Morichill/VLSI-calc --json isDraft | Out-Null
           if ($LASTEXITCODE) {
-            gh release create v0.74.66 --repo Morichill/VLSI-calc --target a0ae6dcc11d1f735f49c4cba41ec4ee57e30c657 --draft --title 'VLSI Studio 0.74.66' --notes 'Adds accelerated life testing with right censoring, thermal and voltage acceleration laws, independent control series and B10 intervals (23151–23160). Matches Win386 parsing of NUL-terminated combo fields.'
+            gh release create v0.74.66 --repo Morichill/VLSI-calc --target 1576fdc9fab8442bd211d0e8255684109452910b --draft --title 'VLSI Studio 0.74.66' --notes 'Adds accelerated life testing with right censoring, thermal and voltage acceleration laws, independent control series and B10 intervals (23151–23160). Matches Win386 parsing of NUL-terminated combo fields.'
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
           $release = gh release view v0.74.66 --repo Morichill/VLSI-calc --json isDraft,targetCommitish | ConvertFrom-Json
-          if ($LASTEXITCODE -or !$release.isDraft -or $release.targetCommitish -ne 'a0ae6dcc11d1f735f49c4cba41ec4ee57e30c657') { throw 'Unexpected release target' }
+          if ($LASTEXITCODE -or !$release.isDraft -or $release.targetCommitish -ne '1576fdc9fab8442bd211d0e8255684109452910b') { throw 'Unexpected release target' }
           Get-Content dist/SHA256SUMS.txt
           Get-FileHash ICECREM-portable.zip
           $files = @(Get-ChildItem dist -File | Where-Object { $_.Name -match '0\.74\.66|^SHA256SUMS\.txt$' } | ForEach-Object FullName)
@@ -52,7 +52,7 @@ jobs:
       - name: Verify draft assets and publish
         shell: bash
         run: |
-          release_id=$(gh api repos/Morichill/VLSI-calc/releases --jq '.[] | select(.tag_name == "v0.74.66" and .target_commitish == "a0ae6dcc11d1f735f49c4cba41ec4ee57e30c657") | .id')
+          release_id=$(gh api repos/Morichill/VLSI-calc/releases --jq '.[] | select(.tag_name == "v0.74.66" and .target_commitish == "1576fdc9fab8442bd211d0e8255684109452910b") | .id')
           test -n "$release_id"
           gh api "repos/Morichill/VLSI-calc/releases/$release_id/assets" > assets.json
           gh release download v0.74.66 -p SHA256SUMS.txt -p ICECREM-portable.zip
