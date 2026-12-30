@@ -7,19 +7,9 @@ const assemblyQualificationReportBytes=384000;
 function solveAssemblyQualification(raw){
  const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
  const kelvinOffset=typeof module==='undefined'?temperatureOffsetK:require('./profileUnits').temperatureOffsetK;
- const {check,id,number,source,read}=schema;
+ const {check,id,list,uniqueId,number,source,read}=schema;
  const protocol=read(raw,assemblyQualificationFormat,assemblyQualificationResult,'conditions',assemblyQualificationReportBytes);
  check(new TextEncoder().encode(JSON.stringify(protocol)).length<=48000,'size');
- function list(value,min,max,field){
-  check(Array.isArray(value)&&value.length>=min&&value.length<=max,field);
-  return value;
- }
- function unique(value,seen,field){
-  id(value,field);
-  check(!seen.has(value),field);
-  seen.add(value);
-  return value;
- }
  function condition(value,field){
   const conditionId=id(value?.id,field+'.id');
   const {temperature,exposure}=value;
@@ -36,7 +26,7 @@ function solveAssemblyQualification(raw){
  const groupIds=new Set();
  const groups=list(protocol.groups,2,8,'groups').map((group,i)=>{
   const field='groups['+i+']';
-  const groupId=unique(group?.id,groupIds,field+'.id');
+  const groupId=uniqueId(group?.id,groupIds,field+'.id');
   check(['test','control'].includes(group.role),field+'.role');
   return {id:groupId,role:group.role};
  });
@@ -44,11 +34,11 @@ function solveAssemblyQualification(raw){
  const roles=new Map(groups.map(group=>[group.id,group.role]));
  const stageIds=new Set(),requirements=new Map();
  const stages=list(protocol.stages,1,16,'stages').map((stage,i)=>{
-  const field='stages['+i+']',stageId=unique(stage?.id,stageIds,field+'.id');
+  const field='stages['+i+']',stageId=uniqueId(stage?.id,stageIds,field+'.id');
   const covered=new Set();
   const criteria=list(stage.criteria,1,groups.length,field+'.criteria').map((criterion,j)=>{
    const path=field+'.criteria['+j+']';
-   const group=unique(criterion?.group,covered,path+'.group');
+   const group=uniqueId(criterion?.group,covered,path+'.group');
    check(groupIds.has(group),path+'.group');
    const {minObservations,maxFailures}=criterion;
    check(Number.isInteger(minObservations)&&minObservations>=1&&minObservations<=384,path+'.minObservations');
@@ -63,7 +53,7 @@ function solveAssemblyQualification(raw){
  check(inputLots.length*stages.reduce((n,stage)=>n+stage.criteria.length,0)<=192,'lots.coverage');
  const rows=[],summaries=[];
  const lots=inputLots.map((lot,i)=>{
-  const field='lots['+i+']',lotId=unique(lot?.id,lotIds,field+'.id');
+  const field='lots['+i+']',lotId=uniqueId(lot?.id,lotIds,field+'.id');
   const membership=new Map(),observations=new Map(),counts=new Map();
   for(const [j,item] of list(lot.observations,0,384,field+'.observations').entries()){
    const path=field+'.observations['+j+']';
