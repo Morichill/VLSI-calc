@@ -450,6 +450,13 @@ def verify():
         ('cp1251', '* Отжиг №7\r\nPRINT ALL=TRUE\r\n'),
     ]
     inputs.extend(dict(text=s.encode(page).decode('latin1'),legacyEOF=True) for page,s in legacy_route_imports)
+    mixed_endings=[
+        'TITLE TITLE="ok"\r\n* note\rGRID DXSI=bad\rTITLE TITLE="hidden"\r\nPLOT SCREEN=TRUE\r\n',
+        'GRID DXSI=.01um\r* note\rXMAX=bad\nXMAX=2um\nPLOT\n',
+        '* start\r* continued\rPLOT SCREEN=FALSE\r\nPLOT SCREEN=TRUE\r',
+        'TITLE TITLE="before"\r\n* note\rTITLE TITLE="hidden"\r\n',
+    ]
+    inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in mixed_endings)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

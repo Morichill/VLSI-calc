@@ -157,7 +157,8 @@ async function fileList(chosen){
   for(const f of chosen){
     const path=icePath(f.webkitRelativePath?.split('/').slice(1).join('/')||f.name);
     if(Object.hasOwn(input,path)||!path)throw Error(path);
-    input[path]=/\.(ice|mac)$/i.test(path)?decodeIceFile(await f.arrayBuffer(),encoding):await f.text();
+    input[path]=/\.(ice|mac)$/i.test(path)?
+      normalizeIceContinuation(decodeIceFile(await f.arrayBuffer(),encoding)):await f.text();
   }
   return input;
 }

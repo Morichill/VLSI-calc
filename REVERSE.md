@@ -1001,3 +1001,9 @@ The ICE workshop can now write a checked process as CP1251, CP866 or CP1252 with
 ### Opening legacy routes in a project
 
 The route importer now decodes ICE routes and MAC attachments before resolving their dependencies. Auto mode accepts valid UTF-8, including a BOM, then uses CP1251 for byte streams that fail UTF-8 validation. The project dialog can select UTF-8, CP1251, CP866 or CP1252 explicitly. Select a code page if an old one-byte file also happens to be valid UTF-8. Browser tests open routes in all three legacy code pages and check the title in the calculated result. The original reader comparison includes four raw streams with Cyrillic, box drawing and Western European characters.
+
+### Preserving comments across carriage returns
+
+ReadProcessFile_ ends a line comment at LF. A lone CR resets the scan column and can conceal another apparent command on the next physical row. The main ICE and MAC import now protects those continued comment rows before converting lone CR to LF. Files whose line endings use LF or CRLF pass through the normalization unchanged. Four original comparisons cover mixed endings, a commented-out parameter and a trailing CR. The route import regression checks that concealed TITLE and GRID commands remain comments when an old file is opened and run.
+
+A probe ending inside a continued comment without LF did not return within the original emulation harness budget. It is excluded from the differential count. The import normalizer handles the trailing CR without waiting for another byte.

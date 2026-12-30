@@ -31,5 +31,12 @@ with studio() as page:
         'buffer':'* Отжиг №7\r\nPRINT ALL=TRUE\r\n'.encode('cp1251')})
     page.wait_for_function("files['recipe.mac']?.includes('Отжиг №7')")
     assert page.evaluate("files['recipe.mac']") == '* Отжиг №7\r\nPRINT ALL=TRUE\r\n'
+    page.click('#close')
+    original = ('TITLE TITLE="До опыта"\r\n* Служебная строка\rTITLE TITLE="скрытый"\r'
+                'GRID DXSI=bad\r\nGRID DXSI=.02um XMAX=2um\r\nSUBSTR ELEM=Boron CONC=1e15\r\nPLOT\r\n')
+    page.set_input_files('#files', {'name':'old-returns.ice','mimeType':'application/octet-stream',
+        'buffer':original.encode('cp1251')})
+    page.wait_for_function("current?.title==='До опыта'&&!worker")
+    assert '*TITLE TITLE="скрытый"\n*GRID DXSI=bad\n' in page.input_value('#editor')
 
-print('UTF-8/BOM, automatic CP1251, selected CP866/CP1252 and legacy macro attachment passed')
+print('UTF-8/BOM, automatic CP1251, selected CP866/CP1252, macro attachment and legacy CR comments passed')

@@ -14,6 +14,18 @@ function decodeIceFile(bytes,encoding='auto'){
  return new TextDecoder(iceCodePages[encoding]??iceCodePages.cp1251).decode(bytes);
 }
 
+function normalizeIceContinuation(text){
+ if(!/\r(?!\n)/.test(text))return text;
+ let continuation=false;
+ return text.replace(/([^\r\n]*)(\r\n|\r|\n|$)/g,(part,line,ending)=>{
+  if(!part)return part;
+  const startsComment=line.startsWith('*');
+  const visible=(continuation&&!startsComment?'*':'')+line;
+  continuation=(continuation||startsComment)&&ending==='\r';
+  return visible+(ending==='\r'?'\n':ending);
+ });
+}
+
 function iceEncode(text,encoding){
  if(!Object.hasOwn(iceCodePages,encoding))throw new RangeError('encoding');
  const bytes=Uint8Array.from({length:256},(_,i)=>i);
