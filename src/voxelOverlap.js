@@ -5,16 +5,20 @@ const voxelBoxFaces=[
  [2,3,7,6],[0,1,3,2],[4,6,7,5]
 ];
 
-function orientedVoxelBox(size,anglesDeg){
+function voxelRotation(anglesDeg){
  const [rx,ry,rz]=anglesDeg.map(deg=>deg*Math.PI/180);
  const [cx,cy,cz]=[rx,ry,rz].map(Math.cos);
  const [sx,sy,sz]=[rx,ry,rz].map(Math.sin);
  // Local roll, then pitch, then yaw. Coordinates are relative to the box center.
- const matrix=[
+ return [
   [cz*cy,cz*sy*sx-sz*cx,cz*sy*cx+sz*sx],
   [sz*cy,sz*sy*sx+cz*cx,sz*sy*cx-cz*sx],
   [-sy,cy*sx,cy*cx]
  ];
+}
+
+function orientedVoxelBox(size,anglesDeg){
+ const matrix=voxelRotation(anglesDeg);
  const vertices=Array.from({length:8},(_,i)=>{
   const [x,y,z]=size.map((length,axis)=>length*((i&(1<<axis))?0.5:-0.5));
   return matrix.map(([a,b,c])=>a*x+b*y+c*z);
@@ -89,4 +93,4 @@ function clipVoxelInterval(faces,axis,[lo,hi],[boxLo,boxHi]){
  return faces;
 }
 
-if(typeof module!=='undefined')module.exports={orientedVoxelBox,clipVoxelInterval,voxelPolyhedronVolume};
+if(typeof module!=='undefined')module.exports={voxelRotation,orientedVoxelBox,clipVoxelInterval,voxelPolyhedronVolume};

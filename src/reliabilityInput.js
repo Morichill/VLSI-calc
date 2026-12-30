@@ -12,9 +12,9 @@ const reliabilityInput=(()=>{
   check(Number.isFinite(value)&&value>0&&value<=1e12&&(unit!=='cycles'||Number.isInteger(value)),field);
   return value;
  }
- function source(value){
-  id(value?.id,'source.id');
-  check(Number.isSafeInteger(value.revision)&&value.revision>0,'source.revision');
+ function source(value,path='source'){
+  id(value?.id,path+'.id');
+  check(Number.isSafeInteger(value.revision)&&value.revision>0,path+'.revision');
   return {id:value.id,revision:value.revision};
  }
  function read(raw,format,resultFormat){
