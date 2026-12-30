@@ -1,0 +1,31 @@
+{
+  "format": "VLSI.nonuniform-dose/1",
+  "source": {"id": "synthetic-rotated-volume", "revision": 1},
+  "map": {
+    "coordinateUnit": "um",
+    "doseUnit": "Gy",
+    "absorber": "SiO2",
+    "xEdges": [0, 3, 4, 5, 8],
+    "yEdges": [0, 4, 8],
+    "zEdges": [0, 2.5, 3.5, 6],
+    "doses": [
+      10, 30, 70, 90, 30, 50, 90, 110,
+      30, 50, 90, 110, 50, 70, 110, 130,
+      50, 70, 110, 130, 70, 90, 130, 150
+    ]
+  },
+  "sensitive": {
+    "id": "oxide-sensitive-region",
+    "center": [4, 4, 3],
+    "size": [2.8284271247461903, 2.8284271247461903, 2],
+    "anglesDeg": [0, 0, 45]
+  },
+  "response": {
+    "id": "threshold-shift",
+    "law": "saturating",
+    "unit": "mV",
+    "baseline": 5,
+    "saturationShift": 100,
+    "characteristicDoseGy": 60
+  }
+}
