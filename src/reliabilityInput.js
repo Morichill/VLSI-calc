@@ -8,6 +8,10 @@ const reliabilityInput=(()=>{
   check(typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/.test(value),field);
   return value;
  }
+ function number(value,min,max,field){
+  check(Number.isFinite(value)&&value>=min&&value<=max,field);
+  return value;
+ }
  function duration(value,unit,field){
   check(Number.isFinite(value)&&value>0&&value<=1e12&&(unit!=='cycles'||Number.isInteger(value)),field);
   return value;
@@ -25,6 +29,6 @@ const reliabilityInput=(()=>{
   check(input?.format===format,'format');
   return input;
  }
- return {check,id,duration,source,read};
+ return {check,id,number,duration,source,read};
 })();
 if(typeof module!=='undefined')module.exports=reliabilityInput;

@@ -7,26 +7,14 @@ const tidDose=typeof module==='undefined'?radiationDose:require('./radiationDose
 
 function readTIDDrift(raw){
  const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
- const {check,id}=schema;
+ const {check,id,number}=schema;
+ const readPassport=typeof module==='undefined'?readIrradiationPassport:require('./irradiationPassport').readIrradiationPassport;
  const input=schema.read(raw,tidDriftFormat,tidDriftResultFormat);
  const source=schema.source(input.source);
- function number(value,min,max,key){
-  check(Number.isFinite(value)&&value>=min&&value<=max,key);
-  return value;
- }
  const kelvin=(value,key)=>number(value,150,1000,key);
  const dose=(value,key)=>number(value,0,1e9,key);
  const time=(value,key)=>number(value,0,1e12,key);
- const irradiation=input.irradiation??{};
- check(typeof irradiation.doseUnit==='string'&&Object.hasOwn(tidDose.scaleToGy,irradiation.doseUnit),'irradiation.doseUnit');
- check(tidDose.absorbers.includes(irradiation.absorber),'irradiation.absorber');
- const passport={
-  campaign:id(irradiation.campaign,'irradiation.campaign'),
-  doseUnit:irradiation.doseUnit,absorber:irradiation.absorber,
-  doseRate:number(irradiation.doseRate,1e-12,1e9,'irradiation.doseRate'),
-  temperatureK:kelvin(irradiation.temperatureK,'irradiation.temperatureK'),
-  biasV:number(irradiation.biasV,-1e4,1e4,'irradiation.biasV')
- };
+ const passport=readPassport(input.irradiation);
  const observable=input.observable??{};
  check(['V','mV','A','mA','uA','nA','%','1'].includes(observable.unit),'observable.unit');
  const response={
