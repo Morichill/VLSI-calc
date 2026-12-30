@@ -185,6 +185,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#thermalCyclingLab');
     assert(await page.isVisible('#thermalCycleHistogram'));
     assert.equal(await page.locator('#thermalCycleHistogram tr[data-low="20"]').getAttribute('data-count'),'4');
+    await page.click('#competingRisksLab');
+    const risk=page.locator('#competingRiskSummary');
+    assert(await risk.isVisible());
+    assert(Math.abs(Number(await risk.getAttribute('data-survival'))-7/18)<1e-14);
     await page.click('#qual0Lab');
     for(let i=0;i<5;i++){
       await page.click('#qual'+i+'Lab');

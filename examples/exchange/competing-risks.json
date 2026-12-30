@@ -1,0 +1,20 @@
+{
+  "format": "VLSI.competing-risks/1",
+  "source": {"id": "competing-failures-demo", "revision": 1},
+  "timeUnit": "h",
+  "horizon": 8,
+  "causes": [
+    {"id": "bond", "label": "Bond fatigue"},
+    {"id": "oxide", "label": "Oxide breakdown"}
+  ],
+  "observations": [
+    {"id": "D01", "time": 2, "status": "failure", "cause": "bond"},
+    {"id": "D02", "time": 2, "status": "censored", "cause": null},
+    {"id": "D03", "time": 4, "status": "failure", "cause": "oxide"},
+    {"id": "D04", "time": 4, "status": "failure", "cause": null},
+    {"id": "D05", "time": 6, "status": "censored", "cause": null},
+    {"id": "D06", "time": 8, "status": "failure", "cause": "bond"},
+    {"id": "D07", "time": 10, "status": "censored", "cause": null},
+    {"id": "D08", "time": 10, "status": "censored", "cause": null}
+  ]
+}
