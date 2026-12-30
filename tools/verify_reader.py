@@ -403,6 +403,13 @@ def verify():
         'GRID DXSI=[void]um\r\n',
     ]
     inputs.extend(dict(text=s,legacyEOF=False) for s in placeholders)
+    workshop_streams=[
+        '* hidden\rGRID DXSI=1\rPLOT SCREEN=TRUE\r\n',
+        'GRID DXSI=bad\r\nXMAX=',
+        'GRID DXSI=bad TOOLONGNAME=1',
+        'TITLE TITLE=\t"unfinished',
+    ]
+    inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in workshop_streams)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

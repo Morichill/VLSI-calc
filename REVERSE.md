@@ -970,3 +970,8 @@ The Win386 scanner treats vertical tab, form feed and nonbreaking space inside u
 ### Placeholder coordinates in strict mode · 0.74.68
 
 The original reader captures real fields with [void] and the study marker on the opening line or a continuation. Four differential inputs cover grid spacing and extent, oxidation time and temperature, a CR continuation, and a missing study marker. The reader corpus covers 580 inputs, 709 commands and 206 packed fields. Strict-mode placeholder replacement now uses physical row offsets from the Win386-compatible tokenizer and preserves a leading Unicode BOM in the editor. A browser regression fills two placeholders on the first line of a BOM-marked route and executes the result.
+
+
+### ICE workshop stream parsing · 0.74.69
+
+The byte-stream workshop now uses the Win386-compatible reader in legacy EOF mode. It uses the decoded source with its original line endings for parsing and retains byte spans for the inspector. This matches the original diagnostic ordering at an unterminated token and preserves comment continuations through lone CR characters. The editable repair adds comment markers on those continuation rows when normalizing line endings. Four added differential streams bring the reader corpus to 584 inputs, 710 commands and 206 packed fields. The 40 historical workshop streams continue to match their original captures.

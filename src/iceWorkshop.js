@@ -4,8 +4,8 @@ function iceBytes(hex){
  return Uint8Array.from(hex.match(/../g)||[],v=>parseInt(v,16));
 }
 function iceStream(bytes,encoding){
- const decoder=new TextDecoder(encoding==='cp866'?'ibm866':'windows-1251');
- const parts=[],numbers=[],rows=[];
+ const text=new TextDecoder(encoding==='cp866'?'ibm866':'windows-1251').decode(bytes);
+ const parts=[];
  let start=0,line=1;
  for(let i=0;i<bytes.length;i++){
   if(bytes[i]!==10&&bytes[i]!==13)continue;
@@ -16,35 +16,14 @@ function iceStream(bytes,encoding){
   start=i+1;
  }
  if(start<bytes.length)parts.push({start,end:bytes.length,next:bytes.length,line});
- let eof=null;
- for(const p of parts){
-  let row=decoder.decode(bytes.subarray(p.start,p.end));
-  numbers.push(p.line);
-  if(p.end===p.next&&!row.startsWith('*')){
-   // A pending unquoted token is not committed at physical EOF.
-   const field=/([^ \t=]+)[ \t]*=[ \t]*([^" \t]*)$/.exec(row);
-   if(field){
-    const col=iceColumn(row.slice(0,field.index));
-    eof={code:field[2]?'TRAIL':'ASSIGN',line:p.line,col,end:col+field[1].length-1,token:field[1]};
-    row=row.slice(0,field.index);
-   }else if(!row.includes('='))row='';
-   else eof={code:'TRAIL',line:p.line,col:0,end:0,token:''};
-  }
-  rows.push(row);
- }
- const result=winRead(rows.join('\n'));
- for(const group of result.records)for(const token of group)token[2]=numbers[token[2]-1];
- for(const f of [...result.errors,...result.fields]){f.physical=f.line;f.line=numbers[f.line-1]}
- if(eof){
-  if(eof.code==='ASSIGN'){result.records.pop();result.packed.pop()}
-  result.errors.push(eof);
- }
- return {...result,parts,text:decoder.decode(bytes)};
+ const result=winRead(text,{legacyEOF:true});
+ for(const entry of [...result.errors,...result.fields])entry.physical=entry.row;
+ return {...result,parts,text};
 }
-function iceColumn(s){
- let col=1;
- for(const c of s)col+=c==='\t'?8-(col-1)%8:1;
- return col;
+function iceEditableText({text,commentRows}){
+ const rows=text.split(/\r\n?|\n/);
+ for(const row of commentRows)if(!rows[row-1].startsWith('*'))rows[row-1]='*'+rows[row-1];
+ return rows.join('\n');
 }
 function iceCompare(bytes,encoding,expected){
  const r=iceStream(bytes,encoding),e=r.errors[0];
@@ -97,7 +76,7 @@ function iceWorkshop(){
    (e?esc(t(winDiagnostics[e.code]))+' · '+r.error.join(' '):tr('noIssues'))+'</p><pre style="overflow:auto;tab-size:8">'+marked+'</pre>'+
    '<details><summary>HEX · 0…'+Math.min(bytes.length,4096)+'</summary><pre style="white-space:pre-wrap">'+hex+'</pre></details>'+
    '<details><summary>ICE · '+r.records.length+'</summary><pre style="overflow:auto">'+esc(JSON.stringify(r.records.slice(0,60),null,1))+'</pre></details>';
-  $('iceDraft').value=good?iceStream(iceBytes(good.hex),encoding).text:r.text;
+  $('iceDraft').value=iceEditableText(good?iceStream(iceBytes(good.hex),encoding):r);
   $('iceInsert').disabled=true;$('iceCheck').textContent='';
  }
  function sample(index){
