@@ -188,6 +188,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     const nonuniform=page.locator('#nonuniformDoseSummary');
     assert(Math.abs(Number(await nonuniform.getAttribute('data-dose'))-80)<1e-10);
     assert(await page.isEnabled('#nonuniformDoseInputs'));
+    await page.click('#singleEventsLab');
+    const see=page.locator('#singleEventSummary');
+    assert(Math.abs(Number(await see.getAttribute('data-rate'))-.001035)<1e-12);
+    assert(await page.isEnabled('#singleEventInputs'));
     await page.click('#close');
     await page.click('#qualLab');
     await page.click('#thermalCyclingLab');

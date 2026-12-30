@@ -1,0 +1,35 @@
+{
+  "format": "VLSI.single-events/1",
+  "source": {"id": "synthetic-direct-seu", "revision": 1},
+  "geometry": {
+    "id": "logic-cell-origin",
+    "sizeUm": [40, 30, 4],
+    "anglesDeg": [0, 0, 30],
+    "beam": [0, 0, 1]
+  },
+  "spectrum": {
+    "source": {"id": "demo-let-spectrum", "revision": 1},
+    "letUnit": "MeV.cm2/mg",
+    "fluxUnit": "cm^-2.s^-1.perLET",
+    "bands": [
+      {"lowLET": 0, "highLET": 10, "fluxDensity": 20, "fluxStd": 2},
+      {"lowLET": 10, "highLET": 30, "fluxDensity": 12, "fluxStd": 1.2},
+      {"lowLET": 30, "highLET": 50, "fluxDensity": 4, "fluxStd": 0.4}
+    ]
+  },
+  "crossSection": {
+    "source": {"id": "demo-seu-test", "revision": 2},
+    "geometryId": "logic-cell-origin",
+    "event": "SEU",
+    "letUnit": "MeV.cm2/mg",
+    "areaUnit": "cm2",
+    "verifiedLET": [5, 40],
+    "points": [
+      {"let": 0, "areaCm2": 0, "areaStdCm2": 0},
+      {"let": 10, "areaCm2": 0.000001, "areaStdCm2": 0.0000002},
+      {"let": 20, "areaCm2": 0.000003, "areaStdCm2": 0.0000003},
+      {"let": 40, "areaCm2": 0.000007, "areaStdCm2": 0.0000005},
+      {"let": 60, "areaCm2": 0.000008, "areaStdCm2": 0.0000006}
+    ]
+  }
+}

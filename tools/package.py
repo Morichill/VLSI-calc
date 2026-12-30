@@ -61,6 +61,7 @@ paths = [
     "examples/exchange/circuit-port.json",
     "examples/exchange/em-package-heat.json",
     "examples/exchange/dielectric-dispersion.json",
+    "examples/exchange/single-events.json",
     "examples/exchange/nonuniform-dose.json",
     "examples/exchange/tid-drift.json",
     "examples/exchange/interlayer-defects.json",
