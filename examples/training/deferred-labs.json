@@ -1,0 +1,10 @@
+{
+  "format":"VLSI.deferred-labs/1",
+  "startup":["workspace"],
+  "keep":1,
+  "assets":[
+    {"id":"kernelFixtures","activation":"kernel-check","requires":["workspace"]},
+    {"id":"thermalTemplate","activation":"hdf5-export","requires":["workspace"]}
+  ],
+  "requests":["kernelFixtures","kernelFixtures","thermalTemplate"]
+}

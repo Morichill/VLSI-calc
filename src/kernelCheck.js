@@ -56,28 +56,29 @@ function kernelPanel(){
  labText('Сравните результаты этого компьютера с образцами Win386. Для CUMIN при неопределённом выходе использован нулевой стек.|Compare this device with Win386 samples. Undefined CUMIN outputs use a zeroed stack.|与 Win386 样本比较。CUMIN 未定义的结果使用清零的堆栈。')+
  '</p><button id="checkKernel">'+labText('Проверить ядро|Check kernel|检查内核')+'</button><pre id="kernelResult" role="status"></pre></details>';
 }
-function checkKernel(){
+async function checkKernel(){
  const out=$('kernelResult'),button=$('checkKernel');
+ const root=$('kernelPanel'),controller=new AbortController();
  button.disabled=true;out.textContent=tr('wait');
- const source=$('worker').textContent+'\n'+checkPortableKernel.toString()+
-  '\nonmessage=e=>postMessage(checkPortableKernel(e.data));';
- const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
- let task;
- function finish(){
-  task?.terminate();URL.revokeObjectURL(url);button.disabled=false;
-  $('dialog').removeEventListener('close',finish);
- }
+ let job;
+ const finish=dialogLifetime(root,()=>{
+  controller.abort();
+  job?.stop();button.disabled=false;
+ });
  try{
-  task=new Worker(url);
-  $('dialog').addEventListener('close',finish,{once:true});
-  task.onerror=e=>{out.textContent=e.message;finish()};
-  task.onmessage=({data:{header,counts,errors}})=>{
+  const fixtures=await deferredAssets.load('kernelFixtures',controller.signal);
+  if(controller.signal.aborted||!root.isConnected)return;
+  const source=$('worker').textContent+'\n'+checkPortableKernel.toString()+
+   '\nonmessage=e=>postMessage(checkPortableKernel(e.data));';
+  job=dialogWorker(root,source);
+  job.task.onerror=e=>{out.textContent=e.message;finish()};
+  job.task.onmessage=({data:{header,counts,errors}})=>{
    out.textContent=Object.entries(counts).map(([key,n])=>key+' × '+n).join(' · ')+
     '\n'+labText('Расхождения|Mismatches|差异')+' = '+errors.length+
     (errors.length?'\n'+errors.slice(0,8).map(row=>row.join(' · ')).join('\n'):'')+
     '\n\nDOINIT\n'+header.join('\n');
    finish();
   };
-  task.postMessage(kernelFixtures);
- }catch(e){out.textContent=e.message;finish()}
+  job.task.postMessage(fixtures);
+ }catch(e){if(!controller.signal.aborted)out.textContent=e.message;finish()}
 }

@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {readDeferredLabs,deferredAssetStore}=require('../src/deferredLabs');
+const example=fs.readFileSync('examples/training/deferred-labs.json','utf8');
+
+(async()=>{
+ const good=readDeferredLabs(example);
+ assert.deepEqual(good.conditions.startup,['workspace']);
+ const missing=JSON.parse(example);
+ delete missing.assets[1].requires;
+ assert.throws(()=>readDeferredLabs(JSON.stringify(missing)),/assets\[1\]\.requires/);
+ const reads=[],queue=[];
+ const store=deferredAssetStore({read:id=>{reads.push(id);return JSON.stringify({id})},
+  schedule:()=>new Promise(resolve=>queue.push(resolve)),clock:()=>1,heap:()=>null});
+ const kernel=store.load('kernelFixtures');
+ const shared=store.load('kernelFixtures');
+ const abort=new AbortController();
+ const other=store.load('thermalTemplate',abort.signal);
+ abort.abort();
+ await assert.rejects(other,{name:'AbortError'});
+ assert.equal(queue.length,2);
+ queue.shift()();queue.shift()();
+ const [a,b]=await Promise.all([kernel,shared]);
+ assert.strictEqual(a,b);
+ assert.deepEqual(reads,['kernelFixtures']);
+ assert.strictEqual(await store.load('kernelFixtures'),a);
+ const h=store.load('thermalTemplate');
+ await Promise.resolve();
+ queue.shift()();
+ assert.deepEqual(await h,{id:'thermalTemplate'});
+ assert.deepEqual(reads,['kernelFixtures','thermalTemplate']);
+ assert.equal(store.rows().filter(row=>row.phase==='load').length,2);
+ assert(store.rows().some(row=>row.phase==='evict'&&row.id==='kernelFixtures'));
+ assert(store.rows().every(row=>row.cachedAssets<=1));
+ const report={format:'VLSI.deferred-labs-report/1',conditions:good.conditions,rows:store.rows()};
+ assert.deepEqual(readDeferredLabs(JSON.stringify(report)),{conditions:good.conditions,rows:report.rows});
+ if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(report));
+ console.log('Deferred loads are shared, abortable, bounded and replayable');
+})().catch(error=>{console.error(error);process.exitCode=1});

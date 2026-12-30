@@ -1,7 +1,5 @@
 'use strict';
 
-const thermalHdfTemplate=/*THERMAL_HDF_TEMPLATE*/null;
-
 function thermalSlice(result){
  const {source,target}=result,centerY=(target.y[0]+target.y.at(-1))/2;
  function series(grid,key){
@@ -48,6 +46,18 @@ researchLab({
   })+'</div><button id="thermalExchangeHdf">HDF5 ↓</button><div id="thermalExchangeSlice">'+thermalSlice(result)+'</div>'+thermalErrorMap(result);
  },
  mount(result){
-  $('thermalExchangeHdf').onclick=()=>download('thermal-field.h5',new Blob([thermalHdf(result,thermalHdfTemplate)],{type:'application/x-hdf5'}));
+  const button=$('thermalExchangeHdf');
+  button.onclick=async()=>{
+   const controller=new AbortController();
+   button.disabled=true;
+   const finish=dialogLifetime(button,()=>{controller.abort();button.disabled=false});
+   try{
+    const template=await deferredAssets.load('thermalTemplate',controller.signal);
+    if(button.isConnected&&!controller.signal.aborted){
+     download('thermal-field.h5',new Blob([thermalHdf(result,template)],{type:'application/x-hdf5'}));
+    }
+   }catch(error){if(button.isConnected&&!controller.signal.aborted)$('sheetError').textContent=error.message}
+   finally{finish()}
+  };
  }
 });
