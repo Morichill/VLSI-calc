@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const [models,project,run,grade]=Function('courseLab','labCheck',fs.readFileSync('src/lesson.js','utf8')+
+const [models,project,run,grade]=Function('courseLab','labCheck',fs.readFileSync('src/lessonModels.js','utf8')+
+ fs.readFileSync('src/lesson.js','utf8')+
  '\nreturn [lessonModels,lessonProject,lessonRun,lessonGrade]')(()=>{},assert.ok);
 assert.equal(models.length,20);
 let total=0;
