@@ -5,19 +5,17 @@ const qualStats=(()=>{
  const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length;
  const H10=-Math.log(.9);
  function empirical(samples){
-  const events=samples.slice().sort((a,b)=>a.time-b.time);
   let S=1,primary=0,other=0;
-  const rows=[{time:0,S,primary,other,risk:events.length,censored:0}];
-  for(let i=0;i<events.length;){
-   const time=events[i].time,risk=events.length-i;
+  const rows=[{time:0,S,primary,other,risk:samples.length,censored:0}];
+  forEachRiskTime(samples,(time,risk,events,start,end)=>{
    let d=0,b=0,censored=0;
-   while(i<events.length&&events[i].time===time){
-    const type=events[i++].type;
+   for(let i=start;i<end;i++){
+    const type=events[i].type;
     if(type==='primary')d++;else if(type==='other')b++;else censored++;
    }
    primary+=S*d/risk;other+=S*b/risk;S*=1-(d+b)/risk;
    rows.push({time,S,primary,other,risk,censored});
-  }
+  });
   return rows;
  }
  function minimum(f,lo,hi){

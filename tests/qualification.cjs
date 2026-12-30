@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=k=>fs.readFileSync('src/'+k+'.js','utf8'),life=read('reliability');
 const [m,stats,sheets,labels]=Function('$','strings','labCheck',
  life.slice(life.indexOf('function lifeLogQ'),life.indexOf('function lifeFit'))+
- ['sortModel','qualStats','qualProcess','qualLab'].map(read).join('\n')+
+ ['sortModel','riskSets','qualStats','qualProcess','qualLab'].map(read).join('\n')+
  ';return [qualProcess,qualStats,qualSheets,qualLabels]')(()=>({}),{},ok=>{if(!ok)throw RangeError()});
 const names=fs.readFileSync('roadmap/fab/objects.txt','utf8').trim().split(/\r?\n/);
 const close=(x,y,t=1e-7)=>assert(Math.abs(x-y)<=t*Math.max(1,Math.abs(x),Math.abs(y)),x+' vs '+y);
