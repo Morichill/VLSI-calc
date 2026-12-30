@@ -207,6 +207,8 @@ function winCompile(source,parsed){
    if(value.startsWith('"'))normalized=value+'"';
    if(!normalized)normalized='""';
   }
+  // Legacy bare strings can contain whitespace that the solver uses as a separator.
+  if(type==='F'&&!normalized.includes('"')&&/\s/u.test(normalized))normalized='"'+normalized+'"';
   if(normalized!==value||width!==value.length)edits.push({row,offset,width,value:normalized});
  }
  for(const {row,offset,width,value} of edits.sort((a,b)=>b.offset-a.offset)){

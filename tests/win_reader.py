@@ -23,6 +23,11 @@ with studio() as p:
     p.click('#run')
     p.wait_for_function("result && !worker && current?.curves?.length===1")
     assert p.input_value('#editor') == source
+    source='TITLE TITLE=thermal\x0bprofile\u00a0run\nGRID DXSI=.02um XMAX=2um\nSUBSTR ELEM=Boron CONC=1e15\nPLOT'
+    p.fill('#editor',source)
+    p.click('#run')
+    p.wait_for_function("(title)=>result && !worker && current?.title===title", arg='thermal\x0bprofile\u00a0run')
+    assert p.input_value('#editor') == source
     p.fill('#editor','GRID DXSI=1e-31um XMAX=2um')
     p.click('#run')
     assert '11–17' in p.inner_text('#error')

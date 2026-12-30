@@ -960,3 +960,8 @@ The original ProcessFileWrite_ strips the opening quote from a quoted value trun
 The Win386 reader discards the opening quote and matches the combo against the bytes before the first NUL. The compatible reader now preserves the last character of a truncated choice in substrate dopant and orientation, oxidation mode, DATA mode, implantation dopant, and oxidation model selection. Eleven differential inputs cover valid, incomplete and empty choices, an option that enables following parameters and truncated command, keyword, real and logical tokens. The reader corpus covers 567 inputs, 695 commands and 190 packed fields. The writer comparison covers 40 inputs and 4065 bytes, with six added files using normalized combo output.
 
 Strict-mode execution applies the same token truncation to the solver input without modifying the editable ICE source. An end-to-end browser check loads a truncated dopant, grid value and logical value in a working route.
+
+
+### Whitespace inside bare ICE text fields · 0.74.67
+
+The Win386 scanner treats vertical tab, form feed and nonbreaking space inside unquoted TITLE, DATA FILE and PLOT PLOTFIL values as data. Nine inputs confirm that the original reader preserves these characters and the original writer omits enclosing quotes. The portable strict compiler encloses such values only for the solver, whose lexer treats these characters as separators. A browser regression executes a route with those characters in the title and checks the title and unchanged editor source. The reader corpus covers 576 inputs, 704 commands and 199 packed fields. The writer comparison covers 49 inputs and 4365 bytes.

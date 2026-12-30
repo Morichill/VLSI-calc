@@ -390,6 +390,12 @@ def verify():
         'PLOT SCREEN=TRUE\0ignored',
     ]
     inputs.extend(dict(text=s+'\r\n',legacyEOF=False) for s in nul_combos)
+    bare_spacing=[
+        key+'thermal'+space+'profile\r\n'
+        for key in ('TITLE TITLE=', 'DATA FILE=', 'PLOT PLOTFIL=')
+        for space in ('\x0b', '\x0c', '\xa0')
+    ]
+    inputs.extend(dict(text=s,legacyEOF=False) for s in bare_spacing)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

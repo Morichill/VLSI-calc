@@ -49,6 +49,10 @@ texts=[Path('Icecrem/ex%d.ice'%n).read_text().strip() for n in [7,8,9]]+[
  'DATA MODE="Save: Internal status file\0discarded" FILE="alt.sta"',
  'IMPLANT ELEM="Phosphorus\0discarded" ENERGY=50',
  'XMODEL MODE="Dry oxidation\0discarded" MODEL="Power-law oxidation\0discarded" A0=.1um',
+]+[
+ key+'thermal'+space+'profile'
+ for key in ('TITLE TITLE=', 'DATA FILE=', 'PLOT PLOTFIL=')
+ for space in ('\x0b', '\x0c', '\xa0')
 ]
 js="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winWriter'))))"
 got=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(texts).encode()))
