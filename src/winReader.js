@@ -56,7 +56,7 @@ function winRead(source,{legacyEOF=false}={}){
   diagnosticLines+=width;
   errors.push({code,row,line,col,end,token,...(argumentColumn?{argumentColumn}:{})});
  };
- let record=null,line=1,row=0,comment=false,eofTrail=null;
+ let record=null,line=1,row=0,comment=false,eofTrail=null,eofIgnored=null;
  function flush(){
   if(!record)return;
   const pending=record;
@@ -123,6 +123,7 @@ function winRead(source,{legacyEOF=false}={}){
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    if(atEOF&&j===s.length&&(!pair||s[offset]!=='"')){
+    eofIgnored={row,offset:a,width:j-a,value:''};
     if(seen)eofTrail=[row,line,col,end,key];
     break;
    }
@@ -196,13 +197,14 @@ function winRead(source,{legacyEOF=false}={}){
   }
   for(const v of args)if(!recognized.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys,commandArguments};
+ return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys,commandArguments,eofIgnored};
 }
 // Normalize Watcom-only literals for the expression parser without changing
 // source lines, file names, or study markers in the editable document.
 function winCompile(source,parsed){
  const rows=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
  const edits=[...parsed.truncatedKeys,...parsed.commandArguments];
+ if(parsed.eofIgnored)edits.push(parsed.eofIgnored);
  for(const row of parsed.commentRows)rows[row-1]='*'+rows[row-1];
  for(const {row,offset,width,value,unit,varied,number,type,empty,implicit} of parsed.fields){
   let normalized=value;

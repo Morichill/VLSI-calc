@@ -19,6 +19,20 @@ assert.equal(legacy.records[1][0][2],1);
 assert.deepEqual(ctx.winRead(ctx.winWrite('GRID DXSI=1\rGRID DXSI=2\nPLOT\n')).packed,legacy.packed);
 const original='* comment\rGRID DXSI=1\nPLOT\n';
 assert.equal(ctx.winCompile(original,ctx.winRead(original)),'* comment\n*GRID DXSI=1\nPLOT\n');
+for(const [input,compiled] of [
+ ['GRID DXSI=.01\nPLOT','GRID DXSI=.01\n'],
+ ['GRID DXSI=.01\n  XMAX=1','GRID DXSI=.01\n  '],
+ ['GRID DXSI=.01\nPLOT\n','GRID DXSI=.01\nPLOT\n']
+]){
+ const parsed=ctx.winRead(input,{legacyEOF:true});
+ assert.equal(parsed.errors.length,0);
+ assert.equal(ctx.winCompile(input,parsed),compiled);
+ assert.deepEqual(ctx.winRead(compiled).packed,parsed.packed);
+}
+const trailingQuote='TITLE TITLE="tail"';
+const quoteAtEOF=ctx.winRead(trailingQuote,{legacyEOF:true});
+assert.equal(quoteAtEOF.errors[0].code,'TRAIL');
+assert.equal(ctx.winCompile(trailingQuote,quoteAtEOF),trailingQuote);
 const nulSource='\uFEFFGRID\0x DXSI\0x=.02um\0junk XMAX=2Eum\0junk\nSUBSTR ELEM="Boron\0junk" CONC=1e15\nPLOT SCREEN=TRUE\0junk';
 const nulParsed=ctx.winRead(nulSource);
 assert.equal(nulParsed.errors.length,0);

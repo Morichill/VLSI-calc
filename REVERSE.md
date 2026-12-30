@@ -1007,3 +1007,7 @@ The route importer now decodes ICE routes and MAC attachments before resolving t
 ReadProcessFile_ ends a line comment at LF. A lone CR resets the scan column and can conceal another apparent command on the next physical row. The main ICE and MAC import now protects those continued comment rows before converting lone CR to LF. Files whose line endings use LF or CRLF pass through the normalization unchanged. Four original comparisons cover mixed endings, a commented-out parameter and a trailing CR. The route import regression checks that concealed TITLE and GRID commands remain comments when an old file is opened and run.
 
 A probe ending inside a continued comment without LF did not return within the original emulation harness budget. It is excluded from the differential count. The import normalizer handles the trailing CR without waiting for another byte.
+
+### Конец файла в строгом запуске
+
+При включённой настройке конца файла Win386 строгий запуск полного маршрута передаёт решателю только те операции, которые прочитал бы оригинальный `ReadProcessFile_`. Например, последняя строка `PLOT` без перевода строки остаётся в редакторе и пропускается при запуске. Если добавить перевод строки, команда выполняется. Команды запуска до выбранной строки считают этот срез законченным. `tools/verify_reader.py` сравнивает разбор и позиции диагностики с оригиналом, `tests/ice_cases.cjs` проверяет подготовку текста, а `tests/compat.py` сверяет вход решателя в браузере.

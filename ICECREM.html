@@ -45773,7 +45773,7 @@ function winRead(source,{legacyEOF=false}={}){
   diagnosticLines+=width;
   errors.push({code,row,line,col,end,token,...(argumentColumn?{argumentColumn}:{})});
  };
- let record=null,line=1,row=0,comment=false,eofTrail=null;
+ let record=null,line=1,row=0,comment=false,eofTrail=null,eofIgnored=null;
  function flush(){
   if(!record)return;
   const pending=record;
@@ -45840,6 +45840,7 @@ function winRead(source,{legacyEOF=false}={}){
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
    if(atEOF&&j===s.length&&(!pair||s[offset]!=='"')){
+    eofIgnored={row,offset:a,width:j-a,value:''};
     if(seen)eofTrail=[row,line,col,end,key];
     break;
    }
@@ -45913,13 +45914,14 @@ function winRead(source,{legacyEOF=false}={}){
   }
   for(const v of args)if(!recognized.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys,commandArguments};
+ return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys,commandArguments,eofIgnored};
 }
 // Normalize Watcom-only literals for the expression parser without changing
 // source lines, file names, or study markers in the editable document.
 function winCompile(source,parsed){
  const rows=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
  const edits=[...parsed.truncatedKeys,...parsed.commandArguments];
+ if(parsed.eofIgnored)edits.push(parsed.eofIgnored);
  for(const row of parsed.commentRows)rows[row-1]='*'+rows[row-1];
  for(const {row,offset,width,value,unit,varied,number,type,empty,implicit} of parsed.fields){
   let normalized=value;
@@ -48104,7 +48106,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   const trace=watch?revision.trace:null;
   let input=until==null?$('editor').value:$('editor').value.split('\n').slice(0,until+1).join('\n');
   if(strictICE){
-    const parsed=winRead(input),violations=extensions(input,parsed);
+    const parsed=winRead(input,{legacyEOF:legacyReadEOF&&until==null}),violations=extensions(input,parsed);
     if(violations.length){
       lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;saveRunError();statusText();stages();draw();return;
     }
@@ -82562,7 +82564,7 @@ function compatDialog(){
   for(const [ex,j,n,count,samples] of verification.checks)for(const [a,x,y] of samples)compare.push([ex,j,n+' ('+count+')',a,x,y]);
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+checkBox('legacyReadEOF',
-    labText('Диагностика конца файла как в Win386|Use Win386 end-of-file diagnostics|使用 Win386 文件结尾诊断'),legacyReadEOF)+
+    labText('Конец файла Win386 при проверке и строгом запуске|Use Win386 EOF in diagnostics and strict runs|诊断和严格运行使用 Win386 文件结尾'),legacyReadEOF)+
     '<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
     kernelPanel()+recReport()+editorReport()+documentReport()+navigationReport()+branchReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+

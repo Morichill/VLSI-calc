@@ -51,7 +51,7 @@ function compatDialog(){
   for(const [ex,j,n,count,samples] of verification.checks)for(const [a,x,y] of samples)compare.push([ex,j,n+' ('+count+')',a,x,y]);
   const coverage=Object.entries(verification.coverage).filter(([,v])=>v[1]).map(([n,[hit,total]])=>[n,hit+' / '+total,fmt(hit/total*100)+'%']);
   dialog(tr('compat'),checkBox('strictICE',tr('strict'),strictICE)+checkBox('legacyReadEOF',
-    labText('Диагностика конца файла как в Win386|Use Win386 end-of-file diagnostics|使用 Win386 文件结尾诊断'),legacyReadEOF)+
+    labText('Конец файла Win386 при проверке и строгом запуске|Use Win386 EOF in diagnostics and strict runs|诊断和严格运行使用 Win386 文件结尾'),legacyReadEOF)+
     '<p>'+tr('limits')+'</p><p>'+tr('scope')+'</p>'+
     '<button id="iceBench">'+labText('Файлы ICE · тренажёр|ICE file workshop|ICE 文件练习')+'</button>'+
     kernelPanel()+recReport()+editorReport()+documentReport()+navigationReport()+branchReport()+section('dialect',extra.length?rows(extra.map(v=>[v.line,v.name])):tr('noIssues'))+

@@ -277,7 +277,7 @@ function run(record=null,until=null,stopAt=null,watch=null){
   const trace=watch?revision.trace:null;
   let input=until==null?$('editor').value:$('editor').value.split('\n').slice(0,until+1).join('\n');
   if(strictICE){
-    const parsed=winRead(input),violations=extensions(input,parsed);
+    const parsed=winRead(input,{legacyEOF:legacyReadEOF&&until==null}),violations=extensions(input,parsed);
     if(violations.length){
       lastError=violations[0].line+'|KEY|ICE 4.3 · '+violations[0].name;saveRunError();statusText();stages();draw();return;
     }
