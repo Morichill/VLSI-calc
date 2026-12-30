@@ -1,5 +1,33 @@
 'use strict';
 
+function interfaceDistance(a,b){
+ return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+}
+
+function locateInterfaceNode(registeredXYUm,node,triangles,field){
+ const [x,y]=registeredXYUm;
+ const tolerance=1e-9;
+ const key='region.points['+node+']';
+ let match;
+ for(const [triangle,{nodes,ax,ay,ux,uy,vx,vy,det}] of triangles.entries()){
+  const dx=x-ax,dy=y-ay;
+  const b=(dx*vy-dy*vx)/det,c=(ux*dy-uy*dx)/det,a=1-b-c;
+  if(Math.min(a,b,c)<-tolerance)continue;
+  const weights=[a,b,c].map(w=>Math.max(0,w)),total=weights[0]+weights[1]+weights[2];
+  const barycentric=weights.map(w=>w/total);
+  const deltaUm=field[nodes[0]].map((v,j)=>v*barycentric[0]+field[nodes[1]][j]*barycentric[1]+field[nodes[2]][j]*barycentric[2]);
+  const interior=Math.min(a,b,c)>tolerance;
+  if(!match)match={node,registeredXYUm,triangle,barycentric,deltaUm,interior};
+  else{
+   const scale=Math.max(1,...deltaUm.map(Math.abs),...match.deltaUm.map(Math.abs));
+   if(interior||match.interior||interfaceDistance(deltaUm,match.deltaUm)>tolerance*scale)throw new RangeError(key+' ambiguous');
+  }
+ }
+ if(!match)throw new RangeError(key+' outside surface');
+ const {interior,...entry}=match;
+ return entry;
+}
+
 function solveInterfaceDeformation(raw){
  if(typeof raw!=='string'||raw.length>48000)throw new RangeError('size');
  let spec;
@@ -47,44 +75,21 @@ function solveInterfaceDeformation(raw){
   .map((face,i)=>indices(face,3,rest.length,'region.triangles['+i+']'));
  const thicknessPairs=list(region.thicknessPairs,1,320,'region.thicknessPairs')
   .map((pair,i)=>indices(pair,2,rest.length,'region.thicknessPairs['+i+']'));
- const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
- const tolerance=1e-9;
- const journal=rest.map(([x,y],node)=>{
-  const registeredXYUm=[x+offsetX,y+offsetY];
-  const key='region.points['+node+']';
-  let match;
-  for(const [triangle,{nodes,ax,ay,ux,uy,vx,vy,det}] of triangles.entries()){
-   const dx=registeredXYUm[0]-ax,dy=registeredXYUm[1]-ay;
-   const b=(dx*vy-dy*vx)/det,c=(ux*dy-uy*dx)/det,a=1-b-c;
-   if(Math.min(a,b,c)<-tolerance)continue;
-   const weights=[a,b,c].map(w=>Math.max(0,w)),total=weights[0]+weights[1]+weights[2];
-   const barycentric=weights.map(w=>w/total);
-   const deltaUm=field[nodes[0]].map((v,j)=>v*barycentric[0]+field[nodes[1]][j]*barycentric[1]+field[nodes[2]][j]*barycentric[2]);
-   const interior=Math.min(a,b,c)>tolerance;
-   if(!match)match={node,registeredXYUm,triangle,barycentric,deltaUm,interior};
-   else{
-    const scale=Math.max(1,...deltaUm.map(Math.abs),...match.deltaUm.map(Math.abs));
-    if(interior||match.interior||distance(deltaUm,match.deltaUm)>tolerance*scale)throw new RangeError(key+' ambiguous');
-   }
-  }
-  if(!match)throw new RangeError(key+' outside surface');
-  const {interior,...entry}=match;
-  return entry;
- });
+ const journal=rest.map(([x,y],node)=>locateInterfaceNode([x+offsetX,y+offsetY],node,triangles,field));
  const deformed=rest.map((point,i)=>point.map((v,j)=>v+journal[i].deltaUm[j]));
  function validateFaces(points,suffix){
   for(const [i,[ia,ib,ic]] of connectivity.entries()){
    const [a,b,c]=[points[ia],points[ib],points[ic]];
    const [u,v,w]=b.map((x,j)=>x-a[j]),[p,q,r]=c.map((x,j)=>x-a[j]);
    const area=Math.hypot(v*r-w*q,w*p-u*r,u*q-v*p);
-   if(area<=1e-12*Math.max(distance(a,b),distance(a,c),distance(b,c))**2)
+   if(area<=1e-12*Math.max(interfaceDistance(a,b),interfaceDistance(a,c),interfaceDistance(b,c))**2)
     throw new RangeError('region.triangles['+i+'] '+suffix);
   }
  }
  validateFaces(rest,'degenerate');
  validateFaces(deformed,'collapsed');
  const rows=thicknessPairs.map(([a,b],pair)=>{
-  const beforeUm=distance(rest[a],rest[b]),afterUm=distance(deformed[a],deformed[b]);
+  const beforeUm=interfaceDistance(rest[a],rest[b]),afterUm=interfaceDistance(deformed[a],deformed[b]);
   if(beforeUm===0||afterUm===0)throw new RangeError('region.thicknessPairs['+pair+'] collapsed');
   return {pair,a,b,beforeUm,afterUm,changeUm:afterUm-beforeUm};
  });
