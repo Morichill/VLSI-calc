@@ -1,0 +1,62 @@
+{
+  "format": "VLSI.accelerated-life/1",
+  "source": {
+    "id": "synthetic-temperature-voltage",
+    "revision": 1
+  },
+  "timeUnit": "h",
+  "use": {
+    "temperatureK": 350,
+    "voltageV": 2
+  },
+  "series": [
+    {"id": "A", "role": "fit", "temperatureK": 373, "voltageV": 2, "observations": [
+      {"id": "A1", "time": 32.4830560923, "status": "failure"},
+      {"id": "A2", "time": 97.449168277, "status": "failure"},
+      {"id": "A3", "time": 162.4152804616, "status": "failure"},
+      {"id": "A4", "time": 227.3813926463, "status": "failure"},
+      {"id": "A5", "time": 389.7966731079, "status": "censored"},
+      {"id": "A6", "time": 389.7966731079, "status": "censored"}
+    ]},
+    {"id": "B", "role": "fit", "temperatureK": 373, "voltageV": 5, "observations": [
+      {"id": "B1", "time": 5.1972889748, "status": "failure"},
+      {"id": "B2", "time": 15.5918669243, "status": "failure"},
+      {"id": "B3", "time": 25.9864448739, "status": "failure"},
+      {"id": "B4", "time": 36.3810228234, "status": "failure"},
+      {"id": "B5", "time": 62.3674676973, "status": "censored"},
+      {"id": "B6", "time": 62.3674676973, "status": "censored"}
+    ]},
+    {"id": "C", "role": "fit", "temperatureK": 423, "voltageV": 2, "observations": [
+      {"id": "C1", "time": 4.2978538566, "status": "failure"},
+      {"id": "C2", "time": 12.8935615697, "status": "failure"},
+      {"id": "C3", "time": 21.4892692829, "status": "failure"},
+      {"id": "C4", "time": 30.084976996, "status": "failure"},
+      {"id": "C5", "time": 51.5742462789, "status": "censored"},
+      {"id": "C6", "time": 51.5742462789, "status": "censored"}
+    ]},
+    {"id": "D", "role": "fit", "temperatureK": 423, "voltageV": 5, "observations": [
+      {"id": "D1", "time": 0.6876566171, "status": "failure"},
+      {"id": "D2", "time": 2.0629698512, "status": "failure"},
+      {"id": "D3", "time": 3.4382830853, "status": "failure"},
+      {"id": "D4", "time": 4.8135963194, "status": "failure"},
+      {"id": "D5", "time": 8.2518794046, "status": "censored"},
+      {"id": "D6", "time": 8.2518794046, "status": "censored"}
+    ]},
+    {"id": "E", "role": "control", "temperatureK": 395, "voltageV": 3, "observations": [
+      {"id": "E1", "time": 5.5664551074, "status": "failure"},
+      {"id": "E2", "time": 16.6993653222, "status": "failure"},
+      {"id": "E3", "time": 27.832275537, "status": "failure"},
+      {"id": "E4", "time": 38.9651857518, "status": "failure"},
+      {"id": "E5", "time": 66.7974612887, "status": "censored"},
+      {"id": "E6", "time": 66.7974612887, "status": "censored"}
+    ]},
+    {"id": "F", "role": "control", "temperatureK": 410, "voltageV": 4.5, "observations": [
+      {"id": "F1", "time": 1.3698139452, "status": "failure"},
+      {"id": "F2", "time": 4.1094418355, "status": "failure"},
+      {"id": "F3", "time": 6.8490697258, "status": "failure"},
+      {"id": "F4", "time": 9.5886976161, "status": "failure"},
+      {"id": "F5", "time": 16.4377673419, "status": "censored"},
+      {"id": "F6", "time": 16.4377673419, "status": "censored"}
+    ]}
+  ]
+}
