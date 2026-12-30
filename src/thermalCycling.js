@@ -12,11 +12,8 @@ function cycleText(value,field){
  return value;
 }
 function readThermalCycleProfile(raw){
- cycleRequire(typeof raw==='string'&&new TextEncoder().encode(raw).length<=48000,'size');
- let profile;
- try{profile=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
- if(profile?.format==='VLSI.thermal-cycle-result/1')profile=profile.profile;
- cycleRequire(profile?.format==='VLSI.thermal-cycling/1','format');
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const profile=schema.read(raw,'VLSI.thermal-cycling/1','VLSI.thermal-cycle-result/1','profile');
  const source=profile.source;
  cycleRequire(typeof source?.id==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(source.id),'source.id');
  cycleRequire(Number.isSafeInteger(source.revision)&&source.revision>0,'source.revision');
