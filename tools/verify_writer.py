@@ -39,12 +39,15 @@ texts=[Path('Icecrem/ex%d.ice'%n).read_text().strip() for n in [7,8,9]]+[
  'GRID DXSI=1.234565um XMAX=0.00009999995um',
  'GRID DXSI=1.25e-4um XMAX=99999.95um',
  'DEPOSIT OXTHI=.001um[S] NOELEM=1 ELEM1=Boron CONC1=1.234565e20cm^-3[S]',
- 'PLOT PAPER=TRUE SCREEN=FALSE PLOTFIL="a b.plt"\nSUBSTR ELEM="Boron" ORNT=111 CONC=3e15']
+ 'PLOT PAPER=TRUE SCREEN=FALSE PLOTFIL="a b.plt"\nSUBSTR ELEM="Boron" ORNT=111 CONC=3e15']+[
+ key+value for key in ('TITLE TITLE=', 'DATA FILE=', 'PLOT PLOTFIL=')
+ for value in ('"a\0b"', '"a b\0c"', '"a\x0bb"', '"a\x0cb"', '""', 'a\0b')
+]
 js="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winWriter'))))"
 got=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(texts).encode()))
 for src,out in zip(texts,got,strict=True):
     original=write(src)
-    assert original==out,[(x,y) for x,y in zip(original.splitlines(),out.splitlines()) if x!=y][:2]
+    assert original==out, (repr(src), repr(original), repr(out))
 print(len(texts),'files,',sum(len(x) for x in got),'bytes match native ProcessFileWrite_')
 
 # Native output omits quotes around a tab-only separator. Retain the quotes
@@ -55,3 +58,17 @@ portable=subprocess.check_output(
     ['node','-e',"process.stdout.write(require('./src/winWriter')(JSON.parse(require('fs').readFileSync(0,'utf8'))))"],
     input=json.dumps(tabbed).encode())
 assert portable==b'TITLE    TITLE="thermal\tprofile" \r\n'
+
+
+# A NUL immediately after the opening quote leaves no text. Keep a quoted
+# empty value because the native writer's bare assignment cannot be read back.
+empty='TITLE TITLE="\0discarded"'
+assert write(empty)=='TITLE    TITLE= \r\n'
+both=[tabbed,empty]
+checks="""const fs=require('fs'), write=require('./src/winWriter'), read=require('./src/winReader');
+const output=JSON.parse(fs.readFileSync(0,'utf8')).map(write);
+if(output.some(row=>read(row).errors.length))process.exit(1);
+console.log(JSON.stringify(output));
+"""
+assert json.loads(subprocess.check_output(['node','-e',checks],input=json.dumps(both).encode()))==[
+    'TITLE    TITLE="thermal\tprofile" \r\n','TITLE    TITLE="" \r\n']

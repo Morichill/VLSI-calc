@@ -18,8 +18,9 @@ function winWrite(text){
    if(f.type==='I')v=winGeneral(f.number);
    if(f.type==='R')v=(f.empty?'[void]':winGeneral(f.number))+(f.unit==='-'?'':f.unit)+(f.varied?'[S]':'');
    if(f.type==='B'||f.type==='F'){
-    v=v.replace(/^"(.*)"$/,'$1');
-    if(!v||/\s/.test(v))v='"'+v+'"';
+    // The reader has already truncated the field at the first NUL.
+    if(v.startsWith('"'))v=v.slice(1).replace(/"$/,'');
+    if(!v||/[ \t]/.test(v))v='"'+v+'"';
    }
    const field=key+'='+v+' ';
    if(row.length+field.length>72){lines.push(row);row=' '.repeat(9)}

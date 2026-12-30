@@ -948,3 +948,8 @@ Win386 checks the length of a command, keyword or unquoted argument before decid
 ### ICE file numeric output · 0.74.64
 
 ProcessFileWrite_ uses the same Watcom EFG routine as formatted Fortran output. The portable ICE writer now uses that formatter for the decimal representation, including precision below one and the choice of notation before rounding. A value of 999999.5 is written as 1000000 in this case. Sixteen process files, including eight added examples, match 3430 bytes from the original writer. The portable writer quotes arguments that contain tabs to preserve read-back. The original omits the quotes for fields that contain tabs without spaces.
+
+
+### ICE file string output · 0.74.65
+
+The original ProcessFileWrite_ strips the opening quote from a quoted value truncated by an embedded NUL. TITLE, DATA FILE and PLOT PLOTFIL now preserve the part before the NUL and write the remaining value with balanced quotes when needed. Vertical tab and form feed alone do not trigger quoting in the original writer. The expanded comparison matches 3805 bytes across 34 process files. The portable writer quotes values containing tabs and writes a quoted empty value when NUL leaves an empty string. Both cases are tested for read-back. The original omits those quotes.
