@@ -1,0 +1,12 @@
+{
+  "format": "VLSI.ice-lexical/1",
+  "encoding": "cp1251",
+  "hex": "2a20eff0e8ece5f00d0a5449544c45095449544c453d226d697373696e670d0a",
+  "delimiters": "win386",
+  "legacyEOF": true,
+  "fixture": {
+    "source": "ICECREM 4.3 Win386 scanner and tests/ice_cases.cjs",
+    "expected": "QUOTE on Win386 line 2 at the opening quote. CRLF and LF preserve columns.",
+    "limit": "8-column tabs; byte offsets are zero-based, end is exclusive. UTF-8 is a Studio transport option."
+  }
+}

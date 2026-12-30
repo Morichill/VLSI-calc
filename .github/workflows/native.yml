@@ -142,6 +142,7 @@ jobs:
           python tests/installation_policy.py
           python tests/release_manifest.py
           python tests/local_diagnostics.py
+          python tests/ice_audit.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

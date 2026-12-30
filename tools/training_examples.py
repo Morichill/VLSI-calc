@@ -21,4 +21,7 @@ TRAINING_EXAMPLES = (
     "examples/training/installation-policy.json",
     "examples/training/release-manifest.json",
     "examples/training/local-diagnostics.json",
+    "examples/training/ice-lexical.json",
+    "examples/training/ice-syntax.json",
+    "examples/training/ice-macro-trace.json",
 )

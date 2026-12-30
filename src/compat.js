@@ -1,5 +1,13 @@
 'use strict';
 let strictICE=false,legacyReadEOF=false;
+try{
+ const flags=JSON.parse(classroomStore.getItem('vlsi.ice.syntax.v1'));
+ strictICE=flags?.strict===true;
+ legacyReadEOF=flags?.legacyEOF===true;
+}catch{}
+function saveIceSyntaxSettings(){
+ try{classroomStore.setItem('vlsi.ice.syntax.v1',JSON.stringify({strict:strictICE,legacyEOF:legacyReadEOF}))}catch{}
+}
 Object.assign(strings,{
  compat:'Совместимость ICECREM 4.3|ICECREM 4.3 compatibility|ICECREM 4.3 兼容性',strict:'Строгий режим по таблице ICE 4.3|Strict ICE 4.3 catalog mode|严格 ICE 4.3 目录模式',dialect:'Расширения и неизвестные поля|Extensions and unknown fields|扩展和未知字段',codes:'Коды команд|Command codes|命令代码',resets:'Сбросы RESTTL|RESTTL resets|RESTTL 重置',branches:'Покрытие ветвей JS|JS branch coverage|JS 分支覆盖率',checks:'Контрольные снимки x87 и JS|x87 and JS snapshots|x87 与 JS 快照',
  limits:'До 400 узлов и 6 примесей, 20 варьируемых параметров, 40 строк чувствительности. Для ANPASS до 10 кривых и 405 точек суммарно.|Up to 400 nodes, 6 dopants, 20 variables, 40 sensitivity rows. ANPASS supports up to 10 curves and 405 points in total.|最多 400 个节点、6 种杂质、20 个变量、40 行灵敏度。ANPASS 最多 10 条曲线，共 405 点。',
@@ -62,6 +70,6 @@ function compatDialog(){
     section('checks',rows(compare))+section('branches',rows(coverage)));
   $('checkKernel').onclick=checkKernel;
   $('iceBench').onclick=iceWorkshop;
-  $('strictICE').onchange=e=>{strictICE=e.target.checked;$('services').classList.toggle('strict',strictICE)};
-  $('legacyReadEOF').onchange=e=>{legacyReadEOF=e.target.checked;compatDialog();$('legacyReadEOF').focus()};
+  $('strictICE').onchange=e=>{strictICE=e.target.checked;saveIceSyntaxSettings();$('services').classList.toggle('strict',strictICE)};
+  $('legacyReadEOF').onchange=e=>{legacyReadEOF=e.target.checked;saveIceSyntaxSettings();compatDialog();$('legacyReadEOF').focus()};
 }

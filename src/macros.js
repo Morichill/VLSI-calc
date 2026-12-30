@@ -1,6 +1,6 @@
 'use strict';
 // Extended ICE macros are data only. No JS expressions or filesystem access.
-function expandICE(source,files,pathKey,root='main.ice'){
+function expandICE(source,files,pathKey,root='main.ice',audit=false){
   const calls=[],lines=[],visits=new Map(),parsed=new Map();
   let cachedChars=0;
   let size=0,ended=false;
@@ -13,6 +13,7 @@ function expandICE(source,files,pathKey,root='main.ice'){
     const number=(visits.get(file)||0)+1;visits.set(file,number);
     const frame={file,number,callsite,from:lines.length,rootLine:parents[0]?.rootLine||callsite};
     const stack=[...parents,frame];
+    if(audit)frame.bindings=[];
     if(n)calls.push({file,depth:n,number,frame});
     function substitute(str,line){
       return str.replace(/\{\{([a-z_]\w*)\}\}/ig,(_,name)=>{
@@ -34,13 +35,15 @@ function expandICE(source,files,pathKey,root='main.ice'){
       if(def){
         const key=def[2].toUpperCase(),type=def[3].toLowerCase();
         if(Object.hasOwn(vars,key))fail(line,'DUP',key);
-        const value=def[1].toLowerCase()==='param'&&remaining.delete(key)?args[key]:substitute(def[4]??def[5]??'',line);
+        const parameter=def[1].toLowerCase()==='param', supplied=parameter&&remaining.delete(key);
+        const value=supplied?args[key]:substitute(def[4]??def[5]??'',line);
         if(!value||/["\r\n]/.test(value))fail(line,'VALUE',key);
         const numeric=value.match(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eEdD][-+]?\d+)?(.*)$/);
         const units={length:['','nm','um','µm','μm'],time:['','min','s','h'],energy:['','eV','keV'],temp:['','oC','°C','C'],dose:['','cm^-2','cm-2'],number:['']};
         const valid=type==='text'?true:type==='bool'?/^(true|false)$/i.test(value):type==='element'?/^(B|P|Sb|As|Ga|Al|BF2)$/i.test(value):numeric&&Object.hasOwn(units,type)&&units[type].includes(numeric[1]);
         if(!valid)fail(line,'VALUE',key+' ('+type+')');
         vars[key]=value;
+        if(audit)frame.bindings.push({key,type,value,line,source:supplied?'call':parameter?'default':'local'});
         continue;
       }
       if(/^\s*#@(param|local)\b/i.test(row))fail(line,'SYNTAX',row);

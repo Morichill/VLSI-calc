@@ -1,0 +1,15 @@
+{
+  "format": "VLSI.ice-macro-trace/1",
+  "original": "ICECREM 4.3 Win386",
+  "syntax": "studio/1",
+  "source": "MACRO FILE=sequence.mac THICK=20nm\nMACRO FILE=sequence.mac\n",
+  "files": {
+    "sequence.mac": "#@param THICK:length=10nm\nMACRO FILE=sample.mac VALUE={{THICK}}\n",
+    "sample.mac": "#@param VALUE:length=15nm\nDEPOSIT OXTHI={{VALUE}}\n"
+  },
+  "fixture": {
+    "source": "ICECREM 4.3 MACRO for original command; VLSI Studio integration fixture for substitution",
+    "expected": "Two sequence calls substitute 20nm and 10nm, and repeat their child.",
+    "limit": "Parameterized composition is a Studio extension. Win386 does not accept FILE on MACRO in ReadProcessFile_."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format": "VLSI.ice-syntax/1",
+  "original": "ICECREM 4.3 Win386",
+  "profiles": [
+    "win386-4.3/1",
+    "win386-4.3-editor/1",
+    "studio/1"
+  ],
+  "cases": [
+    {
+      "id": "EOF",
+      "source": "GRID DXSI=.01um XMAX=1um\r\nPLOT",
+      "reference": [
+        "GRID"
+      ]
+    },
+    {
+      "id": "mixed-units",
+      "source": "GRID DXSI=2nm XMAX=1um\r\nPLOT\r\n",
+      "reference": [
+        "GRID",
+        "PLOT"
+      ]
+    },
+    {
+      "id": "canonical",
+      "source": "GRID DXSI=.01um XMAX=1um\r\nPLOT\r\n",
+      "reference": [
+        "GRID",
+        "PLOT"
+      ]
+    }
+  ],
+  "fixture": {
+    "source": "ICECREM 4.3 ReadProcessFile_ via tools/verify_reader.py",
+    "expected": "Final PLOT without newline is dropped only by Win386. The old checker rejects nm.",
+    "limit": "Syntax profiles do not establish numerical equivalence."
+  }
+}

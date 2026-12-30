@@ -1,4 +1,5 @@
 'use strict';
+const studioReader=typeof module==='undefined'?parseStudioICE:require('./studioReader');
 const inputPath=typeof module!=='undefined'?require('./paths').iceKey:iceKey;
 // Addresses below refer to the flat Win386 load image, in bytes.
 function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record=null,watch=null,memo=null,frameLimit=50000,parameters=null){
@@ -19,7 +20,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     const oxide=fp(0x74978)/fp(0x68a74);
     frames.push({time:clock,oxide,front:interfaceShift,temperature,gas,line,experiment,kind,...extra});
   }
-  const steps=[], plots=[], saved=[], cache=new Map();
+  const plots=[], saved=[], cache=new Map();
   let plotStyle={},report={},line=1, p={}, title='', reference='', decades=4, metadata=[], mode='TOTAL', grid=null;
   if(io)io.runtimeStop=message=>fail('MODEL',message);
   function fail(code,info=''){throw Error([line,code,info].join('|'))}
@@ -49,29 +50,6 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       if(parameters)parameters[line+':'+k]={value,unit:unit||'1'};
       return value;
     }
-  }
-  function parse(){
-    source.replace(/^\uFEFF/,'').split(/\r?\n/).forEach((row,index)=>{
-      line=index+1;
-      let rest=row.trim();
-      if(!rest||/^[#!*]/.test(rest))return;
-      const cmd=rest.match(/^([A-Za-z][-A-Za-z0-9/]*)\b(?!\s*=)/);
-      if(cmd){
-        if(steps.length===1000)fail('LIMIT','STEPS 1000');
-        steps.push({line,cmd:cmd[1].toUpperCase(),p:{}});
-        rest=rest.slice(cmd[0].length).trim();
-      }
-      if(!steps.length)fail('SYNTAX',rest);
-      if(steps.at(-1).cmd==='COMMENT')return;
-      while(rest){
-        const kv=rest.match(/^([\w/-]+)\s*=\s*(?:"([^"]*)"|([^\s"]+))(?:\s+|$)/);
-        if(!kv)fail('SYNTAX',rest.slice(0,48));
-        const key=kv[1].toUpperCase(), params=steps.at(-1).p;
-        if(Object.hasOwn(params,key))fail('DUP',key);
-        params[key]=kv[2]??kv[3];
-        rest=rest.slice(kv[0].length);
-      }
-    });
   }
   function profile(file){
     const key=inputPath(String(file));
@@ -616,7 +594,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     fp(arg+60,amorph?ratio:100*dose/(dose+d));
     ip(0x670c4,/^true$/i.test(p.HTII)?1:0);call('IMPLAN');beam={symbol:symbols[id],energy:p.ENERGY||'',dose:p.DOSE||''};
   }
-  parse();
+  const steps=studioReader(source);
   ip(status,1);invoke('DOINIT',[status]);line=0;call('RESTTL');
   const end=steps.findIndex(s=>s.cmd==='END');
   const lastStep=steps.slice(0,end<0?steps.length:end).findLast(s=>s.cmd!=='COMMENT');

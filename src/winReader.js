@@ -43,7 +43,7 @@ function winReal(s){
  }
  return true;
 }
-function winRead(source,{legacyEOF=false}={}){
+function winRead(source,{legacyEOF=false,lexical}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
  const records=[],errors=[],fields=[],packed=[],commentRows=[],truncatedKeys=[],commandArguments=[];
  let strings=0,diagnosticLines=0;
@@ -103,6 +103,7 @@ function winRead(source,{legacyEOF=false}={}){
     start=column;offset=j;
     if(j===s.length){
      if(atEOF)record=null;
+     lexical?.(row,line,a,a+key.length,col,end,'key');
      issue('ASSIGN',row,line,col,end,key);break;
     }
     if(s[j]==='"'){
@@ -110,6 +111,8 @@ function winRead(source,{legacyEOF=false}={}){
      // Win386 reports the line and adds the opening column in a continuation.
      if(j===s.length){
       if(atEOF)record=null;
+      lexical?.(row,line,a,a+key.length,col,end,'key');
+      lexical?.(row,line,offset,j,start,column-1,'unterminated-quote');
       issue('QUOTE',row,line,0,0,key,start);break;
      }
      take();
@@ -120,9 +123,12 @@ function winRead(source,{legacyEOF=false}={}){
    }
    // Win386 reports overlong tokens before deciding whether EOF
    // terminates the current token. The closing quote is a terminator.
+   const ignored=atEOF&&j===s.length&&(!pair||s[offset]!=='"');
+   lexical?.(row,line,a,a+key.length,col,end,ignored&&!pair?'discarded-key':'key');
+   if(pair)lexical?.(row,line,offset,j,start,last,ignored?'discarded-value':'value');
    if(key.length>8)issue('LONG_KEY',row,line,col,end,key);
    if(value.length>98){issue('LONG_ARG',row,line,start,last,value);value=' '}
-   if(atEOF&&j===s.length&&(!pair||s[offset]!=='"')){
+   if(ignored){
     eofIgnored={row,offset:a,width:j-a,value:''};
     if(seen)eofTrail=[row,line,col,end,key];
     break;
