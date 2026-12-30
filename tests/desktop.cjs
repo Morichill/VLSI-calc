@@ -527,6 +527,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isEnabled('#sheetCSV'));
     await page.click('#close');
     await page.click('#course');
+    await page.click('#teachingChainLab');
+    const chain=page.locator('#teachingChainStatus');
+    assert.equal(await chain.getAttribute('data-thickness'),'60');
+    await page.selectOption('#teachingChainVariant','capped-110');
+    assert.equal(await chain.getAttribute('data-thickness'),'110');
+    await page.click('#teachingChainRestart');
+    assert(await page.isDisabled('[data-teaching-step="etch-oxide"]'));
+    await page.click('[data-teaching-step="deposit-oxide"]');
+    assert(await page.isEnabled('[data-teaching-step="etch-oxide"]'));
     await page.click('#lessonLab');
     assert.equal(await page.locator('#lesson_mode option').count(),20);
     await page.selectOption('#lsForecast','0');

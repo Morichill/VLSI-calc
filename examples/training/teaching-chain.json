@@ -1,0 +1,28 @@
+{
+  "format": "VLSI.teaching-chain/1",
+  "source": {"id": "demo-si-oxide-stack", "revision": 1},
+  "units": {"thickness": "nm"},
+  "initial": {"id": "wafer-A", "substrate": {"material": "Si", "orientation": "100"}, "layers": []},
+  "steps": [
+    {"id": "deposit-oxide", "type": "deposit", "layer": "oxide", "material": "SiO2", "requires": []},
+    {"id": "etch-oxide", "type": "etch", "layer": "oxide", "requires": []},
+    {"id": "deposit-cap", "type": "deposit", "layer": "cap", "material": "Al", "on": "oxide", "requires": ["etch-oxide"]}
+  ],
+  "variants": [
+    {
+      "id": "oxide-60",
+      "parameters": {"deposit-oxide": 100, "etch-oxide": 40, "deposit-cap": 25},
+      "required": ["deposit-oxide", "etch-oxide"],
+      "criterion": {"layer": "oxide", "targetNm": 60, "toleranceNm": 2},
+      "sequence": ["deposit-oxide", "etch-oxide"]
+    },
+    {
+      "id": "capped-110",
+      "parameters": {"deposit-oxide": 140, "etch-oxide": 30, "deposit-cap": 25},
+      "required": ["deposit-oxide", "etch-oxide", "deposit-cap"],
+      "criterion": {"layer": "oxide", "targetNm": 110, "toleranceNm": 2},
+      "sequence": ["deposit-oxide", "etch-oxide", "deposit-cap"]
+    }
+  ],
+  "activeVariant": "oxide-60"
+}

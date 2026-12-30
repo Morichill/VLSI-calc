@@ -16,6 +16,7 @@ paths = [
     "src/draftRecovery.js", "examples/recovery/dry-oxidation.json",
     "src/profileUnits.js", "examples/units/profile-um.csv", "examples/units/profile-m.csv",
     "src/trainingExport.js", "examples/training/private-profile.csv",
+    "examples/training/teaching-chain.json",
     "src/batchQueue.js", "examples/batch/oxidation.json",
     "src/adaptiveDiffusion.js", "src/transport.js", "examples/diffusion/closed-boron.json",
     "src/multiSegregation.js", "examples/segregation/moving-stack.json",
