@@ -1,49 +1,34 @@
 'use strict';
 
-function competingCheck(condition,field){
- if(!condition)throw new RangeError(field);
-}
-function competingId(value,field){
- competingCheck(typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/.test(value),field);
- return value;
-}
-function competingTime(value,timeUnit,field){
- competingCheck(Number.isFinite(value)&&value>0&&value<=1e12&&
-  (timeUnit!=='cycles'||Number.isInteger(value)),field);
- return value;
-}
 function readCompetingRisks(raw){
- competingCheck(typeof raw==='string'&&new TextEncoder().encode(raw).length<=48000,'size');
- let input;
- try{input=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
- if(input?.format==='VLSI.competing-risks-result/1')input=input.conditions;
- competingCheck(input?.format==='VLSI.competing-risks/1','format');
- const {timeUnit,horizon,source}=input;
- competingCheck(['h','s','cycles'].includes(timeUnit),'timeUnit');
- competingTime(horizon,timeUnit,'horizon');
- competingId(source?.id,'source.id');
- competingCheck(Number.isSafeInteger(source.revision)&&source.revision>0,'source.revision');
- competingCheck(Array.isArray(input.causes)&&input.causes.length>=1&&input.causes.length<=8,'causes');
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,id:requireId,duration}=schema;
+ const input=schema.read(raw,'VLSI.competing-risks/1','VLSI.competing-risks-result/1');
+ const {timeUnit,horizon}=input;
+ check(['h','s','cycles'].includes(timeUnit),'timeUnit');
+ duration(horizon,timeUnit,'horizon');
+ const source=schema.source(input.source);
+ check(Array.isArray(input.causes)&&input.causes.length>=1&&input.causes.length<=8,'causes');
  const ids=new Set(['unknown']);
  const causes=input.causes.map((item,i)=>{
-  const path='causes['+i+']',id=competingId(item?.id,path+'.id'),label=item.label;
-  competingCheck(!ids.has(id),path+'.id');ids.add(id);
-  competingCheck(typeof label==='string'&&label.trim()&&label.length<=100&&!/[\x00-\x1f\x7f]/.test(label),path+'.label');
+  const path='causes['+i+']',id=requireId(item?.id,path+'.id'),label=item.label;
+  check(!ids.has(id),path+'.id');ids.add(id);
+  check(typeof label==='string'&&label.trim()&&label.length<=100&&!/[\x00-\x1f\x7f]/.test(label),path+'.label');
   return {id,label};
  });
- competingCheck(Array.isArray(input.observations)&&input.observations.length>=1&&input.observations.length<=2048,'observations');
+ check(Array.isArray(input.observations)&&input.observations.length>=1&&input.observations.length<=2048,'observations');
  const subjects=new Set();
  const observations=input.observations.map((item,i)=>{
-  const path='observations['+i+']',id=competingId(item?.id,path+'.id');
-  competingCheck(!subjects.has(id),path+'.id');subjects.add(id);
-  const time=competingTime(item.time,timeUnit,path+'.time'),{status,cause}=item;
-  competingCheck(status==='failure'||status==='censored',path+'.status');
-  competingCheck(cause===null||(status==='failure'&&cause!=='unknown'&&ids.has(cause)),path+'.cause');
+  const path='observations['+i+']',id=requireId(item?.id,path+'.id');
+  check(!subjects.has(id),path+'.id');subjects.add(id);
+  const time=duration(item.time,timeUnit,path+'.time'),{status,cause}=item;
+  check(status==='failure'||status==='censored',path+'.status');
+  check(cause===null||(status==='failure'&&cause!=='unknown'&&ids.has(cause)),path+'.cause');
   return {id,time,status,cause};
  });
  const through=Math.max(...observations.map(entry=>entry.time));
- competingCheck(horizon<=through,'horizon');
- return {format:input.format,source:{id:source.id,revision:source.revision},timeUnit,horizon,causes,observations};
+ check(horizon<=through,'horizon');
+ return {format:input.format,source,timeUnit,horizon,causes,observations};
 }
 
 function solveCompetingRisks(raw){

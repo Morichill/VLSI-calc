@@ -1,0 +1,30 @@
+'use strict';
+
+const reliabilityInput=(()=>{
+ function check(condition,field){
+  if(!condition)throw new RangeError(field);
+ }
+ function id(value,field){
+  check(typeof value==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/.test(value),field);
+  return value;
+ }
+ function duration(value,unit,field){
+  check(Number.isFinite(value)&&value>0&&value<=1e12&&(unit!=='cycles'||Number.isInteger(value)),field);
+  return value;
+ }
+ function source(value){
+  id(value?.id,'source.id');
+  check(Number.isSafeInteger(value.revision)&&value.revision>0,'source.revision');
+  return {id:value.id,revision:value.revision};
+ }
+ function read(raw,format,resultFormat){
+  check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=48000,'size');
+  let input;
+  try{input=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
+  if(input?.format===resultFormat)input=input.conditions;
+  check(input?.format===format,'format');
+  return input;
+ }
+ return {check,id,duration,source,read};
+})();
+if(typeof module!=='undefined')module.exports=reliabilityInput;
