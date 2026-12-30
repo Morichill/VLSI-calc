@@ -1,0 +1,39 @@
+{
+  "format": "VLSI.tid-drift/1",
+  "source": {"id": "synthetic-mos-threshold", "revision": 1},
+  "irradiation": {"campaign": "tid-mos-demo", "doseUnit": "Gy", "absorber": "SiO2", "doseRate": 0.5, "temperatureK": 298, "biasV": 1},
+  "observable": {"id": "threshold-voltage", "unit": "mV", "baseline": 500},
+  "constants": {"doseScale": 200, "activationEV": 0.4, "referenceTemperatureK": 350, "tauBoundsSeconds": [20, 80000]},
+  "forecast": {"temperatureK": 350, "annealSeconds": 1000, "maxDose": 400},
+  "series": [
+    {"id": "before", "role": "fit", "temperatureK": 350, "observations": [
+      {"dose": 40, "annealSeconds": 0, "value": 527.190387038, "sigma": 1.5},
+      {"dose": 120, "annealSeconds": 0, "value": 567.678254586, "sigma": 1.5},
+      {"dose": 200, "annealSeconds": 0, "value": 594.818083824, "sigma": 1.5},
+      {"dose": 400, "annealSeconds": 0, "value": 629.699707515, "sigma": 1.5}
+    ]},
+    {"id": "reference-anneal", "role": "fit", "temperatureK": 350, "observations": [
+      {"dose": 120, "annealSeconds": 150, "value": 560.136621759, "sigma": 1.5},
+      {"dose": 200, "annealSeconds": 500, "value": 564.971676713, "sigma": 1.5},
+      {"dose": 400, "annealSeconds": 1000, "value": 564.111026239, "sigma": 1.5},
+      {"dose": 200, "annealSeconds": 2800, "value": 523.576331657, "sigma": 1.5},
+      {"dose": 400, "annealSeconds": 6000, "value": 526.197136249, "sigma": 1.5}
+    ]},
+    {"id": "hot-anneal", "role": "fit", "temperatureK": 390, "observations": [
+      {"dose": 120, "annealSeconds": 100, "value": 550.20384989, "sigma": 1.5},
+      {"dose": 200, "annealSeconds": 220, "value": 551.147032473, "sigma": 1.5},
+      {"dose": 400, "annealSeconds": 440, "value": 544.617965577, "sigma": 1.5},
+      {"dose": 200, "annealSeconds": 950, "value": 520.834774354, "sigma": 1.5}
+    ]},
+    {"id": "zero-dose", "role": "control", "temperatureK": 370, "observations": [
+      {"dose": 0, "annealSeconds": 0, "value": 500.0, "sigma": 1.5},
+      {"dose": 0, "annealSeconds": 6000, "value": 500.0, "sigma": 1.5}
+    ]},
+    {"id": "held-out-anneal", "role": "control", "temperatureK": 370, "observations": [
+      {"dose": 75, "annealSeconds": 75, "value": 541.563482597, "sigma": 1.5},
+      {"dose": 150, "annealSeconds": 600, "value": 534.35762227, "sigma": 1.5},
+      {"dose": 300, "annealSeconds": 2300, "value": 524.145154248, "sigma": 1.5},
+      {"dose": 400, "annealSeconds": 4500, "value": 525.950257236, "sigma": 1.5}
+    ]}
+  ]
+}

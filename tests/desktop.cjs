@@ -180,6 +180,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
       await page.click('#rad'+i+'Lab');
       assert(await page.isEnabled('#radSave'));
     }
+    await page.click('#tidDriftLab');
+    const drift=page.locator('#tidDriftSummary');
+    assert(Math.abs(Number(await drift.getAttribute('data-tau'))-1000)<1e-5);
+    assert(await page.isEnabled('#tidDriftInputSave'));
     await page.click('#close');
     await page.click('#qualLab');
     await page.click('#thermalCyclingLab');
