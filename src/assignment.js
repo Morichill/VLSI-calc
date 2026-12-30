@@ -19,7 +19,7 @@ courseLab({name:'assignment',title:'Конструктор заданий|Assign
   const rng=rsRandom(seed),D=p.D*(p.vary.includes('D')?.75+.5*rng():1),t=p.t*(p.vary.includes('t')?.75+.5*rng():1);
   labCheck(D>0&&D<=1e-5&&t>0&&t<=1e6);
   const task={question:p.template.replaceAll('{D}',D).replaceAll('{t}',t),D,t,tolerance:p.tol,expected:p.expected};
-  const L=x=>2e4*Math.sqrt(D*x),ref=L(t),curve=labNumericLines(p.curve,2);
+  const L=x=>assignmentDiffusionLength(D,x),ref=L(t),curve=labNumericLines(p.curve,2);
   labCheck(curve.length>=3&&curve.every(([x,y],i)=>x>=0&&y>=0&&(!i||x>curve[i-1][0]))&&curve.at(-1)[1]>0);
   const end=curve.at(-1),rows=curve.map(([x,y])=>({u:x/end[0],shape:y/end[1],ideal:Math.sqrt(x/end[0])}));
   const rms=Math.sqrt(depMean(rows.map(v=>(v.shape-v.ideal)**2)));

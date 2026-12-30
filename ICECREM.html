@@ -78097,6 +78097,14 @@ courseLab({
 });
 
 'use strict';
+
+function assignmentDiffusionLength(diffusionCm2PerS,timeS){
+ return 2e4*Math.sqrt(diffusionCm2PerS*timeS);
+}
+
+if(typeof module!=='undefined')module.exports=assignmentDiffusionLength;
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],
@@ -78117,7 +78125,7 @@ courseLab({name:'assignment',title:'Конструктор заданий|Assign
   const rng=rsRandom(seed),D=p.D*(p.vary.includes('D')?.75+.5*rng():1),t=p.t*(p.vary.includes('t')?.75+.5*rng():1);
   labCheck(D>0&&D<=1e-5&&t>0&&t<=1e6);
   const task={question:p.template.replaceAll('{D}',D).replaceAll('{t}',t),D,t,tolerance:p.tol,expected:p.expected};
-  const L=x=>2e4*Math.sqrt(D*x),ref=L(t),curve=labNumericLines(p.curve,2);
+  const L=x=>assignmentDiffusionLength(D,x),ref=L(t),curve=labNumericLines(p.curve,2);
   labCheck(curve.length>=3&&curve.every(([x,y],i)=>x>=0&&y>=0&&(!i||x>curve[i-1][0]))&&curve.at(-1)[1]>0);
   const end=curve.at(-1),rows=curve.map(([x,y])=>({u:x/end[0],shape:y/end[1],ideal:Math.sqrt(x/end[0])}));
   const rms=Math.sqrt(depMean(rows.map(v=>(v.shape-v.ideal)**2)));
@@ -78329,7 +78337,7 @@ courseLab({name:'labBook',title:'Журнал опыта|Experiment notebook|实
   });
  },
  run(p){
-  const {T,t,D0,Ea}=p,D=D0*Math.exp(-Ea/(trKB*(T+273.15))),L=2e4*Math.sqrt(D*t);
+  const {T,t,D0,Ea}=p,D=D0*Math.exp(-Ea/(trKB*(T+273.15))),L=assignmentDiffusionLength(D,t);
   const rows=trGrid(41,i=>({t:i*t/40,L:L*Math.sqrt(i/40)})),conditions={T,t,D0,Ea,route:draftSource()};
   const photo=bookPhoto($('samplePhoto').photo),experiments=docs[active].course?.book?.experiments||[];
   labCheck(Array.isArray(experiments)&&experiments.every(e=>typeof e.stamp==='string'&&typeof e.hypothesis==='string'&&typeof e.notes==='string'&&Array.isArray(e.rows)&&e.rows.every(v=>Number.isFinite(v.t)&&Number.isFinite(v.L))));

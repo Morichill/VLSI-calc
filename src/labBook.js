@@ -51,7 +51,7 @@ courseLab({name:'labBook',title:'Журнал опыта|Experiment notebook|实
   });
  },
  run(p){
-  const {T,t,D0,Ea}=p,D=D0*Math.exp(-Ea/(trKB*(T+273.15))),L=2e4*Math.sqrt(D*t);
+  const {T,t,D0,Ea}=p,D=D0*Math.exp(-Ea/(trKB*(T+273.15))),L=assignmentDiffusionLength(D,t);
   const rows=trGrid(41,i=>({t:i*t/40,L:L*Math.sqrt(i/40)})),conditions={T,t,D0,Ea,route:draftSource()};
   const photo=bookPhoto($('samplePhoto').photo),experiments=docs[active].course?.book?.experiments||[];
   labCheck(Array.isArray(experiments)&&experiments.every(e=>typeof e.stamp==='string'&&typeof e.hypothesis==='string'&&typeof e.notes==='string'&&Array.isArray(e.rows)&&e.rows.every(v=>Number.isFinite(v.t)&&Number.isFinite(v.L))));
