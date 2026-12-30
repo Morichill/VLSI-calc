@@ -1,0 +1,13 @@
+{
+  "format":"VLSI.scientific-graph/1",
+  "source":{"id":"film-thickness-comparison","revision":1},
+  "title":"Толщина плёнки",
+  "axes":{"x":{"label":"Время","unit":"s"},"y":{"label":"Толщина","unit":"nm"}},
+  "series":[
+    {"id":"reference","label":"Эталон","role":"reference","style":{"color":"#174986","line":"solid","marker":"circle"},
+     "points":[[0,0],[20,10],[40,20],[60,30],[80,40]]},
+    {"id":"model","label":"Модель","role":"model","style":{"color":"#855420","line":"dashed","marker":"square"},
+     "points":[[0,0],[20,9],[40,19],[60,32],[80,43]]}
+  ],
+  "monochrome":false
+}

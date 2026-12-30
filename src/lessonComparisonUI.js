@@ -2,6 +2,13 @@
 
 const lessonComparisonTitle='Сравнение моделей на занятии|Compare teaching models|课堂模型比较';
 
+function lessonComparisonAxes(r){
+ const {axis,observable}=r.conditions,a=r.models.a,t=labText;
+ const axisName=label=>label.slice(0,label.lastIndexOf('(')).trim()||label;
+ return {x:{label:axis.quantity==='time'?t('Время|Time|时间'):axisName(a.xLabel),unit:axis.unit},
+  y:{label:observable.quantity==='film-thickness'?t('Толщина плёнки|Film thickness|膜厚'):axisName(a.yLabel),unit:observable.unit}};
+}
+
 function lessonComparisonView(r){
  const t=labText,{axis,observable,tolerance,source}=r.conditions,{range,summary,models}=r;
  const span=(lo,hi)=>labNumber(lo)+' … '+labNumber(hi)+' '+axis.unit;
@@ -20,10 +27,8 @@ function lessonComparisonView(r){
   [t('Свой диапазон|Native range|原始范围')]:labNumber(part.min)+' … '+labNumber(part.max)+' '+part.xUnit,
   [t('Выход модели|Model output|模型输出')]:part.yLabel
  })),2);
- const axisName=(label)=>label.slice(0,label.lastIndexOf('(')).trim();
- const xName=axis.quantity==='time'?t('Время|Time|时间'):axisName(models.a.xLabel);
- const yName=observable.quantity==='film-thickness'?t('Толщина плёнки|Film thickness|膜厚'):axisName(models.a.yLabel);
- const chart=labPlot(r.rows,'x',[['a','A'],['b','B']],xName+' · '+axis.unit,yName+' · '+observable.unit,NaN);
+ const axes=lessonComparisonAxes(r);
+ const chart=labPlot(r.rows,'x',[['a','A'],['b','B']],axes.x.label+' · '+axis.unit,axes.y.label+' · '+observable.unit,NaN);
  const within=t('В допуске|Within tolerance|容差内'),outside=t('Вне допуска|Outside tolerance|容差外');
  const regions='<div id="lessonComparisonBands" role="img" aria-label="'+
   esc(t('Совпадение по узлам сетки|Agreement at grid nodes|网格节点一致性'))+'" style="display:flex;gap:2px;height:12px;margin:6px 0">'+
@@ -101,8 +106,20 @@ function openLessonComparison(){
    }
   },
   view:r=>lessonComparisonView(r)+'<button id="lessonComparisonHTML">'+
-   t('Страница отчёта HTML|HTML report page|HTML 报告页')+' ↓</button>',
-  mount(r){$('lessonComparisonHTML').onclick=()=>saveLessonComparison(r)},
+   t('Страница отчёта HTML|HTML report page|HTML 报告页')+' ↓</button> <button id="lessonComparisonReadable">'+
+   t('График для печати|Print-ready plot|打印图表')+'</button>',
+  mount(r){
+   $('lessonComparisonHTML').onclick=()=>saveLessonComparison(r);
+   $('lessonComparisonReadable').onclick=()=>{
+    const palette=[{color:'#174986',line:'solid',marker:'circle'},{color:'#855420',line:'dashed',marker:'square'}];
+    const series=Object.entries(r.models).map(([id,model],i)=>({
+     id,label:id.toUpperCase()+' · '+t(model.title).slice(0,44),role:'model',style:palette[i],
+     points:r.rows.map(row=>[row.x,row[id]])
+    }));
+    openScientificGraph({format:scientificGraphFormat,source:r.conditions.source,title:t(lessonComparisonTitle),
+     axes:lessonComparisonAxes(r),series,monochrome:true});
+   };
+  },
   setup({calculate,invalidate}){
    field('a').value=example.models.a;
    resetModelSelectors(example.models.a,example.models.b,xUnit,yUnit);

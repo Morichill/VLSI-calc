@@ -19,6 +19,7 @@ button:hover,select:hover{border-color:#9db6e3;background:#f5f8ff}
 button:disabled{opacity:.42;cursor:default}
 button svg,.toolbar svg,h3 svg{width:16px;height:16px;flex-shrink:0}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #4880ed;outline-offset:1px}
+#scientificGraphPlot svg{display:block;width:100%;height:auto}
 header button{background:#162e4c;border-color:#344963;color:#e5efff;padding:7px}
 header button:hover{background:#254567}header select{color:#163354}
 nav{height:100%;margin-left:10px;overflow-x:auto}
@@ -77646,6 +77647,13 @@ if(typeof module!=='undefined')module.exports={readLessonComparison,solveLessonC
 
 const lessonComparisonTitle='Сравнение моделей на занятии|Compare teaching models|课堂模型比较';
 
+function lessonComparisonAxes(r){
+ const {axis,observable}=r.conditions,a=r.models.a,t=labText;
+ const axisName=label=>label.slice(0,label.lastIndexOf('(')).trim()||label;
+ return {x:{label:axis.quantity==='time'?t('Время|Time|时间'):axisName(a.xLabel),unit:axis.unit},
+  y:{label:observable.quantity==='film-thickness'?t('Толщина плёнки|Film thickness|膜厚'):axisName(a.yLabel),unit:observable.unit}};
+}
+
 function lessonComparisonView(r){
  const t=labText,{axis,observable,tolerance,source}=r.conditions,{range,summary,models}=r;
  const span=(lo,hi)=>labNumber(lo)+' … '+labNumber(hi)+' '+axis.unit;
@@ -77664,10 +77672,8 @@ function lessonComparisonView(r){
   [t('Свой диапазон|Native range|原始范围')]:labNumber(part.min)+' … '+labNumber(part.max)+' '+part.xUnit,
   [t('Выход модели|Model output|模型输出')]:part.yLabel
  })),2);
- const axisName=(label)=>label.slice(0,label.lastIndexOf('(')).trim();
- const xName=axis.quantity==='time'?t('Время|Time|时间'):axisName(models.a.xLabel);
- const yName=observable.quantity==='film-thickness'?t('Толщина плёнки|Film thickness|膜厚'):axisName(models.a.yLabel);
- const chart=labPlot(r.rows,'x',[['a','A'],['b','B']],xName+' · '+axis.unit,yName+' · '+observable.unit,NaN);
+ const axes=lessonComparisonAxes(r);
+ const chart=labPlot(r.rows,'x',[['a','A'],['b','B']],axes.x.label+' · '+axis.unit,axes.y.label+' · '+observable.unit,NaN);
  const within=t('В допуске|Within tolerance|容差内'),outside=t('Вне допуска|Outside tolerance|容差外');
  const regions='<div id="lessonComparisonBands" role="img" aria-label="'+
   esc(t('Совпадение по узлам сетки|Agreement at grid nodes|网格节点一致性'))+'" style="display:flex;gap:2px;height:12px;margin:6px 0">'+
@@ -77745,8 +77751,20 @@ function openLessonComparison(){
    }
   },
   view:r=>lessonComparisonView(r)+'<button id="lessonComparisonHTML">'+
-   t('Страница отчёта HTML|HTML report page|HTML 报告页')+' ↓</button>',
-  mount(r){$('lessonComparisonHTML').onclick=()=>saveLessonComparison(r)},
+   t('Страница отчёта HTML|HTML report page|HTML 报告页')+' ↓</button> <button id="lessonComparisonReadable">'+
+   t('График для печати|Print-ready plot|打印图表')+'</button>',
+  mount(r){
+   $('lessonComparisonHTML').onclick=()=>saveLessonComparison(r);
+   $('lessonComparisonReadable').onclick=()=>{
+    const palette=[{color:'#174986',line:'solid',marker:'circle'},{color:'#855420',line:'dashed',marker:'square'}];
+    const series=Object.entries(r.models).map(([id,model],i)=>({
+     id,label:id.toUpperCase()+' · '+t(model.title).slice(0,44),role:'model',style:palette[i],
+     points:r.rows.map(row=>[row.x,row[id]])
+    }));
+    openScientificGraph({format:scientificGraphFormat,source:r.conditions.source,title:t(lessonComparisonTitle),
+     axes:lessonComparisonAxes(r),series,monochrome:true});
+   };
+  },
   setup({calculate,invalidate}){
    field('a').value=example.models.a;
    resetModelSelectors(example.models.a,example.models.b,xUnit,yUnit);
@@ -78667,6 +78685,174 @@ courseLab({
     .map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows+
    '</tbody></table><h3>'+t('Порядок фокуса на листе|Sheet focus order|计算页焦点顺序')+
    '</h3><ol id="keyboardGuideFocus">'+focus+'</ol>';
+ }
+});
+
+'use strict';
+
+const scientificGraphFormat='VLSI.scientific-graph/1';
+const scientificGraphReport='VLSI.scientific-graph-report/1';
+const scientificGraphLimit=512000;
+const scientificDashes={solid:'none',dashed:'9 5',dotted:'2 5',dashDot:'10 4 2 4'};
+const scientificMarkers=['none','circle','square','triangle'];
+const scientificRoles=['reference','model','measurement'];
+
+function graphContrast(hex){
+ const linear=channel=>channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4;
+ const [r,g,b]=hex.slice(1).match(/../g).map(pair=>linear(parseInt(pair,16)/255));
+ return 1.05/(0.2126*r+0.7152*g+0.0722*b+0.05);
+}
+
+function readScientificGraph(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,list,number,uniqueId,source,read}=schema;
+ const p=read(raw,scientificGraphFormat,scientificGraphReport,'conditions',scientificGraphLimit);
+ function text(value,path,limit){
+  check(typeof value==='string'&&value.trim().length>0&&value.length<=limit&&!/[\x00-\x1f]/.test(value),path);
+  return value.trim();
+ }
+ function axis(key){
+  return {label:text(p.axes?.[key]?.label,'axes.'+key+'.label',40),unit:text(p.axes[key].unit,'axes.'+key+'.unit',20)};
+ }
+ const axes={x:axis('x'),y:axis('y')};
+ const ids=new Set(),labels=new Set();
+ const series=list(p.series,1,6,'series').map((item,i)=>{
+  const field='series['+i+']',id=uniqueId(item?.id,ids,field+'.id');
+  const label=text(item.label,field+'.label',48);
+  check(!labels.has(label),field+'.label');labels.add(label);
+  check(scientificRoles.includes(item.role),field+'.role');
+  const style=item.style;
+  check(typeof style?.color==='string'&&/^#[a-f0-9]{6}$/i.test(style.color),field+'.style.color');
+  check(Object.hasOwn(scientificDashes,style.line),field+'.style.line');
+  check(scientificMarkers.includes(style.marker),field+'.style.marker');
+  let previous=-Infinity;
+  const points=list(item.points,2,512,field+'.points').map((pair,j)=>{
+   const path=field+'.points['+j+']';
+   list(pair,2,2,path);
+   const x=number(pair[0],-1e24,1e24,path+'[0]');
+   const y=number(pair[1],-1e24,1e24,path+'[1]');
+   check(x>previous,path+'[0]');previous=x;
+   return [x,y];
+  });
+  return {id,label,role:item.role,style:{color:style.color.toLowerCase(),line:style.line,marker:style.marker},points};
+ });
+ check(typeof p.monochrome==='boolean','monochrome');
+ const conditions={format:scientificGraphFormat,source:source(p.source),
+  title:text(p.title,'title',70),axes,series,monochrome:p.monochrome};
+ const issues=[];
+ for(const [i,item] of series.entries()){
+  if(graphContrast(item.style.color)<3)issues.push({code:'contrast',series:[item.id]});
+  for(const other of series.slice(0,i)){
+   if(item.style.line===other.style.line&&item.style.marker===other.style.marker){
+    issues.push({code:'samePattern',series:[other.id,item.id]});
+   }
+  }
+ }
+ const rows=series.flatMap(item=>item.points.map(([x,y])=>({series:item.id,x,y,
+  xUnit:axes.x.unit,yUnit:axes.y.unit})));
+ return {format:scientificGraphReport,conditions,issues,rows};
+}
+
+function graphXML(value){
+ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+}
+
+function scientificGraphSVG(result,monochrome=result.conditions.monochrome){
+ const {title,axes,series,source}=result.conditions,xml=graphXML;
+ const xLabel=axes.x.label+' ['+axes.x.unit+']',yLabel=axes.y.label+' ['+axes.y.unit+']';
+ const xValues=result.rows.map(row=>row.x),yValues=result.rows.map(row=>row.y);
+ const x0=Math.min(...xValues),x1=Math.max(...xValues);
+ let y0=Math.min(...yValues),y1=Math.max(...yValues);
+ if(y0===y1){const padding=Math.max(1,Math.abs(y0)*0.05);y0-=padding;y1+=padding}
+ const width=880,height=344+series.length*22;
+ const gx=x=>86+744*(x-x0)/(x1-x0),gy=y=>274-216*(y-y0)/(y1-y0);
+ const marker=(style,x,y,color)=>{
+  if(style==='circle')return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="'+color+'"/>';
+  if(style==='square')return '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="white" stroke="'+color+'"/>';
+  if(style==='triangle')return '<path d="M'+x+' '+(y-5)+' l5 9h-10z" fill="white" stroke="'+color+'"/>';
+  return '';
+ };
+ let content='';
+ for(let i=0;i<=5;i++){
+  const u=i/5,x=gx(x0+(x1-x0)*u),y=gy(y0+(y1-y0)*u);
+  const tick=value=>Number(value.toPrecision(4));
+  content+='<path d="M'+x+' 58v216 M86 '+y+'h744" stroke="#d4dce4"/>'+
+   '<text x="'+x+'" y="294" text-anchor="middle">'+tick(x0+(x1-x0)*u)+'</text>'+
+   '<text x="78" y="'+(y+4)+'" text-anchor="end">'+tick(y0+(y1-y0)*u)+'</text>';
+ }
+ content+='<path d="M86 58v216h744" fill="none" stroke="#253648"/>'+
+  '<text x="458" y="324" text-anchor="middle">'+xml(xLabel)+'</text>'+
+  '<text transform="translate(22 166) rotate(-90)" text-anchor="middle">'+xml(yLabel)+'</text>';
+ series.forEach((item,i)=>{
+  const {style,points}=item,color=monochrome?'#171717':style.color,dash=scientificDashes[style.line];
+  const path=points.map(([x,y])=>gx(x).toFixed(3)+','+gy(y).toFixed(3)).join(' ');
+  const stride=Math.ceil(points.length/18),legend=346+i*22;
+  const dots=points.flatMap(([x,y],j)=>j%stride===0||j===points.length-1?
+   [marker(style.marker,gx(x),gy(y),color)]:[]).join('');
+  content+='<g data-series="'+xml(item.id)+'" data-marker="'+style.marker+'" data-line="'+style.line+'">'+
+   '<polyline points="'+path+'" stroke="'+color+'" stroke-width="2.2" stroke-dasharray="'+dash+'" fill="none"/>'+
+   dots+'<path d="M86 '+legend+'h44" stroke="'+color+'" stroke-width="2.2" stroke-dasharray="'+dash+'"/>'+
+   marker(style.marker,108,legend,color)+'<text x="143" y="'+(legend+4)+'">'+xml(item.label)+'</text></g>';
+ });
+ const metadata={format:scientificGraphFormat,source,title,axes,series,monochrome};
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+
+  '" role="img" aria-labelledby="scientificGraphTitle scientificGraphDesc" font-family="sans-serif" font-size="12" fill="#192d42">'+
+  '<title id="scientificGraphTitle">'+xml(title)+'</title><desc id="scientificGraphDesc">'+xml(xLabel+' · '+yLabel)+
+  '</desc><metadata id="scientificGraphData">'+xml(JSON.stringify(metadata))+'</metadata>'+
+  '<rect width="100%" height="100%" fill="white"/><text x="458" y="25" text-anchor="middle" font-size="17">'+
+  xml(title)+'</text>'+content+'</svg>';
+}
+
+if(typeof module!=='undefined')module.exports={readScientificGraph,scientificGraphSVG};
+
+'use strict';
+
+const scientificGraphLabels={
+ reference:'Эталон|Reference|参考',model:'Модель|Model|模型',measurement:'Измерение|Measurement|测量',
+ solid:'Сплошная|Solid|实线',dashed:'Штриховая|Dashed|虚线',dotted:'Точечная|Dotted|点线',dashDot:'Штрихпунктирная|Dash-dot|点划线',
+ none:'Без маркера|No marker|无标记',circle:'Круг|Circle|圆',square:'Квадрат|Square|方形',triangle:'Треугольник|Triangle|三角形'
+};
+
+function openScientificGraph(input){
+ const sheet=courseSheets.scientificGraphLab;
+ const fields=sheet.fields.map(([key,label])=>[key,label,JSON.stringify(input,null,2)]);
+ labSheet({...sheet,fields});
+}
+
+courseLab({
+ name:'scientificGraph',title:'Читаемые научные графики|Readable scientific plots|易读科学图表',
+ hint:'Проверьте подписи осей, линии и маркеры. В чёрно-белом SVG остаются все точки, единицы и легенда.|Check axis labels, lines and markers. The monochrome SVG retains all points, units and its legend.|检查轴标签、线型及标记。黑白 SVG 保留所有数据点、单位和图例。',
+ fields:[['spec','Данные графика · JSON|Plot data · JSON|图表数据 · JSON',"{\n  \"format\":\"VLSI.scientific-graph/1\",\n  \"source\":{\"id\":\"film-thickness-comparison\",\"revision\":1},\n  \"title\":\"\u0422\u043e\u043b\u0449\u0438\u043d\u0430 \u043f\u043b\u0451\u043d\u043a\u0438\",\n  \"axes\":{\"x\":{\"label\":\"\u0412\u0440\u0435\u043c\u044f\",\"unit\":\"s\"},\"y\":{\"label\":\"\u0422\u043e\u043b\u0449\u0438\u043d\u0430\",\"unit\":\"nm\"}},\n  \"series\":[\n    {\"id\":\"reference\",\"label\":\"\u042d\u0442\u0430\u043b\u043e\u043d\",\"role\":\"reference\",\"style\":{\"color\":\"#174986\",\"line\":\"solid\",\"marker\":\"circle\"},\n     \"points\":[[0,0],[20,10],[40,20],[60,30],[80,40]]},\n    {\"id\":\"model\",\"label\":\"\u041c\u043e\u0434\u0435\u043b\u044c\",\"role\":\"model\",\"style\":{\"color\":\"#855420\",\"line\":\"dashed\",\"marker\":\"square\"},\n     \"points\":[[0,0],[20,9],[40,19],[60,32],[80,43]]}\n  ],\n  \"monochrome\":false\n}\n"]],
+ file:'spec',fileLimit:scientificGraphLimit,
+ run({spec}){return {...readScientificGraph(spec),input:undefined}},
+ view(r){
+  const t=labText,byId=new Map(r.conditions.series.map(s=>[s.id,s.label]));
+  const rows=r.conditions.series.map(({id,label,role,style})=>'<tr data-graph-series="'+id+'">'+
+   '<td>'+esc(label)+'</td><td>'+t(scientificGraphLabels[role])+'</td><td>'+
+   '<span style="display:inline-block;width:12px;height:12px;background:'+style.color+'"></span> '+style.color+'</td>'+
+   '<td>'+t(scientificGraphLabels[style.line])+'</td><td>'+t(scientificGraphLabels[style.marker])+'</td></tr>').join('');
+  const issues=r.issues.map(({code,series})=>'<li data-check="'+code+'">'+
+   (code==='contrast'?t('Слабый контраст с белым фоном|Low contrast against white|白底对比度不足'):
+    t('Совпадают линия и маркер|Identical line and marker|线型和标记相同'))+
+   ' · '+esc(series.map(id=>byId.get(id)).join(' / '))+'</li>').join('');
+  const status=issues?'<ul>'+issues+'</ul>':t('Серии различимы по линии или маркеру.|Series have distinct lines or markers.|各系列线型或标记不同。');
+  return '<table id="scientificGraphLegend"><thead><tr>'+
+   [t('Серия|Series|系列'),t('Назначение|Role|用途'),t('Цвет|Colour|颜色'),t('Линия|Line|线型'),t('Маркер|Marker|标记')]
+    .map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div id="scientificGraphCheck" role="status" data-issues="'+r.issues.length+'">'+status+'</div>'+
+   '<div class="measureTools"><label><input id="scientificGraphMono" type="checkbox"'+
+   (r.conditions.monochrome?' checked':'')+'> '+t('Чёрно-белый режим|Monochrome|黑白模式')+
+   '</label><button id="scientificGraphExport">SVG ↓</button></div><div id="scientificGraphPlot"></div>';
+ },
+ mount(r){
+  const mode=$('scientificGraphMono');
+  const render=()=>{
+   r.conditions.monochrome=mode.checked;
+   $('scientificGraphPlot').innerHTML=scientificGraphSVG(r);
+  };
+  mode.oninput=e=>{e.stopPropagation();render()};
+  $('scientificGraphExport').onclick=()=>download(r.conditions.source.id+'.svg',scientificGraphSVG(r,mode.checked),'image/svg+xml');
+  render();
  }
 });
 
