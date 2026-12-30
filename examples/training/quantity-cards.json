@@ -1,0 +1,18 @@
+{
+  "format":"VLSI.quantity-cards/1",
+  "source":{"id":"silicon-practical-terms","revision":1},
+  "terms":[
+    {"id":"diffusivity","symbol":"D","formula":"D = D₀ exp(−Eₐ/(k_B T))","dimension":"diffusivity","unit":"cm²/s",
+      "names":{"ru":"Коэффициент диффузии","en":"Diffusion coefficient","zh":"扩散系数"}},
+    {"id":"diffusion-length","symbol":"L","formula":"L = 2√(Dt)","dimension":"length","unit":"µm",
+      "names":{"ru":"Диффузионная длина","en":"Diffusion length","zh":"扩散长度"}},
+    {"id":"elapsed-time","symbol":"t","formula":"t = t₂ − t₁","dimension":"time","unit":"s",
+      "names":{"ru":"Время процесса","en":"Process duration","zh":"工艺时间"}},
+    {"id":"absolute-temperature","symbol":"T","formula":"T = T_C + 273.15","dimension":"temperature","unit":"K",
+      "names":{"ru":"Абсолютная температура","en":"Absolute temperature","zh":"绝对温度"}},
+    {"id":"activation-energy","symbol":"Eₐ","formula":"Eₐ = −k_B d(ln D)/d(1/T)","dimension":"energy","unit":"eV",
+      "names":{"ru":"Энергия активации","en":"Activation energy","zh":"活化能"}},
+    {"id":"surface-dose","symbol":"Q","formula":"Q = ∫ C(x) dx","dimension":"surfaceDensity","unit":"cm⁻²",
+      "names":{"ru":"Поверхностная доза","en":"Areal dose","zh":"面剂量"}}
+  ]
+}

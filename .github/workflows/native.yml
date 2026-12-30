@@ -128,6 +128,7 @@ jobs:
           python tests/assignment_variants.py
           python tests/lab_grading.py
           python tests/offline_course.py
+          python tests/quantity_cards.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

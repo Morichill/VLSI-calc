@@ -78472,6 +78472,96 @@ courseLab({
 });
 
 'use strict';
+
+const quantityCardsFormat='VLSI.quantity-cards/1';
+const quantityCardsReport='VLSI.quantity-cards-table/1';
+const quantityCardsLimit=192000;
+const quantityCardLanguages=['ru','en','zh'];
+const quantityCardUnits={
+ length:['m','cm','µm','nm'],time:['s','min','h'],diffusivity:['m²/s','cm²/s'],
+ temperature:['K','°C'],energy:['J','eV','keV'],density:['cm⁻³','m⁻³'],
+ surfaceDensity:['cm⁻²','m⁻²'],pressure:['Pa','bar','Torr'],ratio:['1','%']
+};
+
+function quantitySearchKey(text){
+ return text.normalize('NFKC').toLowerCase().replaceAll('−','-').replaceAll('∙','·').replace(/[\s^]/gu,'');
+}
+
+function readQuantityCards(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,list,uniqueId,source,readReport}=schema;
+ const input=readReport(raw,quantityCardsFormat,quantityCardsReport,quantityCardsLimit);
+ const ids=new Set(),symbols=new Map();
+ function text(value,field){
+  check(typeof value==='string'&&value.trim().length>0&&value.length<=120&&!/[\x00-\x1f]/.test(value),field);
+  return value.trim();
+ }
+ const terms=list(input.terms,1,80,'terms').map((term,i)=>{
+  const field='terms['+i+']';
+  const id=uniqueId(term?.id,ids,field+'.id');
+  const symbol=text(term.symbol,field+'.symbol'),formula=text(term.formula,field+'.formula');
+  const dimension=text(term.dimension,field+'.dimension');
+  const unit=text(term.unit,field+'.unit').replaceAll('μ','µ');
+  check(Object.hasOwn(quantityCardUnits,dimension),field+'.dimension');
+  check(quantityCardUnits[dimension].includes(unit),field+'.unit');
+  const key=symbol.normalize('NFKC'),same=symbols.get(key);
+  check(same===undefined||same===dimension,field+'.dimension');
+  symbols.set(key,dimension);
+  const names=Object.fromEntries(quantityCardLanguages.map(l=>[l,text(term.names?.[l],field+'.names.'+l)]));
+  return {id,symbol,formula,dimension,unit,names};
+ });
+ const conditions={format:quantityCardsFormat,source:source(input.source),terms};
+ const rows=terms.map(({id,symbol,formula,dimension,unit,names})=>({id,symbol,formula,dimension,unit,...names}));
+ return {format:quantityCardsReport,conditions,rows};
+}
+
+function findQuantityCards(rows,query,language){
+ if(!quantityCardLanguages.includes(language))throw new RangeError('language');
+ const tokens=query.trim().split(/\s+/u).map(quantitySearchKey).filter(Boolean);
+ return rows.filter(row=>{
+  const corpus=[row.symbol,row.formula,row.unit,...quantityCardLanguages.map(l=>row[l])]
+   .map(quantitySearchKey).join('\u0000');
+  return tokens.every(token=>corpus.includes(token));
+ }).map(row=>({...row,label:row[language]}));
+}
+
+if(typeof module!=='undefined')module.exports={readQuantityCards,findQuantityCards};
+
+'use strict';
+
+courseLab({
+ name:'quantityCards',title:'Трёхъязычные карточки величин|Trilingual quantity cards|三语物理量卡片',
+ hint:'Ищите по формуле, обозначению или названию на любом из трёх языков.|Search by formula, symbol or name in any of the three languages.|按公式、符号或任意一种语言的名称搜索。',
+ fields:[['spec','Таблица величин · JSON|Quantity table · JSON|物理量表 · JSON',"{\n  \"format\":\"VLSI.quantity-cards/1\",\n  \"source\":{\"id\":\"silicon-practical-terms\",\"revision\":1},\n  \"terms\":[\n    {\"id\":\"diffusivity\",\"symbol\":\"D\",\"formula\":\"D = D\u2080 exp(\u2212E\u2090/(k_B T))\",\"dimension\":\"diffusivity\",\"unit\":\"cm\u00b2/s\",\n      \"names\":{\"ru\":\"\u041a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442 \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438\",\"en\":\"Diffusion coefficient\",\"zh\":\"\u6269\u6563\u7cfb\u6570\"}},\n    {\"id\":\"diffusion-length\",\"symbol\":\"L\",\"formula\":\"L = 2\u221a(Dt)\",\"dimension\":\"length\",\"unit\":\"\u00b5m\",\n      \"names\":{\"ru\":\"\u0414\u0438\u0444\u0444\u0443\u0437\u0438\u043e\u043d\u043d\u0430\u044f \u0434\u043b\u0438\u043d\u0430\",\"en\":\"Diffusion length\",\"zh\":\"\u6269\u6563\u957f\u5ea6\"}},\n    {\"id\":\"elapsed-time\",\"symbol\":\"t\",\"formula\":\"t = t\u2082 \u2212 t\u2081\",\"dimension\":\"time\",\"unit\":\"s\",\n      \"names\":{\"ru\":\"\u0412\u0440\u0435\u043c\u044f \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u0430\",\"en\":\"Process duration\",\"zh\":\"\u5de5\u827a\u65f6\u95f4\"}},\n    {\"id\":\"absolute-temperature\",\"symbol\":\"T\",\"formula\":\"T = T_C + 273.15\",\"dimension\":\"temperature\",\"unit\":\"K\",\n      \"names\":{\"ru\":\"\u0410\u0431\u0441\u043e\u043b\u044e\u0442\u043d\u0430\u044f \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430\",\"en\":\"Absolute temperature\",\"zh\":\"\u7edd\u5bf9\u6e29\u5ea6\"}},\n    {\"id\":\"activation-energy\",\"symbol\":\"E\u2090\",\"formula\":\"E\u2090 = \u2212k_B d(ln D)/d(1/T)\",\"dimension\":\"energy\",\"unit\":\"eV\",\n      \"names\":{\"ru\":\"\u042d\u043d\u0435\u0440\u0433\u0438\u044f \u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u0438\",\"en\":\"Activation energy\",\"zh\":\"\u6d3b\u5316\u80fd\"}},\n    {\"id\":\"surface-dose\",\"symbol\":\"Q\",\"formula\":\"Q = \u222b C(x) dx\",\"dimension\":\"surfaceDensity\",\"unit\":\"cm\u207b\u00b2\",\n      \"names\":{\"ru\":\"\u041f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u043d\u0430\u044f \u0434\u043e\u0437\u0430\",\"en\":\"Areal dose\",\"zh\":\"\u9762\u5242\u91cf\"}}\n  ]\n}\n"]],
+ file:'spec',fileLimit:quantityCardsLimit,
+ run({spec}){return {...readQuantityCards(spec),input:undefined}},
+ view(){
+  const t=labText;
+  return '<div class="measureTools" id="quantityCardsControls"><label>'+t('Поиск|Search|搜索')+
+   ' <input id="quantityCardSearch" type="search" maxlength="120"></label><label>'+
+   t('Язык карточек|Card language|卡片语言')+' <select id="quantityCardLang">'+
+   '<option value="ru">Русский</option><option value="en">English</option><option value="zh">中文</option></select></label>'+
+   '<span id="quantityCardsStatus" role="status"></span></div><table id="quantityCardsResult"><thead><tr>'+
+   [t('Величина|Quantity|物理量'),t('Символ|Symbol|符号'),t('Формула|Formula|公式'),t('Единица|Unit|单位')]
+    .map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody></tbody></table>';
+ },
+ mount(r){
+  const status=$('quantityCardsStatus'),search=$('quantityCardSearch'),select=$('quantityCardLang');
+  const table=$('quantityCardsResult').tBodies[0];
+  select.value=quantityCardLanguages[lang];
+  const render=()=>{
+   const matches=findQuantityCards(r.rows,search.value,select.value);
+   status.textContent=matches.length?matches.length+' / '+r.rows.length:labText('Совпадений нет|No matches|没有匹配项');
+   table.innerHTML=matches.map(row=>'<tr data-quantity-id="'+esc(row.id)+'">'+
+    [row.label,row.symbol,row.formula,row.unit].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+  };
+  $('quantityCardsControls').oninput=e=>{e.stopPropagation();render()};
+  select.onchange=render;
+  render();
+ }
+});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],
