@@ -4,6 +4,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from subprocess import run
 import sys
 
+from training_examples import TRAINING_EXAMPLES
+
 root = Path(__file__).resolve().parents[1]
 for script in ("build.py", "roadmap.py", "next_plan.py"):
     run([sys.executable, str(root / "tools" / script)], cwd=root, check=True)
@@ -16,20 +18,7 @@ paths = [
     "src/draftRecovery.js", "examples/recovery/dry-oxidation.json",
     "src/profileUnits.js", "examples/units/profile-um.csv", "examples/units/profile-m.csv",
     "src/trainingExport.js", "examples/training/private-profile.csv",
-    "examples/training/teaching-chain.json",
-    "examples/training/preliminary-forecast.json",
-    "examples/training/lesson-model-comparison.json",
-    "examples/training/assignment-variants.json",
-    "examples/training/lab-grading.json",
-    "examples/training/offline-course.json",
-    "examples/training/quantity-cards.json",
-    "examples/training/keyboard-guide.json",
-    "examples/training/scientific-graph.json",
-    "examples/training/classroom-profile.json",
-    "examples/training/low-resource-pc.json",
-    "examples/training/power-journal.json",
-    "examples/training/visualization-soak.json",
-    "examples/training/deferred-labs.json",
+    *TRAINING_EXAMPLES,
     "src/batchQueue.js", "examples/batch/oxidation.json",
     "src/adaptiveDiffusion.js", "src/transport.js", "examples/diffusion/closed-boron.json",
     "src/multiSegregation.js", "examples/segregation/moving-stack.json",
