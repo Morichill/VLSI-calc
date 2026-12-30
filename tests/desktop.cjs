@@ -536,6 +536,18 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isDisabled('[data-teaching-step="etch-oxide"]'));
     await page.click('[data-teaching-step="deposit-oxide"]');
     assert(await page.isEnabled('[data-teaching-step="etch-oxide"]'));
+    await page.click('#preliminaryForecastLab');
+    assert(await page.isDisabled('#sheetJSON'));
+    await page.fill('#preliminaryForecast_hypothesis','MTF decreases across the interval.');
+    await page.selectOption('#preliminaryForecast_trend','decreasing');
+    await page.click('#sheetRun');
+    const forecast=page.locator('#preliminaryForecastSummary');
+    assert.equal(await forecast.getAttribute('data-trend'),'peak');
+    assert.equal(await forecast.getAttribute('data-matches'),'false');
+    await page.fill('#preliminaryForecast_start','0');
+    await page.click('#sheetRun');
+    assert.equal(await forecast.getAttribute('data-trend'),'decreasing');
+    assert.equal(await forecast.getAttribute('data-matches'),'true');
     await page.click('#lessonLab');
     assert.equal(await page.locator('#lesson_mode option').count(),20);
     await page.selectOption('#lsForecast','0');

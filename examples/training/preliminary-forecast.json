@@ -1,0 +1,11 @@
+{
+  "format": "VLSI.preliminary-forecast/1",
+  "source": {"id": "teaching-projection-focus", "revision": 1},
+  "question": "Как изменится MTF при проходе через плоскость фокуса?",
+  "experiment": {"mode": 3, "start": -1, "end": 1, "intervals": 16},
+  "prediction": {
+    "hypothesis": "Предполагаю, что MTF будет убывать на всём интервале.",
+    "trend": "decreasing",
+    "experiment": {"mode": 3, "start": -1, "end": 1, "intervals": 16}
+  }
+}
