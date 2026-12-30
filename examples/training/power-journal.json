@@ -1,0 +1,18 @@
+{
+  "format":"VLSI.power-journal/1",
+  "source":{"kind":"example","revision":"power-classroom-example","cpuSource":"example"},
+  "thresholdPercentOfCore":5,
+  "requestedHours":0.025,
+  "finish":{"state":"pass","elapsedMs":90000},
+  "cycles":[
+    {"cycle":1,"time":"2026-01-01T12:00:30.000Z","elapsedMs":30000,"idleMs":25000,
+     "cpuByProcess":[{"type":"Browser","percent":0.2},{"type":"GPU","percent":0.1}],
+     "powerEvents":[{"event":"lock-screen","when":1767268810000,"injected":false}]},
+    {"cycle":2,"time":"2026-01-01T12:01:00.000Z","elapsedMs":60000,"idleMs":25000,
+     "cpuByProcess":[{"type":"Browser","percent":0.3},{"type":"GPU","percent":6.2}],
+     "powerEvents":[{"event":"on-battery","when":1767268840000,"injected":true}]},
+    {"cycle":3,"time":"2026-01-01T12:01:30.000Z","elapsedMs":90000,"idleMs":25000,
+     "cpuByProcess":[{"type":"Browser","percent":0.15},{"type":"GPU","percent":0.05}],
+     "powerEvents":[{"event":"speed-limit-change","when":1767268870000,"injected":false}]}
+  ]
+}

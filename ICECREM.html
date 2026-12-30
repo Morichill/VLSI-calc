@@ -79137,6 +79137,142 @@ courseLab({
 });
 
 'use strict';
+
+const powerJournalFormat='VLSI.power-journal/1';
+const powerJournalReport='VLSI.power-journal-report/1';
+const powerJournalLimit=4000000;
+const powerEventsKnown=['suspend','resume','on-ac','on-battery','lock-screen','unlock-screen','speed-limit-change'];
+
+function powerJournalConditions(raw){
+ let input;
+ try{input=JSON.parse(raw)}catch{
+  let log;
+  try{log=raw.trim().split(/\r?\n/).map(line=>JSON.parse(line))}
+  catch{throw new RangeError('journal.JSON')}
+  const first=log[0],last=log.at(-1),cycles=log.slice(1,-1);
+  if(first?.event!=='start')throw new RangeError('journal.start');
+  if(!['pass','fail'].includes(last?.event)||!cycles.length||last.cycle!==cycles.length)throw new RangeError('journal.end');
+  if(cycles.some(row=>row?.event!=='cycle'))throw new RangeError('journal.cycle');
+  input={format:powerJournalFormat,source:{kind:'recorded',revision:first.revision??'unknown',cpuSource:first.cpuSource},
+   thresholdPercentOfCore:5,requestedHours:first.hours,finish:{state:last.event,elapsedMs:last.elapsedMs},cycles};
+ }
+ return input?.format===powerJournalReport?input.conditions:input;
+}
+
+function analyzePowerJournal(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,number,list}=schema;
+ check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=powerJournalLimit,'size');
+ const p=powerJournalConditions(raw.replace(/^\uFEFF/,''));
+ check(p?.format===powerJournalFormat,'format');
+ const source=p.source;
+ check(['recorded','example'].includes(source?.kind),'source.kind');
+ check(typeof source.revision==='string'&&/^[A-Za-z0-9._-]{1,48}$/.test(source.revision),'source.revision');
+ check(['windows','electron','example'].includes(source.cpuSource),'source.cpuSource');
+ check(source.kind==='example'||source.cpuSource!=='example','source.cpuSource');
+ const hours=number(p.requestedHours,0.016,24,'requestedHours');
+ const threshold=number(p.thresholdPercentOfCore,0.01,1000,'thresholdPercentOfCore');
+ check(['pass','fail'].includes(p.finish?.state),'finish.state');
+ const duration=number(p.finish.elapsedMs,1,1e8,'finish.elapsedMs');
+ if(p.finish.state==='pass')check(duration>=hours*3600000,'finish.elapsedMs');
+ let previousMs=0,previousWall=0;
+ const seen=new Set(),counts={native:0,injected:0};
+ const groups=Object.fromEntries(['native','injected','noTransition'].map(key=>[key,{windows:0,peakPercent:null,aboveThresholdMs:0}]));
+ const transitions=[];
+ const cycles=list(p.cycles,1,4096,'cycles').map((sample,i)=>{
+  const field='cycles['+i+']';
+  check(sample?.cycle===i+1,field+'.cycle');
+  const elapsedMs=number(sample.elapsedMs,previousMs+0.001,Math.min(duration,previousMs+120000),field+'.elapsedMs');
+  const end=Date.parse(sample.time);
+  check(Number.isFinite(end)&&end>previousWall,field+'.time');
+  const idleMs=number(sample.idleMs,1,120000,field+'.idleMs');
+  check(idleMs<=elapsedMs-previousMs+2000,field+'.idleMs');
+  previousMs=elapsedMs;previousWall=end;
+  const cpuByProcess=list(sample.cpuByProcess,1,30,field+'.cpuByProcess').map((proc,j)=>{
+   const path=field+'.cpuByProcess['+j+']';
+   check(typeof proc?.type==='string'&&/^[A-Za-z][A-Za-z /-]{0,36}$/.test(proc.type),path+'.type');
+   return {type:proc.type,percent:number(proc.percent,0,3200,path+'.percent')};
+  });
+  let previousEvent=-1;
+  const powerEvents=list(sample.powerEvents,0,256,field+'.powerEvents').map((entry,j)=>{
+   const path=field+'.powerEvents['+j+']';
+   check(powerEventsKnown.includes(entry?.event),path+'.event');
+   check(typeof entry.injected==='boolean',path+'.injected');
+   const when=number(entry.when,Math.max(0,previousEvent),end+1000,path+'.when');
+   previousEvent=when;
+   return {event:entry.event,when,injected:entry.injected};
+  });
+  const monitored=powerEvents.filter(e=>e.event!=='speed-limit-change');
+  const origins=new Set(monitored.map(e=>e.injected?'injected':'native'));
+  if(!origins.size)origins.add('noTransition');
+  const byType=new Map();
+  for(const proc of cpuByProcess)byType.set(proc.type,(byType.get(proc.type)||0)+proc.percent);
+  const percent=cpuByProcess.reduce((sum,proc)=>sum+proc.percent,0);
+  const topProcess=[...byType].reduce((a,b)=>a[1]>=b[1]?a:b)[0],above=percent>threshold;
+  for(const origin of origins){
+   const group=groups[origin];
+   group.windows++;group.peakPercent=Math.max(group.peakPercent??0,percent);
+   if(above)group.aboveThresholdMs+=idleMs;
+  }
+  for(const entry of monitored){
+   const key=entry.event+'|'+entry.when+'|'+entry.injected;
+   if(seen.has(key))continue;
+   seen.add(key);
+   const origin=entry.injected?'injected':'native';
+   counts[origin]++;
+   transitions.push({...entry,origin,cycle:sample.cycle,percent,topProcess,aboveThresholdMs:above?idleMs:0});
+  }
+  return {cycle:sample.cycle,time:new Date(end).toISOString(),elapsedMs,idleMs,cpuByProcess,powerEvents};
+ });
+ check(duration-previousMs<=2000,'finish.elapsedMs');
+ transitions.sort((a,b)=>a.when-b.when||a.cycle-b.cycle);
+ const conditions={format:powerJournalFormat,source:{kind:source.kind,revision:source.revision,cpuSource:source.cpuSource},
+  thresholdPercentOfCore:threshold,requestedHours:hours,finish:{state:p.finish.state,elapsedMs:duration},cycles};
+ return {format:powerJournalReport,conditions,counts,groups,rows:transitions};
+}
+
+if(typeof module!=='undefined')module.exports={analyzePowerJournal};
+
+'use strict';
+
+courseLab({
+ name:'powerJournal',title:'Нативный тест переходов Windows|Windows power transition journal|Windows 电源状态日志',
+ hint:'Откройте JSONL прогона или сохранённый журнал. Полученные от Windows и тестовые уведомления учитываются отдельно.|Open the run JSONL or a saved journal. Windows notifications and injected test events are counted separately.|打开运行的 JSONL 或已保存日志。Windows 通知和注入的测试事件分别统计。',
+ fields:[['spec','Журнал переходов · JSON / JSONL|Transition journal · JSON / JSONL|状态日志 · JSON / JSONL',"{\n  \"format\":\"VLSI.power-journal/1\",\n  \"source\":{\"kind\":\"example\",\"revision\":\"power-classroom-example\",\"cpuSource\":\"example\"},\n  \"thresholdPercentOfCore\":5,\n  \"requestedHours\":0.025,\n  \"finish\":{\"state\":\"pass\",\"elapsedMs\":90000},\n  \"cycles\":[\n    {\"cycle\":1,\"time\":\"2026-01-01T12:00:30.000Z\",\"elapsedMs\":30000,\"idleMs\":25000,\n     \"cpuByProcess\":[{\"type\":\"Browser\",\"percent\":0.2},{\"type\":\"GPU\",\"percent\":0.1}],\n     \"powerEvents\":[{\"event\":\"lock-screen\",\"when\":1767268810000,\"injected\":false}]},\n    {\"cycle\":2,\"time\":\"2026-01-01T12:01:00.000Z\",\"elapsedMs\":60000,\"idleMs\":25000,\n     \"cpuByProcess\":[{\"type\":\"Browser\",\"percent\":0.3},{\"type\":\"GPU\",\"percent\":6.2}],\n     \"powerEvents\":[{\"event\":\"on-battery\",\"when\":1767268840000,\"injected\":true}]},\n    {\"cycle\":3,\"time\":\"2026-01-01T12:01:30.000Z\",\"elapsedMs\":90000,\"idleMs\":25000,\n     \"cpuByProcess\":[{\"type\":\"Browser\",\"percent\":0.15},{\"type\":\"GPU\",\"percent\":0.05}],\n     \"powerEvents\":[{\"event\":\"speed-limit-change\",\"when\":1767268870000,\"injected\":false}]}\n  ]\n}\n"]],
+ file:'spec',fileLimit:powerJournalLimit,
+ setup(){$('sheetFile').accept='.json,.jsonl'},
+ run({spec}){return {...analyzePowerJournal(spec),input:undefined}},
+ view(r){
+  const t=labText,{source,thresholdPercentOfCore,finish}=r.conditions;
+  const labels={native:t('Получено от ОС|From the OS|来自操作系统'),
+   injected:t('Подано тестом|Injected by test|测试注入'),noTransition:t('Без переходов|No transitions|无状态转换')};
+  const eventNames={'on-battery':t('Питание от батареи|Battery power|电池供电'),'on-ac':t('Питание от сети|AC power|交流供电'),
+   'lock-screen':t('Блокировка|Lock|锁屏'),'unlock-screen':t('Разблокировка|Unlock|解锁'),
+   suspend:t('Приостановка|Suspend|挂起'),resume:t('Возобновление|Resume|恢复')};
+  const heads=names=>'<thead><tr>'+names.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead>';
+  const groups=Object.entries(r.groups).map(([id,g])=>'<tr data-power-group="'+id+'" data-windows="'+g.windows+
+   '" data-above-ms="'+g.aboveThresholdMs+'"><td>'+labels[id]+'</td><td>'+g.windows+'</td><td>'+
+   esc(g.peakPercent===null?'—':labNumber(g.peakPercent))+'</td><td>'+labNumber(g.aboveThresholdMs)+'</td></tr>').join('');
+  const visible=r.rows.filter(row=>row.aboveThresholdMs>0).concat(r.rows.filter(row=>row.aboveThresholdMs===0)).slice(0,100);
+  const rows=visible.map(row=>'<tr data-power-origin="'+row.origin+'" data-power-event="'+row.event+'">'+
+   [new Date(row.when).toISOString(),eventNames[row.event],labels[row.origin],row.topProcess,labNumber(row.percent),
+    labNumber(row.aboveThresholdMs)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+  const cpu=t('CPU · % одного ядра|CPU · % of one core|CPU · 单核百分比');
+  const duration=t('Окна выше порога · ms|Windows over limit · ms|超限窗口 · ms');
+  const title=source.kind==='example'?t('Контрольный пример|Example data|示例数据'):t('Измерения|Recorded data|记录数据');
+  return '<div id="powerJournalSummary" data-native="'+r.counts.native+'" data-injected="'+r.counts.injected+
+   '" data-cpu-source="'+source.cpuSource+'"><p>'+esc(title+' · '+source.revision+' · '+source.cpuSource)+'</p>'+
+   labMetrics({[t('Длительность|Duration|时长')+' · h']:finish.elapsedMs/3600000,
+    [t('Порог CPU|CPU threshold|CPU 阈值')+' · %']:thresholdPercentOfCore,
+    [labels.native]:r.counts.native,[labels.injected]:r.counts.injected})+'</div>'+
+   '<table id="powerJournalGroups">'+heads([t('Источник|Origin|来源'),t('Окна|Windows|窗口'),cpu,duration])+
+   '<tbody>'+groups+'</tbody></table>'+
+   (rows?'<table id="powerJournalEvents">'+heads([t('UTC|UTC|协调世界时'),t('Событие|Event|事件'),t('Источник|Origin|来源'),
+    t('Процесс|Process|进程'),cpu,duration])+'<tbody>'+rows+'</tbody></table>':'');
+ }
+});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],
