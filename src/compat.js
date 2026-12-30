@@ -27,11 +27,13 @@ function fillWinFields(fields,done){
   '<button id="voidRun" class="primary">'+tr('run')+'</button>');
  $('voidRun').onclick=()=>{
   if(!fields.every((v,i)=>$('void'+i).reportValidity()))return;
-  const rows=$('editor').value.split('\n');
+  const editor=$('editor');
+  const bom=editor.value.startsWith('\uFEFF')?'\uFEFF':'';
+  const rows=editor.value.slice(bom.length).split('\n');
   fields.map((v,i)=>({...v,number:$('void'+i).value})).sort((a,b)=>b.offset-a.offset).forEach(f=>{
-   const s=rows[f.line-1];rows[f.line-1]=s.slice(0,f.offset)+f.number+s.slice(f.offset+6);
+   const s=rows[f.row-1];rows[f.row-1]=s.slice(0,f.offset)+f.number+s.slice(f.offset+6);
   });
-  $('dialog').close();$('editor').value=rows.join('\n');mark();flow();done();
+  $('dialog').close();editor.value=bom+rows.join('\n');mark();flow();done();
  };
 }
 function compatDialog(){

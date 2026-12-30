@@ -965,3 +965,8 @@ Strict-mode execution applies the same token truncation to the solver input with
 ### Whitespace inside bare ICE text fields · 0.74.67
 
 The Win386 scanner treats vertical tab, form feed and nonbreaking space inside unquoted TITLE, DATA FILE and PLOT PLOTFIL values as data. Nine inputs confirm that the original reader preserves these characters and the original writer omits enclosing quotes. The portable strict compiler encloses such values only for the solver, whose lexer treats these characters as separators. A browser regression executes a route with those characters in the title and checks the title and unchanged editor source. The reader corpus covers 576 inputs, 704 commands and 199 packed fields. The writer comparison covers 49 inputs and 4365 bytes.
+
+
+### Placeholder coordinates in strict mode · 0.74.68
+
+The original reader captures real fields with [void] and the study marker on the opening line or a continuation. Four differential inputs cover grid spacing and extent, oxidation time and temperature, a CR continuation, and a missing study marker. The reader corpus covers 580 inputs, 709 commands and 206 packed fields. Strict-mode placeholder replacement now uses physical row offsets from the Win386-compatible tokenizer and preserves a leading Unicode BOM in the editor. A browser regression fills two placeholders on the first line of a BOM-marked route and executes the result.
