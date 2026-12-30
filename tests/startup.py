@@ -3,7 +3,7 @@ import json, sys, time, tempfile, subprocess, platform
 from pathlib import Path
 import psutil, win32api, win32job as jobs
 
-def trial(exe,mode,scenario,cap,*,cores=2,audit_idle=False):
+def trial(exe,mode,scenario,cap,*,cores=2,audit_idle=False,timeout=110):
     job=jobs.CreateJobObject(None,'')
     kind=jobs.JobObjectExtendedLimitInformation
     limits=jobs.QueryInformationJobObject(job,kind)
@@ -26,19 +26,19 @@ def trial(exe,mode,scenario,cap,*,cores=2,audit_idle=False):
         command=['node','tests/startup.cjs',str(exe),tmp,mode,scenario]
         if audit_idle:command.append('--audit-idle')
         with subprocess.Popen(command,stdin=subprocess.PIPE) as child:
+            root=psutil.Process(child.pid)
             try:
                 handle=win32api.OpenProcess(0x101,False,child.pid)
                 jobs.AssignProcessToJobObject(job,handle)
-                root=psutil.Process(child.pid)
                 child.stdin.write(b'1\n')
                 child.stdin.close()
                 peak=count=0
                 peak_type=None
                 cpu={}
                 process_types={}
-                until=time.monotonic()+110
+                until=time.monotonic()+timeout
                 while child.poll() is None:
-                    if time.monotonic()>until:raise TimeoutError()
+                    if time.monotonic()>until:raise TimeoutError(f'{scenario} {mode} did not finish in {timeout}s')
                     rss=0
                     working_sets={}
                     try:children=root.children(recursive=True)
@@ -70,8 +70,12 @@ def trial(exe,mode,scenario,cap,*,cores=2,audit_idle=False):
                 if audit_idle:report['peakWorkingSetProcess']=peak_type
                 return report
             finally:
+                try:remaining=root.children(recursive=True)
+                except psutil.NoSuchProcess:remaining=[]
                 job.Close()
                 if child.poll() is None:child.kill()
+                child.wait(timeout=10)
+                if remaining:psutil.wait_procs(remaining,timeout=10)
 
 if __name__=='__main__':
     exe=Path(sys.argv[1]).resolve()

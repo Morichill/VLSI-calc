@@ -43,16 +43,29 @@ def run(args):
     origin = (f'Windows build {sys.getwindowsversion().build} · {platform.machine()} · Studio {build}'
               f' · HTML {digest[:16]} · {target["cores"]} logical CPUs in Job')
     p['measurements'] = {'kind': 'hardware' if args.hardware else 'restricted-process', 'origin': origin, 'runs': []}
+    complete = []
+    if args.resume:
+        existing = validate(args.output.read_bytes())['conditions']
+        saved = existing['measurements']
+        complete = saved['runs']
+        saved['runs'] = []
+        if existing != p:
+            raise SystemExit('Saved measurements belong to a different build, host profile or budget.')
+        p['measurements']['runs'] = complete
+    done = {(r['id'], r['mode']) for r in complete}
+    report = validate(json.dumps(p).encode()) if complete else None
     args.output.parent.mkdir(exist_ok=True, parents=True)
     cache.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(dir=ROOT / '.analysis') as temp:
+    with tempfile.TemporaryDirectory(dir=ROOT / '.analysis', ignore_cleanup_errors=True) as temp:
         stage = Path(temp) / 'stage'
         prepare(stage, 'win32-x64')
         assert (stage / 'resources/app/ICECREM.html').read_bytes() == html
         for scenario in p['scenarios']:
             for mode in ('full', 'compact'):
+                if (scenario['id'], mode) in done:
+                    continue
                 data = trial(stage / 'electron.exe', mode, scenario['id'],
-                             budget['jobMiB'], cores=target['cores'], audit_idle=True)
+                             budget['jobMiB'], cores=target['cores'], audit_idle=True, timeout=args.timeout)
                 idle = data['idle']
                 assert not idle['exited'], idle
                 action_ms, action = max((s.get(k) or 0, k) for s in data['samples']
@@ -84,4 +97,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--settings', type=Path, default=FIXTURE)
     parser.add_argument('--hardware', action='store_true')
+    parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--timeout', type=int, default=220, help='Maximum time per measurement in seconds')
     run(parser.parse_args())
