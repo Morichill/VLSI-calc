@@ -79848,6 +79848,227 @@ courseLab({
 });
 
 'use strict';
+
+const largeMapFormat='VLSI.large-map/1';
+const largeMapReport='VLSI.large-map-report/1';
+const largeMapLimit=12*1024*1024;
+const largeMapPointLimit=262144;
+
+function readLargeMap(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,list,number,source,read}=schema;
+ const p=read(raw,largeMapFormat,largeMapReport,'conditions',largeMapLimit);
+ const axisUnit=(unit,key)=>{
+  check(typeof unit==='string'&&unit.length>0&&unit.length<=20&&!/[\x00-\x1f]/.test(unit),key);
+  return unit;
+ };
+ function range(v,path){
+  const left=number(v?.left,-1e9,1e9,path+'.left'),right=number(v.right,-1e9,1e9,path+'.right');
+  const bottom=number(v.bottom,-1e9,1e9,path+'.bottom'),top=number(v.top,-1e9,1e9,path+'.top');
+  check(right>left&&top>bottom,path);
+  return {left,right,bottom,top};
+ }
+ const units={position:axisUnit(p.units?.position,'units.position'),value:axisUnit(p.units?.value,'units.value')};
+ const viewport=range(p.viewport,'viewport');
+ for(const [key,min,max] of [['width',160,1920],['height',100,1080],['budget',16,6000]]){
+  check(Number.isInteger(p.viewport[key])&&p.viewport[key]>=min&&p.viewport[key]<=max,'viewport.'+key);
+  viewport[key]=p.viewport[key];
+ }
+ check(['mean','min','max'].includes(p.viewport.aggregate),'viewport.aggregate');
+ viewport.aggregate=p.viewport.aggregate;
+ const data=p.data;
+ check(['grid','points'].includes(data?.kind),'data.kind');
+ let field;
+ if(data.kind==='grid'){
+  const {nx,ny}=data;
+  check(Number.isInteger(nx)&&nx>=1&&nx<=2048,'data.nx');
+  check(Number.isInteger(ny)&&ny>=1&&ny<=2048&&nx*ny<=largeMapPointLimit,'data.ny');
+  const bounds=range(data.bounds,'data.bounds'),lookup=new Set();
+  const background=number(data.background,-1e9,1e9,'data.background');
+  const defects=list(data.defects,0,1024,'data.defects').map((entry,i)=>{
+   const path='data.defects['+i+']';
+   check(Number.isInteger(entry?.ix)&&entry.ix>=0&&entry.ix<nx,path+'.ix');
+   check(Number.isInteger(entry.iy)&&entry.iy>=0&&entry.iy<ny,path+'.iy');
+   const index=entry.iy*nx+entry.ix;
+   check(!lookup.has(index),path);
+   lookup.add(index);
+   return {ix:entry.ix,iy:entry.iy,value:number(entry.value,-1e9,1e9,path+'.value')};
+  });
+  field={kind:'grid',nx,ny,bounds,background,defects};
+ }else{
+  const points=list(data.points,1,largeMapPointLimit,'data.points').map((point,i)=>{
+   const path='data.points['+i+']';
+   list(point,3,3,path);
+   return point.map((v,j)=>number(v,-1e9,1e9,path+'['+j+']'));
+  });
+  field={kind:'points',points};
+ }
+ return {format:largeMapFormat,source:source(p.source),units,viewport,data:field};
+}
+
+function* largeMapPoints(data,area){
+ if(data.kind==='points'){
+  for(const [x,y,value] of data.points)if(!area||
+   (x>=area.left&&x<=area.right&&y>=area.bottom&&y<=area.top))yield [x,y,value];
+  return;
+ }
+ const {bounds:{left,right,bottom,top},nx,ny,background,defects}=data;
+ const dx=(right-left)/nx,dy=(top-bottom)/ny;
+ const lookup=new Map(defects.map(entry=>[entry.iy*nx+entry.ix,entry.value]));
+ const firstX=area?Math.max(0,Math.floor((area.left-left)/dx)-1):0;
+ const firstY=area?Math.max(0,Math.floor((area.bottom-bottom)/dy)-1):0;
+ const lastX=area?Math.min(nx-1,Math.ceil((area.right-left)/dx)+1):nx-1;
+ const lastY=area?Math.min(ny-1,Math.ceil((area.top-bottom)/dy)+1):ny-1;
+ for(let iy=firstY;iy<=lastY;iy++){
+  const y=bottom+(iy+0.5)*dy;
+  if(area&&(y<area.bottom||y>area.top))continue;
+  for(let ix=firstX;ix<=lastX;ix++){
+   const x=left+(ix+0.5)*dx;
+   if(area&&(x<area.left||x>area.right))continue;
+   yield [x,y,lookup.get(iy*nx+ix)??background];
+  }
+ }
+}
+
+function projectLargeMap(conditions){
+ const {viewport:v,data,units}=conditions;
+ // Bound the number of pixel bins and keep their aspect ratio close to the window's.
+ const cols=Math.floor(Math.sqrt(v.budget*v.width/v.height));
+ const nx=Math.min(v.budget,Math.max(1,cols)),ny=Math.floor(v.budget/nx);
+ const length=nx*ny,bins=new Uint32Array(length),sum=new Float64Array(length);
+ const lo=new Float64Array(length).fill(Infinity),hi=new Float64Array(length).fill(-Infinity);
+ let count=0,min=Infinity,max=-Infinity,minimumAt=null;
+ const points=[];
+ for(const [x,y,value] of largeMapPoints(data,v)){
+  count++;
+  if(value<min){min=value;minimumAt={x,y}}
+  max=Math.max(max,value);
+  if(count<=v.budget)points.push({x,y,value,count:1});
+  const ix=Math.min(nx-1,Math.max(0,Math.floor((x-v.left)/(v.right-v.left)*nx)));
+  const iy=Math.min(ny-1,Math.max(0,Math.floor((y-v.bottom)/(v.top-v.bottom)*ny)));
+  const i=iy*nx+ix;
+  bins[i]++;sum[i]+=value;lo[i]=Math.min(lo[i],value);hi[i]=Math.max(hi[i],value);
+ }
+ if(!count)throw new RangeError('viewport.empty');
+ const mode=count<=v.budget?'points':'aggregate',aggregates=[];
+ if(mode==='aggregate'){
+  for(let i=0;i<length;i++){
+   if(!bins[i])continue;
+   const ix=i%nx,iy=Math.floor(i/nx);
+   aggregates.push({x:v.left+(ix+0.5)*(v.right-v.left)/nx,y:v.bottom+(iy+0.5)*(v.top-v.bottom)/ny,
+    value:v.aggregate==='min'?lo[i]:v.aggregate==='max'?hi[i]:sum[i]/bins[i],count:bins[i],min:lo[i],max:hi[i]});
+  }
+ }
+ const primitives=mode==='points'?points:aggregates;
+ const rows=primitives.map(entry=>({...entry,positionUnit:units.position,valueUnit:units.value}));
+ const total=data.kind==='grid'?data.nx*data.ny:data.points.length;
+ return {format:largeMapReport,conditions,summary:{mode,total,visible:count,drawn:rows.length,min,max,minimumAt,nx,ny},rows};
+}
+
+if(typeof module!=='undefined')module.exports={readLargeMap,largeMapPoints,projectLargeMap};
+
+'use strict';
+
+courseLab({
+ name:'largeMap',title:'Рендер больших карт|Large map rendering|大型地图渲染',
+ hint:'Ограничьте число элементов обзора. Увеличьте область, чтобы увидеть исходные точки. Экспорт сохраняет весь набор или выбранное окно.|Limit overview primitives. Zoom in to see original points. Export the entire dataset or the selected window.|限制总览图元数量。放大后查看原始点，并导出全部数据或所选区域。',
+ fields:[['spec','Координаты и значения · JSON|Coordinates and values · JSON|坐标和值 · JSON',"{\n  \"format\":\"VLSI.large-map/1\",\n  \"source\":{\"id\":\"film-thickness-map\",\"revision\":1},\n  \"units\":{\"position\":\"mm\",\"value\":\"nm\"},\n  \"viewport\":{\"left\":0,\"right\":192,\"bottom\":0,\"top\":144,\"width\":760,\"height\":475,\"budget\":192,\"aggregate\":\"mean\"},\n  \"data\":{\n    \"kind\":\"grid\",\"nx\":192,\"ny\":144,\"bounds\":{\"left\":0,\"right\":192,\"bottom\":0,\"top\":144},\n    \"background\":100,\"defects\":[{\"ix\":90,\"iy\":70,\"value\":18}]\n  }\n}\n"]],
+ file:'spec',fileLimit:largeMapLimit,
+ run({spec}){return {...projectLargeMap(readLargeMap(spec)),input:undefined}},
+ view(r){
+  const t=labText,{viewport:v,units}=r.conditions;
+  const labels={left:t('Слева|Left|左'),right:t('Справа|Right|右'),bottom:t('Снизу|Bottom|下'),top:t('Сверху|Top|上')};
+  const fields=Object.entries(labels).map(([key,label])=>'<label>'+label+
+   ' <input id="largeMap_'+key+'" type="number" step="any" value="'+v[key]+'"></label>').join('');
+  return '<div id="largeMapControls" class="measureTools">'+fields+
+   '<label>'+t('Обзор|Overview|总览')+' <select id="largeMapAggregate">'+
+    [['mean',t('Среднее|Mean|平均值')],['min',t('Минимум|Minimum|最小值')],['max',t('Максимум|Maximum|最大值')]]
+     .map(([id,label])=>opt(id,label)).join('')+'</select></label>'+
+   '<button id="largeMapZoom">'+t('Показать область|Show window|显示区域')+'</button>'+
+   '<button id="largeMapReset">'+t('Сбросить область|Reset window|重置区域')+'</button></div>'+
+   '<p id="largeMapStatus" role="status"></p><canvas id="largeMapCanvas" width="'+v.width+'" height="'+v.height+
+   '" aria-label="'+esc(t('Карта величины|Value map|数值地图')+' · '+units.value)+'" style="display:block;width:100%;height:auto"></canvas>'+
+   '<div class="measureTools"><button id="largeMapSelection">'+t('Выгрузить исходные точки области|Export original points in window|导出区域原始点')+'</button>'+
+   '<button id="largeMapFull">'+t('Выгрузить всю карту|Export all points|导出全部点')+'</button></div>';
+ },
+ mount(r){
+  const t=labText,{units,source}=r.conditions,initial={...r.conditions.viewport};
+  const canvas=$('largeMapCanvas'),ctx=canvas.getContext('2d'),status=$('largeMapStatus');
+  const aggregate=$('largeMapAggregate'),selection=$('largeMapSelection');
+  const keys=['left','right','bottom','top'];
+  let valid=true;
+  const field=key=>$('largeMap_'+key);
+  function draw(){
+   const v=r.conditions.viewport,s=r.summary,raw=s.mode==='points',w=canvas.width,h=canvas.height;
+   ctx.clearRect(0,0,w,h);ctx.fillStyle='#edf3f7';ctx.fillRect(0,0,w,h);
+   const left=48,top=18,right=18,bottom=37,ww=w-left-right,hh=h-top-bottom;
+   const px=x=>left+(x-v.left)/(v.right-v.left)*ww,py=y=>top+(v.top-y)/(v.top-v.bottom)*hh;
+   ctx.strokeStyle='#536c84';ctx.strokeRect(left,top,ww,hh);
+   const tw=raw?4:ww/s.nx,th=raw?4:hh/s.ny;
+   for(const row of r.rows){
+    const u=s.max===s.min?0.5:(row.value-s.min)/(s.max-s.min);
+    ctx.fillStyle='hsl('+(215-178*u)+' 68% '+(36+28*u)+'%)';
+    ctx.fillRect(px(row.x)-tw/2,py(row.y)-th/2,tw,th);
+   }
+   ctx.fillStyle='#183856';ctx.font='12px sans-serif';
+   ctx.fillText('x · '+units.position+' · '+v.left+' … '+v.right,left,h-10);
+   ctx.fillText('y · '+units.position,left,12);
+   ctx.fillText(labNumber(v.top),3,top+9);ctx.fillText(labNumber(v.bottom),3,h-bottom);
+   status.dataset.mode=s.mode;status.dataset.drawn=s.drawn;status.dataset.visible=s.visible;
+   status.textContent=(raw?t('Исходные точки|Original points|原始点'):
+    t('Агрегация по бюджету элементов|Aggregated to fit primitive budget|按图元限额聚合'))+
+    ' · '+s.drawn+'/'+s.visible+' · min '+labNumber(s.min)+' '+units.value+' ('+
+    labNumber(s.minimumAt.x)+', '+labNumber(s.minimumAt.y)+') · max '+labNumber(s.max)+' '+units.value;
+  }
+  function apply(v){
+   try{
+    labCheck(keys.every(key=>Number.isFinite(v[key])&&Math.abs(v[key])<=1e9)&&v.right>v.left&&v.top>v.bottom,'viewport');
+    Object.assign(r,projectLargeMap({...r.conditions,viewport:v}));
+    for(const key of keys)field(key).value=v[key];
+    aggregate.value=v.aggregate;valid=true;
+    $('sheetJSON').disabled=$('sheetCSV').disabled=selection.disabled=false;
+    draw();
+   }catch(error){
+    valid=false;ctx.clearRect(0,0,canvas.width,canvas.height);
+    status.dataset.mode='empty';status.removeAttribute('data-drawn');status.removeAttribute('data-visible');
+    status.textContent=t('Нет результата|No result|无结果')+' · '+error.message;
+    $('sheetJSON').disabled=$('sheetCSV').disabled=selection.disabled=true;
+   }
+  }
+  function rawExport(all){
+   if(!valid&&!all)return;
+   const options={stem:source.id+(all?'-all':'-window'),
+    header:['x_'+units.position,'y_'+units.position,'value_'+units.value],
+    rows:()=>largeMapPoints(r.conditions.data,all?null:r.conditions.viewport),
+    total:all?r.summary.total:r.summary.visible};
+   dialog(t('Исходные точки карты|Original map points|地图原始点'),tabularExportControls(options));
+   mountTabularExport(options);
+  }
+  $('largeMapControls').oninput=e=>e.stopPropagation();
+  $('largeMapZoom').onclick=()=>{
+   const bounds=Object.fromEntries(keys.map(key=>[key,field(key).valueAsNumber]));
+   apply({...r.conditions.viewport,...bounds,aggregate:aggregate.value});
+  };
+  $('largeMapReset').onclick=()=>apply(initial);
+  canvas.onclick=event=>{
+   if(!valid||r.summary.mode==='points')return;
+   const v=r.conditions.viewport,w=canvas.width-66,h=canvas.height-55;
+   const fx=(event.offsetX*canvas.width/canvas.clientWidth-48)/w;
+   const fy=(event.offsetY*canvas.height/canvas.clientHeight-18)/h;
+   if(fx<0||fx>1||fy<0||fy>1)return;
+   const dx=v.right-v.left,dy=v.top-v.bottom;
+   const x=v.left+fx*dx,y=v.top-fy*dy;
+   apply({...v,left:Math.max(v.left,x-dx/4),right:Math.min(v.right,x+dx/4),
+    bottom:Math.max(v.bottom,y-dy/4),top:Math.min(v.top,y+dy/4)});
+  };
+  selection.onclick=()=>rawExport(false);
+  $('largeMapFull').onclick=()=>rawExport(true);
+  aggregate.value=initial.aggregate;
+  draw();
+ }
+});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],

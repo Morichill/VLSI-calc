@@ -1,0 +1,10 @@
+{
+  "format":"VLSI.large-map/1",
+  "source":{"id":"film-thickness-map","revision":1},
+  "units":{"position":"mm","value":"nm"},
+  "viewport":{"left":0,"right":192,"bottom":0,"top":144,"width":760,"height":475,"budget":192,"aggregate":"mean"},
+  "data":{
+    "kind":"grid","nx":192,"ny":144,"bounds":{"left":0,"right":192,"bottom":0,"top":144},
+    "background":100,"defects":[{"ix":90,"iy":70,"value":18}]
+  }
+}

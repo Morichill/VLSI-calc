@@ -17,4 +17,5 @@ TRAINING_EXAMPLES = (
     "examples/training/deferred-labs.json",
     "examples/training/route-history.json",
     "examples/training/tabular-export.json",
+    "examples/training/large-map.json",
 )
