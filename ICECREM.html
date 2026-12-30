@@ -78213,11 +78213,150 @@ courseLab({
     [t('Допуск|Tolerance|容差')+' · µm']:r.reference.toleranceUm
    })+'</div><p>'+esc(a.question)+'</p><p>'+esc(a.steps.join(' → '))+'</p>'+
    '<button id="assignmentVariantStudent">'+t('Задание студенту · JSON|Student assignment · JSON|学生作业 · JSON')+' ↓</button> '+
-   '<button id="assignmentVariantTeacher">'+t('Пакет преподавателя · JSON|Teacher package · JSON|教师包 · JSON')+' ↓</button>';
+   '<button id="assignmentVariantTeacher">'+t('Пакет преподавателя · JSON|Teacher package · JSON|教师包 · JSON')+' ↓</button> '+
+   '<button id="assignmentVariantSubmission">'+t('Бланк ответа · JSON|Submission template · JSON|作答模板 · JSON')+' ↓</button>';
  },
  mount(r){
   $('assignmentVariantStudent').onclick=()=>download('assignment-'+r.assignment.id+'.json',JSON.stringify(r.assignment,null,2),'application/json');
   $('assignmentVariantTeacher').onclick=()=>download('teacher-'+r.assignment.id+'.json',JSON.stringify(r,null,2),'application/json');
+  $('assignmentVariantSubmission').onclick=()=>{
+   const {id,inputs}=r.assignment,end=inputs.t.value;
+   const template={format:labSubmissionFormat,student:'',assignment:id,answer:{value:null,unit:'µm'},
+    steps:[],curve:{timeUnit:'s',lengthUnit:'µm',points:[[0,null],[end/2,null],[end,null]]}};
+   download('submission-'+id+'.json',JSON.stringify(template,null,2),'application/json');
+  };
+ }
+});
+
+'use strict';
+
+const labGradingFormat='VLSI.lab-grading/1';
+const labGradingResultFormat='VLSI.lab-grading-result/1';
+const labSubmissionFormat='VLSI.assignment-submission/1';
+const labGradingLimit=384000;
+
+function gradeLabSubmission(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const generate=typeof module==='undefined'?generateAssignmentVariant:require('./assignmentVariants').generateAssignmentVariant;
+ const {check,id,number,list,readReport}=schema;
+ const input=readReport(raw,labGradingFormat,labGradingResultFormat,labGradingLimit);
+ const teacher=generate(JSON.stringify(input.teacher));
+ const {assignment,reference}=teacher;
+ const submission=input.submission;
+ check(submission?.format===labSubmissionFormat,'submission.format');
+ const student=id(submission.student,'submission.student');
+ check(submission.assignment===assignment.id,'submission.assignment');
+ const lengthScale=(unit,path)=>{
+  check(unit==='µm'||unit==='nm',path);
+  return unit==='µm'?1:0.001;
+ };
+ const answer=submission.answer;
+ const answerScale=lengthScale(answer?.unit,'submission.answer.unit');
+ const answerUm=number(answer.value,0,1e9,'submission.answer.value')*answerScale;
+ const steps=list(submission.steps,0,64,'submission.steps').map((step,i)=>{
+  check(typeof step==='string'&&/^[A-Z][A-Z0-9/-]{0,15}$/.test(step),'submission.steps['+i+']');
+  return step;
+ });
+ const curve=submission.curve,curveScale=lengthScale(curve?.lengthUnit,'submission.curve.lengthUnit');
+ check(curve.timeUnit==='s'||curve.timeUnit==='min','submission.curve.timeUnit');
+ const timeScale=curve.timeUnit==='s'?1:60;
+ const end=assignment.inputs.t.value;
+ let previous=-1, sumSquares=0;
+ const points=list(curve.points,3,2000,'submission.curve.points');
+ const rows=points.map((point,i)=>{
+  const field='submission.curve.points['+i+']';
+  check(Array.isArray(point)&&point.length===2,field);
+  let timeS=number(point[0],0,1e6,field+'[0]')*timeScale;
+  const lengthUm=number(point[1],0,1e9,field+'[1]')*curveScale;
+  const last=i===points.length-1;
+  if(last&&Math.abs(timeS-end)<=8*Number.EPSILON*end)timeS=end;
+  check(timeS>previous&&(i!==0||timeS===0)&&(last?timeS===end:timeS<end),field+'[0]');
+  previous=timeS;
+  const expected=Math.sqrt(timeS/end);
+  const normalized=lengthUm/reference.lengthUm;
+  sumSquares+=(normalized-expected)**2;
+  return {timeS,lengthUm,normalized,expected};
+ });
+ const differenceUm=Math.abs(answerUm-reference.lengthUm);
+ const rms=Math.sqrt(sumSquares/rows.length);
+ const missing=assignment.steps.findIndex((step,i)=>steps[i]!==step);
+ const firstMismatch=missing>=0?missing+1:steps.length>assignment.steps.length?assignment.steps.length+1:null;
+ const toleranceRoundoff=8*Number.EPSILON*Math.max(reference.lengthUm,reference.toleranceUm);
+ const criteria=[
+  {id:'answer',passed:differenceUm<=reference.toleranceUm+toleranceRoundoff,weight:40,unit:'µm',
+   observed:answerUm,expected:reference.lengthUm,error:differenceUm,limit:reference.toleranceUm},
+  {id:'shape',passed:rms<=assignment.criteria.shapeRms+8*Number.EPSILON,weight:35,unit:'1',
+   error:rms,limit:assignment.criteria.shapeRms},
+  {id:'steps',passed:firstMismatch===null,weight:25,observed:steps,expected:assignment.steps,firstMismatch}
+ ];
+ const score=criteria.reduce((sum,c)=>sum+(c.passed?c.weight:0),0);
+ const conditions={format:labGradingFormat,teacher:teacher.conditions,submission:{
+  format:labSubmissionFormat,student,assignment:assignment.id,answer:{value:answer.value,unit:answer.unit},
+  steps,curve:{timeUnit:curve.timeUnit,lengthUnit:curve.lengthUnit,points}}};
+ return {format:labGradingResultFormat,conditions,student,assignment:assignment.id,criteria,score,rows};
+}
+
+if(typeof module!=='undefined')module.exports={gradeLabSubmission};
+
+'use strict';
+
+courseLab({
+ name:'labGrading',title:'Проверка лабораторной работы|Lab submission grading|实验作业评分',
+ hint:'Откройте настройки варианта преподавателя и работу студента в одном файле. Итоговый JSON содержит баллы и причины расхождений.|Open the teacher variant settings and student submission in one file. The result JSON includes scores and discrepancies.|在同一个文件中打开教师变体设置及学生作业。结果 JSON 包含分数及偏差。',
+ fields:[['spec','Пакет проверки · JSON|Grading package · JSON|评分包 · JSON',"{\n  \"format\":\"VLSI.lab-grading/1\",\n  \"teacher\":{\n    \"format\":\"VLSI.assignment-variants/1\",\n    \"source\":{\"id\":\"diffusion-lesson\",\"revision\":1},\n    \"template\":{\n      \"title\":\"\u0423\u0447\u0435\u0431\u043d\u0430\u044f \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u044f\",\n      \"question\":\"\u041e\u0446\u0435\u043d\u0438\u0442\u0435 \u0433\u043b\u0443\u0431\u0438\u043d\u0443 \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438 \u043f\u0440\u0438 D = {D} cm\u00b2/s \u0438 t = {t} s.\",\n      \"steps\":[\"GRID\",\"SUBSTR\",\"DIFFUSE\"]\n    },\n    \"parameters\":{\n      \"D\":{\"unit\":\"cm\u00b2/s\",\"values\":[5e-13,1e-12,2e-12]},\n      \"t\":{\"unit\":\"s\",\"values\":[25,100,225]}\n    },\n    \"rules\":{\"minLengthUm\":0.12,\"maxLengthUm\":0.32},\n    \"variant\":{\"seed\":73,\"number\":2},\n    \"grading\":{\"absoluteUm\":0.002,\"relativePct\":1,\"shapeRms\":0.02}\n  },\n  \"submission\":{\n    \"format\":\"VLSI.assignment-submission/1\",\n    \"student\":\"practice-07\",\n    \"assignment\":\"diffusion-lesson-1-73-2\",\n    \"answer\":{\"value\":142,\"unit\":\"nm\"},\n    \"steps\":[\"GRID\",\"SUBSTR\",\"DIFFUSE\"],\n    \"curve\":{\"timeUnit\":\"s\",\"lengthUnit\":\"nm\",\"points\":[[0,0],[25,71],[50,100],[75,122],[100,142]]}\n  }\n}\n"]],
+ file:'spec',fileLimit:labGradingLimit,
+ setup({id,calculate,invalidate}){
+  const spec=$(id('spec')),files=document.createElement('div');
+  files.className='measureTools';
+  for(const [key,title] of [
+   ['teacher','Пакет преподавателя|Teacher package|教师包'],
+   ['submission','Работа студента|Student submission|学生作业']
+  ]){
+   const label=document.createElement('label'),picker=document.createElement('input');
+   label.textContent=labText(title);
+   picker.id='labGradingOpen'+(key==='teacher'?'Teacher':'Submission');
+   picker.type='file';picker.accept='.json';
+   label.append(picker);files.append(label);
+   picker.onchange=async()=>{
+    const file=picker.files[0];
+    if(!file)return;
+    invalidate();
+    try{
+     if(file.size>48000)throw new RangeError(key+'.size');
+     const raw=await file.text();
+     if(!spec.isConnected||picker.files[0]!==file)return;
+     const item=JSON.parse(raw.replace(/^\uFEFF/,''));
+     const input=reliabilityInput.readReport(spec.value,labGradingFormat,labGradingResultFormat,labGradingLimit);
+     input[key]=key==='teacher'?generateAssignmentVariant(raw).conditions:item;
+     spec.value=JSON.stringify(input,null,2);calculate();
+    }catch(error){
+     if(!spec.isConnected||picker.files[0]!==file)return;
+     invalidate();
+     $('sheetError').textContent=error instanceof RangeError?error.message:key+'.JSON';
+    }
+   };
+  }
+  $('sheetFile').after(files);
+ },
+ run({spec}){return {...gradeLabSubmission(spec),input:undefined}},
+ view(r){
+  const t=labText;
+  const answer=r.criteria[0],shape=r.criteria[1],steps=r.criteria[2];
+  const describe=(criterion,title,details)=>'<li data-criterion="'+criterion.id+
+   '" data-passed="'+criterion.passed+'"><strong>'+title+' · '+(criterion.passed?criterion.weight:0)+
+   '/'+criterion.weight+'</strong><p>'+esc(details)+'</p></li>';
+  const mismatch=steps.firstMismatch;
+  const shown=steps.passed?steps.expected.join(' → '):t('Шаг|Step|步骤')+' '+mismatch+
+   '. '+t('Ожидалось|Expected|预期')+' '+(steps.expected[mismatch-1]??'∅')+
+   ', '+t('получено|received|实际')+' '+(steps.observed[mismatch-1]??'∅')+'.';
+  return '<div id="labGradingSummary" data-score="'+r.score+'">'+labMetrics({
+   [t('Работа|Assignment|作业')]:r.assignment,[t('Баллы|Score|分数')]:r.score+'/100'
+  })+'</div><ul id="labGradingCriteria">'+
+   describe(answer,t('Ответ|Answer|答案'),t('Абсолютная ошибка|Absolute error|绝对误差')+
+    ' '+fmt(answer.error)+' µm · '+t('Допуск|Limit|容差')+' '+fmt(answer.limit)+' µm')+
+   describe(shape,t('Форма кривой|Curve shape|曲线形状'),'RMS '+fmt(shape.error)+
+    ' · '+t('Допуск|Limit|容差')+' '+fmt(shape.limit))+
+   describe(steps,t('Порядок операций|Operation sequence|工序顺序'),shown)+'</ul>';
  }
 });
 

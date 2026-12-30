@@ -27,10 +27,17 @@ courseLab({
     [t('Допуск|Tolerance|容差')+' · µm']:r.reference.toleranceUm
    })+'</div><p>'+esc(a.question)+'</p><p>'+esc(a.steps.join(' → '))+'</p>'+
    '<button id="assignmentVariantStudent">'+t('Задание студенту · JSON|Student assignment · JSON|学生作业 · JSON')+' ↓</button> '+
-   '<button id="assignmentVariantTeacher">'+t('Пакет преподавателя · JSON|Teacher package · JSON|教师包 · JSON')+' ↓</button>';
+   '<button id="assignmentVariantTeacher">'+t('Пакет преподавателя · JSON|Teacher package · JSON|教师包 · JSON')+' ↓</button> '+
+   '<button id="assignmentVariantSubmission">'+t('Бланк ответа · JSON|Submission template · JSON|作答模板 · JSON')+' ↓</button>';
  },
  mount(r){
   $('assignmentVariantStudent').onclick=()=>download('assignment-'+r.assignment.id+'.json',JSON.stringify(r.assignment,null,2),'application/json');
   $('assignmentVariantTeacher').onclick=()=>download('teacher-'+r.assignment.id+'.json',JSON.stringify(r,null,2),'application/json');
+  $('assignmentVariantSubmission').onclick=()=>{
+   const {id,inputs}=r.assignment,end=inputs.t.value;
+   const template={format:labSubmissionFormat,student:'',assignment:id,answer:{value:null,unit:'µm'},
+    steps:[],curve:{timeUnit:'s',lengthUnit:'µm',points:[[0,null],[end/2,null],[end,null]]}};
+   download('submission-'+id+'.json',JSON.stringify(template,null,2),'application/json');
+  };
  }
 });

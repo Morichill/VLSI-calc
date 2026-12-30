@@ -126,6 +126,7 @@ jobs:
           python tests/preliminary_forecast.py
           python tests/lesson_comparison.py
           python tests/assignment_variants.py
+          python tests/lab_grading.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs
