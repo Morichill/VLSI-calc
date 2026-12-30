@@ -7,4 +7,8 @@ contextBridge.exposeInMainWorld('studioDesktop',{
   pickExternalSolver:()=>ipcRenderer.invoke('vlsi-solver-select'),
   runExternalSolver:(job,bundled)=>ipcRenderer.invoke('vlsi-solver-run',job,bundled),
   cancelExternalSolver:()=>ipcRenderer.send('vlsi-solver-cancel'),
+  beginTabularExport:(name,format)=>ipcRenderer.invoke('vlsi-export-begin',name,format),
+  appendTabularExport:(id,bytes)=>ipcRenderer.invoke('vlsi-export-append',id,bytes),
+  finishTabularExport:id=>ipcRenderer.invoke('vlsi-export-finish',id),
+  cancelTabularExport:id=>ipcRenderer.invoke('vlsi-export-cancel',id),
 });

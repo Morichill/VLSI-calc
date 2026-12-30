@@ -1,0 +1,5 @@
+{
+  "format":"VLSI.tabular-export/1",
+  "writing":{"format":"csv","chunkRows":16,"cancel":"discard"},
+  "measurement":{"points":1024,"startUm":0,"stepUm":0.001,"scaleCm3":1000000000000000,"lengthUm":0.2}
+}

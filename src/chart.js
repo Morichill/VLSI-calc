@@ -199,26 +199,30 @@ function outFile(r){
   }
   return rows.join('\r\n')+'\r\n';
 }
-// Preserve CRLF boundaries across chunks and omit the final newline.
-function profileCSV(plots,electrical=false){
+function profileTable(plots,electrical=false){
   const keys=Object.keys(units);
-  const parts=[],rows=[electrical?['stage','depth_um',...keys].join(','):'plot,line,material,depth_um,species,total_cm-3,active_cm-3'];
-  function flush(){
-    parts.push(new Blob([parts.length?'\r\n':'',rows.join('\r\n')]));
-    rows.length=0;
-  }
-  function add(fields){
-    rows.push(fields.join(','));
-    if(rows.length===512)flush();
-  }
-  plots.forEach((r,j)=>{
-    if(electrical){
-      if(r.electric&&!(r.electric.flags&2))for(let i=r.no;i<r.x.length;i++){
-        add([j+1,r.x[i],...keys.map(k=>r.electric[k][i-r.no])]);
+  const usable=r=>r.electric&&!(r.electric.flags&2);
+  const header=electrical?['stage','depth_um',...keys]:
+   ['plot','line','material','depth_um','species','total_cm-3','active_cm-3'];
+  const total=plots.reduce((sum,r)=>sum+(electrical?(usable(r)?r.x.length-r.no:0):r.x.length*r.curves.length),0);
+  function* rows(){
+    for(const [j,r] of plots.entries()){
+      if(electrical){
+        if(usable(r))for(let i=r.no;i<r.x.length;i++){
+          yield [j+1,r.x[i],...keys.map(k=>r.electric[k][i-r.no])];
+        }
+      }else{
+        for(const [i,x] of r.x.entries())for(const c of r.curves){
+          yield [j+1,r.line,i<r.no?'SiO2':'Si',x,c.symbol,c.y[i],c.active[i]];
+        }
       }
-    }else r.x.forEach((x,i)=>r.curves.forEach(c=>add([j+1,r.line,i<r.no?'SiO2':'Si',x,c.symbol,c.y[i],c.active[i]])));
-  });
-  if(rows.length)flush();
+    }
+  }
+  return {header,rows,total};
+}
+function profileCSV(plots,electrical=false){
+  const {header,rows}=profileTable(plots,electrical);
+  const parts=Array.from(tabularChunks(header,rows()),chunk=>new Blob([chunk.text]));
   return new Blob(parts,{type:'text/csv;charset=utf-8'});
 }
 $('export').onclick=()=>{
@@ -226,7 +230,8 @@ $('export').onclick=()=>{
   const stem=fileName.replace(/\.ice$/i,'');
   const actions=[['CSV · '+tr('csv'),()=>{
     download(stem+'.csv',profileCSV(result.plots),'text/csv');
-  }],['OUT · '+tr('out'),()=>download(stem+'.out',outFile(current))]];
+  }],['OUT · '+tr('out'),()=>download(stem+'.out',outFile(current))],
+   [labText('Потоковый экспорт CSV / TSV|Stream CSV / TSV|流式导出 CSV / TSV'),()=>showProfileStream(stem,result.plots),true]];
   if($('canvas').querySelector('svg'))actions.push(['SVG · '+tr('svg'),()=>{
     const svg=$('canvas').firstElementChild.cloneNode(true);
     svg.querySelector('#cursor')?.remove();
@@ -244,7 +249,11 @@ $('export').onclick=()=>{
   result.saved.forEach(s=>actions.push([s.name,()=>download(s.name,s.text??outFile(s.plot))]));
   dialog(tr('export'),'<label>'+labText('Формат для проверки|Format for review|评审格式')+' <select id="rvFormat">'+actions.map(([label],i)=>opt(String(i),label)).join('')+'</select></label>'+actions.map(([label])=>'<button class="choice">'+icon('download')+esc(label)+'</button>').join(''));
   const choices=$('content').querySelectorAll('button.choice');
-  choices.forEach((b,i)=>b.onclick=()=>{actions[i][1]();$('dialog').close()});
+  choices.forEach((b,i)=>b.onclick=()=>{
+   const [,action,opensDialog]=actions[i];
+   action();
+   if(!opensDialog)$('dialog').close();
+  });
   $('rvFormat').onchange=()=>choices.forEach((b,i)=>b.setAttribute('aria-current',String(i===+$('rvFormat').value)));
   $('rvFormat').onchange();
 };

@@ -6,7 +6,9 @@ const compact=!process.argv.includes('--vlsi-full')&&(process.argv.includes('--v
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
+const {randomUUID}=require('node:crypto');
 const {runExternalJob}=require('./externalRun.cjs');
+const {openAtomicExport}=require('./atomicExport.cjs');
 const url=pathToFileURL(path.join(__dirname,'ICECREM.html')).href;
 app.setName('VLSI Studio');
 app.setAppUserModelId('Morichill.VLSIStudio');
@@ -14,6 +16,7 @@ const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
 let primary,ready=false,screenLocked=false,restoreAfterUnlock=false;
 const queue=[];
 let selectedSolver,externalJob;
+let tabularExport;
 function trustedSheet(event){
   return event.sender===primary?.webContents&&event.senderFrame?.url===url&&
     event.senderFrame===event.sender.mainFrame;
@@ -44,6 +47,52 @@ function externalHandlers(){
   });
   ipcMain.on('vlsi-solver-cancel',event=>{if(trustedSheet(event))externalJob?.abort()});
   app.on('before-quit',()=>externalJob?.abort());
+}
+function tabularExportHandlers(){
+ const owned=(event,id)=>trustedSheet(event)&&tabularExport?.id===id?tabularExport:null;
+ ipcMain.handle('vlsi-export-begin',async(event,filename,format)=>{
+  if(!trustedSheet(event))return {error:'export.unavailable'};
+  if(tabularExport)return {error:'export.busy'};
+  if(!['csv','tsv'].includes(format)||typeof filename!=='string'||filename.length>160||
+     /[\x00-\x1f<>:"/\\|?*]/.test(filename)||!filename.endsWith('.'+format))return {error:'export.filename'};
+  const job=tabularExport={id:randomUUID(),writer:null};
+  try{
+   const choice=await dialog.showSaveDialog(primary,{defaultPath:filename,filters:[{name:format.toUpperCase(),extensions:[format]}]});
+   if(choice.canceled||!trustedSheet(event)||tabularExport!==job){
+    if(tabularExport===job)tabularExport=null;
+    return {cancelled:true};
+   }
+   job.writer=await openAtomicExport(choice.filePath);
+   if(tabularExport!==job){await job.writer.abort();return {cancelled:true}}
+   return {id:job.id};
+  }catch(error){
+   if(tabularExport===job)tabularExport=null;
+   return {error:error.code??error.message};
+  }
+ });
+ for(const [operation,method] of [['append','append'],['finish','finish'],['cancel','abort']]){
+  ipcMain.handle('vlsi-export-'+operation,async(event,id,chunk)=>{
+   const job=owned(event,id);
+   if(!job?.writer)return {error:'export.unavailable'};
+   try{
+    const result=await job.writer[method](chunk);
+    if(operation==='finish'||(operation==='cancel'&&result)){
+     if(tabularExport===job)tabularExport=null;
+    }
+    return operation==='cancel'?{cancelled:result}:{bytes:result};
+   }catch(error){
+    try{if(await job.writer.abort()&&tabularExport===job)tabularExport=null}catch{}
+    return {error:error.code??error.message};
+   }
+  });
+ }
+ app.on('before-quit',event=>{
+  if(!tabularExport)return;
+  const job=tabularExport;tabularExport=null;
+  if(!job.writer)return;
+  event.preventDefault();
+  job.writer.abort().catch(()=>{}).finally(()=>app.quit());
+ });
 }
 function enqueue(argv,cwd){
   const file=argv.slice(1).find(s=>!s.startsWith('-')&&/\.vlsi$/i.test(s));
@@ -81,6 +130,7 @@ else{
   });
   app.whenReady().then(()=>{
     externalHandlers();
+    tabularExportHandlers();
     Menu.setApplicationMenu(null);
     const local=session.defaultSession;
     local.setPermissionRequestHandler((wc,p,cb)=>cb(false));
