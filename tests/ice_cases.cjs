@@ -55,6 +55,12 @@ assert.deepEqual(Buffer.from(ctx.iceEncode(decoded.text,'cp1252')),Buffer.from(w
 assert.deepEqual(Buffer.from(ctx.iceEncode('Яё','cp1251')),Buffer.from([0xdf,0xb8]));
 assert.deepEqual(Buffer.from(ctx.iceEncode('Яё','cp866')),Buffer.from([0x9f,0xf1]));
 assert.throws(()=>ctx.iceEncode('硅','cp1251'),{message:'U+7845'});
+assert.equal(ctx.decodeIceFile(new Uint8Array([0xdf,0x20,0xb8])),'Я ё');
+assert.equal(ctx.decodeIceFile(new Uint8Array([0xdf,0xb8]),'cp1251'),'Яё');
+assert.equal(ctx.decodeIceFile(new Uint8Array([0x9f,0xf1]),'cp866'),'Яё');
+assert.equal(ctx.decodeIceFile(new Uint8Array([0xc9,0x80]),'cp1252'),'É€');
+assert.equal(ctx.decodeIceFile(Buffer.from('\uFEFFОбразец 硅')),'Образец 硅');
+assert.equal(ctx.decodeIceFile(new Uint8Array([0xdf]),'utf8'),'�');
 const implied='GRID "note" DXSI=.01um XMAX=2um\nTITLE TITLE "old lot"\nPLOT';
 const impliedRead=ctx.winRead(implied);
 assert.equal(impliedRead.errors.length,0);

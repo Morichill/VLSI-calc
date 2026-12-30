@@ -997,3 +997,7 @@ ProcessFileWrite_ writes the packed base group before the active option group. F
 ### Exporting one-byte ICE files
 
 The ICE workshop can now write a checked process as CP1251, CP866 or CP1252 with Win386-style CRLF. Formatting uses the packed writer and the selected code page supplies the bytes for names and titles. An unavailable character is identified by its Unicode number before saving. The editable Unicode text is still available for the modern editor. Six native comparisons exercise Cyrillic, box drawing, accented letters and currency signs in TITLE, DATA and PLOT records.
+
+### Opening legacy routes in a project
+
+The route importer now decodes ICE routes and MAC attachments before resolving their dependencies. Auto mode accepts valid UTF-8, including a BOM, then uses CP1251 for byte streams that fail UTF-8 validation. The project dialog can select UTF-8, CP1251, CP866 or CP1252 explicitly. Select a code page if an old one-byte file also happens to be valid UTF-8. Browser tests open routes in all three legacy code pages and check the title in the calculated result. The original reader comparison includes four raw streams with Cyrillic, box drawing and Western European characters.

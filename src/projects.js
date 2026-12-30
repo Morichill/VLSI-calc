@@ -150,12 +150,14 @@ function keepVersion(raw){
   }catch{$('draftNote').textContent=tr('draftError')}
 }
 $('recover').onclick=draftRecoveryDialog;
+let routeFileEncoding='auto';
 async function fileList(chosen){
   const input=Object.create(null);
+  const encoding=routeFileEncoding;
   for(const f of chosen){
     const path=icePath(f.webkitRelativePath?.split('/').slice(1).join('/')||f.name);
     if(Object.hasOwn(input,path)||!path)throw Error(path);
-    input[path]=await f.text();
+    input[path]=/\.(ice|mac)$/i.test(path)?decodeIceFile(await f.arrayBuffer(),encoding):await f.text();
   }
   return input;
 }
@@ -229,7 +231,11 @@ function projectDialog(note=''){
   const list=nodes=>'<ul>'+nodes.map(n=>'<li class="'+(n.missing||n.cycle?'lost':'')+'">'+n.cmd+' · '+esc(n.key)+' — '+
     (n.cycle?tr('cycle'):n.missing?tr('missingFile'):n.generated?tr('generated'):sizeOf(files[n.key]))+(n.children.length?list(n.children):'')+'</li>').join('')+'</ul>';
   dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
-    btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+'</div>'+
+    btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+
+    '<label>'+labText('Кодировка ICE и MAC|ICE and MAC encoding|ICE 与 MAC 编码')+' <select id="routeFileEncoding">'+
+    opt('auto',labText('Авто · UTF-8 или CP1251|Auto · UTF-8 or CP1251|自动 · UTF-8 或 CP1251'))+
+    ['utf8',...Object.keys(iceCodePages)].map(key=>opt(key,key==='utf8'?'UTF-8':key.toUpperCase())).join('')+
+    '</select></label></div>'+
     '<p>'+tr('dataHint')+'</p><div class="actions"><input id="routeName" value="'+esc(fileName)+'">'+btn('renameTab','rename')+btn('closeTab','closeTab')+'</div>'+
     '<h3>'+tr('dependency')+' · '+(bytesOf($('editor').value)+Object.values(files).reduce((s,v)=>s+bytesOf(v),0)).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount')+'</h3><div id="deps"><b>'+esc(fileName)+'</b> · '+sizeOf($('editor').value)+list(deps)+
     Object.keys(files).filter(k=>!all.some(d=>d.key===k)).map(k=>'<div>'+esc(k)+' · '+sizeOf(files[k])+'</div>').join('')+'</div>'+
@@ -238,6 +244,8 @@ function projectDialog(note=''){
     '<h3>'+tr('recent')+'</h3>'+recent.map((r,i)=>'<button class="choice" data-recent="'+i+'">'+esc(r.name)+' · '+new Date(r.date).toLocaleString()+'</button>').join('')+
     '<div class="actions"><label><input id="autoSave" type="checkbox" '+(automatic?'checked':'')+'>'+tr('draft')+'</label>'+btn('openDrafts','drafts')+btn('clearRecent','clearHistory')+btn('clearDraft','discardDraft')+'</div>');
   $('writeProject').parentNode.insertAdjacentHTML('afterend',btn('journal','journal'));
+  $('routeFileEncoding').value=routeFileEncoding;
+  $('routeFileEncoding').onchange=e=>{routeFileEncoding=e.target.value};
   $('journal').onclick=journalDialog;
   $('writeProject').onclick=()=>{
     projectName=$('projectName').value.trim()||'ICECREM';

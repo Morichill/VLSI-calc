@@ -443,6 +443,13 @@ def verify():
         'LONGNAME0 "arg"\r\n',
     ]
     inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in implied_arguments)
+    legacy_route_imports=[
+        ('cp1251', 'TITLE TITLE="Пластина №7"\r\nGRID DXSI=.02um XMAX=2um\r\nPLOT\r\n'),
+        ('cp866', 'TITLE TITLE="Отжиг ё ║"\r\nSUBSTR ELEM=Boron CONC=1e15\r\nPLOT\r\n'),
+        ('cp1252', 'TITLE TITLE="Étalon – série µ"\r\nPLOT SCREEN=TRUE\r\n'),
+        ('cp1251', '* Отжиг №7\r\nPRINT ALL=TRUE\r\n'),
+    ]
+    inputs.extend(dict(text=s.encode(page).decode('latin1'),legacyEOF=True) for page,s in legacy_route_imports)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

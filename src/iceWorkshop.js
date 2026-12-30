@@ -5,6 +5,15 @@ function iceBytes(hex){
 }
 const iceCodePages={cp1251:'windows-1251',cp866:'ibm866',cp1252:'windows-1252'};
 
+function decodeIceFile(bytes,encoding='auto'){
+ if(encoding==='utf8')return new TextDecoder().decode(bytes);
+ if(encoding==='auto'){
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+  catch{return new TextDecoder(iceCodePages.cp1251).decode(bytes)}
+ }
+ return new TextDecoder(iceCodePages[encoding]??iceCodePages.cp1251).decode(bytes);
+}
+
 function iceEncode(text,encoding){
  if(!Object.hasOwn(iceCodePages,encoding))throw new RangeError('encoding');
  const bytes=Uint8Array.from({length:256},(_,i)=>i);
