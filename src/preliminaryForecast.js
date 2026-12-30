@@ -56,14 +56,12 @@ function solvePreliminaryForecast(raw){
  const conditions=readPreliminaryForecast(raw),{experiment,prediction}=conditions;
  if(!prediction)throw new RangeError('prediction');
  const models=typeof module==='undefined'?lessonModels:require('./lessonModels');
+ const {lessonAxisUnit:axisUnit,lessonGrid:grid}=typeof module==='undefined'?
+  {lessonAxisUnit,lessonGrid}:require('./lessonNumerics');
  const {mode,start,end,intervals}=experiment;
  const [,xLabel,yLabel,lo,hi,fixed,formula,model]=models[mode];
- const axisUnit=label=>label.slice(label.lastIndexOf('(')+1,-1);
  const units={x:axisUnit(xLabel),y:axisUnit(yLabel)};
- const rows=Array.from({length:intervals+1},(_,i)=>{
-  const x=i===intervals?end:start+(end-start)*(i/intervals);
-  return {x,y:model(x),xUnit:units.x,yUnit:units.y};
- });
+ const rows=grid(start,end,intervals).map(x=>({x,y:model(x),xUnit:units.x,yUnit:units.y}));
  const trend=preliminaryForecastTrend(rows);
  const changed=Object.keys(experiment).filter(key=>experiment[key]!==prediction.experiment[key]);
  return {format:preliminaryForecastResult,conditions,model:{xLabel,yLabel,lo,hi,fixed,formula,units},
