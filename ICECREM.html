@@ -78105,6 +78105,123 @@ function assignmentDiffusionLength(diffusionCm2PerS,timeS){
 if(typeof module!=='undefined')module.exports=assignmentDiffusionLength;
 
 'use strict';
+
+const assignmentVariantFormat='VLSI.assignment-variants/1';
+const assignmentTeacherFormat='VLSI.assignment-teacher/1';
+const assignmentVariantBytes=192000;
+
+function assignmentVariantText(value,path){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ schema.check(typeof value==='string'&&value.trim().length>0&&value.length<=1500&&
+  !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value),path);
+ return value;
+}
+
+function readAssignmentVariants(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,number,list,source,readReport}=schema;
+ const input=readReport(raw,assignmentVariantFormat,assignmentTeacherFormat,assignmentVariantBytes);
+ const template=input.template;
+ const title=assignmentVariantText(template?.title,'template.title');
+ const question=assignmentVariantText(template.question,'template.question');
+ check(question.includes('{D}')&&question.includes('{t}'),'template.question');
+ const steps=list(template.steps,1,24,'template.steps').map((step,i)=>{
+  check(typeof step==='string'&&/^[A-Z][A-Z0-9/-]{0,15}$/.test(step),'template.steps['+i+']');
+  return step;
+ });
+ function axis(key,unit,min,max){
+  const field='parameters.'+key,value=input.parameters?.[key];
+  check(value?.unit===unit,field+'.unit');
+  const values=list(value.values,1,64,field+'.values').map((v,i)=>number(v,min,max,field+'.values['+i+']'));
+  check(new Set(values).size===values.length,field+'.values');
+  return {unit,values:values.sort((a,b)=>a-b)};
+ }
+ const parameters={D:axis('D','cm²/s',1e-18,1e-5),t:axis('t','s',1,1e6)};
+ const min=number(input.rules?.minLengthUm,0,1e6,'rules.minLengthUm');
+ const max=number(input.rules.maxLengthUm,min,1e6,'rules.maxLengthUm');
+ const seed=input.variant?.seed,index=input.variant?.number;
+ check(Number.isSafeInteger(seed)&&seed>=0&&seed<=0xffffffff,'variant.seed');
+ check(Number.isInteger(index)&&index>0&&index<=4096,'variant.number');
+ const grading={
+  absoluteUm:number(input.grading?.absoluteUm,0,1e6,'grading.absoluteUm'),
+  relativePct:number(input.grading.relativePct,0,100,'grading.relativePct'),
+  shapeRms:number(input.grading.shapeRms,0,1,'grading.shapeRms')
+ };
+ return {format:assignmentVariantFormat,source:source(input.source),template:{title,question,steps},
+  parameters,rules:{minLengthUm:min,maxLengthUm:max},variant:{seed,number:index},grading};
+}
+
+function generateAssignmentVariant(raw){
+ const p=readAssignmentVariants(raw),{variant,rules,source,template}=p;
+ const evaluate=typeof module==='undefined'?assignmentDiffusionLength:require('./assignmentPhysics');
+ const accepted=[];
+ for(const D of p.parameters.D.values)for(const t of p.parameters.t.values){
+  const lengthUm=evaluate(D,t);
+  if(lengthUm>=rules.minLengthUm&&lengthUm<=rules.maxLengthUm)accepted.push({D,t,lengthUm});
+ }
+ if(!accepted.length)throw new RangeError('rules.noPhysicalVariant');
+ if(variant.number>accepted.length)throw new RangeError('variant.number');
+ // Fisher–Yates with fixed 32-bit arithmetic. The same seed and sorted inputs give the same order.
+ let state=variant.seed;
+ for(let i=accepted.length-1;i>0;i--){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  const j=Math.floor(state*(i+1)/4294967296);
+  [accepted[i],accepted[j]]=[accepted[j],accepted[i]];
+ }
+ const {D,t,lengthUm}=accepted[variant.number-1];
+ const id=source.id+'-'+source.revision+'-'+variant.seed+'-'+variant.number;
+ const assignment={format:'VLSI.assignment-student/1',id,source,title:template.title,
+  question:template.question.replaceAll('{D}',String(D)).replaceAll('{t}',String(t)),
+  inputs:{D:{value:D,unit:'cm²/s'},t:{value:t,unit:'s'}},steps:template.steps,criteria:p.grading};
+ const rows=Array.from({length:5},(_,i)=>{
+  const timeS=t*i/4;
+  return {timeS,lengthUm:evaluate(D,timeS),timeUnit:'s',lengthUnit:'µm'};
+ });
+ return {format:assignmentTeacherFormat,conditions:p,assignment,
+  counts:{tested:p.parameters.D.values.length*p.parameters.t.values.length,accepted:accepted.length},
+  reference:{lengthUm,toleranceUm:Math.max(p.grading.absoluteUm,lengthUm*p.grading.relativePct/100)},rows};
+}
+
+if(typeof module!=='undefined')module.exports={generateAssignmentVariant};
+
+'use strict';
+
+courseLab({
+ name:'assignmentVariants',title:'Конструктор вариантов задания|Assignment variant generator|作业变体生成器',
+ hint:'Задайте сетки коэффициента диффузии и времени, диапазон допустимых глубин, зерно и номер. Сохраните пакет преподавателя или задание без эталона.|Set diffusion and time grids, allowed depths, seed and variant number. Save the teacher package or the assignment without its answer key.|设置扩散系数和时间网格、允许深度、种子及变体编号。保存教师包或不含答案的作业。',
+ fields:[['spec','Параметры задания · JSON|Assignment settings · JSON|作业参数 · JSON',"{\n  \"format\":\"VLSI.assignment-variants/1\",\n  \"source\":{\"id\":\"diffusion-lesson\",\"revision\":1},\n  \"template\":{\n    \"title\":\"\u0423\u0447\u0435\u0431\u043d\u0430\u044f \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u044f\",\n    \"question\":\"\u041e\u0446\u0435\u043d\u0438\u0442\u0435 \u0433\u043b\u0443\u0431\u0438\u043d\u0443 \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438 \u043f\u0440\u0438 D = {D} cm\u00b2/s \u0438 t = {t} s.\",\n    \"steps\":[\"GRID\",\"SUBSTR\",\"DIFFUSE\"]\n  },\n  \"parameters\":{\n    \"D\":{\"unit\":\"cm\u00b2/s\",\"values\":[5e-13,1e-12,2e-12]},\n    \"t\":{\"unit\":\"s\",\"values\":[25,100,225]}\n  },\n  \"rules\":{\"minLengthUm\":0.12,\"maxLengthUm\":0.32},\n  \"variant\":{\"seed\":73,\"number\":2},\n  \"grading\":{\"absoluteUm\":0.002,\"relativePct\":1,\"shapeRms\":0.02}\n}\n"]],
+ file:'spec',fileLimit:assignmentVariantBytes,
+ run({spec}){
+  try{return {...generateAssignmentVariant(spec),input:undefined}}
+  catch(error){
+   if(error.message==='rules.noPhysicalVariant')throw new RangeError(labText(
+    'В заданном диапазоне глубин нет допустимых комбинаций.|No combinations meet the depth bounds.|指定深度范围内没有可行组合。')+' '+error.message);
+   if(error.message==='variant.number')throw new RangeError(labText(
+    'Проверьте номер среди допустимых вариантов.|Check the number of the available variant.|请检查可用变体的编号。')+' '+error.message);
+   throw error;
+  }
+ },
+ view(r){
+  const t=labText,{assignment:a,conditions:p}=r;
+  return '<div id="assignmentVariantSummary" data-number="'+p.variant.number+'" data-accepted="'+r.counts.accepted+
+   '" data-tested="'+r.counts.tested+'" data-reference="'+r.reference.lengthUm+'">'+labMetrics({
+    [t('Вариант|Variant|变体')]:p.variant.number,[t('Зерно|Seed|种子')]:p.variant.seed,
+    [t('Допустимые|Accepted|可行组合')]:r.counts.accepted+'/'+r.counts.tested,
+    'D · cm²/s':a.inputs.D.value,'t · s':a.inputs.t.value,
+    [t('Допустимые глубины|Allowed depths|允许深度')+' · µm']:p.rules.minLengthUm+' … '+p.rules.maxLengthUm,
+    [t('Эталон|Reference|参考值')+' · µm']:r.reference.lengthUm,
+    [t('Допуск|Tolerance|容差')+' · µm']:r.reference.toleranceUm
+   })+'</div><p>'+esc(a.question)+'</p><p>'+esc(a.steps.join(' → '))+'</p>'+
+   '<button id="assignmentVariantStudent">'+t('Задание студенту · JSON|Student assignment · JSON|学生作业 · JSON')+' ↓</button> '+
+   '<button id="assignmentVariantTeacher">'+t('Пакет преподавателя · JSON|Teacher package · JSON|教师包 · JSON')+' ↓</button>';
+ },
+ mount(r){
+  $('assignmentVariantStudent').onclick=()=>download('assignment-'+r.assignment.id+'.json',JSON.stringify(r.assignment,null,2),'application/json');
+  $('assignmentVariantTeacher').onclick=()=>download('teacher-'+r.assignment.id+'.json',JSON.stringify(r,null,2),'application/json');
+ }
+});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],

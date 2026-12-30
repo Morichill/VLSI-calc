@@ -1,0 +1,16 @@
+{
+  "format":"VLSI.assignment-variants/1",
+  "source":{"id":"diffusion-lesson","revision":1},
+  "template":{
+    "title":"Учебная диффузия",
+    "question":"Оцените глубину диффузии при D = {D} cm²/s и t = {t} s.",
+    "steps":["GRID","SUBSTR","DIFFUSE"]
+  },
+  "parameters":{
+    "D":{"unit":"cm²/s","values":[5e-13,1e-12,2e-12]},
+    "t":{"unit":"s","values":[25,100,225]}
+  },
+  "rules":{"minLengthUm":0.12,"maxLengthUm":0.32},
+  "variant":{"seed":73,"number":2},
+  "grading":{"absoluteUm":0.002,"relativePct":1,"shapeRms":0.02}
+}

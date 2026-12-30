@@ -19,6 +19,7 @@ paths = [
     "examples/training/teaching-chain.json",
     "examples/training/preliminary-forecast.json",
     "examples/training/lesson-model-comparison.json",
+    "examples/training/assignment-variants.json",
     "src/batchQueue.js", "examples/batch/oxidation.json",
     "src/adaptiveDiffusion.js", "src/transport.js", "examples/diffusion/closed-boron.json",
     "src/multiSegregation.js", "examples/segregation/moving-stack.json",
