@@ -1,0 +1,49 @@
+{
+  "format": "VLSI.irradiation-lot/1",
+  "source": {"id": "synthetic-threshold-lot", "revision": 1},
+  "lotId": "LOT-DEMO",
+  "measurement": {"id": "threshold-voltage", "unit": "mV"},
+  "irradiation": {
+    "campaign": "dose-200",
+    "dose": 200,
+    "doseUnit": "Gy",
+    "absorber": "SiO2",
+    "doseRate": 0.5,
+    "temperatureK": 298,
+    "biasV": 1,
+    "postDelaySeconds": 3600
+  },
+  "before": {
+    "source": {"id": "demo-threshold-before", "revision": 1},
+    "temperatureK": 298,
+    "biasV": 1,
+    "observations": [
+      {"id": "A01", "value": 480},
+      {"id": "A02", "value": 490},
+      {"id": "A03", "value": 500},
+      {"id": "A04", "value": 510},
+      {"id": "A05", "value": 520},
+      {"id": "A06", "value": 530},
+      {"id": "A07", "value": 540},
+      {"id": "MISSING-POST", "value": 545},
+      {"id": "ONLY-PRE", "value": 499},
+      {"id": "NO-READ", "value": null, "reason": "contact"}
+    ]
+  },
+  "after": {
+    "source": {"id": "demo-threshold-after", "revision": 2},
+    "temperatureK": 298,
+    "biasV": 1,
+    "observations": [
+      {"id": "A04", "value": 522},
+      {"id": "A01", "value": 488},
+      {"id": "A07", "value": 585},
+      {"id": "A06", "value": 540},
+      {"id": "A02", "value": 500},
+      {"id": "ONLY-POST", "value": 499},
+      {"id": "A05", "value": 531},
+      {"id": "A03", "value": 509},
+      {"id": "MISSING-POST", "value": null, "reason": "readout-failed"}
+    ]
+  }
+}

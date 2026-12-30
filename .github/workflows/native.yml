@@ -119,6 +119,7 @@ jobs:
           python tests/tid_drift.py
           python tests/nonuniform_dose.py
           python tests/single_events.py
+          python tests/irradiation_lot.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

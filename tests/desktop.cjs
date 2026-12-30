@@ -192,6 +192,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     const see=page.locator('#singleEventSummary');
     assert(Math.abs(Number(await see.getAttribute('data-rate'))-.001035)<1e-12);
     assert(await page.isEnabled('#singleEventInputs'));
+    await page.click('#irradiationLotLab');
+    const irradiationLot=page.locator('#irradiationLotSummary');
+    assert.equal(await irradiationLot.getAttribute('data-pairs'),'7');
+    assert.equal(await irradiationLot.getAttribute('data-flagged'),'1');
+    assert(await page.isEnabled('#irradiationLotInputs'));
     await page.click('#close');
     await page.click('#qualLab');
     await page.click('#thermalCyclingLab');
