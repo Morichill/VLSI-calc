@@ -210,6 +210,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     const accelerated=page.locator('#acceleratedLifeSummary');
     assert.equal(await accelerated.getAttribute('data-best'),'inverse-power');
     assert(Math.abs(Number(await accelerated.getAttribute('data-b10'))+1000*Math.log(.9))<1e-5);
+    await page.click('#assemblyQualificationLab');
+    assert.equal(await page.locator('#assemblyQualStatus').getAttribute('data-state'),'completed');
+    await page.selectOption('#assemblyQualLot','LOT-B');
+    assert.equal(await page.locator('#assemblyQualStatus').getAttribute('data-state'),'stopped');
+    assert.equal(await page.locator('#assemblyQualMatrix tbody tr').count(),6);
+    assert(await page.isEnabled('#assemblyQualProtocol'));
     await page.click('#qual0Lab');
     for(let i=0;i<5;i++){
       await page.click('#qual'+i+'Lab');

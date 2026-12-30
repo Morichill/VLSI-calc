@@ -21,8 +21,8 @@ const reliabilityInput=(()=>{
   check(Number.isSafeInteger(value.revision)&&value.revision>0,path+'.revision');
   return {id:value.id,revision:value.revision};
  }
- function read(raw,format,resultFormat,resultKey='conditions'){
-  check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=48000,'size');
+ function read(raw,format,resultFormat,resultKey='conditions',maxBytes=48000){
+  check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=maxBytes,'size');
   let input;
   try{input=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
   if(input?.format===resultFormat)input=input[resultKey];

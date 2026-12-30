@@ -36,12 +36,12 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual}){
+function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=48000,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
     if(Array.isArray(v))return '<label>'+t+'<select'+tag+'>'+v.map(([key,s])=>opt(key,labText(s))).join('')+'</select></label>';
-    if(typeof v==='string')return '<label class="labWide">'+t+'<textarea '+tag+' rows="3" maxlength="48000" spellcheck="false">'+esc(v)+'</textarea></label>';
+    if(typeof v==='string')return '<label class="labWide">'+t+'<textarea '+tag+' rows="3" maxlength="'+(k===file?fileLimit:48000)+'" spellcheck="false">'+esc(v)+'</textarea></label>';
     return '<label>'+t+'<input type="number" step="any" required '+tag+' min="'+min+'" max="'+max+'" value="'+(Math.abs(v)>=1e8?v.toExponential():v)+'"></label>';
   });
   dialog(labText(title),'<div class="scienceLab" id="sheetRoot"><small>'+esc(labText(hint))+'</small><div class="labGrid">'+inputs.join('')+
@@ -117,7 +117,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,rad,qual,sort
     dest.parentElement.after(upload);
     upload.onchange=async()=>{
       const f=upload.files[0];if(!f)return;
-      if(f.size>48000){invalidate();$('sheetError').textContent='max 48 kB';return}
+      if(f.size>fileLimit){invalidate();$('sheetError').textContent='max '+fileLimit/1000+' kB';return}
       const content=await f.text();
       if(dest.isConnected&&upload.files[0]===f){dest.value=content;if(manual)invalidate();else calculate()}
     };

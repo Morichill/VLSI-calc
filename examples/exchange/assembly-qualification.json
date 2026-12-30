@@ -1,0 +1,45 @@
+{
+  "format": "VLSI.assembly-qualification/1",
+  "source": {"id": "demo-ceramic-package", "revision": 1},
+  "groups": [{"id": "stress", "role": "test"}, {"id": "reference", "role": "control"}],
+  "stages": [
+    {"id": "baseline", "criteria": [
+      {"group": "stress", "condition": {"id": "initial-check", "temperature": {"value": 25, "unit": "degC"}, "exposure": {"value": 0, "unit": "s"}}, "minObservations": 2, "maxFailures": 0},
+      {"group": "reference", "condition": {"id": "initial-check", "temperature": {"value": 25, "unit": "degC"}, "exposure": {"value": 0, "unit": "s"}}, "minObservations": 1, "maxFailures": 0}
+    ]},
+    {"id": "storage", "criteria": [
+      {"group": "stress", "condition": {"id": "hot-storage", "temperature": {"value": 125, "unit": "degC"}, "exposure": {"value": 24, "unit": "h"}}, "minObservations": 2, "maxFailures": 0},
+      {"group": "reference", "condition": {"id": "room-storage", "temperature": {"value": 25, "unit": "degC"}, "exposure": {"value": 24, "unit": "h"}}, "minObservations": 1, "maxFailures": 0}
+    ]},
+    {"id": "final-read", "criteria": [
+      {"group": "stress", "condition": {"id": "electrical-read", "temperature": {"value": 298.15, "unit": "K"}, "exposure": {"value": 5, "unit": "min"}}, "minObservations": 2, "maxFailures": 0},
+      {"group": "reference", "condition": {"id": "electrical-read", "temperature": {"value": 298.15, "unit": "K"}, "exposure": {"value": 5, "unit": "min"}}, "minObservations": 1, "maxFailures": 0}
+    ]}
+  ],
+  "lots": [
+    {"id": "LOT-A", "observations": [
+      {"stage": "baseline", "group": "stress", "sample": "A1", "outcome": "pass"},
+      {"stage": "baseline", "group": "stress", "sample": "A2", "outcome": "pass"},
+      {"stage": "baseline", "group": "reference", "sample": "C1", "outcome": "pass"},
+      {"stage": "storage", "group": "stress", "sample": "A1", "outcome": "pass"},
+      {"stage": "storage", "group": "stress", "sample": "A2", "outcome": "pass"},
+      {"stage": "storage", "group": "reference", "sample": "C1", "outcome": "pass"},
+      {"stage": "final-read", "group": "stress", "sample": "A1", "outcome": "pass"},
+      {"stage": "final-read", "group": "stress", "sample": "A2", "outcome": "pass"},
+      {"stage": "final-read", "group": "reference", "sample": "C1", "outcome": "pass"}
+    ]},
+    {"id": "LOT-B", "observations": [
+      {"stage": "baseline", "group": "stress", "sample": "B1", "outcome": "pass"},
+      {"stage": "baseline", "group": "stress", "sample": "B2", "outcome": "pass"},
+      {"stage": "baseline", "group": "reference", "sample": "C1", "outcome": "pass"},
+      {"stage": "storage", "group": "stress", "sample": "B1", "outcome": "fail"},
+      {"stage": "storage", "group": "reference", "sample": "C1", "outcome": "pass"},
+      {"stage": "final-read", "group": "stress", "sample": "B1", "outcome": "pass"}
+    ]},
+    {"id": "LOT-C", "observations": [
+      {"stage": "baseline", "group": "stress", "sample": "D1", "outcome": "pass"},
+      {"stage": "baseline", "group": "stress", "sample": "D2", "outcome": "pass"},
+      {"stage": "storage", "group": "stress", "sample": "D1", "outcome": "pass"}
+    ]}
+  ]
+}
