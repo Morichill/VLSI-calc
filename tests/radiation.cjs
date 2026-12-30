@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=k=>fs.readFileSync('src/'+k+'.js','utf8');
 const [path,model,sheets,labels]=Function('$','strings','labCheck',
- ['sortModel','riskSets','qualStats','radPath','radResponse','radLab'].map(read).join('\n')+
+ ['sortModel','riskSets','arrhenius','qualStats','radPath','radResponse','radLab'].map(read).join('\n')+
  ';return [radPath,radResponse,radSheets,radLabels]')(()=>({}),{},(ok,msg)=>{if(!ok)throw RangeError(msg)});
 const names=fs.readFileSync('roadmap/fab/objects.txt','utf8').trim().split(/\r?\n/);
 const close=(x,y,t=1e-8)=>assert(Math.abs(x-y)<=t*Math.max(1e-18,Math.abs(x),Math.abs(y)),x+' vs '+y);

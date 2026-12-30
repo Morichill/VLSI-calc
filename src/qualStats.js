@@ -1,7 +1,7 @@
 'use strict';
 // Right endpoints for the empirical plot. Parametric likelihood uses both endpoints.
 const qualStats=(()=>{
- const ok=labCheck,k=8.617333262e-5,grid=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+ const ok=labCheck,grid=(n,f)=>Array.from({length:n},(_,i)=>f(i));
  const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length;
  const H10=-Math.log(.9);
  function empirical(samples){
@@ -69,12 +69,12 @@ const qualStats=(()=>{
  }
  function fitStress(series){
   ok(series.length>=2&&series.every(a=>a.T>0&&a.time>0&&Number.isFinite(a.T+a.time)));
-  const x=series.map(a=>1/(k*a.T)),y=series.map(a=>Math.log(a.time));
+  const x=series.map(a=>1/(thermalBoltzmannEV*a.T)),y=series.map(a=>Math.log(a.time));
   const u=mean(x),v=mean(y),den=sum(x.map(a=>(a-u)**2));ok(den>0);
   const Ea=sum(x.map((a,j)=>(a-u)*(y[j]-v)))/den;
   return {Ea,intercept:v-Ea*u,residual:Math.max(...x.map((a,j)=>Math.abs(y[j]-v-Ea*(a-u))))};
  }
- const acceleration=(T,ref,Ea)=>Math.exp(Ea/k*(1/ref-1/T));
+ const acceleration=(T,ref,Ea)=>Math.exp(arrheniusLogAcceleration(T,ref,Ea));
  function planning(p){
   const n=Math.ceil(Math.log(.05)/Math.log1p(-p.precision));
   const duration=p.mission/acceleration(p.T,p.useT,p.Ea);
