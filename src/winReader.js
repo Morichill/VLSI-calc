@@ -171,7 +171,8 @@ function winRead(source,{legacyEOF=false}={}){
      if(!['TRUE','FALSE'].includes(v))issue('BOOL',row,line,start,last,value);
      else field.number=+(v==='TRUE');
     }else if(type==='B'){
-     if(v.startsWith('"'))v=v.slice(1,-1);
+     // A quoted combo can terminate at NUL before the closing quote.
+     if(v.startsWith('"'))v=v.slice(1).replace(/"$/,'');
      if(!Object.hasOwn(combos[unit],v))issue('BOX',row,line,start,last,value);
      else{
       field.number=combos[unit][v];

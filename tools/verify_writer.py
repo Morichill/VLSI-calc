@@ -42,6 +42,13 @@ texts=[Path('Icecrem/ex%d.ice'%n).read_text().strip() for n in [7,8,9]]+[
  'PLOT PAPER=TRUE SCREEN=FALSE PLOTFIL="a b.plt"\nSUBSTR ELEM="Boron" ORNT=111 CONC=3e15']+[
  key+value for key in ('TITLE TITLE=', 'DATA FILE=', 'PLOT PLOTFIL=')
  for value in ('"a\0b"', '"a b\0c"', '"a\x0bb"', '"a\x0cb"', '""', 'a\0b')
+]+[
+ 'SUBSTR ELEM="Boron\0discarded" ORNT="111\0discarded"',
+ 'SUBSTR ELEM=" \0discarded"',
+ 'OXIDIZE MODE="Dry oxidation\0discarded" TIME=7min',
+ 'DATA MODE="Save: Internal status file\0discarded" FILE="alt.sta"',
+ 'IMPLANT ELEM="Phosphorus\0discarded" ENERGY=50',
+ 'XMODEL MODE="Dry oxidation\0discarded" MODEL="Power-law oxidation\0discarded" A0=.1um',
 ]
 js="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winWriter'))))"
 got=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(texts).encode()))

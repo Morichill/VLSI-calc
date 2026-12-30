@@ -376,6 +376,18 @@ def verify():
         'TOOLONGNAME='+'a'*99, 'TITLE TOOLONGNAME='
     ]
     inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in eof_lengths)
+    nul_combos=[
+        'SUBSTR ELEM="Boron\0discarded"',
+        'SUBSTR ORNT="111\0discarded"',
+        'SUBSTR ELEM=" \0discarded"',
+        'OXIDIZE MODE="Dry oxidation\0discarded" TIME=7min',
+        'DATA MODE="Save: Internal status file\0discarded" FILE="alt.sta"',
+        'IMPLANT ELEM="Phosphorus\0discarded" ENERGY=50',
+        'XMODEL MODE="Dry oxidation\0discarded" MODEL="Power-law oxidation\0discarded" A0=.1um',
+        'SUBSTR ELEM="Boro\0n"',
+        'OXIDIZE MODE="\0discarded"',
+    ]
+    inputs.extend(dict(text=s+'\r\n',legacyEOF=False) for s in nul_combos)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

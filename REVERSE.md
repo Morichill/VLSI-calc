@@ -953,3 +953,8 @@ ProcessFileWrite_ uses the same Watcom EFG routine as formatted Fortran output. 
 ### ICE file string output · 0.74.65
 
 The original ProcessFileWrite_ strips the opening quote from a quoted value truncated by an embedded NUL. TITLE, DATA FILE and PLOT PLOTFIL now preserve the part before the NUL and write the remaining value with balanced quotes when needed. Vertical tab and form feed alone do not trigger quoting in the original writer. The expanded comparison matches 3805 bytes across 34 process files. The portable writer quotes values containing tabs and writes a quoted empty value when NUL leaves an empty string. Both cases are tested for read-back. The original omits those quotes.
+
+
+### NUL-terminated combo values · 0.74.66
+
+The Win386 reader discards the opening quote and matches the combo against the bytes before the first NUL. The compatible reader now preserves the last character of a truncated choice in substrate dopant and orientation, oxidation mode, DATA mode, implantation dopant, and oxidation model selection. Nine differential inputs cover valid, incomplete and empty choices as well as an option that enables following parameters. The reader corpus covers 565 inputs, 693 commands and 187 packed fields. The writer comparison covers 40 inputs and 4065 bytes, with six added files using normalized combo output.
