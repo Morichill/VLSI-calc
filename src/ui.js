@@ -61,9 +61,28 @@ function download(name,content,type='text/plain'){
   a.href=URL.createObjectURL(blob);
   a.download=name.replace(/^.*[\\/]/,'');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
+let dialogOpener;
 function dialog(label,html){
-  $('dialogTitle').textContent=label;$('content').innerHTML=html;$('dialog').showModal();
+  const modal=$('dialog');
+  if(!modal.open)dialogOpener=document.activeElement;
+  $('dialogTitle').textContent=label;$('content').innerHTML=html;modal.showModal();
+  if(!modal.contains(document.activeElement))$('close').focus({preventScroll:true});
 }
+function keyboardTabStops(root){
+  return [...root.querySelectorAll('button,input,textarea,select,summary,a[href],[tabindex]')]
+   .filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&!el.closest('[inert]')&&
+     el.getClientRects().length&&getComputedStyle(el).visibility==='visible')
+   .sort((a,b)=>(a.tabIndex||Infinity)-(b.tabIndex||Infinity));
+}
+$('dialog').addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey)return;
+  const tabs=keyboardTabStops(event.currentTarget);
+  if(!tabs.length)return;
+  const reverse=event.shiftKey;
+  const edge=reverse?tabs[0]:tabs.at(-1),next=reverse?tabs.at(-1):tabs[0];
+  if(edge!==document.activeElement&&tabs.includes(document.activeElement))return;
+  event.preventDefault();next.focus();
+});
 // Only the active visualization owns a playback callback. Replacing the
 // dialog drops it even when the previous content did not receive a close.
 function pauseMotion(){
@@ -93,7 +112,10 @@ $('close').onclick=()=>$('dialog').close();
 // Closing a modal does not detach its children. Release large, transient
 // views without touching a replacement dialog opened in the same event.
 $('dialog').addEventListener('close',()=>{
-  if(!$('dialog').open&&$('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile,#meshBlocks,#tradeRoute,#bookHTML,#matPanel')){
+  if($('dialog').open)return;
+  if(dialogOpener?.isConnected&&document.activeElement===document.body)dialogOpener.focus({preventScroll:true});
+  dialogOpener=null;
+  if($('content').querySelector('#jobStart,#editLog,#waferSketch,#crossView,#compareLab,#simsSrp_data,#maskFile,#meshBlocks,#tradeRoute,#bookHTML,#matPanel')){
     $('content').replaceChildren();
   }
 });

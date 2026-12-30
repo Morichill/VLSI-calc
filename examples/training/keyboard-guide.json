@@ -1,0 +1,10 @@
+{
+  "format":"VLSI.keyboard-guide/1",
+  "source":{"id":"keyboard-practicum","revision":1},
+  "groups":[
+    {"scope":"workspace","commands":["palette","run","open","newTab","saveProject","printing"]},
+    {"scope":"sheet","commands":["calculate"]},
+    {"scope":"dialog","commands":["nextFocus","previousFocus","close"]}
+  ],
+  "focus":["close","tool","input","calculate","report"]
+}

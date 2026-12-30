@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {keyboardTable,keyboardDefaultKeys}=require('../src/keyboardGuide');
+const raw=fs.readFileSync('examples/training/keyboard-guide.json','utf8');
+const report=keyboardTable(raw);
+assert.equal(report.rows.length,10);
+assert.deepEqual(keyboardTable(JSON.stringify(report)),report);
+const custom=keyboardTable(raw,{...keyboardDefaultKeys,run:'Alt+KeyR'});
+assert.deepEqual(custom.rows.find(r=>r.command==='run'),{scope:'workspace',command:'run',key:'Alt+KeyR'});
+assert.equal(custom.rows.find(r=>r.command==='calculate').key,'Ctrl+Enter');
+const missing=JSON.parse(raw);
+delete missing.groups[2].scope;
+assert.throws(()=>keyboardTable(JSON.stringify(missing)),/groups\[2\]\.scope/);
+delete missing.focus;
+assert.throws(()=>keyboardTable(JSON.stringify({...report.conditions,focus:null})),/^RangeError: focus$/);
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(report));
+console.log('Keyboard guide scopes, effective bindings and focus documentation passed');

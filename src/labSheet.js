@@ -52,6 +52,12 @@ function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=480
   }
   let result,job;
   const root=$('sheetRoot');
+  $('sheetRun').setAttribute('aria-keyshortcuts','Control+Enter');
+  root.addEventListener('keydown',event=>{
+    if(event.defaultPrevented||event.isComposing||event.metaKey||chord(event)!==keyboardFixedKeys.sheet.calculate)return;
+    event.preventDefault();
+    if(!event.repeat)calculate();
+  });
   const isCurrent=task=>job===task&&root.isConnected&&$('dialog').open;
   const invalidate=()=>{job?.stop();job=null;result=undefined;$('sheetError').textContent='';$('sheetCSV').disabled=$('sheetJSON').disabled=true;$('sheetResult').replaceChildren()};
   const fail=e=>{$('sheetError').textContent=e instanceof RangeError?labText(e.message):labText('Ошибка данных|Invalid data|数据错误')};

@@ -556,6 +556,17 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sheetRun');
     assert.equal(await modelComparison.getAttribute('data-max-delta'),'0');
     assert(await page.isEnabled('#lessonComparisonHTML'));
+    await page.click('#assignmentVariantsLab');
+    assert.equal(await page.locator('#assignmentVariantSummary').getAttribute('data-accepted'),'6');
+    await page.click('#labGradingLab');
+    assert.equal(await page.locator('#labGradingSummary').getAttribute('data-score'),'100');
+    await page.click('#offlineCourseLab');
+    await page.waitForFunction(()=>document.querySelector('#offlineCourseSummary')?.dataset.ready==='3');
+    await page.click('#quantityCardsLab');
+    await page.fill('#quantityCardSearch','扩散长度');
+    assert.equal(await page.locator('#quantityCardsResult tbody tr').getAttribute('data-quantity-id'),'diffusion-length');
+    await page.click('#keyboardGuideLab');
+    assert.equal(await page.locator('#sheetRun').getAttribute('aria-keyshortcuts'),'Control+Enter');
     await page.click('#lessonLab');
     assert.equal(await page.locator('#lesson_mode option').count(),20);
     await page.selectOption('#lsForecast','0');

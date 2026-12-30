@@ -22,7 +22,7 @@ function termDialog(cmd,k){
   dialog(cmd+' · '+k+' · '+(symbolsICE[k]||'')+' '+type,'<select id="termLang">'+$('lang').innerHTML+'</select><div id="termText"></div><hr>'+['RU','EN','中文'].map((s,j)=>'<p>'+s+' · '+esc(strings[k]?.split('|')[j]||k)+'</p>').join(''));
   $('termLang').selectedIndex=lang;$('termLang').onchange=()=>$('termText').innerHTML=render($('termLang').selectedIndex);$('termLang').onchange();
 }
-const defaultKeys={run:'Ctrl+Enter',open:'Alt+KeyO',export:'Alt+KeyE',newTab:'Alt+KeyN',layout:'Alt+KeyL',project:'Alt+KeyJ',code:'Alt+KeyI'};
+const defaultKeys=keyboardDefaultKeys;
 const synonyms={
  IMPLANT:'доза внедрение пучок ионы легирование beam doping dose 离子 掺杂',OXIDIZE:'диффузия термообработка нагрев отжиг diffusion anneal oxidation 氧化 退火 扩散',SUBSTR:'пластина подложка wafer silicon substrate 晶圆 衬底',
  DEPOSIT:'плёнка пленка напыление осаждение film 沉积',PLOT:'кривая график profile graph 曲线',GRID:'шаг сетка mesh 网格',ETCH:'удаление травитель etching 蚀刻',
@@ -36,8 +36,7 @@ function focusNumbers(){
   let n=0;
   const root=$('dialog').open?$('dialog'):document;
   if(box.parentNode!==($('dialog').open?$('dialog'):document.body))($('dialog').open?$('dialog'):document.body).append(box);
-  for(const el of root.querySelectorAll('button,input,textarea,select,summary,a[href],[tabindex]')){
-    if(el.disabled||el.tabIndex<0||!el.getClientRects().length)continue;
+  for(const el of keyboardTabStops(root)){
     const r=el.getBoundingClientRect();n++;
     if(r.bottom<0||r.top>innerHeight)continue;
     const badge=document.createElement('span');badge.textContent=n;
@@ -64,7 +63,7 @@ function applyAccess(){
 function palette(){
   if($('dialog').open)return;
   commitFields();
-  const actions=Object.entries({run:'run',open:'open',newTab:'newTab',project:'project',layout:'layout',export:'export',code:'code',services:'services',printing:'printing',analysis:'analysis'}).map(([id,k])=>({name:tr(k),alt:strings[k],invoke:()=>$(id).click()}));
+  const actions=Object.entries({run:'run',open:'open',newTab:'newTab',project:'project',layout:'layout',export:'export',code:'code',services:'services',printing:'printing',analysis:'analysis',course:'course'}).map(([id,k])=>({name:tr(k),alt:strings[k],invoke:()=>$(id).click()}));
   actions.push({name:labText('Рецензирование|Review|评审')+' · F2',invoke:rvOpen});
   for(const cmd of Object.keys(templates)){
     actions.push({name:cmd+' · '+tr(cmd),alt:[strings[cmd],synonyms[cmd]].join(' '),invoke:()=>{
@@ -102,7 +101,7 @@ function palette(){
   for(const el of $('content').querySelectorAll('[data-key]'))el.onkeydown=e=>{
     if(!(e.altKey||e.ctrlKey)||!/^Key[A-Z]$|^Enter$|^Digit\d$/.test(e.code))return;
     e.preventDefault();const key=chord(e);
-    if(['Ctrl+KeyK','Ctrl+KeyP','Ctrl+KeyS'].includes(key)||Object.values(access.keys).includes(key))return;
+    if(Object.values(keyboardFixedKeys.workspace).includes(key)||Object.values(access.keys).includes(key))return;
     el.value=access.keys[el.dataset.key]=key;applyAccess();
   };
   $('resetKeys').onclick=()=>{access.keys={...defaultKeys};applyAccess();$('dialog').close()};
@@ -117,7 +116,7 @@ function setupAccess(){
   document.addEventListener('keydown',e=>{
     if($('dialog').open)return;
     const key=chord(e);
-    if(key==='Ctrl+KeyK'){e.preventDefault();palette();return}
+    if(key===keyboardFixedKeys.workspace.palette){e.preventDefault();palette();return}
     for(const id of Object.keys(access.keys))if(access.keys[id]===key){e.preventDefault();$(id).click();break}
   });
   const refresh=()=>{focusNumbers();checkOverflow()};
