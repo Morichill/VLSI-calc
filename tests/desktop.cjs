@@ -457,6 +457,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert(await page.isVisible('#dielectricDispersionSummary'));
     assert.equal(await page.locator('#dielectricDispersionPlots svg').count(),3);
     assert(await page.isEnabled('#dielectricDispersionMaterial'));
+    await page.click('#interlayerDefectsLab');
+    const delamination=page.locator('#interlayerSummary');
+    assert(Math.abs(Number(await delamination.getAttribute('data-opening'))-1.57)<1e-10);
+    assert(await page.isEnabled('#interlayerMaskSave'));
     await page.click('#interfaceDeformationLab');
     assert(await page.isVisible('#interfaceDeformationSummary'));
     assert.equal(await page.locator('#interfaceDeformed polygon').count(),6);

@@ -1,0 +1,16 @@
+{
+  "format": "VLSI.interlayer-defects/1",
+  "source": {"id": "synthetic-pressure-delamination", "revision": 1},
+  "domain": {"sizeUm": [160, 240], "interfaceZUm": 10, "grid": [17, 17]},
+  "upper": {"material": "upper-film", "thicknessUm": 4, "youngGPa": 100},
+  "lower": {"material": "lower-film", "thicknessUm": 5, "youngGPa": 200},
+  "load": {"pressureMPa": 0.1},
+  "defect": {"id": "D01", "centerUm": [80, 120], "spanUm": 40, "frontLengthUm": 160},
+  "indicators": [
+    {"id": "W-center", "kind": "surface-displacement", "centerUm": [80, 120], "footprintUm": [4, 10], "observed": 1.24, "sigma": 0.12},
+    {"id": "E-center", "kind": "surface-strain-x", "centerUm": [80, 120], "footprintUm": [4, 10], "observed": 24.7, "sigma": 2},
+    {"id": "E-left", "kind": "surface-strain-x", "centerUm": [63, 120], "footprintUm": [4, 12], "observed": -29, "sigma": 3},
+    {"id": "W-front", "kind": "surface-displacement", "centerUm": [80, 198], "footprintUm": [6, 12], "observed": 0.82, "sigma": 0.15},
+    {"id": "W-clear", "kind": "surface-displacement", "centerUm": [125, 120], "footprintUm": [4, 10], "observed": 0.01, "sigma": 0.1}
+  ]
+}

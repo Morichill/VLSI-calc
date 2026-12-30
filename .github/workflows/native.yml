@@ -115,6 +115,7 @@ jobs:
           python tests/thermal_cycling.py
           python tests/competing_risks.py
           python tests/accelerated_life.py
+          python tests/interlayer_defects.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs
