@@ -3,8 +3,10 @@
 function iceBytes(hex){
  return Uint8Array.from(hex.match(/../g)||[],v=>parseInt(v,16));
 }
+const iceCodePages={cp1251:'windows-1251',cp866:'ibm866',cp1252:'windows-1252'};
+
 function iceStream(bytes,encoding){
- const text=new TextDecoder(encoding==='cp866'?'ibm866':'windows-1251').decode(bytes);
+ const text=new TextDecoder(iceCodePages[encoding]??iceCodePages.cp1251).decode(bytes);
  const parts=[];
  let start=0,line=1;
  for(let i=0;i<bytes.length;i++){
@@ -47,12 +49,12 @@ function iceWorkshop(){
  dialog('ICE · Win386','<div class="measureTools"><select id="icePair">'+iceCases.map((c,i)=>opt(i,c.id+' · '+t(names[i]))).join('')+
  '</select><button id="iceFail">'+t('Ошибка|Error|错误')+'</button><button id="iceGood">'+t('Эталон|Reference|参考')+'</button></div>'+
  '<p>'+t('Выберите пару или загрузите однобайтовый файл. В редактор передаётся текст с обычными переводами строк. Исходный файл остаётся без изменений.|Choose a pair or a single-byte file. The editor receives normalized line endings. The original file stays unchanged.|选择示例或单字节文件。编辑器将规范化换行，原文件保持不变。')+'</p>'+
- '<div class="measureTools"><select id="icePage"><option>CP1251</option><option>CP866</option></select><input type="file" id="iceFile" accept=".ice,.txt"></div>'+
+ '<div class="measureTools"><select id="icePage"><option>CP1251</option><option>CP866</option><option>CP1252</option></select><input type="file" id="iceFile" accept=".ice,.txt"></div>'+
  '<div id="iceInspection"></div><div id="iceRepair"><p>'+t('Предлагаемый вариант · можно изменить|Suggested edit · editable|建议修改 · 可编辑')+'</p>'+
  '<textarea style="width:100%" rows="4" id="iceDraft"></textarea><div class="measureTools"><button id="iceTest">'+t('Проверить|Check|检查')+'</button>'+
  '<button id="iceInsert" disabled>'+t('Вставить в конец редактора|Append to editor|追加至编辑器')+'</button><span id="iceCheck" role="status"></span></div></div>');
  const selection=()=>iceCases[+$('icePair').value];
- let raw;
+ let raw,preview=1;
  function show(bytes,expected,good){
   const encoding=$('icePage').value.toLowerCase();
   const r=iceCompare(bytes,encoding,expected),e=r.errors[0];
@@ -82,13 +84,19 @@ function iceWorkshop(){
   $('iceDraft').value=iceEditableText(good?iceStream(iceBytes(good.hex),encoding):r);
   $('iceInsert').disabled=true;$('iceCheck').textContent='';
  }
+ function renderSample(){
+  const c=selection(),variant=c.variants[preview];
+  const expected=$('icePage').value.toLowerCase()===c.encoding?variant:undefined;
+  show(iceBytes(variant.hex),expected,c.variants[0]);
+ }
  function sample(index){
-  const c=selection();raw=null;$('iceFile').value='';$('icePage').value=c.encoding.toUpperCase();
-  show(iceBytes(c.variants[index].hex),c.variants[index],c.variants[0]);
+  preview=index;raw=null;
+  $('iceFile').value='';$('icePage').value=selection().encoding.toUpperCase();
+  renderSample();
  }
  $('icePair').onchange=$('iceFail').onclick=()=>sample(1);
  $('iceGood').onclick=()=>sample(0);
- $('icePage').onchange=()=>{if(raw)show(raw);else sample(1)};
+ $('icePage').onchange=()=>{if(raw)show(raw);else renderSample()};
  $('iceFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   if(f.size>65536){$('iceInspection').textContent='Max 64 KiB';$('iceInsert').disabled=true;return}

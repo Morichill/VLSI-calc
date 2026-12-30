@@ -980,3 +980,8 @@ The byte-stream workshop now uses the Win386-compatible reader in legacy EOF mod
 ### Opening quote diagnostics in the ICE workshop · 0.74.70
 
 Win386 reports the source line and the column of the opening quote as separate parts of an unterminated argument diagnostic. The workshop now highlights that quote and shows its column, including after tab stops and in the correct physical row of a CR continuation. Five added original comparisons extend the reader corpus to 589 streams, 715 commands and 206 packed fields. A browser regression loads a two-line ICE file with an unfinished DATA filename, checks column 20 and verifies that the quote is marked.
+
+
+### Western code-page files in the ICE workshop · 0.74.71
+
+The original Win386 reader preserves the input bytes of Western European title strings and filenames. The workshop now offers Windows-1252 alongside CP1251 and CP866. A selected code page stays in effect before an upload and can be changed for the same retained bytes. The browser check imports a title with accented letters, a dash and a micro sign, and a filename with the euro character. Four raw CP1252 streams checked against ReadProcessFile_ bring the differential corpus to 593 inputs, 720 commands and 213 packed fields.

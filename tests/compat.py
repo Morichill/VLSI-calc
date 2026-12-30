@@ -53,6 +53,13 @@ with sync_playwright() as pw:
     p.select_option('#lang','en')
     view()
     p.click('#iceBench')
+    p.select_option('#icePage','CP1252')
+    assert p.input_value('#icePage')=='CP1252'
+    western='TITLE TITLE="Étalon – série µ"\r\nDATA FILE="mesuré €1.sta"\r\n'
+    p.locator('#iceFile').set_input_files({'name':'western.ice','mimeType':'text/plain','buffer':western.encode('cp1252')})
+    p.wait_for_function("(s)=>document.querySelector('#iceDraft').value===s",arg=western.replace('\r\n','\n'))
+    assert 'cp1252' in p.inner_text('#iceStatus')
+    assert 'No issues' in p.inner_text('#iceStatus')
     data=b'TITLE TITLE="ok"\r\nDATA FILE =\t   "uncLOSED\r\n'
     p.locator('#iceFile').set_input_files({'name':'quote.ice','mimeType':'text/plain','buffer':data})
     p.wait_for_function("document.querySelector('#iceStatus').textContent.includes('column 20')")

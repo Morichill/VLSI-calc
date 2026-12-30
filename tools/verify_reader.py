@@ -418,6 +418,13 @@ def verify():
         'PLOT SCREEN=TRUE\rPLOTFIL=\t"no end',
     ]
     inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in quote_positions)
+    western=[
+        'TITLE TITLE="Étalon – série µ"\r\nDATA MODE="Save: Internal status file" FILE="mesuré €1.sta"\r\n',
+        'PLOT SCREEN=TRUE PLOTFIL="écart – lot.plt"\r\n',
+        'DATA MODE="Load: Internal status file"\r\nFILE="série œ.sta"\r\n',
+        'TITLE FICHIER="défaut – étalon"\r\n',
+    ]
+    inputs.extend(dict(text=s.encode('cp1252').decode('latin1'),legacyEOF=False) for s in western)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))
