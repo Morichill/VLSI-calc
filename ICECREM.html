@@ -79273,6 +79273,126 @@ courseLab({
 });
 
 'use strict';
+
+const visualSoakFormat='VLSI.visualization-soak/1';
+const visualSoakReport='VLSI.visualization-soak-report/1';
+const visualSoakLimit=2400000;
+const visualSoakWindows=['mesh','pareto','section'];
+const visualSoakPhases=['before','open','closed'];
+
+function analyzeVisualSoak(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,list,number,uniqueId,read}=schema;
+ const p=read(raw,visualSoakFormat,visualSoakReport,'conditions',visualSoakLimit),source=p.source;
+ check(['example','desktop'].includes(source?.kind),'source.kind');
+ check(typeof source.revision==='string'&&/^[A-Za-z0-9._-]{1,48}$/.test(source.revision),'source.revision');
+ const cyclePeriodMs=number(p.cyclePeriodMs,250,3600000,'cyclePeriodMs');
+ const warmupCycles=number(p.warmupCycles,0,30,'warmupCycles');
+ check(Number.isInteger(warmupCycles),'warmupCycles');
+ const selected=new Set();
+ const windows=list(p.windows,1,3,'windows').map((id,i)=>{
+  const field='windows['+i+']';
+  check(visualSoakWindows.includes(id),field);
+  return uniqueId(id,selected,field);
+ });
+ check(Array.isArray(p.samplePoints)&&p.samplePoints.length===3&&
+  p.samplePoints.every((phase,i)=>phase===visualSoakPhases[i]),'samplePoints');
+ const limits={growthMiB:number(p.limits?.growthMiB,0,8192,'limits.growthMiB'),
+  growthNodes:number(p.limits.growthNodes,0,10000000,'limits.growthNodes')};
+ const conditions={format:visualSoakFormat,source:{kind:source.kind,revision:source.revision},cyclePeriodMs,warmupCycles,
+  windows,samplePoints:[...visualSoakPhases],limits};
+ if(!Object.hasOwn(p,'samples'))return {format:visualSoakReport,conditions,summary:[],rows:[]};
+ const perCycle=windows.length*visualSoakPhases.length;
+ const samples=list(p.samples,(3+warmupCycles)*perCycle,900*perCycle,'samples');
+ check(samples.length%perCycle===0,'samples.length');
+ let previous=-1;
+ conditions.samples=samples.map((sample,i)=>{
+  const field='samples['+i+']';
+  const cycle=Math.floor(i/perCycle)+1,window=windows[Math.floor((i%perCycle)/visualSoakPhases.length)];
+  const phase=visualSoakPhases[i%visualSoakPhases.length];
+  check(sample?.cycle===cycle,field+'.cycle');
+  check(sample.window===window,field+'.window');
+  check(sample.phase===phase,field+'.phase');
+  const elapsedMs=number(sample.elapsedMs,0,1e10,field+'.elapsedMs');
+  check(elapsedMs>previous,field+'.elapsedMs');previous=elapsedMs;
+  const domNodes=number(sample.domNodes,0,10000000,field+'.domNodes');
+  const workers=number(sample.workers,0,1024,field+'.workers');
+  check(Number.isInteger(domNodes),field+'.domNodes');check(Number.isInteger(workers),field+'.workers');
+  return {cycle,window,phase,elapsedMs,privateMiB:number(sample.privateMiB,0,32768,field+'.privateMiB'),domNodes,workers};
+ });
+ const byWindow=new Map(windows.map(name=>[name,[]])),rows=[];
+ for(let i=0;i<conditions.samples.length;i+=3){
+  const [before,open,closed]=conditions.samples.slice(i,i+3);
+  const row={window:closed.window,cycle:closed.cycle,elapsedMs:closed.elapsedMs,
+   openedMiB:open.privateMiB,closedMiB:closed.privateMiB,closedNodes:closed.domNodes,
+   openedWorkers:open.workers,closedWorkers:closed.workers,workersRemained:Math.max(0,closed.workers-before.workers)};
+  byWindow.get(row.window).push(row);rows.push(row);
+ }
+ const median=values=>{
+  values.sort((a,b)=>a-b);
+  const mid=Math.floor(values.length/2);
+  return values.length%2?values[mid]:(values[mid-1]+values[mid])/2;
+ };
+ const summary=[...byWindow].map(([window,items])=>{
+  const stable=items.slice(warmupCycles),n=stable.length;
+  const chunk=Math.min(Math.floor(n/2),Math.max(1,Math.ceil(n/5)));
+  const early=stable.slice(0,chunk),late=stable.slice(-chunk);
+  const growthMiB=median(late.map(r=>r.closedMiB))-median(early.map(r=>r.closedMiB));
+  const growthNodes=median(late.map(r=>r.closedNodes))-median(early.map(r=>r.closedNodes));
+  const peakOpenMiB=Math.max(...items.map(r=>r.openedMiB));
+  const peakCycleDeltaMiB=Math.max(...items.map(r=>r.openedMiB-r.closedMiB));
+  const unreleased=items.filter(r=>r.workersRemained>0).length;
+  return {window,cycles:items.length,warmupCycles,growthMiB,growthNodes,peakOpenMiB,peakCycleDeltaMiB,unreleased,
+   passed:growthMiB<=limits.growthMiB&&growthNodes<=limits.growthNodes&&unreleased===0};
+ });
+ return {format:visualSoakReport,conditions,summary,rows};
+}
+
+if(typeof module!=='undefined')module.exports={analyzeVisualSoak};
+
+'use strict';
+
+courseLab({
+ name:'visualSoak',title:'Длительная работа окон визуализации|Visualization window endurance|可视化窗口耐久测试',
+ hint:'Откройте настройки или протокол повторного открытия окон. Замеры до открытия, во время работы и после закрытия сохраняются отдельно.|Open settings or a repeated-window report. Readings before opening, while open, and after closing are kept separately.|打开设置或窗口反复运行报告。打开前、运行中及关闭后的测量分别保存。',
+ fields:[['spec','Протокол окон · JSON|Window protocol · JSON|窗口记录 · JSON',"{\n  \"format\": \"VLSI.visualization-soak/1\",\n  \"source\": {\n    \"kind\": \"example\",\n    \"revision\": \"visual-soak-example\"\n  },\n  \"cyclePeriodMs\": 3000,\n  \"warmupCycles\": 0,\n  \"windows\": [\n    \"mesh\",\n    \"pareto\",\n    \"section\"\n  ],\n  \"samplePoints\": [\n    \"before\",\n    \"open\",\n    \"closed\"\n  ],\n  \"limits\": {\n    \"growthMiB\": 64,\n    \"growthNodes\": 100\n  },\n  \"samples\": [\n    {\n      \"cycle\": 1,\n      \"window\": \"mesh\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 0,\n      \"privateMiB\": 300,\n      \"domNodes\": 1700,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"mesh\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 140,\n      \"privateMiB\": 330,\n      \"domNodes\": 1820,\n      \"workers\": 1\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"mesh\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 280,\n      \"privateMiB\": 301,\n      \"domNodes\": 1701,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"pareto\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 700,\n      \"privateMiB\": 303,\n      \"domNodes\": 1710,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"pareto\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 840,\n      \"privateMiB\": 333,\n      \"domNodes\": 1830,\n      \"workers\": 1\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"pareto\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 980,\n      \"privateMiB\": 304,\n      \"domNodes\": 1711,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"section\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 1400,\n      \"privateMiB\": 306,\n      \"domNodes\": 1720,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"section\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 1540,\n      \"privateMiB\": 336,\n      \"domNodes\": 1840,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 1,\n      \"window\": \"section\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 1680,\n      \"privateMiB\": 307,\n      \"domNodes\": 1721,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"mesh\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 3000,\n      \"privateMiB\": 302,\n      \"domNodes\": 1702,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"mesh\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 3140,\n      \"privateMiB\": 332,\n      \"domNodes\": 1822,\n      \"workers\": 1\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"mesh\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 3280,\n      \"privateMiB\": 303,\n      \"domNodes\": 1703,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"pareto\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 3700,\n      \"privateMiB\": 305,\n      \"domNodes\": 1712,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"pareto\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 3840,\n      \"privateMiB\": 335,\n      \"domNodes\": 1832,\n      \"workers\": 1\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"pareto\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 3980,\n      \"privateMiB\": 306,\n      \"domNodes\": 1713,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"section\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 4400,\n      \"privateMiB\": 308,\n      \"domNodes\": 1722,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"section\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 4540,\n      \"privateMiB\": 338,\n      \"domNodes\": 1842,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 2,\n      \"window\": \"section\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 4680,\n      \"privateMiB\": 309,\n      \"domNodes\": 1723,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"mesh\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 6000,\n      \"privateMiB\": 304,\n      \"domNodes\": 1704,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"mesh\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 6140,\n      \"privateMiB\": 334,\n      \"domNodes\": 1824,\n      \"workers\": 1\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"mesh\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 6280,\n      \"privateMiB\": 305,\n      \"domNodes\": 1705,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"pareto\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 6700,\n      \"privateMiB\": 307,\n      \"domNodes\": 1714,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"pareto\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 6840,\n      \"privateMiB\": 337,\n      \"domNodes\": 1834,\n      \"workers\": 1\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"pareto\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 6980,\n      \"privateMiB\": 308,\n      \"domNodes\": 1715,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"section\",\n      \"phase\": \"before\",\n      \"elapsedMs\": 7400,\n      \"privateMiB\": 310,\n      \"domNodes\": 1724,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"section\",\n      \"phase\": \"open\",\n      \"elapsedMs\": 7540,\n      \"privateMiB\": 340,\n      \"domNodes\": 1844,\n      \"workers\": 0\n    },\n    {\n      \"cycle\": 3,\n      \"window\": \"section\",\n      \"phase\": \"closed\",\n      \"elapsedMs\": 7680,\n      \"privateMiB\": 311,\n      \"domNodes\": 1725,\n      \"workers\": 0\n    }\n  ]\n}\n"]],
+ file:'spec',fileLimit:visualSoakLimit,
+ run({spec}){return {...analyzeVisualSoak(spec),input:undefined}},
+ view(r){
+  const t=labText,{source,cyclePeriodMs,windows,warmupCycles}=r.conditions;
+  const names={mesh:t('Сетка 2D/3D|2D/3D mesh|二维/三维网格'),pareto:t('Фронт Парето|Pareto front|帕累托前沿'),
+   section:t('Сечение слоёв|Layer section|层截面')};
+  const labels=[t('Окно|Window|窗口'),t('Циклы|Cycles|循环'),t('Рост памяти после закрытия|Closed memory growth|关闭后内存增长')+' · MiB',
+   t('Рост DOM|DOM growth|DOM 增长'),t('Пик при открытии|Open peak|打开时峰值')+' · MiB',
+   t('Рабочие потоки остались|Workers retained|未释放工作线程'),t('Порог|Budget|限额')];
+  const rows=r.summary.map(row=>'<tr data-window-soak="'+row.window+'" data-passed="'+row.passed+'">'+
+   [names[row.window],row.cycles,labNumber(row.growthMiB),row.growthNodes,labNumber(row.peakOpenMiB),
+    row.unreleased,row.passed?t('В допуске|Within budget|在限额内'):t('Превышение|Exceeded|超限')]
+    .map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+  const kind=source.kind==='example'?t('Контрольный пример|Example data|示例数据'):t('Измерения Studio|Studio measurements|Studio 测量');
+  return '<div id="visualSoakSummary" data-kind="'+source.kind+'" data-windows="'+r.summary.length+'"><p>'+
+   esc(kind+' · '+source.revision)+'</p>'+labMetrics({[t('Период|Period|周期')+' · ms']:cyclePeriodMs,
+    [t('Циклы прогрева|Warm-up cycles|预热循环')]:warmupCycles})+'</div>'+
+   (rows?'<table id="visualSoakTable"><thead><tr>'+labels.map(label=>'<th scope="col">'+label+'</th>').join('')+
+    '</tr></thead><tbody>'+rows+'</tbody></table><label>'+labels[0]+' <select id="visualSoakWindow">'+
+    windows.map(id=>opt(id,names[id])).join('')+'</select></label><div id="visualSoakTrend"></div><div id="visualSoakPeaks"></div>':
+    '<p>'+t('Замеры отсутствуют.|No readings available.|暂无测量。')+'</p>');
+ },
+ mount(r){
+  if(!r.rows.length)return;
+  const select=$('visualSoakWindow'),t=labText;
+  const render=()=>{
+   const data=r.rows.filter(row=>row.window===select.value).map(row=>({...row,delta:row.openedMiB-row.closedMiB}));
+   $('visualSoakTrend').innerHTML=labPlot(data,'cycle',[['closedMiB',t('После закрытия|After closing|关闭后')]],
+    t('Цикл|Cycle|循环'),'MiB',NaN);
+   $('visualSoakPeaks').innerHTML=labPlot(data,'cycle',[['delta',t('Разность в цикле|Within-cycle difference|周期内差值'),'points']],
+    t('Цикл|Cycle|循环'),'MiB',NaN);
+  };
+  select.oninput=e=>{e.stopPropagation();render()};render();
+ }
+});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],

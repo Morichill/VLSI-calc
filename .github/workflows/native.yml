@@ -134,6 +134,7 @@ jobs:
           python tests/classroom_profiles.py
           python tests/low_resource.py
           python tests/power_journal.py
+          python tests/visual_soak.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

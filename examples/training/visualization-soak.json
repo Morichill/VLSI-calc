@@ -1,0 +1,268 @@
+{
+  "format": "VLSI.visualization-soak/1",
+  "source": {
+    "kind": "example",
+    "revision": "visual-soak-example"
+  },
+  "cyclePeriodMs": 3000,
+  "warmupCycles": 0,
+  "windows": [
+    "mesh",
+    "pareto",
+    "section"
+  ],
+  "samplePoints": [
+    "before",
+    "open",
+    "closed"
+  ],
+  "limits": {
+    "growthMiB": 64,
+    "growthNodes": 100
+  },
+  "samples": [
+    {
+      "cycle": 1,
+      "window": "mesh",
+      "phase": "before",
+      "elapsedMs": 0,
+      "privateMiB": 300,
+      "domNodes": 1700,
+      "workers": 0
+    },
+    {
+      "cycle": 1,
+      "window": "mesh",
+      "phase": "open",
+      "elapsedMs": 140,
+      "privateMiB": 330,
+      "domNodes": 1820,
+      "workers": 1
+    },
+    {
+      "cycle": 1,
+      "window": "mesh",
+      "phase": "closed",
+      "elapsedMs": 280,
+      "privateMiB": 301,
+      "domNodes": 1701,
+      "workers": 0
+    },
+    {
+      "cycle": 1,
+      "window": "pareto",
+      "phase": "before",
+      "elapsedMs": 700,
+      "privateMiB": 303,
+      "domNodes": 1710,
+      "workers": 0
+    },
+    {
+      "cycle": 1,
+      "window": "pareto",
+      "phase": "open",
+      "elapsedMs": 840,
+      "privateMiB": 333,
+      "domNodes": 1830,
+      "workers": 1
+    },
+    {
+      "cycle": 1,
+      "window": "pareto",
+      "phase": "closed",
+      "elapsedMs": 980,
+      "privateMiB": 304,
+      "domNodes": 1711,
+      "workers": 0
+    },
+    {
+      "cycle": 1,
+      "window": "section",
+      "phase": "before",
+      "elapsedMs": 1400,
+      "privateMiB": 306,
+      "domNodes": 1720,
+      "workers": 0
+    },
+    {
+      "cycle": 1,
+      "window": "section",
+      "phase": "open",
+      "elapsedMs": 1540,
+      "privateMiB": 336,
+      "domNodes": 1840,
+      "workers": 0
+    },
+    {
+      "cycle": 1,
+      "window": "section",
+      "phase": "closed",
+      "elapsedMs": 1680,
+      "privateMiB": 307,
+      "domNodes": 1721,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "mesh",
+      "phase": "before",
+      "elapsedMs": 3000,
+      "privateMiB": 302,
+      "domNodes": 1702,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "mesh",
+      "phase": "open",
+      "elapsedMs": 3140,
+      "privateMiB": 332,
+      "domNodes": 1822,
+      "workers": 1
+    },
+    {
+      "cycle": 2,
+      "window": "mesh",
+      "phase": "closed",
+      "elapsedMs": 3280,
+      "privateMiB": 303,
+      "domNodes": 1703,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "pareto",
+      "phase": "before",
+      "elapsedMs": 3700,
+      "privateMiB": 305,
+      "domNodes": 1712,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "pareto",
+      "phase": "open",
+      "elapsedMs": 3840,
+      "privateMiB": 335,
+      "domNodes": 1832,
+      "workers": 1
+    },
+    {
+      "cycle": 2,
+      "window": "pareto",
+      "phase": "closed",
+      "elapsedMs": 3980,
+      "privateMiB": 306,
+      "domNodes": 1713,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "section",
+      "phase": "before",
+      "elapsedMs": 4400,
+      "privateMiB": 308,
+      "domNodes": 1722,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "section",
+      "phase": "open",
+      "elapsedMs": 4540,
+      "privateMiB": 338,
+      "domNodes": 1842,
+      "workers": 0
+    },
+    {
+      "cycle": 2,
+      "window": "section",
+      "phase": "closed",
+      "elapsedMs": 4680,
+      "privateMiB": 309,
+      "domNodes": 1723,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "mesh",
+      "phase": "before",
+      "elapsedMs": 6000,
+      "privateMiB": 304,
+      "domNodes": 1704,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "mesh",
+      "phase": "open",
+      "elapsedMs": 6140,
+      "privateMiB": 334,
+      "domNodes": 1824,
+      "workers": 1
+    },
+    {
+      "cycle": 3,
+      "window": "mesh",
+      "phase": "closed",
+      "elapsedMs": 6280,
+      "privateMiB": 305,
+      "domNodes": 1705,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "pareto",
+      "phase": "before",
+      "elapsedMs": 6700,
+      "privateMiB": 307,
+      "domNodes": 1714,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "pareto",
+      "phase": "open",
+      "elapsedMs": 6840,
+      "privateMiB": 337,
+      "domNodes": 1834,
+      "workers": 1
+    },
+    {
+      "cycle": 3,
+      "window": "pareto",
+      "phase": "closed",
+      "elapsedMs": 6980,
+      "privateMiB": 308,
+      "domNodes": 1715,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "section",
+      "phase": "before",
+      "elapsedMs": 7400,
+      "privateMiB": 310,
+      "domNodes": 1724,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "section",
+      "phase": "open",
+      "elapsedMs": 7540,
+      "privateMiB": 340,
+      "domNodes": 1844,
+      "workers": 0
+    },
+    {
+      "cycle": 3,
+      "window": "section",
+      "phase": "closed",
+      "elapsedMs": 7680,
+      "privateMiB": 311,
+      "domNodes": 1725,
+      "workers": 0
+    }
+  ]
+}
