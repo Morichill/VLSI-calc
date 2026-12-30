@@ -3,6 +3,7 @@
 const tidDriftFormat='VLSI.tid-drift/1';
 const tidDriftResultFormat='VLSI.tid-drift-result/1';
 const tidConfidenceZ=1.959963984540054;
+const tidDose=typeof module==='undefined'?radiationDose:require('./radiationDose');
 
 function readTIDDrift(raw){
  const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
@@ -17,8 +18,8 @@ function readTIDDrift(raw){
  const dose=(value,key)=>number(value,0,1e9,key);
  const time=(value,key)=>number(value,0,1e12,key);
  const irradiation=input.irradiation??{};
- check(['Gy','krad'].includes(irradiation.doseUnit),'irradiation.doseUnit');
- check(['Si','SiO2'].includes(irradiation.absorber),'irradiation.absorber');
+ check(typeof irradiation.doseUnit==='string'&&Object.hasOwn(tidDose.scaleToGy,irradiation.doseUnit),'irradiation.doseUnit');
+ check(tidDose.absorbers.includes(irradiation.absorber),'irradiation.absorber');
  const passport={
   campaign:id(irradiation.campaign,'irradiation.campaign'),
   doseUnit:irradiation.doseUnit,absorber:irradiation.absorber,
@@ -72,10 +73,6 @@ function readTIDDrift(raw){
  });
  for(const role of ['fit','control'])check(series.some(s=>s.role===role),'series.'+role);
  return {format:tidDriftFormat,source,irradiation:passport,observable:response,constants:kinetics,forecast:request,series};
-}
-
-function tidSaturation(dose,doseScale){
- return -Math.expm1(-dose/doseScale);
 }
 
 function tidRecovery(logElapsed,logTau){
@@ -155,8 +152,8 @@ function solveTIDDrift(raw){
  const accel=typeof module==='undefined'?arrheniusLogAcceleration:require('./arrhenius').arrheniusLogAcceleration;
  const rate=T=>accel(T,constants.referenceTemperatureK,constants.activationEV);
  const elapsed=(T,t)=>Math.log(t)+rate(T);
- const scale=irradiation.doseUnit==='krad'?10:1;
- const saturation=dose=>tidSaturation(dose,constants.doseScale);
+ const scale=tidDose.scaleToGy[irradiation.doseUnit];
+ const saturation=dose=>tidDose.saturation(dose,constants.doseScale);
  const samples=series.flatMap(({id,role,temperatureK,observations})=>observations.map((item,i)=>({
   sourceId:source.id,sourceRevision:source.revision,seriesId:id,role,index:i+1,temperatureK,
   doseGy:item.dose*scale,...item
