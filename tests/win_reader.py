@@ -36,7 +36,7 @@ with studio() as p:
     p.click('#run')
     p.wait_for_function("(title)=>result && !worker && current?.title===title", arg='thermal\x0bprofile\u00a0run')
     assert p.input_value('#editor') == source
-    source='GRID "note" DXSI=.02um XMAX=2um\nSUBSTR ELEM=Boron CONC=1e15\nTITLE TITLE "old lot"\nPLOT'
+    source='GRID "note" DXSI=.02um XMAX=2um\nTITLE TITLE "old lot"\nSUBSTR ELEM=Boron CONC=1e15\nPLOT'
     p.fill('#editor',source)
     p.click('#run')
     p.wait_for_function("result && !worker && current?.title==='old lot'")
