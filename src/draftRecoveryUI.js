@@ -7,7 +7,7 @@ function draftRecoveryDialog(){
  let records=[],reason='',request=0,locked=false;
  try{
   saveDraft();
-  const {copies,damaged}=draftCopies(localStorage);
+  const {copies,damaged}=draftCopies(classroomStore);
   records=copies.map(({record})=>record);
   const labels=damaged?
    'Часть записей недоступна. Ниже показаны целые копии.|Some records are unavailable. Intact copies are shown below.|部分记录不可用。下方显示完整副本。':

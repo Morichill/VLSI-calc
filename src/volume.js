@@ -81,10 +81,10 @@ $('volumeView').onclick=()=>{
   faces();$('dim3').onchange=faces;
   let triangles,prior,profile,camera;
   const key='vlsi.camera.1';
-  try{camera=JSON.parse(localStorage.getItem(key))}catch{}
+  try{camera=JSON.parse(classroomStore.getItem(key))}catch{}
   $('restore3').disabled=!Array.isArray(camera);
   const keys=['az3','el3','zoom3'];
-  $('save3').onclick=()=>{camera=keys.map(read);try{localStorage.setItem(key,JSON.stringify(camera))}catch{}$('restore3').disabled=false};
+  $('save3').onclick=()=>{camera=keys.map(read);try{classroomStore.setItem(key,JSON.stringify(camera))}catch{}$('restore3').disabled=false};
   $('restore3').onclick=()=>{keys.forEach((k,i)=>$(k).value=camera[i]);render()};
   function render(){
     for(const el of $('volumeLab').querySelectorAll('input[type="range"]'))el.nextElementSibling.value=el.value;

@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {readClassroomProfile,addClassroomProfile,classroomProfiles,classroomStorageFor}=require('../src/classroomProfiles');
+const {storeDraft,draftCopies,clearDraftCopies}=require('../src/draftRecovery');
+const raw=fs.readFileSync('examples/training/classroom-profile.json','utf8');
+const base=readClassroomProfile(raw);
+assert.deepEqual(base,JSON.parse(raw));
+const store=new Map();
+const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),
+ removeItem:k=>store.delete(k),key:i=>[...store.keys()][i]??null,get length(){return store.size}};
+assert.deepEqual(addClassroomProfile(storage,raw),base);
+assert.throws(()=>addClassroomProfile(storage,JSON.stringify({...base,label:'Overwrite'})),/profile.exists/);
+const instructor={...base,id:'teacher-session',role:'teacher',resume:'workspace'};
+addClassroomProfile(storage,JSON.stringify(instructor));
+assert.deepEqual(classroomProfiles(storage),[base,instructor]);
+const missing={...base};delete missing.role;
+assert.throws(()=>readClassroomProfile(JSON.stringify(missing)),/^RangeError: role$/);
+const project=name=>({format:'VLSI-Studio',version:1,name,active:0,
+ routes:[{name:name+'.ice',source:'GRID\n',files:{}}]});
+const student=classroomStorageFor(()=>storage,base.id),teacher=classroomStorageFor(()=>storage,instructor.id);
+const ordinary=classroomStorageFor(()=>storage);
+ordinary.setItem('vlsi.recent.1','existing data');
+student.setItem('vlsi.recent.1','student data');
+teacher.setItem('vlsi.recent.1','teacher data');
+storeDraft(student,project('Student'),'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa','2026-12-30T21:00:00Z');
+storeDraft(teacher,project('Teacher'),'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','2026-12-30T21:00:00Z');
+assert.equal(draftCopies(student).copies[0].record.project.name,'Student');
+assert.equal(draftCopies(teacher).copies[0].record.project.name,'Teacher');
+assert.equal(draftCopies(ordinary).copies.length,0);
+clearDraftCopies(teacher);
+assert.equal(draftCopies(student).copies.length,1);
+assert.equal(draftCopies(teacher).copies.length,0);
+assert.equal(student.getItem('vlsi.recent.1'),'student data');
+assert.equal(teacher.getItem('vlsi.recent.1'),'teacher data');
+assert.equal(ordinary.getItem('vlsi.recent.1'),'existing data');
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(base));
+console.log('Classroom settings, history and recovery storage stay isolated');

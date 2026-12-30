@@ -13,10 +13,11 @@ const bytesOf=s=>new Blob([s]).size;
 const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount');
 let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,draftPending=false,automatic=true,recovery=null,recent=[],draftWritten;
 try{
-  automatic=localStorage.getItem(autoKey)!=='off';
+  const preference=classroomStore.getItem(autoKey);
+  automatic=preference===null?(classroomProfile?.autosave??true):preference!=='off';
   // Keep only a presence flag until the explicit restore.
-  recovery=localStorage.getItem(draftHeadKey)!==null||localStorage.getItem(draftLegacyKey)!==null;
-  recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
+  recovery=classroomStore.getItem(draftHeadKey)!==null||classroomStore.getItem(draftLegacyKey)!==null;
+  recent=JSON.parse(classroomStore.getItem(recentKey)||'[]');
   if(!Array.isArray(recent)||recent.length>5||recent.reduce((n,v)=>n+(v?.raw?.length??Infinity),0)>recentLimit)recent=[];
 }catch{automatic=false}
 function builtinFiles(source){
@@ -53,7 +54,7 @@ function saveDraft(){
       for(const text of Object.values(route.files))chars+=text.length;
       if(chars>5*1024*1024)throw RangeError('draft');
     }
-    draftWritten=storeDraft(localStorage,state,crypto.randomUUID(),new Date().toISOString(),draftWritten);
+    draftWritten=storeDraft(classroomStore,state,crypto.randomUUID(),new Date().toISOString(),draftWritten);
     draftPending=false;$('draftNote').textContent='';
   }
   catch{$('draftNote').textContent=tr('draftError')}
@@ -61,7 +62,7 @@ function saveDraft(){
 window.addEventListener('pagehide',saveDraft);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()});
 window.addEventListener('storage',e=>{
-  if(e.key===null||e.key===draftHeadKey||e.key===draftWritten?.ref)draftWritten=undefined;
+  if(e.key===null||e.key===classroomStore.keyOf(draftHeadKey)||(draftWritten&&e.key===classroomStore.keyOf(draftWritten.ref)))draftWritten=undefined;
 });
 function renderTabs(){
   const list=docs.map((d,i)=>({name:i===active?fileName:d.name,dirty:i===active?changed:d.changed}));
@@ -146,7 +147,7 @@ function keepVersion(raw){
   try{
     const cache=list.slice();
     while(cache.length&&JSON.stringify(cache).length>recentLimit)cache.pop();
-    localStorage.setItem(recentKey,JSON.stringify(cache));
+    classroomStore.setItem(recentKey,JSON.stringify(cache));
   }catch{$('draftNote').textContent=tr('draftError')}
 }
 $('recover').onclick=draftRecoveryDialog;
@@ -233,6 +234,7 @@ function projectDialog(note=''){
     (n.cycle?tr('cycle'):n.missing?tr('missingFile'):n.generated?tr('generated'):sizeOf(files[n.key]))+(n.children.length?list(n.children):'')+'</li>').join('')+'</ul>';
   dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
     btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+
+    '<button id="classroomProfiles">'+labText(classroomProfileTitle)+'</button>'+
     '<label>'+labText('Кодировка ICE и MAC|ICE and MAC encoding|ICE 与 MAC 编码')+' <select id="routeFileEncoding">'+
     opt('auto',labText('Авто · UTF-8 или CP1251|Auto · UTF-8 or CP1251|自动 · UTF-8 或 CP1251'))+
     ['utf8',...Object.keys(iceCodePages)].map(key=>opt(key,key==='utf8'?'UTF-8':key.toUpperCase())).join('')+
@@ -248,22 +250,23 @@ function projectDialog(note=''){
   $('routeFileEncoding').value=routeFileEncoding;
   $('routeFileEncoding').onchange=e=>{routeFileEncoding=e.target.value};
   $('journal').onclick=journalDialog;
+  $('classroomProfiles').onclick=showClassroomProfiles;
   $('writeProject').onclick=()=>{
     projectName=$('projectName').value.trim()||'ICECREM';
     docs.forEach(d=>d.changed=false);changed=false;
     const raw=JSON.stringify(projectState());download(projectName+'.vlsi',raw,'application/json');
     keepVersion(raw);renderTabs();scheduleDraft();$('dialog').close();
   };
-  $('clearRecent').onclick=()=>{recent=[];try{localStorage.removeItem(recentKey)}catch{}projectDialog()};
+  $('clearRecent').onclick=()=>{recent=[];try{classroomStore.removeItem(recentKey)}catch{}projectDialog()};
   $('openDrafts').onclick=draftRecoveryDialog;
   $('clearDraft').onclick=()=>{
-    try{clearDraftCopies(localStorage)}catch{projectDialog(tr('draftError'));return}
+    try{clearDraftCopies(classroomStore)}catch{projectDialog(tr('draftError'));return}
     clearTimeout(draftTimer);draftPending=false;recovery=null;draftWritten=undefined;
     renderTabs();$('dialog').close();
   };
   $('autoSave').onchange=()=>{
     automatic=$('autoSave').checked;
-    try{localStorage.setItem(autoKey,automatic?'on':'off')}catch{}
+    try{classroomStore.setItem(autoKey,automatic?'on':'off')}catch{}
     if(automatic)scheduleDraft();
   };
   for(const el of $('content').querySelectorAll('[data-recent]'))el.onclick=()=>{try{hydrate(recent[+el.dataset.recent].raw)}catch{failProject()}};

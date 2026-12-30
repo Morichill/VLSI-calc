@@ -131,6 +131,7 @@ jobs:
           python tests/quantity_cards.py
           python tests/keyboard_guide.py
           python tests/scientific_graph.py
+          python tests/classroom_profiles.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

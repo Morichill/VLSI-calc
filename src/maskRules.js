@@ -61,7 +61,7 @@ function maskDRC(){
         const pct=100*maskArea(maskBoolean(A,[maskBox(x,y,X,Y)],0))/((X-x)*(Y-y));
         if(pct<min-1e-6||pct>max+1e-6)add(6,x,y,X,Y,pct,pct<min?min:max);
       }
-      if(save)localStorage.setItem(key,JSON.stringify(values));
+      if(save)classroomStore.setItem(key,JSON.stringify(values));
       const label=q=>rules[ids.indexOf(q.rule)]+' · '+labNumber(q.value,4)+' '+q.unit;
       function focus(q){
         const pad=q?Math.max(.25,Math.hypot(q.x2-q.x,q.y2-q.y)*.5):0;
@@ -80,7 +80,7 @@ function maskDRC(){
   function load(){
     const k=$('drcTech').value;
     let a=defaults[k];
-    try{const stored=JSON.parse(localStorage.getItem('studio.drc.'+k));if(Array.isArray(stored)&&stored.length===ids.length)a=stored}catch{}
+    try{const stored=JSON.parse(classroomStore.getItem('studio.drc.'+k));if(Array.isArray(stored)&&stored.length===ids.length)a=stored}catch{}
     ids.forEach((id,i)=>$('drc_'+id).value=a[i]);check();
   }
   $('drcTech').onchange=load;$('drcCheck').onclick=()=>check();$('ruleStore').onclick=()=>check(true);

@@ -45196,6 +45196,88 @@ function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:50
 if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies};
 
 'use strict';
+
+const classroomProfileFormat='VLSI.classroom-profile/1';
+const classroomProfileRoles=['student','teacher','researcher'];
+const classroomProfileLocales=['ru','en','zh'];
+const classroomProfileLimit=16000;
+const classroomActiveKey='vlsi.classroom.active';
+const classroomMetaPrefix='vlsi.classroom.profile.';
+
+function readClassroomProfile(raw){
+ function requireField(condition,field){if(!condition)throw new RangeError(field)}
+ requireField(typeof raw==='string'&&new TextEncoder().encode(raw).length<=classroomProfileLimit,'size');
+ let p;
+ try{p=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
+ requireField(p?.format===classroomProfileFormat,'format');
+ requireField(typeof p.id==='string'&&/^[a-z][a-z0-9-]{0,31}$/.test(p.id)&&p.id!=='default','id');
+ requireField(typeof p.label==='string'&&p.label.trim()&&p.label.length<=70&&!/[\x00-\x1f]/.test(p.label),'label');
+ requireField(classroomProfileRoles.includes(p.role),'role');
+ requireField(classroomProfileLocales.includes(p.locale),'locale');
+ requireField(p.resume==='ask'||p.resume==='workspace','resume');
+ requireField(typeof p.autosave==='boolean','autosave');
+ requireField(typeof p.contrast==='boolean','contrast');
+ return {format:classroomProfileFormat,id:p.id,label:p.label.trim(),role:p.role,locale:p.locale,
+  resume:p.resume,autosave:p.autosave,contrast:p.contrast};
+}
+
+function classroomProfileById(storage,id){
+ if(typeof id!=='string'||!id)return null;
+ const raw=storage.getItem(classroomMetaPrefix+id);
+ if(raw===null)return null;
+ try{
+  const p=readClassroomProfile(raw);
+  return p.id===id?p:null;
+ }catch{return null}
+}
+
+function classroomProfiles(storage){
+ const result=[];
+ for(let i=0;i<storage.length;i++){
+  const key=storage.key(i);
+  if(!key?.startsWith(classroomMetaPrefix))continue;
+  const profile=classroomProfileById(storage,key.slice(classroomMetaPrefix.length));
+  if(profile)result.push(profile);
+ }
+ return result.sort((a,b)=>a.id.localeCompare(b.id));
+}
+
+function addClassroomProfile(storage,raw){
+ const p=readClassroomProfile(raw),key=classroomMetaPrefix+p.id;
+ if(storage.getItem(key)!==null)throw new RangeError('profile.exists');
+ if(classroomProfiles(storage).length>=50)throw new RangeError('profile.limit');
+ storage.setItem(key,JSON.stringify(p));
+ return p;
+}
+
+function classroomStorageFor(withStorage,id){
+ const prefix=id?'vlsi.classroom.data.'+id+'.':'';
+ const keyOf=key=>prefix+key;
+ const keys=()=>{
+  const storage=withStorage(),names=[];
+  for(let i=0;i<storage.length;i++){
+   const key=storage.key(i);
+   if(key?.startsWith(prefix))names.push(key.slice(prefix.length));
+  }
+  return names;
+ };
+ return {keyOf,getItem:key=>withStorage().getItem(keyOf(key)),
+  setItem:(key,value)=>withStorage().setItem(keyOf(key),value),removeItem:key=>withStorage().removeItem(keyOf(key)),
+  get length(){return keys().length},key:i=>keys()[i]??null};
+}
+
+function currentClassroomProfile(){
+ try{return classroomProfileById(localStorage,localStorage.getItem(classroomActiveKey))}catch{return null}
+}
+
+const classroomProfile=typeof module==='undefined'?currentClassroomProfile():null;
+const classroomStore=classroomStorageFor(()=>localStorage,classroomProfile?.id);
+
+if(typeof module!=='undefined')module.exports={
+ readClassroomProfile,classroomProfileById,addClassroomProfile,classroomProfiles,classroomStorageFor
+};
+
+'use strict';
 // Extended ICE macros are data only. No JS expressions or filesystem access.
 function expandICE(source,files,pathKey,root='main.ice'){
   const calls=[],lines=[],visits=new Map(),parsed=new Map();
@@ -47770,7 +47852,7 @@ function batchQueueDialog(){
   return stop;
  }
  function persist(states){
-  try{localStorage.setItem(batchStorage,checkpoint(states));note=''}
+  try{classroomStore.setItem(batchStorage,checkpoint(states));note=''}
   catch{note=t('Автосохранение недоступно. Скачайте контрольную точку.|Autosave unavailable. Download the checkpoint.|无法自动保存，请下载检查点。')}
  }
  function accept(next,states){
@@ -47822,7 +47904,7 @@ function batchQueueDialog(){
  watcher.observe($('content'),{childList:true});
  watcher.observe(modal,{attributes:true,attributeFilter:['open']});
  try{
-  const raw=localStorage.getItem(batchStorage);
+  const raw=classroomStore.getItem(batchStorage);
   if(raw)open(raw);
  }catch(e){note=e.message}
  render();
@@ -47878,7 +47960,7 @@ function solverWorker(){
     return instance;
   }finally{if(!solverCache.url)URL.revokeObjectURL(url)}
 }
-let lang=0, preset='ex8', fileName='ex8.ice', visual=true, changed=false,worker=null,result=null,table=false,log=true;
+let lang=classroomProfile?classroomProfileLocales.indexOf(classroomProfile.locale):0, preset='ex8', fileName='ex8.ice', visual=true, changed=false,worker=null,result=null,table=false,log=true;
 let hidden=new Set(), lastError='',progress='', markers=[], labels=[], current=null;
 const tr=k=>strings[k]?.split('|')[lang]??k;
 const opt=(v,s)=>'<option value="'+esc(v)+'">'+esc(s)+'</option>';
@@ -47964,7 +48046,12 @@ function staticLabels(){
   $('quantity').ariaLabel=tr('conc');$('example').ariaLabel=tr('recipe');$('stage').ariaLabel=tr('stage');$('stage').title=tr('plotKeys');
   $('filter').placeholder=tr('filter');flow();statusText();stages();draw();
 }
-$('lang').onchange=()=>{if(edited)$('apply')?.click();lang=$('lang').selectedIndex;staticLabels()};
+$('lang').onchange=()=>{
+ if(edited)$('apply')?.click();
+ lang=$('lang').selectedIndex;
+ if(classroomProfile)try{classroomStore.setItem('vlsi.language',classroomProfileLocales[lang])}catch{}
+ staticLabels();
+};
 function blocks(){return parseOperations($('editor').value)}
 function flow(){
   const rows=blocks();markers=[];let last='',stage=0;
@@ -49068,10 +49155,10 @@ $('volumeView').onclick=()=>{
   faces();$('dim3').onchange=faces;
   let triangles,prior,profile,camera;
   const key='vlsi.camera.1';
-  try{camera=JSON.parse(localStorage.getItem(key))}catch{}
+  try{camera=JSON.parse(classroomStore.getItem(key))}catch{}
   $('restore3').disabled=!Array.isArray(camera);
   const keys=['az3','el3','zoom3'];
-  $('save3').onclick=()=>{camera=keys.map(read);try{localStorage.setItem(key,JSON.stringify(camera))}catch{}$('restore3').disabled=false};
+  $('save3').onclick=()=>{camera=keys.map(read);try{classroomStore.setItem(key,JSON.stringify(camera))}catch{}$('restore3').disabled=false};
   $('restore3').onclick=()=>{keys.forEach((k,i)=>$(k).value=camera[i]);render()};
   function render(){
     for(const el of $('volumeLab').querySelectorAll('input[type="range"]'))el.nextElementSibling.value=el.value;
@@ -57846,7 +57933,7 @@ function maskDRC(){
         const pct=100*maskArea(maskBoolean(A,[maskBox(x,y,X,Y)],0))/((X-x)*(Y-y));
         if(pct<min-1e-6||pct>max+1e-6)add(6,x,y,X,Y,pct,pct<min?min:max);
       }
-      if(save)localStorage.setItem(key,JSON.stringify(values));
+      if(save)classroomStore.setItem(key,JSON.stringify(values));
       const label=q=>rules[ids.indexOf(q.rule)]+' · '+labNumber(q.value,4)+' '+q.unit;
       function focus(q){
         const pad=q?Math.max(.25,Math.hypot(q.x2-q.x,q.y2-q.y)*.5):0;
@@ -57865,7 +57952,7 @@ function maskDRC(){
   function load(){
     const k=$('drcTech').value;
     let a=defaults[k];
-    try{const stored=JSON.parse(localStorage.getItem('studio.drc.'+k));if(Array.isArray(stored)&&stored.length===ids.length)a=stored}catch{}
+    try{const stored=JSON.parse(classroomStore.getItem('studio.drc.'+k));if(Array.isArray(stored)&&stored.length===ids.length)a=stored}catch{}
     ids.forEach((id,i)=>$('drc_'+id).value=a[i]);check();
   }
   $('drcTech').onchange=load;$('drcCheck').onclick=()=>check();$('ruleStore').onclick=()=>check(true);
@@ -74705,12 +74792,12 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
   field('code').onchange=field('sep').onchange=inspect;
   const keys=['code','sep','skip','xu','yu',...rsColumns.map(c=>c[0])],key='vlsi.measure.schema.1';
   rsButton('schemaSave','Сохранить схему|Save schema|保存模板',()=>{
-   try{localStorage.setItem(key,JSON.stringify(keys.map(k=>field(k).value)));$('schemaRead').disabled=false}catch{$('sheetError').textContent='localStorage'}
+   try{classroomStore.setItem(key,JSON.stringify(keys.map(k=>field(k).value)));$('schemaRead').disabled=false}catch{$('sheetError').textContent='localStorage'}
   });
   const restore=rsButton('schemaRead','Загрузить схему|Load schema|读取模板',()=>{
-   try{JSON.parse(localStorage.getItem(key)).forEach((v,i)=>field(keys[i]).value=v);inspect()}catch{$('sheetError').textContent='localStorage'}
+   try{JSON.parse(classroomStore.getItem(key)).forEach((v,i)=>field(keys[i]).value=v);inspect()}catch{$('sheetError').textContent='localStorage'}
   });
-  try{restore.disabled=!localStorage.getItem(key)}catch{restore.disabled=true}
+  try{restore.disabled=!classroomStore.getItem(key)}catch{restore.disabled=true}
   inspect();
  },
  run(p){
@@ -78857,6 +78944,77 @@ courseLab({
 });
 
 'use strict';
+
+const classroomProfileTitle='Учебная смена профилей|Classroom profiles|课堂配置切换';
+const classroomRoleLabels={student:'Студент|Student|学生',teacher:'Преподаватель|Teacher|教师',researcher:'Исследователь|Researcher|研究者'};
+const classroomResumeLabels={ask:'Показать восстановление|Show recovery|显示恢复',workspace:'Открыть рабочее окно|Open workspace|打开工作区'};
+
+function showClassroomProfiles(){
+ const t=labText,base=t('Основной профиль|Default profile|默认配置');
+ const sample="{\n  \"format\":\"VLSI.classroom-profile/1\",\n  \"id\":\"student-session\",\n  \"label\":\"\u041f\u0440\u0430\u043a\u0442\u0438\u043a\u0443\u043c \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u0430\",\n  \"role\":\"student\",\n  \"locale\":\"en\",\n  \"resume\":\"ask\",\n  \"autosave\":true,\n  \"contrast\":false\n}\n";
+ dialog(t(classroomProfileTitle),'<div id="classroomProfilesRoot"><p id="classroomContext" data-active="'+
+  esc(classroomProfile?.id??'default')+'"></p><div id="classroomProfileList"></div>'+
+  '<label class="labWide">'+t('Параметры нового профиля · JSON|New profile settings · JSON|新配置设置 · JSON')+
+  '<textarea id="classroomProfileSpec" rows="8" maxlength="'+classroomProfileLimit+'" spellcheck="false">'+esc(sample)+'</textarea></label>'+
+  '<div class="measureTools"><button id="classroomProfileAdd">'+t('Добавить профиль|Add profile|添加配置')+'</button>'+
+  '<label>'+t('Открыть JSON|Open JSON|打开 JSON')+' <input id="classroomProfileOpen" type="file" accept=".json"></label>'+
+  '<button id="classroomProfileExport">'+t('Настройки активного профиля · JSON|Active profile settings · JSON|当前配置设置 · JSON')+' ↓</button></div>'+
+  '<p id="classroomProfileError" role="alert"></p></div>');
+ const root=$('classroomProfilesRoot'),input=$('classroomProfileSpec'), picker=$('classroomProfileOpen');
+ const error=$('classroomProfileError'),list=$('classroomProfileList');
+ const showError=e=>{
+  error.textContent=e.message==='profile.exists'?t('Профиль с таким идентификатором уже существует.|That profile ID already exists.|此配置 ID 已存在。')+' · '+e.message:e.message;
+ };
+ const select=id=>{
+  try{
+   commitFields();saveDraft();
+   if(draftPending&&(changed||docs.some(d=>d.changed))){
+    throw new RangeError(t('Сохраните текущий проект перед переключением.|Save the current project before switching.|切换前请保存当前项目。'));
+   }
+   if(id)localStorage.setItem(classroomActiveKey,id);
+   else localStorage.removeItem(classroomActiveKey);
+   location.reload();
+  }catch(e){showError(e)}
+ };
+ const render=()=>{
+  const p=classroomProfile,description=p?p.label+' · '+t(classroomRoleLabels[p.role])+' · '+t(classroomResumeLabels[p.resume]):base;
+  $('classroomContext').textContent=description+' · '+projectName+' · '+t('Маршрутов|Routes|流程数')+' '+docs.length;
+  list.replaceChildren();
+  let profiles=[];
+  try{profiles=classroomProfiles(localStorage)}catch(e){showError(e)}
+  for(const entry of [{id:'',label:base},...profiles]){
+   const button=document.createElement('button');
+   button.dataset.classroomId=entry.id||'default';button.textContent=entry.label+
+    (entry.role?' · '+t(classroomRoleLabels[entry.role]):'');
+   button.disabled=(p?.id??'')===entry.id;
+   button.onclick=()=>select(entry.id);list.append(button);
+  }
+  $('classroomProfileExport').disabled=!p;
+ };
+ $('classroomProfileAdd').onclick=()=>{
+  try{addClassroomProfile(localStorage,input.value);error.textContent='';render()}
+  catch(e){showError(e)}
+ };
+ picker.onchange=async()=>{
+  const file=picker.files[0];if(!file)return;
+  input.value='';error.textContent='';
+  try{
+   if(file.size>classroomProfileLimit)throw new RangeError('size');
+   const raw=await file.text();if(!root.isConnected||picker.files[0]!==file)return;
+   input.value=JSON.stringify(readClassroomProfile(raw),null,2);
+  }catch(e){if(root.isConnected&&picker.files[0]===file)showError(e)}
+ };
+ $('classroomProfileExport').onclick=()=>{
+  if(!classroomProfile)return;
+  const settings={...classroomProfile,locale:classroomProfileLocales[lang],autosave:automatic,contrast:access.contrast};
+  download(settings.id+'.vlsi-profile.json',JSON.stringify(settings,null,2),'application/json');
+ };
+ render();
+}
+
+courseLab({name:'classroomProfiles',title:classroomProfileTitle,open:showClassroomProfiles});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],
@@ -81638,7 +81796,7 @@ function draftRecoveryDialog(){
  let records=[],reason='',request=0,locked=false;
  try{
   saveDraft();
-  const {copies,damaged}=draftCopies(localStorage);
+  const {copies,damaged}=draftCopies(classroomStore);
   records=copies.map(({record})=>record);
   const labels=damaged?
    'Часть записей недоступна. Ниже показаны целые копии.|Some records are unavailable. Intact copies are shown below.|部分记录不可用。下方显示完整副本。':
@@ -81718,10 +81876,11 @@ const bytesOf=s=>new Blob([s]).size;
 const sizeOf=s=>bytesOf(s).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount');
 let docs=[{}],active=0,projectName='ICECREM',inspectorText=()=>'',draftTimer,draftPending=false,automatic=true,recovery=null,recent=[],draftWritten;
 try{
-  automatic=localStorage.getItem(autoKey)!=='off';
+  const preference=classroomStore.getItem(autoKey);
+  automatic=preference===null?(classroomProfile?.autosave??true):preference!=='off';
   // Keep only a presence flag until the explicit restore.
-  recovery=localStorage.getItem(draftHeadKey)!==null||localStorage.getItem(draftLegacyKey)!==null;
-  recent=JSON.parse(localStorage.getItem(recentKey)||'[]');
+  recovery=classroomStore.getItem(draftHeadKey)!==null||classroomStore.getItem(draftLegacyKey)!==null;
+  recent=JSON.parse(classroomStore.getItem(recentKey)||'[]');
   if(!Array.isArray(recent)||recent.length>5||recent.reduce((n,v)=>n+(v?.raw?.length??Infinity),0)>recentLimit)recent=[];
 }catch{automatic=false}
 function builtinFiles(source){
@@ -81758,7 +81917,7 @@ function saveDraft(){
       for(const text of Object.values(route.files))chars+=text.length;
       if(chars>5*1024*1024)throw RangeError('draft');
     }
-    draftWritten=storeDraft(localStorage,state,crypto.randomUUID(),new Date().toISOString(),draftWritten);
+    draftWritten=storeDraft(classroomStore,state,crypto.randomUUID(),new Date().toISOString(),draftWritten);
     draftPending=false;$('draftNote').textContent='';
   }
   catch{$('draftNote').textContent=tr('draftError')}
@@ -81766,7 +81925,7 @@ function saveDraft(){
 window.addEventListener('pagehide',saveDraft);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()});
 window.addEventListener('storage',e=>{
-  if(e.key===null||e.key===draftHeadKey||e.key===draftWritten?.ref)draftWritten=undefined;
+  if(e.key===null||e.key===classroomStore.keyOf(draftHeadKey)||(draftWritten&&e.key===classroomStore.keyOf(draftWritten.ref)))draftWritten=undefined;
 });
 function renderTabs(){
   const list=docs.map((d,i)=>({name:i===active?fileName:d.name,dirty:i===active?changed:d.changed}));
@@ -81851,7 +82010,7 @@ function keepVersion(raw){
   try{
     const cache=list.slice();
     while(cache.length&&JSON.stringify(cache).length>recentLimit)cache.pop();
-    localStorage.setItem(recentKey,JSON.stringify(cache));
+    classroomStore.setItem(recentKey,JSON.stringify(cache));
   }catch{$('draftNote').textContent=tr('draftError')}
 }
 $('recover').onclick=draftRecoveryDialog;
@@ -81938,6 +82097,7 @@ function projectDialog(note=''){
     (n.cycle?tr('cycle'):n.missing?tr('missingFile'):n.generated?tr('generated'):sizeOf(files[n.key]))+(n.children.length?list(n.children):'')+'</li>').join('')+'</ul>';
   dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
     btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+
+    '<button id="classroomProfiles">'+labText(classroomProfileTitle)+'</button>'+
     '<label>'+labText('Кодировка ICE и MAC|ICE and MAC encoding|ICE 与 MAC 编码')+' <select id="routeFileEncoding">'+
     opt('auto',labText('Авто · UTF-8 или CP1251|Auto · UTF-8 or CP1251|自动 · UTF-8 或 CP1251'))+
     ['utf8',...Object.keys(iceCodePages)].map(key=>opt(key,key==='utf8'?'UTF-8':key.toUpperCase())).join('')+
@@ -81953,22 +82113,23 @@ function projectDialog(note=''){
   $('routeFileEncoding').value=routeFileEncoding;
   $('routeFileEncoding').onchange=e=>{routeFileEncoding=e.target.value};
   $('journal').onclick=journalDialog;
+  $('classroomProfiles').onclick=showClassroomProfiles;
   $('writeProject').onclick=()=>{
     projectName=$('projectName').value.trim()||'ICECREM';
     docs.forEach(d=>d.changed=false);changed=false;
     const raw=JSON.stringify(projectState());download(projectName+'.vlsi',raw,'application/json');
     keepVersion(raw);renderTabs();scheduleDraft();$('dialog').close();
   };
-  $('clearRecent').onclick=()=>{recent=[];try{localStorage.removeItem(recentKey)}catch{}projectDialog()};
+  $('clearRecent').onclick=()=>{recent=[];try{classroomStore.removeItem(recentKey)}catch{}projectDialog()};
   $('openDrafts').onclick=draftRecoveryDialog;
   $('clearDraft').onclick=()=>{
-    try{clearDraftCopies(localStorage)}catch{projectDialog(tr('draftError'));return}
+    try{clearDraftCopies(classroomStore)}catch{projectDialog(tr('draftError'));return}
     clearTimeout(draftTimer);draftPending=false;recovery=null;draftWritten=undefined;
     renderTabs();$('dialog').close();
   };
   $('autoSave').onchange=()=>{
     automatic=$('autoSave').checked;
-    try{localStorage.setItem(autoKey,automatic?'on':'off')}catch{}
+    try{classroomStore.setItem(autoKey,automatic?'on':'off')}catch{}
     if(automatic)scheduleDraft();
   };
   for(const el of $('content').querySelectorAll('[data-recent]'))el.onclick=()=>{try{hydrate(recent[+el.dataset.recent].raw)}catch{failProject()}};
@@ -82037,13 +82198,13 @@ function applyLayout(save=true){
   tree.hidden=left==='none';inspector.hidden=right==='none';
   tree.style.order=left==='right'?3:0;inspector.style.order=right==='right'?4:1;
   $('grip').classList.toggle('leftEdge',right==='right');
-  if(save)try{localStorage.setItem(layoutKey(),JSON.stringify(layoutState));localStorage.setItem('vlsi.profile',profileId)}catch{}
+  if(save)try{classroomStore.setItem(layoutKey(),JSON.stringify(layoutState));classroomStore.setItem('vlsi.profile',profileId)}catch{}
   if(page==='sensitivity'||page==='optimization')if(profileId==='student')switchView('visual');
   draw();
 }
 function loadLayout(){
   monitorId=screenKey();layoutState=layoutDefaults();
-  try{Object.assign(layoutState,JSON.parse(localStorage.getItem(layoutKey())||'{}'))}catch{}
+  try{Object.assign(layoutState,JSON.parse(classroomStore.getItem(layoutKey())||'{}'))}catch{}
   applyLayout(false);
 }
 async function identifyDisplays(){
@@ -82120,7 +82281,11 @@ $('grip').onpointerdown=e=>{
   $('grip').onlostpointercapture=()=>{$('grip').onpointermove=null};
 };
 function setupLayout(){
-  try{if(localStorage.getItem('vlsi.profile')==='student')profileId='student'}catch{}
+  profileId=classroomProfile?.role==='student'?'student':'researcher';
+  try{
+    const saved=classroomStore.getItem('vlsi.profile');
+    if(saved==='student'||saved==='researcher')profileId=saved;
+  }catch{}
   loadLayout();
   window.addEventListener('resize',()=>{if(screenKey()!==monitorId)loadLayout()});
   window.addEventListener('pagehide',()=>chartWindow?.close());
@@ -82608,7 +82773,7 @@ Object.assign(strings,{
  conflict:'Конфликт значений|Value conflict|值冲突',unitConflict:'Конфликт единиц|Unit conflict|单位冲突',incompatible:'Структура шагов или файлы различаются|Steps or files differ|步骤或文件不同',timeline:'Хронология|Timeline|时间线',readOnly:'Только чтение|Read only|只读',cacheHint:'Кэш содержит только рисунки. Исходные данные остаются в снимке.|The cache contains plots only. Snapshot inputs are preserved.|缓存仅包含图像，输入数据会保留。'
 });
 let localAuthor='';
-try{localAuthor=localStorage.getItem('vlsi.author')||''}catch{}
+try{localAuthor=classroomStore.getItem('vlsi.author')||''}catch{}
 function recordEdit(oldText,newText){
   const lines=newText.split('\n'),old=oldText.split('\n');
   let j=0;while(j<lines.length&&lines[j]===old[j])j++;
@@ -82688,7 +82853,7 @@ function journalDialog(){
   pageLog();
   $('localAuthor').oninput=e=>{
     localAuthor=e.target.value.trim();
-    try{localStorage.setItem('vlsi.author',localAuthor)}catch{}
+    try{classroomStore.setItem('vlsi.author',localAuthor)}catch{}
   };
   const save=()=>{changed=true;renderTabs();scheduleDraft();journalDialog()};
   $('saveSnap').onclick=()=>{
@@ -82902,7 +83067,7 @@ const synonyms={
  DEPOSIT:'плёнка пленка напыление осаждение film 沉积',PLOT:'кривая график profile graph 曲线',GRID:'шаг сетка mesh 网格',ETCH:'удаление травитель etching 蚀刻',
  PRINT:'принтер таблица бумага listing printer 表格',EPITAXY:'наращивание рост growth 生长'
 };
-const access={keys:{...defaultKeys},contrast:false,labels:100,focus:false,check:false};
+const access={keys:{...defaultKeys},contrast:classroomProfile?.contrast??false,labels:100,focus:false,check:false};
 const chord=e=>[e.ctrlKey?'Ctrl':'',e.altKey?'Alt':'',e.shiftKey?'Shift':'',e.code].filter(Boolean).join('+');
 function focusNumbers(){
   const box=$('focusOrder');box.replaceChildren();
@@ -82931,7 +83096,7 @@ function applyAccess(){
   document.body.classList.toggle('contrast',!!access.contrast);
   document.documentElement.style.setProperty('--labelSize',Math.min(175,Math.max(80,+access.labels))+'%');
   for(const el of document.querySelectorAll('#canvas svg text'))el.style.fontSize=(Number(el.getAttribute('font-size'))*access.labels/100)+'px';
-  try{localStorage.setItem('vlsi.access',JSON.stringify(access))}catch{}
+  try{classroomStore.setItem('vlsi.access',JSON.stringify(access))}catch{}
   focusNumbers();checkOverflow();
 }
 function palette(){
@@ -82982,7 +83147,7 @@ function palette(){
 }
 function setupAccess(){
   try{
-    const data=JSON.parse(localStorage.getItem('vlsi.access'));
+    const data=JSON.parse(classroomStore.getItem('vlsi.access'));
     if(data?.keys){for(const k of Object.keys(defaultKeys))if(typeof data.keys[k]==='string')access.keys[k]=data.keys[k];
       for(const k of ['contrast','check','focus'])access[k]=!!data[k];access.labels=Number(data.labels)||100}
   }catch{}
@@ -83273,14 +83438,14 @@ function setupWorkspace(){
  });
  new MutationObserver(()=>{if(scene.hidden)expand(false)}).observe(scene,{attributes:true,attributeFilter:['hidden']});
  let ratio=48;
- try{ratio=Number(localStorage.getItem('vlsi.scene.height'))||48}catch{}
+ try{ratio=Number(classroomStore.getItem('vlsi.scene.height'))||48}catch{}
  function adjust(v,save){
   ratio=Math.round(Math.max(30,Math.min(65,v)));
   scene.style.setProperty('--sceneHeight',ratio+'%');
   split.setAttribute('aria-valuenow',ratio);
   split.setAttribute('aria-label',tr('splitScene'));
   split.title=tr('splitScene')+' · '+ratio+'%';
-  if(save)try{localStorage.setItem('vlsi.scene.height',String(ratio))}catch{}
+  if(save)try{classroomStore.setItem('vlsi.scene.height',String(ratio))}catch{}
  }
  adjust(ratio,false);
  new MutationObserver(()=>adjust(ratio,false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -83431,7 +83596,13 @@ $('revision').onclick=()=>{
   dialog(tr('revision'),'<select id="revFrom">'+historyList.map((_,i)=>opt(i,tr('revisionNo')+' '+(i+1))).join('')+'</select><div id="routeDiff"></div>');
   $('revFrom').value=Math.max(0,pointer-1);$('revFrom').onchange=()=>$('routeDiff').innerHTML=compareText(historyList[+$('revFrom').value],$('editor').value);$('revFrom').onchange();
 };
+if(classroomProfile)try{
+  const savedLanguage=classroomProfileLocales.indexOf(classroomStore.getItem('vlsi.language'));
+  if(savedLanguage>=0)lang=savedLanguage;
+}catch{}
+$('lang').selectedIndex=lang;
 selectPreset('ex8');
 setupLayout();setupAccess();
+if(classroomProfile?.resume==='ask'&&recovery)draftRecoveryDialog();
 </script>
 </body></html>

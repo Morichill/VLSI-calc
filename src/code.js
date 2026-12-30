@@ -128,5 +128,11 @@ $('revision').onclick=()=>{
   dialog(tr('revision'),'<select id="revFrom">'+historyList.map((_,i)=>opt(i,tr('revisionNo')+' '+(i+1))).join('')+'</select><div id="routeDiff"></div>');
   $('revFrom').value=Math.max(0,pointer-1);$('revFrom').onchange=()=>$('routeDiff').innerHTML=compareText(historyList[+$('revFrom').value],$('editor').value);$('revFrom').onchange();
 };
+if(classroomProfile)try{
+  const savedLanguage=classroomProfileLocales.indexOf(classroomStore.getItem('vlsi.language'));
+  if(savedLanguage>=0)lang=savedLanguage;
+}catch{}
+$('lang').selectedIndex=lang;
 selectPreset('ex8');
 setupLayout();setupAccess();
+if(classroomProfile?.resume==='ask'&&recovery)draftRecoveryDialog();

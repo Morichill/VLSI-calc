@@ -22,13 +22,13 @@ function applyLayout(save=true){
   tree.hidden=left==='none';inspector.hidden=right==='none';
   tree.style.order=left==='right'?3:0;inspector.style.order=right==='right'?4:1;
   $('grip').classList.toggle('leftEdge',right==='right');
-  if(save)try{localStorage.setItem(layoutKey(),JSON.stringify(layoutState));localStorage.setItem('vlsi.profile',profileId)}catch{}
+  if(save)try{classroomStore.setItem(layoutKey(),JSON.stringify(layoutState));classroomStore.setItem('vlsi.profile',profileId)}catch{}
   if(page==='sensitivity'||page==='optimization')if(profileId==='student')switchView('visual');
   draw();
 }
 function loadLayout(){
   monitorId=screenKey();layoutState=layoutDefaults();
-  try{Object.assign(layoutState,JSON.parse(localStorage.getItem(layoutKey())||'{}'))}catch{}
+  try{Object.assign(layoutState,JSON.parse(classroomStore.getItem(layoutKey())||'{}'))}catch{}
   applyLayout(false);
 }
 async function identifyDisplays(){
@@ -105,7 +105,11 @@ $('grip').onpointerdown=e=>{
   $('grip').onlostpointercapture=()=>{$('grip').onpointermove=null};
 };
 function setupLayout(){
-  try{if(localStorage.getItem('vlsi.profile')==='student')profileId='student'}catch{}
+  profileId=classroomProfile?.role==='student'?'student':'researcher';
+  try{
+    const saved=classroomStore.getItem('vlsi.profile');
+    if(saved==='student'||saved==='researcher')profileId=saved;
+  }catch{}
   loadLayout();
   window.addEventListener('resize',()=>{if(screenKey()!==monitorId)loadLayout()});
   window.addEventListener('pagehide',()=>chartWindow?.close());

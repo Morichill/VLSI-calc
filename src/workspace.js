@@ -53,14 +53,14 @@ function setupWorkspace(){
  });
  new MutationObserver(()=>{if(scene.hidden)expand(false)}).observe(scene,{attributes:true,attributeFilter:['hidden']});
  let ratio=48;
- try{ratio=Number(localStorage.getItem('vlsi.scene.height'))||48}catch{}
+ try{ratio=Number(classroomStore.getItem('vlsi.scene.height'))||48}catch{}
  function adjust(v,save){
   ratio=Math.round(Math.max(30,Math.min(65,v)));
   scene.style.setProperty('--sceneHeight',ratio+'%');
   split.setAttribute('aria-valuenow',ratio);
   split.setAttribute('aria-label',tr('splitScene'));
   split.title=tr('splitScene')+' · '+ratio+'%';
-  if(save)try{localStorage.setItem('vlsi.scene.height',String(ratio))}catch{}
+  if(save)try{classroomStore.setItem('vlsi.scene.height',String(ratio))}catch{}
  }
  adjust(ratio,false);
  new MutationObserver(()=>adjust(ratio,false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

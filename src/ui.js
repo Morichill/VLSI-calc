@@ -48,7 +48,7 @@ function solverWorker(){
     return instance;
   }finally{if(!solverCache.url)URL.revokeObjectURL(url)}
 }
-let lang=0, preset='ex8', fileName='ex8.ice', visual=true, changed=false,worker=null,result=null,table=false,log=true;
+let lang=classroomProfile?classroomProfileLocales.indexOf(classroomProfile.locale):0, preset='ex8', fileName='ex8.ice', visual=true, changed=false,worker=null,result=null,table=false,log=true;
 let hidden=new Set(), lastError='',progress='', markers=[], labels=[], current=null;
 const tr=k=>strings[k]?.split('|')[lang]??k;
 const opt=(v,s)=>'<option value="'+esc(v)+'">'+esc(s)+'</option>';
@@ -134,7 +134,12 @@ function staticLabels(){
   $('quantity').ariaLabel=tr('conc');$('example').ariaLabel=tr('recipe');$('stage').ariaLabel=tr('stage');$('stage').title=tr('plotKeys');
   $('filter').placeholder=tr('filter');flow();statusText();stages();draw();
 }
-$('lang').onchange=()=>{if(edited)$('apply')?.click();lang=$('lang').selectedIndex;staticLabels()};
+$('lang').onchange=()=>{
+ if(edited)$('apply')?.click();
+ lang=$('lang').selectedIndex;
+ if(classroomProfile)try{classroomStore.setItem('vlsi.language',classroomProfileLocales[lang])}catch{}
+ staticLabels();
+};
 function blocks(){return parseOperations($('editor').value)}
 function flow(){
   const rows=blocks();markers=[];let last='',stage=0;

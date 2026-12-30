@@ -5,7 +5,7 @@ Object.assign(strings,{
  conflict:'Конфликт значений|Value conflict|值冲突',unitConflict:'Конфликт единиц|Unit conflict|单位冲突',incompatible:'Структура шагов или файлы различаются|Steps or files differ|步骤或文件不同',timeline:'Хронология|Timeline|时间线',readOnly:'Только чтение|Read only|只读',cacheHint:'Кэш содержит только рисунки. Исходные данные остаются в снимке.|The cache contains plots only. Snapshot inputs are preserved.|缓存仅包含图像，输入数据会保留。'
 });
 let localAuthor='';
-try{localAuthor=localStorage.getItem('vlsi.author')||''}catch{}
+try{localAuthor=classroomStore.getItem('vlsi.author')||''}catch{}
 function recordEdit(oldText,newText){
   const lines=newText.split('\n'),old=oldText.split('\n');
   let j=0;while(j<lines.length&&lines[j]===old[j])j++;
@@ -85,7 +85,7 @@ function journalDialog(){
   pageLog();
   $('localAuthor').oninput=e=>{
     localAuthor=e.target.value.trim();
-    try{localStorage.setItem('vlsi.author',localAuthor)}catch{}
+    try{classroomStore.setItem('vlsi.author',localAuthor)}catch{}
   };
   const save=()=>{changed=true;renderTabs();scheduleDraft();journalDialog()};
   $('saveSnap').onclick=()=>{

@@ -1,0 +1,10 @@
+{
+  "format":"VLSI.classroom-profile/1",
+  "id":"student-session",
+  "label":"Практикум студента",
+  "role":"student",
+  "locale":"en",
+  "resume":"ask",
+  "autosave":true,
+  "contrast":false
+}

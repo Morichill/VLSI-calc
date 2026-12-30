@@ -62,7 +62,7 @@ function batchQueueDialog(){
   return stop;
  }
  function persist(states){
-  try{localStorage.setItem(batchStorage,checkpoint(states));note=''}
+  try{classroomStore.setItem(batchStorage,checkpoint(states));note=''}
   catch{note=t('Автосохранение недоступно. Скачайте контрольную точку.|Autosave unavailable. Download the checkpoint.|无法自动保存，请下载检查点。')}
  }
  function accept(next,states){
@@ -114,7 +114,7 @@ function batchQueueDialog(){
  watcher.observe($('content'),{childList:true});
  watcher.observe(modal,{attributes:true,attributeFilter:['open']});
  try{
-  const raw=localStorage.getItem(batchStorage);
+  const raw=classroomStore.getItem(batchStorage);
   if(raw)open(raw);
  }catch(e){note=e.message}
  render();

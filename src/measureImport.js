@@ -123,12 +123,12 @@ researchLab({name:'measureImport',title:'Импорт измерений|Import 
   field('code').onchange=field('sep').onchange=inspect;
   const keys=['code','sep','skip','xu','yu',...rsColumns.map(c=>c[0])],key='vlsi.measure.schema.1';
   rsButton('schemaSave','Сохранить схему|Save schema|保存模板',()=>{
-   try{localStorage.setItem(key,JSON.stringify(keys.map(k=>field(k).value)));$('schemaRead').disabled=false}catch{$('sheetError').textContent='localStorage'}
+   try{classroomStore.setItem(key,JSON.stringify(keys.map(k=>field(k).value)));$('schemaRead').disabled=false}catch{$('sheetError').textContent='localStorage'}
   });
   const restore=rsButton('schemaRead','Загрузить схему|Load schema|读取模板',()=>{
-   try{JSON.parse(localStorage.getItem(key)).forEach((v,i)=>field(keys[i]).value=v);inspect()}catch{$('sheetError').textContent='localStorage'}
+   try{JSON.parse(classroomStore.getItem(key)).forEach((v,i)=>field(keys[i]).value=v);inspect()}catch{$('sheetError').textContent='localStorage'}
   });
-  try{restore.disabled=!localStorage.getItem(key)}catch{restore.disabled=true}
+  try{restore.disabled=!classroomStore.getItem(key)}catch{restore.disabled=true}
   inspect();
  },
  run(p){

@@ -28,7 +28,7 @@ const synonyms={
  DEPOSIT:'плёнка пленка напыление осаждение film 沉积',PLOT:'кривая график profile graph 曲线',GRID:'шаг сетка mesh 网格',ETCH:'удаление травитель etching 蚀刻',
  PRINT:'принтер таблица бумага listing printer 表格',EPITAXY:'наращивание рост growth 生长'
 };
-const access={keys:{...defaultKeys},contrast:false,labels:100,focus:false,check:false};
+const access={keys:{...defaultKeys},contrast:classroomProfile?.contrast??false,labels:100,focus:false,check:false};
 const chord=e=>[e.ctrlKey?'Ctrl':'',e.altKey?'Alt':'',e.shiftKey?'Shift':'',e.code].filter(Boolean).join('+');
 function focusNumbers(){
   const box=$('focusOrder');box.replaceChildren();
@@ -57,7 +57,7 @@ function applyAccess(){
   document.body.classList.toggle('contrast',!!access.contrast);
   document.documentElement.style.setProperty('--labelSize',Math.min(175,Math.max(80,+access.labels))+'%');
   for(const el of document.querySelectorAll('#canvas svg text'))el.style.fontSize=(Number(el.getAttribute('font-size'))*access.labels/100)+'px';
-  try{localStorage.setItem('vlsi.access',JSON.stringify(access))}catch{}
+  try{classroomStore.setItem('vlsi.access',JSON.stringify(access))}catch{}
   focusNumbers();checkOverflow();
 }
 function palette(){
@@ -108,7 +108,7 @@ function palette(){
 }
 function setupAccess(){
   try{
-    const data=JSON.parse(localStorage.getItem('vlsi.access'));
+    const data=JSON.parse(classroomStore.getItem('vlsi.access'));
     if(data?.keys){for(const k of Object.keys(defaultKeys))if(typeof data.keys[k]==='string')access.keys[k]=data.keys[k];
       for(const k of ['contrast','check','focus'])access[k]=!!data[k];access.labels=Number(data.labels)||100}
   }catch{}
