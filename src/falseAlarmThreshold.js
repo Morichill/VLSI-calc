@@ -6,9 +6,8 @@ const falseAlarmReportBytes=2000000;
 
 function readFalseAlarmStudy(raw){
  const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
- const {check,id,list,uniqueId,number,read,source}=schema;
- const input=read(raw,falseAlarmFormat,falseAlarmResultFormat,'conditions',falseAlarmReportBytes);
- check(new TextEncoder().encode(JSON.stringify(input)).length<=48000,'size');
+ const {check,id,list,uniqueId,number,readReport,source}=schema;
+ const input=readReport(raw,falseAlarmFormat,falseAlarmResultFormat,falseAlarmReportBytes);
  function unit(value,field){
   check(typeof value==='string'&&value.length<=24&&value.trim()===value&&
    value.length>0&&!/[\x00-\x1f\x7f]/.test(value),field);

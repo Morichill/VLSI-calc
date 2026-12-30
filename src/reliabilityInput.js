@@ -39,6 +39,11 @@ const reliabilityInput=(()=>{
   check(input?.format===format,'format');
   return input;
  }
- return {check,id,uniqueId,list,number,duration,source,read};
+ function readReport(raw,format,resultFormat,maxBytes){
+  const input=read(raw,format,resultFormat,'conditions',maxBytes);
+  check(new TextEncoder().encode(JSON.stringify(input)).length<=48000,'size');
+  return input;
+ }
+ return {check,id,uniqueId,list,number,duration,source,read,readReport};
 })();
 if(typeof module!=='undefined')module.exports=reliabilityInput;

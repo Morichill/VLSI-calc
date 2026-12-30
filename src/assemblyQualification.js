@@ -7,9 +7,8 @@ const assemblyQualificationReportBytes=384000;
 function solveAssemblyQualification(raw){
  const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
  const kelvinOffset=typeof module==='undefined'?temperatureOffsetK:require('./profileUnits').temperatureOffsetK;
- const {check,id,list,uniqueId,number,source,read}=schema;
- const protocol=read(raw,assemblyQualificationFormat,assemblyQualificationResult,'conditions',assemblyQualificationReportBytes);
- check(new TextEncoder().encode(JSON.stringify(protocol)).length<=48000,'size');
+ const {check,id,list,uniqueId,number,source,readReport}=schema;
+ const protocol=readReport(raw,assemblyQualificationFormat,assemblyQualificationResult,assemblyQualificationReportBytes);
  function condition(value,field){
   const conditionId=id(value?.id,field+'.id');
   const {temperature,exposure}=value;
