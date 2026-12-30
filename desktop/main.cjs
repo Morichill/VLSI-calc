@@ -1,5 +1,5 @@
 'use strict';
-const {app,BrowserWindow,Menu,session,dialog,powerMonitor,ipcMain} = require('electron');
+const {app,BrowserWindow,Menu,session,dialog,powerMonitor,ipcMain,shell} = require('electron');
 const os=require('node:os');
 const compact=!process.argv.includes('--vlsi-full')&&(process.argv.includes('--vlsi-compact')||
   os.totalmem()<=4.5*1024**3||os.availableParallelism()<=2);
@@ -94,6 +94,31 @@ function tabularExportHandlers(){
   job.writer.abort().catch(()=>{}).finally(()=>app.quit());
  });
 }
+function installReceiptHandler(){
+ ipcMain.handle('vlsi-diagnostics',event=>{
+  if(!trustedSheet(event))throw new Error('diagnostics.unavailable');
+  return {version:app.getVersion(),platform:process.platform==='win32'?'windows':'linux',
+   architecture:['x64','arm64'].includes(process.arch)?process.arch:'unknown',compact,
+   memoryMiB:Math.floor(os.totalmem()/1024**2),logicalCpus:os.availableParallelism(),source:'desktop'};
+ });
+ ipcMain.handle('vlsi-installation-receipt',async event=>{
+  if(!trustedSheet(event))throw new Error('installation.unavailable');
+  const directory=path.dirname(process.execPath);
+  const file=path.join(directory,'.vlsi-update.json');
+  let receipt=null;
+  try{
+   const stat=await fs.lstat(file);
+   if(stat.isFile()&&stat.size<=16000)receipt=await fs.readFile(file,'utf8');
+  }catch(error){if(error.code!=='ENOENT')throw error}
+  return {version:app.getVersion(),architecture:process.arch,directory,receipt};
+ });
+ ipcMain.handle('vlsi-open-https-link',async(event,address)=>{
+  if(!trustedSheet(event)||typeof address!=='string'||address.length>2048)throw new Error('link.unavailable');
+  const link=new URL(address);
+  if(link.protocol!=='https:'||link.username||link.password)throw new Error('link.scheme');
+  await shell.openExternal(link.href);
+ });
+}
 function enqueue(argv,cwd){
   const file=argv.slice(1).find(s=>!s.startsWith('-')&&/\.vlsi$/i.test(s));
   if(file)queue.push(path.resolve(cwd,file));
@@ -131,6 +156,7 @@ else{
   app.whenReady().then(()=>{
     externalHandlers();
     tabularExportHandlers();
+    installReceiptHandler();
     Menu.setApplicationMenu(null);
     const local=session.defaultSession;
     local.setPermissionRequestHandler((wc,p,cb)=>cb(false));

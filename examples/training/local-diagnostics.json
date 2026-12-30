@@ -1,0 +1,16 @@
+{
+  "format": "VLSI.local-diagnostics/1",
+  "platform": "windows",
+  "architecture": "x64",
+  "version": "0.74.78",
+  "compact": true,
+  "memoryMiB": 4096,
+  "logicalCpus": 2,
+  "code": "solver.memory",
+  "source": "example",
+  "fixture": {
+    "source": "Synthetic 4 GiB classroom profile",
+    "expected": "solver.memory recommends a smaller mesh; export includes only listed public fields.",
+    "limit": "Fault code is user supplied. The profile does not inspect projects or diagnose hardware."
+  }
+}

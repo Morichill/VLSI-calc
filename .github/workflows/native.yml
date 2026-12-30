@@ -139,6 +139,9 @@ jobs:
           python tests/route_history.py
           python tests/tabular_export.py
           python tests/large_map.py
+          python tests/installation_policy.py
+          python tests/release_manifest.py
+          python tests/local_diagnostics.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

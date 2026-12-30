@@ -1,0 +1,11 @@
+{
+  "format":"VLSI.installation-policy/1",
+  "source":"example",
+  "platform":"windows",
+  "architecture":"x64",
+  "mode":"current-user",
+  "previous":"0.74.78",
+  "requested":"0.74.79",
+  "installed":"0.74.78",
+  "outcome":"rolled-back"
+}

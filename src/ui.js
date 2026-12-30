@@ -61,6 +61,17 @@ function download(name,content,type='text/plain'){
   a.href=URL.createObjectURL(blob);
   a.download=name.replace(/^.*[\\/]/,'');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
+function bindStudioLinks(container,status){
+  if(!window.studioDesktop?.openHttpsLink)return;
+  for(const anchor of container.querySelectorAll('[data-studio-link]')){
+    anchor.onclick=async event=>{
+      if(!event.isTrusted)return;
+      event.preventDefault();
+      try{await window.studioDesktop.openHttpsLink(anchor.href)}
+      catch(error){if(status.isConnected)status.textContent=error.message}
+    };
+  }
+}
 let dialogOpener;
 function dialog(label,html){
   const modal=$('dialog');

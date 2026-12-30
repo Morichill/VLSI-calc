@@ -71,9 +71,24 @@ def windows(stage,arch,kib):
         cmd='RMDir' if p.is_dir() else 'Delete'
         lines.append(f'{cmd} "$INSTDIR\\{p.relative_to(stage)}"')
     remove.write_text('\n'.join(lines)+'\n',encoding='utf-8-sig')
+    transaction=stage.parent/'transaction.nsh'
+    rollback=stage.parent/'rollback.nsh'
+    directories=sorted(str(p.relative_to(stage)).replace('$','$$') for p in stage.rglob('*') if p.is_dir())
+    paths=sorted(str(p.relative_to(stage)).replace('$','$$') for p in stage.rglob('*') if p.is_file() and p!=exe)
+    paths.append('Uninstall.exe')
+    tx=[]
+    for folder in directories:
+        tx.extend((f'CreateDirectory "$INSTDIR\\{folder}"','IfErrors txFailed',
+                   f'CreateDirectory "$BackupPath\\{folder}"','IfErrors txFailed'))
+    for entry in [*paths,exe.name]:
+        tx.extend((f'Push "{entry}"','Call TxnPromote','IfErrors txFailed'))
+    transaction.write_text('\n'.join(tx)+'\n',encoding='utf-8-sig')
+    entries=(*reversed(paths),exe.name)
+    rollback.write_text('\n'.join(f'Push "{entry}"\nCall TxnRestore' for entry in entries)+'\n',encoding='utf-8-sig')
     out=dist/f'VLSI-Studio-{version}-Setup-{arch}.exe'
     subprocess.run([compiler,'/V2','/INPUTCHARSET','UTF8',f'/DARCH={arch}',f'/DVER={version}',f'/DKIB={kib}',
-        f'/DSTAGE={stage}',f'/DOUT={out}',f'/DREMOVE_LIST={remove}',app/'setup.nsi'],cwd=app,check=True)
+        f'/DSTAGE={stage}',f'/DOUT={out}',f'/DREMOVE_LIST={remove}',f'/DTXN_LIST={transaction}',
+        f'/DROLLBACK_LIST={rollback}',app/'setup.nsi'],cwd=app,check=True)
     return out
 
 def add(tar,name,data,mode=0o644):

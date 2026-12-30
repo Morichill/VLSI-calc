@@ -1,0 +1,57 @@
+{
+  "format": "VLSI.release-manifest/1",
+  "version": "0.74.78",
+  "revision": "8d5806449b1395cc588d2ae3e0cdeb29bccf45b7",
+  "runtime": {
+    "electron": "45.8.2",
+    "nsis": "3.0.4.1",
+    "dependencies": {
+      "win32-x64": "995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3",
+      "win32-arm64": "5d12016a128e277d8f765daccd6102ceae349f526b6f77879fb7b75fe8a55e94",
+      "linux-x64": "fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3",
+      "linux-arm64": "95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc"
+    }
+  },
+  "artifacts": [
+    {
+      "filename": "VLSI-Studio-0.74.78-Setup-x64.exe",
+      "platform": "windows",
+      "architecture": "x64",
+      "kind": "nsis",
+      "size": 161216663,
+      "sha256": "176c42a00f4a1237b32cda80373e43dd61bebad5e28162318fab32aac0f46d4b"
+    },
+    {
+      "filename": "VLSI-Studio-0.74.78-Setup-arm64.exe",
+      "platform": "windows",
+      "architecture": "arm64",
+      "kind": "nsis",
+      "size": 159098084,
+      "sha256": "231c5a9a37107d920dbc3f921620201e52c3fa1d49b53e3fc8ef7d164ed67844"
+    },
+    {
+      "filename": "vlsi-studio_0.74.78_amd64.deb",
+      "platform": "linux",
+      "architecture": "x64",
+      "kind": "deb",
+      "size": 127119734,
+      "sha256": "354694a92d33a1bb3b68adaa8249a1bc323825bacaa0ac9cc7a7c1ce4280280a"
+    },
+    {
+      "filename": "vlsi-studio_0.74.78_arm64.deb",
+      "platform": "linux",
+      "architecture": "arm64",
+      "kind": "deb",
+      "size": 128071640,
+      "sha256": "7c9c4954e430894c4257cdbea38e17b22d29b5d8c4604ab92ca1b1c96c891a5c"
+    },
+    {
+      "filename": "ICECREM-portable.zip",
+      "platform": "portable",
+      "architecture": "any",
+      "kind": "zip",
+      "size": 2876283,
+      "sha256": "e99958586b81c0a603b62e37e6821593054e107af74af27f301e148bf098fb8b"
+    }
+  ]
+}

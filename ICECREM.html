@@ -47974,6 +47974,17 @@ function download(name,content,type='text/plain'){
   a.href=URL.createObjectURL(blob);
   a.download=name.replace(/^.*[\\/]/,'');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
+function bindStudioLinks(container,status){
+  if(!window.studioDesktop?.openHttpsLink)return;
+  for(const anchor of container.querySelectorAll('[data-studio-link]')){
+    anchor.onclick=async event=>{
+      if(!event.isTrusted)return;
+      event.preventDefault();
+      try{await window.studioDesktop.openHttpsLink(anchor.href)}
+      catch(error){if(status.isConnected)status.textContent=error.message}
+    };
+  }
+}
 let dialogOpener;
 function dialog(label,html){
   const modal=$('dialog');
@@ -78596,16 +78607,18 @@ courseLab({
    return '<li data-course-id="'+esc(row.id)+'" data-state="'+row.state+'"><strong>'+esc(row.title)+
     '</strong> · '+esc(status)+run+'</li>';
   }).join('');
-  const links=r.archive.links.map(link=>'<li><a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">'+
+  const links=r.archive.links.map(link=>'<li><a data-studio-link href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">'+
    esc(link.title)+'</a></li>').join('');
   return '<div id="offlineCourseSummary" data-ready="'+r.ready+'" data-total="'+r.rows.length+'"><p>'+
    esc(r.archive.title)+'</p>'+labMetrics({[t('Готовые работы|Ready exercises|就绪练习')]:r.ready+'/'+r.rows.length})+
    '</div><ul id="offlineCourseWorks">'+rows+'</ul>'+
-   (links?'<p>'+t('Внешние ссылки · нужна сеть|External links · network required|外部链接 · 需要网络')+'</p><ul>'+links+'</ul>':'')+
+   (links?'<p>'+t('Внешние ссылки · нужна сеть|External links · network required|外部链接 · 需要网络')+
+    '</p><ul id="offlineCourseLinks">'+links+'</ul><p id="offlineCourseLinkError" role="status"></p>':'')+
    (r.ready===r.rows.length?'<button id="offlineCourseArchive">'+t('Архив курса · JSON|Course archive · JSON|课程归档 · JSON')+
    ' ↓</button>':'');
  },
  mount(r){
+  if($('offlineCourseLinks'))bindStudioLinks($('offlineCourseLinks'),$('offlineCourseLinkError'));
   if($('offlineCourseArchive'))$('offlineCourseArchive').onclick=()=>download(
    r.archive.source.id+'.vlsi-course.json',JSON.stringify(r.archive),'application/json');
   for(const button of $('offlineCourseWorks').querySelectorAll('[data-offline-index]')){
@@ -80066,6 +80079,232 @@ courseLab({
   aggregate.value=initial.aggregate;
   draw();
  }
+});
+
+'use strict';
+
+const installationPolicyFormat='VLSI.installation-policy/1';
+const installationPolicyReport='VLSI.installation-policy-report/1';
+
+function readInstallationPolicy(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {read,check}=schema;
+ const p=read(raw,installationPolicyFormat,installationPolicyReport,'conditions',16000);
+ const version=(value,field,allowNone=false)=>{
+  check(typeof value==='string'&&(/^(?:0|[1-9]\d{0,3})(?:\.(?:0|[1-9]\d{0,3})){2}$/.test(value)||
+   (allowNone&&value==='none')),field);
+  return value;
+ };
+ check(['installer','example'].includes(p.source),'source');
+ check(['windows','linux'].includes(p.platform),'platform');
+ check(['x64','arm64'].includes(p.architecture),'architecture');
+ check((p.platform==='windows'?['current-user','portable']:['system','portable']).includes(p.mode),'mode');
+ const previous=version(p.previous,'previous',true),requested=version(p.requested,'requested'),
+  installed=version(p.installed,'installed',true);
+ check(['installed','rolled-back','blocked','recovery-required'].includes(p.outcome),'outcome');
+ const consistent=p.outcome==='installed'?installed===requested:p.outcome==='recovery-required'?false:installed===previous;
+ const conditions={format:installationPolicyFormat,source:p.source,platform:p.platform,architecture:p.architecture,mode:p.mode,
+  previous,requested,installed,outcome:p.outcome};
+ return {format:installationPolicyReport,conditions,consistent,
+  recovery:p.outcome==='installed'&&consistent?'none':'rerun-same-installer'};
+}
+
+if(typeof module!=='undefined')module.exports={readInstallationPolicy};
+
+'use strict';
+
+courseLab({
+ name:'installationPolicy',title:'Политика установки и обновления|Installation and update policy|安装和更新策略',
+ hint:'Откройте квитанцию установки и сравните предыдущую, запрошенную и оставшуюся на диске версии.|Open an installation receipt and compare the previous, requested and remaining versions.|打开安装收据，比较旧版本、请求版本和磁盘上的版本。',
+ fields:[['spec','Квитанция установки · JSON|Installation receipt · JSON|安装收据 · JSON',"{\n  \"format\":\"VLSI.installation-policy/1\",\n  \"source\":\"example\",\n  \"platform\":\"windows\",\n  \"architecture\":\"x64\",\n  \"mode\":\"current-user\",\n  \"previous\":\"0.74.78\",\n  \"requested\":\"0.74.79\",\n  \"installed\":\"0.74.78\",\n  \"outcome\":\"rolled-back\"\n}\n"]],
+ file:'spec',
+ setup({id,invalidate,calculate}){
+  if(!window.studioDesktop?.inspectInstallation)return;
+  const field=$(id('spec')),button=document.createElement('button'),metadata=document.createElement('p');
+  button.id='installationInspect';button.textContent=labText('Проверить установленную версию|Inspect installed version|检查已安装版本');
+  metadata.id='installationLive';metadata.setAttribute('role','status');
+  $('sheetRun').after(button,metadata);
+  button.onclick=async()=>{
+   invalidate();metadata.textContent='';button.disabled=true;
+   try{
+    const snapshot=await window.studioDesktop.inspectInstallation();
+    if(!field.isConnected)return;
+    metadata.textContent=snapshot.version+' · '+snapshot.architecture+' · '+snapshot.directory;
+    if(!snapshot.receipt){$('sheetError').textContent=labText('Квитанция отсутствует|No installation receipt|没有安装收据');return}
+    field.value=snapshot.receipt;calculate();
+    const report=readInstallationPolicy(snapshot.receipt);
+    if(report.conditions.installed!==snapshot.version||report.conditions.architecture!==snapshot.architecture){
+     metadata.textContent+=' · '+labText('Версия или архитектура отличается от квитанции|Version or architecture differs from receipt|版本或架构与收据不同');
+    }
+   }catch(error){if(field.isConnected)$('sheetError').textContent=error.message}
+   finally{button.disabled=false}
+  };
+ },
+ run({spec}){return {...readInstallationPolicy(spec),input:undefined}},
+ view(r){
+  const t=labText,p=r.conditions;
+  const outcome={installed:t('Установлено|Installed|安装完成'),'rolled-back':t('Обновление отменено|Rolled back|已回滚'),
+   blocked:t('Заблокировано|Blocked|已阻止'),'recovery-required':t('Требуется восстановление|Recovery required|需要恢复')}[p.outcome];
+  return '<div id="installationSummary" data-outcome="'+p.outcome+'" data-installed="'+p.installed+
+   '" data-consistent="'+r.consistent+'">'+labMetrics({
+    [t('Источник|Source|来源')]:p.source==='installer'?t('Установщик|Installer|安装程序'):t('Пример|Example|示例'),
+    [t('Платформа|Platform|平台')]:p.platform+' · '+p.architecture+' · '+p.mode,
+    [t('Предыдущая версия|Previous version|旧版本')]:p.previous,
+    [t('Запрошенная версия|Requested version|请求版本')]:p.requested,
+    [t('Версия на диске|Installed version|磁盘版本')]:p.installed,[t('Итог|Outcome|结果')]:outcome
+   })+'</div><p id="installationRecovery">'+(r.recovery==='none'?t('Версия соответствует квитанции.|Version matches the receipt.|版本与收据一致。'):
+   t('Закройте приложение и повторно запустите тот же установщик.|Close the application and rerun the same installer.|关闭应用并重新运行同一安装程序。'))+'</p>';
+ }
+});
+
+'use strict';
+
+const releaseManifestFormat='VLSI.release-manifest/1';
+const releaseVerificationFormat='VLSI.release-verification/1';
+const releaseRuntimeKeys=['win32-x64','win32-arm64','linux-x64','linux-arm64'];
+
+function readReleaseManifest(raw){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const {check,list,number}=schema;
+ check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=48000,'size');
+ let input;
+ try{input=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
+ const report=input?.format===releaseVerificationFormat?input:null;
+ if(report)input=report.manifest;
+ check(input?.format===releaseManifestFormat,'format');
+ const version=(value,field,count=3)=>{
+  const pattern=count===4?/^\d{1,4}(?:\.\d{1,4}){3}$/:/^\d{1,4}(?:\.\d{1,4}){2}$/;
+  check(typeof value==='string'&&pattern.test(value),field);return value;
+ };
+ const hash=(value,field)=>{
+  check(typeof value==='string'&&/^[0-9a-f]{64}$/.test(value),field);return value;
+ };
+ const id=version(input.version,'version');
+ check(typeof input.revision==='string'&&/^[0-9a-f]{40}$/.test(input.revision),'revision');
+ const dependencies=Object.fromEntries(releaseRuntimeKeys.map(key=>[key,hash(input.runtime?.dependencies?.[key],
+  'runtime.dependencies.'+key)]));
+ const runtime={electron:version(input.runtime.electron,'runtime.electron'),nsis:version(input.runtime.nsis,'runtime.nsis',4),dependencies};
+ const known=new Map([
+  ['VLSI-Studio-'+id+'-Setup-x64.exe',['windows','x64','nsis']],
+  ['VLSI-Studio-'+id+'-Setup-arm64.exe',['windows','arm64','nsis']],
+  ['vlsi-studio_'+id+'_amd64.deb',['linux','x64','deb']],
+  ['vlsi-studio_'+id+'_arm64.deb',['linux','arm64','deb']],
+  ['ICECREM-portable.zip',['portable','any','zip']]
+ ]);
+ const artifacts=list(input.artifacts,5,5,'artifacts').map((asset,i)=>{
+  const field='artifacts['+i+']',identity=known.get(asset?.filename);
+  check(!!identity,field+'.filename');known.delete(asset.filename);
+  check(asset.platform===identity[0]&&asset.architecture===identity[1]&&asset.kind===identity[2],field+'.kind');
+  check(Number.isSafeInteger(asset.size),field+'.size');
+  return {filename:asset.filename,platform:asset.platform,architecture:asset.architecture,kind:asset.kind,
+   size:number(asset.size,1,1e10,field+'.size'),sha256:hash(asset.sha256,field+'.sha256')};
+ });
+ if(report)check(report.version===id&&report.revision===input.revision&&report.artifacts===5&&
+  typeof report.inspectedArchitectures==='boolean','verification');
+ return {format:releaseVerificationFormat,version:id,revision:input.revision,artifacts:5,
+  inspectedArchitectures:report?.inspectedArchitectures??false,
+  manifest:{format:releaseManifestFormat,version:id,revision:input.revision,runtime,artifacts}};
+}
+
+if(typeof module!=='undefined')module.exports={readReleaseManifest};
+
+'use strict';
+
+courseLab({
+ name:'releaseManifest',title:'Проверяемая сборка релиза|Verified release build|可验证的发布构建',
+ hint:'Откройте манифест или отчёт проверки. У пакетов показаны архитектура, размер и SHA-256.|Open a manifest or verification report to see each package architecture, size and SHA-256.|打开清单或验证报告，查看各软件包的架构、大小和 SHA-256。',
+ fields:[['spec','Манифест выпуска · JSON|Release manifest · JSON|发布清单 · JSON',"{\n  \"format\": \"VLSI.release-manifest/1\",\n  \"version\": \"0.74.78\",\n  \"revision\": \"8d5806449b1395cc588d2ae3e0cdeb29bccf45b7\",\n  \"runtime\": {\n    \"electron\": \"45.8.2\",\n    \"nsis\": \"3.0.4.1\",\n    \"dependencies\": {\n      \"win32-x64\": \"995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3\",\n      \"win32-arm64\": \"5d12016a128e277d8f765daccd6102ceae349f526b6f77879fb7b75fe8a55e94\",\n      \"linux-x64\": \"fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3\",\n      \"linux-arm64\": \"95495383472fad0dd0ad369db46ec53b59ec74b47ce44efc3f67011b8b31eecc\"\n    }\n  },\n  \"artifacts\": [\n    {\n      \"filename\": \"VLSI-Studio-0.74.78-Setup-x64.exe\",\n      \"platform\": \"windows\",\n      \"architecture\": \"x64\",\n      \"kind\": \"nsis\",\n      \"size\": 161216663,\n      \"sha256\": \"176c42a00f4a1237b32cda80373e43dd61bebad5e28162318fab32aac0f46d4b\"\n    },\n    {\n      \"filename\": \"VLSI-Studio-0.74.78-Setup-arm64.exe\",\n      \"platform\": \"windows\",\n      \"architecture\": \"arm64\",\n      \"kind\": \"nsis\",\n      \"size\": 159098084,\n      \"sha256\": \"231c5a9a37107d920dbc3f921620201e52c3fa1d49b53e3fc8ef7d164ed67844\"\n    },\n    {\n      \"filename\": \"vlsi-studio_0.74.78_amd64.deb\",\n      \"platform\": \"linux\",\n      \"architecture\": \"x64\",\n      \"kind\": \"deb\",\n      \"size\": 127119734,\n      \"sha256\": \"354694a92d33a1bb3b68adaa8249a1bc323825bacaa0ac9cc7a7c1ce4280280a\"\n    },\n    {\n      \"filename\": \"vlsi-studio_0.74.78_arm64.deb\",\n      \"platform\": \"linux\",\n      \"architecture\": \"arm64\",\n      \"kind\": \"deb\",\n      \"size\": 128071640,\n      \"sha256\": \"7c9c4954e430894c4257cdbea38e17b22d29b5d8c4604ab92ca1b1c96c891a5c\"\n    },\n    {\n      \"filename\": \"ICECREM-portable.zip\",\n      \"platform\": \"portable\",\n      \"architecture\": \"any\",\n      \"kind\": \"zip\",\n      \"size\": 2876283,\n      \"sha256\": \"e99958586b81c0a603b62e37e6821593054e107af74af27f301e148bf098fb8b\"\n    }\n  ]\n}\n"]],
+ file:'spec',
+ run({spec}){return {...readReleaseManifest(spec),input:undefined}},
+ view(r){
+  const t=labText,{manifest,version,revision}=r;
+  const release='https://github.com/Morichill/VLSI-calc/releases/download/v'+version+'/';
+  const rows=manifest.artifacts.map(asset=>'<tr data-release-package="'+asset.filename+'"><td><a data-studio-link href="'+
+   release+asset.filename+'" target="_blank" rel="noopener noreferrer">'+asset.filename+'</a></td><td>'+
+   esc(asset.platform+' · '+asset.architecture)+'</td><td>'+asset.size+'</td><td><code>'+asset.sha256+'</code></td></tr>').join('');
+  return '<div id="releaseManifestSummary" data-version="'+version+'" data-revision="'+revision+'">'+
+   labMetrics({[t('Версия|Version|版本')]:version,[t('Коммит|Commit|提交')]:revision,
+    Electron:manifest.runtime.electron,NSIS:manifest.runtime.nsis})+'</div>'+
+   '<table id="releaseManifestPackages"><thead><tr>'+
+   [t('Пакет|Package|软件包'),t('Платформа|Platform|平台'),t('Размер · B|Size · B|大小 · B'),'SHA-256']
+    .map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<button id="releaseManifestExport">'+t('Сохранить манифест|Save manifest|保存清单')+' ↓</button><span id="releaseManifestLinkError" role="status"></span>';
+ },
+ mount(r){
+  $('releaseManifestExport').onclick=()=>download('RELEASE-MANIFEST.json',JSON.stringify(r.manifest,null,2),'application/json');
+  bindStudioLinks($('releaseManifestPackages'),$('releaseManifestLinkError'));
+ }
+});
+
+'use strict';
+
+const localDiagnosticsFormat='VLSI.local-diagnostics/1';
+const localDiagnosticsReport='VLSI.local-diagnostics-report/1';
+const localFaults={
+ 'export.busy':['export','Дождитесь завершения текущей выгрузки.|Wait for the current export to finish.|请等待当前导出完成。'],
+ 'export.cancelled':['export','Повторите выгрузку и выберите файл назначения.|Start the export again and select a destination.|重新导出并选择目标文件。'],
+ 'export.permissions':['export','Выберите каталог с правом записи.|Choose a writable folder.|请选择可写目录。'],
+ 'solver.unavailable':['solver','Проверьте доступность среды решателя.|Check whether the solver environment is available.|检查求解器环境是否可用。'],
+ 'solver.memory':['solver','Уменьшите сетку или включите компактный режим.|Reduce the mesh or enable compact mode.|减小网格或启用精简模式。'],
+ 'update.recovery':['update','Закройте программу и повторно запустите тот же установщик.|Close the application and rerun the same installer.|关闭程序并重新运行同一安装程序。']
+};
+
+function collectLocalDiagnostics(raw){
+ const {read,check}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const data=read(raw,localDiagnosticsFormat,localDiagnosticsReport,'conditions',48000);
+ const {platform,architecture,version,compact,memoryMiB,logicalCpus,code,source}=data;
+ check(['windows','linux','browser'].includes(platform),'platform');
+ check(['x64','arm64','unknown'].includes(architecture),'architecture');
+ check(typeof version==='string'&&/^\d{1,4}(?:\.\d{1,4}){2}$/.test(version),'version');
+ check(typeof compact==='boolean','compact');
+ check(memoryMiB===null||Number.isInteger(memoryMiB)&&memoryMiB>0&&memoryMiB<=2**30,'memoryMiB');
+ check(logicalCpus===null||Number.isInteger(logicalCpus)&&logicalCpus>0&&logicalCpus<=65536,'logicalCpus');
+ check(Object.hasOwn(localFaults,code),'code');
+ check(['example','desktop','browser'].includes(source),'source');
+ const conditions={format:localDiagnosticsFormat,platform,architecture,version,compact,memoryMiB,logicalCpus,code,source};
+ return {format:localDiagnosticsReport,conditions,operation:localFaults[code][0]};
+}
+
+if(typeof module!=='undefined')module.exports={collectLocalDiagnostics};
+
+'use strict';
+
+courseLab({
+ name:'localDiagnostics',title:'Диагностика локальных сбоев|Local failure diagnostics|本地故障诊断',
+ hint:'По коду сбоя подберите действие и сохраните снимок без данных проекта.|Choose an action from the fault code and save a snapshot without project data.|根据故障代码选择操作，并保存不含项目数据的快照。',
+ fields:[['spec','Условия сбоя · JSON|Failure conditions · JSON|故障条件 · JSON',"{\n  \"format\": \"VLSI.local-diagnostics/1\",\n  \"platform\": \"windows\",\n  \"architecture\": \"x64\",\n  \"version\": \"0.74.78\",\n  \"compact\": true,\n  \"memoryMiB\": 4096,\n  \"logicalCpus\": 2,\n  \"code\": \"solver.memory\",\n  \"source\": \"example\",\n  \"fixture\": {\n    \"source\": \"Synthetic 4 GiB classroom profile\",\n    \"expected\": \"solver.memory recommends a smaller mesh; export includes only listed public fields.\",\n    \"limit\": \"Fault code is user supplied. The profile does not inspect projects or diagnose hardware.\"\n  }\n}\n"]],
+ file:'spec',
+ setup({id,invalidate,calculate}){
+  const field=$(id('spec')),button=document.createElement('button');
+  button.id='snapshotLocalFault';button.textContent=labText('Снять параметры этого ПК|Capture this computer|采集本机参数');
+  $('sheetRun').after(button);
+  button.onclick=async()=>{
+   invalidate();button.disabled=true;
+   try{
+    const packet=JSON.parse(field.value),code=packet.conditions?.code??packet.code;
+    const live=window.studioDesktop?.captureDiagnostics?
+     await window.studioDesktop.captureDiagnostics():{platform:'browser',architecture:'unknown',version:calculationBuild.version,
+      memoryMiB:null,logicalCpus:navigator.hardwareConcurrency||null,compact:false,source:'browser'};
+    if(!field.isConnected)return;
+    const result=collectLocalDiagnostics(JSON.stringify({format:localDiagnosticsFormat,...live,code}));
+    field.value=JSON.stringify(result.conditions,null,2);calculate();
+   }catch(error){if(field.isConnected)$('sheetError').textContent=error.message}
+   finally{button.disabled=false}
+  };
+ },
+ run({spec}){return {...collectLocalDiagnostics(spec),input:undefined}},
+ view({conditions:p,operation}){
+  const t=labText;
+  return '<div id="localFaultSummary" data-code="'+p.code+'" data-operation="'+operation+'">'+labMetrics({
+   [t('Код сбоя|Fault code|故障代码')]:p.code,
+   [t('Среда|Environment|环境')]:p.platform+' · '+p.architecture+' · '+p.version,
+   [t('Память · МиБ|Memory · MiB|内存 · MiB')]:p.memoryMiB??'—',
+   [t('Логические ЦП|Logical CPUs|逻辑 CPU')]:p.logicalCpus??'—',
+   [t('Компактный режим|Compact mode|精简模式')]:p.compact?t('Да|Yes|是'):t('Нет|No|否')
+  })+'</div><p id="localFaultAction">'+t(localFaults[p.code][1])+'</p>'+
+   '<button id="saveLocalFault">'+t('Сохранить архив диагностики|Save diagnostic archive|保存诊断档案')+' ↓</button>';
+ },
+ mount(result){$('saveLocalFault').onclick=()=>download('vlsi-diagnostic.json',JSON.stringify(result,null,2),'application/json')}
 });
 
 'use strict';

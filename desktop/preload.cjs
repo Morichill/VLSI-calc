@@ -11,4 +11,7 @@ contextBridge.exposeInMainWorld('studioDesktop',{
   appendTabularExport:(id,bytes)=>ipcRenderer.invoke('vlsi-export-append',id,bytes),
   finishTabularExport:id=>ipcRenderer.invoke('vlsi-export-finish',id),
   cancelTabularExport:id=>ipcRenderer.invoke('vlsi-export-cancel',id),
+  captureDiagnostics:()=>ipcRenderer.invoke('vlsi-diagnostics'),
+  inspectInstallation:()=>ipcRenderer.invoke('vlsi-installation-receipt'),
+  openHttpsLink:address=>ipcRenderer.invoke('vlsi-open-https-link',address),
 });

@@ -18,4 +18,7 @@ TRAINING_EXAMPLES = (
     "examples/training/route-history.json",
     "examples/training/tabular-export.json",
     "examples/training/large-map.json",
+    "examples/training/installation-policy.json",
+    "examples/training/release-manifest.json",
+    "examples/training/local-diagnostics.json",
 )
