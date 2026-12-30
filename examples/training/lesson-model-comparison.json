@@ -1,0 +1,9 @@
+{
+  "format": "VLSI.lesson-model-comparison/1",
+  "source": {"id": "teaching-film-growth-comparison", "revision": 1},
+  "models": {"a": 0, "b": 12},
+  "axis": {"quantity": "time", "unit": "s", "start": 0, "end": 360},
+  "observable": {"quantity": "film-thickness", "unit": "nm"},
+  "intervals": 30,
+  "tolerance": 8
+}

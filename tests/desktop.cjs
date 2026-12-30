@@ -548,6 +548,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#sheetRun');
     assert.equal(await forecast.getAttribute('data-trend'),'decreasing');
     assert.equal(await forecast.getAttribute('data-matches'),'true');
+    await page.click('#lessonComparisonLab');
+    const modelComparison=page.locator('#lessonComparisonSummary');
+    assert.equal(await modelComparison.getAttribute('data-end'),'300');
+    assert.equal(await modelComparison.getAttribute('data-matching'),'3');
+    await page.selectOption('#lessonComparison_b','0');
+    await page.click('#sheetRun');
+    assert.equal(await modelComparison.getAttribute('data-max-delta'),'0');
+    assert(await page.isEnabled('#lessonComparisonHTML'));
     await page.click('#lessonLab');
     assert.equal(await page.locator('#lesson_mode option').count(),20);
     await page.selectOption('#lsForecast','0');
