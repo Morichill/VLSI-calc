@@ -1,0 +1,34 @@
+{
+  "format": "VLSI.offline-course/1",
+  "source": {
+    "id": "diffusion-classroom",
+    "revision": 1
+  },
+  "title": "Практикум по технологии кремния",
+  "works": [
+    {
+      "id": "route",
+      "title": "Оксидная плёнка",
+      "tool": "teachingChain",
+      "text": "{\"format\":\"VLSI.teaching-chain/1\",\"source\":{\"id\":\"demo-si-oxide-stack\",\"revision\":1},\"units\":{\"thickness\":\"nm\"},\"initial\":{\"id\":\"wafer-A\",\"substrate\":{\"material\":\"Si\",\"orientation\":\"100\"},\"layers\":[]},\"steps\":[{\"id\":\"deposit-oxide\",\"type\":\"deposit\",\"layer\":\"oxide\",\"material\":\"SiO2\",\"requires\":[]},{\"id\":\"etch-oxide\",\"type\":\"etch\",\"layer\":\"oxide\",\"requires\":[]},{\"id\":\"deposit-cap\",\"type\":\"deposit\",\"layer\":\"cap\",\"material\":\"Al\",\"on\":\"oxide\",\"requires\":[\"etch-oxide\"]}],\"variants\":[{\"id\":\"oxide-60\",\"parameters\":{\"deposit-oxide\":100,\"etch-oxide\":40,\"deposit-cap\":25},\"required\":[\"deposit-oxide\",\"etch-oxide\"],\"criterion\":{\"layer\":\"oxide\",\"targetNm\":60,\"toleranceNm\":2},\"sequence\":[\"deposit-oxide\",\"etch-oxide\"]},{\"id\":\"capped-110\",\"parameters\":{\"deposit-oxide\":140,\"etch-oxide\":30,\"deposit-cap\":25},\"required\":[\"deposit-oxide\",\"etch-oxide\",\"deposit-cap\"],\"criterion\":{\"layer\":\"oxide\",\"targetNm\":110,\"toleranceNm\":2},\"sequence\":[\"deposit-oxide\",\"etch-oxide\",\"deposit-cap\"]}],\"activeVariant\":\"oxide-60\"}"
+    },
+    {
+      "id": "variants",
+      "title": "Вариант по диффузии",
+      "tool": "assignmentVariants",
+      "text": "{\"format\":\"VLSI.assignment-variants/1\",\"source\":{\"id\":\"diffusion-lesson\",\"revision\":1},\"template\":{\"title\":\"Учебная диффузия\",\"question\":\"Оцените глубину диффузии при D = {D} cm²/s и t = {t} s.\",\"steps\":[\"GRID\",\"SUBSTR\",\"DIFFUSE\"]},\"parameters\":{\"D\":{\"unit\":\"cm²/s\",\"values\":[5e-13,1e-12,2e-12]},\"t\":{\"unit\":\"s\",\"values\":[25,100,225]}},\"rules\":{\"minLengthUm\":0.12,\"maxLengthUm\":0.32},\"variant\":{\"seed\":73,\"number\":2},\"grading\":{\"absoluteUm\":0.002,\"relativePct\":1,\"shapeRms\":0.02}}"
+    },
+    {
+      "id": "grading",
+      "title": "Проверка работы по диффузии",
+      "tool": "labGrading",
+      "text": "{\"format\":\"VLSI.lab-grading/1\",\"teacher\":{\"format\":\"VLSI.assignment-variants/1\",\"source\":{\"id\":\"diffusion-lesson\",\"revision\":1},\"template\":{\"title\":\"Учебная диффузия\",\"question\":\"Оцените глубину диффузии при D = {D} cm²/s и t = {t} s.\",\"steps\":[\"GRID\",\"SUBSTR\",\"DIFFUSE\"]},\"parameters\":{\"D\":{\"unit\":\"cm²/s\",\"values\":[5e-13,1e-12,2e-12]},\"t\":{\"unit\":\"s\",\"values\":[25,100,225]}},\"rules\":{\"minLengthUm\":0.12,\"maxLengthUm\":0.32},\"variant\":{\"seed\":73,\"number\":2},\"grading\":{\"absoluteUm\":0.002,\"relativePct\":1,\"shapeRms\":0.02}},\"submission\":{\"format\":\"VLSI.assignment-submission/1\",\"student\":\"practice-07\",\"assignment\":\"diffusion-lesson-1-73-2\",\"answer\":{\"value\":142,\"unit\":\"nm\"},\"steps\":[\"GRID\",\"SUBSTR\",\"DIFFUSE\"],\"curve\":{\"timeUnit\":\"s\",\"lengthUnit\":\"nm\",\"points\":[[0,0],[25,71],[50,100],[75,122],[100,142]]}}}"
+    }
+  ],
+  "links": [
+    {
+      "title": "IUPAC Gold Book",
+      "url": "https://goldbook.iupac.org/"
+    }
+  ]
+}

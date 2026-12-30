@@ -78361,6 +78361,117 @@ courseLab({
 });
 
 'use strict';
+
+const offlineCourseFormat='VLSI.offline-course/1';
+const offlineCourseArchive='VLSI.offline-course-archive/1';
+const offlineCourseLimit=640000;
+
+function offlineCourseTools(){
+ if(typeof module==='undefined')return {teachingChain:solveTeachingChain,
+  assignmentVariants:generateAssignmentVariant,labGrading:gradeLabSubmission};
+ return {teachingChain:require('./teachingChain').solveTeachingChain,
+  assignmentVariants:require('./assignmentVariants').generateAssignmentVariant,
+  labGrading:require('./labGrading').gradeLabSubmission};
+}
+
+async function checkOfflineCourse(raw,signal){
+ const schema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
+ const {check,list,source,uniqueId}=schema,tools=offlineCourseTools();
+ check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=offlineCourseLimit,'size');
+ let input;
+ try{input=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
+ const archived=input?.format===offlineCourseArchive;
+ check(archived||input?.format===offlineCourseFormat,'format');
+ const seen=new Set(),course=source(input.source);
+ function title(value,field){
+  check(typeof value==='string'&&value.trim().length>0&&value.length<=120&&!/[\x00-\x1f]/.test(value),field);
+  return value;
+ }
+ const links=list(input.links,0,20,'links').map((entry,i)=>{
+  const field='links['+i+']';
+  let url;
+  try{url=new URL(entry?.url)}catch{throw new RangeError(field+'.url')}
+  check(typeof entry.url==='string'&&url.protocol==='https:'&&url.hostname&&!url.username&&!url.password&&
+   url.href.length<=2048,field+'.url');
+  return {title:title(entry.title,field+'.title'),url:url.href};
+ });
+ const specs=list(input.works,1,10,'works');
+ const works=[],rows=[];
+ for(const [i,entry] of specs.entries()){
+  signal?.throwIfAborted();
+  const field='works['+i+']',id=uniqueId(entry?.id,seen,field+'.id');
+  const name=title(entry.title,field+'.title'),tool=entry.tool;
+  check(Object.hasOwn(tools,tool),field+'.tool');
+  check(typeof entry.text==='string'&&new TextEncoder().encode(entry.text).length<=48000,field+'.text');
+  if(archived)check(typeof entry.sha256==='string'&&/^[0-9a-f]{64}$/.test(entry.sha256),field+'.sha256');
+  const sha256=await hash(entry.text);
+  signal?.throwIfAborted();
+  let error=archived&&entry.sha256!==sha256?'checksum':null;
+  if(!error){
+   try{tools[tool](entry.text)}catch(e){if(!(e instanceof RangeError))throw e;error=e.message}
+  }
+  rows.push({id,title:name,tool,state:error?'blocked':'ready',error});
+  works.push({id,title:name,tool,text:entry.text,sha256:archived?entry.sha256:sha256});
+ }
+ const titleText=title(input.title,'title');
+ const ready=rows.filter(row=>row.state==='ready').length;
+ const archive={format:offlineCourseArchive,source:course,title:titleText,works,links};
+ check(new TextEncoder().encode(JSON.stringify(archive)).length<=offlineCourseLimit,'archive.size');
+ return {archive,rows,ready};
+}
+
+if(typeof module!=='undefined')module.exports={checkOfflineCourse};
+
+'use strict';
+
+courseLab({
+ name:'offlineCourse',title:'Работа в аудитории без сети|Offline classroom|离线课堂',
+ hint:'Откройте пакет курса. Проверка читает встроенные задания и сверяет SHA-256 архива. Внешние ссылки доступны отдельно.|Open a course package. The check reads embedded exercises and verifies archive SHA-256. External links are listed separately.|打开课程包。检查会读取嵌入练习并核对归档 SHA-256。外部链接另列。',
+ fields:[['spec','Пакет курса · JSON|Course package · JSON|课程包 · JSON',"{\n  \"format\": \"VLSI.offline-course/1\",\n  \"source\": {\n    \"id\": \"diffusion-classroom\",\n    \"revision\": 1\n  },\n  \"title\": \"\u041f\u0440\u0430\u043a\u0442\u0438\u043a\u0443\u043c \u043f\u043e \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0438 \u043a\u0440\u0435\u043c\u043d\u0438\u044f\",\n  \"works\": [\n    {\n      \"id\": \"route\",\n      \"title\": \"\u041e\u043a\u0441\u0438\u0434\u043d\u0430\u044f \u043f\u043b\u0451\u043d\u043a\u0430\",\n      \"tool\": \"teachingChain\",\n      \"text\": \"{\\\"format\\\":\\\"VLSI.teaching-chain/1\\\",\\\"source\\\":{\\\"id\\\":\\\"demo-si-oxide-stack\\\",\\\"revision\\\":1},\\\"units\\\":{\\\"thickness\\\":\\\"nm\\\"},\\\"initial\\\":{\\\"id\\\":\\\"wafer-A\\\",\\\"substrate\\\":{\\\"material\\\":\\\"Si\\\",\\\"orientation\\\":\\\"100\\\"},\\\"layers\\\":[]},\\\"steps\\\":[{\\\"id\\\":\\\"deposit-oxide\\\",\\\"type\\\":\\\"deposit\\\",\\\"layer\\\":\\\"oxide\\\",\\\"material\\\":\\\"SiO2\\\",\\\"requires\\\":[]},{\\\"id\\\":\\\"etch-oxide\\\",\\\"type\\\":\\\"etch\\\",\\\"layer\\\":\\\"oxide\\\",\\\"requires\\\":[]},{\\\"id\\\":\\\"deposit-cap\\\",\\\"type\\\":\\\"deposit\\\",\\\"layer\\\":\\\"cap\\\",\\\"material\\\":\\\"Al\\\",\\\"on\\\":\\\"oxide\\\",\\\"requires\\\":[\\\"etch-oxide\\\"]}],\\\"variants\\\":[{\\\"id\\\":\\\"oxide-60\\\",\\\"parameters\\\":{\\\"deposit-oxide\\\":100,\\\"etch-oxide\\\":40,\\\"deposit-cap\\\":25},\\\"required\\\":[\\\"deposit-oxide\\\",\\\"etch-oxide\\\"],\\\"criterion\\\":{\\\"layer\\\":\\\"oxide\\\",\\\"targetNm\\\":60,\\\"toleranceNm\\\":2},\\\"sequence\\\":[\\\"deposit-oxide\\\",\\\"etch-oxide\\\"]},{\\\"id\\\":\\\"capped-110\\\",\\\"parameters\\\":{\\\"deposit-oxide\\\":140,\\\"etch-oxide\\\":30,\\\"deposit-cap\\\":25},\\\"required\\\":[\\\"deposit-oxide\\\",\\\"etch-oxide\\\",\\\"deposit-cap\\\"],\\\"criterion\\\":{\\\"layer\\\":\\\"oxide\\\",\\\"targetNm\\\":110,\\\"toleranceNm\\\":2},\\\"sequence\\\":[\\\"deposit-oxide\\\",\\\"etch-oxide\\\",\\\"deposit-cap\\\"]}],\\\"activeVariant\\\":\\\"oxide-60\\\"}\"\n    },\n    {\n      \"id\": \"variants\",\n      \"title\": \"\u0412\u0430\u0440\u0438\u0430\u043d\u0442 \u043f\u043e \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438\",\n      \"tool\": \"assignmentVariants\",\n      \"text\": \"{\\\"format\\\":\\\"VLSI.assignment-variants/1\\\",\\\"source\\\":{\\\"id\\\":\\\"diffusion-lesson\\\",\\\"revision\\\":1},\\\"template\\\":{\\\"title\\\":\\\"\u0423\u0447\u0435\u0431\u043d\u0430\u044f \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u044f\\\",\\\"question\\\":\\\"\u041e\u0446\u0435\u043d\u0438\u0442\u0435 \u0433\u043b\u0443\u0431\u0438\u043d\u0443 \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438 \u043f\u0440\u0438 D = {D} cm\u00b2/s \u0438 t = {t} s.\\\",\\\"steps\\\":[\\\"GRID\\\",\\\"SUBSTR\\\",\\\"DIFFUSE\\\"]},\\\"parameters\\\":{\\\"D\\\":{\\\"unit\\\":\\\"cm\u00b2/s\\\",\\\"values\\\":[5e-13,1e-12,2e-12]},\\\"t\\\":{\\\"unit\\\":\\\"s\\\",\\\"values\\\":[25,100,225]}},\\\"rules\\\":{\\\"minLengthUm\\\":0.12,\\\"maxLengthUm\\\":0.32},\\\"variant\\\":{\\\"seed\\\":73,\\\"number\\\":2},\\\"grading\\\":{\\\"absoluteUm\\\":0.002,\\\"relativePct\\\":1,\\\"shapeRms\\\":0.02}}\"\n    },\n    {\n      \"id\": \"grading\",\n      \"title\": \"\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0440\u0430\u0431\u043e\u0442\u044b \u043f\u043e \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438\",\n      \"tool\": \"labGrading\",\n      \"text\": \"{\\\"format\\\":\\\"VLSI.lab-grading/1\\\",\\\"teacher\\\":{\\\"format\\\":\\\"VLSI.assignment-variants/1\\\",\\\"source\\\":{\\\"id\\\":\\\"diffusion-lesson\\\",\\\"revision\\\":1},\\\"template\\\":{\\\"title\\\":\\\"\u0423\u0447\u0435\u0431\u043d\u0430\u044f \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u044f\\\",\\\"question\\\":\\\"\u041e\u0446\u0435\u043d\u0438\u0442\u0435 \u0433\u043b\u0443\u0431\u0438\u043d\u0443 \u0434\u0438\u0444\u0444\u0443\u0437\u0438\u0438 \u043f\u0440\u0438 D = {D} cm\u00b2/s \u0438 t = {t} s.\\\",\\\"steps\\\":[\\\"GRID\\\",\\\"SUBSTR\\\",\\\"DIFFUSE\\\"]},\\\"parameters\\\":{\\\"D\\\":{\\\"unit\\\":\\\"cm\u00b2/s\\\",\\\"values\\\":[5e-13,1e-12,2e-12]},\\\"t\\\":{\\\"unit\\\":\\\"s\\\",\\\"values\\\":[25,100,225]}},\\\"rules\\\":{\\\"minLengthUm\\\":0.12,\\\"maxLengthUm\\\":0.32},\\\"variant\\\":{\\\"seed\\\":73,\\\"number\\\":2},\\\"grading\\\":{\\\"absoluteUm\\\":0.002,\\\"relativePct\\\":1,\\\"shapeRms\\\":0.02}},\\\"submission\\\":{\\\"format\\\":\\\"VLSI.assignment-submission/1\\\",\\\"student\\\":\\\"practice-07\\\",\\\"assignment\\\":\\\"diffusion-lesson-1-73-2\\\",\\\"answer\\\":{\\\"value\\\":142,\\\"unit\\\":\\\"nm\\\"},\\\"steps\\\":[\\\"GRID\\\",\\\"SUBSTR\\\",\\\"DIFFUSE\\\"],\\\"curve\\\":{\\\"timeUnit\\\":\\\"s\\\",\\\"lengthUnit\\\":\\\"nm\\\",\\\"points\\\":[[0,0],[25,71],[50,100],[75,122],[100,142]]}}}\"\n    }\n  ],\n  \"links\": [\n    {\n      \"title\": \"IUPAC Gold Book\",\n      \"url\": \"https://goldbook.iupac.org/\"\n    }\n  ]\n}\n"]],
+ file:'spec',fileLimit:offlineCourseLimit,
+ manual:true,
+ setup({calculate}){
+  // The initial check is local. Imports use the same path as the Calculate button.
+  queueMicrotask(()=>{if($('offlineCourse_spec')?.isConnected)calculate()});
+ },
+ async run({spec},signal){
+  const r=await checkOfflineCourse(spec,signal);
+  return {...r,input:undefined,exportable:false};
+ },
+ view(r){
+  const t=labText;
+  const rows=r.rows.map((row,i)=>{
+   const state=row.state==='ready';
+   const status=state?t('Готово|Ready|就绪'):t('Недоступно|Blocked|不可用')+' · '+row.error;
+   const run=state?' <button data-offline-index="'+i+'">'+t('Открыть|Open|打开')+'</button>':'';
+   return '<li data-course-id="'+esc(row.id)+'" data-state="'+row.state+'"><strong>'+esc(row.title)+
+    '</strong> · '+esc(status)+run+'</li>';
+  }).join('');
+  const links=r.archive.links.map(link=>'<li><a href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer">'+
+   esc(link.title)+'</a></li>').join('');
+  return '<div id="offlineCourseSummary" data-ready="'+r.ready+'" data-total="'+r.rows.length+'"><p>'+
+   esc(r.archive.title)+'</p>'+labMetrics({[t('Готовые работы|Ready exercises|就绪练习')]:r.ready+'/'+r.rows.length})+
+   '</div><ul id="offlineCourseWorks">'+rows+'</ul>'+
+   (links?'<p>'+t('Внешние ссылки · нужна сеть|External links · network required|外部链接 · 需要网络')+'</p><ul>'+links+'</ul>':'')+
+   (r.ready===r.rows.length?'<button id="offlineCourseArchive">'+t('Архив курса · JSON|Course archive · JSON|课程归档 · JSON')+
+   ' ↓</button>':'');
+ },
+ mount(r){
+  if($('offlineCourseArchive'))$('offlineCourseArchive').onclick=()=>download(
+   r.archive.source.id+'.vlsi-course.json',JSON.stringify(r.archive),'application/json');
+  for(const button of $('offlineCourseWorks').querySelectorAll('[data-offline-index]')){
+   button.onclick=()=>{
+    const work=r.archive.works[Number(button.dataset.offlineIndex)];
+    const sheet=courseSheets[work.tool+'Lab'];
+    const fields=sheet.fields.map(field=>field[0]==='spec'?[field[0],field[1],work.text]:field);
+    labSheet({...sheet,fields});
+   };
+  }
+ }
+});
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],
