@@ -93,3 +93,23 @@ console.log(JSON.stringify(output));
 """
 assert json.loads(subprocess.check_output(['node','-e',checks],input=json.dumps(both).encode()))==[
     'TITLE    TITLE="thermal\tprofile" \r\n','TITLE    TITLE="" \r\n']
+
+legacy_pages=[
+    ('cp1251','TITLE TITLE "Опыт № 7"\nDATA FILE="замер №7.sta"'),
+    ('cp866','TITLE TITLE="Пластина ё"\nPLOT SCREEN=TRUE PLOTFIL="слой 7.plt"'),
+    ('cp1252','TITLE TITLE="Étalon – série µ"\nDATA FILE="mesuré €1.sta"'),
+    ('cp866','TITLE TITLE="Пластина ║ 25"\nDATA FILE="рост.sta"'),
+    ('cp1252','TITLE TITLE="Série œ"\nPLOT PLOTFIL="mesure £.plt"'),
+    ('cp1251','TITLE TITLE="Слой µ"\nPLOT PLOTFIL="профиль ё.plt"'),
+]
+encode="""const fs=require('fs'),vm=require('vm'),winWrite=require('./src/winWriter');
+const ctx=vm.createContext({TextDecoder});
+vm.runInContext(fs.readFileSync('src/iceWorkshop.js','utf8'),ctx);
+const rows=JSON.parse(fs.readFileSync(0,'utf8'));
+console.log(JSON.stringify(rows.map(([page,text])=>Buffer.from(ctx.iceEncode(winWrite(text),page)).toString('hex'))));
+"""
+got=json.loads(subprocess.check_output(['node','-e',encode],input=json.dumps(legacy_pages).encode()))
+for (page,text),out in zip(legacy_pages,got,strict=True):
+    native=write(text.encode(page).decode('latin1')).encode('latin1')
+    assert out==native.hex(),(page,text,out,native)
+print(len(legacy_pages),'code-page exports,',sum(len(x)//2 for x in got),'bytes match native ProcessFileWrite_')

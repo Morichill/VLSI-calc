@@ -5,6 +5,21 @@ function iceBytes(hex){
 }
 const iceCodePages={cp1251:'windows-1251',cp866:'ibm866',cp1252:'windows-1252'};
 
+function iceEncode(text,encoding){
+ if(!Object.hasOwn(iceCodePages,encoding))throw new RangeError('encoding');
+ const bytes=Uint8Array.from({length:256},(_,i)=>i);
+ const decoded=new TextDecoder(iceCodePages[encoding]).decode(bytes);
+ const codes=new Map();
+ for(const [byte,char] of [...decoded].entries())if(char!=='\uFFFD')codes.set(char,byte);
+ const output=new Uint8Array(text.length);
+ let offset=0;
+ for(const char of text){
+  if(!codes.has(char))throw new RangeError('U+'+char.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'));
+  output[offset++]=codes.get(char);
+ }
+ return output;
+}
+
 function iceStream(bytes,encoding){
  const text=new TextDecoder(iceCodePages[encoding]??iceCodePages.cp1251).decode(bytes);
  const parts=[];
@@ -52,9 +67,15 @@ function iceWorkshop(){
  '<div class="measureTools"><select id="icePage"><option>CP1251</option><option>CP866</option><option>CP1252</option></select><input type="file" id="iceFile" accept=".ice,.txt"></div>'+
  '<div id="iceInspection"></div><div id="iceRepair"><p>'+t('Предлагаемый вариант · можно изменить|Suggested edit · editable|建议修改 · 可编辑')+'</p>'+
  '<textarea style="width:100%" rows="4" id="iceDraft"></textarea><div class="measureTools"><button id="iceTest">'+t('Проверить|Check|检查')+'</button>'+
- '<button id="iceInsert" disabled>'+t('Вставить в конец редактора|Append to editor|追加至编辑器')+'</button><span id="iceCheck" role="status"></span></div></div>');
+ '<button id="iceInsert" disabled>'+t('Вставить в конец редактора|Append to editor|追加至编辑器')+'</button>'+
+ '<button id="iceExport" disabled>'+t('Сохранить ICE|Save ICE|保存 ICE')+' ↓</button><span id="iceCheck" role="status"></span></div></div>');
  const selection=()=>iceCases[+$('icePair').value];
- let raw,preview=1;
+ let raw,encoded,preview=1;
+ function clearCheck(){
+  encoded=null;
+  $('iceExport').disabled=$('iceInsert').disabled=true;
+  $('iceCheck').textContent='';
+ }
  function show(bytes,expected,good){
   const encoding=$('icePage').value.toLowerCase();
   const r=iceCompare(bytes,encoding,expected),e=r.errors[0];
@@ -82,7 +103,7 @@ function iceWorkshop(){
    '<details><summary>HEX · 0…'+Math.min(bytes.length,4096)+'</summary><pre style="white-space:pre-wrap">'+hex+'</pre></details>'+
    '<details><summary>ICE · '+r.records.length+'</summary><pre style="overflow:auto">'+esc(JSON.stringify(r.records.slice(0,60),null,1))+'</pre></details>';
   $('iceDraft').value=iceEditableText(good?iceStream(iceBytes(good.hex),encoding):r);
-  $('iceInsert').disabled=true;$('iceCheck').textContent='';
+  clearCheck();
  }
  function renderSample(){
   const c=selection(),variant=c.variants[preview];
@@ -99,16 +120,39 @@ function iceWorkshop(){
  $('icePage').onchange=()=>{if(raw)show(raw);else renderSample()};
  $('iceFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  if(f.size>65536){$('iceInspection').textContent='Max 64 KiB';$('iceInsert').disabled=true;return}
+  clearCheck();
+  raw=null;$('iceDraft').value='';
+  if(f.size>65536){$('iceInspection').textContent='Max 64 KiB';return}
   const bytes=new Uint8Array(await f.arrayBuffer());
   if(e.target.isConnected&&e.target.files[0]===f)show(raw=bytes);
  };
- $('iceDraft').oninput=()=>{$('iceInsert').disabled=true;$('iceCheck').textContent=''};
+ $('iceDraft').oninput=clearCheck;
  $('iceTest').onclick=()=>{
+  clearCheck();
   const s=$('iceDraft').value,r=winRead(s);
-  const ok=!r.errors.length&&r.records.length&&JSON.stringify(winRead(winWrite(s)).packed)===JSON.stringify(r.packed);
-  $('iceCheck').textContent=ok?'✓ ICE → CRLF → ICE':extensions(s,r)[0]?.name||'Δ';
-  $('iceInsert').disabled=!ok;
+  if(r.errors.length||!r.records.length){
+   $('iceCheck').textContent=extensions(s,r)[0]?.name||'Δ';
+   return;
+  }
+  const formatted=winWrite(s),next=winRead(formatted);
+  if(next.errors.length||JSON.stringify(next.packed)!==JSON.stringify(r.packed)){
+   $('iceCheck').textContent='Δ';
+   return;
+  }
+  const page=$('icePage').value;
+  $('iceInsert').disabled=false;
+  try{
+   encoded=iceEncode(formatted,page.toLowerCase());
+   $('iceCheck').textContent='✓ ICE → CRLF → ICE · '+page;
+   $('iceExport').disabled=false;
+  }catch(error){
+   $('iceCheck').textContent=t('Символ отсутствует в кодировке|Character is unavailable in code page|代码页不包含此字符')+
+    ' '+page+' · '+error.message;
+  }
+ };
+ $('iceExport').onclick=()=>{
+  if(encoded)download('process-'+$('icePage').value.toLowerCase()+'.ice',
+   new Blob([encoded],{type:'application/octet-stream'}));
  };
  $('iceInsert').onclick=()=>{
   const editor=$('editor');

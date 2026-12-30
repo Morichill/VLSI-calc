@@ -60,6 +60,16 @@ with sync_playwright() as pw:
     p.wait_for_function("(s)=>document.querySelector('#iceDraft').value===s",arg=western.replace('\r\n','\n'))
     assert 'cp1252' in p.inner_text('#iceStatus')
     assert 'No issues' in p.inner_text('#iceStatus')
+    p.click('#iceTest')
+    with p.expect_download() as save:
+        p.click('#iceExport')
+    assert save.value.suggested_filename=='process-cp1252.ice'
+    assert save.value.path().read_bytes()==(
+        'TITLE    TITLE="Étalon – série µ" \r\nDATA     FILE="mesuré €1.sta" \r\n').encode('cp1252')
+    p.fill('#iceDraft','TITLE TITLE="硅"')
+    p.click('#iceTest')
+    assert p.is_disabled('#iceExport') and p.is_enabled('#iceInsert')
+    assert 'U+7845' in p.inner_text('#iceCheck')
     data=b'TITLE TITLE="ok"\r\nDATA FILE =\t   "uncLOSED\r\n'
     p.locator('#iceFile').set_input_files({'name':'quote.ice','mimeType':'text/plain','buffer':data})
     p.wait_for_function("document.querySelector('#iceStatus').textContent.includes('column 20')")

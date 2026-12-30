@@ -993,3 +993,7 @@ ReadProcessFile_ accepts a quoted token immediately after a command or keyword i
 ### Writing parameters for the selected model
 
 ProcessFileWrite_ writes the packed base group before the active option group. For example, an `A0` entered before the `XMODEL` selectors is written after `MODEL` and `MODE`. Order within each group follows the input. The writer now uses the reader's packed field order for `XMODEL`, `DMODEL` and `DATA`. Nine additional comparisons cover interleaved model and file parameters and quoted arguments without equals signs. The writer comparison covers 58 files and 5,047 bytes.
+
+### Exporting one-byte ICE files
+
+The ICE workshop can now write a checked process as CP1251, CP866 or CP1252 with Win386-style CRLF. Formatting uses the packed writer and the selected code page supplies the bytes for names and titles. An unavailable character is identified by its Unicode number before saving. The editable Unicode text is still available for the modern editor. Six native comparisons exercise Cyrillic, box drawing, accented letters and currency signs in TITLE, DATA and PLOT records.
