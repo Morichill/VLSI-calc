@@ -223,6 +223,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     }
     await page.click('#close');
     await page.click('#sortLab');
+    await page.click('#falseAlarmThresholdLab');
+    const threshold=page.locator('#falseAlarmSummary');
+    assert.equal(await threshold.getAttribute('data-threshold'),'0.4');
+    assert.equal(await threshold.getAttribute('data-validation-fa'),'2');
+    await page.selectOption('#falseAlarmSplit','validation');
+    assert.equal(await page.locator('#falseAlarmChart [data-metric="missRate"]').getAttribute('data-rate'),'0.25');
+    assert(await page.isEnabled('#falseAlarmConfig'));
     for(let i=0;i<5;i++){
       await page.click('#sort'+i+'Lab');
       assert(await page.isEnabled('#sortSave'));

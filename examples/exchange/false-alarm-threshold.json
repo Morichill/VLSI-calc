@@ -1,0 +1,30 @@
+{
+  "format": "VLSI.false-alarm-threshold/1",
+  "source": {"id": "demo-package-inspection", "revision": 1},
+  "score": {"id": "inspection-score", "unit": "1", "direction": "high"},
+  "costs": {"unit": "pt", "falseAlarm": 1, "miss": 3},
+  "lots": [
+    {"id": "CAL-A", "split": "calibration", "observations": [
+      {"id": "A1", "value": 0.10, "reference": "good"},
+      {"id": "A2", "value": 0.40, "reference": "good"},
+      {"id": "A3", "value": 0.40, "reference": "failed"},
+      {"id": "A4", "value": 0.80, "reference": "failed"}
+    ]},
+    {"id": "CAL-B", "split": "calibration", "observations": [
+      {"id": "B1", "value": 0.20, "reference": "good"},
+      {"id": "B2", "value": 0.70, "reference": "good"},
+      {"id": "B3", "value": 0.70, "reference": "failed"},
+      {"id": "B4", "value": 0.90, "reference": "failed"}
+    ]},
+    {"id": "HOLDOUT", "split": "validation", "observations": [
+      {"id": "H1", "value": 0.18, "reference": "good"},
+      {"id": "H2", "value": 0.39, "reference": "good"},
+      {"id": "H3", "value": 0.45, "reference": "good"},
+      {"id": "H4", "value": 0.60, "reference": "good"},
+      {"id": "H5", "value": 0.25, "reference": "failed"},
+      {"id": "H6", "value": 0.52, "reference": "failed"},
+      {"id": "H7", "value": 0.76, "reference": "failed"},
+      {"id": "H8", "value": 0.95, "reference": "failed"}
+    ]}
+  ]
+}
