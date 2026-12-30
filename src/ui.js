@@ -378,10 +378,12 @@ $('run').onclick=()=>{
 
 
 function selectPreset(id,text=examples[id+'.ice'],restore=false){
-  if(!restore)recState().nav=readNavigation();
+  if(!restore){
+    recState().nav=readNavigation();docs[active].historyFolded=0;docs[active].historyRedoDiscarded=0;
+  }
   preset=id;if(id){fileName=id+'.ice';files=builtinFiles(text);delete docs[active].branch}
   runUntil=null;$('editor').value=text;changed=false;visual=true;log=true;table=false;thermalView=false;$('stage').replaceChildren();$('scale').disabled=false;
-  focused=undefined;edited=false;historyList=[text];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
+  focused=undefined;edited=false;historyList=[text];historySizes=[routeHistoryBytes(text)];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
 }
 $('example').onchange=()=>{
   if(changed&&!confirm(tr('confirm'))){$('example').value=preset;return}

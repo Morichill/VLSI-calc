@@ -136,6 +136,7 @@ jobs:
           python tests/power_journal.py
           python tests/visual_soak.py
           python tests/deferred_labs.py
+          python tests/route_history.py
           python tests/shared_components.py
           python tests/material_passport.py
           node tests/external_calc.cjs

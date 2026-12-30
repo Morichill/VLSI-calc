@@ -40,6 +40,14 @@
           "source": {
             "type": "string"
           },
+          "historyBudget": {
+            "type": "object",
+            "required": ["states", "bytes"],
+            "properties": {
+              "states": {"type": "integer", "minimum": 2, "maximum": 100},
+              "bytes": {"type": "integer", "minimum": 128, "maximum": 16777216}
+            }
+          },
           "files": {
             "type": "object",
             "additionalProperties": {

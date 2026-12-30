@@ -1,0 +1,14 @@
+{
+  "format":"VLSI.route-history/1",
+  "name":"oxidation-history.ice",
+  "budget":{"states":3,"bytes":4096},
+  "folded":3,
+  "redoDiscarded":0,
+  "states":[
+    "GRID DXSI=.01 XMAX=1\nSUBSTR ELEM=B CONC=1e15\nOXIDIZE MODE=\"Dry oxidation\" TIME=10 TEMP=1050\nPLOT\n",
+    "GRID DXSI=.01 XMAX=1\nSUBSTR ELEM=B CONC=1e15\nOXIDIZE MODE=\"Dry oxidation\" TIME=20 TEMP=1050\nPLOT\n",
+    "GRID DXSI=.01 XMAX=1\nSUBSTR ELEM=B CONC=1e15\nOXIDIZE MODE=\"Dry oxidation\" TIME=30 TEMP=1050\nPLOT\n"
+  ],
+  "pointer":2,
+  "files":{}
+}

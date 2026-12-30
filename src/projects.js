@@ -31,12 +31,12 @@ function draftSource(){
 }
 function captureTab(){
   const source=draftSource();
-  Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
+  Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,historySizes,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
 }
 function projectState(){
 
   captureTab();
-  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport}))};
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport,historyBudget})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport,historyBudget}))};
 }
 function scheduleDraft(){
   draftPending=true;
@@ -80,7 +80,10 @@ function activate(index,keep=true){
   d.pendingView={stage:d.stage??navigation().page,quantity:d.quantity};
   selectPreset(d.preset||'',d.source,true);
   files=d.files;
-  if(d.historyList){historyList=d.historyList;pointer=d.pointer}
+  if(d.historyList){
+    historyList=d.historyList;historySizes=d.historySizes??historyList.map(routeHistoryBytes);pointer=d.pointer;
+    reduceEditorHistory();
+  }
   changed=!!d.changed;
   const b=blocks().find(b=>b.line===d.focused);if(b)edit(b);
   if(d.page)switchView(d.page);
@@ -113,7 +116,8 @@ function hydrate(raw){
     const materials=readMaterials(d.materials);
     const materialPassport=readRouteMaterialPacket(d.materialPassport);
     return {...cleanHistory(d),session:readSession(d.session),growth:growthRead(d.growth),macroDraft:typeof d.macroDraft==='string'&&d.macroDraft.length<=8e6?d.macroDraft:undefined,course:courseRead(d.course),seeds:d.seeds?Object.fromEntries(Object.entries(d.seeds).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&Number.isSafeInteger(v))):undefined,materials,materialPassport,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
-      branch:typeof d.branch==='string'?d.branch:undefined};
+      branch:typeof d.branch==='string'?d.branch:undefined,
+      historyBudget:d.historyBudget===undefined?undefined:routeHistoryBudget(d.historyBudget)};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
   closedRoute=null;$('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);

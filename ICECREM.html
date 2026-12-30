@@ -46335,7 +46335,7 @@ const editorReference=[{"cmd":9,"button":2,"before":1,"events":["fillcom_","Fill
 
 'use strict';
 // One recorded delta per editor revision. References to route strings are
-// bounded by the same 100 entries as the editor history.
+// removed with their corresponding editor history states.
 function editorRecord(action,line,text='',pending=false){
  if(!recording)return;
  const old=recording.pending,amend=old===line&&line!=null;
@@ -48291,10 +48291,12 @@ $('run').onclick=()=>{
 
 
 function selectPreset(id,text=examples[id+'.ice'],restore=false){
-  if(!restore)recState().nav=readNavigation();
+  if(!restore){
+    recState().nav=readNavigation();docs[active].historyFolded=0;docs[active].historyRedoDiscarded=0;
+  }
   preset=id;if(id){fileName=id+'.ice';files=builtinFiles(text);delete docs[active].branch}
   runUntil=null;$('editor').value=text;changed=false;visual=true;log=true;table=false;thermalView=false;$('stage').replaceChildren();$('scale').disabled=false;
-  focused=undefined;edited=false;historyList=[text];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
+  focused=undefined;edited=false;historyList=[text];historySizes=[routeHistoryBytes(text)];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
 }
 $('example').onchange=()=>{
   if(changed&&!confirm(tr('confirm'))){$('example').value=preset;return}
@@ -79552,6 +79554,129 @@ courseLab({
 });
 
 'use strict';
+
+const routeHistoryFormat='VLSI.route-history/1';
+const routeHistoryDefaultBudget=Object.freeze({states:100,bytes:4*1024*1024});
+const routeHistoryLimit=24*1024*1024;
+const routeHistoryBytes=value=>new TextEncoder().encode(value).length;
+
+function routeHistoryBudget(value=routeHistoryDefaultBudget){
+ if(!Number.isInteger(value?.states)||value.states<2||value.states>100)throw new RangeError('budget.states');
+ if(!Number.isInteger(value.bytes)||value.bytes<128||value.bytes>16*1024*1024)throw new RangeError('budget.bytes');
+ return {states:value.states,bytes:value.bytes};
+}
+
+function compactRouteHistory(states,sizes,pointer,policy){
+ let remaining=sizes.reduce((a,b)=>a+b,0),removed=0,end=states.length;
+ while(end-removed>1&&(end-removed>policy.states||remaining>policy.bytes)){
+  if(removed<pointer)remaining-=sizes[removed++];
+  else remaining-=sizes[--end];
+ }
+ const removedRedo=states.length-end;
+ if(removedRedo){states.splice(end);sizes.splice(end)}
+ if(removed){states.splice(0,removed);sizes.splice(0,removed)}
+ return {pointer:pointer-removed,removed,removedRedo,bytes:remaining};
+}
+
+function readRouteHistory(raw){
+ if(typeof raw!=='string'||routeHistoryBytes(raw)>routeHistoryLimit)throw new RangeError('size');
+ let p;
+ try{p=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw new RangeError('JSON')}
+ if(p?.format!==routeHistoryFormat)throw new RangeError('format');
+ if(p.budget===undefined)throw new RangeError('budget');
+ const budget=routeHistoryBudget(p.budget);
+ if(typeof p.name!=='string'||!p.name.trim()||p.name.length>160||/[\x00-\x1f]/.test(p.name))throw new RangeError('name');
+ if(!Number.isSafeInteger(p.folded)||p.folded<0)throw new RangeError('folded');
+ if(!Number.isSafeInteger(p.redoDiscarded)||p.redoDiscarded<0)throw new RangeError('redoDiscarded');
+ if(!Array.isArray(p.states)||!p.states.length||p.states.length>budget.states)throw new RangeError('states');
+ const sizes=p.states.map((value,i)=>{
+  if(typeof value!=='string')throw new RangeError('states['+i+']');
+  return routeHistoryBytes(value);
+ });
+ if(sizes.length>1&&sizes.reduce((a,b)=>a+b)>budget.bytes)throw new RangeError('states.budget');
+ if(!Number.isInteger(p.pointer)||p.pointer<0||p.pointer>=sizes.length)throw new RangeError('pointer');
+ if(!p.files||typeof p.files!=='object'||Array.isArray(p.files)||Object.values(p.files).some(v=>typeof v!=='string')){
+  throw new RangeError('files');
+ }
+ return {format:routeHistoryFormat,name:p.name.trim(),budget,folded:p.folded,redoDiscarded:p.redoDiscarded,
+  states:p.states,pointer:p.pointer,files:p.files};
+}
+
+if(typeof module!=='undefined')module.exports={routeHistoryBudget,routeHistoryBytes,compactRouteHistory,readRouteHistory};
+
+'use strict';
+
+function importRouteHistory(raw){
+ const parsed=readRouteHistory(raw),historyList=parsed.states;
+ const importedFiles=validFS(parsed.files);
+ addRoutes([{name:parsed.name,source:historyList[parsed.pointer],historyList,pointer:parsed.pointer,
+  historySizes:historyList.map(routeHistoryBytes),historyBudget:parsed.budget,historyFolded:parsed.folded,
+  historyRedoDiscarded:parsed.redoDiscarded,files:importedFiles,changed:true}]);
+ $('dialog').close();
+}
+
+function showRouteHistory(){
+ commitFields();
+ const t=labText,doc=docs[active],folded=doc.historyFolded??0,redoDropped=doc.historyRedoDiscarded??0;
+ const budget=doc.historyBudget??routeHistoryDefaultBudget;
+ const bytes=historySizes.reduce((a,b)=>a+b,0);
+ const choices=historyList.map((_,i)=>opt(i,tr('revisionNo')+' '+(folded+i+1)+
+  (i===pointer?' · '+t('текущая|current|当前'):'')+
+  (i===0&&folded?' · '+t('контрольная точка|checkpoint|检查点'):''))).join('');
+ dialog(tr('revision'),'<div id="routeHistorySummary" data-states="'+historyList.length+
+  '" data-folded="'+folded+'" data-pointer="'+pointer+'" data-redo-discarded="'+redoDropped+'">'+
+  labMetrics({[t('Отмена|Undo available|可撤销')]:pointer,
+   [t('Повтор|Redo available|可重做')]:historyList.length-pointer-1,
+   [t('Свёрнуто|Folded|已压缩')]:folded,[t('Удалено повторов|Redo entries removed|已移除重做条目')]:redoDropped,
+   [t('История · B|History · B|历史 · B')]:bytes})+
+  (historyList.length===1&&bytes>budget.bytes?'<p>'+t('Текущий маршрут превышает лимит журнала.|The current route exceeds the history budget.|当前流程超过历史限额。')+'</p>':'')+
+  '</div><div class="measureTools"><label>'+t('Лимит состояний|State limit|状态上限')+
+  ' <input id="routeHistoryStates" type="number" step="1" min="2" max="100" value="'+budget.states+'"></label><label>'+
+  t('Лимит объёма · B|Size limit · B|大小上限 · B')+
+  ' <input id="routeHistoryBytes" type="number" step="1" min="128" max="16777216" value="'+budget.bytes+'"></label>'+
+  '<button id="routeHistoryApply">'+t('Применить лимиты|Apply limits|应用限额')+'</button></div>'+
+  '<div class="measureTools"><label>'+t('Сравнить с состоянием|Compare with state|比较状态')+
+  ' <select id="revFrom">'+choices+'</select></label><button id="routeHistoryExport">'+
+  t('Пакет истории · JSON|History package · JSON|历史包 · JSON')+
+  ' ↓</button><label>'+t('Открыть в новой вкладке|Open in new tab|在新标签页打开')+
+  ' <input id="routeHistoryOpen" type="file" accept=".json"></label><button id="routeHistoryDemo">'+
+  t('Открыть пример|Open example|打开示例')+'</button></div><p id="routeHistoryError" role="alert"></p><div id="routeDiff"></div>');
+ const error=$('routeHistoryError');
+ const preset=$('revFrom');
+ preset.value=Math.max(0,pointer-1);
+ preset.onchange=()=>$('routeDiff').innerHTML=compareText(historyList[+preset.value],$('editor').value);
+ preset.onchange();
+ $('routeHistoryApply').onclick=()=>{
+  try{
+   doc.historyBudget=routeHistoryBudget({states:$('routeHistoryStates').valueAsNumber,bytes:$('routeHistoryBytes').valueAsNumber});
+   reduceEditorHistory();changed=true;renderTabs();scheduleDraft();showRouteHistory();
+  }catch(e){error.textContent=e.message}
+ };
+ $('routeHistoryExport').onclick=()=>{
+  const saved={format:routeHistoryFormat,name:fileName,budget,folded,redoDiscarded:redoDropped,states:historyList,pointer,files};
+  try{
+   const text=JSON.stringify(saved);
+   readRouteHistory(text);
+   download('route-history.json',text,'application/json');
+  }catch(e){error.textContent=e.message}
+ };
+ const picker=$('routeHistoryOpen');
+ picker.onchange=async()=>{
+  const file=picker.files[0];if(!file)return;
+  error.textContent='';
+  try{
+   if(file.size>routeHistoryLimit)throw new RangeError('size');
+   const raw=await file.text();
+   if(picker.isConnected&&picker.files[0]===file)importRouteHistory(raw);
+  }catch(e){if(picker.isConnected&&picker.files[0]===file)error.textContent=e.message}
+ };
+ $('routeHistoryDemo').onclick=()=>{
+  try{importRouteHistory("{\n  \"format\":\"VLSI.route-history/1\",\n  \"name\":\"oxidation-history.ice\",\n  \"budget\":{\"states\":3,\"bytes\":4096},\n  \"folded\":3,\n  \"redoDiscarded\":0,\n  \"states\":[\n    \"GRID DXSI=.01 XMAX=1\\nSUBSTR ELEM=B CONC=1e15\\nOXIDIZE MODE=\\\"Dry oxidation\\\" TIME=10 TEMP=1050\\nPLOT\\n\",\n    \"GRID DXSI=.01 XMAX=1\\nSUBSTR ELEM=B CONC=1e15\\nOXIDIZE MODE=\\\"Dry oxidation\\\" TIME=20 TEMP=1050\\nPLOT\\n\",\n    \"GRID DXSI=.01 XMAX=1\\nSUBSTR ELEM=B CONC=1e15\\nOXIDIZE MODE=\\\"Dry oxidation\\\" TIME=30 TEMP=1050\\nPLOT\\n\"\n  ],\n  \"pointer\":2,\n  \"files\":{}\n}\n")}
+  catch(e){error.textContent=e.message}
+ };
+}
+
+'use strict';
 courseLab({name:'assignment',title:'Конструктор заданий|Assignment builder|任务编辑器',
  hint:'L=2√Dt. В шаблоне укажите {D} и {t}. Назначьте изменяемые поля. Для проверки формы загрузите пары t, L (мкм). Скрытие эталона предназначено для самопроверки.|L=2√Dt. Mark {D} and {t} in template. Choose randomized fields. For shape grading upload t, L (µm). Hiding the key is for self-study.|L=2√Dt。标记 {D} 和 {t} 并选择随机参数。上传时间和长度数据。隐藏答案仅供自测。',
  fields:[['template','Условие|Question|问题','D = {D} cm²/s, t = {t} s. L(t) = ? µm'],['code','Код студента|Student ID|学号','BSU-01'],
@@ -81548,14 +81673,28 @@ Object.assign(strings,{
 });
 const units={electrons:'cm⁻³',holes:'cm⁻³',ni:'cm⁻³',phi:'V',muN:'cm²/(V·s)',muP:'cm²/(V·s)',rho:'Ω·cm',sigma:'S/cm',charge:'cm⁻³'};
 const modelNames=['','Caughey and Thomas','Baccarani and Ostoja','Wagner','Antoniadis et al.','Plunkett et al.','Galloni and Sardo','Masetti et al.'];
-let page='visual',focused,edited=false,historyList=[],pointer=0,thermalView=false;
+let page='visual',focused,edited=false,historyList=[],historySizes=[],pointer=0,thermalView=false;
+function reduceEditorHistory(){
+  const doc=docs[active];
+  const result=compactRouteHistory(historyList,historySizes,pointer,doc.historyBudget??routeHistoryDefaultBudget);
+  pointer=result.pointer;
+  doc.historyFolded=(doc.historyFolded??0)+result.removed;
+  doc.historyRedoDiscarded=(doc.historyRedoDiscarded??0)+result.removedRedo;
+  const deltas=recording?.deltas;
+  if(deltas){
+    if(result.removed){deltas.splice(0,result.removed);delete deltas[0]}
+    if(result.removedRedo)deltas.splice(historyList.length);
+  }
+  $('undo').disabled=!pointer;$('redo').disabled=pointer===historyList.length-1;
+}
 function remember(){
   const value=$('editor').value;
   if(historyList[pointer]!==value){
     editorRevision();
     recordEdit(historyList[pointer]||"",value);
     historyList.splice(pointer+1);historyList.push(value);
-    if(historyList.length>100){historyList.shift();recording?.deltas?.shift()}pointer=historyList.length-1;
+    historySizes.splice(pointer+1);historySizes.push(routeHistoryBytes(value));
+    pointer=historyList.length-1;reduceEditorHistory();
   }
   if(recording)delete recording.delta;
   $('undo').disabled=!pointer;$('redo').disabled=pointer===historyList.length-1;
@@ -82431,12 +82570,12 @@ function draftSource(){
 }
 function captureTab(){
   const source=draftSource();
-  Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
+  Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,historySizes,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
 }
 function projectState(){
 
   captureTab();
-  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport}))};
+  return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport,historyBudget})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport,historyBudget}))};
 }
 function scheduleDraft(){
   draftPending=true;
@@ -82480,7 +82619,10 @@ function activate(index,keep=true){
   d.pendingView={stage:d.stage??navigation().page,quantity:d.quantity};
   selectPreset(d.preset||'',d.source,true);
   files=d.files;
-  if(d.historyList){historyList=d.historyList;pointer=d.pointer}
+  if(d.historyList){
+    historyList=d.historyList;historySizes=d.historySizes??historyList.map(routeHistoryBytes);pointer=d.pointer;
+    reduceEditorHistory();
+  }
   changed=!!d.changed;
   const b=blocks().find(b=>b.line===d.focused);if(b)edit(b);
   if(d.page)switchView(d.page);
@@ -82513,7 +82655,8 @@ function hydrate(raw){
     const materials=readMaterials(d.materials);
     const materialPassport=readRouteMaterialPacket(d.materialPassport);
     return {...cleanHistory(d),session:readSession(d.session),growth:growthRead(d.growth),macroDraft:typeof d.macroDraft==='string'&&d.macroDraft.length<=8e6?d.macroDraft:undefined,course:courseRead(d.course),seeds:d.seeds?Object.fromEntries(Object.entries(d.seeds).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&Number.isSafeInteger(v))):undefined,materials,materialPassport,pairs:readPairs(d.pairs,materials),wafer:readWafer(d.wafer),contour:readContour(d.contour),films:d.films?validFilms(d.films):undefined,name:d.name,source:d.source,files:validFS(d.files),changed:!!d.changed,focused:d.focused,
-      branch:typeof d.branch==='string'?d.branch:undefined};
+      branch:typeof d.branch==='string'?d.branch:undefined,
+      historyBudget:d.historyBudget===undefined?undefined:routeHistoryBudget(d.historyBudget)};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
   closedRoute=null;$('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);
@@ -84129,11 +84272,7 @@ $('formatCode').onclick=()=>{
   });
   rewriteLines(lines,focused);
 };
-$('revision').onclick=()=>{
-  commitFields();
-  dialog(tr('revision'),'<select id="revFrom">'+historyList.map((_,i)=>opt(i,tr('revisionNo')+' '+(i+1))).join('')+'</select><div id="routeDiff"></div>');
-  $('revFrom').value=Math.max(0,pointer-1);$('revFrom').onchange=()=>$('routeDiff').innerHTML=compareText(historyList[+$('revFrom').value],$('editor').value);$('revFrom').onchange();
-};
+$('revision').onclick=showRouteHistory;
 if(classroomProfile)try{
   const savedLanguage=classroomProfileLocales.indexOf(classroomStore.getItem('vlsi.language'));
   if(savedLanguage>=0)lang=savedLanguage;

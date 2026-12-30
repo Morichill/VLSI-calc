@@ -1,6 +1,6 @@
 'use strict';
 // One recorded delta per editor revision. References to route strings are
-// bounded by the same 100 entries as the editor history.
+// removed with their corresponding editor history states.
 function editorRecord(action,line,text='',pending=false){
  if(!recording)return;
  const old=recording.pending,amend=old===line&&line!=null;

@@ -14,14 +14,28 @@ Object.assign(strings,{
 });
 const units={electrons:'cm⁻³',holes:'cm⁻³',ni:'cm⁻³',phi:'V',muN:'cm²/(V·s)',muP:'cm²/(V·s)',rho:'Ω·cm',sigma:'S/cm',charge:'cm⁻³'};
 const modelNames=['','Caughey and Thomas','Baccarani and Ostoja','Wagner','Antoniadis et al.','Plunkett et al.','Galloni and Sardo','Masetti et al.'];
-let page='visual',focused,edited=false,historyList=[],pointer=0,thermalView=false;
+let page='visual',focused,edited=false,historyList=[],historySizes=[],pointer=0,thermalView=false;
+function reduceEditorHistory(){
+  const doc=docs[active];
+  const result=compactRouteHistory(historyList,historySizes,pointer,doc.historyBudget??routeHistoryDefaultBudget);
+  pointer=result.pointer;
+  doc.historyFolded=(doc.historyFolded??0)+result.removed;
+  doc.historyRedoDiscarded=(doc.historyRedoDiscarded??0)+result.removedRedo;
+  const deltas=recording?.deltas;
+  if(deltas){
+    if(result.removed){deltas.splice(0,result.removed);delete deltas[0]}
+    if(result.removedRedo)deltas.splice(historyList.length);
+  }
+  $('undo').disabled=!pointer;$('redo').disabled=pointer===historyList.length-1;
+}
 function remember(){
   const value=$('editor').value;
   if(historyList[pointer]!==value){
     editorRevision();
     recordEdit(historyList[pointer]||"",value);
     historyList.splice(pointer+1);historyList.push(value);
-    if(historyList.length>100){historyList.shift();recording?.deltas?.shift()}pointer=historyList.length-1;
+    historySizes.splice(pointer+1);historySizes.push(routeHistoryBytes(value));
+    pointer=historyList.length-1;reduceEditorHistory();
   }
   if(recording)delete recording.delta;
   $('undo').disabled=!pointer;$('redo').disabled=pointer===historyList.length-1;

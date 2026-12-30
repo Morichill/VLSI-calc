@@ -15,4 +15,5 @@ TRAINING_EXAMPLES = (
     "examples/training/power-journal.json",
     "examples/training/visualization-soak.json",
     "examples/training/deferred-labs.json",
+    "examples/training/route-history.json",
 )
