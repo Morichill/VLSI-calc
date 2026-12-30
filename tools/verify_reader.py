@@ -410,6 +410,14 @@ def verify():
         'TITLE TITLE=\t"unfinished',
     ]
     inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in workshop_streams)
+    quote_positions=[
+        'GRID DXSI=.01um\rTITLE TITLE=\t"narrow',
+        'TITLE TITLE="ok"\r\nDATA FILE =\t   "uncLOSED\r\n',
+        'TITLE TITLE="\tA\r\n',
+        'TITLE TITLE=\\\t"broken',
+        'PLOT SCREEN=TRUE\rPLOTFIL=\t"no end',
+    ]
+    inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in quote_positions)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

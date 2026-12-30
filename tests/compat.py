@@ -50,6 +50,14 @@ with sync_playwright() as pw:
     p.click('#run')
     p.wait_for_selector('#error:not([hidden])')
     assert '4.3' in p.inner_text('#error')
+    p.select_option('#lang','en')
+    view()
+    p.click('#iceBench')
+    data=b'TITLE TITLE="ok"\r\nDATA FILE =\t   "uncLOSED\r\n'
+    p.locator('#iceFile').set_input_files({'name':'quote.ice','mimeType':'text/plain','buffer':data})
+    p.wait_for_function("document.querySelector('#iceStatus').textContent.includes('column 20')")
+    mark=p.locator('#iceInspection mark')
+    assert mark.count()==1 and mark.inner_text()=='"'
     assert not errors,errors
     print('Compatibility checks 0081–0090 passed')
     b.close()

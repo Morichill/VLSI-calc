@@ -57,6 +57,7 @@ function iceWorkshop(){
   const encoding=$('icePage').value.toLowerCase();
   const r=iceCompare(bytes,encoding,expected),e=r.errors[0];
   const hex=Array.from(bytes.subarray(0,4096),x=>x.toString(16).padStart(2,'0')).join(' ');
+  const markStart=e?.argumentColumn??e?.col,markEnd=e?.argumentColumn??e?.end;
   let marked='',row=0;
   for(const p of r.parts.slice(0,200)){
    const s=r.text.slice(p.start,p.end);
@@ -66,14 +67,16 @@ function iceWorkshop(){
    for(const c of s){
     const next=col+(c==='\t'?8-(col-1)%8:1);
     const v=c==='\x1a'?'␚':esc(c);
-    line+=hit&&col<=e.end&&next>e.col?'<mark>'+v+'</mark>':v;col=next;
+    line+=hit&&col<=markEnd&&next>markStart?'<mark>'+v+'</mark>':v;col=next;
    }
    marked+=p.line+' ['+p.start+'…'+p.next+')  '+line+'  '+(p.next===p.end?'EOF':p.next-p.end===2?'CRLF':bytes[p.end]===13?'CR':'LF')+'\n';
    row++;
   }
   const status=expected?'EXE '+(r.match?'✓':'Δ '+(r.diff??'!')):'';
+  const position=e?.argumentColumn?e.code+' · '+t('строка|line|行')+' '+e.line+' · '+
+   t('столбец|column|列')+' '+e.argumentColumn:r.error?.join(' ');
   $('iceInspection').innerHTML='<p id="iceStatus">'+status+' · '+encoding+' · '+bytes.length+' B · ↻ '+(r.roundtrip?'✓':'Δ')+' · '+
-   (e?esc(t(winDiagnostics[e.code]))+' · '+r.error.join(' '):tr('noIssues'))+'</p><pre style="overflow:auto;tab-size:8">'+marked+'</pre>'+
+   (e?esc(t(winDiagnostics[e.code]))+' · '+esc(position):tr('noIssues'))+'</p><pre style="overflow:auto;tab-size:8">'+marked+'</pre>'+
    '<details><summary>HEX · 0…'+Math.min(bytes.length,4096)+'</summary><pre style="white-space:pre-wrap">'+hex+'</pre></details>'+
    '<details><summary>ICE · '+r.records.length+'</summary><pre style="overflow:auto">'+esc(JSON.stringify(r.records.slice(0,60),null,1))+'</pre></details>';
   $('iceDraft').value=iceEditableText(good?iceStream(iceBytes(good.hex),encoding):r);

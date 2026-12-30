@@ -975,3 +975,8 @@ The original reader captures real fields with [void] and the study marker on the
 ### ICE workshop stream parsing · 0.74.69
 
 The byte-stream workshop now uses the Win386-compatible reader in legacy EOF mode. It uses the decoded source with its original line endings for parsing and retains byte spans for the inspector. This matches the original diagnostic ordering at an unterminated token and preserves comment continuations through lone CR characters. The editable repair adds comment markers on those continuation rows when normalizing line endings. Four added differential streams bring the reader corpus to 584 inputs, 710 commands and 206 packed fields. The 40 historical workshop streams continue to match their original captures.
+
+
+### Opening quote diagnostics in the ICE workshop · 0.74.70
+
+Win386 reports the source line and the column of the opening quote as separate parts of an unterminated argument diagnostic. The workshop now highlights that quote and shows its column, including after tab stops and in the correct physical row of a CR continuation. Five added original comparisons extend the reader corpus to 589 streams, 715 commands and 206 packed fields. A browser regression loads a two-line ICE file with an unfinished DATA filename, checks column 20 and verifies that the quote is marked.
