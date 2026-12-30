@@ -45,7 +45,7 @@ function winReal(s){
 }
 function winRead(source,{legacyEOF=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
- const records=[],errors=[],fields=[],packed=[],commentRows=[],truncatedKeys=[];
+ const records=[],errors=[],fields=[],packed=[],commentRows=[],truncatedKeys=[],commandArguments=[];
  let strings=0,diagnosticLines=0;
  const stop=Symbol('diagnostic limit');
  const issue=(code,row,line,col,end,token,argumentColumn)=>{
@@ -63,6 +63,8 @@ function winRead(source,{legacyEOF=false}={}){
   record=null;
   const commandIndex=records.length;
   records.push(pending);
+  const first=pending[0];
+  if(first.argument)commandArguments.push({row:first.row,...first.argument});
   checkCommand(pending,commandIndex);
  }
  try{
@@ -91,10 +93,14 @@ function winRead(source,{legacyEOF=false}={}){
    while(j<s.length&&!/[ \t=]/.test(s[j]))take();
    const key=s.slice(a,j),end=column-1;
    space();
-   const pair=s[j]==='=';
+   const delimiter=j,equals=s[j]==='=';
+   // The original also accepts an immediately following quoted argument without '='.
+   const implicit=s[j]==='"';
+   const pair=equals||implicit;
    let value='',start=0,last=0,offset=0;
    if(pair){
-    take();space();start=column;offset=j;
+    if(equals){take();space()}
+    start=column;offset=j;
     if(j===s.length){
      if(atEOF)record=null;
      issue('ASSIGN',row,line,col,end,key);break;
@@ -129,7 +135,8 @@ function winRead(source,{legacyEOF=false}={}){
    const name=key.split('\0',1)[0];
    if(name!==key)truncatedKeys.push({row,offset:a,width:key.length,value:name});
    record.push({key:key.length>8?' ':name,value:value.split('\0',1)[0],
-    row,line,col,end,start,last,offset,width:value.length});
+    row,line,col,end,start,last,offset,width:value.length,implicit,
+    argument:pair&&record.length===0?{offset:delimiter,width:j-delimiter,value:''}:null});
    seen=true;
   }
   if(separator.endsWith('\n'))line++;
@@ -142,6 +149,7 @@ function winRead(source,{legacyEOF=false}={}){
  function checkCommand(list,commandIndex){
   const [first,...args]=list,cmd=first.key.replace(/[a-z]/g,c=>c.toUpperCase());
   const bad=(v,code)=>issue(code,v.row,v.line,v.col,v.end,v.key);
+  if(first.key===' ')return; // A command already diagnosed as overlong arrives blank.
   if(!Object.hasOwn(rows,cmd)){bad(first,'CMD');return}
   const groups=rows[cmd],recognized=new Set(),assigned=new Set();
   let option=0;
@@ -149,12 +157,12 @@ function winRead(source,{legacyEOF=false}={}){
   for(const [gi,group] of groups.entries()){
    if(gi>0&&gi!==(cmd==='DATA'?option-6:option))continue;
    for(const item of args){
-    const {key,value,row,line,start,last,offset,width}=item;
+    const {key,value,row,line,start,last,offset,width,implicit}=item;
     if(!Object.hasOwn(group,key))continue;
     recognized.add(key);
     if(assigned.has(key)){bad(item,'DUP');continue}
     const [type,unit,id,slot]=group[key];
-    const field={cmd,key,row,line,start,last,type,unit,id,slot,commandIndex,offset,width,value};
+    const field={cmd,key,row,line,start,last,type,unit,id,slot,commandIndex,offset,width,value,implicit};
     fields.push(field);
     let v=value;
     if(type==='R'){
@@ -188,15 +196,15 @@ function winRead(source,{legacyEOF=false}={}){
   }
   for(const v of args)if(!recognized.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys};
+ return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys,commandArguments};
 }
 // Normalize Watcom-only literals for the expression parser without changing
 // source lines, file names, or study markers in the editable document.
 function winCompile(source,parsed){
  const rows=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
- const edits=parsed.truncatedKeys.slice();
+ const edits=[...parsed.truncatedKeys,...parsed.commandArguments];
  for(const row of parsed.commentRows)rows[row-1]='*'+rows[row-1];
- for(const {row,offset,width,value,unit,varied,number,type,empty} of parsed.fields){
+ for(const {row,offset,width,value,unit,varied,number,type,empty,implicit} of parsed.fields){
   let normalized=value;
   if((type==='R'||type==='I')&&!empty){
    const suffix=(unit!=='-'&&value.endsWith(unit+(varied?'[S]':''))?unit:'')+(varied?'[S]':'');
@@ -209,6 +217,7 @@ function winCompile(source,parsed){
   }
   // Legacy bare strings can contain whitespace that the solver uses as a separator.
   if(type==='F'&&!normalized.includes('"')&&/\s/u.test(normalized))normalized='"'+normalized+'"';
+  if(implicit)normalized='='+normalized;
   if(normalized!==value||width!==value.length)edits.push({row,offset,width,value:normalized});
  }
  for(const {row,offset,width,value} of edits.sort((a,b)=>b.offset-a.offset)){

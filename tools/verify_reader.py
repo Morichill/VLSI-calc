@@ -425,6 +425,24 @@ def verify():
         'TITLE FICHIER="défaut – étalon"\r\n',
     ]
     inputs.extend(dict(text=s.encode('cp1252').decode('latin1'),legacyEOF=False) for s in western)
+    implied_arguments=[
+        'GRID "label" DXSI=.01um\r\n',
+        'GRID="label" DXSI=.01um\r\n',
+        'TITLE TITLE "a b"\r\n',
+        'TITLE\r\n TITLE "continuation"\r\n',
+        'TITLE TITLE "a\0discarded"\r\n',
+        'DATA MODE "Save: Internal status file" FILE "old lot.sta"\r\n',
+        'PLOT PLOTFIL "old lot.plt" SCREEN=TRUE\r\n',
+        'GRID DXSI "1" XMAX=2\r\n',
+        'TITLE TITLE "unfinished\r\nPLOT\r\n',
+        'GRID "a b"TAIL\r\n',
+        'GRID "first" "second"\r\n',
+        'GRID "a"',
+        'GRID DXSI "v"',
+        'GRID\n"UNKNOWN"\r\n',
+        'LONGNAME0 "arg"\r\n',
+    ]
+    inputs.extend(dict(text=s,legacyEOF=True,multiple=True) for s in implied_arguments)
     script="""const read=require('./src/winReader');
     console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(({text,legacyEOF})=>read(text,{legacyEOF}))))"""
     results=json.loads(subprocess.check_output(['node','-e',script],input=json.dumps(inputs).encode()))

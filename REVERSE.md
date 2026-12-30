@@ -985,3 +985,7 @@ Win386 reports the source line and the column of the opening quote as separate p
 ### Western code-page files in the ICE workshop · 0.74.71
 
 The original Win386 reader preserves the input bytes of Western European title strings and filenames. The workshop now offers Windows-1252 alongside CP1251 and CP866. A selected code page stays in effect before an upload and can be changed for the same retained bytes. The browser check imports a title with accented letters, a dash and a micro sign, and a filename with the euro character. Four raw CP1252 streams checked against ReadProcessFile_ bring the differential corpus to 593 inputs, 720 commands and 213 packed fields.
+
+### Quoted arguments without an equals sign
+
+ReadProcessFile_ accepts a quoted token immediately after a command or keyword in place of an equals sign. It records an argument on a command such as `GRID "label"`, but that argument occupies no packed field. The reader also reports an overlong command once and sends a blank key to CheckInputLine_. The strict compiler removes command arguments and inserts missing equals signs only in the solver copy. The editable source retains the original layout. The differential tests include quoted filenames, continuation rows, embedded NUL, unfinished arguments, a trailing token after a quote, and EOF diagnostics. The original comparison covers 608 input streams, 739 commands and 222 packed fields.
