@@ -386,6 +386,8 @@ def verify():
         'XMODEL MODE="Dry oxidation\0discarded" MODEL="Power-law oxidation\0discarded" A0=.1um',
         'SUBSTR ELEM="Boro\0n"',
         'OXIDIZE MODE="\0discarded"',
+        'GRID\0x DXSI\0x=.02um\0ignored XMAX=2um',
+        'PLOT SCREEN=TRUE\0ignored',
     ]
     inputs.extend(dict(text=s+'\r\n',legacyEOF=False) for s in nul_combos)
     script="""const read=require('./src/winReader');

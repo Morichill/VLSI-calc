@@ -45,7 +45,7 @@ function winReal(s){
 }
 function winRead(source,{legacyEOF=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
- const records=[],errors=[],fields=[],packed=[],commentRows=[];
+ const records=[],errors=[],fields=[],packed=[],commentRows=[],truncatedKeys=[];
  let strings=0,diagnosticLines=0;
  const stop=Symbol('diagnostic limit');
  const issue=(code,row,line,col,end,token,argumentColumn)=>{
@@ -126,7 +126,10 @@ function winRead(source,{legacyEOF=false}={}){
     record=[];
    }
    // The original checks byte spans before reading the NUL-terminated fields.
-   record.push({key:key.length>8?' ':key.split('\0',1)[0],value:value.split('\0',1)[0],row,line,col,end,start,last,offset});
+   const name=key.split('\0',1)[0];
+   if(name!==key)truncatedKeys.push({row,offset:a,width:key.length,value:name});
+   record.push({key:key.length>8?' ':name,value:value.split('\0',1)[0],
+    row,line,col,end,start,last,offset,width:value.length});
    seen=true;
   }
   if(separator.endsWith('\n'))line++;
@@ -146,12 +149,12 @@ function winRead(source,{legacyEOF=false}={}){
   for(const [gi,group] of groups.entries()){
    if(gi>0&&gi!==(cmd==='DATA'?option-6:option))continue;
    for(const item of args){
-    const {key,value,row,line,start,last}=item;
+    const {key,value,row,line,start,last,offset,width}=item;
     if(!Object.hasOwn(group,key))continue;
     recognized.add(key);
     if(assigned.has(key)){bad(item,'DUP');continue}
     const [type,unit,id,slot]=group[key];
-    const field={cmd,key,row,line,start,last,type,unit,id,slot,commandIndex,offset:item.offset,value};
+    const field={cmd,key,row,line,start,last,type,unit,id,slot,commandIndex,offset,width,value};
     fields.push(field);
     let v=value;
     if(type==='R'){
@@ -185,21 +188,30 @@ function winRead(source,{legacyEOF=false}={}){
   }
   for(const v of args)if(!recognized.has(v.key))bad(v,groups.some(g=>Object.hasOwn(g,v.key))?'INACTIVE':'KEY');
  }
- return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows};
+ return {records:records.map(group=>group.map(({key,value,line,col})=>[key,value,line,col])),errors,fields,packed,commentRows,truncatedKeys};
 }
 // Normalize Watcom-only literals for the expression parser without changing
 // source lines, file names, or study markers in the editable document.
 function winCompile(source,parsed){
- const rows=source.split(/\r\n?|\n/);
+ const rows=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+ const edits=parsed.truncatedKeys.slice();
  for(const row of parsed.commentRows)rows[row-1]='*'+rows[row-1];
- for(const f of parsed.fields.slice().sort((a,b)=>b.offset-a.offset)){
-  if(!['R','I'].includes(f.type)||f.empty)continue;
-  const {row,offset,value,unit,varied,number}=f;
-  const suffix=(unit!=='-'&&value.endsWith(unit+(varied?'[S]':''))?unit:'')+(varied?'[S]':'');
-  const raw=value.slice(0,value.length-suffix.length);
-  if(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(raw))continue;
+ for(const {row,offset,width,value,unit,varied,number,type,empty} of parsed.fields){
+  let normalized=value;
+  if((type==='R'||type==='I')&&!empty){
+   const suffix=(unit!=='-'&&value.endsWith(unit+(varied?'[S]':''))?unit:'')+(varied?'[S]':'');
+   const raw=value.slice(0,value.length-suffix.length);
+   if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(raw))normalized=number+suffix;
+  }
+  if(width!==value.length){
+   if(value.startsWith('"'))normalized=value+'"';
+   if(!normalized)normalized='""';
+  }
+  if(normalized!==value||width!==value.length)edits.push({row,offset,width,value:normalized});
+ }
+ for(const {row,offset,width,value} of edits.sort((a,b)=>b.offset-a.offset)){
   const text=rows[row-1];
-  rows[row-1]=text.slice(0,offset)+number+suffix+text.slice(offset+value.length);
+  rows[row-1]=text.slice(0,offset)+value+text.slice(offset+width);
  }
  return rows.join('\n');
 }

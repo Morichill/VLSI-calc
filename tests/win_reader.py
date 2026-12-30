@@ -18,6 +18,11 @@ with studio() as p:
     p.click('#run')
     p.wait_for_function("result && !worker && current?.curves?.length===1")
     assert '2eum' in p.input_value('#editor')
+    source='GRID DXSI=.02um\0ignored XMAX=2um\nSUBSTR ELEM="Boron\0ignored" CONC=1e15\nPLOT SCREEN=TRUE\0ignored'
+    p.fill('#editor',source)
+    p.click('#run')
+    p.wait_for_function("result && !worker && current?.curves?.length===1")
+    assert p.input_value('#editor') == source
     p.fill('#editor','GRID DXSI=1e-31um XMAX=2um')
     p.click('#run')
     assert '11–17' in p.inner_text('#error')
