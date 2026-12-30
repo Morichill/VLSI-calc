@@ -57,4 +57,8 @@ assert.equal(impliedRead.errors.length,0);
 assert.equal(ctx.winCompile(implied,impliedRead),'GRID  DXSI=.01um XMAX=2um\nTITLE TITLE ="old lot"\nPLOT');
 assert.deepEqual(ctx.winRead(ctx.winWrite(implied)).packed,impliedRead.packed);
 assert.deepEqual(Array.from(ctx.winRead('GRID\n"UNKNOWN"\r\n',{legacyEOF:true}).errors,e=>e.code),['LONG_KEY']);
+const packedOption='XMODEL A0=.1um MODEL="Power-law oxidation" MODE="Dry oxidation"';
+const packedOptionWrite=ctx.winWrite(packedOption);
+assert.equal(packedOptionWrite,'XMODEL   MODEL="Power-law oxidation" MODE="Dry oxidation" A0=0.1um \r\n');
+assert.deepEqual(ctx.winRead(packedOptionWrite).packed,ctx.winRead(packedOption).packed);
 console.log('1501–1700 · 40 Win386 streams matched');

@@ -53,6 +53,16 @@ texts=[Path('Icecrem/ex%d.ice'%n).read_text().strip() for n in [7,8,9]]+[
  key+'thermal'+space+'profile'
  for key in ('TITLE TITLE=', 'DATA FILE=', 'PLOT PLOTFIL=')
  for space in ('\x0b', '\x0c', '\xa0')
+]+[
+ 'GRID "label" DXSI=.01um',
+ 'DATA FILE "old lot.sta" MODE "Save: Internal status file"',
+ 'XMODEL A0=.1um MODEL="Power-law oxidation" MODE="Dry oxidation"',
+ 'XMODEL B0=2 A0=.1um MODE="Dry oxidation" MODEL="Power-law oxidation"',
+ 'XMODEL K2=.2min/um CLEAR=TRUE MODEL="Point defect generation" MODE="Wet oxidation"',
+ 'DMODEL OXEA=.3eV ELEM=Boron OXDC=.01um^2/min MODE="Oxide properties"',
+ 'DMODEL BETA=.2 MODE="Standard diffusion model" ELEM=Phosphorus SIDC=.025um^2/min',
+ 'DATA NV1=1 MODE="Save: COMPOSITE & COMPOWER format" FILE=out NV2=2',
+ 'DATA IGNVRSN=TRUE YPOS=.05um FILE=in MODE="Load: COMPOSITE & COMPOWER format"',
 ]
 js="console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(require('./src/winWriter'))))"
 got=json.loads(subprocess.check_output(['node','-e',js],input=json.dumps(texts).encode()))

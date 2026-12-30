@@ -989,3 +989,7 @@ The original Win386 reader preserves the input bytes of Western European title s
 ### Quoted arguments without an equals sign
 
 ReadProcessFile_ accepts a quoted token immediately after a command or keyword in place of an equals sign. It records an argument on a command such as `GRID "label"`, but that argument occupies no packed field. The reader also reports an overlong command once and sends a blank key to CheckInputLine_. The strict compiler removes command arguments and inserts missing equals signs only in the solver copy. The editable source retains the original layout. The differential tests include quoted filenames, continuation rows, embedded NUL, unfinished arguments, a trailing token after a quote, and EOF diagnostics. The original comparison covers 608 input streams, 739 commands and 222 packed fields.
+
+### Writing parameters for the selected model
+
+ProcessFileWrite_ writes the packed base group before the active option group. For example, an `A0` entered before the `XMODEL` selectors is written after `MODEL` and `MODE`. Order within each group follows the input. The writer now uses the reader's packed field order for `XMODEL`, `DMODEL` and `DATA`. Nine additional comparisons cover interleaved model and file parameters and quoted arguments without equals signs. The writer comparison covers 58 files and 5,047 bytes.
