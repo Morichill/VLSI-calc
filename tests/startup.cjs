@@ -3,6 +3,7 @@
 const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const [exe,dir,mode,scenario]=process.argv.slice(2);
+const auditIdle=process.argv.includes('--audit-idle');
 async function trial(){
   const io=require('./io_cases.cjs');
   const compute=require('./compute_cases.cjs');
@@ -33,15 +34,17 @@ async function trial(){
     });
     const cdp=await p.context().newCDPSession(p);
     const samples=[],checks=[];
-    await p.evaluate(()=>{
+    const trackLag=()=>{
       let tick=performance.now();
       window.maxLag=0;
-      setInterval(()=>{
+      window.benchLagTimer=setInterval(()=>{
         const now=performance.now();
         window.maxLag=Math.max(window.maxLag,now-tick-50);
         tick=now;
       },50);
-    });
+    };
+    if(auditIdle)await p.addInitScript(trackLag);
+    await p.evaluate(trackLag);
     for(let i=0;i<5;i++){
       const begin=performance.now();
       let operation;
@@ -85,6 +88,17 @@ async function trial(){
     }
     assert.equal(result.compact,mode==='compact');
     assert.deepEqual(errors,[]);
+    let idle;
+    if(auditIdle){
+      const {setTimeout: delay}=require('node:timers/promises');
+      const {cpuSnapshot,cpuWindow}=require('./cpu_window.cjs');
+      await p.evaluate(()=>clearInterval(window.benchLagTimer));
+      await delay(1200);
+      const before=await cpuSnapshot(app);
+      await delay(5000);
+      const after=await cpuSnapshot(app);
+      idle=cpuWindow(before,after);
+    }
     // Chromium can retain a renderer-owned XMLDocument even on about:blank.
     // Count attached frames independently and compare with this renderer's
     // blank page, without accepting document growth during the trial.
@@ -98,7 +112,7 @@ async function trial(){
     assert(samples.every(s=>s.documents===samples[0].documents));
     assert(samples[0].documents<=blank.documents);
     fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify({launchMs,readHTML,samples,
-      frameDocuments:snapshot.documents.length,blankDocuments:blank.documents,...result}));
+      frameDocuments:snapshot.documents.length,blankDocuments:blank.documents,idle,...result}));
   }finally{await app.close()}
 }
 process.stdin.once('data',()=>trial().catch(e=>{console.error(e);process.exitCode=1}));

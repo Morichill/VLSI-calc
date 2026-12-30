@@ -1,0 +1,19 @@
+{
+  "format":"VLSI.low-resource-profile/1",
+  "target":{"os":"Windows 10","ramMiB":4096,"cores":2,"cpuClass":"Legacy dual-core x86-64"},
+  "budget":{"jobMiB":1024,"workingSetMiB":850,"actionMs":3000,"lagMs":1000,"idlePercentOfCore":5},
+  "scenarios":[{"id":"start","kind":"startup"},{"id":"mesh","kind":"compute"},{"id":"search","kind":"compute"}],
+  "measurements":{
+    "kind":"example","origin":"Synthetic check for the mesh scenario",
+    "runs":[
+      {"id":"mesh","mode":"full","fingerprint":"1111111111111111111111111111111111111111111111111111111111111111",
+       "peakWorkingSetMiB":720,"peakWorkingSetProcess":"renderer","peakCommitMiB":900,
+       "maxActionMs":740,"maxActionKind":"inputMs","maxLagMs":90,"idleMs":5000,
+       "idleProcesses":[{"type":"Browser","percentOfCore":1.1,"privateMiB":61},{"type":"Tab","percentOfCore":0.2,"privateMiB":126}]},
+      {"id":"mesh","mode":"compact","fingerprint":"1111111111111111111111111111111111111111111111111111111111111111",
+       "peakWorkingSetMiB":450,"peakWorkingSetProcess":"renderer","peakCommitMiB":680,
+       "maxActionMs":950,"maxActionKind":"inputMs","maxLagMs":120,"idleMs":5010,
+       "idleProcesses":[{"type":"Browser","percentOfCore":0.5,"privateMiB":50},{"type":"Tab","percentOfCore":0.2,"privateMiB":108}]}
+    ]
+  }
+}
