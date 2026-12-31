@@ -406,10 +406,12 @@ $('files').onchange=async()=>{
   if(!chosen.length)return;
   if(chosen.length===1&&/\.vlsi$/i.test(chosen[0].name))return importProject(chosen[0]);
   if(chosen.some(f=>/\.ice$/i.test(f.name)))return importRoutes(chosen);
-  if(chosen.length===1&&!lastError&&!/\.mac$/i.test(chosen[0].name)){
-    await openProfile(chosen[0]);return;
-  }
-  await attachFiles(chosen);
+  try{
+    if(chosen.length===1&&!lastError&&!/\.mac$/i.test(chosen[0].name)){
+      await openProfile(chosen[0]);return;
+    }
+    if(!await attachFiles(chosen))return;
+  }catch(error){failProject(error.message);return}
   if(chosen.length===1&&/\.mac$/i.test(chosen[0].name)){preset='';staticLabels();macroDialog(chosen[0].name.toLowerCase())
   }else{preset='';staticLabels();run()}
 };

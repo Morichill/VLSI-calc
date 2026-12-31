@@ -23,10 +23,14 @@ function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:50
     if(fields.FILE&&(cmd==='STAT-W'||/^save:/i.test(fields.MODE)))created.add(iceKey(fields.FILE));
     if(!input)return;
     const key=iceKey(input),cycle=stack.includes(key)||stack.length>=16;
-    const generated=created.has(key)&&cmd!=='MACRO',missing=!generated&&!Object.hasOwn(fs,key);
+    const generated=created.has(key)&&cmd!=='MACRO';
+    let data;
+    if(typeof fs==='function')data=fs(key);
+    else if(Object.hasOwn(fs,key))data=fs[key];
+    const missing=!generated&&data===undefined;
     const nested=cmd==='MACRO'&&!cycle&&!missing;
     if(nested&&budget.remaining--<=0){nodes.push({key,line,cmd,missing,cycle:true,generated,children:[]});return}
-    const children=nested?iceDependencies(fs[key],fs,[...stack,key],created,budget):[];
+    const children=nested?iceDependencies(data,fs,[...stack,key],created,budget):[];
     nodes.push({key,line,cmd,missing,cycle,generated,children});
   }
   for(const [i,row] of text.split(/\r?\n/).entries()){
@@ -39,4 +43,35 @@ function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:50
   }
   emit();return nodes;
 }
-if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies};
+
+// Index local data once. Only follow explicitly referenced recipes and parent
+// directories instead of copying every sibling recipe into each virtual drive.
+function iceFolderRoutes(input){
+  const recipes=[],folders=new Map();
+  for(const path of Object.keys(input)){
+    if(path.endsWith('.ice')){recipes.push(path);continue}
+    let start=0;
+    while(true){
+      const directory=path.slice(0,start);
+      if(!folders.has(directory))folders.set(directory,Object.create(null));
+      folders.get(directory)[path.slice(start)]=input[path];
+      const next=path.indexOf('/',start);
+      if(next<0)break;
+      start=next+1;
+    }
+  }
+  return recipes.sort().map(name=>{
+    const directory=name.slice(0,name.lastIndexOf('/')+1);
+    const files=Object.assign(Object.create(null),folders.get(directory));
+    function find(key){
+      if(Object.hasOwn(files,key))return files[key];
+      const path=icePath(directory+key);
+      if(path===name||!Object.hasOwn(input,path))return;
+      files[key]=input[path];
+      return files[key];
+    }
+    iceDependencies(input[name],find);
+    return {name,source:input[name],files};
+  });
+}
+if(typeof module!=='undefined')module.exports={icePath,iceKey,iceDependencies,iceFolderRoutes};

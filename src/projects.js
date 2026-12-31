@@ -159,43 +159,32 @@ let routeFileEncoding='auto';
 function projectFilePath(file){
   return icePath(file.webkitRelativePath?.split('/').slice(1).join('/')||file.name);
 }
-async function readRouteFile(file,path,encoding){
-  if(!/\.(ice|mac)$/i.test(path))return file.text();
-  return normalizeIceContinuation(decodeIceFile(await file.arrayBuffer(),encoding));
+async function readRouteFile(file,path,encoding=routeFileEncoding){
+  const text=decodeIceFile(await file.arrayBuffer(),encoding);
+  return /\.(ice|mac)$/i.test(path)?normalizeIceContinuation(text):text;
 }
-async function fileList(chosen){
+async function fileList(chosen,prefix=''){
   const input=Object.create(null);
   const encoding=routeFileEncoding;
   for(const f of chosen){
-    const path=projectFilePath(f);
-    if(Object.hasOwn(input,path)||!path)throw Error(path);
+    const relative=projectFilePath(f),path=prefix+relative;
+    if(Object.hasOwn(input,path)||!relative)throw Error(path);
     input[path]=await readRouteFile(f,path,encoding);
   }
   return input;
-}
-function relativeTo(path,recipe){
-  const from=recipe.split('/').slice(0,-1),to=path.split('/');
-  while(from.length&&from[0]===to[0]){from.shift();to.shift()}
-  return '../'.repeat(from.length)+to.join('/');
 }
 function flattenDeps(nodes){return nodes.flatMap(n=>[n,...flattenDeps(n.children)])}
 async function importRoutes(chosen){
   try{
     const inputs=await fileList(chosen);
-    const tabs=Object.keys(inputs).filter(x=>x.endsWith('.ice')).sort().map(name=>{
-      const source=inputs[name],fs=Object.create(null);
-      for(const path in inputs)if(path!==name)fs[relativeTo(path,name)]=inputs[path];
-      const required=flattenDeps(iceDependencies(source,fs)).map(d=>d.key);
-      for(const k of Object.keys(fs))if(!required.includes(k)&&(/\.ice$/i.test(k)||k.startsWith('../')))delete fs[k];
-      return {name,source,files:fs};
-    });
+    const tabs=iceFolderRoutes(inputs);
     if(!tabs.length)throw Error('.ice');
     $('dialog').close();addRoutes(tabs);
   }catch(e){failProject(e.message)}
 }
 async function openProfile(f){
   const owner=docs[active],sourceBefore=draftSource(),session=recording;
-  const data=await f.text();
+  const data=await readRouteFile(f,f.name);
   if(owner!==docs[active]||sourceBefore!==draftSource()||recording!==session)return;
   const name=f.name.replaceAll('"',''),ref='FILE="'+name+'" ';
   let source;
@@ -216,10 +205,22 @@ async function openProfile(f){
   navLog('PROFILE_OPEN');
   addRoutes([{name:'profile.ice',source:source+'\nPLOT',files:{[iceKey(name)]:data}}]);
 }
-async function attachFiles(chosen){
-  const index=active,input=await fileList(chosen);
-  if(index!==active)return;
-  Object.assign(files,input);preset='';mark();
+function confirmRouteFiles(keys){
+  if(!keys.length)return true;
+  const title=labText('Заменить файлы в этом маршруте?|Replace files in this route?|替换此流程中的文件？');
+  const more=keys.length>6?'\n… +'+(keys.length-6):'';
+  return confirm(title+'\n'+keys.slice(0,6).join('\n')+more);
+}
+async function attachFiles(chosen,prefix=''){
+  const owner=docs[active],target=files;
+  const input=await fileList(chosen,prefix);
+  if(owner!==docs[active]||target!==files)return false;
+  const updated=Object.keys(input).filter(key=>!Object.hasOwn(files,key)||files[key]!==input[key]);
+  if(!updated.length)return true;
+  if(!confirmRouteFiles(updated.filter(key=>Object.hasOwn(files,key))))return false;
+  for(const key of updated)Object.defineProperty(files,key,{value:input[key],writable:true,configurable:true,enumerable:true});
+  preset='';mark();
+  return true;
 }
 function bindDrop(button,b){
   if(!['DATA','PARAMS'].includes(b.cmd)||/^save:/i.test(b.p.MODE))return;
@@ -228,9 +229,12 @@ function bindDrop(button,b){
   button.ondrop=async e=>{
     e.preventDefault();button.classList.remove('drop');
     const f=e.dataTransfer.files[0];if(!f||e.dataTransfer.files.length!==1)return;
-    const name=f.name.replaceAll('"',''),key=iceKey(name),data=await f.text();
-    if(!button.isConnected)return;
-    if(Object.hasOwn(files,key)&&files[key]!==data&&!confirm(tr('confirm')))return;
+    const name=f.name.replaceAll('"',''),key=iceKey(name),owner=docs[active];
+    let data;
+    try{data=await readRouteFile(f,name)}
+    catch{if(button.isConnected)failProject(name);return}
+    if(!button.isConnected||owner!==docs[active])return;
+    if(Object.hasOwn(files,key)&&files[key]!==data&&!confirmRouteFiles([key]))return;
     const k=b.cmd==='PARAMS'?'REFFIL':'FILE',field=k+'="'+name+'"',rx=new RegExp('\\b'+k+'\\s*=\\s*(?:"[^"]*"|\\S+)','i');
     files[key]=data;preset='';
     replace(b,[rx.test(b.raw)?b.raw.replace(rx,()=>field):b.raw+' '+field]);staticLabels();
@@ -245,7 +249,7 @@ function projectDialog(note=''){
   dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
     btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+
     '<button id="classroomProfiles">'+labText(classroomProfileTitle)+'</button>'+
-    '<label>'+labText('Кодировка ICE и MAC|ICE and MAC encoding|ICE 与 MAC 编码')+' <select id="routeFileEncoding">'+
+    '<label>'+labText('Кодировка ICE, MAC и данных|ICE, MAC and data encoding|ICE、MAC 和数据编码')+' <select id="routeFileEncoding">'+
     opt('auto',labText('Авто · UTF-8 или CP1251|Auto · UTF-8 or CP1251|自动 · UTF-8 或 CP1251'))+
     ['utf8',...Object.keys(iceCodePages)].map(key=>opt(key,key==='utf8'?'UTF-8':key.toUpperCase())).join('')+
     '</select></label></div>'+
@@ -295,7 +299,10 @@ function projectDialog(note=''){
   }
   $('attach').onclick=()=>$('dataInput').click();
   $('dataInput').onchange=async e=>{
-    try{await attachFiles([...e.target.files]);staticLabels();projectDialog()}catch(e){failProject(e.message)}
+    try{
+      if(await attachFiles([...e.target.files])&&e.target.isConnected){staticLabels();projectDialog()}
+    }catch(error){failProject(error.message)}
+    finally{e.target.value=''}
   };
   $('folderIce').onclick=()=>{$('folderInput').onchange=e=>importRoutes([...e.target.files].filter(f=>/\.(ice|rf\d+|ref|mac|out|sta|cmp|txt|dat)$/i.test(f.name)));$('folderInput').click()};
   $('rebind').onclick=()=>{
@@ -304,13 +311,11 @@ function projectDialog(note=''){
       const paths=new Set(all.filter(n=>!n.generated&&n.key.startsWith(prefix)).map(n=>n.key));
       const selected=[...e.target.files].filter(f=>paths.has(prefix+projectFilePath(f)));
       try{
-        const mapped=await fileList(selected);
-        if(selected.some(f=>!f)||!$('refPath'))return;
-        if(Object.keys(mapped).some(k=>Object.hasOwn(files,prefix+k)&&files[prefix+k]!==mapped[k])&&!confirm(tr('confirm')))return;
-        for(const k in mapped)files[prefix+k]=mapped[k];
-        if(selected.length){preset='';mark();staticLabels()}
+        if(!await attachFiles(selected,prefix)||!e.target.isConnected)return;
+        if(selected.length)staticLabels();
         projectDialog(tr('linked')+' · '+selected.length);
-      }catch(e){failProject(e.message)}
+      }catch(error){failProject(error.message)}
+      finally{e.target.value=''}
     };$('folderInput').click();
   };
 }
