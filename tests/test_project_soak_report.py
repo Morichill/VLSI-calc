@@ -32,6 +32,7 @@ class ProjectReport(unittest.TestCase):
     def test_bad_samples(self):
         for key, value in [('event', 'failed'), ('index', 91), ('cycle', 4), ('elapsedMs', 10),
                            ('heap', float('nan')), ('idleMs', 11000), ('exited', 1), ('workers', 2),
+                           ('cpuByProcess', [['Browser', 2]]), ('privateByProcess', [['Tab', -1], ['GPU', 2]]),
                            ('digest', 'invalid'), ('digest', f'{1:064x}')]:
             with self.subTest(key=key, value=value):
                 events = journal()

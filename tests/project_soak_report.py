@@ -41,6 +41,11 @@ def summarize(events):
         require(row['workers'] == 0 and row['exited'] == 0, f'Incomplete idle sample {i}')
         require(all(math.isfinite(row[key]) and row[key] >= 0 for key in METRICS),
                 f'Invalid metrics at cycle {i}')
+        for breakdown, total in [('cpuByProcess', 'cpuPercentOfCore'), ('privateByProcess', 'privateMiB')]:
+            if breakdown in row:
+                values = [value for _, value in row[breakdown]]
+                require(values and all(value >= 0 for value in values) and
+                        math.isclose(sum(values), row[total]), f'Invalid {breakdown} at cycle {i}')
         require(0 < row['bytes'] <= 64 * 2**20 and re.fullmatch('[0-9a-f]{64}', row['digest']),
                 f'Invalid file at cycle {i}')
         if i <= 1000:
@@ -59,7 +64,7 @@ def summarize(events):
         f"Число циклов за {previous/1000:.1f} с — {len(samples)}.",
         f"Суммарное время замеров простоя — {sum(row['idleMs'] for row in samples)/1000:.1f} с.",
         '',
-        f'Первые и последние {width} значений сравниваются по медиане после двух циклов прогрева. '
+        f'При сравнении начала и конца два цикла прогрева исключены. Размер окна для медианы — {width}. '
         'Медиана всего прогона, 95-й процентиль и максимум включают прогрев.',
         '',
         '| Показатель | Начало | Конец | Медиана | P95 | Максимум |',
