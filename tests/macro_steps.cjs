@@ -20,4 +20,16 @@ assert.equal(a.macroExit,undefined);
 const b=run('MACRO FILE=a.mac',{'a.mac':path},undefined,create);
 assert.deepEqual(b.macroExit,rows[2].trace[2]);
 assert.deepEqual(a.plots[0].curves,b.plots[0].curves);
+for(const {readError,closeError,lines,flag,closed} of require('./macro_records.json')){
+ const {I,io,invoke}=create(),units=[];
+ io.start();
+ io.closeUnit=unit=>{units.push(unit);return closeError};
+ I[0x90400/4]=readError;
+ I[0x90404/4]=1;
+ invoke('MACOFF',[0x90400,0x90404]);
+ assert.equal(I[0x90404/4],flag);
+ assert.deepEqual(units,closed);
+ assert.deepEqual(io.text().split('\r\n').slice(0,-1),lines);
+}
+console.log('Native MACOFF records matched, including leading columns and blank lines');
 console.log('1701–1720 · 4 native flag and I/O traces twice, direct vs included route passed');

@@ -1,0 +1,114 @@
+[
+  {
+    "readError": -1,
+    "closeError": 0,
+    "lines": [
+      "     ====  MACRO MODE OFF ====",
+      ""
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": -1,
+    "closeError": 1,
+    "lines": [
+      "     ====  MACRO MODE OFF ====",
+      "",
+      "",
+      "     -- MACRO FILE CAN NOT BE CLOSED"
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": 0,
+    "closeError": 0,
+    "lines": [
+      "     ====  MACRO MODE OFF ====",
+      ""
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": 0,
+    "closeError": 1,
+    "lines": [
+      "     ====  MACRO MODE OFF ====",
+      "",
+      "",
+      "     -- MACRO FILE CAN NOT BE CLOSED"
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": 1,
+    "closeError": 0,
+    "lines": [
+      "",
+      "     -- ERROR WHILE READING FROM THE MACRO FILE",
+      "     ====  MACRO MODE OFF ====",
+      ""
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": 1,
+    "closeError": 1,
+    "lines": [
+      "",
+      "     -- ERROR WHILE READING FROM THE MACRO FILE",
+      "     ====  MACRO MODE OFF ====",
+      "",
+      "",
+      "     -- MACRO FILE CAN NOT BE CLOSED"
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": 7,
+    "closeError": 0,
+    "lines": [
+      "",
+      "     -- ERROR WHILE READING FROM THE MACRO FILE",
+      "     ====  MACRO MODE OFF ====",
+      ""
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  },
+  {
+    "readError": 7,
+    "closeError": 1,
+    "lines": [
+      "",
+      "     -- ERROR WHILE READING FROM THE MACRO FILE",
+      "     ====  MACRO MODE OFF ====",
+      "",
+      "",
+      "     -- MACRO FILE CAN NOT BE CLOSED"
+    ],
+    "closed": [
+      8
+    ],
+    "flag": 0
+  }
+]

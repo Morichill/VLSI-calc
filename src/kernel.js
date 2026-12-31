@@ -476,7 +476,7 @@ const io=(()=>{
   function parseFormat(a){
     if(typeof a==='string')return scanFormat(a);
     if(!a)return null;
-    const experimental=a>=0x5d432&&a<=0x5d4d4;
+    const watcomColumnOrigin=(a>=0x5d432&&a<=0x5d4d4)||(a>=0x5ee6c&&a<=0x5eeca);
     const fields=[];
     let repeat=1,scale=0;
     while(fields.length<2048){
@@ -490,7 +490,7 @@ const io=(()=>{
       if(op===8||op===15){
         const n=at(a);a+=4;
         if(n>4096)bad();
-        fields.push(op===8?string(a,n):' '.repeat(experimental?n-1:n));
+        fields.push(op===8?string(a,n):' '.repeat(watcomColumnOrigin?n-1:n));
         if(op===8)a+=n;
         continue;
       }

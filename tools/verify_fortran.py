@@ -18,6 +18,37 @@ def watcom():
     m.hook(0,lambda:m.m.emu_stop())
     return m
 
+def sequential_unit(machine,unit,width=80,records=None):
+    """Provide Watcom a connected sequential unit and replace its host record I/O."""
+    control=0xa0000
+    machine.put(0x7e690,control)  # head of the connected-unit list
+    for offset,value in {4:0xa0080,0x10:0xa1000,0x14:1,0x28:width,0x30:unit}.items():
+        machine.put(control+offset,value)
+    written=[]
+    def write():
+        handle,buffer,length,_=map(machine.r,R)
+        assert handle==0xa0080 and 0<=length<=width,(handle,length,width)
+        written.append(bytes(machine.m.mem_read(buffer,length)).decode('latin1'))
+        machine.ret(0)
+    machine.hook('FPutRec_',write)
+    if records is not None:
+        incoming=iter(records)
+        def read():
+            handle,buffer,limit,_=map(machine.r,R)
+            record=next(incoming,None)
+            assert record is not None,'premature end of input'
+            data=record.encode('latin1')
+            assert handle==0xa0080 and len(data)<=limit,(len(data),limit)
+            machine.m.mem_write(buffer,data)
+            machine.ret(len(data))
+        machine.hook('FGetRec_',read)
+    def io_error():
+        code=machine.word(machine.r(SP)+4)
+        raise AssertionError(f'Watcom I/O error {code:#x} on unit {unit}')
+    machine.hook('IOErr_',io_error)
+    return written
+
+
 def original(image,export):
     m=watcom()
     m.m.mem_write(0x67000,image)
