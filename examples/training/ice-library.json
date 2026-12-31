@@ -1,0 +1,28 @@
+{
+  "format": "VLSI.ice-library/1",
+  "incoming": [
+    {
+      "path": "recipes/dry.ice",
+      "kind": "recipes",
+      "content": "GRID DXSI=.01 XMAX=2\nPLOT"
+    },
+    {
+      "path": "recipes/profile.ice",
+      "kind": "recipes",
+      "content": "PARAMS REFFIL=\"profiles/check.ref\"\nPLOT"
+    }
+  ],
+  "installed": [
+    {
+      "path": "Recipes/Dry.ice",
+      "kind": "recipes",
+      "content": "GRID DXSI=.02 XMAX=2\nPLOT"
+    }
+  ],
+  "choices": {},
+  "fixture": {
+    "source": "Synthetic case using the current ICE dependency parser",
+    "expected": "Case-insensitive conflict and a missing profile. Choose keep-both to rename the new recipe.",
+    "limit": "The preview creates a manifest. Applying the plan is an external step; all files are virtual."
+  }
+}

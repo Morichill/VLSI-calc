@@ -1,9 +1,9 @@
 'use strict';
 
-function iceAuditLab({name,title,hint,example,run,view,mount,setup,fileLimit}){
+function iceAuditLab({name,title,hint,example,run,view,mount,setup,fileLimit,asyncRun}){
  courseLab({name,title,hint,fields:[['spec','Параметры проверки · JSON|Verification inputs · JSON|验证输入 · JSON',example]],file:'spec',fileLimit,
-  run({spec}){return {...run(spec),input:undefined}},
-  view,mount,setup});
+  run({spec},signal){return asyncRun?run(spec,signal).then(report=>({...report,input:undefined})):{...run(spec),input:undefined}},
+  view,mount,setup,asyncRun});
 }
 function iceAuditTable(id,labels,rows){
  return '<div class="tableWindow"><table id="'+id+'"><thead><tr>'+

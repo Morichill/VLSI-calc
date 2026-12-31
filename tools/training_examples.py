@@ -28,4 +28,14 @@ TRAINING_EXAMPLES = (
     "examples/training/ice-binary-archive.json",
     "examples/training/ice-numeric.json",
     "examples/training/ice-print-audit.json",
+    "examples/training/ice-library.json",
+    "examples/training/ice-acceptance.json",
+    "examples/training/ice-corpus.json",
+)
+
+TRAINING_REPORTS = (
+    "docs/installation-23401.md",
+    "docs/verification-23530.md",
+    "docs/low-resource-23331.json",
+    "docs/visualization-soak-23351.json",
 )

@@ -19,6 +19,7 @@ iceAuditLab({
    esc(r.legacySheets[0]??'')+'</pre></details>';
  },
  mount(r){
+  $('icePrintMode').oninput=event=>event.stopPropagation();
   $('saveIcePrintTrace').onclick=()=>download('win386-print-trace.json',JSON.stringify(r,null,2),'application/json');
   $('saveIcePrintPDF').onclick=async()=>{
    const button=$('saveIcePrintPDF'),note=$('icePrintStatus'),layout=r.layout;

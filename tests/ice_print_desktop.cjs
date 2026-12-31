@@ -18,11 +18,17 @@ const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const raw=await fs.readFile(path);
   assert(raw.length>1024&&raw.subarray(0,5).toString()==='%PDF-');
   assert.equal((raw.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,4);
+  await page.selectOption('#icePrintMode','modern');
+  assert.equal(await page.locator('#icePrintSummary').getAttribute('data-pages'),'4');
+  await page.click('#saveIcePrintPDF');
+  await page.getByText('PDF saved',{exact:true}).waitFor();
+  const modern=await fs.readFile(path);
+  assert.notDeepEqual(modern,raw);
   const empty=await page.locator('#icePrintAudit_spec').inputValue();
   await page.fill('#icePrintAudit_spec',JSON.stringify({...JSON.parse(empty),range:null}));
   await page.click('#sheetRun');
   assert(await page.locator('#saveIcePrintPDF').isDisabled());
-  assert.deepEqual(await fs.readFile(path),raw);
+  assert.deepEqual(await fs.readFile(path),modern);
   console.log('Desktop printed four physical PDF pages; an empty queue preserved the export.');
  }finally{await app.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

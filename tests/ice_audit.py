@@ -23,7 +23,8 @@ def roundtrip(page, lab, summary, attribute, value, updated, next_value, missing
     del conditions[missing]
     page.fill('#' + lab + '_spec', json.dumps(conditions))
     page.click('#sheetRun')
-    assert missing in page.inner_text('#sheetError')
+    page.wait_for_function(
+        "field=>document.querySelector('#sheetError').textContent.includes(field)", arg=missing)
     assert not page.locator('#' + summary).count()
     assert page.is_disabled('#sheetJSON')
 

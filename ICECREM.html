@@ -51522,7 +51522,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=48000,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual}){
+function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=48000,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual,asyncRun}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -51571,7 +51571,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=480
       }
       const source=background?.(p,run);
       if(!source){
-        if(!manual){show(p,run(p));return}
+        if(!manual&&!asyncRun){show(p,run(p));return}
         const signal=new AbortController();
         const stop=dialogLifetime(root,()=>signal.abort());
         const current=job={stop};
@@ -80355,10 +80355,10 @@ if(typeof module!=='undefined')module.exports={iceAuditInput,iceAuditReport};
 
 'use strict';
 
-function iceAuditLab({name,title,hint,example,run,view,mount,setup,fileLimit}){
+function iceAuditLab({name,title,hint,example,run,view,mount,setup,fileLimit,asyncRun}){
  courseLab({name,title,hint,fields:[['spec','Параметры проверки · JSON|Verification inputs · JSON|验证输入 · JSON',example]],file:'spec',fileLimit,
-  run({spec}){return {...run(spec),input:undefined}},
-  view,mount,setup});
+  run({spec},signal){return asyncRun?run(spec,signal).then(report=>({...report,input:undefined})):{...run(spec),input:undefined}},
+  view,mount,setup,asyncRun});
 }
 function iceAuditTable(id,labels,rows){
  return '<div class="tableWindow"><table id="'+id+'"><thead><tr>'+
@@ -80911,6 +80911,7 @@ iceAuditLab({
    esc(r.legacySheets[0]??'')+'</pre></details>';
  },
  mount(r){
+  $('icePrintMode').oninput=event=>event.stopPropagation();
   $('saveIcePrintTrace').onclick=()=>download('win386-print-trace.json',JSON.stringify(r,null,2),'application/json');
   $('saveIcePrintPDF').onclick=async()=>{
    const button=$('saveIcePrintPDF'),note=$('icePrintStatus'),layout=r.layout;
@@ -80929,6 +80930,317 @@ iceAuditLab({
    finally{button.disabled=false}
   };
  }
+});
+
+'use strict';
+
+const iceLibraryLimit=2000000;
+function iceLibraryPath(path,check,field){
+ check(typeof path==='string'&&path.length>0&&path.length<=180,field);
+ const slash=path.normalize('NFC').replaceAll('\\','/');
+ const segments=slash.split('/');
+ for(const segment of segments){
+  check(segment&&segment!=='.'&&segment!=='..'&&!/[<>:"|?*\x00-\x1f]/.test(segment)&&
+   !/^ |[ .]$/.test(segment)&&!/^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i.test(segment),field);
+ }
+ return segments.join('/');
+}
+
+async function planIceLibrary(raw,signal){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check,list}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
+ const dependencies=typeof module==='undefined'?iceDependencies:require('./paths').iceDependencies;
+ const packet=read(raw,'library',iceLibraryLimit);
+ check(new TextEncoder().encode(JSON.stringify(packet)).length<=640000,'size');
+ const kind=['recipes','profiles','dependencies'];
+ function canonical(path,field){return iceLibraryPath(path,check,field)}
+ const conflicts=[],install=[],undo=[],seen=new Set(),destinationNames=new Map(),assets=new Map();
+ async function parseAsset(item,path){
+  signal?.throwIfAborted();
+  const normalized=canonical(item?.path,path+'.path');
+  check(kind.includes(item.kind),path+'.kind');
+  check(typeof item.content==='string'&&item.content.length<=120000,path+'.content');
+  if(item.sha256!==undefined)check(typeof item.sha256==='string'&&/^[0-9a-f]{64}$/.test(item.sha256),path+'.sha256');
+  const digest=await hash(item.content);
+  check(item.sha256===undefined||item.sha256===digest,path+'.sha256');
+  return {path:normalized,kind:item.kind,content:item.content,sha256:digest};
+ }
+ const incoming=list(packet.incoming,1,100,'incoming'),installed=list(packet.installed,0,100,'installed');
+ const choices=packet.choices;
+ check(choices&&typeof choices==='object'&&!Array.isArray(choices),'choices');
+ for(const [i,item] of installed.entries()){
+  const data=await parseAsset(item,'installed['+i+']'),key=data.path.toLowerCase();
+  check(!destinationNames.has(key),'installed['+i+'].path');
+  destinationNames.set(key,data);
+ }
+ for(const [i,item] of incoming.entries()){
+  const data=await parseAsset(item,'incoming['+i+']'),key=data.path.toLowerCase();
+  check(!seen.has(key),'incoming['+i+'].path');
+  seen.add(key);assets.set(key,data);
+ }
+ const safeChoices=Object.create(null),targets=new Set(destinationNames.keys());
+ for(const [name,value] of Object.entries(choices)){
+  const key=canonical(name,'choices.path').toLowerCase();
+  check(!Object.hasOwn(safeChoices,key)&&seen.has(key)&&destinationNames.has(key),'choices.path');
+  check(['keep-both','replace','skip'].includes(value?.action),'choices.action');
+  safeChoices[key]={action:value.action};
+  if(value.action==='keep-both'){
+   const rename=canonical(value.rename,'choices.rename'),renamedKey=rename.toLowerCase();
+   check(!targets.has(renamedKey)&&!seen.has(renamedKey),'choices.rename');
+   targets.add(renamedKey);safeChoices[key].rename=rename;
+  }
+ }
+ const transfers=[],after=new Map(destinationNames);
+ for(const [key,input] of assets){
+  const existing=destinationNames.get(key),choice=safeChoices[key];
+  const same=existing?.sha256===input.sha256&&existing.kind===input.kind;
+  const base={source:input.path,sourceSHA256:input.sha256,previousSHA256:existing?.sha256??null,kind:input.kind};
+  if(existing&&!same)conflicts.push({...base,action:choice?.action??'review'});
+  if(existing&&(!choice||choice.action==='skip'||same)){
+   transfers.push({...base,destination:existing.path,action:same?'identical':choice?.action??'review'});
+   continue;
+  }
+  const action=existing?choice.action:'copy';
+  const destination=choice?.rename??existing?.path??input.path;
+  const entry={path:destination,kind:input.kind,sha256:input.sha256,content:input.content};
+  transfers.push({...base,destination,action});
+  install.push(entry);after.set(destination.toLowerCase(),entry);
+  undo.unshift(action==='replace'?{action:'restore',...existing,replaceSHA256:entry.sha256}:
+   {action:'remove',path:destination,sha256:entry.sha256});
+ }
+ const prefixes=new Set(after.keys());
+ for(const key of prefixes){
+  const segments=key.split('/');
+  for(let i=1;i<segments.length;i++)check(!prefixes.has(segments.slice(0,i).join('/')),'destination.path-conflict');
+ }
+ const links=[];
+ const byPath=Object.create(null);
+ for(const [key,asset] of after)byPath[key]=asset.content;
+ for(const asset of install){
+  if(asset.kind!=='recipes')continue;
+  const folder=asset.path.toLowerCase().split('/').slice(0,-1).join('/');
+  const local=Object.assign(Object.create(null),byPath);
+  for(const [key,other] of after)if(folder&&key.startsWith(folder+'/'))local[key.slice(folder.length+1)]=other.content;
+  const inspect=(nodes,from)=>{
+   for(const node of nodes){
+    if(node.cycle||node.missing)links.push({recipe:from,reference:node.key,line:node.line+1,
+     reason:node.cycle?'cycle':'missing'});
+    inspect(node.children,node.key);
+   }
+  };
+  inspect(dependencies(asset.content,local),asset.path);
+ }
+ return report('library',{format:packet.format,incoming:Array.from(assets.values()),
+  installed:Array.from(destinationNames.values()),choices:safeChoices},{transfers,conflicts,links,install,undo,
+  ready:!conflicts.some(row=>row.action==='review')&&!links.length});
+}
+
+if(typeof module!=='undefined')module.exports={planIceLibrary,iceLibraryPath};
+
+'use strict';
+
+iceAuditLab({
+ name:'iceLibrary',title:'Перенос пользовательской библиотеки|User library migration|迁移用户库',
+ hint:'Проверьте конфликты путей и ссылки на файлы. После выбора в choices сохраните план и операции отката.|Review path conflicts and file references. Choose actions in choices and save the migration and rollback plans.|检查路径冲突与文件引用。在 choices 中选择操作，然后保存迁移及回滚计划。',
+ example:"{\n  \"format\": \"VLSI.ice-library/1\",\n  \"incoming\": [\n    {\n      \"path\": \"recipes/dry.ice\",\n      \"kind\": \"recipes\",\n      \"content\": \"GRID DXSI=.01 XMAX=2\\nPLOT\"\n    },\n    {\n      \"path\": \"recipes/profile.ice\",\n      \"kind\": \"recipes\",\n      \"content\": \"PARAMS REFFIL=\\\"profiles/check.ref\\\"\\nPLOT\"\n    }\n  ],\n  \"installed\": [\n    {\n      \"path\": \"Recipes/Dry.ice\",\n      \"kind\": \"recipes\",\n      \"content\": \"GRID DXSI=.02 XMAX=2\\nPLOT\"\n    }\n  ],\n  \"choices\": {},\n  \"fixture\": {\n    \"source\": \"Synthetic case using the current ICE dependency parser\",\n    \"expected\": \"Case-insensitive conflict and a missing profile. Choose keep-both to rename the new recipe.\",\n    \"limit\": \"The preview creates a manifest. Applying the plan is an external step; all files are virtual.\"\n  }\n}\n",fileLimit:iceLibraryLimit,asyncRun:true,
+ run:planIceLibrary,
+ view(r){
+  const t=labText;
+  return '<p id="iceLibrarySummary" data-conflicts="'+r.conflicts.length+'" data-ready="'+r.ready+'" data-links="'+r.links.length+'">'+
+   (r.ready?t('План готов|Plan ready|计划已就绪'):t('Проверьте конфликтующие и недостающие файлы|Review conflicts and missing files|请检查冲突和缺失文件'))+'</p>'+
+   iceAuditTable('iceLibraryTransfers',['Исходный файл|Source file|源文件','Назначение|Destination|目标',
+    'Действие|Action|操作'],r.transfers.map(x=>[x.source,x.destination,x.action]))+
+   iceAuditTable('iceLibraryLinks',['Рецепт|Recipe|配方','Ссылка|Reference|引用','Строка|Line|行','Причина|Reason|原因'],
+   r.links.map(x=>[x.recipe,x.reference,x.line,x.reason]))+
+   (r.conflicts.length?'<div class="measureTools"><label>'+t('Конфликт|Conflict|冲突')+' <select id="iceLibraryConflict">'+
+    r.conflicts.map((item,i)=>opt(i,item.source)).join('')+'</select></label><label>'+
+    t('Действие|Action|操作')+' <select id="iceLibraryConflictAction">'+
+    [['skip','Оставить установленный|Keep installed file|保留现有文件'],
+     ['keep-both','Сохранить оба|Keep both|保留两份'],['replace','Заменить по плану|Plan replacement|计划替换']]
+    .map(([value,label])=>opt(value,t(label))).join('')+'</select></label><label>'+
+    t('Новое имя|New path|新路径')+' <input id="iceLibraryRename" maxlength="180"></label>'+
+    '<button id="applyIceLibraryChoice">'+t('Применить к плану|Apply to plan|应用到计划')+'</button></div>':'')+
+   '<button id="saveIceLibraryManifest">'+t('Сохранить манифест переноса|Save migration manifest|保存迁移清单')+' ↓</button>';
+ },
+ mount(r){
+  $('saveIceLibraryManifest').onclick=()=>download('vlsi-library-migration.json',JSON.stringify(r,null,2),'application/json');
+  if(!$('iceLibraryConflict'))return;
+  const form=$('iceLibraryConflict'),action=$('iceLibraryConflictAction'),rename=$('iceLibraryRename');
+  form.closest('.measureTools').oninput=event=>event.stopPropagation();
+  const current=()=>r.conflicts[Number(form.value)].source.toLowerCase();
+  const update=()=>{rename.disabled=action.value!=='keep-both'};
+  form.onchange=()=>{
+   const value=r.conditions.choices[current()];
+   action.value=value?.action??'skip';rename.value=value?.rename??'';update();
+  };
+  action.onchange=update;form.onchange();
+  $('applyIceLibraryChoice').onclick=()=>{
+   const choice={action:action.value,...(rename.disabled?{}:{rename:rename.value})};
+   const packet={...r.conditions,choices:{...r.conditions.choices,[current()]:choice}};
+   $('iceLibrary_spec').value=JSON.stringify(packet,null,2);$('sheetRun').click();
+  };
+ }
+});
+
+'use strict';
+
+const iceAcceptanceLimit=360000;
+const iceAcceptanceKinds=['code','numerical','interface','hardware'];
+const iceAcceptancePlatforms=['portable','windows-x64','windows-arm64','linux-x64','linux-arm64','win386-emulated'];
+
+async function verifyIceAcceptance(raw,signal){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check,list,id,uniqueId}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
+ const packet=read(raw,'acceptance',iceAcceptanceLimit);
+ check(packet.original==='ICECREM 4.3 Win386','original');
+ const seen=new Set(),allowed={code:['automated','emulated'],numerical:['analytical','emulated','measured'],
+  interface:['browser','native'],hardware:['measured']};
+ const requirements=list(packet.requirements,1,80,'requirements').map((item,i)=>{
+  const field='requirements['+i+']';
+  const key=uniqueId(item?.id,seen,field+'.id');
+  id(item.scenario,field+'.scenario');
+  check(iceAcceptanceKinds.includes(item.kind),field+'.kind');
+  check(iceAcceptancePlatforms.includes(item.platform),field+'.platform');
+  check(item.kind!=='hardware'||!['portable','win386-emulated'].includes(item.platform),field+'.platform');
+  check(typeof item.reference==='string'&&item.reference.length>=1&&item.reference.length<=200,field+'.reference');
+  const tests=new Set();
+  const checks=list(item.checks,1,15,field+'.checks').map((name,j)=>uniqueId(name,tests,field+'.checks['+j+']'));
+  return {id:key,scenario:item.scenario,kind:item.kind,platform:item.platform,reference:item.reference,checks};
+ });
+ const evidence=Object.create(null);
+ for(const [i,item] of list(packet.evidence,0,80,'evidence').entries()){
+  const field='evidence['+i+']';
+  check(seen.has(item?.id)&&!Object.hasOwn(evidence,item.id),field+'.id');
+  check(typeof item.sha256==='string'&&/^[a-f0-9]{64}$/.test(item.sha256),field+'.sha256');
+  check(typeof item.content==='string'&&item.content.length<=12000,field+'.content');
+  evidence[item.id]={id:item.id,sha256:item.sha256,content:item.content};
+ }
+ const rows=[];
+ for(const item of requirements){
+  signal?.throwIfAborted();
+  const entry=evidence[item.id],out={id:item.id,scenario:item.scenario,kind:item.kind,platform:item.platform,
+   status:'missing',deviations:[],reference:item.reference,method:null,sha256:entry?.sha256??null};
+  rows.push(out);
+  if(!entry)continue;
+  if(await hash(entry.content)!==entry.sha256){out.status='invalid';out.deviations=['checksum'];continue}
+  let facts;
+  try{facts=JSON.parse(entry.content)}catch{}
+  const metadata=facts?.format==='VLSI.ice-evidence/1'&&facts.scenario===item.scenario&&facts.platform===item.platform&&
+   facts.reference===item.reference&&facts.kind===item.kind&&facts.checks&&typeof facts.checks==='object'&&
+   allowed[item.kind].includes(facts.method)&&
+   (item.kind!=='hardware'||(typeof facts.instrument==='string'&&facts.instrument.length>0&&
+    typeof facts.measurementId==='string'&&facts.measurementId.length>0));
+  if(!metadata||item.checks.some(key=>typeof facts.checks[key]!=='boolean')){
+   out.status='invalid';out.deviations=['metadata-or-checks'];continue;
+  }
+  out.method=facts.method;
+  out.deviations=item.checks.filter(key=>!facts.checks[key]);
+  out.status=out.deviations.length?'failed':'passed';
+ }
+ const counts=Object.fromEntries(['passed','failed','missing','invalid'].map(status=>[status,rows.filter(r=>r.status===status).length]));
+ return report('acceptance',{format:packet.format,original:packet.original,requirements,
+  evidence:Object.values(evidence)},{rows,counts,accepted:counts.passed===rows.length});
+}
+
+if(typeof module!=='undefined')module.exports={verifyIceAcceptance};
+
+'use strict';
+
+iceAuditLab({
+ name:'iceAcceptance',title:'Матрица функциональной приёмки|Functional acceptance matrix|功能验收矩阵',
+ hint:'Проверяет контрольные суммы и состав контрольных протоколов по платформам. Для оборудования нужен протокол измерений.|Checks evidence digests and required results by platform. Hardware acceptance requires a measurement record.|按平台检查证据的校验和与必需结果。硬件验收需要测量记录。',
+ example:"{\n  \"format\": \"VLSI.ice-acceptance/1\",\n  \"original\": \"ICECREM 4.3 Win386\",\n  \"requirements\": [\n    {\n      \"id\": \"reader\",\n      \"scenario\": \"recipe-reader\",\n      \"kind\": \"code\",\n      \"platform\": \"win386-emulated\",\n      \"reference\": \"tools/verify_reader.py\",\n      \"checks\": [\n        \"positions\",\n        \"records\",\n        \"packed\"\n      ]\n    },\n    {\n      \"id\": \"oxid1\",\n      \"scenario\": \"wet-oxidation\",\n      \"kind\": \"numerical\",\n      \"platform\": \"win386-emulated\",\n      \"reference\": \"tools/verify_oxid1.py\",\n      \"checks\": [\n        \"words\",\n        \"branches\"\n      ]\n    },\n    {\n      \"id\": \"native-pdf\",\n      \"scenario\": \"print-queue\",\n      \"kind\": \"interface\",\n      \"platform\": \"windows-x64\",\n      \"reference\": \"tests/ice_print_desktop.cjs\",\n      \"checks\": [\n        \"pages\",\n        \"empty\"\n      ]\n    },\n    {\n      \"id\": \"printer\",\n      \"scenario\": \"print-queue\",\n      \"kind\": \"hardware\",\n      \"platform\": \"windows-x64\",\n      \"reference\": \"Physical printer calibration\",\n      \"checks\": [\n        \"margin\"\n      ]\n    }\n  ],\n  \"evidence\": [\n    {\n      \"id\": \"reader\",\n      \"sha256\": \"84810b769fc6b40ea7ee94e14b72510a646fa8a8af80688d208d933e0f78af07\",\n      \"content\": \"{\\\"format\\\":\\\"VLSI.ice-evidence/1\\\",\\\"scenario\\\":\\\"recipe-reader\\\",\\\"kind\\\":\\\"code\\\",\\\"platform\\\":\\\"win386-emulated\\\",\\\"reference\\\":\\\"tools/verify_reader.py\\\",\\\"method\\\":\\\"emulated\\\",\\\"checks\\\":{\\\"positions\\\":true,\\\"records\\\":true,\\\"packed\\\":true}}\"\n    },\n    {\n      \"id\": \"oxid1\",\n      \"sha256\": \"7702457a3664f3c5851cd2755ebf41857c59c7164e2628c9aa8104fafd309d3b\",\n      \"content\": \"{\\\"format\\\":\\\"VLSI.ice-evidence/1\\\",\\\"scenario\\\":\\\"wet-oxidation\\\",\\\"kind\\\":\\\"numerical\\\",\\\"platform\\\":\\\"win386-emulated\\\",\\\"reference\\\":\\\"tools/verify_oxid1.py\\\",\\\"method\\\":\\\"emulated\\\",\\\"checks\\\":{\\\"words\\\":true,\\\"branches\\\":true}}\"\n    },\n    {\n      \"id\": \"native-pdf\",\n      \"sha256\": \"636dc097fadf83f8c86281da4aa5edc5fa8d1c07481ff7ae3793435893a771c7\",\n      \"content\": \"{\\\"format\\\":\\\"VLSI.ice-evidence/1\\\",\\\"scenario\\\":\\\"print-queue\\\",\\\"kind\\\":\\\"interface\\\",\\\"platform\\\":\\\"windows-x64\\\",\\\"reference\\\":\\\"tests/ice_print_desktop.cjs\\\",\\\"method\\\":\\\"native\\\",\\\"checks\\\":{\\\"pages\\\":true,\\\"empty\\\":true}}\"\n    }\n  ],\n  \"fixture\": {\n    \"source\": \"Original reader, original OXID1 and native Desktop PDF tests run in this revision.\",\n    \"expected\": \"Three complete evidence records. Physical printer remains pending.\",\n    \"limit\": \"Status verifies provided evidence and its provenance fields. SHA-256 integrity does not authenticate its author.\"\n  }\n}\n",asyncRun:true,fileLimit:iceAcceptanceLimit,
+ run:verifyIceAcceptance,
+ view(r){
+  const t=labText,labels={passed:t('Пройдено|Passed|通过'),failed:t('Отклонение|Failed|失败'),
+   missing:t('Нет протокола|Missing evidence|缺少证据'),invalid:t('Неверный протокол|Invalid evidence|证据无效')};
+  const kinds={code:t('Код|Code|代码'),numerical:t('Числа|Numerical|数值'),
+   interface:t('Интерфейс|Interface|界面'),hardware:t('Оборудование|Hardware|硬件')};
+  return '<p id="iceAcceptanceSummary" data-passed="'+r.counts.passed+'" data-accepted="'+r.accepted+'">'+
+   t('Пройдено|Passed|通过')+' '+r.counts.passed+' / '+r.rows.length+'</p>'+
+   iceAuditTable('iceAcceptanceMatrix',['Сценарий|Scenario|场景','Платформа|Platform|平台','Вид|Kind|种类',
+    'Состояние|Status|状态','Эталон|Reference|参考','Отклонения|Deviations|偏差'],
+   r.rows.map(x=>[x.scenario,x.platform,kinds[x.kind],labels[x.status],x.reference,x.deviations.join(', ')]));
+ }
+});
+
+'use strict';
+
+const iceCorpusLimit=780000;
+const iceCorpusLicenses=['CC0-1.0','MIT','Apache-2.0','CC-BY-4.0','LicenseRef-VLSI-distribution','NOASSERTION'];
+const iceCorpusBundle='VLSI.ice-corpus-bundle/1';
+
+async function verifyIceCorpus(raw,signal){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check,list,uniqueId}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
+ const reader=typeof module==='undefined'?winRead:require('./winReader');
+ const packet=read(raw,'corpus',iceCorpusLimit),seen=new Set(),entries=[],rows=[];
+ check(packet.original==='ICECREM 4.3 Win386','original');
+ for(const [i,item] of list(packet.entries,1,80,'entries').entries()){
+  signal?.throwIfAborted();
+  const field='entries['+i+']';
+  const id=uniqueId(item?.id,seen,field+'.id');
+  const {kind,publication,license,provenance,sha256,content}=item;
+  check(['recipe','fixture','original'].includes(kind),field+'.kind');
+  check(['distribution','local','unconfirmed'].includes(publication),field+'.publication');
+  check(iceCorpusLicenses.includes(license),field+'.license');
+  check(typeof provenance==='string'&&provenance.length>=1&&provenance.length<=200,field+'.provenance');
+  check(typeof sha256==='string'&&/^[a-f0-9]{64}$/.test(sha256),field+'.sha256');
+  check(content===null||typeof content==='string'&&content.length<=16000,field+'.content');
+  const expected=list(item.expected,kind==='original'?0:1,40,field+'.expected');
+  check(expected.every(value=>typeof value==='string'&&/^[A-Za-z0-9_.\/-]{1,48}$/.test(value)),field+'.expected');
+  const redacted=publication!=='distribution'||kind==='original'||license==='NOASSERTION';
+  let status='included';
+  if(content===null&&item.withheld!==true)status=kind==='original'?'missing-original':'missing-fixture';
+  else if(content!==null&&await hash(content)!==sha256)status='checksum';
+  else if(redacted)status=license==='NOASSERTION'?'permission-unconfirmed':'local-only';
+  else if(content===null)status='missing-fixture';
+  else if(kind==='recipe'){
+   const parsed=reader(content,{legacyEOF:true});
+   const commands=parsed.records.map(r=>r[0][0]);
+   if(parsed.errors.length||JSON.stringify(commands)!==JSON.stringify(expected))status='reference-mismatch';
+  }else if(kind==='fixture'){
+   let value;
+   try{value=JSON.parse(content)}catch{}
+   if(!value||expected.some(key=>!Object.hasOwn(value,key)))status='reference-mismatch';
+  }
+  entries.push({id,kind,publication,license,provenance,sha256,expected,content:redacted?null:content,
+   ...(redacted&&(content!==null||item.withheld===true)?{withheld:true}:{})});
+  rows.push({id,kind,publication,license,provenance,sha256,status});
+ }
+ const bundle={format:iceCorpusBundle,original:packet.original,
+  verified:entries.filter((_,i)=>rows[i].status==='included'),omitted:rows.filter(r=>r.status!=='included')};
+ return report('corpus',{format:packet.format,original:packet.original,entries},{rows,bundle});
+}
+
+if(typeof module!=='undefined')module.exports={verifyIceCorpus};
+
+'use strict';
+
+iceAuditLab({
+ name:'iceCorpus',title:'Корпус согласованных эталонов|Reference fixture corpus|参考样例库',
+ hint:'Проверяет файлы по SHA-256 и сохраняет корпус из доступных эталонов с разрешением на распространение.|Checks SHA-256 and exports available fixtures cleared for distribution.|验证 SHA-256，并导出允许分发的可用参考样例。',
+ example:"{\n  \"format\": \"VLSI.ice-corpus/1\",\n  \"original\": \"ICECREM 4.3 Win386\",\n  \"entries\": [\n    {\n      \"id\": \"training-silicon\",\n      \"kind\": \"recipe\",\n      \"publication\": \"distribution\",\n      \"license\": \"LicenseRef-VLSI-distribution\",\n      \"provenance\": \"Synthetic teaching recipe authored for this project\",\n      \"sha256\": \"c3b834644c29970f517d954f6acb41d36ea6d477a46e9e7cf063a86aacb8ec6d\",\n      \"content\": \"TITLE TITLE=\\\"Classroom silicon\\\"\\r\\nGRID DXSI=.01um XMAX=1um\\r\\nPLOT\\r\\n\",\n      \"expected\": [\n        \"TITLE\",\n        \"GRID\",\n        \"PLOT\"\n      ]\n    },\n    {\n      \"id\": \"quote-position\",\n      \"kind\": \"fixture\",\n      \"publication\": \"distribution\",\n      \"license\": \"LicenseRef-VLSI-distribution\",\n      \"provenance\": \"Reference position extracted by the original reader test\",\n      \"sha256\": \"4b2c119e200d833521648786812c6ed77b3e56680c9563b40e77a8af6d122c8a\",\n      \"content\": \"{\\\"displayedLine\\\":2,\\\"argumentColumn\\\":15,\\\"diagnostic\\\":\\\"QUOTE\\\"}\",\n      \"expected\": [\n        \"displayedLine\",\n        \"argumentColumn\",\n        \"diagnostic\"\n      ]\n    },\n    {\n      \"id\": \"win386-load-image\",\n      \"kind\": \"original\",\n      \"publication\": \"unconfirmed\",\n      \"license\": \"NOASSERTION\",\n      \"provenance\": \"Original locally supplied executable image, distribution permission unconfirmed\",\n      \"sha256\": \"fc4321fee3d7b59fd36b22f69570c3f957dd8861cc5c95a77c467b4a173e5dea\",\n      \"content\": null,\n      \"expected\": []\n    }\n  ],\n  \"fixture\": {\n    \"source\": \"Two project fixtures and an original entry without attached bytes\",\n    \"expected\": \"Two verified assets and one explicitly absent original. Corrupting a source file removes it from the exported bundle.\",\n    \"limit\": \"LicenseRef-VLSI-distribution records permission to ship these sample files with this project.\"\n  }\n}\n",asyncRun:true,fileLimit:iceCorpusLimit,
+ run:verifyIceCorpus,
+ view(r){
+  const t=labText,labels={included:t('Включён|Included|已纳入'),'missing-original':t('Нет оригинала|Original missing|缺少原始文件'),
+   'missing-fixture':t('Нет фикстуры|Fixture missing|缺少样例'),checksum:t('Не совпал SHA-256|Checksum mismatch|校验和不匹配'),
+   'permission-unconfirmed':t('Право распространения не подтверждено|Permission unconfirmed|权限未确认'),
+   'local-only':t('Локальное использование|Local only|仅本地使用'),
+   'reference-mismatch':t('Эталон не совпал|Reference mismatch|参考不匹配')};
+  return '<p id="iceCorpusSummary" data-included="'+r.bundle.verified.length+'" data-omitted="'+r.bundle.omitted.length+'">'+
+   t('Включено|Included|已纳入')+' '+r.bundle.verified.length+' / '+r.rows.length+'</p>'+
+   iceAuditTable('iceCorpusIndex',['ID','Источник|Provenance|来源','Лицензия|License|许可证','Результат|Result|结果'],
+    r.rows.map(row=>[row.id,row.provenance,row.license,labels[row.status]]))+
+   '<button id="saveIceCorpusBundle">'+t('Сохранить открытые эталоны|Save distributable fixtures|保存可分发参考')+' ↓</button>';
+ },
+ mount(r){$('saveIceCorpusBundle').onclick=()=>download('vlsi-ice-fixtures.json',JSON.stringify(r.bundle,null,2),'application/json')}
 });
 
 'use strict';

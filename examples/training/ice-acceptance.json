@@ -1,0 +1,72 @@
+{
+  "format": "VLSI.ice-acceptance/1",
+  "original": "ICECREM 4.3 Win386",
+  "requirements": [
+    {
+      "id": "reader",
+      "scenario": "recipe-reader",
+      "kind": "code",
+      "platform": "win386-emulated",
+      "reference": "tools/verify_reader.py",
+      "checks": [
+        "positions",
+        "records",
+        "packed"
+      ]
+    },
+    {
+      "id": "oxid1",
+      "scenario": "wet-oxidation",
+      "kind": "numerical",
+      "platform": "win386-emulated",
+      "reference": "tools/verify_oxid1.py",
+      "checks": [
+        "words",
+        "branches"
+      ]
+    },
+    {
+      "id": "native-pdf",
+      "scenario": "print-queue",
+      "kind": "interface",
+      "platform": "windows-x64",
+      "reference": "tests/ice_print_desktop.cjs",
+      "checks": [
+        "pages",
+        "empty"
+      ]
+    },
+    {
+      "id": "printer",
+      "scenario": "print-queue",
+      "kind": "hardware",
+      "platform": "windows-x64",
+      "reference": "Physical printer calibration",
+      "checks": [
+        "margin"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "reader",
+      "sha256": "84810b769fc6b40ea7ee94e14b72510a646fa8a8af80688d208d933e0f78af07",
+      "content": "{\"format\":\"VLSI.ice-evidence/1\",\"scenario\":\"recipe-reader\",\"kind\":\"code\",\"platform\":\"win386-emulated\",\"reference\":\"tools/verify_reader.py\",\"method\":\"emulated\",\"checks\":{\"positions\":true,\"records\":true,\"packed\":true}}"
+    },
+    {
+      "id": "oxid1",
+      "sha256": "7702457a3664f3c5851cd2755ebf41857c59c7164e2628c9aa8104fafd309d3b",
+      "content": "{\"format\":\"VLSI.ice-evidence/1\",\"scenario\":\"wet-oxidation\",\"kind\":\"numerical\",\"platform\":\"win386-emulated\",\"reference\":\"tools/verify_oxid1.py\",\"method\":\"emulated\",\"checks\":{\"words\":true,\"branches\":true}}"
+    },
+    {
+      "id": "native-pdf",
+      "sha256": "636dc097fadf83f8c86281da4aa5edc5fa8d1c07481ff7ae3793435893a771c7",
+      "content": "{\"format\":\"VLSI.ice-evidence/1\",\"scenario\":\"print-queue\",\"kind\":\"interface\",\"platform\":\"windows-x64\",\"reference\":\"tests/ice_print_desktop.cjs\",\"method\":\"native\",\"checks\":{\"pages\":true,\"empty\":true}}"
+    }
+  ],
+  "fixture": {
+    "source": "Original reader, original OXID1 and native Desktop PDF tests run in this revision.",
+    "expected": "Three complete evidence records. Physical printer remains pending.",
+    "limit": "Status verifies provided evidence and its provenance fields. SHA-256 integrity does not authenticate its author."
+  }
+}

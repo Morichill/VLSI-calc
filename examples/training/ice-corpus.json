@@ -1,0 +1,49 @@
+{
+  "format": "VLSI.ice-corpus/1",
+  "original": "ICECREM 4.3 Win386",
+  "entries": [
+    {
+      "id": "training-silicon",
+      "kind": "recipe",
+      "publication": "distribution",
+      "license": "LicenseRef-VLSI-distribution",
+      "provenance": "Synthetic teaching recipe authored for this project",
+      "sha256": "c3b834644c29970f517d954f6acb41d36ea6d477a46e9e7cf063a86aacb8ec6d",
+      "content": "TITLE TITLE=\"Classroom silicon\"\r\nGRID DXSI=.01um XMAX=1um\r\nPLOT\r\n",
+      "expected": [
+        "TITLE",
+        "GRID",
+        "PLOT"
+      ]
+    },
+    {
+      "id": "quote-position",
+      "kind": "fixture",
+      "publication": "distribution",
+      "license": "LicenseRef-VLSI-distribution",
+      "provenance": "Reference position extracted by the original reader test",
+      "sha256": "4b2c119e200d833521648786812c6ed77b3e56680c9563b40e77a8af6d122c8a",
+      "content": "{\"displayedLine\":2,\"argumentColumn\":15,\"diagnostic\":\"QUOTE\"}",
+      "expected": [
+        "displayedLine",
+        "argumentColumn",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "win386-load-image",
+      "kind": "original",
+      "publication": "unconfirmed",
+      "license": "NOASSERTION",
+      "provenance": "Original locally supplied executable image, distribution permission unconfirmed",
+      "sha256": "fc4321fee3d7b59fd36b22f69570c3f957dd8861cc5c95a77c467b4a173e5dea",
+      "content": null,
+      "expected": []
+    }
+  ],
+  "fixture": {
+    "source": "Two project fixtures and an original entry without attached bytes",
+    "expected": "Two verified assets and one explicitly absent original. Corrupting a source file removes it from the exported bundle.",
+    "limit": "LicenseRef-VLSI-distribution records permission to ship these sample files with this project."
+  }
+}

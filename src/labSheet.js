@@ -36,7 +36,7 @@ function labPlot(rows,x,lines,xlabel,ylabel,mark){
   });
   return svg+'</svg>';
 }
-function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=48000,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual}){
+function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=48000,rad,qual,sorting,assembly,bench,wires,areas,implant,transport,coating,litho,physics,device,nano,research,course,setup,mount,manual,asyncRun}){
   const id=k=>name+'_'+k;
   const inputs=fields.map(([k,label,v,min,max])=>{
     const t=esc(labText(label)),tag=' id="'+id(k)+'"';
@@ -85,7 +85,7 @@ function labSheet({name,title,hint,fields,run,background,view,file,fileLimit=480
       }
       const source=background?.(p,run);
       if(!source){
-        if(!manual){show(p,run(p));return}
+        if(!manual&&!asyncRun){show(p,run(p));return}
         const signal=new AbortController();
         const stop=dialogLifetime(root,()=>signal.abort());
         const current=job={stop};
