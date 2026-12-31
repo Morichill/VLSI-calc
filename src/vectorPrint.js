@@ -164,6 +164,25 @@ function winVectorPage(settings,dpi,pen){
   if(!(w>0&&h>0&&dpi>0&&pen>=0))throw RangeError('Win386');
   return {width,height,margin,dpi,w,h,dot,pen};
 }
+// PLOTER has already chosen the axes, markers, overlaid curves and pen paths.
+// Fit its absolute HPGL coordinates directly. Replaying a GDI text call here
+// would apply the Win386 text origin offset to each label a second time.
+function winPlotterPage(scene,settings,dpi,pen){
+  const page=winVectorPage(settings,dpi,pen);
+  const {w,h,dot}=page;
+  const [left,top,width,height]=scene.box;
+  const mmPerUnit=Math.min(w/width,h/height)*dot;
+  const origin=[(w*dot-width*mmPerUnit)/2-left*mmPerUnit,
+                (h*dot-height*mmPerUnit)/2-top*mmPerUnit];
+  const mm=([x,y])=>[origin[0]+x*mmPerUnit,origin[1]+y*mmPerUnit];
+  const shapes=scene.marks.map(mark=>{
+    const out={...mark,point:mm(mark.point)};
+    if(mark.from)out.from=mm(mark.from);
+    return out;
+  });
+  return {...page,mode:'plotter',mmPerUnit,origin,thickness:Math.max(dot,pen/10),
+    strokes:scene.strokes,labels:scene.labels,angle:scene.angle,shapes};
+}
 function winVector(commands,settings,dpi,mode,pen){
   const {width,height,margin,w,h,dot}=winVectorPage(settings,dpi,pen);
   const palette=[0,255,65280,8323199,16744319,16711935,65535];
@@ -206,4 +225,4 @@ function winVector(commands,settings,dpi,mode,pen){
   }
   return {width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
 }
-if(typeof module!=='undefined')module.exports={winPlotter,winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};
+if(typeof module!=='undefined')module.exports={winPlotter,winPlotterPage,winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};

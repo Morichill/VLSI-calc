@@ -1,0 +1,56 @@
+{
+  "ex7.ice": [
+    {
+      "unit": 7,
+      "records": 1820,
+      "bytes": 30822,
+      "strokes": 1100,
+      "labels": 39,
+      "sha256": "f830708cda8230fb4c4a81ebf5c2eb1f28f604e6fcda496467ce1a8922b4d80d"
+    }
+  ],
+  "ex8.ice": [
+    {
+      "unit": 7,
+      "records": 1409,
+      "bytes": 23954,
+      "strokes": 866,
+      "labels": 29,
+      "sha256": "27b46036fdb3b3488300ac7085401ea3adeb892c0a61833fde53e5b55c549607"
+    },
+    {
+      "unit": 7,
+      "records": 1458,
+      "bytes": 24787,
+      "strokes": 915,
+      "labels": 29,
+      "sha256": "14a40c8c5b7c3703371875439a69e1073e176431ff3ca6db8437b83135352c67"
+    },
+    {
+      "unit": 7,
+      "records": 2614,
+      "bytes": 44428,
+      "strokes": 1660,
+      "labels": 30,
+      "sha256": "a2016f7088a86494b599f2a4beb293ac2082c784a88e70cf5472bd0a7f2b0c21"
+    },
+    {
+      "unit": 7,
+      "records": 2257,
+      "bytes": 38348,
+      "strokes": 1402,
+      "labels": 31,
+      "sha256": "5456d06b22752563fd4c3028a9922fbb2742bb500804dc93e8ad3588f585d80c"
+    }
+  ],
+  "ex9.ice": [
+    {
+      "unit": 7,
+      "records": 1988,
+      "bytes": 33774,
+      "strokes": 1306,
+      "labels": 31,
+      "sha256": "4e9a1f858ed4ee598a099b7b54d21deefe34ca6bde626325775645a5ae1c4c72"
+    }
+  ]
+}
