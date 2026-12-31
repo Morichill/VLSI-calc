@@ -74,7 +74,7 @@ def main():
         reference=numbers(original)
         differences=[ulp_distance(a,b) for a,b in zip(imported,expected,strict=True)]
         native_round_trip=[ulp_distance(a,b) for a,b in zip(reference,expected,strict=True)]
-        assert max(differences)==0,(i,max(differences))
+        assert imported==expected,(i,max(differences))
         worst=max(range(len(native_round_trip)),key=native_round_trip.__getitem__)
         as_real=lambda bits:unpack('<f',pack('<I',bits))[0]
         native_records.append(dict(text='\r\n'.join(native)+'\r\n',state=original))
@@ -90,7 +90,7 @@ def main():
         assert actual['header'][2:]==expected['header'][2:] and actual['slots']==expected['slots']
         differences=[ulp_distance(a,b) for a,b in zip(numbers(actual),numbers(expected),strict=True)]
         result['studioImportMaxUlp']=max(differences)
-        assert max(differences)==0,(result['case'],max(differences))
+        assert numbers(actual)==numbers(expected),(result['case'],max(differences))
     data=dict(format='VLSI.win386-status-check/1',original='ICECREM 4.3 Win386',
               unit=UNIT,unitWidth=80,results=results)
     if '--write' in sys.argv:

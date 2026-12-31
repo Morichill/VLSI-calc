@@ -48,6 +48,20 @@ def smoke(folder, profile, version):
                     str(profile), version], cwd=ROOT, timeout=100, check=True)
 
 
+def wait_for_closed_image(path):
+    # Electron can exit before Windows releases the executable mapping.
+    image = path/'VLSIStudio.exe'
+    deadline = time.monotonic()+90
+    while True:
+        try:
+            with image.open('r+b'):
+                return
+        except PermissionError:
+            if time.monotonic()>=deadline:
+                raise
+            time.sleep(.2)
+
+
 def run(args):
     if release() is not None:
         raise SystemExit('Existing VLSI Studio installation. Use a clean Windows test profile.')
@@ -76,7 +90,7 @@ def run(args):
                 failed = json.loads(receipt.read_bytes())
                 assert (failed['outcome'],failed['installed']) == ('rolled-back',args.from_version)
             smoke(path, temp/'old-profile', args.from_version)
-
+            wait_for_closed_image(path)
             run_setup(candidate, '/D='+str(path), 0)
             assert release() == (path, args.to_version)
             assert user.read_bytes() == b'protected user project'
@@ -87,16 +101,7 @@ def run(args):
                     'installed',args.from_version,args.to_version)
             smoke(path, temp/'new-profile', args.to_version)
         finally:
-            # A stopped Electron window can leave the Windows image mapped briefly.
-            deadline=time.monotonic()+90
-            while True:
-                try:
-                    with (path/'VLSIStudio.exe').open('r+b'):
-                        break
-                except PermissionError:
-                    if time.monotonic()>=deadline:
-                        raise
-                    time.sleep(.2)
+            wait_for_closed_image(path)
             run_setup(path/'Uninstall.exe', '_?='+str(path), 0)
         assert release() is None and user.read_bytes() == b'protected user project'
     print('Locked payload interrupted update, every previous byte survived, both versions launched')
