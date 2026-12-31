@@ -1,0 +1,842 @@
+[
+  {
+    "profile": "Generic / Text Only,TTY,LPT1:",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "Generic / Text Only",
+      "driver": "TTY",
+      "port": "LPT1:",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "TTY",
+          "Generic / Text Only",
+          "LPT1:",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Generic / Text Only,TTY,LPT1:",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "Generic / Text Only",
+      "driver": "TTY",
+      "port": "LPT1:",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "TTY",
+          "Generic / Text Only",
+          "LPT1:",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "HP LaserJet, WINSPOOL, FILE:",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "HP LaserJet",
+      "driver": "WINSPOOL",
+      "port": "FILE:",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "WINSPOOL",
+          "HP LaserJet",
+          "FILE:",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "HP LaserJet, WINSPOOL, FILE:",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "HP LaserJet",
+      "driver": "WINSPOOL",
+      "port": "FILE:",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "WINSPOOL",
+          "HP LaserJet",
+          "FILE:",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Принтер БГУ, ДРАЙВЕР, LPT1:",
+    "encoding": "cp1251",
+    "createDC": true,
+    "result": {
+      "printer": "Принтер БГУ",
+      "driver": "ДРАЙВЕР",
+      "port": "LPT1:",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "ДРАЙВЕР",
+          "Принтер БГУ",
+          "LPT1:",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Принтер БГУ, ДРАЙВЕР, LPT1:",
+    "encoding": "cp1251",
+    "createDC": false,
+    "result": {
+      "printer": "Принтер БГУ",
+      "driver": "ДРАЙВЕР",
+      "port": "LPT1:",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "ДРАЙВЕР",
+          "Принтер БГУ",
+          "LPT1:",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Étalon,DRV,LPT2:",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "Étalon",
+      "driver": "DRV",
+      "port": "LPT2:",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "DRV",
+          "Étalon",
+          "LPT2:",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Étalon,DRV,LPT2:",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "Étalon",
+      "driver": "DRV",
+      "port": "LPT2:",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "DRV",
+          "Étalon",
+          "LPT2:",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,\t  D  ,,\t PORT extra suffix",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "PORT",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "PORT",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,\t  D  ,,\t PORT extra suffix",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "PORT",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "PORT",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,,,LPT3:",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "P",
+      "driver": "",
+      "port": "LPT3:",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "P",
+          "LPT3:",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,,,LPT3:",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "P",
+      "driver": "",
+      "port": "LPT3:",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "P",
+          "LPT3:",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P, D,COM1,9600",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "COM1,9600",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "COM1,9600",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P, D,COM1,9600",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "COM1,9600",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "COM1,9600",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Printer without driver",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "Printer without driver",
+      "driver": "",
+      "port": "",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "Printer without driver",
+          "",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "Printer without driver",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "Printer without driver",
+      "driver": "",
+      "port": "",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "Printer without driver",
+          "",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "",
+      "driver": "",
+      "port": "",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "",
+          "",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "",
+      "driver": "",
+      "port": "",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "",
+          "",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": ",drv,port",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "",
+      "driver": "drv",
+      "port": "port",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "drv",
+          "",
+          "port",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": ",drv,port",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "",
+      "driver": "drv",
+      "port": "port",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "drv",
+          "",
+          "port",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,D\u0000,P",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,D\u0000,P",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, D, LPT1:",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "driver": "",
+      "port": "",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, D, LPT1:",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "driver": "",
+      "port": "",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "",
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,D,BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,D,BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,D\u001fPORT",
+    "encoding": "cp1252",
+    "createDC": true,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "PORT",
+      "createDC": true,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "PORT",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "profile": "P,D\u001fPORT",
+    "encoding": "cp1252",
+    "createDC": false,
+    "result": {
+      "printer": "P",
+      "driver": "D",
+      "port": "PORT",
+      "createDC": false,
+      "calls": [
+        [
+          "GETPROFILESTRING",
+          "windows",
+          "device",
+          "",
+          80
+        ],
+        [
+          "CREATEDC",
+          "D",
+          "P",
+          "PORT",
+          null
+        ],
+        [
+          "MESSAGEBOX",
+          "No Device Context",
+          "ICECREM for WINDOWS",
+          48
+        ]
+      ]
+    }
+  }
+]

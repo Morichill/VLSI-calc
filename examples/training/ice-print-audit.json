@@ -20,5 +20,10 @@
     "source": "Captured print line and page boundary tests in tools/verify_print.py",
     "expected": "Two original pages, two numbered copies; one old clipped line.",
     "limit": "The simulated Win386 calls omit device access. Modern preview wraps at 80 columns."
+  },
+  "win386Device": {
+    "profile": "Generic / Text Only,TTY,LPT1:",
+    "encoding": "cp1252",
+    "createDC": true
   }
 }

@@ -315,8 +315,11 @@ function winProof(file){
     const n=job?.pages.length||0;
     $('winFirst').max=$('winLast').max=n;
     $('winFirst').value=1;$('winLast').value=n;
-    $('winBuffer').disabled=cancelled||!n||/[^\x01-\x7fА-Яа-яЁёµμ]/.test(text);
-    $('winBuffer').title=$('winBuffer').disabled?labText('Буфер поддерживает русский алфавит и ASCII|Buffer supports Russian and ASCII|缓冲区支持俄文和 ASCII'):'Windows-1251 · μ → µ';
+    let representable=true;
+    if(n)try{iceEncode(text.replaceAll('μ','µ'),'cp1251')}catch{representable=false}
+    $('winBuffer').disabled=cancelled||!n||!representable;
+    $('winBuffer').title=representable?'Windows-1251 · μ → µ':
+      labText('В тексте есть символы вне Windows-1251|Some characters are outside Windows-1251|文本含有 Windows-1251 以外的字符');
     $('winCount').textContent=job?tr('legacyCount')+' '+n+' · '+tr('legacyCut')+' '+job.clipped+
       (n!==job.declared?' · '+tr('legacyTotal')+' '+job.declared:''):'';
     if(job)$('winCount').textContent+=' · '+layout.width+' × '+layout.height+' mm · '+labText('Поля|Margins|页边距')+' '+layout.margin+' mm · '+layout.stepDots+' px / '+layout.step.toFixed(3)+' mm';

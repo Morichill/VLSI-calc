@@ -94,6 +94,13 @@ assert.deepEqual(print.order.map(x=>[x.copy,x.number]),[[1,1],[1,2],[2,1],[2,2]]
 assert.equal(print.layout.height,215.9);
 assert.equal(print.layout.width,279.4);
 assert(print.trace.some(x=>x[0]==='TEXTOUT'&&x[3].startsWith('БГУ')));
+assert.equal(print.deviceResult.driver,'TTY');
+assert.equal(print.deviceResult.port,'LPT1:');
+const missingDC=run(compareIcePrint,{...print.conditions,
+ win386Device:{profile:'',encoding:'cp1252',createDC:false}});
+assert.equal(missingDC.deviceResult.calls.at(-1)[1],'No Device Context');
+assert(!missingDC.trace.includes('STARTDOC'));
+assert.equal(missingDC.modernSheets.length,4);
 const empty=run(compareIcePrint,{...print.conditions,range:null});
 assert.deepEqual(empty.conditions.settings,print.conditions.settings);
 assert.deepEqual(empty.legacySheets,[]);

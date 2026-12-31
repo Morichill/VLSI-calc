@@ -10,6 +10,7 @@ function compareIcePrint(raw){
  const api=typeof module==='undefined'?{pages:winPages,layout:winLayout,queue:winQueue,trace:winJobTrace,pageText:winPageText}:(()=>{
   const print=require('./winPrint');return {pages:print,layout:print.layout,queue:print.queue,trace:print.trace,pageText:print.pageText};
  })();
+ const device=typeof module==='undefined'?winPrintDevice:require('./winPrint').device;
  const p=read(raw,'print',icePrintReportLimit);
  check(new TextEncoder().encode(JSON.stringify(p)).length<=icePrintInputLimit,'size');
  check(p.source==='ICECREM 4.3 PrintPrint_','source');
@@ -24,6 +25,16 @@ function compareIcePrint(raw){
   check(Number.isInteger(v)&&v>=low&&v<=high,name);
  check(typeof p.wrap==='boolean','wrap');
  check(p.range===null||p.range&&Number.isInteger(p.range.first)&&Number.isInteger(p.range.last),'range');
+ let win386Device,deviceResult;
+ if(p.win386Device!==undefined){
+  const {profile,encoding,createDC}=p.win386Device??{};
+  check(typeof profile==='string'&&profile.length<=512,'win386Device.profile');
+  check(['cp1251','cp1252'].includes(encoding),'win386Device.encoding');
+  check(typeof createDC==='boolean','win386Device.createDC');
+  try{deviceResult=device(profile,encoding,createDC)}
+  catch{throw new RangeError('win386Device.profile')}
+  win386Device={profile,encoding,createDC};
+ }
  const settings={size,dir,margin,font}, layout=api.layout(settings,rows,dpi);
  const original=api.pages(p.text,layout.stepDots*rows,layout.stepDots,0,p.wrap);
  const modern=api.pages(p.text,layout.stepDots*rows,layout.stepDots,0,true);
@@ -39,11 +50,13 @@ function compareIcePrint(raw){
  check(units(legacyText)+units(modernText)<=1000000,'range.output');
  const summarize=job=>({pages:job.pages.length,rows:job.pages.reduce((sum,page)=>sum+page.length-1,0),
   clipped:job.clipped,declared:job.declared});
- const conditions={format:p.format,source:p.source,text:p.text,settings,dpi,rows,copies,range,wrap:p.wrap};
+ const conditions={format:p.format,source:p.source,text:p.text,settings,dpi,rows,copies,range,wrap:p.wrap,
+  ...(win386Device?{win386Device}:{})};
  return report('print',conditions,{layout,legacy:summarize(original),modern:summarize(modern),
   legacySheets:legacyText,modernSheets:modernText,
   order:legacySheets.map(({number,copy,rows})=>({number,copy,rows})),
-  trace:legacySheets.length?api.trace(legacySheets.map(sheet=>sheet.page)):[]});
+  ...(deviceResult?{deviceResult}:{}),
+  trace:legacySheets.length?api.trace(legacySheets.map(sheet=>sheet.page),deviceResult?.createDC===false?'no-dc':'ok'):[]});
 }
 
 if(typeof module!=='undefined')module.exports={compareIcePrint};

@@ -26,12 +26,17 @@ function normalizeIceContinuation(text){
  });
 }
 
+const iceEncoders=new Map();
 function iceEncode(text,encoding){
  if(!Object.hasOwn(iceCodePages,encoding))throw new RangeError('encoding');
- const bytes=Uint8Array.from({length:256},(_,i)=>i);
- const decoded=new TextDecoder(iceCodePages[encoding]).decode(bytes);
- const codes=new Map();
- for(const [byte,char] of [...decoded].entries())if(char!=='\uFFFD')codes.set(char,byte);
+ let codes=iceEncoders.get(encoding);
+ if(!codes){
+  const bytes=Uint8Array.from({length:256},(_,i)=>i);
+  const decoded=new TextDecoder(iceCodePages[encoding]).decode(bytes);
+  codes=new Map();
+  for(const [byte,char] of [...decoded].entries())if(char!=='\uFFFD')codes.set(char,byte);
+  iceEncoders.set(encoding,codes);
+ }
  const output=new Uint8Array(text.length);
  let offset=0;
  for(const char of text){
@@ -182,3 +187,5 @@ function iceWorkshop(){
  };
  sample(1);
 }
+
+if(typeof module!=='undefined')module.exports={iceEncode,iceCodePages};

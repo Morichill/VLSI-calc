@@ -60,6 +60,9 @@ def browser(reports):
         changed = [point | {'actual':point['actual'] + (1 if point['address']=='0x749a0' else 0)} for point in points]
         roundtrip(page,'iceNumeric','iceNumericSummary','data-first','none',
                   {'points':changed},'0x749a0','original',reports['numeric'])
+        page.click('#icePrintAuditLab')
+        assert 'Generic / Text Only' in page.inner_text('#iceWinDevice')
+        assert 'TTY' in page.inner_text('#iceWinDevice')
         roundtrip(page,'icePrintAudit','icePrintSummary','data-pages','4',
                   {'range':None},'0','settings',reports['print'])
         page.locator('#sheetFile').set_input_files({

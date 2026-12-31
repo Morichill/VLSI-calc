@@ -11,6 +11,10 @@ iceAuditLab({
    t('Листов в очереди|Sheets in queue|队列页数')+' '+r.legacySheets.length+' · '+r.layout.width+' × '+r.layout.height+' mm</p>'+
    iceAuditTable('icePrintMatrix',['Режим|Mode|模式','Листы|Sheets|页','Строки|Rows|行','Обрезано|Clipped|截断'],
    [['Win386',r.legacy.pages,r.legacy.rows,r.legacy.clipped],[t('Современный|Modern|现代'),r.modern.pages,r.modern.rows,r.modern.clipped]])+
+   (r.deviceResult?iceAuditTable('iceWinDevice',['Принтер Win386|Win386 printer|Win386 打印机',
+    'Драйвер|Driver|驱动程序','Порт|Port|端口','Контекст|Device context|设备上下文'],
+    [[r.deviceResult.printer,r.deviceResult.driver,r.deviceResult.port,
+      r.deviceResult.createDC?t('Создан|Created|已创建'):'No Device Context']]):'')+
    '<label>'+t('Режим PDF|PDF mode|PDF 模式')+' <select id="icePrintMode"><option value="legacy">Win386</option>'+
    '<option value="modern">'+t('Современный|Modern|现代')+'</option></select></label>'+
    '<button id="saveIcePrintPDF" '+(r.legacySheets.length?'':'disabled')+'>'+t('Сохранить PDF|Save PDF|保存 PDF')+'</button>'+

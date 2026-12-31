@@ -36,3 +36,11 @@ for(const {lines,rows,status,trace} of jobs){
  assert.deepEqual(print.trace(job.pages,status),trace,status+' '+rows+' '+lines.length);
 }
 console.log(jobs.length,'complete Win386 print job traces passed');
+
+const devices=require('./print_device.json');
+for(const {profile,encoding,createDC,result} of devices){
+ assert.deepEqual(print.device(profile,encoding,createDC),result,JSON.stringify(profile));
+}
+assert.deepEqual([...print.buffer(print('A · Б — Ё €',60,10)).subarray(0,12)],
+ [65,32,183,32,193,32,151,32,168,32,136,0]);
+console.log(devices.length,'native GetPrintDC_ traces and extended print characters passed');

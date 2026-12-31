@@ -35,22 +35,15 @@ function winPages(text,clipHeight,height,leading=0,wrap=false){
 // first NUL are meaningful. Zero the unused part instead of copying stack data.
 // One-byte Windows-1251 encoding for the Russian Win386 print queue.
 // Reject unsupported glyphs instead of substituting question marks.
-function winByte(ch){
- const code=ch.charCodeAt(0);
- if(code>0&&code<128)return code;
- if(code>=0x410&&code<=0x44f)return code-0x410+192;
- if(ch==='µ'||ch==='μ')return 181;
- if(ch==='Ё')return 168;
- if(ch==='ё')return 184;
- throw Error('CP1251');
-}
 function winBuffer(job){
+ const encode=typeof module==='undefined'?iceEncode:require('./iceWorkshop').iceEncode;
  const count=job.pages.reduce((n,p)=>n+p.length-1,0);
  const bytes=new Uint8Array(81*count);
  let offset=0;
  for(const page of job.pages)for(let i=1;i<page.length;i++){
-  const text=page[i][2];
-  for(let j=0;j<text.length;j++)bytes[offset+j]=winByte(text[j]);
+  const text=page[i][2].replaceAll('μ','µ');
+  try{bytes.set(encode(text,'cp1251'),offset)}
+  catch{throw Error('CP1251')}
   offset+=81;
  }
  return bytes;
@@ -128,3 +121,28 @@ function winJobTrace(pages,status='ok'){
  return calls;
 }
 if(typeof module!=='undefined')module.exports.trace=winJobTrace;
+
+function winPrintDevice(profile,encoding,createDC){
+ const {iceEncode:encode,iceCodePages:pages}=typeof module==='undefined'?{iceEncode,iceCodePages}:require('./iceWorkshop');
+ const bytes=encode(profile,encoding).subarray(0,79);
+ let offset=0;
+ const decoder=new TextDecoder(pages[encoding]);
+ const token=stop=>{
+  const from=offset;
+  while(offset<bytes.length&&bytes[offset]&& !stop(bytes[offset]))offset++;
+  return decoder.decode(bytes.subarray(from,offset));
+ };
+ const isSpace=byte=>byte<=32;
+ const comma=44;
+ const printer=token(byte=>byte===comma);
+ if(bytes[offset]===comma)offset++;
+ while(bytes[offset]&&isSpace(bytes[offset]))offset++;
+ const driver=token(byte=>byte===comma||isSpace(byte));
+ if(bytes[offset])offset++;
+ while(bytes[offset]&&(isSpace(bytes[offset])||bytes[offset]===comma))offset++;
+ const port=token(isSpace);
+ const calls=[['GETPROFILESTRING','windows','device','',80],['CREATEDC',driver,printer,port,null]];
+ if(!createDC)calls.push(['MESSAGEBOX','No Device Context','ICECREM for WINDOWS',48]);
+ return {printer,driver,port,createDC,calls};
+}
+if(typeof module!=='undefined')module.exports.device=winPrintDevice;
