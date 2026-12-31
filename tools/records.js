@@ -430,6 +430,52 @@ const io=(()=>{
     if(str.length>w&&op!==0){if(internal)str='*'.repeat(w);else bad()}
     line+=str.slice(0,w).padStart(w);
   }
+  // Watcom list-directed READ. Keep the token, never expand n*value.
+  // A slash stops only this statement and null fields leave memory intact.
+  let remaining,repeated;
+  const listToken=/(?:(\d+)\*)?([^,\s/]*)/y;
+  function listInput(type){
+    if(remaining>0){
+      remaining--;
+      if(type===repeated.type)return repeated.value;
+      return listValue(type,repeated.token);
+    }
+    while(index<rows.length){
+      const row=rows[index];
+      while(col<row.length&&/\s/.test(row[col]))col++;
+      if(col===row.length){index++;col=0;continue}
+      if(row[col]==='/')return null;
+      listToken.lastIndex=col;
+      const [,count,token]=listToken.exec(row);
+      col=listToken.lastIndex;
+      if(token)while(col<row.length&&/\s/.test(row[col]))col++;
+      if(row[col]===',')col++;
+      const value=listValue(type,token);
+      if(count!==undefined){
+        const n=Number(count);
+        if(n<1||n>2147483647)bad();
+        remaining=n-1;
+        repeated={token,type,value};
+      }
+      return value;
+    }
+    bad();
+  }
+  function listValue(type,token){
+    if(!token)return null;
+    if(type===2){
+      if(!/^\.?[tf]/i.test(token))bad();
+      return Number(/^\.?t/i.test(token));
+    }
+    if(type===5){
+      if(!/^[+-]?\d+$/.test(token))bad();
+      const value=Number(token);
+      if(value< -2147483648||value>2147483647)bad();
+      return value;
+    }
+    if(/^0[box]/i.test(token))bad();
+    return numericInput(type,token);
+  }
   function input(type){
     let str;
     if(fields){
@@ -439,16 +485,21 @@ const io=(()=>{
     }else if(type===0){
       if(index>=rows.length)bad();
       str=rows[index].slice(col+1);col=rows[index].length;
-    }else{
-      let token;
-      while(index<rows.length&&!(token=rows[index].slice(col).match(/^[,\s]*([^,\s]+)/))){index++;col=0}
-      if(!token)bad();str=token[1];col+=token[0].length;
-    }
+    }else return listInput(type);
     if(type===0)return str;
     if(type===2)return Number(/^\.?t|^1/i.test(str.trim()));
-    const v=Number(str.trim().replace(/[Dd]/,'e').replace(/(\d)([-+]\d{2,3})$/,'$1e$2'));
+    return numericInput(type,str.trim());
+  }
+  function numericInput(type,str){
+    // Watcom accepts an exponent sign without E, including 1.-3 and .25+3.
+    const decimal=str.replace(/[Dd]/,'e').replace(/([\d.])([-+]\d+)$/,'$1e$2');
+    const v=Number(decimal);
     if(!Number.isFinite(v)||type===5&&!Number.isInteger(v))bad();
     return v;
+  }
+  function readInto(data,k,type){
+    const value=input(type);
+    if(value!==null)data[k]=value;
   }
   // The indirect REAL*4 entry points allow non-word-aligned addresses.
   function refReal(address){
@@ -581,6 +632,7 @@ const io=(()=>{
       case 'SetIntl':internal=eax;break;
       case 'IORew':index=0;col=0;eax=0;break;
       case 'IOWrite':case 'IORead':
+        remaining=0;repeated=null;
         pos=0;fields=decode(format);line='';reading=op==='IORead';eax=reading&&index>=rows.length?-1:0;
         if(ios)I[ios>>2]=eax;
         break;
@@ -591,16 +643,16 @@ const io=(()=>{
       case 'OutINT4':out(eax);break;
       case 'OutLOG4':out(eax?'T':'F');break;
       case 'OutCHAR':out(get(eax));break;
-      case 'InpREAL':F[eax>>2]=input(6);break;
-      case 'InpLOG4':I[eax>>2]=input(2);break;
-      case 'InpINT4':I[eax>>2]=input(5);break;
+      case 'InpREAL':readInto(F,eax>>2,6);break;
+      case 'InpLOG4':readInto(I,eax>>2,2);break;
+      case 'InpINT4':readInto(I,eax>>2,5);break;
       case 'InpCHAR':put(eax,input(0));break;
       case 'PrtArr':case 'InpArr':{
         if(edx>20000||edx<0||eax<0||eax+edx*4>B.length||![2,5,6].includes(ebx))bad();
         const data=ebx===6?F:I;
         for(let j=0;j<edx;j++){
           const k=(eax>>2)+j;
-          if(reading)data[k]=input(ebx);
+          if(reading)readInto(data,k,ebx);
           else out(ebx===2?(data[k]?'T':'F'):data[k]);
         }
         break;
