@@ -13,16 +13,21 @@ function iceKey(path){
   // Legacy drive-qualified paths are matched against explicitly supplied local files.
   return icePath(/^(?:\w:|[\\/])/.test(path)?path.replace(/^.*[\\/]/,''):path);
 }
-function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:500}){
+function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:500},args={}){
   const nodes=[];
-  let cmd,block,line;
+  let cmd,block,line,scope;
+  // The dependency view also handles incomplete edits. Leave unresolved names
+  // visible here; the interpreter reports the precise declaration or call error.
+  function onBindingError(line,code){
+    if(code==='LIMIT')budget.remaining=-1;
+  }
   function emit(){
     if(!cmd||cmd==='COMMENT')return;
     const fields=Object.fromEntries([...block.matchAll(/([\w/-]+)\s*=\s*(?:"([^"]*)"|(\S+))/g)].map(m=>[m[1].toUpperCase(),m[2]??m[3]]));
     const input=cmd==='PARAMS'?fields.REFFIL:cmd==='STAT-R'||cmd==='MACRO'||(/^load:/i.test(fields.MODE)&&['DATA','STAT-R/W'].includes(cmd))?fields.FILE:null;
     if(fields.FILE&&(cmd==='STAT-W'||/^save:/i.test(fields.MODE)))created.add(iceKey(fields.FILE));
     if(!input)return;
-    const key=iceKey(input),cycle=stack.includes(key)||stack.length>=16;
+    const key=iceKey(input),cycle=cmd==='MACRO'&&(stack.includes(key)||stack.length>=16);
     const generated=created.has(key)&&cmd!=='MACRO';
     let data;
     if(typeof fs==='function')data=fs(key);
@@ -30,16 +35,32 @@ function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:50
     const missing=!generated&&data===undefined;
     const nested=cmd==='MACRO'&&!cycle&&!missing;
     if(nested&&budget.remaining--<=0){nodes.push({key,line,cmd,missing,cycle:true,generated,children:[]});return}
-    const children=nested?iceDependencies(data,fs,[...stack,key],created,budget):[];
+    delete fields.FILE;
+    const children=nested?iceDependencies(data,fs,[...stack,key],created,budget,fields):[];
     nodes.push({key,line,cmd,missing,cycle,generated,children});
   }
-  for(const [i,row] of text.split(/\r?\n/).entries()){
-    if(budget.remaining<0)return nodes;
-    const s=row.trim();
+  for(const [i,row] of text.split(/\r\n?|\n/).entries()){
+    if(budget.remaining<0||budget.ended)return nodes;
+    let s=row.trim();
+    if(/^#@(param|local)\b/i.test(s)){
+      if(!scope){
+        const makeScope=typeof module==='undefined'?iceMacroScope:require('./macros').scope;
+        scope=makeScope(args,budget,onBindingError);
+      }
+      scope.declare(s,i+1);
+      continue;
+    }
     if(!s||/^[#!*]/.test(s))continue;
+    if(scope){
+      s=scope.substitute(s,i+1);
+      budget.expanded=(budget.expanded||0)+s.length;
+      if(budget.expanded>8e6){budget.remaining=-1;return nodes}
+    }
     if(/^[\w/-]+\s*=/.test(s)){block+=' '+s;continue}
-    emit();cmd=s.split(/\s/)[0].toUpperCase();line=i;block=s;
-    if(cmd==='END')return nodes;
+    emit();
+    if(budget.ended||budget.remaining<0)return nodes;
+    cmd=s.split(/\s/)[0].toUpperCase();line=i;block=s;
+    if(cmd==='END'){budget.ended=true;return nodes}
   }
   emit();return nodes;
 }

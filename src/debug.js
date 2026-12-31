@@ -7,35 +7,82 @@ Object.assign(strings,{
  condition:'Условие остановки|Break condition|断点条件',breakIf:'Найти и остановиться|Run until match|运行到匹配项',noMatch:'Условие не выполнено|No matching command|无匹配命令',stack:'Стек вызовов|Call stack|调用栈',
 });
 function originLabel(row){return row.stack.map((f,j)=>f.file+' #'+f.number+' · '+(row.stack[j+1]?.callsite||row.line)).join(' → ')}
+function macroTraceRows(ops,rows,onSelect){
+  const list=$('traceRows'),size=100;
+  let first=-1,current;
+  function select(index,focus=false){
+    const start=Math.floor(index/size)*size;
+    if(first!==start){
+      first=start;
+      list.innerHTML=ops.slice(start,start+size).map((op,i)=>{
+        const row=rows[op.line];
+        return '<button data-trace="'+(start+i)+'"><small>'+(op.line+1)+' · '+esc(row.file)+' #'+row.number+' · '+row.line+'</small>'+esc(op.raw)+'</button>';
+      }).join('');
+      $('tracePrevious').disabled=start===0;
+      $('traceNext').disabled=start+size>=ops.length;
+      $('traceRange').textContent=(start+1)+'–'+Math.min(start+size,ops.length)+' / '+ops.length;
+    }
+    current?.classList.remove('active');
+    current?.removeAttribute('aria-current');
+    current=list.children[index-start];
+    current.classList.add('active');
+    current.setAttribute('aria-current','true');
+    if(focus)current.focus({preventScroll:true});
+    current.scrollIntoView({block:'nearest'});
+    onSelect(index);
+  }
+  $('tracePages').hidden=ops.length<=size;
+  $('tracePrevious').onclick=()=>select(first-size,true);
+  $('traceNext').onclick=()=>select(first+size,true);
+  list.onclick=e=>{
+    const item=e.target.closest('[data-trace]');
+    if(item)select(+item.dataset.trace);
+  };
+  list.onkeydown=e=>{
+    const index=Number(e.target.dataset.trace);
+    if(!Number.isInteger(index)||e.altKey||e.ctrlKey||e.metaKey)return;
+    const target={ArrowUp:index-1,ArrowDown:index+1,PageUp:index-size,PageDown:index+size,Home:0,End:ops.length-1};
+    if(!Object.hasOwn(target,e.key))return;
+    e.preventDefault();select(Math.max(0,Math.min(ops.length-1,target[e.key])),true);
+  };
+  return select;
+}
 function traceDialog(){
   commitFields();
   let trace;
-  try{trace=expandICE($('editor').value,files,iceKey,fileName)}
-  catch(e){return dialog(tr('macroTrace'),'<pre>'+esc(e.message)+'</pre>')}
+  try{trace=expandICE($('editor').value,files,iceKey,fileName,true)}
+  catch(e){
+    const line=Number(e.message.split('|')[0])-1;
+    const text=sourceLines()[line];
+    if(text===undefined)return dialog(tr('macroTrace'),'<pre>'+esc(e.message)+'</pre>');
+    dialog(tr('macroTrace'),'<p role="alert">'+esc(errorMessage(e.message))+'</p><pre>'+esc(text)+'</pre>'+btn('traceFix','fix',true));
+    $('traceFix').onclick=()=>{
+      $('dialog').close();switchView('code');jumpToken(line,0,text.length);
+    };
+    return;
+  }
   const rows=trace.lines;
   const ops=parseOperations(trace.text);
   if(!ops.length)return dialog(tr('macroTrace'),tr('blank'));
   dialog(tr('macroTrace'),'<details><summary>'+tr('macroSyntax')+'</summary><pre>#@param D:length=100nm\n#@local X:length={{D}}\nDEPOSIT OXTHI={{X}}\n\nMACRO FILE=step.mac D=150nm</pre></details>'+
-    '<div id="traceRows">'+ops.map((op,i)=>{
-      const row=rows[op.line];
-      return '<button data-trace="'+i+'"><small>'+(op.line+1)+' · '+esc(row.file)+' #'+row.number+' · '+row.line+'</small>'+esc(op.raw)+'</button>';
-    }).join('')+'</div><b>'+tr('stack')+'</b><pre id="callStack"></pre><div class="actions">'+btn('stepThrough','breakHere')+btn('stepOut','leaveMacro')+'</div>'+
+    '<div id="tracePages"><button id="tracePrevious">← '+labText('Назад|Previous|上一页')+'</button> <span id="traceRange" role="status"></span> <button id="traceNext">'+labText('Далее|Next|下一页')+' →</button></div>'+
+    '<div id="traceRows"></div><b>'+tr('stack')+'</b><pre id="callStack"></pre><div class="actions">'+btn('stepThrough','breakHere')+btn('stepOut','leaveMacro')+'</div>'+
     '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p>'+btn('saveExpanded','expandSave')+'<button id="winExport">Win386 · .ice</button><p id="winExportError" role="alert"></p>');
   let index=0;
-  function select(i){
+  const select=macroTraceRows(ops,rows,i=>{
     index=i;const row=rows[ops[i].line],frame=row.stack.at(-1);
-    $('callStack').textContent=originLabel(row)+'\n'+Object.entries(frame.vars).map(([k,v])=>k+'='+v).join(' · ');
+    const active=frame.bindings.filter(b=>b.line<row.line);
+    $('callStack').textContent=originLabel(row)+'\n'+active.map(b=>b.key+'='+b.value).join(' · ');
     $('stepOut').disabled=row.stack.length===1;
-    for(const b of $('traceRows').children)b.classList.toggle('active',+b.dataset.trace===i);
-    $('traceRows').children[i].scrollIntoView({block:'nearest'});
-  }
-  for(const el of $('traceRows').children)el.onclick=()=>select(+el.dataset.trace);
+  });
   select(Math.max(0,ops.findIndex(op=>op.line===(debugStop??navigation().point)?.line)));
   function execute(i,out=false){
     const op=ops[i],row=rows[op.line],frame=row.stack.at(-1);
     const limit=out?frame.end:op.end+1;
+    const line=out?ops.findLast(o=>o.line<limit).line:op.line;
+    const last=rows[line];
     $('dialog').close();switchView('visual');
-    run(null,null,{limit,line:out?ops.findLast(o=>o.line<limit).line:op.line,out,label:row.file+' #'+row.number+' · '+rows[limit-1].line});
+    run(null,null,{limit,line,out,label:last.file+' #'+last.number+' · '+last.line});
   }
   $('stepThrough').onclick=()=>execute(index);
   $('stepOut').onclick=()=>execute(index,true);
@@ -43,15 +90,25 @@ function traceDialog(){
     const m=$('condition').value.trim().match(/^([\w/-]+)\s*(>=|<=|!=|==|=|>|<)\s*(.+)$/);
     if(!m)return $('matchNote').textContent=tr('SYNTAX');
     const k=m[1].toUpperCase();
+    const lookup=new Map();
     const i=ops.findIndex(op=>{
       const row=rows[op.line];
       if(op.line<(debugStop?.limit||0))return false;
-      const source={...row.stack.at(-1).vars,...op.p,CALL:row.number,FILE:row.file,LINE:row.line,CMD:op.cmd};
-      if(!Object.hasOwn(source,k))return false;
-      let a=String(source[k]),b=m[3];
+      const meta={CALL:row.number,FILE:row.file,LINE:row.line,CMD:op.cmd};
+      let value;
+      if(Object.hasOwn(meta,k))value=meta[k];
+      else if(Object.hasOwn(op.p,k))value=op.p[k];
+      else{
+        const frame=row.stack.at(-1);
+        if(!lookup.has(frame))lookup.set(frame,frame.bindings.find(b=>b.key===k));
+        const binding=lookup.get(frame);
+        if(!binding||binding.line>=row.line)return false;
+        value=binding.value;
+      }
+      let a=String(value),b=m[3];
       const x=splitValue(a),y=splitValue(b);
       if(x&&y){
-        const unitX=x[2]||fieldSpec(op.cmd)[k]||'',unitY=y[2]||unitX;
+        const unitX=canonicalUnit(x[2]||fieldSpec(op.cmd)[k]||''),unitY=canonicalUnit(y[2]||unitX);
         if(unitX!==unitY&&!Object.values(unitChoices).some(set=>set.includes(unitX)&&set.includes(unitY)))return false;
         a=+x[1].replace(/[Dd]/,'e')*(unitScale[unitX]||1);b=+y[1].replace(/[Dd]/,'e')*(unitScale[unitY]||1);
       }else if(!['==','=','!='].includes(m[2]))return false;
@@ -96,9 +153,10 @@ function debugDialog(){
     $('dialog').close();switchView('visual');run(null,null,null,opts);
   };
   if(!trace)return;
+  const byLine=new Map(rows?parseOperations(trace.expanded.text).map(op=>[op.line,op]):[]);
   const describe=v=>v.value==null?'—':exp(v.value);
   const show=e=>{
-    const row=rows[e.line-1],end=parseOperations(trace.expanded.text).find(b=>b.line===e.line-1).end;
+    const row=rows[e.line-1],end=byLine.get(e.line-1).end;
     $('watchDetail').innerHTML='<p>'+esc(originLabel(row))+'</p><p>'+esc(row.text)+'</p>'+
       '<p>'+tr('nodes')+' · '+e.before.n+' → '+e.after.n+'</p>'+
       (e.warning?'<p class="lost">'+tr(e.warning==='NODE'?'nodeMissing':'LIMIT')+'</p>':'')+
@@ -126,7 +184,7 @@ function debugDialog(){
   $('onlyWarning').onchange=$('procedureFilter').onchange=update;update();
   $('replayLast').disabled=!!worker||!events.length;
   $('replayLast').onclick=()=>{
-    const end=parseOperations(trace.expanded.text).find(b=>b.line===events.at(-1).line-1).end;
+    const end=byLine.get(events.at(-1).line-1).end;
     $('dialog').close();
     addRoutes([{name:'replay-'+fileName,source:rows.slice(0,end+1).map(r=>r.text).join('\n'),files:{...trace.fs},changed:true}]);
   };
