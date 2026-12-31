@@ -3,7 +3,7 @@
 iceAuditLab({
  name:'iceNumeric',title:'Сверка численных процедур Win386|Win386 numerical procedure comparison|Win386 数值过程校验',
  hint:'Сопоставьте слова состояния из контрольного прогона и текущие результаты. Ошибка накапливается раздельно по единицам.|Compare captured reference state words and current values. Errors accumulate separately by unit.|比较捕获的参考状态字和当前值。误差按单位分别累积。',
- example:/*ICE_NUMERIC_EXAMPLE*/'',fileLimit:240000,
+ example:/*ICE_NUMERIC_EXAMPLE*/'',fileLimit:iceNumericReportLimit,
  run:compareIceNumerics,
  view(r){
   const t=labText,f=r.firstFailure,labels={exact:t('Точно|Exact|精确'),

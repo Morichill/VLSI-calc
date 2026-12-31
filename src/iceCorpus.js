@@ -1,6 +1,6 @@
 'use strict';
 
-const iceCorpusLimit=780000;
+const iceCorpusLimit=2000000;
 const iceCorpusLicenses=['CC0-1.0','MIT','Apache-2.0','CC-BY-4.0','LicenseRef-VLSI-distribution','NOASSERTION'];
 const iceCorpusBundle='VLSI.ice-corpus-bundle/1';
 
@@ -11,6 +11,7 @@ async function verifyIceCorpus(raw,signal){
  const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
  const reader=typeof module==='undefined'?winRead:require('./winReader');
  const packet=read(raw,'corpus',iceCorpusLimit),seen=new Set(),entries=[],rows=[];
+ check(new TextEncoder().encode(JSON.stringify(packet)).length<=780000,'size');
  check(packet.original==='ICECREM 4.3 Win386','original');
  for(const [i,item] of list(packet.entries,1,80,'entries').entries()){
   signal?.throwIfAborted();

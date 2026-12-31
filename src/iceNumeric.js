@@ -1,10 +1,13 @@
 'use strict';
 
+const iceNumericReportLimit=1000000;
+
 function compareIceNumerics(raw){
  const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
   {iceAuditInput,iceAuditReport}:require('./iceAudit');
  const {check,id,number,list}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
- const p=read(raw,'numeric',240000);
+ const p=read(raw,'numeric',iceNumericReportLimit);
+ check(new TextEncoder().encode(JSON.stringify(p)).length<=240000,'size');
  check(p.original==='ICECREM 4.3 Win386','original');
  check(typeof p.image==='string'&&/^[0-9a-f]{64}$/.test(p.image),'image');
  id(p.procedure,'procedure');
@@ -29,7 +32,7 @@ function compareIceNumerics(raw){
   locations.add(step+' '+address);
   check(typeof unit==='string'&&Object.hasOwn(absolute,unit),field+'.unit');
   check(['f32','f64','i32'].includes(storage),field+'.storage');
-  const bound=storage==='f32'?3.402823466e38:storage==='i32'?2147483648:1e100;
+  const bound=storage==='f32'?3.4028234663852886e38:storage==='i32'?2147483648:1e100;
   const reference=number(point.reference,-bound,bound,field+'.reference');
   const actual=number(point.actual,-bound,bound,field+'.actual');
   if(storage==='i32'){

@@ -1,5 +1,8 @@
 'use strict';
 
+const icePrintInputLimit=480000;
+const icePrintReportLimit=8000000;
+
 function compareIcePrint(raw){
  const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
   {iceAuditInput,iceAuditReport}:require('./iceAudit');
@@ -7,7 +10,8 @@ function compareIcePrint(raw){
  const api=typeof module==='undefined'?{pages:winPages,layout:winLayout,queue:winQueue,trace:winJobTrace}:(()=>{
   const module=require('./winPrint');return {pages:module,layout:module.layout,queue:module.queue,trace:module.trace};
  })();
- const p=read(raw,'print',480000);
+ const p=read(raw,'print',icePrintReportLimit);
+ check(new TextEncoder().encode(JSON.stringify(p)).length<=icePrintInputLimit,'size');
  check(p.source==='ICECREM 4.3 PrintPrint_','source');
  check(typeof p.text==='string'&&p.text.length<=24000,'text');
  const {size,dir}=p.settings??{};
@@ -31,11 +35,14 @@ function compareIcePrint(raw){
  const legacySheets=range?api.queue(original,range.first,range.last,copies,false):[];
  const modernSheets=range?api.queue(modern,range.first,range.last,copies,true):[];
  const sheetText=({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n');
+ const legacyText=legacySheets.map(sheetText),modernText=modernSheets.map(sheetText);
+ const units=sheets=>sheets.reduce((total,page)=>total+page.length,0);
+ check(units(legacyText)+units(modernText)<=1000000,'range.output');
  const summarize=job=>({pages:job.pages.length,rows:job.pages.reduce((sum,page)=>sum+page.length-1,0),
   clipped:job.clipped,declared:job.declared});
  const conditions={format:p.format,source:p.source,text:p.text,settings,dpi,rows,copies,range,wrap:p.wrap};
  return report('print',conditions,{layout,legacy:summarize(original),modern:summarize(modern),
-  legacySheets:legacySheets.map(sheetText),modernSheets:modernSheets.map(sheetText),
+  legacySheets:legacyText,modernSheets:modernText,
   order:legacySheets.map(({number,copy,rows})=>({number,copy,rows})),
   trace:legacySheets.length?api.trace(legacySheets.map(sheet=>sheet.page)):[]});
 }

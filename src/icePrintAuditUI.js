@@ -3,7 +3,7 @@
 iceAuditLab({
  name:'icePrintAudit',title:'Очередь печати и настройки страницы|Print queue and page settings|打印队列和页面设置',
  hint:'Сравните старую обрезку строк и современный перенос. Пустой диапазон сохраняет настройки и не отправляет страницы на печать.|Compare legacy clipping and modern wrapping. An empty range keeps settings without generating any sheets.|比较旧版截断与现代换行。空范围保留设置，不生成页面。',
- example:/*ICE_PRINT_AUDIT_EXAMPLE*/'',fileLimit:480000,
+ example:/*ICE_PRINT_AUDIT_EXAMPLE*/'',fileLimit:icePrintReportLimit,
  run:compareIcePrint,
  view(r){
   const t=labText;

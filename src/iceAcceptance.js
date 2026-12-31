@@ -1,6 +1,6 @@
 'use strict';
 
-const iceAcceptanceLimit=360000;
+const iceAcceptanceLimit=500000;
 const iceAcceptanceKinds=['code','numerical','interface','hardware'];
 const iceAcceptancePlatforms=['portable','windows-x64','windows-arm64','linux-x64','linux-arm64','win386-emulated'];
 
@@ -10,6 +10,7 @@ async function verifyIceAcceptance(raw,signal){
  const {check,list,id,uniqueId}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
  const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
  const packet=read(raw,'acceptance',iceAcceptanceLimit);
+ check(new TextEncoder().encode(JSON.stringify(packet)).length<=360000,'size');
  check(packet.original==='ICECREM 4.3 Win386','original');
  const seen=new Set(),allowed={code:['automated','emulated'],numerical:['analytical','emulated','measured'],
   interface:['browser','native'],hardware:['measured']};

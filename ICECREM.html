@@ -80763,11 +80763,14 @@ iceAuditLab({
 
 'use strict';
 
+const iceNumericReportLimit=1000000;
+
 function compareIceNumerics(raw){
  const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
   {iceAuditInput,iceAuditReport}:require('./iceAudit');
  const {check,id,number,list}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
- const p=read(raw,'numeric',240000);
+ const p=read(raw,'numeric',iceNumericReportLimit);
+ check(new TextEncoder().encode(JSON.stringify(p)).length<=240000,'size');
  check(p.original==='ICECREM 4.3 Win386','original');
  check(typeof p.image==='string'&&/^[0-9a-f]{64}$/.test(p.image),'image');
  id(p.procedure,'procedure');
@@ -80792,7 +80795,7 @@ function compareIceNumerics(raw){
   locations.add(step+' '+address);
   check(typeof unit==='string'&&Object.hasOwn(absolute,unit),field+'.unit');
   check(['f32','f64','i32'].includes(storage),field+'.storage');
-  const bound=storage==='f32'?3.402823466e38:storage==='i32'?2147483648:1e100;
+  const bound=storage==='f32'?3.4028234663852886e38:storage==='i32'?2147483648:1e100;
   const reference=number(point.reference,-bound,bound,field+'.reference');
   const actual=number(point.actual,-bound,bound,field+'.actual');
   if(storage==='i32'){
@@ -80827,7 +80830,7 @@ if(typeof module!=='undefined')module.exports={compareIceNumerics};
 iceAuditLab({
  name:'iceNumeric',title:'Сверка численных процедур Win386|Win386 numerical procedure comparison|Win386 数值过程校验',
  hint:'Сопоставьте слова состояния из контрольного прогона и текущие результаты. Ошибка накапливается раздельно по единицам.|Compare captured reference state words and current values. Errors accumulate separately by unit.|比较捕获的参考状态字和当前值。误差按单位分别累积。',
- example:"{\n  \"format\": \"VLSI.ice-numeric/1\",\n  \"original\": \"ICECREM 4.3 Win386\",\n  \"image\": \"fc4321fee3d7b59fd36b22f69570c3f957dd8861cc5c95a77c467b4a173e5dea\",\n  \"procedure\": \"OXID1\",\n  \"recipe\": \"GRID DXSI=.01 XMAX=3\\nSUBSTR ORNT=100 ELEM=Boron CONC=1e15\\nOXIDIZE MODE=\\\"Wet oxidation\\\" TEMP=1000 TIME=20 PRES=2\\n\",\n  \"args\": {\n    \"temperatureC\": 1000,\n    \"durationMin\": 20,\n    \"pressureBar\": 2\n  },\n  \"tolerance\": {\n    \"relative\": 0,\n    \"absolute\": {\n      \"um\": 0,\n      \"1\": 0,\n      \"min\": 0\n    }\n  },\n  \"points\": [\n    {\n      \"step\": 1,\n      \"address\": \"0x74978\",\n      \"unit\": \"um\",\n      \"storage\": \"f32\",\n      \"reference\": 0.13893833756446838,\n      \"actual\": 0.13893833756446838\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x749a0\",\n      \"unit\": \"1\",\n      \"storage\": \"i32\",\n      \"reference\": 32,\n      \"actual\": 32\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x749a4\",\n      \"unit\": \"1\",\n      \"storage\": \"i32\",\n      \"reference\": 331,\n      \"actual\": 331\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x69a88\",\n      \"unit\": \"min\",\n      \"storage\": \"f32\",\n      \"reference\": 2.0,\n      \"actual\": 2.0\n    }\n  ],\n  \"fixture\": {\n    \"source\": \"Original OXID1 wet reference from tests/oxid1.json, tools/verify_oxid1.py\",\n    \"expected\": \"Four exact reference words; perturb a REAL*4 within rounding or change an integer word.\",\n    \"limit\": \"Raster, hardware, and physical measurement acceptance are outside this numerical comparison.\"\n  }\n}\n",fileLimit:240000,
+ example:"{\n  \"format\": \"VLSI.ice-numeric/1\",\n  \"original\": \"ICECREM 4.3 Win386\",\n  \"image\": \"fc4321fee3d7b59fd36b22f69570c3f957dd8861cc5c95a77c467b4a173e5dea\",\n  \"procedure\": \"OXID1\",\n  \"recipe\": \"GRID DXSI=.01 XMAX=3\\nSUBSTR ORNT=100 ELEM=Boron CONC=1e15\\nOXIDIZE MODE=\\\"Wet oxidation\\\" TEMP=1000 TIME=20 PRES=2\\n\",\n  \"args\": {\n    \"temperatureC\": 1000,\n    \"durationMin\": 20,\n    \"pressureBar\": 2\n  },\n  \"tolerance\": {\n    \"relative\": 0,\n    \"absolute\": {\n      \"um\": 0,\n      \"1\": 0,\n      \"min\": 0\n    }\n  },\n  \"points\": [\n    {\n      \"step\": 1,\n      \"address\": \"0x74978\",\n      \"unit\": \"um\",\n      \"storage\": \"f32\",\n      \"reference\": 0.13893833756446838,\n      \"actual\": 0.13893833756446838\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x749a0\",\n      \"unit\": \"1\",\n      \"storage\": \"i32\",\n      \"reference\": 32,\n      \"actual\": 32\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x749a4\",\n      \"unit\": \"1\",\n      \"storage\": \"i32\",\n      \"reference\": 331,\n      \"actual\": 331\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x69a88\",\n      \"unit\": \"min\",\n      \"storage\": \"f32\",\n      \"reference\": 2.0,\n      \"actual\": 2.0\n    }\n  ],\n  \"fixture\": {\n    \"source\": \"Original OXID1 wet reference from tests/oxid1.json, tools/verify_oxid1.py\",\n    \"expected\": \"Four exact reference words; perturb a REAL*4 within rounding or change an integer word.\",\n    \"limit\": \"Raster, hardware, and physical measurement acceptance are outside this numerical comparison.\"\n  }\n}\n",fileLimit:iceNumericReportLimit,
  run:compareIceNumerics,
  view(r){
   const t=labText,f=r.firstFailure,labels={exact:t('Точно|Exact|精确'),
@@ -80848,6 +80851,9 @@ iceAuditLab({
 
 'use strict';
 
+const icePrintInputLimit=480000;
+const icePrintReportLimit=8000000;
+
 function compareIcePrint(raw){
  const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
   {iceAuditInput,iceAuditReport}:require('./iceAudit');
@@ -80855,7 +80861,8 @@ function compareIcePrint(raw){
  const api=typeof module==='undefined'?{pages:winPages,layout:winLayout,queue:winQueue,trace:winJobTrace}:(()=>{
   const module=require('./winPrint');return {pages:module,layout:module.layout,queue:module.queue,trace:module.trace};
  })();
- const p=read(raw,'print',480000);
+ const p=read(raw,'print',icePrintReportLimit);
+ check(new TextEncoder().encode(JSON.stringify(p)).length<=icePrintInputLimit,'size');
  check(p.source==='ICECREM 4.3 PrintPrint_','source');
  check(typeof p.text==='string'&&p.text.length<=24000,'text');
  const {size,dir}=p.settings??{};
@@ -80879,11 +80886,14 @@ function compareIcePrint(raw){
  const legacySheets=range?api.queue(original,range.first,range.last,copies,false):[];
  const modernSheets=range?api.queue(modern,range.first,range.last,copies,true):[];
  const sheetText=({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n');
+ const legacyText=legacySheets.map(sheetText),modernText=modernSheets.map(sheetText);
+ const units=sheets=>sheets.reduce((total,page)=>total+page.length,0);
+ check(units(legacyText)+units(modernText)<=1000000,'range.output');
  const summarize=job=>({pages:job.pages.length,rows:job.pages.reduce((sum,page)=>sum+page.length-1,0),
   clipped:job.clipped,declared:job.declared});
  const conditions={format:p.format,source:p.source,text:p.text,settings,dpi,rows,copies,range,wrap:p.wrap};
  return report('print',conditions,{layout,legacy:summarize(original),modern:summarize(modern),
-  legacySheets:legacySheets.map(sheetText),modernSheets:modernSheets.map(sheetText),
+  legacySheets:legacyText,modernSheets:modernText,
   order:legacySheets.map(({number,copy,rows})=>({number,copy,rows})),
   trace:legacySheets.length?api.trace(legacySheets.map(sheet=>sheet.page)):[]});
 }
@@ -80895,7 +80905,7 @@ if(typeof module!=='undefined')module.exports={compareIcePrint};
 iceAuditLab({
  name:'icePrintAudit',title:'Очередь печати и настройки страницы|Print queue and page settings|打印队列和页面设置',
  hint:'Сравните старую обрезку строк и современный перенос. Пустой диапазон сохраняет настройки и не отправляет страницы на печать.|Compare legacy clipping and modern wrapping. An empty range keeps settings without generating any sheets.|比较旧版截断与现代换行。空范围保留设置，不生成页面。',
- example:"{\n  \"format\": \"VLSI.ice-print/1\",\n  \"source\": \"ICECREM 4.3 PrintPrint_\",\n  \"text\": \"12345678901234567890123456789012345678901234567890123456789012345678901234567890 trailing\\r\\nSample: Si-17\\r\\n\u0411\u0413\u0423. \u041a\u0440\u0435\u043c\u043d\u0438\u0439\\r\\nB  1.000E+15 cm^-3\\r\\nPLOT\\r\\n\",\n  \"settings\": {\n    \"size\": \"Letter\",\n    \"dir\": \"landscape\",\n    \"margin\": 12,\n    \"font\": 9\n  },\n  \"dpi\": 300,\n  \"rows\": 5,\n  \"copies\": 2,\n  \"range\": {\n    \"first\": 1,\n    \"last\": 2\n  },\n  \"wrap\": false,\n  \"fixture\": {\n    \"source\": \"Captured print line and page boundary tests in tools/verify_print.py\",\n    \"expected\": \"Two original pages, two numbered copies; one old clipped line.\",\n    \"limit\": \"The simulated Win386 calls omit device access. Modern preview wraps at 80 columns.\"\n  }\n}\n",fileLimit:480000,
+ example:"{\n  \"format\": \"VLSI.ice-print/1\",\n  \"source\": \"ICECREM 4.3 PrintPrint_\",\n  \"text\": \"12345678901234567890123456789012345678901234567890123456789012345678901234567890 trailing\\r\\nSample: Si-17\\r\\n\u0411\u0413\u0423. \u041a\u0440\u0435\u043c\u043d\u0438\u0439\\r\\nB  1.000E+15 cm^-3\\r\\nPLOT\\r\\n\",\n  \"settings\": {\n    \"size\": \"Letter\",\n    \"dir\": \"landscape\",\n    \"margin\": 12,\n    \"font\": 9\n  },\n  \"dpi\": 300,\n  \"rows\": 5,\n  \"copies\": 2,\n  \"range\": {\n    \"first\": 1,\n    \"last\": 2\n  },\n  \"wrap\": false,\n  \"fixture\": {\n    \"source\": \"Captured print line and page boundary tests in tools/verify_print.py\",\n    \"expected\": \"Two original pages, two numbered copies; one old clipped line.\",\n    \"limit\": \"The simulated Win386 calls omit device access. Modern preview wraps at 80 columns.\"\n  }\n}\n",fileLimit:icePrintReportLimit,
  run:compareIcePrint,
  view(r){
   const t=labText;
@@ -81086,7 +81096,7 @@ iceAuditLab({
 
 'use strict';
 
-const iceAcceptanceLimit=360000;
+const iceAcceptanceLimit=500000;
 const iceAcceptanceKinds=['code','numerical','interface','hardware'];
 const iceAcceptancePlatforms=['portable','windows-x64','windows-arm64','linux-x64','linux-arm64','win386-emulated'];
 
@@ -81096,6 +81106,7 @@ async function verifyIceAcceptance(raw,signal){
  const {check,list,id,uniqueId}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
  const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
  const packet=read(raw,'acceptance',iceAcceptanceLimit);
+ check(new TextEncoder().encode(JSON.stringify(packet)).length<=360000,'size');
  check(packet.original==='ICECREM 4.3 Win386','original');
  const seen=new Set(),allowed={code:['automated','emulated'],numerical:['analytical','emulated','measured'],
   interface:['browser','native'],hardware:['measured']};
@@ -81170,7 +81181,7 @@ iceAuditLab({
 
 'use strict';
 
-const iceCorpusLimit=780000;
+const iceCorpusLimit=2000000;
 const iceCorpusLicenses=['CC0-1.0','MIT','Apache-2.0','CC-BY-4.0','LicenseRef-VLSI-distribution','NOASSERTION'];
 const iceCorpusBundle='VLSI.ice-corpus-bundle/1';
 
@@ -81181,6 +81192,7 @@ async function verifyIceCorpus(raw,signal){
  const hash=typeof module==='undefined'?passportSHA:require('./calculationPassport').passportSHA;
  const reader=typeof module==='undefined'?winRead:require('./winReader');
  const packet=read(raw,'corpus',iceCorpusLimit),seen=new Set(),entries=[],rows=[];
+ check(new TextEncoder().encode(JSON.stringify(packet)).length<=780000,'size');
  check(packet.original==='ICECREM 4.3 Win386','original');
  for(const [i,item] of list(packet.entries,1,80,'entries').entries()){
   signal?.throwIfAborted();
