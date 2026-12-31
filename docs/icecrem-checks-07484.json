@@ -1,0 +1,110 @@
+{
+  "format": "VLSI.icecrem-checks/1",
+  "groups": [
+    "routes",
+    "parser",
+    "watcom",
+    "windows",
+    "print"
+  ],
+  "originalSHA256": "40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae",
+  "kernelTextSHA256": "081177b7d27ae74b44173fcc61bd5c913126298cd340e73a36f02b204832119e",
+  "htmlSHA256": "2b9c6dbe36bd1fa61c1e06f3e6fa77115c2fd3e8bd3bed81d192c30592bd4245",
+  "results": [
+    {
+      "check": "historical",
+      "status": "passed",
+      "seconds": 17.453
+    },
+    {
+      "check": "experimental_profiles",
+      "status": "passed",
+      "seconds": 3.922
+    },
+    {
+      "check": "htii_route",
+      "status": "passed",
+      "seconds": 8.11
+    },
+    {
+      "check": "reader",
+      "status": "passed",
+      "seconds": 22.937
+    },
+    {
+      "check": "writer",
+      "status": "passed",
+      "seconds": 6.422
+    },
+    {
+      "check": "macro_records",
+      "status": "passed",
+      "seconds": 1.156
+    },
+    {
+      "check": "macoff",
+      "status": "passed",
+      "seconds": 3.157
+    },
+    {
+      "check": "fortran",
+      "status": "passed",
+      "seconds": 11.5
+    },
+    {
+      "check": "status_records",
+      "status": "passed",
+      "seconds": 34.515
+    },
+    {
+      "check": "status_lists",
+      "status": "passed",
+      "seconds": 5.735
+    },
+    {
+      "check": "windows",
+      "status": "passed",
+      "seconds": 1.687
+    },
+    {
+      "check": "doc_window",
+      "status": "passed",
+      "seconds": 3.094
+    },
+    {
+      "check": "print_window",
+      "status": "passed",
+      "seconds": 2.14
+    },
+    {
+      "check": "binary_archive",
+      "status": "passed",
+      "seconds": 1.891
+    },
+    {
+      "check": "print_device",
+      "status": "passed",
+      "seconds": 1.953
+    },
+    {
+      "check": "print",
+      "status": "passed",
+      "seconds": 14.516
+    },
+    {
+      "check": "print_job",
+      "status": "passed",
+      "seconds": 4.687
+    },
+    {
+      "check": "vector",
+      "status": "passed",
+      "seconds": 11.5
+    },
+    {
+      "check": "plotter_sheet",
+      "status": "passed",
+      "seconds": 41.188
+    }
+  ]
+}
