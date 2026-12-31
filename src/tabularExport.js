@@ -45,7 +45,14 @@ function* tabularChunks(header,rows,chunkRows=512,format='csv',eol='\r\n'){
  if(batch.length)yield {text:prefix+batch.join(eol),rows:count};
 }
 
-async function writeTabularRows({header,rows,format,chunkRows,name,signal,progress=()=>{},desktop}){
+function writeTabularRows({header,rows,format,chunkRows,name,signal,progress,desktop}){
+ const chunks=tabularChunks(header,rows,chunkRows,format);
+ const type=format==='tsv'?'text/tab-separated-values':'text/csv';
+ const limit=desktop?.beginTabularExport?tabularExportLimit:tabularFallbackLimit;
+ return writeExportChunks({chunks,format,name,signal,progress,desktop,type,limit});
+}
+
+async function writeExportChunks({chunks,format,name,signal,progress=()=>{},desktop,type,limit}){
  const native=!!desktop?.beginTabularExport;
  let id,finished=false,size=0,count=0;
  const parts=[],encode=new TextEncoder();
@@ -61,12 +68,12 @@ async function writeTabularRows({header,rows,format,chunkRows,name,signal,progre
    if(reply.cancelled)return {cancelled:true};
    id=reply.id;
   }
-  for(const payload of tabularChunks(header,rows,chunkRows,format)){
+  for(const payload of chunks){
    signal?.throwIfAborted();
    const bytes=encode.encode(payload.text);
    if(bytes.byteLength>1024*1024)throw new RangeError('export.chunk');
    size+=bytes.byteLength;
-   if(size>(native?tabularExportLimit:tabularFallbackLimit))throw new RangeError('export.size');
+   if(size>limit)throw new RangeError('export.size');
    if(native)requireSuccess(await desktop.appendTabularExport(id,bytes));
    else parts.push(bytes);
    count=payload.rows;progress({rows:count,bytes:size});
@@ -75,7 +82,7 @@ async function writeTabularRows({header,rows,format,chunkRows,name,signal,progre
   signal?.throwIfAborted();
   if(native)requireSuccess(await desktop.finishTabularExport(id));
   finished=true;
-  return {rows:count,bytes:size,blob:native?null:new Blob(parts,{type:format==='tsv'?'text/tab-separated-values':'text/csv'})};
+  return {rows:count,bytes:size,blob:native?null:new Blob(parts,{type})};
  }finally{
   if(id&&!finished)await desktop.cancelTabularExport(id).catch(()=>{});
   signal?.removeEventListener('abort',cancel);
