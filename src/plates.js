@@ -2,6 +2,12 @@
 Object.assign(strings,{
   platePrint:'Научная печать|Scientific printing|科学打印',plateSize:'Панель, мм|Panel, mm|图幅，毫米',plateRows:'Добавить таблицу узлов|Append node table|追加节点表',
   plateLegend:'Общая легенда|Shared legend|共用图例',platePen:'Показать перья HPGL|Preview HPGL pens|预览 HPGL 绘图笔',
+  penOpen:'Открыть PLT / DAT|Open PLT / DAT|打开 PLT / DAT',penBack:'К графику|Back to plot|返回图表',
+  penPaper:'Поворот листа RO|Apply sheet rotation (RO)|应用纸张旋转 (RO)',
+  penPreviewOnly:'Только просмотр. Файл не попадёт в печать.|Preview only. The file will not be printed.|仅预览，文件不会打印。',
+  penStrokes:'Штрихи|Strokes|笔画',penLabels:'Подписи|Labels|标签',
+  penError:'Не удалось прочитать лист HPGL ICECREM|Cannot read ICECREM HPGL sheet|无法读取 ICECREM HPGL 图纸',
+  penSize:'Предел просмотра — 512 КиБ и 16 000 штрихов и подписей|Preview limit is 512 KiB and 16,000 strokes and labels|预览上限为 512 KiB 和 16,000 个笔画与标签',
   plateOverflow:'Панель или подпись выходит за границу|Panel or label outside bounds|面板或标签超出边界',
   plateFit:'Проверка границ пройдена|Bounds check passed|边界检查通过',
   plateHint:'Выберите «Сохранить как PDF», масштаб 100 %, поля по умолчанию и отключите колонтитулы браузера. Встраивание шрифтов зависит от механизма печати. Вторая строка листа с графиками служит линейкой 50 мм.|Choose Save as PDF at 100% with default margins and browser headers off. Font embedding depends on the print engine. The second line is a 50 mm ruler.|选择另存为 PDF，100% 比例，默认页边距并关闭浏览器页眉页脚。字体嵌入取决于打印引擎。第二行为 50 毫米标尺。',
@@ -14,27 +20,117 @@ function runLabel(source,fs){
   add(source);for(const key of Object.keys(fs).sort()){add('\0'+key+'\0');add(fs[key])}
   return 'ICE-'+(h>>>0).toString(16).padStart(8,'0').toUpperCase();
 }
-function penPreview(text,weight){
-  const pattern=/LB([^\x03]*)\x03|(SP|PU|PD|PA|PR|IN|RO)\s*([^;]*);/gi;
-  let x=0,y=0,pen=1,down=false,relative=false,angle=0,lines='',l=0,r=1,t=0,b=1;
-  for(const m of text.matchAll(pattern)){
-    const color=colors[(Math.max(1,pen)-1)%colors.length];
-    if(m[1]!=null){
-      lines+='<text x="'+x+'" y="'+(-y)+'" fill="'+color+'" font-size="104">'+esc(m[1].trim())+'</text>';continue;
+const penFileLimit=512*1024;
+function penPreview(text,weight,paper=false){
+  if(text.length>penFileLimit)throw RangeError('penSize');
+  // The archived plotter uses bare CR/LF for DI and ETX for LB, even inside a line.
+  const record=/\s*(?:\x1b\.P1:|LB([^\x03]*)\x03;?|(SP|PU|PD|PA|PR|IN|RO|DI)([^;\r\n]*)(?:;|(?=[\r\n]|$)))/iy;
+  let x=0,y=0,pen=1,down=false,relative=false,angle=0,direction=0;
+  let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity,strokes=0,labels=0;
+  const lines=[];
+  function point(a,c){
+    if(!paper)return [a,-c];
+    switch(angle){
+      case 90:return [-c,-a];
+      case 180:return [-a,c];
+      case 270:return [c,a];
+      default:return [a,-c];
     }
+  }
+  function include(u,v){
+    l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v);
+  }
+  function add(markup){
+    if(lines.length>=16000)throw RangeError('penSize');
+    lines.push(markup);
+  }
+  function label(value,color){
+    const [u,v]=point(x,y),degrees=-direction-(paper?angle:0);
+    const radians=degrees*Math.PI/180,width=value.length*64;
+    include(u,v);include(u+width*Math.cos(radians),v+width*Math.sin(radians));
+    const rotate=degrees?' transform="rotate('+degrees+' '+u+' '+v+')"':'';
+    add('<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="104" font-family="monospace" style="white-space:pre"'+rotate+'>'+esc(value)+'</text>');
+    labels++;
+  }
+  text=text.trimEnd();
+  while(record.lastIndex<text.length){
+    const m=record.exec(text);
+    if(!m)throw SyntaxError('HPGL');
+    const color=colors[(Math.max(1,pen)-1)%colors.length];
+    if(m[1]!=null){if(pen)label(m[1].trimEnd(),color);continue}
+    if(!m[2])continue;
     const cmd=m[2].toUpperCase(),v=m[3].trim().split(/[\s,]+/).filter(Boolean).map(Number);
-    if(!v.every(Number.isFinite))continue;
-    if(cmd==='IN'){x=y=angle=0;pen=1;relative=down=false;continue}
+    if(!v.every(n=>Number.isFinite(n)&&Math.abs(n)<=1e6))throw SyntaxError('HPGL');
+    if(cmd==='IN'){x=y=angle=direction=0;pen=1;relative=down=false;continue}
     if(cmd==='SP'){pen=Math.trunc(v[0]||0);continue}
-    if(cmd==='RO'){angle=v[0]||0;continue}
+    if(cmd==='RO'){
+      angle=v[0]||0;
+      if(![0,90,180,270].includes(angle))throw SyntaxError('RO');
+      continue;
+    }
+    if(cmd==='DI'){
+      if(v.length&&(v.length!==2||(!v[0]&&!v[1])))throw SyntaxError('DI');
+      direction=v.length?Math.atan2(v[1],v[0])*180/Math.PI:0;
+      continue;
+    }
+    if(v.length%2)throw SyntaxError(cmd);
     if(cmd==='PA'||cmd==='PR')relative=cmd==='PR';else down=cmd==='PD';
     for(let i=1;i<v.length;i+=2){
       const a=v[i-1]+(relative?x:0),c=v[i]+(relative?y:0);
-      if(down&&pen)lines+='<path data-pen="'+pen+'" stroke="'+color+'" stroke-width="'+weight*40+'" d="M'+x+' '+(-y)+'L'+a+' '+(-c)+'"/>';
-      x=a;y=c;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,-y);b=Math.max(b,-y);
+      if(down&&pen){
+        const start=point(x,y),end=point(a,c);
+        include(...start);include(...end);
+        add('<path data-pen="'+pen+'" stroke="'+color+'" stroke-width="'+weight*40+'" d="M'+start.join(' ')+'L'+end.join(' ')+'"/>');
+        strokes++;
+      }
+      x=a;y=c;
     }
   }
-  return '<svg viewBox="'+[l-160,t-180,r-l+410,b-t+340].join(' ')+'" data-ro="'+angle+'">'+lines+'</svg>';
+  if(!lines.length)throw SyntaxError('HPGL');
+  const box=[l-160,t-160,r-l+320,b-t+320].join(' ');
+  return '<svg viewBox="'+box+'" data-ro="'+angle+'" data-strokes="'+strokes+'" data-labels="'+labels+'">'+lines.join('')+'</svg>';
+}
+function connectPenPreview(plots){
+  const file=$('penFile'),preview=$('penPreview'),status=$('penStatus'),back=$('penBack');
+  let archive=null;
+  function showError(reason){
+    preview.replaceChildren();
+    status.textContent=tr(reason.message==='penSize'?'penSize':'penError');
+  }
+  function render(){
+    if(!$('pens').open)return;
+    const index=[0,1,2,3].map(i=>$('panel'+i).value).find(s=>s!=='');
+    const plot=plots[index];
+    if(!archive&&!plot){preview.replaceChildren();status.textContent='';return}
+    try{
+      const source=archive?archive.text:plot.hpgl||hpgl(plot,[plot]);
+      const weight=Math.min(2,Math.max(.05,Number($('penWidth').value)));
+      preview.innerHTML=penPreview(source,weight,$('penPaper').checked);
+      const {strokes,labels,ro}=preview.firstElementChild.dataset;
+      const name=archive?archive.name+' · '+tr('penPreviewOnly'):'#'+(Number(index)+1);
+      status.textContent=[name,tr('penStrokes')+' '+strokes,tr('penLabels')+' '+labels,'RO '+ro+'°'].join(' · ');
+    }catch(error){showError(error)}
+  }
+  $('penOpen').onclick=()=>file.click();
+  file.onchange=async()=>{
+    const selected=file.files[0];
+    if(!selected)return;
+    back.hidden=false;
+    archive=null;
+    preview.replaceChildren();status.textContent='';
+    try{
+      if(selected.size>penFileLimit)throw RangeError('penSize');
+      const bytes=new Uint8Array(await selected.arrayBuffer());
+      if(!file.isConnected||file.files[0]!==selected)return;
+      archive={name:selected.name,text:decodeIceFile(bytes)};
+      render();
+    }catch(error){if(file.isConnected&&file.files[0]===selected)showError(error)}
+  };
+  back.onclick=()=>{file.value='';archive=null;back.hidden=true;render()};
+  back.hidden=true;
+  $('pens').ontoggle=render;
+  $('pens').onchange=e=>{e.stopPropagation();if(e.target!==file)render()};
+  return render;
 }
 function platePanel(r,ordinal,group){
   const x0=r.window?.[0]??0,x1=r.window?.[1]??r.x.at(-1),lo=group.top-group.decades;
@@ -61,18 +157,16 @@ function scientificPrint(){
   dialog(tr('platePrint'),'<div class="scienceLab" id="plateLab"><div class="measureTools">'+sel+'</div><div class="measureTools"><label>'+tr('gridPlate')+'<select id="plateCols"><option>2</option><option>1</option></select></label>'+
     '<label>'+tr('plateSize')+'<input id="panelW" type="number" min="40" max="280" value="90"> × <input id="panelH" type="number" min="38" max="280" value="82"></label>'+
     checkBox('plateLegend',tr('plateLegend'),true)+checkBox('plateRows',tr('plateRows'),false)+btn('emitPlate','printNow',true)+'</div>'+
-    '<details id="pens"><summary>'+tr('platePen')+'</summary><label>'+tr('penWidth')+' <input id="penWidth" type="number" value=".35" min=".05" max="2" step=".05"></label><div id="penPreview"></div></details>'+
+    '<details id="pens"><summary>'+tr('platePen')+'</summary><div class="measureTools"><label>'+tr('penWidth')+' <input id="penWidth" type="number" value=".35" min=".05" max="2" step=".05"></label>'+
+    checkBox('penPaper',tr('penPaper'))+btn('penOpen','penOpen')+'<input id="penFile" type="file" accept=".dat,.plt,.hpgl" hidden>'+btn('penBack','penBack')+
+    '</div><small role="status" id="penStatus"></small><div id="penPreview"></div></details>'+
     '<small>'+tr('plateHint')+'</small><div id="plateStatus" role="status"></div><div id="plateWindow"></div></div>');
   for(let j=0;j<4;j++)$('panel'+j).value=plots[j]?j:'';
   const cfg=printSettings;
   const dims=cfg.size==='Letter'?[215.9,279.4]:cfg.size==='A3'?[297,420]:[210,297];
   if(cfg.dir==='landscape')dims.reverse();
   const [width,height]=dims.map(v=>v-2*cfg.margin-1);
-  function pens(){
-    if(!$('pens').open)return;
-    const r=plots[Number($('panel0').value)];
-    $('penPreview').innerHTML=penPreview(r.hpgl||hpgl(r,[r]),Math.min(2,Math.max(.05,Number($('penWidth').value))));
-  }
+  const pens=connectPenPreview(plots);
   function refresh(){
     const cols=Number($('plateCols').value),w=Number($('panelW').value),h=Number($('panelH').value);
     const list=[0,1,2,3].map(i=>$('panel'+i).value).filter(s=>s!=='').map(i=>plots[+i]);
@@ -99,7 +193,7 @@ function scientificPrint(){
     $('emitPlate').disabled=bad;
     pens();
   }
-  $('pens').ontoggle=pens;$('plateLab').onchange=refresh;
+  $('plateLab').onchange=refresh;
   $('emitPlate').onclick=async()=>{
     await document.fonts.ready;refresh();
     if($('emitPlate')?.disabled)return;
