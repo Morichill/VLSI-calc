@@ -1,0 +1,162 @@
+[
+  {
+    "name": "constant",
+    "count": 107,
+    "digest": "073040528e0b7dc4e3ec0290b448f9b3b59346392901ba35e5d1f536a925f630"
+  },
+  {
+    "name": "active first",
+    "count": 107,
+    "digest": "c935d8495069aa327094c241efdf055094dd436c15f32c1c17a52262305d85f7"
+  },
+  {
+    "name": "prefix",
+    "count": 107,
+    "digest": "2e09113488078b97416b2b8ede05920e8778f18232073698f88813176a60f7cd"
+  },
+  {
+    "name": "mixed case",
+    "count": 107,
+    "digest": "6d457819452fc0016659d1f4a8a897839f39f8b9c2fcf71972318a1f7f22d469"
+  },
+  {
+    "name": "oxide",
+    "count": 185,
+    "digest": "a38eb6282f6f528cd710c68bf55f71dbdf4080d196c6486b0540ff1e62bcbab7"
+  },
+  {
+    "name": "no terminator",
+    "count": 107,
+    "digest": "75cba33c0a6b600b12a964b97dd1505ec23a69585a1b0f49039a038364ff398f"
+  },
+  {
+    "name": "active clamp",
+    "count": 185,
+    "digest": "0cd315e2acd0cdb1878c1ffa4e560951248d8960590eb0c15825c5136f30f327"
+  },
+  {
+    "name": "active order",
+    "count": 365,
+    "digest": "5d24efcbc962a76a7b6f71bfe8f7283d9580cc818b987b907fc05d7c21d6cd7d"
+  },
+  {
+    "name": "repeated total",
+    "count": 107,
+    "digest": "dd39f7b0a8b2d809e9bbb4bfb0cb3909aeb0bf7388a74a2ebe22a91aa52dd792"
+  },
+  {
+    "name": "repeated active",
+    "count": 185,
+    "digest": "0d4de4aad082107e5833ec52f299604b0ba05c1e3a790295b644a757272a3f6a"
+  },
+  {
+    "name": "single",
+    "count": 105,
+    "digest": "58ce86419e8f1a3ac92b1175c5445a1280978ade5577e3c84c42298ea1a6d374"
+  },
+  {
+    "name": "short exponent",
+    "count": 107,
+    "digest": "d81d33d8bf3d5cb579648c6ff70ea4cb3da4413b76f9366927733786d71bd852"
+  },
+  {
+    "name": "repeat field",
+    "count": 105,
+    "digest": "4fe6fba0ea5f26fe10e75c9c815054d7a795b6ce9d0a6da18d625a6612c5487b"
+  },
+  {
+    "name": "termination by x",
+    "count": 107,
+    "digest": "e4efe131cdaa6589fa76e07b190cbb05a0903bc966e4ba9c941649cd7adeb66b"
+  },
+  {
+    "name": "termination by y",
+    "count": 107,
+    "digest": "2e09113488078b97416b2b8ede05920e8778f18232073698f88813176a60f7cd"
+  },
+  {
+    "name": "tail",
+    "count": 105,
+    "digest": "257f04a96e3bdd84df3c8934fe2a921ce4a9ba6f1253fb41e020288344ce2677"
+  },
+  {
+    "name": "last position repeated",
+    "count": 105,
+    "digest": "903ec6bbbde67f3082a3fed922bc23f3f48c0b8c368ad8d284511502273a30f5"
+  },
+  {
+    "name": "constant HTII",
+    "count": 57,
+    "digest": "f3cde0a3cde97e56326596a2dbaed160df663ea98a87aa049de1b31c6a2ac88d"
+  },
+  {
+    "name": "decreasing HTII",
+    "count": 57,
+    "digest": "3ee95d23b4691b96571215b43bfa3ca626d1342bced53969fd88c8a1b79a8372"
+  },
+  {
+    "name": "first HTII",
+    "count": 57,
+    "digest": "3ee95d23b4691b96571215b43bfa3ca626d1342bced53969fd88c8a1b79a8372"
+  },
+  {
+    "name": "film HTII",
+    "count": 56,
+    "digest": "b33c550635fbae563028fbfbd10e54f81167320d4fc725cb122141bcb771a87c"
+  },
+  {
+    "name": "active HTII",
+    "count": 56,
+    "digest": "ed40f9e08f4fc49f5c21fafe88bc4de534ac01c9e86ea92351ae8f1646e1fb7f"
+  },
+  {
+    "name": "reference repeated",
+    "count": 22,
+    "digest": "d4dc92d09c7b0d36015ec37d15566a86bc7660a03a5f956ced001b1e744426c1"
+  },
+  {
+    "name": "archived output",
+    "count": 1609,
+    "digest": "71d452f7580e81d542104c4da54a6d5e26473846bd901f7ec6229da671cb6d08"
+  },
+  {
+    "name": "archived Al",
+    "count": 797,
+    "digest": "d30cdf12e1c8ade7e4f7df9202f9f3d15cae3b22463b467c7eb2e596eb040753"
+  },
+  {
+    "name": "archived Al pair",
+    "count": 78,
+    "digest": "7b2afda8d3778030d501e162cd4795e057b59c627b353eb69c1bfa01271cfdc0"
+  },
+  {
+    "name": "archived P",
+    "count": 105,
+    "digest": "57334f70ae47f370e096e2e3a4d396067141ad10dd29306cac88d5d71e874957"
+  },
+  {
+    "name": "archived curves",
+    "count": 432,
+    "digest": "f95cd47373d8fbb28d15dda1a9e5eada827561f7ef08fb1913df3a817c168a8e"
+  },
+  {
+    "name": "unknown",
+    "error": "* Unrecognizable element found in line 5 of the data file"
+  },
+  {
+    "name": "ambiguous",
+    "error": "* Unambiguous element declaration found in line 5 of the data file"
+  },
+  {
+    "name": "empty",
+    "error": "* Insufficient doping information in line 6 of the data file"
+  },
+  {
+    "name": "decreasing depth",
+    "error": "* Position values are not given in ascending order in line 8 of the data file"
+  },
+  {
+    "name": "no data",
+    "error": "* End of file (EOF) dected while reading line 5 of the data file"
+  }
+]

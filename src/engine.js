@@ -24,10 +24,10 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   let plotStyle={},report={},line=1, p={}, title='', reference='', decades=4, metadata=[], mode='TOTAL', grid=null;
   if(io)io.runtimeStop=message=>fail('MODEL',message);
   function fail(code,info=''){throw Error([line,code,info].join('|'))}
-  function element(s){
+  function element(s,context=''){
     const key=String(s).toLowerCase().replace('aluminum','aluminium');
     const id=names.findIndex((n,i)=>n===key||symbols[i].toLowerCase()===key);
-    if(id<1)fail('ELEMENT',s);
+    if(id<1)fail('ELEMENT',s+context);
     return id;
   }
   function check(keys){
@@ -56,24 +56,42 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(cache.has(key))return cache.get(key);
     if(!Object.hasOwn(files,key))fail('FILE',key);
     const rows=files[key].split(/\r\n?|\n/);
-    const oxide=Math.fround(Number(rows[3]?.replace(/[dD]/g,'e'))), curves=[];
-    if(!Number.isFinite(oxide)||oxide<0)fail('PROFILE',key);
+    const invalid=index=>fail('PROFILE',key+' #'+(index+1));
+    function record(index,pair=false){
+      try{return io.profileRecord(rows[index],pair)}
+      catch{invalid(index)}
+    }
+    const oxide=record(3),curves=[];
+    if(!Number.isFinite(oxide)||oxide<0)invalid(3);
+    // DLMESS compares each REAL*4 coordinate separately with [0x5bfdd].
+    const end=Math.fround(9.9e29);
     let curve;
     for(let j=4;j<rows.length;j++){
       const row=rows[j].trim();
       if(!row)continue;
       if(/^[a-z]/i.test(row)){
-        const [s,kind]=row.toLowerCase().split(/\s+/);
-        curve={id:element(s),active:kind==='active',x:[],y:[]};
+        if(curve&&!curve.x.length)invalid(j);
+        // UCASE / CHABND remove ACTIVE before resolving a unique element prefix.
+        // Keep accepting the explicit "total" label used by Studio projects.
+        const label=row.toLowerCase(),active=label.includes('active');
+        const name=label.replace('active',' ').trim().replace(/\s+total$/,'');
+        const matches=names.slice(1,7).filter(n=>n.startsWith(name));
+        const id=element(matches.length===1?matches[0]:name,' · '+key+' #'+(j+1));
+        if(id>6)invalid(j);
+        curve={id,active,x:[],y:[]};
         curves.push(curve);continue;
       }
-      const values=row.replace(/[dD]/g,'e').split(/[,\s]+/).map(Number);
-      const [x,y]=values;
-      if(x>=1e29&&y>=1e29){curve=null;continue}
-      if(!curve||values.length!==2||!(x>=0&&x<=1e6&&y>=0&&y<=1e25)||Math.fround(x)<curve.x.at(-1))fail('PROFILE',key+' #'+(j+1));
-      curve.x.push(Math.fround(x));curve.y.push(Math.fround(y));
+      const [x,y]=record(j,true);
+      if(!Number.isFinite(x)||!Number.isFinite(y))invalid(j);
+      if(x>=end||y>=end||(x>=1e29&&y>=1e29)){
+        if(!curve?.x.length)invalid(j);
+        curve=null;continue;
+      }
+      if(!curve||!(x>=0&&x<=1e6&&y>=0&&y<=1e25)||x<curve.x.at(-1))invalid(j);
+      curve.x.push(x);curve.y.push(y);
     }
-    if(!curves.length||curves.some(c=>!c.x.length||c.id>6))fail('PROFILE',key);
+    if(!curves.length)invalid(4);
+    if(curve&&!curve.x.length)invalid(rows.length-Number(rows.at(-1)===''));
     const result={oxide,curves,notes:rows.slice(0,3)};
     cache.set(key,result);
     return result;
@@ -110,17 +128,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       return;
     }
     if(mode==='load: experimental profiles'){load(p.FILE);grid={dx:mesh().dx,max:fp(0x74994)};return}
-    if(mode==='load: profiles for high-temperature ii'){
-      if(profile(p.FILE).curves.length!==1)fail('PROFILE',key);
-      const backup=I.slice(0x6d5c0/4,0x75410/4);
-      load(p.FILE);
-      const {no,n}=mesh(),id=ip(0x749ac),ox=fp(0x74978),depth=fp(0x74994),buffer=F.slice(0x6f820/4,0x6f820/4+n);
-      I.set(backup,0x6d5c0/4);
-      F.set(buffer,0x6dee0/4);
-      fp(0x6e520,depth);fp(0x6e524,ox);fp(0x6e528,1/fp(0x68a74));
-      ip(0x6e530,id);ip(0x6e534,no);ip(0x6e538,n);ip(0x6e540,1);
-      return;
-    }
+    if(mode==='load: profiles for high-temperature ii')return loadHighTemperature(p.FILE);
     const routine={
       'save: internal status file':'DSSTAT','load: internal status file':'DLSTAT',
       'save: philips device interface':'DEVINT',
@@ -286,14 +294,62 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(grid.max<=fp(0x74978)+2*grid.dx)fail('GRID');
     call('GRID');mesh();
   }
+  // DLMESS 302bb..3056e. Its grid is monotone, so each input interval is
+  // visited at most once. Retain the REAL*4 stores before interpolation.
+  function sampleProfile(curve,grid){
+    const {x,y}=curve,{n,no,ox,dx}=grid;
+    const last=x.length-1,values=new Float32Array(n);
+    const step=Math.fround(dx),origin=Math.fround(ox-(no+1)*step);
+    const oxideStep=Math.fround(ox/(no+.5));
+    const log=j=>Math.fround(Math.log(Math.max(1,y[j])));
+    let right=1;
+    function sample(d){
+      if(d<=x[0]||!last)return Math.exp(log(0));
+      if(d>=x[last]){
+        if(log(last)>=log(last-1))return Math.exp(log(last));
+        if(x[last]===x[last-1])return 0;
+        right=last;
+      }else{
+        while(x[right]<d)right++;
+      }
+      const upper=log(right);
+      const slope=(log(right-1)-upper)/(x[right-1]-x[right]);
+      return Math.exp(slope*(d-x[right])+upper);
+    }
+    for(let i=0;i<n;i++){
+      const d=Math.fround(i<no?(i+.5)*oxideStep:origin+(i+1)*step);
+      values[i]=sample(d);
+    }
+    return values;
+  }
+  function loadHighTemperature(file){
+    // DLMESS mode 2 uses only the first curve on the current grid. Its oxide
+    // thickness is retained independently for the HTII compatibility check.
+    const {curves:[curve],oxide}=profile(file);
+    const grid=mesh(),values=sampleProfile(curve,grid);
+    const ratio=fp(0x68a74),sign=ip(0x6978c+curve.id*4);
+    for(let i=0;i<grid.n;i++)fp(0x6dee0+4*i,sign*values[i]/(i<grid.no?ratio:1));
+    fp(0x6e520,fp(0x74994));fp(0x6e524,Math.max(fp(0x68a7c),Math.fround(oxide*ratio)));fp(0x6e528,1/ratio);
+    ip(0x6e530,curve.id);ip(0x6e534,grid.no);ip(0x6e538,grid.n);ip(0x6e540,1);
+  }
   function load(file){
     const {curves,oxide}=profile(file);
+    // DLMESS mode 1 retains the first total and first active curve for
+    // each element, in declaration order. Reference plots keep all curves.
+    const groups=new Map();
+    let last=0;
+    for(const c of curves){
+      if(!groups.has(c.id))groups.set(c.id,{});
+      const group=groups.get(c.id),key=c.active?'active':'total';
+      if(group[key])continue;
+      group[key]=c;
+      last=Math.max(last,c.x.at(-1));
+    }
     if(!profileAlreadyReset)call('RESTTL');
     // DLMESS 2fe27..30099. Preserve the preceding grid's spacing as far
     // as possible, expanding it to fit all the input points.
     const ratio=fp(0x68a74), consumed=Math.max(fp(0x68a7c),Math.fround(oxide*ratio));
     const dx=Math.fround((fp(0x74994)-consumed)/(ip(0x749a4)-ip(0x749a0)-.5));
-    const last=Math.max(...curves.map(c=>c.x.at(-1)));
     const depth=Math.max(fp(0x74994),Math.fround(last-oxide+consumed));
     const length=Math.fround(depth-consumed);
     if(!(dx>0))fail('GRID');
@@ -302,37 +358,22 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     ip(0x749a0,clampOx(nodes*(consumed/ratio)/(length+consumed/ratio)));
     ip(0x749a4,nodes);fp(0x74994,depth);fp(0x74978,consumed);
     fp(0x6dc00,Math.max(fp(0x6dc00),depth));
-    const {x,no,ox,dx:spacing}=mesh(), seen=new Set();
-    const siliconStep=Math.fround(spacing),origin=Math.fround(ox-(no+1)*siliconStep);
-    const oxideStep=Math.fround(ox/(no+.5));
-    for(const c of curves){
-      if(c.active&&curves.some(r=>r.id===c.id&&!r.active))continue;
-      if(seen.has(c.id))fail('DUP',symbols[c.id]);
-      const slot=seen.size; seen.add(c.id);
-      ip(0x749a8,slot+1);ip(0x749ac+4*slot,c.id);
-      const active=curves.find(r=>r.id===c.id&&r.active);
+    const target=mesh();
+    let slot=0;
+    ip(0x749a8,groups.size);
+    for(const [id,group] of groups){
+      const active=group.active&&sampleProfile(group.active,target);
+      const total=group.total?sampleProfile(group.total,target):active;
+      const sign=ip(0x6978c+id*4);
+      ip(0x749ac+4*slot,id);
       ip(0x6d5c0+slot*4,active?1:0);
-      // DLMESS 302bb..3056e, log interpolation and decreasing tail.
-      function sample(r,d){
-        const log=j=>Math.fround(Math.log(Math.max(1,Math.fround(r.y[j]))));
-        let a=0,b=r.x.length;
-        while(a<b){const mid=(a+b)>>1;if(r.x[mid]<d)a=mid+1;else b=mid}
-        if(!a||r.x.length===1)return Math.exp(log(0));
-        if(a===r.x.length){
-          a--;
-          if(log(a)>=log(a-1))return Math.exp(log(a));
-          if(r.x[a]===r.x[a-1])return 0;
-        }
-        const w=(d-r.x[a-1])/(r.x[a]-r.x[a-1]);
-        return Math.exp(log(a-1)*(1-w)+log(a)*w);
+      fp(0x74320+slot*4,1/ratio);
+      for(let i=0;i<target.n;i++){
+        const offset=slot*1600+4*i;
+        fp(0x6f820+offset,sign*total[i]/(i<target.no?ratio:1));
+        fp(0x71da0+offset,i<target.no||!active?0:sign*Math.min(total[i],active[i]));
       }
-      const sign=ip(0x6978c+c.id*4);
-      x.forEach((_,i)=>{
-        const d=Math.fround(i<no?(i+.5)*oxideStep:origin+(i+1)*siliconStep);
-        const total=Math.fround(sample(c,d));
-        fp(0x6f820+slot*1600+4*i,sign*total/(i<no?ratio:1));
-        fp(0x71da0+slot*1600+4*i,i<no||!active?0:sign*Math.min(total,sample(active,d)));
-      });
+      slot++;
     }
   }
   function electrical(no,n,curves){

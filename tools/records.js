@@ -434,6 +434,29 @@ const io=(()=>{
   // A slash stops only this statement and null fields leave memory intact.
   let remaining,repeated;
   const listToken=/(?:(\d+)\*)?([^,\s/]*)/y;
+  function listField(row,offset){
+    while(offset<row.length&&/\s/.test(row[offset]))offset++;
+    listToken.lastIndex=offset;
+    const [,repeat,token]=listToken.exec(row);
+    const count=repeat===undefined?1:Number(repeat);
+    if(count<1||count>2147483647)bad();
+    let next=listToken.lastIndex;
+    if(token)while(next<row.length&&/\s/.test(row[next]))next++;
+    if(row[next]===',')next++;
+    return {token,count,next};
+  }
+  // DLMESS reads a single REAL for the oxide, then two per data record.
+  // Ignore trailing columns and never expand repetitions into arrays.
+  function profileRecord(row,pair){
+    const first=listField(row,0);
+    if(!first.token)bad();
+    const x=Math.fround(listValue(6,first.token));
+    if(!pair)return x;
+    if(first.count>1)return [x,x];
+    const second=listField(row,first.next);
+    if(!second.token)bad();
+    return [x,Math.fround(listValue(6,second.token))];
+  }
   function listInput(type){
     if(remaining>0){
       remaining--;
@@ -445,16 +468,11 @@ const io=(()=>{
       while(col<row.length&&/\s/.test(row[col]))col++;
       if(col===row.length){index++;col=0;continue}
       if(row[col]==='/')return null;
-      listToken.lastIndex=col;
-      const [,count,token]=listToken.exec(row);
-      col=listToken.lastIndex;
-      if(token)while(col<row.length&&/\s/.test(row[col]))col++;
-      if(row[col]===',')col++;
+      const {token,count,next}=listField(row,col);
+      col=next;
       const value=listValue(type,token);
-      if(count!==undefined){
-        const n=Number(count);
-        if(n<1||n>2147483647)bad();
-        remaining=n-1;
+      if(count>1){
+        remaining=count-1;
         repeated={token,type,value};
       }
       return value;
@@ -685,8 +703,8 @@ const io=(()=>{
   return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cSprintf,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false,recordWidth=0){
     io.plot=plot;
     listWidth=recordWidth;
-    rows=text===undefined?[]:text.split(/\r?\n/);
+    rows=text===undefined?[]:text.split(/\r\n?|\n/);
     index=col=format=internal=ios=0;
     B.fill(32,0x69639,0x6964a);
-  },text:()=>rows.join('\r\n')+'\r\n'};
+  },profileRecord,text:()=>rows.join('\r\n')+'\r\n'};
 })();
