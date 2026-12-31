@@ -1,0 +1,24 @@
+{
+  "format": "VLSI.ice-print/1",
+  "source": "ICECREM 4.3 PrintPrint_",
+  "text": "12345678901234567890123456789012345678901234567890123456789012345678901234567890 trailing\r\nSample: Si-17\r\nБГУ. Кремний\r\nB  1.000E+15 cm^-3\r\nPLOT\r\n",
+  "settings": {
+    "size": "Letter",
+    "dir": "landscape",
+    "margin": 12,
+    "font": 9
+  },
+  "dpi": 300,
+  "rows": 5,
+  "copies": 2,
+  "range": {
+    "first": 1,
+    "last": 2
+  },
+  "wrap": false,
+  "fixture": {
+    "source": "Captured print line and page boundary tests in tools/verify_print.py",
+    "expected": "Two original pages, two numbered copies; one old clipped line.",
+    "limit": "The simulated Win386 calls omit device access. Modern preview wraps at 80 columns."
+  }
+}

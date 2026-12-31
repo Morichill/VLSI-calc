@@ -293,10 +293,9 @@ function winProof(file){
     if(!valid)return;
     queue=winQueue(job,first,last,copies,$('winActual').checked);previewTrace();
     $('winOrder').textContent=labText('Листов|Sheets|张')+' '+queue.length+' · '+labText('Строк на последнем|Rows on last|末页行数')+' '+queue.at(-1).rows;
-    const {font,step,inset,contentWidth,margin,width,height}=layout;
-    const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
+    const {margin,width,height}=layout;
     sheets=queue.map(({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
-    const pages=sheets.map(text=>'<pre class="winPage" style="'+style+'">'+esc(text)+'</pre>');
+    const pages=winPageMarkup(layout,sheets);
     markup=pages.join('');
     $('winPreview').innerHTML=pages.map(html=>'<div class="winPhysical" style="width:'+width+'mm;height:'+height+'mm;padding:'+margin+'mm"><div class="winBoundary">'+html+'</div></div>').join('');
     zoom();
@@ -366,6 +365,10 @@ function winProof(file){
   $('winBuffer').onclick=()=>download(file.name+'.win386.bin',winBuffer(job),'application/octet-stream');
   $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
   $('winPrint').onclick=()=>{if(!cancelled&&markup)printSheet(markup,true,s)};
+}
+function winPageMarkup({font,step,inset,contentWidth},sheets){
+ const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
+ return sheets.map(text=>'<pre class="winPage" style="'+style+'">'+esc(text)+'</pre>');
 }
 function printSheet(html,legacy=false,s=printSettings){
   const size=s.size==='Tractor'?'241.3mm 279.4mm':s.size+' '+s.dir;

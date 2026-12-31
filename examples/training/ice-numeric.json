@@ -1,0 +1,59 @@
+{
+  "format": "VLSI.ice-numeric/1",
+  "original": "ICECREM 4.3 Win386",
+  "image": "fc4321fee3d7b59fd36b22f69570c3f957dd8861cc5c95a77c467b4a173e5dea",
+  "procedure": "OXID1",
+  "recipe": "GRID DXSI=.01 XMAX=3\nSUBSTR ORNT=100 ELEM=Boron CONC=1e15\nOXIDIZE MODE=\"Wet oxidation\" TEMP=1000 TIME=20 PRES=2\n",
+  "args": {
+    "temperatureC": 1000,
+    "durationMin": 20,
+    "pressureBar": 2
+  },
+  "tolerance": {
+    "relative": 0,
+    "absolute": {
+      "um": 0,
+      "1": 0,
+      "min": 0
+    }
+  },
+  "points": [
+    {
+      "step": 1,
+      "address": "0x74978",
+      "unit": "um",
+      "storage": "f32",
+      "reference": 0.13893833756446838,
+      "actual": 0.13893833756446838
+    },
+    {
+      "step": 1,
+      "address": "0x749a0",
+      "unit": "1",
+      "storage": "i32",
+      "reference": 32,
+      "actual": 32
+    },
+    {
+      "step": 1,
+      "address": "0x749a4",
+      "unit": "1",
+      "storage": "i32",
+      "reference": 331,
+      "actual": 331
+    },
+    {
+      "step": 1,
+      "address": "0x69a88",
+      "unit": "min",
+      "storage": "f32",
+      "reference": 2.0,
+      "actual": 2.0
+    }
+  ],
+  "fixture": {
+    "source": "Original OXID1 wet reference from tests/oxid1.json, tools/verify_oxid1.py",
+    "expected": "Four exact reference words; perturb a REAL*4 within rounding or change an integer word.",
+    "limit": "Raster, hardware, and physical measurement acceptance are outside this numerical comparison."
+  }
+}

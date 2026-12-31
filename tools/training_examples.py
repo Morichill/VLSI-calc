@@ -24,4 +24,8 @@ TRAINING_EXAMPLES = (
     "examples/training/ice-lexical.json",
     "examples/training/ice-syntax.json",
     "examples/training/ice-macro-trace.json",
+    "examples/training/ice-recording.json",
+    "examples/training/ice-binary-archive.json",
+    "examples/training/ice-numeric.json",
+    "examples/training/ice-print-audit.json",
 )

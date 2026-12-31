@@ -9,6 +9,7 @@ const {pathToFileURL}=require('node:url');
 const {randomUUID}=require('node:crypto');
 const {runExternalJob}=require('./externalRun.cjs');
 const {openAtomicExport}=require('./atomicExport.cjs');
+const {printPdfHtml}=require('./printPdf.cjs');
 const url=pathToFileURL(path.join(__dirname,'ICECREM.html')).href;
 app.setName('VLSI Studio');
 app.setAppUserModelId('Morichill.VLSIStudio');
@@ -95,6 +96,29 @@ function tabularExportHandlers(){
  });
 }
 function installReceiptHandler(){
+ let printing=false;
+ ipcMain.handle('vlsi-print-pdf',async(event,packet)=>{
+  if(!trustedSheet(event)||printing)throw new Error('print.pdf.unavailable');
+  const html=printPdfHtml(packet);
+  printing=true;let window,writer;
+  try{
+   const choice=await dialog.showSaveDialog(primary,{defaultPath:'win386-print.pdf',filters:[{name:'PDF',extensions:['pdf']}]});
+   if(choice.canceled||!trustedSheet(event))return {saved:false};
+   window=new BrowserWindow({show:false,webPreferences:{sandbox:true,javascript:false}});
+   window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+   window.webContents.on('will-navigate',e=>e.preventDefault());
+   await window.loadURL('data:text/html;base64,'+Buffer.from(html).toString('base64'));
+   const pdf=await window.webContents.printToPDF({preferCSSPageSize:true});
+   const destination=choice.filePath;
+   writer=await openAtomicExport(destination);
+   for(let i=0;i<pdf.length;i+=65536)await writer.append(pdf.subarray(i,i+65536));
+   await writer.finish();
+   return {saved:true};
+  }finally{
+   window?.destroy();
+   try{await writer?.abort()}finally{printing=false}
+  }
+ });
  ipcMain.handle('vlsi-diagnostics',event=>{
   if(!trustedSheet(event))throw new Error('diagnostics.unavailable');
   return {version:app.getVersion(),platform:process.platform==='win32'?'windows':'linux',

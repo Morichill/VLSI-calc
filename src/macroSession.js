@@ -17,9 +17,11 @@ function readSession(raw){
  return state;
 }
 function recState(){return docs[active].session??={log:[]}}
-function recLog(action,before,after,count){
+function recLog(action,before,after,count,detail){
  const s=recState();
  if(recording)s.partial=recording.join('\n');
+ const actions=recording?.audit?.actions;
+ if(actions&&actions.length<99)actions.push({event:action,line:detail?.line??null,text:detail?.text??''});
  s.log.push([action,+before,+after,count]);
  if(s.log.length>100)s.log.shift();
  scheduleDraft();
@@ -28,6 +30,8 @@ function recStart(resume){
  const s=recState();
  if(recording||s.preview!==undefined)return;
  recording=resume&&s.partial?[s.partial]:[];
+ const before=$('editor').value;
+ if(!resume&&before.length<=24000)recording.audit={before,actions:[]};
  recLog(resume?'RESUME':'START',0,1,recording.join('\n').length);
  recordingLabel();$('dialog').close();
 }
@@ -37,7 +41,15 @@ function recStop(cancel=false){
   recLog('AGAIN',0,0,0);return;
  }
  const text=was?recording.join('\n'):state.partial;
- if(!cancel){docs[active].macroDraft=text;delete state.retry}
+ if(!cancel){
+  docs[active].macroDraft=text;delete state.retry;delete state.actionAudit;
+  const observed=$('editor').value,audit=recording?.audit;
+  if(audit&&observed.length<=24000&&text.length<=24000&&audit.actions.reduce((n,e)=>n+e.text.length,0)<=24000){
+   state.actionAudit={format:iceRecordingFormat,before:audit.before,observed,macro:text,
+    insertLine:recordingInsertionLine(audit.before,observed),merge:'replace-pending',recordingSource:'editor',
+    actions:[...audit.actions,{event:'STOP',line:null,text:''}]};
+  }
+ }
  recording=null;delete state.partial;
  recLog(cancel?'CANCEL':'STOP',was,0,text.length);
  recordingLabel();
@@ -58,6 +70,7 @@ function recTools(){
  (pending||recording?button('recCancel','Отменить запись|Discard recording|取消录制'):'')+
  (!recording&&!preview?button('recEnd','Завершить повторно|Repeat stop|再次停止'):'')+
  (!recording&&!pending&&!preview?button('recPreview','Пошаговый повтор|Step replay|逐步回放'):'')+
+ (s.actionAudit?button('recAudit','Сравнить запись и повтор|Compare recording and replay|比较录制和回放'):'')+
  (preview?button('recStep','Шаг|Step|单步')+button('recCommit','Вставить проверенное|Insert reviewed text|插入已检查文本')+
   button('recDiscard','Отменить повтор|Cancel replay|取消回放'):'')+'</div>'+
  '<pre id="recProgress" style="white-space:pre-wrap;max-height:140px;overflow:auto"></pre>'+
@@ -70,6 +83,7 @@ function recTools(){
    $('recCommit').disabled=!s.cursor;
   }
  };
+ if($('recAudit'))$('recAudit').onclick=()=>openIceRecordingAudit(s.actionAudit);
  if(pending)$('recResume').onclick=()=>recStart(true);
  if($('recCancel'))$('recCancel').onclick=()=>{recStop(true);macroDialog()};
  if($('recEnd'))$('recEnd').onclick=()=>{recStop();show()};

@@ -46260,9 +46260,11 @@ function readSession(raw){
  return state;
 }
 function recState(){return docs[active].session??={log:[]}}
-function recLog(action,before,after,count){
+function recLog(action,before,after,count,detail){
  const s=recState();
  if(recording)s.partial=recording.join('\n');
+ const actions=recording?.audit?.actions;
+ if(actions&&actions.length<99)actions.push({event:action,line:detail?.line??null,text:detail?.text??''});
  s.log.push([action,+before,+after,count]);
  if(s.log.length>100)s.log.shift();
  scheduleDraft();
@@ -46271,6 +46273,8 @@ function recStart(resume){
  const s=recState();
  if(recording||s.preview!==undefined)return;
  recording=resume&&s.partial?[s.partial]:[];
+ const before=$('editor').value;
+ if(!resume&&before.length<=24000)recording.audit={before,actions:[]};
  recLog(resume?'RESUME':'START',0,1,recording.join('\n').length);
  recordingLabel();$('dialog').close();
 }
@@ -46280,7 +46284,15 @@ function recStop(cancel=false){
   recLog('AGAIN',0,0,0);return;
  }
  const text=was?recording.join('\n'):state.partial;
- if(!cancel){docs[active].macroDraft=text;delete state.retry}
+ if(!cancel){
+  docs[active].macroDraft=text;delete state.retry;delete state.actionAudit;
+  const observed=$('editor').value,audit=recording?.audit;
+  if(audit&&observed.length<=24000&&text.length<=24000&&audit.actions.reduce((n,e)=>n+e.text.length,0)<=24000){
+   state.actionAudit={format:iceRecordingFormat,before:audit.before,observed,macro:text,
+    insertLine:recordingInsertionLine(audit.before,observed),merge:'replace-pending',recordingSource:'editor',
+    actions:[...audit.actions,{event:'STOP',line:null,text:''}]};
+  }
+ }
  recording=null;delete state.partial;
  recLog(cancel?'CANCEL':'STOP',was,0,text.length);
  recordingLabel();
@@ -46301,6 +46313,7 @@ function recTools(){
  (pending||recording?button('recCancel','Отменить запись|Discard recording|取消录制'):'')+
  (!recording&&!preview?button('recEnd','Завершить повторно|Repeat stop|再次停止'):'')+
  (!recording&&!pending&&!preview?button('recPreview','Пошаговый повтор|Step replay|逐步回放'):'')+
+ (s.actionAudit?button('recAudit','Сравнить запись и повтор|Compare recording and replay|比较录制和回放'):'')+
  (preview?button('recStep','Шаг|Step|单步')+button('recCommit','Вставить проверенное|Insert reviewed text|插入已检查文本')+
   button('recDiscard','Отменить повтор|Cancel replay|取消回放'):'')+'</div>'+
  '<pre id="recProgress" style="white-space:pre-wrap;max-height:140px;overflow:auto"></pre>'+
@@ -46313,6 +46326,7 @@ function recTools(){
    $('recCommit').disabled=!s.cursor;
   }
  };
+ if($('recAudit'))$('recAudit').onclick=()=>openIceRecordingAudit(s.actionAudit);
  if(pending)$('recResume').onclick=()=>recStart(true);
  if($('recCancel'))$('recCancel').onclick=()=>{recStop(true);macroDialog()};
  if($('recEnd'))$('recEnd').onclick=()=>{recStop();show()};
@@ -46364,7 +46378,7 @@ function editorRecord(action,line,text='',pending=false){
  if(text)recording.push(text);
  recording.pending=pending&&text&&!text.includes('\n')?line:null;
  recording.delta={from:$('editor').value,before,removed,old,text,pending:recording.pending};
- recLog(action,1,1,text.length);
+ recLog(action,1,1,text.length,{line:line==null?null:line+1,text:text.slice(0,24000)});
  recordingLabel();
 }
 function editorRevision(){
@@ -80331,8 +80345,8 @@ courseLab({
 'use strict';
 
 const iceAuditSchema=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
-function iceAuditInput(text,topic){
- return iceAuditSchema.read(text,'VLSI.ice-'+topic+'/1','VLSI.ice-'+topic+'-report/1');
+function iceAuditInput(text,topic,maxBytes=48000){
+ return iceAuditSchema.read(text,'VLSI.ice-'+topic+'/1','VLSI.ice-'+topic+'-report/1','conditions',maxBytes);
 }
 function iceAuditReport(topic,conditions,result){
  return {format:'VLSI.ice-'+topic+'-report/1',conditions,...result};
@@ -80341,8 +80355,8 @@ if(typeof module!=='undefined')module.exports={iceAuditInput,iceAuditReport};
 
 'use strict';
 
-function iceAuditLab({name,title,hint,example,run,view,mount,setup}){
- courseLab({name,title,hint,fields:[['spec','Параметры проверки · JSON|Verification inputs · JSON|验证输入 · JSON',example]],file:'spec',
+function iceAuditLab({name,title,hint,example,run,view,mount,setup,fileLimit}){
+ courseLab({name,title,hint,fields:[['spec','Параметры проверки · JSON|Verification inputs · JSON|验证输入 · JSON',example]],file:'spec',fileLimit,
   run({spec}){return {...run(spec),input:undefined}},
   view,mount,setup});
 }
@@ -80591,6 +80605,329 @@ iceAuditLab({
     'Строка вызова|Call line|调用行','Значения и источники|Values and sources|值和来源'],
     calls.map(r=>[r.file,r.depth,r.number,r.line,r.bindings.map(b=>b.key+'='+b.value+' · '+b.source+' #'+b.line).join('; ')]))+
    (expanded===null?'':'<details><summary>'+t('Развёрнутый рецепт|Expanded recipe|展开的配方')+'</summary><pre>'+esc(expanded.slice(0,32000))+'</pre></details>');
+ }
+});
+
+'use strict';
+
+const iceRecordingFormat='VLSI.ice-recording/1';
+function recordingInsertionLine(before,observed){
+ const a=before.replace(/\r\n?/g,'\n').split('\n'),b=observed.replace(/\r\n?/g,'\n').split('\n');
+ let index=0;
+ while(index<a.length&&index<b.length&&a[index]===b[index])index++;
+ return index+1;
+}
+
+function compareIceRecording(raw){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check,list}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const modern=typeof module==='undefined'?parseStudioICE:require('./studioReader');
+ const write=typeof module==='undefined'?winWrite:require('./winWriter');
+ const original=typeof module==='undefined'?winExport:require('./winExport');
+ const p=read(raw,'recording',256000);
+ const {before,observed,macro,merge,insertLine,recordingSource}=p;
+ for(const field of ['before','observed','macro'])check(typeof p[field]==='string'&&p[field].length<=24000,field);
+ check(merge==='replace-pending', 'merge');
+ check(['editor','example'].includes(recordingSource),'recordingSource');
+ const rows=before?before.replace(/\r\n?/g,'\n').split('\n'):[];
+ check(Number.isInteger(insertLine)&&insertLine>=1&&insertLine<=rows.length+1,'insertLine');
+ const actions=list(p.actions,1,100,'actions').map((e,i)=>{
+  const field='actions['+i+']';
+  check(typeof e?.event==='string'&&/^[A-Z_]{1,28}$/.test(e.event),field+'.event');
+  check(e.line===null||Number.isInteger(e.line)&&e.line>=1&&e.line<=24001,field+'.line');
+  check(typeof e.text==='string'&&e.text.length<=24000,field+'.text');
+  return {event:e.event,line:e.line,text:e.text};
+ });
+ const conditions={format:iceRecordingFormat,before,observed,macro,merge,insertLine,recordingSource,actions};
+ const fragment=macro.replace(/\r\n?/g,'\n').trimEnd();
+ if(fragment)rows.splice(insertLine-1,0,fragment);
+ const replay=rows.join('\n');
+ const semantic=text=>modern(text).map(({cmd,p})=>[cmd,Object.entries(p).sort(([a],[b])=>a<b?-1:a>b?1:0)]);
+ let firstDifference=null,legacyMacro=null,diagnostic=null,comparable=true;
+ try{
+  const a=semantic(observed),b=semantic(replay);
+  for(let i=0;i<Math.max(a.length,b.length);i++){
+   if(JSON.stringify(a[i])===JSON.stringify(b[i]))continue;
+   firstDifference={step:i+1,recorded:a[i]??null,replayed:b[i]??null};break;
+  }
+ }catch(error){comparable=false;diagnostic=error.message}
+ if(fragment){
+  try{legacyMacro=write(original({lines:fragment.split('\n').map((text,i)=>({text,file:'recorded.mac',line:i+1}))}))}
+  catch(error){diagnostic??=error.message}
+ }
+ return report('recording',conditions,{replay,firstDifference,matches:comparable&&firstDifference===null,
+  diagnostic,legacyMacro});
+}
+
+if(typeof module!=='undefined')module.exports={compareIceRecording,recordingInsertionLine};
+
+'use strict';
+
+iceAuditLab({
+ name:'iceRecording',title:'Журнал записи действий ICECREM|ICECREM action recording journal|ICECREM 操作记录日志',
+ hint:'Сравните маршрут после записи с результатом вставки макроса. Журнал хранит действия и места изменений.|Compare the edited route with the route after macro insertion. The journal keeps the actions and their positions.|比较编辑后的流程与插入宏后的流程。日志记录操作及其位置。',
+ example:"{\n  \"format\": \"VLSI.ice-recording/1\",\n  \"before\": \"GRID DXSI=.01um XMAX=1um\\nPLOT\",\n  \"observed\": \"GRID DXSI=.01um XMAX=1um\\nDEPOSIT OXTHI=.02um\\nPLOT\",\n  \"macro\": \"DEPOSIT OXTHI=.02um\",\n  \"merge\": \"replace-pending\",\n  \"insertLine\": 2,\n  \"recordingSource\": \"example\",\n  \"actions\": [\n    {\n      \"event\": \"START\",\n      \"line\": null,\n      \"text\": \"\"\n    },\n    {\n      \"event\": \"ADD\",\n      \"line\": 2,\n      \"text\": \"DEPOSIT OXTHI=.03um\"\n    },\n    {\n      \"event\": \"AMEND\",\n      \"line\": 2,\n      \"text\": \"DEPOSIT OXTHI=.02um\"\n    },\n    {\n      \"event\": \"STOP\",\n      \"line\": null,\n      \"text\": \"\"\n    }\n  ],\n  \"fixture\": {\n    \"source\": \"VLSI Studio editor recording; tools/macro_steps.py separately checks STEPS 98/99\",\n    \"expected\": \"Only the amended 20 nm deposition replays between GRID and PLOT.\",\n    \"limit\": \"Macro can represent inserted commands; removal and in-place updates may produce a difference.\"\n  }\n}\n",fileLimit:256000,
+ run:compareIceRecording,
+ view(r){
+  const t=labText;
+  return '<p id="iceRecordingSummary" data-matches="'+r.matches+'">'+
+   (r.matches?t('Рецепты совпадают|Recipes match|配方匹配'):r.firstDifference?
+    t('Первый изменившийся шаг|First differing step|首个差异步骤')+' '+r.firstDifference.step:
+    esc(r.diagnostic))+'</p>'+iceAuditTable('iceRecordingActions',['Действие|Action|操作','Строка|Line|行',
+    'Записанный текст|Recorded text|记录文本'],r.conditions.actions.map(e=>[e.event,e.line,e.text]))+
+   (r.firstDifference?'<pre>'+esc(JSON.stringify(r.firstDifference,null,2))+'</pre>':'')+
+   '<button id="saveIceRecordingMacro" '+(r.legacyMacro?'':'disabled')+'>'+
+   t('Сохранить макрос Win386|Save Win386 macro|保存 Win386 宏')+' ↓</button>';
+ },
+ mount(r){$('saveIceRecordingMacro').onclick=()=>download('recorded.mac',r.legacyMacro)}
+});
+
+function openIceRecordingAudit(packet){
+ labSheet(courseSheets.iceRecordingLab);
+ $('iceRecording_spec').value=JSON.stringify(packet,null,2);
+ $('sheetRun').click();
+}
+
+'use strict';
+
+const iceBinaryArchiveLimit=81*2000;
+const iceBinaryJsonLimit=900000;
+function iceBinaryHex(bytes){
+ return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function inspectIceBinary(raw){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const p=read(raw,'binary-archive',iceBinaryJsonLimit);
+ check(p.version==='ICECREM 4.3 Win386','version');
+ check(p.recordType==='PrintWndLine81','recordType');
+ check(p.byteOrder==='byte-array','byteOrder');
+ check(p.encoding==='cp1251','encoding');
+ check(typeof p.hex==='string'&&p.hex.length>0&&p.hex.length<=2*iceBinaryArchiveLimit&&/^(?:[\da-fA-F]{2})+$/.test(p.hex),'hex');
+ const bytes=Uint8Array.from(p.hex.match(/../g),part=>parseInt(part,16));
+ const decoder=new TextDecoder('windows-1251'),records=[],unknown=[];
+ for(let offset=0;offset+81<=bytes.length;offset+=81){
+  const payload=bytes.subarray(offset,offset+81),terminator=payload.indexOf(0);
+  if(terminator<0){unknown.push({start:offset,end:offset+81,reason:'missing-nul'});continue}
+  records.push({number:offset/81+1,offset,text:decoder.decode(payload.subarray(0,terminator)),
+   terminator:offset+terminator});
+  if(terminator<80)unknown.push({start:offset+terminator+1,end:offset+81,reason:'padding'});
+ }
+ const complete=bytes.length-bytes.length%81;
+ if(complete!==bytes.length)unknown.push({start:complete,end:bytes.length,reason:'incomplete-record'});
+ const conditions={format:p.format,version:p.version,recordType:p.recordType,byteOrder:p.byteOrder,encoding:p.encoding,hex:p.hex.toLowerCase()};
+ return report('binary-archive',conditions,{byteLength:bytes.length,records,unknown});
+}
+if(typeof module!=='undefined')module.exports={inspectIceBinary,iceBinaryHex};
+
+'use strict';
+
+iceAuditLab({
+ name:'iceBinaryArchive',title:'Архив двоичных результатов|Binary results archive|二进制结果档案',
+ hint:'Разбирает 81-байтовые записи очереди печати Win386. Сохраняет исходный файл вместе с неизвестными участками.|Reads 81-byte Win386 print queue records and preserves the original file with unknown byte ranges.|读取 81 字节的 Win386 打印队列记录，保留原始文件和未知字节区间。',
+ example:"{\n  \"format\": \"VLSI.ice-binary-archive/1\",\n  \"version\": \"ICECREM 4.3 Win386\",\n  \"recordType\": \"PrintWndLine81\",\n  \"byteOrder\": \"byte-array\",\n  \"encoding\": \"cp1251\",\n  \"hex\": \"c1c3d32e20caf0e5ecede8e900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008a422020312e303030452b313520636d5e2d3300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008a313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393000\",\n  \"fixture\": {\n    \"source\": \"Captured from PrintWndLine_ at 0x54E8 in ICECREM 4.3 Win386\",\n    \"expected\": \"Three original 81-byte records, names and the unread byte ranges after NUL.\",\n    \"limit\": \"Print window storage. STA is textual and is read separately. The original clears the unused part of complete records in this fixture.\"\n  }\n}\n",fileLimit:iceBinaryJsonLimit,
+ run:inspectIceBinary,
+ setup({id,invalidate,calculate}){
+  const t=labText,field=$(id('spec')),input=document.createElement('input'),label=document.createElement('label');
+  input.id='iceBinaryFile';input.type='file';input.accept='.bin,.dat,.raw,application/octet-stream';
+  label.textContent=t('Открыть двоичный файл|Open binary file|打开二进制文件');
+  label.append(input);$('sheetFile').after(label);
+  const defaults=JSON.parse(field.value);
+  input.onchange=async()=>{
+   const file=input.files[0];if(!file)return;
+   invalidate();
+   try{
+    if(file.size>iceBinaryArchiveLimit)throw new RangeError('size');
+    const data=new Uint8Array(await file.arrayBuffer());
+    if(!field.isConnected||input.files[0]!==file)return;
+    field.value=JSON.stringify({...defaults,hex:iceBinaryHex(data)},null,2);calculate();
+   }catch(error){if(field.isConnected)$('sheetError').textContent=error.message}
+  };
+ },
+ view({records,unknown,byteLength}){
+  const t=labText;
+  return '<p id="iceBinarySummary" data-records="'+records.length+'" data-bytes="'+byteLength+'">'+
+   t('Распознано записей|Records recognized|已识别记录')+' '+records.length+' · '+byteLength+' B</p>'+
+   iceAuditTable('iceBinaryRecords',['Запись|Record|记录','Смещение · B|Offset · B|偏移 · B','Текст|Text|文本',
+    'NUL · B'],records.slice(0,200).map(r=>[r.number,r.offset,r.text,r.terminator]))+
+   '<details><summary>'+t('Неинтерпретированные диапазоны|Uninterpreted ranges|未解释区间')+' · '+unknown.length+'</summary>'+
+   iceAuditTable('iceBinaryUnknown',['Начало · B|Start · B|起点 · B','Конец · B|End · B|终点 · B','Причина|Reason|原因'],
+    unknown.slice(0,200).map(r=>[r.start,r.end,r.reason]))+'</details>'+
+   '<button id="saveIceBinaryOriginal">'+t('Сохранить двоичный оригинал|Save original binary|保存原始二进制文件')+' ↓</button>';
+ },
+ mount(r){$('saveIceBinaryOriginal').onclick=()=>download('win386-printwnd.bin',iceBytes(r.conditions.hex),'application/octet-stream')}
+});
+
+'use strict';
+
+function compareIceNumerics(raw){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check,id,number,list}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const p=read(raw,'numeric',240000);
+ check(p.original==='ICECREM 4.3 Win386','original');
+ check(typeof p.image==='string'&&/^[0-9a-f]{64}$/.test(p.image),'image');
+ id(p.procedure,'procedure');
+ check(typeof p.recipe==='string'&&p.recipe.trim()&&p.recipe.length<=12000,'recipe');
+ check(p.args&&typeof p.args==='object'&&!Array.isArray(p.args),'args');
+ const args=Object.fromEntries(list(Object.entries(p.args),1,40,'args').map(([key,value])=>
+  [id(key,'args.key'),number(value,-1e100,1e100,'args.'+key)]));
+ const relative=number(p.tolerance?.relative,0,1,'tolerance.relative');
+ const absoluteMap=p.tolerance?.absolute;
+ check(absoluteMap&&typeof absoluteMap==='object'&&!Array.isArray(absoluteMap),'tolerance.absolute');
+ const absolute=Object.fromEntries(list(Object.entries(absoluteMap),1,30,'tolerance.absolute').map(([unit,value])=>{
+  check(/^[A-Za-z0-9µμ^/_ .-]{1,24}$/.test(unit),'tolerance.absolute.unit');
+  return [unit,number(value,0,1e100,'tolerance.absolute.'+unit)];
+ }));
+ const groups=new Map(),locations=new Set();
+ const points=list(p.points,1,1000,'points').map((point,i)=>{
+  const field='points['+i+']';
+  const {step,address,unit,storage}=point??{};
+  check(Number.isInteger(step)&&step>=1&&step<=100000,field+'.step');
+  check(typeof address==='string'&&/^0x[0-9a-f]{4,8}$/.test(address),field+'.address');
+  check(!locations.has(step+' '+address),field+'.address');
+  locations.add(step+' '+address);
+  check(typeof unit==='string'&&Object.hasOwn(absolute,unit),field+'.unit');
+  check(['f32','f64','i32'].includes(storage),field+'.storage');
+  const bound=storage==='f32'?3.402823466e38:storage==='i32'?2147483648:1e100;
+  const reference=number(point.reference,-bound,bound,field+'.reference');
+  const actual=number(point.actual,-bound,bound,field+'.actual');
+  if(storage==='i32'){
+   check(Number.isInteger(reference)&&reference<bound,field+'.reference');
+   check(Number.isInteger(actual)&&actual<bound,field+'.actual');
+  }
+  return {step,address,unit,storage,reference,actual};
+ });
+ check(points.every((point,i)=>!i||point.step>=points[i-1].step),'points.order');
+ let firstFailure=null;
+ const rows=points.map(point=>{
+  const {step,address,unit,storage,actual,reference}=point;
+  const delta=actual-reference,abs=Math.abs(delta);
+  const limit=absolute[unit]+relative*Math.max(Math.abs(reference),Math.abs(actual));
+  const status=abs===0?'exact':storage==='f32'&&Math.fround(actual)===Math.fround(reference)?'rounded':
+   storage!=='i32'&&abs<=limit?'within-tolerance':'different';
+  if(status==='different'&&firstFailure===null)firstFailure={step,address};
+  const stats=groups.get(unit)??{unit,count:0,max:0,sumAbs:0,sumSquare:0};
+  stats.count++;stats.max=Math.max(stats.max,abs);stats.sumAbs+=abs;stats.sumSquare+=delta*delta;
+  groups.set(unit,stats);
+  return {...point,delta,limit,status};
+ });
+ const statistics=Array.from(groups.values(),({sumSquare,...value})=>({...value,rms:Math.sqrt(sumSquare/value.count)}));
+ return report('numeric',{format:p.format,original:p.original,image:p.image,procedure:p.procedure,recipe:p.recipe,args,
+  tolerance:{relative,absolute},points},{rows,statistics,firstFailure});
+}
+
+if(typeof module!=='undefined')module.exports={compareIceNumerics};
+
+'use strict';
+
+iceAuditLab({
+ name:'iceNumeric',title:'Сверка численных процедур Win386|Win386 numerical procedure comparison|Win386 数值过程校验',
+ hint:'Сопоставьте слова состояния из контрольного прогона и текущие результаты. Ошибка накапливается раздельно по единицам.|Compare captured reference state words and current values. Errors accumulate separately by unit.|比较捕获的参考状态字和当前值。误差按单位分别累积。',
+ example:"{\n  \"format\": \"VLSI.ice-numeric/1\",\n  \"original\": \"ICECREM 4.3 Win386\",\n  \"image\": \"fc4321fee3d7b59fd36b22f69570c3f957dd8861cc5c95a77c467b4a173e5dea\",\n  \"procedure\": \"OXID1\",\n  \"recipe\": \"GRID DXSI=.01 XMAX=3\\nSUBSTR ORNT=100 ELEM=Boron CONC=1e15\\nOXIDIZE MODE=\\\"Wet oxidation\\\" TEMP=1000 TIME=20 PRES=2\\n\",\n  \"args\": {\n    \"temperatureC\": 1000,\n    \"durationMin\": 20,\n    \"pressureBar\": 2\n  },\n  \"tolerance\": {\n    \"relative\": 0,\n    \"absolute\": {\n      \"um\": 0,\n      \"1\": 0,\n      \"min\": 0\n    }\n  },\n  \"points\": [\n    {\n      \"step\": 1,\n      \"address\": \"0x74978\",\n      \"unit\": \"um\",\n      \"storage\": \"f32\",\n      \"reference\": 0.13893833756446838,\n      \"actual\": 0.13893833756446838\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x749a0\",\n      \"unit\": \"1\",\n      \"storage\": \"i32\",\n      \"reference\": 32,\n      \"actual\": 32\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x749a4\",\n      \"unit\": \"1\",\n      \"storage\": \"i32\",\n      \"reference\": 331,\n      \"actual\": 331\n    },\n    {\n      \"step\": 1,\n      \"address\": \"0x69a88\",\n      \"unit\": \"min\",\n      \"storage\": \"f32\",\n      \"reference\": 2.0,\n      \"actual\": 2.0\n    }\n  ],\n  \"fixture\": {\n    \"source\": \"Original OXID1 wet reference from tests/oxid1.json, tools/verify_oxid1.py\",\n    \"expected\": \"Four exact reference words; perturb a REAL*4 within rounding or change an integer word.\",\n    \"limit\": \"Raster, hardware, and physical measurement acceptance are outside this numerical comparison.\"\n  }\n}\n",fileLimit:240000,
+ run:compareIceNumerics,
+ view(r){
+  const t=labText,f=r.firstFailure,labels={exact:t('Точно|Exact|精确'),
+   rounded:t('Одинаковые REAL*4|Same REAL*4|相同 REAL*4'),'within-tolerance':t('В допуске|Within tolerance|在容限内'),
+   different:t('Расхождение|Different|有差异')};
+  const metrics=[['Единица|Unit|单位','Отсчёты|Samples|样本','Макс. |Max. |最大值','Σ abs(Δ)','RMS Δ'],
+   r.statistics.map(s=>[s.unit,s.count,labNumber(s.max),labNumber(s.sumAbs),labNumber(s.rms)])];
+  return '<p id="iceNumericSummary" data-first="'+(f?.address??'none')+'">'+
+   (f?t('Первое расхождение|First difference|首个差异')+' '+f.step+' · '+f.address:t('Расхождений вне допуска нет|No differences outside tolerance|无超出容限的差异'))+
+   '</p>'+iceAuditTable('iceNumericTotals',...metrics)+
+   iceAuditTable('iceNumericFields',['Шаг|Step|步骤','Адрес|Address|地址','Единица|Unit|单位','Эталон|Reference|参考',
+    'Текущая|Current|当前','Δ','Итог|Outcome|结果'],r.rows.slice(0,200).map(p=>[p.step,p.address,p.unit,
+     labNumber(p.reference),labNumber(p.actual),labNumber(p.delta),labels[p.status]]))+
+   '<button id="saveIceNumericRecipe">'+t('Сохранить минимальный рецепт|Save minimal recipe|保存最小配方')+' ↓</button>';
+ },
+ mount(r){$('saveIceNumericRecipe').onclick=()=>download('win386-numeric.ice',r.conditions.recipe)}
+});
+
+'use strict';
+
+function compareIcePrint(raw){
+ const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
+  {iceAuditInput,iceAuditReport}:require('./iceAudit');
+ const {check,number}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
+ const api=typeof module==='undefined'?{pages:winPages,layout:winLayout,queue:winQueue,trace:winJobTrace}:(()=>{
+  const module=require('./winPrint');return {pages:module,layout:module.layout,queue:module.queue,trace:module.trace};
+ })();
+ const p=read(raw,'print',480000);
+ check(p.source==='ICECREM 4.3 PrintPrint_','source');
+ check(typeof p.text==='string'&&p.text.length<=24000,'text');
+ const {size,dir}=p.settings??{};
+ check(p.settings,'settings');
+ check(['A4','A3','Letter','Tractor'].includes(size),'settings.size');
+ check(['portrait','landscape'].includes(dir),'settings.dir');
+ const margin=number(p.settings.margin,0,30,'settings.margin'),font=number(p.settings.font,6,30,'settings.font');
+ const {dpi,rows,copies}=p;
+ for(const [name,v,low,high] of [['dpi',dpi,96,1200],['rows',rows,3,200],['copies',copies,1,99]])
+  check(Number.isInteger(v)&&v>=low&&v<=high,name);
+ check(typeof p.wrap==='boolean','wrap');
+ check(p.range===null||p.range&&Number.isInteger(p.range.first)&&Number.isInteger(p.range.last),'range');
+ const settings={size,dir,margin,font}, layout=api.layout(settings,rows,dpi);
+ const original=api.pages(p.text,layout.stepDots*rows,layout.stepDots,0,p.wrap);
+ const modern=api.pages(p.text,layout.stepDots*rows,layout.stepDots,0,true);
+ const range=p.range===null?null:{first:p.range.first,last:p.range.last};
+ if(range){
+  check(range.first>=1&&range.last>=range.first&&range.last<=original.pages.length,'range');
+  check((range.last-range.first+1)*copies<=200,'range.pages');
+ }
+ const legacySheets=range?api.queue(original,range.first,range.last,copies,false):[];
+ const modernSheets=range?api.queue(modern,range.first,range.last,copies,true):[];
+ const sheetText=({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n');
+ const summarize=job=>({pages:job.pages.length,rows:job.pages.reduce((sum,page)=>sum+page.length-1,0),
+  clipped:job.clipped,declared:job.declared});
+ const conditions={format:p.format,source:p.source,text:p.text,settings,dpi,rows,copies,range,wrap:p.wrap};
+ return report('print',conditions,{layout,legacy:summarize(original),modern:summarize(modern),
+  legacySheets:legacySheets.map(sheetText),modernSheets:modernSheets.map(sheetText),
+  order:legacySheets.map(({number,copy,rows})=>({number,copy,rows})),
+  trace:legacySheets.length?api.trace(legacySheets.map(sheet=>sheet.page)):[]});
+}
+
+if(typeof module!=='undefined')module.exports={compareIcePrint};
+
+'use strict';
+
+iceAuditLab({
+ name:'icePrintAudit',title:'Очередь печати и настройки страницы|Print queue and page settings|打印队列和页面设置',
+ hint:'Сравните старую обрезку строк и современный перенос. Пустой диапазон сохраняет настройки и не отправляет страницы на печать.|Compare legacy clipping and modern wrapping. An empty range keeps settings without generating any sheets.|比较旧版截断与现代换行。空范围保留设置，不生成页面。',
+ example:"{\n  \"format\": \"VLSI.ice-print/1\",\n  \"source\": \"ICECREM 4.3 PrintPrint_\",\n  \"text\": \"12345678901234567890123456789012345678901234567890123456789012345678901234567890 trailing\\r\\nSample: Si-17\\r\\n\u0411\u0413\u0423. \u041a\u0440\u0435\u043c\u043d\u0438\u0439\\r\\nB  1.000E+15 cm^-3\\r\\nPLOT\\r\\n\",\n  \"settings\": {\n    \"size\": \"Letter\",\n    \"dir\": \"landscape\",\n    \"margin\": 12,\n    \"font\": 9\n  },\n  \"dpi\": 300,\n  \"rows\": 5,\n  \"copies\": 2,\n  \"range\": {\n    \"first\": 1,\n    \"last\": 2\n  },\n  \"wrap\": false,\n  \"fixture\": {\n    \"source\": \"Captured print line and page boundary tests in tools/verify_print.py\",\n    \"expected\": \"Two original pages, two numbered copies; one old clipped line.\",\n    \"limit\": \"The simulated Win386 calls omit device access. Modern preview wraps at 80 columns.\"\n  }\n}\n",fileLimit:480000,
+ run:compareIcePrint,
+ view(r){
+  const t=labText;
+  return '<p id="icePrintSummary" data-pages="'+r.legacySheets.length+'">'+
+   t('Листов в очереди|Sheets in queue|队列页数')+' '+r.legacySheets.length+' · '+r.layout.width+' × '+r.layout.height+' mm</p>'+
+   iceAuditTable('icePrintMatrix',['Режим|Mode|模式','Листы|Sheets|页','Строки|Rows|行','Обрезано|Clipped|截断'],
+   [['Win386',r.legacy.pages,r.legacy.rows,r.legacy.clipped],[t('Современный|Modern|现代'),r.modern.pages,r.modern.rows,r.modern.clipped]])+
+   '<label>'+t('Режим PDF|PDF mode|PDF 模式')+' <select id="icePrintMode"><option value="legacy">Win386</option>'+
+   '<option value="modern">'+t('Современный|Modern|现代')+'</option></select></label>'+
+   '<button id="saveIcePrintPDF" '+(r.legacySheets.length?'':'disabled')+'>'+t('Сохранить PDF|Save PDF|保存 PDF')+'</button>'+
+   '<button id="saveIcePrintTrace">'+t('Трасса Win386|Win386 trace|Win386 轨迹')+' ↓</button><span id="icePrintStatus" role="status"></span>'+
+   '<details><summary>'+t('Первый лист в очереди|First queued sheet|第一个排队的页面')+'</summary><pre>'+
+   esc(r.legacySheets[0]??'')+'</pre></details>';
+ },
+ mount(r){
+  $('saveIcePrintTrace').onclick=()=>download('win386-print-trace.json',JSON.stringify(r,null,2),'application/json');
+  $('saveIcePrintPDF').onclick=async()=>{
+   const button=$('saveIcePrintPDF'),note=$('icePrintStatus'),layout=r.layout;
+   const pages=$('icePrintMode').value==='legacy'?r.legacySheets:r.modernSheets;
+   if(!pages.length)return;
+   if(!window.studioDesktop?.saveIcePrintPdf){
+    printSheet(winPageMarkup(layout,pages).join(''),true,r.conditions.settings);
+    return;
+   }
+   button.disabled=true;note.textContent='';
+   try{
+    const reply=await window.studioDesktop.saveIcePrintPdf({
+     width:layout.width,height:layout.height,margin:layout.margin,step:layout.step,font:layout.font,inset:layout.inset,pages});
+    if(reply.saved)note.textContent=labText('PDF сохранён|PDF saved|PDF 已保存');
+   }catch(error){note.textContent=error.message}
+   finally{button.disabled=false}
+  };
  }
 });
 
@@ -83137,10 +83474,9 @@ function winProof(file){
     if(!valid)return;
     queue=winQueue(job,first,last,copies,$('winActual').checked);previewTrace();
     $('winOrder').textContent=labText('Листов|Sheets|张')+' '+queue.length+' · '+labText('Строк на последнем|Rows on last|末页行数')+' '+queue.at(-1).rows;
-    const {font,step,inset,contentWidth,margin,width,height}=layout;
-    const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
+    const {margin,width,height}=layout;
     sheets=queue.map(({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
-    const pages=sheets.map(text=>'<pre class="winPage" style="'+style+'">'+esc(text)+'</pre>');
+    const pages=winPageMarkup(layout,sheets);
     markup=pages.join('');
     $('winPreview').innerHTML=pages.map(html=>'<div class="winPhysical" style="width:'+width+'mm;height:'+height+'mm;padding:'+margin+'mm"><div class="winBoundary">'+html+'</div></div>').join('');
     zoom();
@@ -83210,6 +83546,10 @@ function winProof(file){
   $('winBuffer').onclick=()=>download(file.name+'.win386.bin',winBuffer(job),'application/octet-stream');
   $('winSave').onclick=()=>download(file.name+'.win386.txt',sheets.join('\n\f').replaceAll('\n','\r\n'));
   $('winPrint').onclick=()=>{if(!cancelled&&markup)printSheet(markup,true,s)};
+}
+function winPageMarkup({font,step,inset,contentWidth},sheets){
+ const style='font-size:'+font+'pt;line-height:'+step+'mm;width:'+contentWidth+'mm;padding-left:'+inset+'mm';
+ return sheets.map(text=>'<pre class="winPage" style="'+style+'">'+esc(text)+'</pre>');
 }
 function printSheet(html,legacy=false,s=printSettings){
   const size=s.size==='Tractor'?'241.3mm 279.4mm':s.size+' '+s.dir;

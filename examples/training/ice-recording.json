@@ -1,0 +1,36 @@
+{
+  "format": "VLSI.ice-recording/1",
+  "before": "GRID DXSI=.01um XMAX=1um\nPLOT",
+  "observed": "GRID DXSI=.01um XMAX=1um\nDEPOSIT OXTHI=.02um\nPLOT",
+  "macro": "DEPOSIT OXTHI=.02um",
+  "merge": "replace-pending",
+  "insertLine": 2,
+  "recordingSource": "example",
+  "actions": [
+    {
+      "event": "START",
+      "line": null,
+      "text": ""
+    },
+    {
+      "event": "ADD",
+      "line": 2,
+      "text": "DEPOSIT OXTHI=.03um"
+    },
+    {
+      "event": "AMEND",
+      "line": 2,
+      "text": "DEPOSIT OXTHI=.02um"
+    },
+    {
+      "event": "STOP",
+      "line": null,
+      "text": ""
+    }
+  ],
+  "fixture": {
+    "source": "VLSI Studio editor recording; tools/macro_steps.py separately checks STEPS 98/99",
+    "expected": "Only the amended 20 nm deposition replays between GRID and PLOT.",
+    "limit": "Macro can represent inserted commands; removal and in-place updates may produce a difference."
+  }
+}

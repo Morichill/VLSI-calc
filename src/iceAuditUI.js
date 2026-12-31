@@ -1,7 +1,7 @@
 'use strict';
 
-function iceAuditLab({name,title,hint,example,run,view,mount,setup}){
- courseLab({name,title,hint,fields:[['spec','Параметры проверки · JSON|Verification inputs · JSON|验证输入 · JSON',example]],file:'spec',
+function iceAuditLab({name,title,hint,example,run,view,mount,setup,fileLimit}){
+ courseLab({name,title,hint,fields:[['spec','Параметры проверки · JSON|Verification inputs · JSON|验证输入 · JSON',example]],file:'spec',fileLimit,
   run({spec}){return {...run(spec),input:undefined}},
   view,mount,setup});
 }

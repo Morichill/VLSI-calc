@@ -8,7 +8,7 @@ function editorRecord(action,line,text='',pending=false){
  if(text)recording.push(text);
  recording.pending=pending&&text&&!text.includes('\n')?line:null;
  recording.delta={from:$('editor').value,before,removed,old,text,pending:recording.pending};
- recLog(action,1,1,text.length);
+ recLog(action,1,1,text.length,{line:line==null?null:line+1,text:text.slice(0,24000)});
  recordingLabel();
 }
 function editorRevision(){
