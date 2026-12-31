@@ -44,8 +44,8 @@ class Machine:
         self.w(SP,sp+4+4*count)
         self.w(PC,self.word(sp))
 
-    def run(self, start, stop=END):
-        self.m.emu_start(start,stop,timeout=8000000,count=10000000)
+    def run(self, start, stop=END, *, timeout=8000000, count=10000000):
+        self.m.emu_start(start,stop,timeout=timeout,count=count)
         assert self.r(PC)==stop,hex(self.r(PC))
 
     def malloc(self):

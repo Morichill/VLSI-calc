@@ -1,7 +1,7 @@
 // Watcom formatted sequential I/O for the lifted interchange routines.
 // Logical units live entirely in memory, never on the host file system.
 const io=(()=>{
-  let rows,index,col,fields,pos,line,format,internal,reading,ios;
+  let rows,index,col,fields,pos,line,format,internal,reading,ios,listWidth;
   const bad=()=>{throw Error('PROFILE')};
   const at=a=>view.getUint32(a,true);
   const string=(a,n)=>{
@@ -408,7 +408,12 @@ const io=(()=>{
     return item;
   }
   function out(value){
-    if(!fields){line+=' '+value;return}
+    if(!fields){
+      const token=' '+value;
+      if(listWidth&&line.length+token.length>listWidth)flush();
+      line+=token;
+      return;
+    }
     const {op,w,d,scale}=field();
     let str=String(value);
     if(op===0&&w===0){line+=str;return}
@@ -625,8 +630,9 @@ const io=(()=>{
     }
     return {cmd,before,after:I[0x670c0>>2],events};
   }
-  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cSprintf,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false){
+  return {call,stamp,put,xIndex,charByte,charIndex,cError,byteOp,stackMath,splitDouble,cItoa,cCopy,cFind,cSprintf,cStrtod,cAtoi,cUpper,cLower,cUpperString,cLength,cCompare,compareBytes,lexCmp,moveString,concatString,extreme,realSign,xSign,xNint,nint,scale87,intrinsic,dpow,runtimeError,integerStore,idiv,fpCompare,fpBranch,macroStep,printLine(ptr){if(io.trace)io.trace.push(["line",ptr]);rows.push(string(ptr,80).replace(/ +$/,''))},start(text,plot=false,recordWidth=0){
     io.plot=plot;
+    listWidth=recordWidth;
     rows=text===undefined?[]:text.split(/\r?\n/);
     index=col=format=internal=ios=0;
     B.fill(32,0x69639,0x6964a);

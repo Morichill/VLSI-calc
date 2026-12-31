@@ -145,7 +145,9 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     }
     const backup=input?null:I.slice(0x67000/4,0x90010/4);
     try{
-      io.start(input?files[key]:undefined);
+      // Win386 reads physical sequential records. Keep list-directed STA
+      // output within 80 columns while retaining the stored real precision.
+      io.start(input?files[key]:undefined,false,routine==='DSSTAT'?80:0);
       call(routine);
       if(input){
         const {dx}=mesh();

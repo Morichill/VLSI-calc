@@ -1,0 +1,56 @@
+{
+  "format": "VLSI.win386-status-check/1",
+  "original": "ICECREM 4.3 Win386",
+  "unit": 4,
+  "unitWidth": 80,
+  "results": [
+    {
+      "case": 1,
+      "nodes": 50,
+      "elements": 1,
+      "nativeRecords": 1146,
+      "studioRecords": 170,
+      "maxStudioColumns": 80,
+      "comparedStateWords": 102,
+      "studioExportMaxUlp": 0,
+      "nativeRoundTripMaxUlp": 0,
+      "nativeRoundTripWorst": [
+        0.0010000000474974513,
+        0.0010000000474974513
+      ],
+      "studioImportMaxUlp": 0
+    },
+    {
+      "case": 2,
+      "nodes": 209,
+      "elements": 2,
+      "nativeRecords": 1414,
+      "studioRecords": 299,
+      "maxStudioColumns": 80,
+      "comparedStateWords": 838,
+      "studioExportMaxUlp": 0,
+      "nativeRoundTripMaxUlp": 1,
+      "nativeRoundTripWorst": [
+        0.015399998985230923,
+        0.015399999916553497
+      ],
+      "studioImportMaxUlp": 0
+    },
+    {
+      "case": 3,
+      "nodes": 400,
+      "elements": 3,
+      "nativeRecords": 1682,
+      "studioRecords": 726,
+      "maxStudioColumns": 80,
+      "comparedStateWords": 2402,
+      "studioExportMaxUlp": 0,
+      "nativeRoundTripMaxUlp": 83,
+      "nativeRoundTripWorst": [
+        0.005338061135262251,
+        0.0053380997851490974
+      ],
+      "studioImportMaxUlp": 0
+    }
+  ]
+}
