@@ -45,6 +45,17 @@ with studio() as p:
     for lang in ['ru','en','zh']:
         p.select_option('#lang',lang)
         p.click('#routePicker')
+        for width in [360, 820, 1440]:
+            p.set_viewport_size({'width':width, 'height':760})
+            assert p.evaluate("""() => {
+                const modal = $('dialog');
+                const box = modal.getBoundingClientRect();
+                return modal.scrollWidth <= modal.clientWidth + 1 &&
+                    ['routeNext','routeDirtyOnly','routeQuery'].every(id => {
+                        const rect = $(id).getBoundingClientRect();
+                        return rect.left >= box.left && rect.right <= box.right;
+                    });
+            }"""), (lang, width)
         p.fill('#routeQuery','part\\')
         p.click('#routeNext')
         assert p.inner_text('#routeCount').startswith('13–24')

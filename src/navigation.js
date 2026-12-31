@@ -98,9 +98,10 @@ function errorHistory(latest=false){
    line=lines.findIndex(match);
    if(line!==lines.findLastIndex(match))line=-1;
   }
+  const context=e.origin.endsWith('\n'+e.source)?e.origin:[e.origin,e.source].filter(Boolean).join('\n');
   dialog(tr('errorsBack'),'<div class="actions"><button id="olderError">← '+tr('olderError')+'</button>'+
     (i+1)+' / '+list.length+'<button id="newerError">'+tr('newerError')+' →</button></div><p>'+
-    esc(errorMessage(e.error))+'</p><pre id="errorSource">'+esc(e.origin+'\n'+e.source)+'</pre>'+
+    esc(errorMessage(e.error))+'</p><pre id="errorSource">'+esc(context)+'</pre>'+
     btn('goError','fix')+(line<0?'<p>'+tr('staleError')+'</p>':''));
   $('olderError').disabled=!i;$('newerError').disabled=i===list.length-1;
   $('olderError').onclick=()=>{i--;navLog('ERROR_BACK');show()};
