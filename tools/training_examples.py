@@ -35,6 +35,8 @@ TRAINING_EXAMPLES = (
 
 TRAINING_REPORTS = (
     "docs/installation-23401.md",
+    "docs/icecrem-07481.md",
+    "docs/status-records-07481.json",
     "docs/verification-23530.md",
     "docs/low-resource-23331.json",
     "docs/visualization-soak-23351.json",

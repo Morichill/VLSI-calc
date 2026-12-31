@@ -66,7 +66,8 @@ def replay_profile(uc,sp,filename):
         block(0x30334,0x30601)
     block(0x3061d,0x30b9f)
 
-def check(example,oxidation=None,epitaxy=None,film=None,poisson=None):
+def check(example,oxidation=None,epitaxy=None,film=None,poisson=None,experimental_profile=None):
+    profile=experimental_profile or {'7':'ex6.out','8':'ex8.rf1'}.get(example)
     with tempfile.TemporaryDirectory() as folder:
         flags=['--epidgl'] if epitaxy is not None else []
         if poisson is not None:
@@ -190,8 +191,8 @@ def check(example,oxidation=None,epitaxy=None,film=None,poisson=None):
             if name=='FNI':
                 assert uc.mem_read(0x90010,4)==pack('<f',entry['value'])
             actual=Path(folder,f'{j}.out').read_bytes()
-            if name=='RESTTL' and j>1 and example in ('7','8'):
-                replay_profile(uc,sp+4,'ex6.out' if example=='7' else 'ex8.rf1')
+            if name=='RESTTL' and j>1 and profile:
+                replay_profile(uc,sp+4,profile)
                 actual=Path(folder,f'{j+1}.in').read_bytes()
                 name='DLMESS'
             expected=uc.mem_read(0x67000,0x31000)
