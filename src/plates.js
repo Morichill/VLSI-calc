@@ -21,13 +21,13 @@ function runLabel(source,fs){
   return 'ICE-'+(h>>>0).toString(16).padStart(8,'0').toUpperCase();
 }
 const penFileLimit=512*1024;
-function penPreview(text,weight,paper=false){
+function readPenSheet(text,paper=false){
   if(text.length>penFileLimit)throw RangeError('penSize');
   // The archived plotter uses bare CR/LF for DI and ETX for LB, even inside a line.
   const record=/\s*(?:\x1b\.P1:|LB([^\x03]*)\x03;?|(SP|PU|PD|PA|PR|IN|RO|DI)([^;\r\n]*)(?:;|(?=[\r\n]|$)))/iy;
   let x=0,y=0,pen=1,down=false,relative=false,angle=0,direction=0;
   let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity,strokes=0,labels=0;
-  const lines=[];
+  const marks=[];
   function point(a,c){
     if(!paper)return [a,-c];
     switch(angle){
@@ -40,24 +40,22 @@ function penPreview(text,weight,paper=false){
   function include(u,v){
     l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v);
   }
-  function add(markup){
-    if(lines.length>=16000)throw RangeError('penSize');
-    lines.push(markup);
+  function add(mark){
+    if(marks.length>=16000)throw RangeError('penSize');
+    marks.push(mark);
   }
-  function label(value,color){
+  function label(value){
     const [u,v]=point(x,y),degrees=-direction-(paper?angle:0);
     const radians=degrees*Math.PI/180,width=value.length*64;
     include(u,v);include(u+width*Math.cos(radians),v+width*Math.sin(radians));
-    const rotate=degrees?' transform="rotate('+degrees+' '+u+' '+v+')"':'';
-    add('<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="104" font-family="monospace" style="white-space:pre"'+rotate+'>'+esc(value)+'</text>');
+    add({point:[u,v],pen,text:value,degrees});
     labels++;
   }
   text=text.trimEnd();
   while(record.lastIndex<text.length){
     const m=record.exec(text);
     if(!m)throw SyntaxError('HPGL');
-    const color=colors[(Math.max(1,pen)-1)%colors.length];
-    if(m[1]!=null){if(pen)label(m[1].trimEnd(),color);continue}
+    if(m[1]!=null){if(pen)label(m[1].trimEnd());continue}
     if(!m[2])continue;
     const cmd=m[2].toUpperCase(),v=m[3].trim().split(/[\s,]+/).filter(Boolean).map(Number);
     if(!v.every(n=>Number.isFinite(n)&&Math.abs(n)<=1e6))throw SyntaxError('HPGL');
@@ -80,15 +78,25 @@ function penPreview(text,weight,paper=false){
       if(down&&pen){
         const start=point(x,y),end=point(a,c);
         include(...start);include(...end);
-        add('<path data-pen="'+pen+'" stroke="'+color+'" stroke-width="'+weight*40+'" d="M'+start.join(' ')+'L'+end.join(' ')+'"/>');
+        add({pen,from:start,point:end});
         strokes++;
       }
       x=a;y=c;
     }
   }
-  if(!lines.length)throw SyntaxError('HPGL');
-  const box=[l-160,t-160,r-l+320,b-t+320].join(' ');
-  return '<svg viewBox="'+box+'" data-ro="'+angle+'" data-strokes="'+strokes+'" data-labels="'+labels+'">'+lines.join('')+'</svg>';
+  if(!marks.length)throw SyntaxError('HPGL');
+  return {marks,box:[l-160,t-160,r-l+320,b-t+320],angle,strokes,labels};
+}
+function penPreview(text,weight,paper=false){
+  const {marks,box,angle,strokes,labels}=readPenSheet(text,paper);
+  const lines=marks.map(({pen,from,point,text,degrees})=>{
+    const color=colors[(Math.max(1,pen)-1)%colors.length];
+    if(from)return '<path data-pen="'+pen+'" stroke="'+color+'" stroke-width="'+weight*40+'" d="M'+from.join(' ')+'L'+point.join(' ')+'"/>';
+    const [u,v]=point;
+    const rotate=degrees?' transform="rotate('+degrees+' '+u+' '+v+')"':'';
+    return '<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="104" font-family="monospace" style="white-space:pre"'+rotate+'>'+esc(text)+'</text>';
+  });
+  return '<svg viewBox="'+box.join(' ')+'" data-ro="'+angle+'" data-strokes="'+strokes+'" data-labels="'+labels+'">'+lines.join('')+'</svg>';
 }
 function connectPenPreview(plots){
   const file=$('penFile'),preview=$('penPreview'),status=$('penStatus'),back=$('penBack');

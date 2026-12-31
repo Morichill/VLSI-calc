@@ -13,12 +13,14 @@ function parseOperations(text){
   lines.forEach((s,line)=>{
     if(!s.trim()||/^\s*[#!*]/.test(s))return;
     const b=out.at(-1);
-    if(/^\s*[\w/-]+\s*=/.test(s)&&b){
-      b.end=line;b.raw=lines.slice(b.line,line+1).join('\n');return;
-    }
+    if(/^\s*[\w/-]+\s*=/.test(s)&&b){b.end=line;return}
     out.push({cmd:s.trim().split(/\s/)[0].toUpperCase(),line,end:line,raw:s});
   });
-  for(const b of out)b.p=Object.fromEntries(iceFields(b.raw).map(m=>[m.key,m.value]));
+  // Join a continued command once, including any intervening comments.
+  for(const b of out){
+    if(b.end>b.line)b.raw=lines.slice(b.line,b.end+1).join('\n');
+    b.p=Object.fromEntries(iceFields(b.raw).map(m=>[m.key,m.value]));
+  }
   return out;
 }
 function modules(rows){

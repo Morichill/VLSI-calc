@@ -156,12 +156,16 @@ function winPlotter(commands){
   lines.push('SP0;');
   return {mapped,text:lines.join('\r\n')+'\r\n'};
 }
-function winVector(commands,settings,dpi,mode,pen){
+function winVectorPage(settings,dpi,pen){
   const sizes={A4:[210,297],A3:[297,420],Letter:[215.9,279.4]};
   const [width,height]=settings.dir==='landscape'?[...sizes[settings.size]].reverse():sizes[settings.size];
   const margin=settings.margin,dot=25.4/dpi;
   const w=Math.floor((width-2*margin)*dpi/25.4),h=Math.floor((height-2*margin)*dpi/25.4);
   if(!(w>0&&h>0&&dpi>0&&pen>=0))throw RangeError('Win386');
+  return {width,height,margin,dpi,w,h,dot,pen};
+}
+function winVector(commands,settings,dpi,mode,pen){
+  const {width,height,margin,w,h,dot}=winVectorPage(settings,dpi,pen);
   const palette=[0,255,65280,8323199,16744319,16711935,65535];
   const sheet=[['CREATEMETAFILE',0],['CREATEMETAFILE',0],['SETWINDOWEXT',1,2000,-2600],
     ['SETWINDOWORG',1,-50,2550],...palette.map(color=>['CREATEPEN',0,pen,color])];
