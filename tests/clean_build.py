@@ -24,6 +24,8 @@ with TemporaryDirectory() as folder:
     run(['node','tests/plotter_sheet.cjs'],cwd=dest,check=True)
     run(['node','tests/experimental_profiles.cjs'],cwd=dest,check=True)
     run(['node','tests/htii_diagnostics.cjs'],cwd=dest,check=True)
+    run([sys.executable,'tests/test_icecrem_checks.py'],cwd=dest,check=True)
+    run([sys.executable,'tests/test_project_soak_report.py'],cwd=dest,check=True)
     run(['node','--max-old-space-size=96','tests/macro_locations.cjs'],cwd=dest,check=True)
     run(['node','--max-old-space-size=48','tests/project_save.cjs'],cwd=dest,check=True)
     run(['node','--max-old-space-size=96','tests/folder_routes.cjs'],cwd=dest,check=True)
