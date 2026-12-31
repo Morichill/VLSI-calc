@@ -1,6 +1,7 @@
 """Training fixtures shared by the standalone archive and desktop packages."""
 
 TRAINING_EXAMPLES = (
+    "Icecrem/hpgl.dat",
     "examples/training/teaching-chain.json",
     "examples/training/preliminary-forecast.json",
     "examples/training/lesson-model-comparison.json",
@@ -36,6 +37,8 @@ TRAINING_EXAMPLES = (
 TRAINING_REPORTS = (
     "docs/installation-23401.md",
     "docs/icecrem-07481.md",
+    "docs/hpgl-07482.md",
+    "docs/icecrem-07482.md",
     "docs/status-records-07481.json",
     "docs/verification-23530.md",
     "docs/low-resource-23331.json",
