@@ -294,7 +294,7 @@ function winProof(file){
     queue=winQueue(job,first,last,copies,$('winActual').checked);previewTrace();
     $('winOrder').textContent=labText('Листов|Sheets|张')+' '+queue.length+' · '+labText('Строк на последнем|Rows on last|末页行数')+' '+queue.at(-1).rows;
     const {margin,width,height}=layout;
-    sheets=queue.map(({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n'));
+    sheets=queue.map(winPageText);
     const pages=winPageMarkup(layout,sheets);
     markup=pages.join('');
     $('winPreview').innerHTML=pages.map(html=>'<div class="winPhysical" style="width:'+width+'mm;height:'+height+'mm;padding:'+margin+'mm"><div class="winBoundary">'+html+'</div></div>').join('');

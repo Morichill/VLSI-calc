@@ -91,7 +91,10 @@ function winQueue(job,first,last,copies,actual){
  }
  return queue;
 }
-if(typeof module!=='undefined')Object.assign(module.exports,{queue:winQueue,queueSample:winQueueSample});
+function winPageText({page}){
+ return page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n');
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{queue:winQueue,queueSample:winQueueSample,pageText:winPageText});
 
 // PrintPrint_ enters with an implicit first page. Preserve that handshake in
 // diagnostics only: browser printing must not emit a blank sheet.

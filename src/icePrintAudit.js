@@ -7,8 +7,8 @@ function compareIcePrint(raw){
  const {iceAuditInput:read,iceAuditReport:report}=typeof module==='undefined'?
   {iceAuditInput,iceAuditReport}:require('./iceAudit');
  const {check,number}=typeof module==='undefined'?reliabilityInput:require('./reliabilityInput');
- const api=typeof module==='undefined'?{pages:winPages,layout:winLayout,queue:winQueue,trace:winJobTrace}:(()=>{
-  const module=require('./winPrint');return {pages:module,layout:module.layout,queue:module.queue,trace:module.trace};
+ const api=typeof module==='undefined'?{pages:winPages,layout:winLayout,queue:winQueue,trace:winJobTrace,pageText:winPageText}:(()=>{
+  const print=require('./winPrint');return {pages:print,layout:print.layout,queue:print.queue,trace:print.trace,pageText:print.pageText};
  })();
  const p=read(raw,'print',icePrintReportLimit);
  check(new TextEncoder().encode(JSON.stringify(p)).length<=icePrintInputLimit,'size');
@@ -34,8 +34,7 @@ function compareIcePrint(raw){
  }
  const legacySheets=range?api.queue(original,range.first,range.last,copies,false):[];
  const modernSheets=range?api.queue(modern,range.first,range.last,copies,true):[];
- const sheetText=({page})=>page.map(([,y,text])=>text+(y===0?'\n':'')).join('\n');
- const legacyText=legacySheets.map(sheetText),modernText=modernSheets.map(sheetText);
+ const legacyText=legacySheets.map(api.pageText),modernText=modernSheets.map(api.pageText);
  const units=sheets=>sheets.reduce((total,page)=>total+page.length,0);
  check(units(legacyText)+units(modernText)<=1000000,'range.output');
  const summarize=job=>({pages:job.pages.length,rows:job.pages.reduce((sum,page)=>sum+page.length-1,0),
