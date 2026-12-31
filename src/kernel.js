@@ -5136,7 +5136,7 @@ exit182: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  io.startErrDialog(eax);
+  if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"negativeSolution"}); io.startErrDialog(eax);
   break exit18;
 }
   z=I[(0x7d7e4)>>2]-(0|0);

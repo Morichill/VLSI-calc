@@ -80,8 +80,11 @@ function saveRunError(){
  navLog(lastError.endsWith('|LIMIT|STEPS 1000')?'STEPS_LIMIT':'RUN_ERROR');
 }
 function errorMessage(error){
- const [l,key,info]=error.split('|');
- return key?tr('line')+' '+l+' · '+tr(key==='FILE'?'fileError':key==='GRID'?'gridError':key)+(info?' · '+info:''):error;
+ const [l,key,info,reason]=error.split('|');
+ if(!key)return error;
+ const title=tr(key==='FILE'?'fileError':key==='GRID'?'gridError':key);
+ const detail=key==='MODEL'&&info==='OXIDI'&&reason==='negativeSolution'?tr(reason):'';
+ return [tr('line')+' '+l,title,info,detail].filter(Boolean).join(' · ');
 }
 function errorHistory(latest=false){
  const list=navigation().errors;

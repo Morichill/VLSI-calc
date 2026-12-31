@@ -1,4 +1,5 @@
 const strings={
+negativeSolution:'Расчёт остановлен. Решатель получил отрицательные значения более 10 раз подряд.|Calculation stopped. The solver returned negative values more than 10 times in a row.|计算已停止。求解器连续超过 10 次得到负值。',
 analysis:'Анализ|Analysis|分析',dose:'Доза в Si|Dose in Si|硅中剂量',junctions:'Смена типа легирования|Doping type changes|掺杂类型变化',cm2:'см⁻²|cm⁻²|cm⁻²',
 analysisNote:'Доза вычисляется методом трапеций по полной концентрации в кремнии до последнего узла. Глубины смены знака разности доноров и акцепторов отсчитываются от поверхности оксида. Электрическую активацию этот расчёт не учитывает.|The dose integrates total concentration in silicon to the last grid point using the trapezoid rule. Depths where net doping changes sign are measured from the oxide surface. This calculation omits electrical activation.|剂量采用梯形法对硅中总浓度积分至最后一个网格点。施主与受主浓度之差变号的深度从氧化层表面算起。此计算未考虑电激活。',
 noActive:'Для выбранного состояния нет активного профиля|No active profile for this stage|所选阶段没有电活性杂质分布',

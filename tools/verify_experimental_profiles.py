@@ -44,8 +44,8 @@ def recorded_words(machine,mode):
                 yield from array(base+1600*i,word(0x749a4))
 
 
-def original(image,mode,text):
-    m=watcom()
+def original(image,mode,text,*,machine=None):
+    m=machine if machine is not None else watcom()
     m.m.mem_write(0x67000,base64.b64decode(image))
     m.put(0x69654,4)
     m.put(MODE,mode)

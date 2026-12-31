@@ -127,6 +127,9 @@ def translate(i):
         return 'I[0x90100>>2]|='+('1' if i.address==0x42590 else '2')
     if m == 'call':
         name = rev[int(a,16)]
+        if i.address==0x5155c and name=='StartErrDialog_':
+            # OXID2's negative-solution branch uses descriptor 0x63b74.
+            return 'if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"negativeSolution"}); io.startErrDialog(eax)'
         if i.address in (0x46d10,0x38db1) and name=='MACHIN':
             return 'io.stamp(io.now,!!io.legacyDate)'
         # Other callers build unported progress/diagnostic strings.

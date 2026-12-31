@@ -277,7 +277,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     ip(status,0);ip(status+4,0);
     try{invoke(name,[status,status+4])}catch(e){
       if(e.message==='MODEL'&&(name==='DLSTAT'||name==='CMPRD'))fail('PROFILE',name);
-      if(e.message==='MODEL'||e.message==='LIMIT')fail(e.message,name);
+      if(e.message==='MODEL'||e.message==='LIMIT')fail(e.message,e.reason?name+'|'+e.reason:name);
       throw e;
     }
     if(name==='RESTTL')Object.assign(resets.at(-1),{newN:ip(0x749a4),newElements:ip(0x749a8),newOxide:fp(0x74978)});
