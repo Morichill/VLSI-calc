@@ -17,7 +17,6 @@ const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
 let primary,ready=false,screenLocked=false,restoreAfterUnlock=false;
 const queue=[];
 let selectedSolver,externalJob;
-let tabularExport;
 function trustedSheet(event){
   return event.sender===primary?.webContents&&event.senderFrame?.url===url&&
     event.senderFrame===event.sender.mainFrame;
@@ -50,6 +49,21 @@ function externalHandlers(){
   app.on('before-quit',()=>externalJob?.abort());
 }
 function tabularExportHandlers(){
+ let tabularExport,quitting=false;
+ const closing=new Set();
+ // After a reload the renderer no longer has the token to cancel its writer.
+ // Detach it immediately, but wait for even an in-flight file open on quit.
+ function discard(){
+  if(!tabularExport)return;
+  const {opening}=tabularExport;
+  tabularExport=null;
+  if(!opening)return;
+  const cleanup=opening.then(writer=>writer.abort()).catch(()=>{});
+  closing.add(cleanup);
+  cleanup.finally(()=>closing.delete(cleanup));
+  return cleanup;
+ }
+ for(const event of ['did-navigate','render-process-gone','destroyed'])primary.webContents.on(event,discard);
  const owned=(event,id)=>trustedSheet(event)&&tabularExport?.id===id?tabularExport:null;
  ipcMain.handle('vlsi-export-begin',async(event,filename,format)=>{
   if(!trustedSheet(event))return {error:'export.unavailable'};
@@ -63,8 +77,9 @@ function tabularExportHandlers(){
     if(tabularExport===job)tabularExport=null;
     return {cancelled:true};
    }
-   job.writer=await openAtomicExport(choice.filePath);
-   if(tabularExport!==job){await job.writer.abort();return {cancelled:true}}
+   job.opening=openAtomicExport(choice.filePath);
+   job.writer=await job.opening;
+   if(tabularExport!==job)return {cancelled:true};
    return {id:job.id};
   }catch(error){
    if(tabularExport===job)tabularExport=null;
@@ -82,17 +97,18 @@ function tabularExportHandlers(){
     }
     return operation==='cancel'?{cancelled:result}:{bytes:result};
    }catch(error){
-    try{if(await job.writer.abort()&&tabularExport===job)tabularExport=null}catch{}
+    if(tabularExport===job)await discard();
     return {error:error.code??error.message};
    }
   });
  }
  app.on('before-quit',event=>{
-  if(!tabularExport)return;
-  const job=tabularExport;tabularExport=null;
-  if(!job.writer)return;
+  discard();
+  if(!closing.size)return;
   event.preventDefault();
-  job.writer.abort().catch(()=>{}).finally(()=>app.quit());
+  if(quitting)return;
+  quitting=true;
+  Promise.all(closing).then(()=>{quitting=false;app.quit()});
  });
 }
 function installReceiptHandler(){
@@ -179,7 +195,6 @@ else{
   });
   app.whenReady().then(()=>{
     externalHandlers();
-    tabularExportHandlers();
     installReceiptHandler();
     Menu.setApplicationMenu(null);
     const local=session.defaultSession;
@@ -189,6 +204,7 @@ else{
     primary=new BrowserWindow({title,show:false,width:1480,height:960,minWidth:820,minHeight:560,
       backgroundColor:'#0b1c38',icon:path.join(__dirname,'studio.png'),
       webPreferences:{additionalArguments:compact?['--vlsi-compact']:[],preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}});
+    tabularExportHandlers();
     primary.on('page-title-updated',e=>e.preventDefault());
     primary.on('closed',()=>app.quit());
     primary.once('ready-to-show',()=>{
