@@ -156,14 +156,20 @@ function keepVersion(raw){
 }
 $('recover').onclick=draftRecoveryDialog;
 let routeFileEncoding='auto';
+function projectFilePath(file){
+  return icePath(file.webkitRelativePath?.split('/').slice(1).join('/')||file.name);
+}
+async function readRouteFile(file,path,encoding){
+  if(!/\.(ice|mac)$/i.test(path))return file.text();
+  return normalizeIceContinuation(decodeIceFile(await file.arrayBuffer(),encoding));
+}
 async function fileList(chosen){
   const input=Object.create(null);
   const encoding=routeFileEncoding;
   for(const f of chosen){
-    const path=icePath(f.webkitRelativePath?.split('/').slice(1).join('/')||f.name);
+    const path=projectFilePath(f);
     if(Object.hasOwn(input,path)||!path)throw Error(path);
-    input[path]=/\.(ice|mac)$/i.test(path)?
-      normalizeIceContinuation(decodeIceFile(await f.arrayBuffer(),encoding)):await f.text();
+    input[path]=await readRouteFile(f,path,encoding);
   }
   return input;
 }
@@ -296,7 +302,7 @@ function projectDialog(note=''){
     const prefix=$('refPath').value;
     $('folderInput').onchange=async e=>{
       const paths=new Set(all.filter(n=>!n.generated&&n.key.startsWith(prefix)).map(n=>n.key));
-      const selected=[...e.target.files].filter(f=>paths.has(prefix+icePath(f.webkitRelativePath.split('/').slice(1).join('/'))));
+      const selected=[...e.target.files].filter(f=>paths.has(prefix+projectFilePath(f)));
       try{
         const mapped=await fileList(selected);
         if(selected.some(f=>!f)||!$('refPath'))return;
