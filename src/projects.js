@@ -117,18 +117,20 @@ function hydrate(raw){
       historyBudget:d.historyBudget===undefined?undefined:routeHistoryBudget(d.historyBudget)};
   });
   if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
+  projectRequest++;
   closedRoute=null;$('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);
   return true;
 }
 function failProject(info=''){dialog(tr('project'),'<p>'+tr('projectError')+'</p><p>'+esc(info)+'</p>')}
-let projectReadMs=0;
+let projectReadMs=0,projectRequest=0;
 async function importProject(file){
-  const start=performance.now();
+  const start=performance.now(),request=++projectRequest;
   try{
     const raw=await file.text();
+    if(request!==projectRequest)return;
     projectReadMs=performance.now()-start;
     acceptProject(file.name,raw);
-  }catch{failProject(file.name)}
+  }catch{if(request===projectRequest)failProject(file.name)}
 }
 function acceptProject(name,raw){
   try{if(hydrate(raw))keepVersion(raw)}
@@ -228,24 +230,60 @@ async function readRouteFile(file,path,encoding=routeFileEncoding){
   const text=decodeIceFile(await file.arrayBuffer(),encoding);
   return /\.(ice|mac)$/i.test(path)?normalizeIceContinuation(text):text;
 }
-async function fileList(chosen,prefix=''){
+async function fileList(chosen,prefix='',progress=()=>{}){
   const input=Object.create(null);
   const encoding=routeFileEncoding;
-  for(const f of chosen){
+  // Reserve normalized keys before any disk access, independent of read order.
+  const paths=chosen.map(f=>{
     const relative=projectFilePath(f),path=prefix+relative;
     if(Object.hasOwn(input,path)||!relative)throw Error(path);
-    input[path]=await readRouteFile(f,path,encoding);
+    input[path]=null;
+    return path;
+  });
+  let at=0;
+  while(at<chosen.length){
+    progress(at);
+    const batch=[];
+    let bytes=0;
+    while(at<chosen.length&&batch.length<(compactMode?2:4)){
+      const file=chosen[at],path=paths[at];
+      if(batch.length&&bytes+file.size>2*1024*1024)break;
+      bytes+=file.size||0;
+      at++;
+      batch.push(readRouteFile(file,path,encoding).then(text=>{input[path]=text}));
+    }
+    await Promise.all(batch);
   }
+  progress(at);
   return input;
 }
 function flattenDeps(nodes){return nodes.flatMap(n=>[n,...flattenDeps(n.children)])}
 async function importRoutes(chosen){
+  const request=++projectRequest;
+  let status,bar,release,cancelled=false;
+  if(chosen.length>20){
+    dialog(tr('openDir'),'<p role="status" id="importStatus"></p><progress id="importProgress" max="'+chosen.length+
+      '" value="0" style="width:100%" aria-labelledby="importStatus"></progress><div class="actions"><button id="cancelImport">'+
+      labText('Отменить|Cancel|取消')+'</button></div>');
+    status=$('importStatus');bar=$('importProgress');
+    $('cancelImport').onclick=()=>{cancelled=true;$('dialog').close()};
+    release=dialogLifetime(status,()=>{cancelled=true});
+  }
+  function progress(n){
+    if(cancelled||request!==projectRequest)throw new DOMException('Import cancelled','AbortError');
+    if(!status)return;
+    bar.value=n;
+    status.textContent=labText('Чтение файлов|Reading files|正在读取文件')+' · '+n+' / '+chosen.length;
+  }
   try{
-    const inputs=await fileList(chosen);
+    const inputs=await fileList(chosen,'',progress);
+    if(cancelled||request!==projectRequest)return;
     const tabs=iceFolderRoutes(inputs);
     if(!tabs.length)throw Error('.ice');
     $('dialog').close();addRoutes(tabs);
-  }catch(e){failProject(e.message)}
+  }catch(e){
+    if(!cancelled&&request===projectRequest)failProject(e.message);
+  }finally{release?.()}
 }
 async function openProfile(f){
   const owner=docs[active],sourceBefore=draftSource(),session=recording;
@@ -259,7 +297,9 @@ async function openProfile(f){
     let max=.01,skip=4;
     for(const row of data.matchAll(/[^\r\n]*(?:\r\n?|\n|$)/g)){
       if(skip>0){skip--;continue}
-      const v=parseFloat(row[0].replace(/[dD]/g,'e'));
+      // DLMESS accepts n*value and a signed exponent without E.
+      const field=row[0].trimStart().match(/^(?:\d+\*)?([^,\s/]*)/)[1];
+      const v=Number(field.replace(/[Dd]/,'e').replace(/([\d.])([-+]\d+)$/,'$1e$2'));
       if(v>max&&v<=1e6)max=v;
     }
     source='GRID DXSI='+fmt(max/300,6)+'um XMAX='+max+'um\nDATA '+ref+'MODE="Load: Experimental profiles"';
