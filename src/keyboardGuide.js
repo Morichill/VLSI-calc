@@ -6,7 +6,7 @@ const keyboardDefaultKeys=Object.freeze({
  run:'Ctrl+Enter',open:'Alt+KeyO',export:'Alt+KeyE',newTab:'Alt+KeyN',layout:'Alt+KeyL',project:'Alt+KeyJ',code:'Alt+KeyI'
 });
 const keyboardFixedKeys=Object.freeze({
- workspace:{palette:'Ctrl+KeyK',saveProject:'Ctrl+KeyS',printing:'Ctrl+KeyP',help:'F1'},
+ workspace:{palette:'Ctrl+KeyK',routePicker:'Ctrl+Shift+KeyF',saveProject:'Ctrl+KeyS',printing:'Ctrl+KeyP',help:'F1'},
  sheet:{calculate:'Ctrl+Enter'},
  dialog:{nextFocus:'Tab',previousFocus:'Shift+Tab',close:'Escape'}
 });

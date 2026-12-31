@@ -66,12 +66,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft()
 window.addEventListener('storage',e=>{
   if(e.key===null||e.key===classroomStore.keyOf(draftHeadKey)||(draftWritten&&e.key===classroomStore.keyOf(draftWritten.ref)))draftWritten=undefined;
 });
-function renderTabs(){
-  const list=docs.map((d,i)=>({name:i===active?fileName:d.name,dirty:i===active?changed:d.changed}));
-  const html=list.map(({name,dirty},i)=>'<button role="tab" aria-selected="'+(active===i)+'" data-tab="'+i+'" title="'+esc(name)+'">'+(dirty?'● ':'')+esc(name)+'</button>').join('');
-  if($('tabs').innerHTML!==html)$('tabs').innerHTML=html;
-  $('recover').hidden=!recovery;
-}
+function renderTabs(){updateRouteStrip()}
 function commitFields(){if(edited)$('apply')?.click()}
 function activate(index,keep=true){
   if(keep)suspendRoute();
