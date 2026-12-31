@@ -33,14 +33,12 @@ function closeRoute(){
   '<button id="closeCancel">'+t('Отмена|Cancel|取消')+'</button></div><p id="saveHint"></p>');
  $('closeCancel').onclick=()=>{documentEvent('KEEP');$('dialog').close()};
  $('closeDiscard').onclick=drop;
- $('closeSave').onclick=()=>{
-  projectName=name;
-  const raw=JSON.stringify(projectState());
-  download(name+'.vlsi',raw,'application/json');keepVersion(raw);
+ $('closeSave').onclick=()=>saveProjectFile(name,$('closeSave'),browser=>{
+  if(!browser){markProjectSaved();drop();return}
   // Browsers do not report whether the download actually reached disk.
   $('saveHint').textContent=t('После проверки файла подтвердите закрытие.|Check the downloaded file before confirming.|请先检查下载的文件，再确认关闭。');
   $('closeDiscard').textContent=tr('closeTab');
- };
+ });
 }
 function restoreRoute(){
  if(!closedRoute)return;

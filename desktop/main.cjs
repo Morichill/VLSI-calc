@@ -11,6 +11,7 @@ const {runExternalJob}=require('./externalRun.cjs');
 const {openAtomicExport}=require('./atomicExport.cjs');
 const {printPdfHtml}=require('./printPdf.cjs');
 const url=pathToFileURL(path.join(__dirname,'ICECREM.html')).href;
+const projectByteLimit=64*1024*1024;
 app.setName('VLSI Studio');
 app.setAppUserModelId('Morichill.VLSIStudio');
 const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
@@ -68,7 +69,7 @@ function tabularExportHandlers(){
  ipcMain.handle('vlsi-export-begin',async(event,filename,format)=>{
   if(!trustedSheet(event))return {error:'export.unavailable'};
   if(tabularExport)return {error:'export.busy'};
-  if(!['csv','tsv'].includes(format)||typeof filename!=='string'||filename.length>160||
+  if(!['csv','tsv','vlsi'].includes(format)||typeof filename!=='string'||filename.length>160||
      /[\x00-\x1f<>:"/\\|?*]/.test(filename)||!filename.endsWith('.'+format))return {error:'export.filename'};
   const job=tabularExport={id:randomUUID(),writer:null};
   try{
@@ -77,7 +78,9 @@ function tabularExportHandlers(){
     if(tabularExport===job)tabularExport=null;
     return {cancelled:true};
    }
-   job.opening=openAtomicExport(choice.filePath);
+   const project=format==='vlsi';
+   if(project&&!/\.vlsi$/i.test(choice.filePath))throw Error('project.extension');
+   job.opening=openAtomicExport(choice.filePath,project?projectByteLimit:undefined);
    job.writer=await job.opening;
    if(tabularExport!==job)return {cancelled:true};
    return {id:job.id};
@@ -171,7 +174,7 @@ async function openFiles(){
     const file=queue.shift();
     try{
       const info=await fs.stat(file);
-      if(!info.isFile()||info.size>64*1024*1024)throw Error('Invalid .vlsi file or size > 64 MiB');
+      if(!info.isFile()||info.size>projectByteLimit)throw Error('Invalid .vlsi file or size > 64 MiB');
       const text=await fs.readFile(file,'utf8');
       if(primary.webContents.getURL()===url)
         primary.webContents.send('vlsi-project',path.basename(file),text);

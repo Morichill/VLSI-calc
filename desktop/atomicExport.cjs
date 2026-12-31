@@ -6,7 +6,8 @@ const {randomUUID}=require('node:crypto');
 const chunkLimit=1024*1024;
 const fileLimit=256*1024*1024;
 
-async function openAtomicExport(destination){
+async function openAtomicExport(destination,limit=fileLimit){
+ if(!Number.isSafeInteger(limit)||limit<1||limit>fileLimit)throw new RangeError('export.size');
  const temporary=path.join(path.dirname(destination),'.vlsi-export-'+randomUUID()+'.tmp');
  let handle=await fs.open(temporary,'wx',0o600);
  let state='open',bytes=0,pending=null,clearing;
@@ -27,7 +28,7 @@ async function openAtomicExport(destination){
   async append(chunk){
    if(!(chunk instanceof Uint8Array)||!chunk.byteLength||chunk.byteLength>chunkLimit)throw new RangeError('export.chunk');
    return perform(async()=>{
-    if(bytes+chunk.byteLength>fileLimit)throw new RangeError('export.size');
+    if(bytes+chunk.byteLength>limit)throw new RangeError('export.size');
     await handle.writeFile(chunk);
     if(state==='aborted')throw new RangeError('export.cancelled');
     bytes+=chunk.byteLength;

@@ -38,7 +38,9 @@ function projectState(){
   captureTab();
   return {format:'VLSI-Studio',version:1,name:projectName,active,routes:docs.map(({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport,historyBudget})=>({name,source,files,focused,branch,changed,ledger,snapshots,base,wafer,films,contour,materials,pairs,course,growth,macroDraft,session,seeds,materialPassport,historyBudget}))};
 }
+let projectRevision=0;
 function scheduleDraft(){
+  projectRevision++;
   draftPending=true;
   clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,300);
 }
@@ -154,6 +156,74 @@ function keepVersion(raw){
     classroomStore.setItem(recentKey,JSON.stringify(cache));
   }catch{$('draftNote').textContent=tr('draftError')}
 }
+let savingProject=false;
+function saveProjectError(error){
+  if(error.message==='export.size')return labText('Проект больше 64 МиБ. Сохраните маршруты по отдельности.|The project exceeds 64 MiB. Save the routes separately.|项目大于 64 MiB，请分别保存流程。');
+  if(error.message==='project.extension')return labText('Укажите расширение .vlsi|Use the .vlsi extension|请使用 .vlsi 扩展名');
+  if(error.message==='export.busy')return labText('Дождитесь окончания другой записи.|Wait for the other export to finish.|请等待其他导出完成。');
+  return labText('Не удалось записать проект. Проверьте путь и свободное место.|Could not save the project. Check the path and available space.|无法保存项目，请检查路径及磁盘空间。')+' '+error.message;
+}
+
+async function saveProjectFile(name,button,afterSave){
+  if(savingProject)return;
+  const project=projectState(),version=projectRevision,owner=docs;
+  project.name=name;
+  for(const route of project.routes)route.changed=false;
+  const controller=new AbortController();
+  const cancel=()=>controller.abort();
+  const modal=$('dialog');
+  const actions=button.parentElement;
+  let box=$('projectSaveProgress');
+  if(!box){
+    box=document.createElement('div');
+    box.id='projectSaveProgress';box.className='actions';
+    box.innerHTML='<span id="projectSaveStatus" role="status"></span><button id="projectSaveCancel">'+labText('Отменить запись|Cancel save|取消保存')+'</button>';
+    actions.after(box);
+  }
+  const status=$('projectSaveStatus'),stop=$('projectSaveCancel');
+  function show(state,text){
+    status.dataset.state=state;
+    status.textContent=text;
+  }
+  const blocked=[...$('content').querySelectorAll('button:enabled,input:enabled,select:enabled')].filter(el=>el!==stop);
+  for(const el of blocked)el.disabled=true;
+  stop.hidden=false;stop.onclick=cancel;
+  const release=dialogLifetime(status,cancel);
+  const writing=labText('Запись проекта…|Saving project…|正在保存项目…');
+  const cancelled=labText('Запись отменена. Изменения сохранены в редакторе.|Save cancelled. Edits are still in the editor.|已取消保存。更改仍在编辑器中。');
+  show('saving',writing);
+  savingProject=true;
+  try{
+    const saved=await writeProjectData({project,desktop:window.studioDesktop,signal:controller.signal,recentLimit,
+      progress:({bytes})=>{
+        if(version!==projectRevision||owner!==docs)cancel();
+        else show('saving',writing+' '+(bytes/1048576).toFixed(1)+' MiB');
+      }});
+    if(saved.cancelled||controller.signal.aborted||version!==projectRevision||owner!==docs){
+      show('cancelled',cancelled);
+      return;
+    }
+    if(saved.blob)download(saved.name,saved.blob);
+    projectName=name;
+    if(saved.recent)keepVersion(saved.recent);
+    show('saved',labText('Записано|Saved|已保存')+' · '+saved.bytes+' B');
+    afterSave(!!saved.blob);
+  }catch(error){
+    if(controller.signal.aborted)show('cancelled',cancelled);
+    else show('failed',saveProjectError(error));
+  }finally{
+    release();savingProject=false;
+    stop.hidden=true;
+    for(const el of blocked)el.disabled=false;
+  }
+}
+
+function markProjectSaved(){
+  for(const doc of docs)doc.changed=false;
+  changed=false;
+  renderTabs();
+  scheduleDraft();
+}
 $('recover').onclick=draftRecoveryDialog;
 let routeFileEncoding='auto';
 function projectFilePath(file){
@@ -265,12 +335,10 @@ function projectDialog(note=''){
   $('routeFileEncoding').onchange=e=>{routeFileEncoding=e.target.value};
   $('journal').onclick=journalDialog;
   $('classroomProfiles').onclick=showClassroomProfiles;
-  $('writeProject').onclick=()=>{
-    projectName=$('projectName').value.trim()||'ICECREM';
-    docs.forEach(d=>d.changed=false);changed=false;
-    const raw=JSON.stringify(projectState());download(projectName+'.vlsi',raw,'application/json');
-    keepVersion(raw);renderTabs();scheduleDraft();$('dialog').close();
-  };
+  $('writeProject').onclick=()=>saveProjectFile($('projectName').value.trim()||'ICECREM',$('writeProject'),()=>{
+    markProjectSaved();
+    $('dialog').close();
+  });
   $('clearRecent').onclick=()=>{recent=[];try{classroomStore.removeItem(recentKey)}catch{}projectDialog()};
   $('openDrafts').onclick=draftRecoveryDialog;
   $('clearDraft').onclick=()=>{

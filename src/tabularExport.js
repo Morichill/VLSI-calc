@@ -89,4 +89,4 @@ async function writeExportChunks({chunks,format,name,signal,progress=()=>{},desk
  }
 }
 
-if(typeof module!=='undefined')module.exports={readTabularExport,exampleProfileRows,tabularChunks,writeTabularRows};
+if(typeof module!=='undefined')module.exports={readTabularExport,exampleProfileRows,tabularChunks,writeTabularRows,writeExportChunks};
