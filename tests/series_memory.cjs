@@ -2,8 +2,10 @@
 // Execute the same worker entry point and generated kernel as the application.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync('src/'+f+'.js','utf8');
-const body=['kernel','paths','macros','engine'].map(read).join('\n')+'\n'+
- read('seriesLab').split('function rsSeriesView')[0];
+const html=fs.readFileSync('ICECREM.html','utf8');
+const match=/<script id="worker" type="text\/plain">([\s\S]*?)<\/script>/.exec(html);
+assert(match,'Packaged worker is missing');
+const body=match[1];
 const worker=Function('self','postMessage','module',body+'\nreturn rsJob');
 let result;
 const create=()=>worker({},r=>result=r,undefined);
