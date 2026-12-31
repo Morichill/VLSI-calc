@@ -8,16 +8,18 @@ async function main(){
  const [exe,folder]=process.argv.slice(2);
  const dir=path.resolve(folder),target=path.join(dir,'Работа 硅.vlsi');
  await fs.mkdir(dir,{recursive:true});
- await fs.writeFile(target,'existing');
+  await fs.writeFile(target,'existing',{flag:'wx'});
  const app=await _electron.launch({executablePath:path.resolve(exe),
   args:['--vlsi-compact','--user-data-dir='+path.join(dir,'profile')],timeout:60000});
  try{
   const page=await app.firstWindow(),errors=[];
   page.setDefaultTimeout(40000);
   page.on('pageerror',error=>errors.push(String(error)));
-  await page.waitForFunction(()=>typeof current!=='undefined'&&current&&!worker);
-  const choose=(file)=>app.evaluate(({dialog,session},destination)=>{
+  await page.waitForFunction(()=>typeof current!=='undefined'&&current&&!worker,null,{polling:150});
+  await app.evaluate(({session})=>{
     session.defaultSession.on('will-download',event=>event.preventDefault());
+  });
+  const choose=file=>app.evaluate(({dialog},destination)=>{
     dialog.showSaveDialog=async()=>destination?{canceled:false,filePath:destination}:{canceled:true};
   },file);
   const pending=async()=>assert.deepEqual((await fs.readdir(dir)).filter(n=>n.startsWith('.vlsi-export-')),[]);

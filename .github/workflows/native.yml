@@ -167,6 +167,7 @@ jobs:
           node tests/mos_self_heat.cjs --spice
           node tests/model_corners.cjs --spice
           xvfb-run -a node tests/desktop.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP"
+          xvfb-run -a node tests/desktop_project_save.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP/project-save"
           xvfb-run -a node tests/ice_print_desktop.cjs /opt/vlsi-studio/vlsi-studio "$RUNNER_TEMP/pdf-profile" "$RUNNER_TEMP/print-audit.pdf"
           sudo apt-get remove -y vlsi-studio
       - name: Install and start Windows package
@@ -180,6 +181,8 @@ jobs:
           $installer = Start-Process -FilePath $setup.FullName -ArgumentList "/S /D=$target" -Wait -PassThru -WindowStyle Hidden
           if ($installer.ExitCode) { exit 1 }
           node tests/desktop.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP" --idle
+          if ($LASTEXITCODE) { exit 1 }
+          node tests/desktop_project_save.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP\project-save"
           if ($LASTEXITCODE) { exit 1 }
           node tests/power_transitions.cjs "$target\VLSIStudio.exe" "$env:RUNNER_TEMP\power-profile"
           if ($LASTEXITCODE) { exit 1 }
