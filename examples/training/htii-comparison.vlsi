@@ -1,0 +1,22 @@
+{
+  "format": "VLSI-Studio",
+  "version": 1,
+  "name": "ICECREM 4.3 · HTII",
+  "active": 0,
+  "routes": [
+    {
+      "name": "01-B-on-B.ice",
+      "source": "GRID DXSI=.05um XMAX=2um\nSUBSTR ELEM=B CONC=1e15\nDATA FILE=in.ref MODE=\"Load: Profiles for high-temperature II\"\nOXIDIZE TEMP=1000 TIME=1 MODE=\"High temperature implantation\"\nPLOT",
+      "files": {
+        "in.ref": "HTII\n1000 C\nDepth (um), density (cm-3)\n0\nB\n0 1e15\n2 1e15\n1e30 1e30"
+      }
+    },
+    {
+      "name": "02-P-on-B.ice",
+      "source": "GRID DXSI=.05um XMAX=2um\nSUBSTR ELEM=B CONC=1e15\nDATA FILE=in.ref MODE=\"Load: Profiles for high-temperature II\"\nOXIDIZE TEMP=1000 TIME=1 MODE=\"High temperature implantation\"\nPLOT",
+      "files": {
+        "in.ref": "HTII\n1000 C\nDepth (um), density (cm-3)\n0\nP\n0 1e15\n2 1e15\n1e30 1e30"
+      }
+    }
+  ]
+}

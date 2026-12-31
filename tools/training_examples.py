@@ -2,6 +2,7 @@
 
 TRAINING_EXAMPLES = (
     "Icecrem/hpgl.dat",
+    "examples/training/htii-comparison.vlsi",
     "examples/training/teaching-chain.json",
     "examples/training/preliminary-forecast.json",
     "examples/training/lesson-model-comparison.json",
