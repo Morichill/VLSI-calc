@@ -1,0 +1,84 @@
+{
+  "ex7.ice": [
+    {
+      "commands": 1658,
+      "strokes": 1024,
+      "labels": 41,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "446b5226e3e34fbd8f4d5567c077ba7e8d5b27ed85ab1c71be06fb0fa2f75b8f"
+    },
+    {
+      "commands": 1821,
+      "strokes": 1197,
+      "labels": 41,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "dbd6064ad39c6a3a51ed8a41951068a5c33b9f20b416268e309b8824c6ed4413"
+    }
+  ],
+  "ex8.ice": [
+    {
+      "commands": 1325,
+      "strokes": 832,
+      "labels": 29,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "7d5af9c37464d9fffb4ddd75ae123c5dd4916c3710e613313dc217a6fe75bea4"
+    },
+    {
+      "commands": 1374,
+      "strokes": 881,
+      "labels": 29,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "3722bd0b912d7e85d50bd7758d30cabd6191d8872ea308bb441bc1235b7b7a33"
+    },
+    {
+      "commands": 1621,
+      "strokes": 1090,
+      "labels": 30,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "46f5ac82e2422e7be179e7f04bada4be0a5785dd36bc801ae9c916ad306f6763"
+    },
+    {
+      "commands": 1949,
+      "strokes": 1380,
+      "labels": 31,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "77f5394cfec9b0f823520656e8723396db1f20a0cbf2f664c84a73aec63e4538"
+    }
+  ],
+  "ex9.ice": [
+    {
+      "commands": 807,
+      "strokes": 590,
+      "labels": 31,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "faad0dc5404837dd528f651f29d2e67797c82cbc2a93c5a9a47d08c40c69253a"
+    }
+  ],
+  "mono": [
+    {
+      "commands": 931,
+      "strokes": 560,
+      "labels": 28,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "691d31563581098a98a97ed949bb715604b2e779e2c9a043bd6365cfdc7031a4"
+    }
+  ],
+  "carriers": [
+    {
+      "commands": 1198,
+      "strokes": 686,
+      "labels": 41,
+      "width": 1900,
+      "height": 2500,
+      "sha256": "ffd607396bc6f7d0c65f5212bd293c55dee603f4023f4f5ba43f3e33d59a3ca3"
+    }
+  ]
+}

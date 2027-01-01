@@ -147,10 +147,34 @@ th{background:#eef3fb;position:sticky;top:0}
 #paper .winPage{margin:0;padding:0 0 0 5pt;color:black;border:none}
 #paper .winPage+.winPage{break-before:page}
 
-#vecPreview,#vecScroll{overflow:auto;max-height:57vh;background:#c6cbd1}
-#vecPreview{padding:12px}
-#vecPreview .vectorPage{margin:auto;max-width:none;box-shadow:0 1px 5px #27364d38}
+#dialog:has(#vecPreview){width:min(1140px,96vw);max-height:92dvh}
+.vecLayout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
+.vecTools{display:grid;gap:8px;min-width:0}
+.vecTools label{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;min-width:0}
+.vecTools label:has(#vecSource,#vecOverlay){grid-template-columns:minmax(0,1fr);gap:3px}
+.vecTools label:has(input[type=checkbox]){display:flex}
+.vecTools :is(select,input[type=number]){width:100%;min-width:0}
+.vecActions,.vecBar{display:flex;align-items:center;gap:10px}
+.vecActions{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+#vecPrint{margin-left:auto}
+.vecBar{justify-content:space-between;margin-bottom:8px}
+.vecBar label{gap:6px;flex-shrink:0}
+.vecCanvas{min-width:0}
+#vecPreview,#vecScroll{overflow:auto;background:#c6cbd1}
+#vecScroll{max-height:57vh}
+#vecPreview{display:flex;padding:12px;max-height:68dvh;min-height:300px}
+#vecPreview[data-scale=page]{height:68dvh;container-type:size}
+#vecPreview .vectorPage{flex:none;margin:auto;max-width:none;box-shadow:0 1px 5px #27364d38}
+#vecPreview[data-scale=page] .vectorPage{width:min(100cqw,100cqh * var(--ratio))!important;height:auto!important}
+#vecPreview[data-scale=width] .vectorPage{width:100%!important;height:auto!important}
 #vecMap{max-width:none;image-rendering:pixelated}
-#vecInfo{font-variant-numeric:tabular-nums;padding:6px 0;color:#247572}
-#vecMargin{width:6em}
+#vecInfo{font-variant-numeric:tabular-nums;color:#247572;text-align:right;font-size:12px}
+#vecDiff{max-width:100%}
+@media(max-width:850px){
+  .vecLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .vecTools{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .vecActions,#vecHint{grid-column:1/-1}
+  .vecBar{flex-wrap:wrap}
+  #vecInfo{text-align:left}
+}
 #paper .vectorPage{max-width:none;max-height:none}

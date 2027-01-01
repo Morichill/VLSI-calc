@@ -183,25 +183,62 @@ function winPlotterPage(scene,settings,dpi,pen){
   return {...page,mode:'plotter',mmPerUnit,origin,thickness:Math.max(dot,pen/10),
     strokes:scene.strokes,labels:scene.labels,angle:scene.angle,shapes};
 }
-function winVector(commands,settings,dpi,mode,pen){
+// SCREEN=TRUE retains the two original REAL*4 coordinates per command.
+// The compact representation never sends the solver's memory to the UI.
+function* winScreenCommands({ops,xy,labels}){
+  let label=0;
+  for(let i=0;i<ops.length;i++){
+    const op=ops[i],x=xy[i*2],y=xy[i*2+1];
+    if(op==='T'||op==='V')yield ['T',x,y,labels[label++],op==='V'?1:0];
+    else yield [op,x,y];
+  }
+}
+function winScreenPage(screen,settings,dpi,mode){
+  if(screen.overflow)throw RangeError('penSize');
+  return winVector(winScreenCommands(screen),settings,dpi,mode,1,true);
+}
+function winVector(commands,settings,dpi,mode,pen,native=false){
   const {width,height,margin,w,h,dot}=winVectorPage(settings,dpi,pen);
   const palette=[0,255,65280,8323199,16744319,16711935,65535];
-  const sheet=[['CREATEMETAFILE',0],['CREATEMETAFILE',0],['SETWINDOWEXT',1,2000,-2600],
-    ['SETWINDOWORG',1,-50,2550],...palette.map(color=>['CREATEPEN',0,pen,color])];
-  const short=v=>(Math.trunc(Math.fround(v)*100)<<16)>>16;
+  // The original opens separate display and export DCs. The older control
+  // trace uses a single dummy handle and stops before creating the fonts.
+  const meta=native?2:1;
+  const font=[70,16],unmappedPens=new Set();
+  const sheet=[['CREATEMETAFILE',0],['CREATEMETAFILE',0],['SETWINDOWEXT',meta,2000,-2600],
+    ['SETWINDOWORG',meta,-50,2550],...palette.map(color=>['CREATEPEN',0,pen,color])];
+  if(native)for(const angle of [0,2700])
+    sheet.push(['CREATEFONTINDIRECT',...font,angle,0,400,0,0,0,0,0,0,0,0,'']);
+  const short=(v,offset=0)=>((Math.trunc(Math.fround(v)*100)+offset)<<16)>>16;
   let xmax=0,ymax=0;
   const primitives=[];
+  function both(op,...args){
+    primitives.push([op,1,...args],[op,2,...args]);
+  }
   for(const [kind,x,y,text,rot] of commands){
-    if(kind==='P'){primitives.push(['P',x]);continue}
-    if(kind==='T'){
-      for(const dc of [1,2])primitives.push(['SELECTOBJECT',dc,0]);
-      for(const dc of [1,2])primitives.push(['TEXTOUT',dc,short(x)+(rot?0:40),short(y)+60,text,rot]);
+    if(kind==='P'){
+      if(!native)primitives.push(['P',x]);
+      else if(x>=1&&x<=palette.length)both('SELECTOBJECT',x);
+      else{
+        // fnnwPen_ has only seven pen slots. For curves 8 and 9 the original
+        // passes the first two LOGFONT words (70,16) to SelectObject.
+        // Retain these calls but do not assume they selected valid pens.
+        unmappedPens.add(x);
+        both('SELECTOBJECT',font[x-8]??0);
+      }
+    }else if(kind==='T'){
+      // Stable handles 1..7 denote the pens and 8..9 the two LOGFONTs.
+      both('SELECTOBJECT',native?8+rot:0);
+      const args=[short(x,rot?0:40),short(y,60),text];
+      if(!native)args.push(rot);
+      both('TEXTOUT',...args);
     }else{
       xmax=Math.max(xmax,Math.trunc(Math.fround(x))*100);
       ymax=Math.max(ymax,Math.trunc(Math.fround(y))*100);
-      for(const dc of [1,2])primitives.push([kind==='M'?'MOVETO':'LINETO',dc,short(x),short(y)]);
+      both(kind==='M'?'MOVETO':'LINETO',short(x),short(y));
     }
   }
+  // fnplend_ adds one centimetre after the last primitive, before ShowPlotWnd_.
+  if(native){xmax+=100;ymax+=100}
   const viewport=[['SETMAPMODE',1,8],['SETWINDOWEXT',1,xmax,ymax],['SETVIEWPORTEXT',1,w,-h],
     ['SETVIEWPORTORG',1,0,h],['SETBKMODE',1,1],['PLAYMETAFILE',1,3]];
   // The screen and metafile use different extents. Only fit mode adds
@@ -212,17 +249,25 @@ function winVector(commands,settings,dpi,mode,pen){
   const y0=mode==='screen'?h:(h-2600*sy)/2+2550*sy;
   const thickness=(pen===0?1:Math.max(1,pen*Math.min(sx,sy)))*dot;
   const shapes=[];
-  let previous=null,color=0;
+  let previous=null,color=0,vertical=0;
   for(const [op,dc,x,y,text,rot] of primitives){
     if(op==='P'){color=palette[dc%7];continue}
-    if(dc!==1||op==='SELECTOBJECT')continue;
+    if(dc!==1)continue;
+    if(op==='SELECTOBJECT'){
+      if(x===8||x===9)vertical=x-8;
+      else if(x>=1&&x<=7)color=palette[x-1];
+      continue;
+    }
     const point=[(x0+x*sx)*dot,(y0-y*sy)*dot];
-    if(op==='TEXTOUT')shapes.push({point,text,rot,color});
+    // Selecting a GDI pen changes the stroke but never the text colour.
+    if(op==='TEXTOUT')shapes.push({point,text,rot:rot??vertical,color:native?0:color});
     else{
       if(op==='LINETO'&&previous)shapes.push({from:previous,point,color});
       previous=point;
     }
   }
-  return {width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
+  const job={width,height,margin,dpi,mode,pen,thickness,w,h,dot,sx,sy,sheet,viewport,primitives,shapes};
+  if(native)job.screen={fontHeight:font[0],fontWidth:font[1],unmappedPens:[...unmappedPens]};
+  return job;
 }
-if(typeof module!=='undefined')module.exports={winPlotter,winPlotterPage,winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};
+if(typeof module!=='undefined')module.exports={winPlotter,winPlotterPage,winScreenPage,winDash,winOverlaySample,winCurve,winCommands,winVector,winDecade};
