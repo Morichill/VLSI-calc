@@ -1,5 +1,6 @@
 """Verify a complete project_soak.cjs journal and print its measurements as Markdown."""
 import argparse
+from collections import Counter
 import json
 import math
 import re
@@ -25,6 +26,39 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_window(row):
+    """Keep events outside the idle interval separate from those inside it."""
+    begin, end = row['idleFrom'], row['idleTo']
+    require(begin < end and math.isclose(end - begin, row['idleMs'], abs_tol=100),
+            f"Inconsistent clocks at cycle {row['cycle']}")
+    expected = Counter(row['idleStartTypes']) + Counter(row['newProcesses'])
+    require(expected and all(isinstance(role, str) and role for role in expected),
+            'Missing process types')
+    for key in ['cpuByProcess', 'privateByProcess']:
+        require(Counter(role for role, _ in row[key]) == expected,
+                f"Inconsistent {key} process list at cycle {row['cycle']}")
+    within = []
+    for event in row['events']:
+        require(isinstance(event['event'], str) and isinstance(event['when'], int), 'Invalid event')
+        if begin <= event['when'] <= end:
+            within.append(event['event'])
+    return within
+
+
+def process_details(samples):
+    lines = ['', '| Процесс | Медиана ЦП, % ядра | Пик ЦП, % ядра | Медиана частной памяти, МиБ |',
+             '| --- | ---: | ---: | ---: |']
+    roles = sorted({role for row in samples for role, _ in row['cpuByProcess']})
+    for role in roles:
+        def totals(key):
+            return [sum(value for name, value in row[key] if name == role) for row in samples]
+
+        cpu = totals('cpuByProcess')
+        memory = totals('privateByProcess')
+        lines.append(f'| {role} | {median(cpu):.3f} | {max(cpu):.3f} | {median(memory):.1f} |')
+    return lines
+
+
 def summarize(events):
     require(len(events) >= 7, 'At least four cycles are required')
     load, start, *samples, end = events
@@ -35,10 +69,18 @@ def summarize(events):
     require(30 <= seconds <= 21600, 'Invalid duration')
     previous = 0
     digests = set()
+    detailed = 'features' in start
+    idle_events = Counter()
+    event_cycles = []
     for i, row in enumerate(samples, 1):
         require(row['event'] == 'cycle' and row['cycle'] == i and
                 row['index'] == ((i - 1) * 173 + 91) % 1000, f'Unexpected cycle {i}')
         require(row['workers'] == 0 and row['exited'] == 0, f'Incomplete idle sample {i}')
+        if detailed:
+            inside = check_window(row)
+            idle_events.update(inside)
+            if inside:
+                event_cycles.append(str(i))
         require(all(math.isfinite(row[key]) and row[key] >= 0 for key in METRICS),
                 f'Invalid metrics at cycle {i}')
         for breakdown, total in [('cpuByProcess', 'cpuPercentOfCore'), ('privateByProcess', 'privateMiB')]:
@@ -79,6 +121,19 @@ def summarize(events):
     lines.extend(['', f'Число окон с загрузкой от 5% одного ядра — {len(busy)}.'])
     if busy:
         lines.append('Номера циклов — ' + ', '.join(busy) + '.')
+    if detailed:
+        features = start['features']
+        lines += ['', f"Композитинг — `{features['gpu_compositing']}`, "
+                  f"растеризация — `{features['rasterization']}`, WebGL — `{features['webgl']}`."]
+        lines.extend(process_details(samples))
+        lines += ['', 'Значения CPU относятся к процессам Studio. Строка GPU показывает время на ЦП.',
+                  f"Новых процессов во время замеров — {sum(len(s['newProcesses']) for s in samples)}.",
+                  f"Событий за весь прогон — {sum(len(s['events']) for s in samples)}, "
+                  f"из них в окнах простоя — {sum(idle_events.values())}."]
+        if event_cycles:
+            lines.append('Циклы с событиями во время замера — ' + ', '.join(event_cycles) + '.')
+            lines.append('Совпадений с нагрузкой от 5% — ' + str(len(set(busy) & set(event_cycles))) + '.')
+            lines.extend(f'- {event} — {n}' for event, n in sorted(idle_events.items()))
     return '\n'.join(lines)
 
 

@@ -16,6 +16,28 @@ def journal():
 
 
 class ProjectReport(unittest.TestCase):
+    def test_graphics_and_event_windows(self):
+        events = journal()
+        events[1]['features'] = dict(gpu_compositing='enabled', rasterization='enabled', webgl='enabled')
+        for i, row in enumerate(events[2:-1], 1):
+            row.update(idleFrom=i*24500, idleTo=i*24500+12001, idleStartTypes=['Browser'],
+                       newProcesses=['GPU'], cpuByProcess=[['Browser', .9], ['GPU', .1]],
+                       privateByProcess=[['GPU', .7], ['Browser', .3]], events=[])
+        events[2].update(cpuPercentOfCore=6, cpuByProcess=[['Browser', 5.9], ['GPU', .1]],
+                         events=[dict(event='on-ac', when=24499), dict(event='gpu-info-update', when=26500)])
+        text = summarize(events)
+        self.assertIn('GPU | 0.100 | 0.100', text)
+        self.assertIn('Событий за весь прогон — 2, из них в окнах простоя — 1', text)
+        self.assertIn('Совпадений с нагрузкой от 5% — 1', text)
+        self.assertNotIn('on-ac', text)
+        for key, value in [('idleTo', 0), ('newProcesses', []), ('idleStartTypes', ['Tab'])]:
+            with self.subTest(key=key):
+                original = events[2][key]
+                events[2][key] = value
+                with self.assertRaises(ValueError):
+                    summarize(events)
+                events[2][key] = original
+
     def test_includes_warmup_spike(self):
         events = journal()
         events[2]['cpuPercentOfCore'] = 5

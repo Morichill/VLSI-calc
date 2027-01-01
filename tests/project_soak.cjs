@@ -22,7 +22,8 @@ function validateProject(bytes,index){
 }
 
 async function main(){
- const [exe,directory,duration='1200']=process.argv.slice(2);
+ const [exe,directory,duration='1200',graphics='default']=process.argv.slice(2);
+ assert(['default','software','saved-software'].includes(graphics));
  const seconds=Number(duration);
  assert(Number.isInteger(seconds)&&seconds>=30&&seconds<=21600);
  const dir=path.resolve(directory);
@@ -31,11 +32,27 @@ async function main(){
  const log=path.join(dir,'cycles.jsonl'),output=path.join(dir,'project.vlsi');
  await fs.writeFile(log,'',{flag:'wx'});
  const record=row=>fs.appendFile(log,JSON.stringify(row)+'\n');
- const app=await _electron.launch({executablePath:path.resolve(exe),
-  args:['--vlsi-compact','--user-data-dir='+path.join(dir,'profile')],timeout:90000});
+ const profile=path.join(dir,'profile');
+ const args=['--user-data-dir='+profile];
+ if(graphics==='saved-software'){
+  await fs.mkdir(profile);
+  const saved={version:1,mode:'compact',graphics:'software'};
+  await fs.writeFile(path.join(profile,'vlsi-runtime.json'),JSON.stringify(saved),{flag:'wx'});
+ }else args.push('--vlsi-compact');
+ if(graphics==='software')args.push('--disable-gpu');
+ const app=await _electron.launch({executablePath:path.resolve(exe),args,timeout:90000});
  try{
-  await app.evaluate(({dialog},file)=>{
+  await app.evaluate(({app,dialog,powerMonitor},file)=>{
    dialog.showSaveDialog=async()=>({canceled:false,filePath:file});
+   const log=globalThis.soakEvents=[];
+   const add=(event,detail)=>log.push({event,when:Date.now(),...detail});
+   for(const event of ['lock-screen','unlock-screen','suspend','resume','on-ac','on-battery']){
+    powerMonitor.on(event,()=>add(event));
+   }
+   app.on('gpu-info-update',()=>add('gpu-info-update'));
+   app.on('child-process-gone',(_,details)=>add('child-process-gone',{
+    type:details.type,reason:details.reason,exitCode:details.exitCode
+   }));
   },output);
   const page=await app.firstWindow();
   page.setDefaultTimeout(90000);
@@ -60,10 +77,19 @@ async function main(){
    return {version:host.version,architecture:host.architecture,compact:host.compact};
   });
   assert(identity.compact);
+  if(graphics==='saved-software'){
+   const {active,invalid}=await page.evaluate(()=>studioDesktop.runtimeSettings());
+   assert.deepEqual(active,{compact:true,software:true,forcedMode:null,forcedSoftware:false});
+   assert.equal(invalid,false);
+  }
   await ready();
   const begin=performance.now();
   let cycles=0;
-  await record({event:'start',...identity,seconds,routes:1000,time:new Date().toISOString()});
+  const features=await app.evaluate(({app})=>{
+   const {gpu_compositing,rasterization,webgl}=app.getGPUFeatureStatus();
+   return {gpu_compositing,rasterization,webgl};
+  });
+  await record({event:'start',...identity,seconds,routes:1000,graphics,features,time:new Date().toISOString()});
   let reference;
   do{
    const index=(cycles*173+91)%1000;
@@ -100,6 +126,7 @@ async function main(){
    await delay(seconds<120?1800:12000);
    const after=await cpuSnapshot(app);
    const idle=cpuWindow(before,after);
+   const events=await app.evaluate(()=>globalThis.soakEvents.splice(0));
    await cdp.send('HeapProfiler.collectGarbage');
    const heap=(await cdp.send('Runtime.getHeapUsage')).usedSize/2**20;
    const {nodes,documents,jsEventListeners}=await cdp.send('Memory.getDOMCounters');
@@ -109,6 +136,9 @@ async function main(){
     switchMs,saveMs,bytes:bytes.length,digest:createHash('sha256').update(bytes).digest('hex'),
     heap,privateMiB,rss,nodes,documents,jsEventListeners,workers:page.workers().length,
     idleMs:idle.elapsedMs,cpuPercentOfCore:idle.percent,exited:idle.exited.length,
+    idleFrom:before.wall,idleTo:after.wall,events,
+    newProcesses:idle.processes.filter(p=>p.new).map(p=>p.type),
+    idleStartTypes:before.processes.map(p=>p.type),
     visible,cpuByProcess:idle.processes.map(p=>[p.type,p.percent]),
     privateByProcess:idle.processes.map(p=>[p.type,p.privateMiB])};
    await record(point);
