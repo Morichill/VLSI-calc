@@ -197,7 +197,11 @@ else{
     enqueue(args,cwd);
   });
   app.on('web-contents-created',(_,web)=>{
-    web.on('will-navigate',e=>e.preventDefault());
+    // Classroom profile changes reload this exact local sheet. No other
+    // destination or secondary window may navigate.
+    web.on('will-navigate',(event,address)=>{
+      if(web!==primary?.webContents||web.getURL()!==url||(event.url??address)!==url)event.preventDefault();
+    });
     web.on('will-attach-webview',e=>e.preventDefault());
     web.setWindowOpenHandler(info=>web===primary?.webContents&&info.url==='about:blank'?
       {action:'allow',overrideBrowserWindowOptions:{autoHideMenuBar:true,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true}}}:

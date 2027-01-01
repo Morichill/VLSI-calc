@@ -40,7 +40,18 @@ async function main(){
    await app.close();
   }
  }
- await session('clean',async({win})=>{
+ await session('clean',async({win,page})=>{
+  await page.evaluate(()=>{mark();projectDialog();$('classroomProfiles').click()});
+  await page.click('#classroomProfileAdd');
+  const student=page.locator('[data-classroom-id="student-session"]');
+  await student.click();
+  assert(await page.innerText('#classroomProfileError'));
+  assert.equal(await page.evaluate(()=>localStorage.getItem(classroomActiveKey)),null);
+  await page.evaluate(()=>{automatic=true});
+  await student.click();
+  await page.waitForFunction(()=>typeof classroomProfile!=='undefined'&&classroomProfile?.id==='student-session');
+  await page.waitForFunction(()=>typeof current!=='undefined'&&current&&!worker);
+  assert.equal(await page.locator('#exitProject').count(),0);
   await win.evaluate(w=>{setImmediate(()=>w.close())});
  });
  await session('save',async({app,page,request,choose})=>{
