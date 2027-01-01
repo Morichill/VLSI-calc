@@ -1,0 +1,391 @@
+{
+  "format": "VLSI.low-resource-report/1",
+  "conditions": {
+    "format": "VLSI.low-resource-profile/1",
+    "target": {
+      "os": "Windows 10",
+      "ramMiB": 4096,
+      "cores": 2,
+      "cpuClass": "Legacy dual-core x86-64"
+    },
+    "budget": {
+      "jobMiB": 1024,
+      "workingSetMiB": 850,
+      "actionMs": 3000,
+      "lagMs": 1000,
+      "idlePercentOfCore": 5
+    },
+    "scenarios": [
+      {
+        "id": "start",
+        "kind": "startup"
+      },
+      {
+        "id": "mesh",
+        "kind": "compute"
+      },
+      {
+        "id": "search",
+        "kind": "compute"
+      }
+    ],
+    "measurements": {
+      "kind": "restricted-process",
+      "origin": "Windows build 26300 · AMD64 · Studio 0.74.87 · HTML ca0752b88ad29564 · 2 logical CPUs in Job",
+      "runs": [
+        {
+          "id": "start",
+          "mode": "full",
+          "fingerprint": "7550e27339665062d2eb414d743401ae6d8569048706c5e27e10133ba363800c",
+          "peakWorkingSetMiB": 466.5,
+          "peakWorkingSetProcess": "renderer",
+          "peakCommitMiB": 570.7,
+          "maxActionMs": 950,
+          "maxActionKind": "clickMs",
+          "maxLagMs": 189,
+          "idleMs": 5018.629699999998,
+          "idleProcesses": [
+            {
+              "type": "Browser",
+              "percentOfCore": 0.15699504587875796,
+              "privateMiB": 35.8046875
+            },
+            {
+              "type": "GPU",
+              "percentOfCore": 0.08000191765493042,
+              "privateMiB": 250.37890625
+            },
+            {
+              "type": "Utility",
+              "percentOfCore": 0,
+              "privateMiB": 11.3671875
+            },
+            {
+              "type": "Tab",
+              "percentOfCore": 0.03419260042238326,
+              "privateMiB": 102.609375
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "mode": "compact",
+          "fingerprint": "7550e27339665062d2eb414d743401ae6d8569048706c5e27e10133ba363800c",
+          "peakWorkingSetMiB": 474.5,
+          "peakWorkingSetProcess": "renderer",
+          "peakCommitMiB": 589.4,
+          "maxActionMs": 936,
+          "maxActionKind": "clickMs",
+          "maxLagMs": 251,
+          "idleMs": 5014.3843000000015,
+          "idleProcesses": [
+            {
+              "type": "Browser",
+              "percentOfCore": 1.4831531759542276,
+              "privateMiB": 35.23828125
+            },
+            {
+              "type": "GPU",
+              "percentOfCore": 0.1875205296889644,
+              "privateMiB": 249.35546875
+            },
+            {
+              "type": "Utility",
+              "percentOfCore": 0.0016552381116860092,
+              "privateMiB": 11.3125
+            },
+            {
+              "type": "Tab",
+              "percentOfCore": 0.040882387095834964,
+              "privateMiB": 102.98828125
+            }
+          ]
+        },
+        {
+          "id": "mesh",
+          "mode": "full",
+          "fingerprint": "b5815ab1915a76e8626705cd455c65aa4ed46130743b8e3596ec92e31fe399c8",
+          "peakWorkingSetMiB": 505.5,
+          "peakWorkingSetProcess": "renderer",
+          "peakCommitMiB": 748.7,
+          "maxActionMs": 626,
+          "maxActionKind": "inputMs",
+          "maxLagMs": 577,
+          "idleMs": 5007.369200000001,
+          "idleProcesses": [
+            {
+              "type": "Browser",
+              "percentOfCore": 0.39499783638881647,
+              "privateMiB": 66.71875
+            },
+            {
+              "type": "GPU",
+              "percentOfCore": 0.04950703455219798,
+              "privateMiB": 334.81640625
+            },
+            {
+              "type": "Utility",
+              "percentOfCore": 0.10772123613333742,
+              "privateMiB": 11.3515625
+            },
+            {
+              "type": "Tab",
+              "percentOfCore": 0.25853895494663054,
+              "privateMiB": 81.27734375
+            }
+          ]
+        },
+        {
+          "id": "mesh",
+          "mode": "compact",
+          "fingerprint": "b5815ab1915a76e8626705cd455c65aa4ed46130743b8e3596ec92e31fe399c8",
+          "peakWorkingSetMiB": 494.9,
+          "peakWorkingSetProcess": "renderer",
+          "peakCommitMiB": 751.7,
+          "maxActionMs": 492,
+          "maxActionKind": "inputMs",
+          "maxLagMs": 436,
+          "idleMs": 5018.8195,
+          "idleProcesses": [
+            {
+              "type": "Browser",
+              "percentOfCore": 0.3857082327826292,
+              "privateMiB": 69.05859375
+            },
+            {
+              "type": "GPU",
+              "percentOfCore": 0.06089081306868972,
+              "privateMiB": 335.3203125
+            },
+            {
+              "type": "Utility",
+              "percentOfCore": 0.11138077390509829,
+              "privateMiB": 11.57421875
+            },
+            {
+              "type": "Tab",
+              "percentOfCore": 0.17627651283335197,
+              "privateMiB": 82.0078125
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "mode": "full",
+          "fingerprint": "cb626aa2fc5196d23f14aca11b59b9ab7b1653ebab63066dfba8dc46ec0e1155",
+          "peakWorkingSetMiB": 447.3,
+          "peakWorkingSetProcess": "renderer",
+          "peakCommitMiB": 676.9,
+          "maxActionMs": 452,
+          "maxActionKind": "clickMs",
+          "maxLagMs": 100,
+          "idleMs": 5023.4242,
+          "idleProcesses": [
+            {
+              "type": "Browser",
+              "percentOfCore": 0.41601105477017214,
+              "privateMiB": 68.0546875
+            },
+            {
+              "type": "GPU",
+              "percentOfCore": 0.06525429407296195,
+              "privateMiB": 245.453125
+            },
+            {
+              "type": "Utility",
+              "percentOfCore": 0.12065475179261155,
+              "privateMiB": 11.33984375
+            },
+            {
+              "type": "Tab",
+              "percentOfCore": 0.2761861122538674,
+              "privateMiB": 79.8359375
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "mode": "compact",
+          "fingerprint": "cb626aa2fc5196d23f14aca11b59b9ab7b1653ebab63066dfba8dc46ec0e1155",
+          "peakWorkingSetMiB": 446.6,
+          "peakWorkingSetProcess": "renderer",
+          "peakCommitMiB": 675.1,
+          "maxActionMs": 280,
+          "maxActionKind": "clickMs",
+          "maxLagMs": 97,
+          "idleMs": 5019.184300000001,
+          "idleProcesses": [
+            {
+              "type": "Browser",
+              "percentOfCore": 0.33497474878537464,
+              "privateMiB": 68.16796875
+            },
+            {
+              "type": "GPU",
+              "percentOfCore": 0.061962259485071024,
+              "privateMiB": 247.98828125
+            },
+            {
+              "type": "Utility",
+              "percentOfCore": 0.11165160840975687,
+              "privateMiB": 11.421875
+            },
+            {
+              "type": "Tab",
+              "percentOfCore": 0.20658735324781458,
+              "privateMiB": 76.94140625
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "start",
+      "mode": "full",
+      "peakWorkingSetMiB": 466.5,
+      "peakCommitMiB": 570.7,
+      "peakWorkingSetProcess": "renderer",
+      "maxActionMs": 950,
+      "maxActionKind": "clickMs",
+      "maxLagMs": 189,
+      "idleMs": 5018.629699999998,
+      "idlePercentOfCore": 0.27118956395607163,
+      "dominantIdleProcess": "Browser",
+      "largestIdlePrivateProcess": "GPU",
+      "limits": {
+        "workingSet": true,
+        "commit": true,
+        "action": true,
+        "lag": true,
+        "idle": true
+      },
+      "passed": true
+    },
+    {
+      "id": "start",
+      "mode": "compact",
+      "peakWorkingSetMiB": 474.5,
+      "peakCommitMiB": 589.4,
+      "peakWorkingSetProcess": "renderer",
+      "maxActionMs": 936,
+      "maxActionKind": "clickMs",
+      "maxLagMs": 251,
+      "idleMs": 5014.3843000000015,
+      "idlePercentOfCore": 1.713211330850713,
+      "dominantIdleProcess": "Browser",
+      "largestIdlePrivateProcess": "GPU",
+      "limits": {
+        "workingSet": true,
+        "commit": true,
+        "action": true,
+        "lag": true,
+        "idle": true
+      },
+      "passed": true
+    },
+    {
+      "id": "mesh",
+      "mode": "full",
+      "peakWorkingSetMiB": 505.5,
+      "peakCommitMiB": 748.7,
+      "peakWorkingSetProcess": "renderer",
+      "maxActionMs": 626,
+      "maxActionKind": "inputMs",
+      "maxLagMs": 577,
+      "idleMs": 5007.369200000001,
+      "idlePercentOfCore": 0.8107650620209823,
+      "dominantIdleProcess": "Browser",
+      "largestIdlePrivateProcess": "GPU",
+      "limits": {
+        "workingSet": true,
+        "commit": true,
+        "action": true,
+        "lag": true,
+        "idle": true
+      },
+      "passed": true
+    },
+    {
+      "id": "mesh",
+      "mode": "compact",
+      "peakWorkingSetMiB": 494.9,
+      "peakCommitMiB": 751.7,
+      "peakWorkingSetProcess": "renderer",
+      "maxActionMs": 492,
+      "maxActionKind": "inputMs",
+      "maxLagMs": 436,
+      "idleMs": 5018.8195,
+      "idlePercentOfCore": 0.7342563325897692,
+      "dominantIdleProcess": "Browser",
+      "largestIdlePrivateProcess": "GPU",
+      "limits": {
+        "workingSet": true,
+        "commit": true,
+        "action": true,
+        "lag": true,
+        "idle": true
+      },
+      "passed": true
+    },
+    {
+      "id": "search",
+      "mode": "full",
+      "peakWorkingSetMiB": 447.3,
+      "peakCommitMiB": 676.9,
+      "peakWorkingSetProcess": "renderer",
+      "maxActionMs": 452,
+      "maxActionKind": "clickMs",
+      "maxLagMs": 100,
+      "idleMs": 5023.4242,
+      "idlePercentOfCore": 0.8781062128896131,
+      "dominantIdleProcess": "Browser",
+      "largestIdlePrivateProcess": "GPU",
+      "limits": {
+        "workingSet": true,
+        "commit": true,
+        "action": true,
+        "lag": true,
+        "idle": true
+      },
+      "passed": true
+    },
+    {
+      "id": "search",
+      "mode": "compact",
+      "peakWorkingSetMiB": 446.6,
+      "peakCommitMiB": 675.1,
+      "peakWorkingSetProcess": "renderer",
+      "maxActionMs": 280,
+      "maxActionKind": "clickMs",
+      "maxLagMs": 97,
+      "idleMs": 5019.184300000001,
+      "idlePercentOfCore": 0.7151759699280171,
+      "dominantIdleProcess": "Browser",
+      "largestIdlePrivateProcess": "GPU",
+      "limits": {
+        "workingSet": true,
+        "commit": true,
+        "action": true,
+        "lag": true,
+        "idle": true
+      },
+      "passed": true
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "start",
+      "match": true
+    },
+    {
+      "id": "mesh",
+      "match": true
+    },
+    {
+      "id": "search",
+      "match": true
+    }
+  ]
+}
