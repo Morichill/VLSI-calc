@@ -24,7 +24,10 @@ import win32gui as gui
 import win32process as proc
 
 
-STEP = 5
+if __package__:
+    from .idle_summary import STEP, check_timing
+else:
+    from idle_summary import STEP, check_timing
 
 
 def role(process, root):
@@ -226,22 +229,31 @@ def measure(exe, profile, seconds, emit):
                 wait_until(time.perf_counter() + 10)
             check_window(phase == "minimized")
             prev = sample(pid, roles)
-            anchor = prev["at"]
-            emit("baseline", phase=phase, snapshot=prev)
+            anchor = previous_clocks = prev["at"], time.time()
+            emit("baseline", phase=phase, snapshot=prev, utc=anchor[1])
             for index in range(1, seconds // (2 * STEP) + 1):
-                target = anchor + index * STEP
+                target = anchor[0] + index * STEP
                 wait_until(target)
                 check_window(phase == "minimized")
                 now = sample(pid, roles)
+                clocks = now["at"], time.time()
+                late_ms = round((now["at"] - target) * 1000, 3)
+                try:
+                    check_timing(phase, index, anchor, previous_clocks, clocks, late_ms)
+                except ValueError as exc:
+                    emit("timing-error", phase=phase, index=index, reason=str(exc), lateMs=late_ms)
+                    raise
                 emit(
                     "sample",
+                    utc=clocks[1],
                     phase=phase,
                     index=index,
                     snapshot=now,
-                    lateMs=round((now["at"] - target) * 1000, 3),
+                    lateMs=late_ms,
                     delta=interval(prev, now),
                 )
                 prev = now
+                previous_clocks = clocks
     finally:
         close = time.perf_counter()
         posted = False
@@ -289,10 +301,10 @@ def main():
     start = time.perf_counter()
     with (args.output / "idle.jsonl").open("x", encoding="utf8") as log:
 
-        def emit(event, **details):
+        def emit(event, utc=None, **details):
             row = dict(
                 event=event,
-                utc=datetime.now(timezone.utc).isoformat(),
+                utc=datetime.fromtimestamp(utc if utc is not None else time.time(), timezone.utc).isoformat(),
                 elapsed=time.perf_counter() - start,
                 **details,
             )

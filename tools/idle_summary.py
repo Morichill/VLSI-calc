@@ -5,17 +5,32 @@ import json
 import math
 import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from statistics import median
 
 
 PHASES = ('visible', 'minimized')
 ROLES = ('browser', 'renderer', 'gpu-process', 'utility')
+STEP = 5
 
 
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def check_timing(phase, index, anchor, previous, now, late_ms):
+    """Reject interrupted runs even when only the wall clock advanced in sleep."""
+    where = f'{phase} #{index}'
+    for clock, first, before, current in zip(('monotonic', 'UTC'), anchor, previous, now):
+        elapsed = current - before
+        drift = current - (first + index * STEP)
+        check(abs(elapsed - STEP) <= 1, f'{clock} interval {elapsed:.3f}s at {where}')
+        check(abs(drift) <= 1, f'{clock} schedule drift {drift:.3f}s at {where}')
+    actual_ms = (now[0] - (anchor[0] + index * STEP)) * 1000
+    check(abs(late_ms) <= 1000 and math.isclose(actual_ms, late_ms, abs_tol=.00051),
+          f'Invalid lateMs at {where}')
 
 
 def verified_rows(events):
@@ -24,7 +39,7 @@ def verified_rows(events):
           and len(set(start['cpus'])) == 2, 'Expected compact mode on two logical CPUs')
     step = start['windowSeconds']
     seconds = start['seconds']
-    check(step == 5 and 30 <= seconds <= 1800 and seconds % (2 * step) == 0, 'Invalid duration')
+    check(step == STEP and 30 <= seconds <= 1800 and seconds % (2 * step) == 0, 'Invalid duration')
     count = seconds // (2 * step)
     labels = [r['event'] for r in events if r['event'] not in ('loading', 'profile-pending')]
     group = ['baseline'] + ['sample'] * count
@@ -46,9 +61,15 @@ def verified_rows(events):
             check(all(p['cpus'] == start['cpus'] for p in procs.values()), f'Affinity changed at {where}')
             check(sum(p['privateBytes'] for p in procs.values()) == snap['privateBytes'],
                   f'Inconsistent private memory at {where}')
+            stamp = datetime.fromisoformat(entry['utc'])
+            check(stamp.tzinfo is not None, f'Missing time zone at {where}')
+            clocks = snap['at'], stamp.timestamp()
             if i == 0:
+                anchor = previous_clocks = clocks
                 previous = snap
                 continue
+            check_timing(phase, i, anchor, previous_clocks, clocks, entry['lateMs'])
+            previous_clocks = clocks
             delta = entry['delta']
             elapsed = snap['at'] - previous['at']
             check(not delta['incompleteRoles'] and procs.keys() == previous['rows'].keys(),
