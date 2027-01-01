@@ -596,11 +596,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     console.log('Packaged UI, project launch, x86 profile, sandbox and three languages passed');
   }finally{
     // Discard the temporary laboratory edits. desktop_exit.cjs checks the real prompt.
-    await app.evaluate(({BrowserWindow})=>{
-      for(const win of BrowserWindow.getAllWindows()){
-        win.webContents.on('will-prevent-unload',event=>event.preventDefault());
-      }
-    }).catch(()=>{});
+    const [page]=app.windows();
+    await page?.evaluate(()=>{if(typeof markProjectSaved==='function')markProjectSaved()}).catch(()=>{});
     await app.close();
   }
 })().catch(e=>{console.error(e);process.exitCode=1});

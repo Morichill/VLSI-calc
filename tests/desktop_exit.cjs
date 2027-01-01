@@ -17,6 +17,11 @@ async function main(){
    args:['--user-data-dir='+path.join(dir,'profile-'+id)],timeout:90000});
   const page=await app.firstWindow(),errors=[];
   page.on('pageerror',error=>errors.push(String(error)));
+  // Keep the native beforeunload veto in place while the Studio sheet is open.
+  page.on('dialog',dialog=>{
+   if(dialog.type()!=='beforeunload')errors.push('Unexpected dialog: '+dialog.type());
+   dialog.dismiss().catch(()=>{});
+  });
   page.setDefaultTimeout(40000);
   try{
    await page.waitForFunction(()=>typeof current!=='undefined'&&current&&!worker);

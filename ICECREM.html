@@ -47039,7 +47039,7 @@ function pendingProjectChanges(){return docs.some((_,i)=>routeChanged(i))}
 
 // Keep the editor and its current sheet intact until a desktop save has finished.
 // Browser downloads cannot confirm that a project reached disk.
-if(window.studioDesktop?.beginTabularExport){
+if(globalThis.studioDesktop?.beginTabularExport){
  let exiting=false;
  window.addEventListener('beforeunload',event=>{
   if(profileReload){profileReload=false;return}
