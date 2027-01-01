@@ -17,10 +17,12 @@ function filterOpenRoutes(routes,query,dirtyOnly){
   return words.every(word=>/^#\d+$/.test(word)?Number(word.slice(1))===item.index+1:item.key.includes(word));
  });
 }
-function routeLabel(index){
- if(index===active)return {name:fileName,dirty:changed};
+function routeChanged(index){
  const doc=docs[index];
- return {name:doc.name,dirty:doc.changed};
+ return !!((index===active?changed:doc.changed)||doc.projectDirty||doc.macroDirty);
+}
+function routeLabel(index){
+ return {name:index===active?fileName:docs[index].name,dirty:routeChanged(index)};
 }
 function updateRouteStrip(){
  const tabs=$('tabs'),picker=$('routePicker');

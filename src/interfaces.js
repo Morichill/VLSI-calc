@@ -90,7 +90,7 @@ function openPairs(){
   $('pairSwap').onclick=()=>{const r=currentPair();display(r.b,r.a,r)};
   $('pairStore').onclick=()=>{
     const r=currentPair(),index=pairs.findIndex(x=>samePair(x,r.a,r.b));
-    pairs[index<0?pairs.length:index]=r;doc.pairs=pairs;changed=true;renderTabs();scheduleDraft();list();preview();
+    pairs[index<0?pairs.length:index]=r;doc.pairs=pairs;markProjectData();list();preview();
     $('pairMsg').textContent=tr('pairSaved')+' · '+$('pairMsg').textContent;
   };
   $('pairJSON').onclick=()=>download('interface.json',JSON.stringify(currentPair(),null,2),'application/json');

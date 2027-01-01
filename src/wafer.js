@@ -79,7 +79,7 @@ $('waferDesign').onclick=()=>{
   $('geometry2').onclick=contourEditor;
   $('waferSketch').onclick=e=>{if(e.target.dataset.die)selectDie(e.target.dataset.die)};
   $('waferLab').oninput=render;
-  $('applyWafer').onclick=()=>{docs[active].wafer=spec;changed=true;renderTabs();scheduleDraft();$('dialog').close()};
+  $('applyWafer').onclick=()=>{docs[active].wafer=spec;markProjectData();$('dialog').close()};
   $('waferFile').onclick=()=>download('wafer.json',JSON.stringify({spec,axes:geometry.axes,region:geometry.dies.find(d=>d.id===chosen),unit:'mm'},null,2),'application/json');
   render();
 };

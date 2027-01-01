@@ -31,7 +31,7 @@ function draftSource(){
 }
 function captureTab(){
   const source=draftSource();
-  Object.assign(docs[active],{name:fileName,source,files,preset,changed,focused,historyList,historySizes,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
+  Object.assign(docs[active],{name:fileName,source,files,preset,changed:routeChanged(active),focused,historyList,historySizes,pointer,page,stage:$('stage').value,quantity:$('quantity').value,log,table});
 }
 function projectState(){
 
@@ -116,7 +116,7 @@ function hydrate(raw){
       branch:typeof d.branch==='string'?d.branch:undefined,
       historyBudget:d.historyBudget===undefined?undefined:routeHistoryBudget(d.historyBudget)};
   });
-  if(docs.some(d=>d.changed)||changed)if(!confirm(tr('confirm')))return;
+  if(pendingProjectChanges()&&!confirm(tr('confirm')))return;
   projectRequest++;
   closedRoute=null;$('dialog').close();docs=routes;projectName=p.name;activate(p.active,false);
   return true;
@@ -155,6 +155,7 @@ function keepVersion(raw){
 }
 let savingProject=false;
 function saveProjectError(error){
+  if(error.message==='project.macroSize')return labText('В макросе больше 8 000 000 символов. Сохраните его отдельно и уменьшите перед записью проекта.|A macro exceeds 8,000,000 characters. Export it separately and shorten it before saving the project.|宏超过 8,000,000 个字符。请先单独导出并缩短宏，再保存项目。');
   if(error.message==='export.size')return labText('Проект больше 64 МиБ. Сохраните маршруты по отдельности.|The project exceeds 64 MiB. Save the routes separately.|项目大于 64 MiB，请分别保存流程。');
   if(error.message==='project.extension')return labText('Укажите расширение .vlsi|Use the .vlsi extension|请使用 .vlsi 扩展名');
   if(error.message==='export.busy')return labText('Дождитесь окончания другой записи.|Wait for the other export to finish.|请等待其他导出完成。');
@@ -168,55 +169,77 @@ async function saveProjectFile(name,button,afterSave){
   for(const route of project.routes)route.changed=false;
   const controller=new AbortController();
   const cancel=()=>controller.abort();
-  const modal=$('dialog');
+  const modal=button.closest('dialog');
+  const scope=modal===$('dialog')?$('content'):modal;
+  const prefix=modal===$('dialog')?'projectSave':'exitSave';
   const actions=button.parentElement;
-  let box=$('projectSaveProgress');
+  let box=$(prefix+'Progress');
   if(!box){
     box=document.createElement('div');
-    box.id='projectSaveProgress';box.className='actions';
-    box.innerHTML='<span id="projectSaveStatus" role="status"></span><button id="projectSaveCancel">'+labText('Отменить запись|Cancel save|取消保存')+'</button>';
+    box.id=prefix+'Progress';box.className='actions';
+    box.innerHTML='<span id="'+prefix+'Status" role="status"></span><button id="'+prefix+'Cancel">'+labText('Отменить запись|Cancel save|取消保存')+'</button>';
     actions.after(box);
   }
-  const status=$('projectSaveStatus'),stop=$('projectSaveCancel');
+  const status=$(prefix+'Status'),stop=$(prefix+'Cancel');
   function show(state,text){
     status.dataset.state=state;
     status.textContent=text;
   }
-  const blocked=[...$('content').querySelectorAll('button:enabled,input:enabled,select:enabled')].filter(el=>el!==stop);
+  const blocked=[...scope.querySelectorAll('button:enabled,input:enabled,select:enabled')].filter(el=>el!==stop);
   for(const el of blocked)el.disabled=true;
   stop.hidden=false;stop.onclick=cancel;
-  const release=dialogLifetime(status,cancel);
+  const release=dialogLifetime(status,cancel,modal);
   const writing=labText('Запись проекта…|Saving project…|正在保存项目…');
   const cancelled=labText('Запись отменена. Изменения сохранены в редакторе.|Save cancelled. Edits are still in the editor.|已取消保存。更改仍在编辑器中。');
   show('saving',writing);
   savingProject=true;
   try{
     const saved=await writeProjectData({project,desktop:window.studioDesktop,signal:controller.signal,recentLimit,
+      committing:()=>{
+        stop.disabled=true;
+        show('committing',labText('Завершение записи…|Finishing save…|正在完成保存…'));
+      },
       progress:({bytes})=>{
         if(version!==projectRevision||owner!==docs)cancel();
         else show('saving',writing+' '+(bytes/1048576).toFixed(1)+' MiB');
       }});
-    if(saved.cancelled||controller.signal.aborted||version!==projectRevision||owner!==docs){
+    if(saved.cancelled){
       show('cancelled',cancelled);
+      return;
+    }
+    if(version!==projectRevision||owner!==docs){
+      show('changed',saved.blob?cancelled:labText('Записана предыдущая версия. Новые правки остались в редакторе.|Saved the earlier version. New edits are still in the editor.|已保存之前的版本。新更改仍保留在编辑器中。'));
       return;
     }
     if(saved.blob)download(saved.name,saved.blob);
     projectName=name;
     if(saved.recent)keepVersion(saved.recent);
     show('saved',labText('Записано|Saved|已保存')+' · '+saved.bytes+' B');
-    afterSave(!!saved.blob);
+    if(!controller.signal.aborted)afterSave(!!saved.blob);
+    else if(!saved.blob)markProjectSaved();
   }catch(error){
     if(controller.signal.aborted)show('cancelled',cancelled);
     else show('failed',saveProjectError(error));
   }finally{
     release();savingProject=false;
-    stop.hidden=true;
+    stop.hidden=true;stop.disabled=false;
     for(const el of blocked)el.disabled=false;
   }
 }
 
+// Saving a single .ice cannot persist project data such as films or attachments.
+function markProjectData(){
+  docs[active].projectDirty=true;
+  changed=true;
+  renderTabs();
+  scheduleDraft();
+}
 function markProjectSaved(){
-  for(const doc of docs)doc.changed=false;
+  for(const doc of docs){
+    doc.changed=false;
+    doc.macroDirty=false;
+    doc.projectDirty=false;
+  }
   changed=false;
   renderTabs();
   scheduleDraft();
@@ -324,6 +347,7 @@ async function attachFiles(chosen,prefix=''){
   if(!updated.length)return true;
   if(!confirmRouteFiles(updated.filter(key=>Object.hasOwn(files,key))))return false;
   for(const key of updated)Object.defineProperty(files,key,{value:input[key],writable:true,configurable:true,enumerable:true});
+  owner.projectDirty=true;
   preset='';mark();
   return true;
 }
@@ -341,6 +365,7 @@ function bindDrop(button,b){
     if(!button.isConnected||owner!==docs[active])return;
     if(Object.hasOwn(files,key)&&files[key]!==data&&!confirmRouteFiles([key]))return;
     const k=b.cmd==='PARAMS'?'REFFIL':'FILE',field=k+'="'+name+'"',rx=new RegExp('\\b'+k+'\\s*=\\s*(?:"[^"]*"|\\S+)','i');
+    owner.projectDirty=true;
     files[key]=data;preset='';
     replace(b,[rx.test(b.raw)?b.raw.replace(rx,()=>field):b.raw+' '+field]);staticLabels();
   };
@@ -391,7 +416,7 @@ function projectDialog(note=''){
   $('projectInput').onchange=e=>importProject(e.target.files[0]);
   $('renameTab').onclick=()=>{
     const name=$('routeName').value.trim();if(!name)return;
-    fileName=name;preset='';changed=true;staticLabels();scheduleDraft();$('dialog').close();
+    fileName=name;preset='';staticLabels();markProjectData();$('dialog').close();
   };
   $('closeTab').disabled=docs.length===1;
   $('closeTab').onclick=closeRoute;

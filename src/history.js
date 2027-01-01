@@ -87,7 +87,7 @@ function journalDialog(){
     localAuthor=e.target.value.trim();
     try{classroomStore.setItem('vlsi.author',localAuthor)}catch{}
   };
-  const save=()=>{changed=true;renderTabs();scheduleDraft();journalDialog()};
+  const save=()=>{markProjectData();journalDialog()};
   $('saveSnap').onclick=()=>{
     versions.push({name:$('snapName').value.trim()||fileName+' #'+(versions.length+1),date:new Date().toISOString(),author:localAuthor,
       source:$('editor').value,files:{...files},graph:current?.curves.map(c=>({name:c.symbol,x:current.x,y:c.y}))});

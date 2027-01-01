@@ -8,6 +8,11 @@
  #fileMenu{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;background:white;border:1px solid var(--line);padding:5px;min-width:200px;border-radius:7px;box-shadow:0 8px 25px #071f4233}
  #fileMenu button{width:100%;background:white;color:#133256;border:0;justify-content:start;padding:7px 14px}
  #fileMenu button:hover,#fileMenu button:focus-visible{background:#e6f3fb;color:#075c98}
+ #exitProject{width:min(550px,94vw)}
+ #exitProject h3{margin:0 0 12px}
+ #exitProject p{line-height:1.55;overflow-wrap:anywhere}
+ #exitProject .actions{margin-top:18px;gap:8px;flex-wrap:wrap}
+ #exitSaveStatus{flex:1 1 200px;overflow-wrap:anywhere}
  #dialog:has(#runtimePanel){width:min(720px,94vw)}
  #runtimePanel{display:grid;grid-template-columns:1fr 1fr;gap:22px;font-size:14px}
  #runtimePanel section{min-width:0}

@@ -63,7 +63,7 @@ function growthLab(sheet){
    if(e.target.id==='growthRadius')matCurveCSV(name+'-radial.csv',result().radial);
    if(e.target.id==='growthKeep'){
     (docs[active].growth??={})[name]={...result().input};
-    changed=true;renderTabs();scheduleDraft();$('growthNote').textContent='✓ '+name;
+    markProjectData();$('growthNote').textContent='✓ '+name;
    }
    if(e.target.id==='growthStack'){
     try{editFilms(growthStack(result(),docs[active].films),true)}

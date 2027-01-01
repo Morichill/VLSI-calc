@@ -43,7 +43,7 @@ function showRouteHistory(){
  $('routeHistoryApply').onclick=()=>{
   try{
    doc.historyBudget=routeHistoryBudget({states:$('routeHistoryStates').valueAsNumber,bytes:$('routeHistoryBytes').valueAsNumber});
-   reduceEditorHistory();changed=true;renderTabs();scheduleDraft();showRouteHistory();
+   reduceEditorHistory();markProjectData();showRouteHistory();
   }catch(e){error.textContent=e.message}
  };
  $('routeHistoryExport').onclick=()=>{

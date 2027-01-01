@@ -22,12 +22,17 @@ function showClassroomProfiles(){
  };
  const select=id=>{
   try{
-   commitFields();saveDraft();
-   if(draftPending&&(changed||docs.some(d=>d.changed))){
+   commitFields();
+   const dirty=pendingProjectChanges();
+   if(dirty)scheduleDraft();
+   saveDraft();
+   if(savingProject||(dirty&&draftPending)){
     throw new RangeError(t('Сохраните текущий проект перед переключением.|Save the current project before switching.|切换前请保存当前项目。'));
    }
    if(id)localStorage.setItem(classroomActiveKey,id);
    else localStorage.removeItem(classroomActiveKey);
+   // This navigation is safe only after preserving the current profile.
+   profileReload=true;
    location.reload();
   }catch(e){showError(e)}
  };

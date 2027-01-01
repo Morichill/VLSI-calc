@@ -139,7 +139,7 @@ function openMaterials(){
     const card=currentCard();
     selected=history.length+1;
     history.push({...card,rev:selected});doc.materials=history;
-    changed=true;renderTabs();scheduleDraft();list();update();
+    markProjectData();list();update();
     $('matStatus').textContent=tr('matUpdated')+' #'+selected;
   };
   $('matJson').onclick=()=>download('material-'+selected+'.json',JSON.stringify(history[selected-1],null,2),'application/json');

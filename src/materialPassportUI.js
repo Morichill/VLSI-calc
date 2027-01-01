@@ -53,9 +53,7 @@ researchLab({
   $('sheetJSON').onclick=()=>download('material-packet.json',JSON.stringify(r.packet),'application/json');
   $('materialPassportSave').onclick=()=>{
    docs[active].materialPassport=r.packet;
-   changed=true;
-   renderTabs();
-   scheduleDraft();
+   markProjectData();
    $('materialPassportStatus').textContent=labText('Пакет сохранён в маршруте|Packet saved to route|材料包已保存到流程');
   };
  }

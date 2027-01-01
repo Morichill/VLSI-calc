@@ -99,7 +99,7 @@ function contourEditor(){
     }catch{$('geoWarn').textContent=tr('contourInvalid')}
   };
   $('contours').oninput=render;
-  $('geoApply').onclick=()=>{docs[active].contour=spec;changed=true;renderTabs();scheduleDraft();$('dialog').close()};
+  $('geoApply').onclick=()=>{docs[active].contour=spec;markProjectData();$('dialog').close()};
   $('geoFile').onclick=()=>download('contour.json',JSON.stringify({unit:'um',spec,...model},null,2),'application/json');
   $('toSolids').hidden=typeof solidEditor!=='function';
   $('toSolids').onclick=()=>solidEditor(model);

@@ -85,7 +85,7 @@ function keyboardTabStops(root){
      el.getClientRects().length&&getComputedStyle(el).visibility==='visible')
    .sort((a,b)=>(a.tabIndex||Infinity)-(b.tabIndex||Infinity));
 }
-$('dialog').addEventListener('keydown',event=>{
+function keepDialogFocus(event){
   if(event.defaultPrevented||event.key!=='Tab'||event.altKey||event.ctrlKey||event.metaKey)return;
   const tabs=keyboardTabStops(event.currentTarget);
   if(!tabs.length)return;
@@ -93,7 +93,8 @@ $('dialog').addEventListener('keydown',event=>{
   const edge=reverse?tabs[0]:tabs.at(-1),next=reverse?tabs.at(-1):tabs[0];
   if(edge!==document.activeElement&&tabs.includes(document.activeElement))return;
   event.preventDefault();next.focus();
-});
+}
+$('dialog').addEventListener('keydown',keepDialogFocus);
 // Only the active visualization owns a playback callback. Replacing the
 // dialog drops it even when the previous content did not receive a close.
 function pauseMotion(){
@@ -102,14 +103,13 @@ function pauseMotion(){
 window.studioDesktop?.onPauseMotion?.(locked=>{pauseMotion();if(locked)saveDraft()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMotion()});
 // Release resources when a sheet is closed or replaced.
-function dialogLifetime(root,dispose){
-  const modal=$('dialog');
+function dialogLifetime(root,dispose,modal=$('dialog')){
   const watcher=new MutationObserver(()=>{if(!root.isConnected||!modal.open)stop()});
   function stop(){
     watcher.disconnect();
     dispose();
   }
-  watcher.observe($('content'),{childList:true});
+  watcher.observe(modal===$('dialog')?$('content'):modal,{childList:true});
   watcher.observe(modal,{attributes:true,attributeFilter:['open']});
   return stop;
 }
@@ -397,7 +397,7 @@ function selectPreset(id,text=examples[id+'.ice'],restore=false){
   focused=undefined;edited=false;historyList=[text];historySizes=[routeHistoryBytes(text)];pointer=0;$('filter').value='';switchView('visual');$('flow').scrollTop=0;staticLabels();if(restore)restoreRun();else run()
 }
 $('example').onchange=()=>{
-  if(changed&&!confirm(tr('confirm'))){$('example').value=preset;return}
+  if(routeChanged(active)&&!confirm(tr('confirm'))){$('example').value=preset;return}
   selectPreset($('example').value);scheduleDraft();
 };
 $('open').onclick=()=>$('files').click();

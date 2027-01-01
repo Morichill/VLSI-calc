@@ -594,5 +594,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.deepEqual(errors,[]);
     console.log('Native runtime',await app.evaluate(()=>[process.platform,process.arch,process.versions.electron]));
     console.log('Packaged UI, project launch, x86 profile, sandbox and three languages passed');
-  }finally{await app.close()}
+  }finally{
+    // Discard the temporary laboratory edits. desktop_exit.cjs checks the real prompt.
+    await app.evaluate(({BrowserWindow})=>{
+      for(const win of BrowserWindow.getAllWindows()){
+        win.webContents.on('will-prevent-unload',event=>event.preventDefault());
+      }
+    }).catch(()=>{});
+    await app.close();
+  }
 })().catch(e=>{console.error(e);process.exitCode=1});

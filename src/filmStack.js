@@ -76,7 +76,7 @@ function editFilms(seed,useSeed=false){
     const sum=list[0].a+list.at(-1).b;
     return list.map((f,i)=>({...f,a:sum-f.b,b:sum-f.a,x0:f.x1,x1:f.x0,sigma:f.topSigma,topSigma:f.sigma}));
   });
-  $('useStack').onclick=()=>{docs[active].films=films;docs[active].rfeIndex=index;changed=true;renderTabs();scheduleDraft();$('dialog').close()};
+  $('useStack').onclick=()=>{docs[active].films=films;docs[active].rfeIndex=index;markProjectData();$('dialog').close()};
   $('stackJson').onclick=()=>download('films.json',JSON.stringify({units:'nm',films},null,2),'application/json');
   paint();
 }
