@@ -8,6 +8,26 @@
  #fileMenu{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;background:white;border:1px solid var(--line);padding:5px;min-width:200px;border-radius:7px;box-shadow:0 8px 25px #071f4233}
  #fileMenu button{width:100%;background:white;color:#133256;border:0;justify-content:start;padding:7px 14px}
  #fileMenu button:hover,#fileMenu button:focus-visible{background:#e6f3fb;color:#075c98}
+ #dialog:has(#runtimePanel){width:min(720px,94vw)}
+ #runtimePanel{display:grid;grid-template-columns:1fr 1fr;gap:22px;font-size:14px}
+ #runtimePanel section{min-width:0}
+ #runtimePanel section:first-child{background:#f1f6fc;padding:15px 18px;border-radius:6px}
+ #runtimePanel h3{margin:0 0 15px;font-size:16px}
+ #runtimePanel section+section{padding:15px 0 0}
+ #runtimePanel label{font-weight:600;display:block;margin-bottom:4px}
+ #runtimePanel select{width:100%;font-size:14px}
+ #runtimePanel p{color:#415d7e;margin:6px 0 14px;font-size:13px}
+ #runtimePanel p:last-child{margin:9px 0 0}
+ #runtimePanel .runtimeActions{display:flex;flex-wrap:wrap;gap:7px;justify-content:end}
+ #runtimeStats{margin:0 0 15px}
+ #runtimeStats>div{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:5px 0}
+ #runtimeStats dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+ #runtimeStats dt{color:#385675}
+ #runtimeStats>div:nth-child(5){border-top:1px solid #d5e0ec;margin-top:5px;padding-top:10px}
+ @media (max-width:680px){
+  #runtimePanel{display:block}
+  #runtimePanel section:first-child{padding:12px}
+ }
  nav{margin-left:0;scrollbar-width:thin}
  nav button{padding:0 10px}
  nav button.on{box-shadow:inset 0 -3px #34dfce}

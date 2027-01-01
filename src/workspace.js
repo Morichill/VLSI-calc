@@ -12,11 +12,18 @@ function setupWorkspace(){
  toggle.onclick=()=>{
   if(!menu.hidden)return close();
   menu.replaceChildren();
-  for(const [id,key] of [['newTab','newTab'],['open','open'],['save','save'],['project','project'],['export','export'],['printing','printing']]){
+  function add(label,action){
    const command=document.createElement('button');
-   command.textContent=tr(key);command.disabled=$(id).disabled;
-   command.onclick=()=>{close();$(id).click()};
+   command.textContent=label;
+   command.onclick=()=>{close();toggle.focus({preventScroll:true});action()};
    menu.append(command);
+   return command;
+  }
+  for(const id of ['newTab','open','save','project','export','printing']){
+   add(tr(id),()=>$(id).click()).disabled=$(id).disabled;
+  }
+  if(window.studioDesktop?.runtimeSettings){
+   add(runtimeTitle(),showRuntime).id='runtimeMenu';
   }
   menu.hidden=false;toggle.setAttribute('aria-expanded','true');menu.firstChild.focus();
  };

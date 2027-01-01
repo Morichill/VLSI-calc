@@ -1,8 +1,7 @@
 'use strict';
 const {app,BrowserWindow,Menu,session,dialog,powerMonitor,ipcMain,shell} = require('electron');
 const os=require('node:os');
-const compact=!process.argv.includes('--vlsi-full')&&(process.argv.includes('--vlsi-compact')||
-  os.totalmem()<=4.5*1024**3||os.availableParallelism()<=2);
+const {createRuntime}=require('./runtime.cjs');
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
@@ -14,6 +13,8 @@ const url=pathToFileURL(path.join(__dirname,'ICECREM.html')).href;
 const projectByteLimit=64*1024*1024;
 app.setName('VLSI Studio');
 app.setAppUserModelId('Morichill.VLSIStudio');
+const runtime=createRuntime(app,os,process.argv);
+const {compact}=runtime;
 const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
 let primary,ready=false,screenLocked=false,restoreAfterUnlock=false;
 const queue=[];
@@ -138,6 +139,12 @@ function installReceiptHandler(){
    try{await writer?.abort()}finally{printing=false}
   }
  });
+ for(const method of ['describe','save','measure']){
+  ipcMain.handle('vlsi-runtime-'+method,(event,value)=>{
+   if(!trustedSheet(event))throw new Error('runtime.unavailable');
+   return runtime[method](value);
+  });
+ }
  ipcMain.handle('vlsi-diagnostics',event=>{
   if(!trustedSheet(event))throw new Error('diagnostics.unavailable');
   return {version:app.getVersion(),platform:process.platform==='win32'?'windows':'linux',

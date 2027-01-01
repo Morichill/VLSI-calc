@@ -13,6 +13,9 @@ contextBridge.exposeInMainWorld('studioDesktop',{
   cancelTabularExport:id=>ipcRenderer.invoke('vlsi-export-cancel',id),
   saveIcePrintPdf:packet=>ipcRenderer.invoke('vlsi-print-pdf',packet),
   captureDiagnostics:()=>ipcRenderer.invoke('vlsi-diagnostics'),
+  runtimeSettings:()=>ipcRenderer.invoke('vlsi-runtime-describe'),
+  saveRuntimeSettings:choice=>ipcRenderer.invoke('vlsi-runtime-save',choice),
+  measureUsage:()=>ipcRenderer.invoke('vlsi-runtime-measure'),
   inspectInstallation:()=>ipcRenderer.invoke('vlsi-installation-receipt'),
   openHttpsLink:address=>ipcRenderer.invoke('vlsi-open-https-link',address),
 });

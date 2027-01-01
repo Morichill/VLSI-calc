@@ -18,7 +18,7 @@ def expected_resource(name):
         html=(root/'ICECREM.html').read_text(encoding='utf8')
         return html.split('<script id="worker" type="text/plain">',1)[1].split('</script>',1)[0].encode()
     return (root/name if name=='ICECREM.html' else root/'desktop'/name).read_bytes()
-resources=('solver.js','ICECREM.html','package.json','main.cjs','preload.cjs','externalRun.cjs','externalContract.cjs','referenceResistor.cjs','atomicExport.cjs','printPdf.cjs')
+resources=('solver.js','ICECREM.html','package.json','main.cjs','preload.cjs','runtime.cjs','externalRun.cjs','externalContract.cjs','referenceResistor.cjs','atomicExport.cjs','printPdf.cjs')
 for f,sha in checks.items():
     with (dist/f).open('rb') as fp:assert hashlib.file_digest(fp,'sha256').hexdigest()==sha
 for cpu in ('x64','arm64'):

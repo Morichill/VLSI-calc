@@ -34,7 +34,8 @@ def prepare(stage,target):
             if f!='resources/default_app.asar':archive.extract(f,stage)
     dest=stage/'resources/app'
     dest.mkdir(parents=True,exist_ok=True)
-    for name in ['main.cjs','package.json','preload.cjs','studio.png','externalRun.cjs','externalContract.cjs','referenceResistor.cjs','atomicExport.cjs','printPdf.cjs']:shutil.copyfile(app/name,dest/name)
+    for name in ['main.cjs','package.json','preload.cjs','runtime.cjs','studio.png','externalRun.cjs','externalContract.cjs','referenceResistor.cjs','atomicExport.cjs','printPdf.cjs']:
+        shutil.copyfile(app/name,dest/name)
     shutil.copyfile(root/'ICECREM.html',dest/'ICECREM.html')
     # Keep the HTML self-contained for portable use and replay diagnostics.
     html=(dest/'ICECREM.html').read_text(encoding='utf8')
