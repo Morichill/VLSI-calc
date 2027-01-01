@@ -1,0 +1,86 @@
+[
+  {
+    "count": 1,
+    "delayMs": 72.29999995231628,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 2,
+    "delayMs": 40.300000071525574,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 3,
+    "delayMs": 34.5,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 4,
+    "delayMs": 43.89999997615814,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 5,
+    "delayMs": 48,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 6,
+    "delayMs": 37.200000047683716,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 7,
+    "delayMs": 36.60000002384186,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 8,
+    "delayMs": 36.60000002384186,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 9,
+    "delayMs": 55.700000047683716,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 10,
+    "delayMs": 38.5,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217963
+  },
+  {
+    "count": 11,
+    "delayMs": 40,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217964
+  },
+  {
+    "count": 12,
+    "delayMs": 34.09999990463257,
+    "routes": 1000,
+    "sample": "№999 硅 ",
+    "bytes": 1217964
+  }
+]

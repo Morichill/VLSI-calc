@@ -1,0 +1,18 @@
+{
+  "durationUs": 59261274,
+  "samples": 23814,
+  "functions": [
+    [
+      "(idle)",
+      58991576
+    ],
+    [
+      "(program)",
+      241557
+    ],
+    [
+      "(garbage collector)",
+      27741
+    ]
+  ]
+}
