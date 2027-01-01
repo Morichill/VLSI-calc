@@ -12,6 +12,9 @@ for(const test of require('./print_matrix.json')){
   assert.equal(print.buffer(job).at(-70),181);
 }
 assert.equal(print.buffer(print('μ',60,10))[0],181);
+assert.deepEqual([...print.buffer(print('A  \0hidden',60,10)).subarray(0,5)],[65,32,32,0,0]);
+assert.equal(print(' '.repeat(79)+'\0x',60,10).pages[0][1][2].length,79);
+assert.equal(print('B'+' '.repeat(79)+'\0x',60,10).pages[0][1][2],'B');
 assert.deepEqual(print('a'.repeat(79)+'😀b',30,10,0,true).pages.map(p=>p[1][2]),['a'.repeat(79)+'😀','b']);
 console.log('Win386 matrix jobs and PRIOUT decimal columns passed');
 

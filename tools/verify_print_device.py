@@ -1,6 +1,8 @@
 """Run GetPrintDC_ with in-memory WIN.INI and simulated GDI calls."""
 import json
+from itertools import product
 from pathlib import Path
+import subprocess
 import sys
 from win386 import Machine, R, SP, sym
 
@@ -73,6 +75,19 @@ def main():
     else:
         assert json.loads(path.read_bytes())==records
     print(len(records),'original printer profile traces matched')
+    delimiters = (',', ', ', ',\t', ',,', ',\r', ',\x1f', ',\xa0', ' ', ',\0', ',  ')
+    extended = ['P'+first+'D'+second+'LPT1' for first, second in product(delimiters, repeat=2)]
+    extended += ['P,D,LPT1', *['P'*n+',D,X' for n in (77,78,79)], 'P,D,'+'B'*75+'TAIL',
+                 'Принтер, ДРАЙВЕР, LPT1:', 'P,,LPT1', 'P,\tD,FILE:']
+    probes = [(profile, 'cp1251' if profile.startswith('Принтер') else 'cp1252', created)
+              for profile in extended for created in (True,False)]
+    js = """const p=require('./src/winPrint');
+    const cases=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+    console.log(JSON.stringify(cases.map(c=>p.device(...c))));"""
+    predictions = json.loads(subprocess.check_output(['node','-e',js], input=json.dumps(probes).encode()))
+    for args, result in zip(probes,predictions,strict=True):
+        assert trace(*args) == result, args
+    print(len(probes),'additional Win386 device traces matched')
 
 
 if __name__ == '__main__':

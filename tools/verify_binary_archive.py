@@ -25,12 +25,12 @@ def capture(lines=TEXT):
         machine.w(R[0], 0x90000)
         machine.run(0x54e8)
     data = bytes(machine.m.mem_read(0x8000, size))
-    assert [data[i:i+81].split(b'\0')[0].decode('cp1251') for i in range(0, size, 81)] == lines
     return data
 
 
 def main():
     data = capture()
+    assert [data[i:i+81].split(b'\0')[0].decode('cp1251') for i in range(0, len(data), 81)] == TEXT
     sample='A · Б — Ё €'
     with_punctuation=capture([sample])
     script="const print=require('./src/winPrint'); process.stdout.write(print.buffer(print(process.argv[1],60,10))); "
@@ -39,6 +39,21 @@ def main():
     assert len(rendered)==len(with_punctuation)==81
     assert rendered[:stop]==with_punctuation[:stop]
     assert not any(rendered[stop:])
+    controls = ['   ', '  A   ', 'A  \0hidden', 'A  \0', '\0hidden', '\tA\t ',
+                ' '*79+'\0x', 'B  '+' '*77+'\0after field', 'X'*80+'!',
+                'БГУ.  \0Рабочий буфер', '  А'+'\0'+' '*75, '—Ё €']
+    raw = capture(controls)
+    js = r"""const print=require('./src/winPrint');
+    const lines=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+    process.stdout.write(print.buffer(print(lines.join('\n'),120,12)));"""
+    actual = subprocess.check_output(['node','-e',js], input=json.dumps(controls).encode())
+    assert len(raw) == len(actual) == len(controls)*81
+    for i, control in enumerate(controls):
+        begin = 81*i
+        end = raw.index(0, begin, begin+81)+1
+        assert actual[begin:end] == raw[begin:end], (repr(control), raw[begin:end], actual[begin:end])
+        assert not any(actual[end:begin+81])
+    print(len(controls), 'Win386 print records matched including explicit NUL, tabs and byte 80')
     specimen = {
         'format':'VLSI.ice-binary-archive/1',
         'version':'ICECREM 4.3 Win386',

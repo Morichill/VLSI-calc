@@ -14,7 +14,11 @@ function winPages(text,clipHeight,height,leading=0,wrap=false){
  const lines=[];
  let clipped=0;
  for(const raw of input){
-  const line=raw.split('\0',1)[0].replace(/ +$/,'');
+  const end=raw.indexOf('\0');
+  const prefix=end<0?raw:raw.slice(0,end);
+  // PrintWndLine_ keeps spaces before an explicit NUL inside its 80-byte field.
+  const explicitEnd=!wrap&&end>=0&&Array.from(prefix).length<80;
+  const line=explicitEnd?prefix:prefix.replace(/ +$/,'');
   if(line.length<=80){lines.push(line);continue}
   const chars=Array.from(line);
   if(!wrap&&chars.length>80)clipped++;
