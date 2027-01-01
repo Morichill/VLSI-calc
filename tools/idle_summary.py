@@ -39,17 +39,24 @@ def verified_rows(events):
           and len(set(start['cpus'])) == 2, 'Expected compact mode on two logical CPUs')
     step = start['windowSeconds']
     seconds = start['seconds']
-    check(step == STEP and 30 <= seconds <= 1800 and seconds % (2 * step) == 0, 'Invalid duration')
-    count = seconds // (2 * step)
+    mode = start.get('windowMode','visible-minimized')
+    check(mode in ('visible-minimized','hidden'), 'Unknown window mode')
+    phases = ('hidden',) if mode=='hidden' else PHASES
+    phase_step = len(phases) * STEP
+    check(step == STEP and 30 <= seconds <= 1800 and seconds % phase_step == 0, 'Invalid duration')
+    count = seconds // phase_step
     labels = [r['event'] for r in events if r['event'] not in ('loading', 'profile-pending')]
     group = ['baseline'] + ['sample'] * count
-    expected = ['start', 'window', *group, 'minimize', *group, 'close', 'exit']
+    expected = ['start', 'window', *group]
+    if mode=='visible-minimized':
+        expected.extend(['minimize', *group])
+    expected.extend(['close', 'exit'])
     check(labels == expected, 'Unexpected sequence or incomplete run')
     end = next(row for row in events if row['event'] == 'exit')
     check(end['posted'] and not end['forced'] and end['code'] == 0, 'Unclean exit')
     records = iter(e for e in events if e['event'] in ('baseline', 'sample'))
     rows = []
-    for phase in PHASES:
+    for phase in phases:
         for i in range(count + 1):
             entry = next(records)
             where = f'{phase} #{i}'
@@ -94,7 +101,7 @@ def verified_rows(events):
 
 
 def summarize(rows):
-    for phase in PHASES:
+    for phase in dict.fromkeys(row['phase'] for row in rows):
         samples = [row for row in rows if row['phase'] == phase]
         cpu = sorted(row['percentOfOneCpu'] for row in samples)
         memory = [row['privateBytes'] / 2**20 for row in samples]

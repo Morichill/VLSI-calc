@@ -8,14 +8,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from idle_summary import PHASES, ROLES, check_timing, verified_rows
 
 
-def example():
+def example(hidden=False):
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     events = [dict(event='start', isolatedDesktop=True, compact=True, cpus=[2, 3],
                    windowSeconds=5, seconds=30), dict(event='window')]
-    for phase in PHASES:
+    if hidden:
+        events[0]['windowMode']='hidden'
+    for phase in (('hidden',) if hidden else PHASES):
         if phase == 'minimized':
             events.append(dict(event='minimize'))
-        for i in range(4):
+        for i in range(7 if hidden else 4):
             processes = {str(n): dict(role=role, user=0, system=i / 64, privateBytes=100, cpus=[2, 3])
                          for n, role in enumerate(ROLES)}
             snapshot = dict(at=5 * i, rows=processes, active=4, skipped=[], privateBytes=400)
@@ -26,6 +28,14 @@ def example():
 
 
 class IdleSummary(unittest.TestCase):
+    def test_hidden_window_uses_one_continuous_phase(self):
+        events=example(hidden=True)
+        rows=verified_rows(events)
+        self.assertEqual([(r['phase'],r['index']) for r in rows],[('hidden',i) for i in range(1,7)])
+        events[6]['phase']='visible'
+        with self.assertRaisesRegex(ValueError,'Invalid index'):
+            verified_rows(events)
+
     def test_recomputes_each_role_and_excludes_transition(self):
         rows = verified_rows(example())
         self.assertEqual(len(rows), 6)

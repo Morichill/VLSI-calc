@@ -141,12 +141,13 @@ def find_window(pid):
     return handles[0] if len(handles) == 1 else None
 
 
-def measure(exe, profile, seconds, emit):
+def measure(exe, profile, seconds, emit, hidden=False):
     cpus = psutil.Process().cpu_affinity()[:2]
     if len(cpus) != 2:
         raise RuntimeError("Two logical CPUs required")
     handle = hwnd = pid = None
     roles = {}
+    phases = ('hidden',) if hidden else ('visible', 'minimized')
 
     def alive():
         return (
@@ -162,12 +163,12 @@ def measure(exe, profile, seconds, emit):
             ):
                 raise RuntimeError("Early exit")
 
-    def check_window(minimized):
+    def check_window(phase):
         if (
             not alive()
             or not owned(hwnd, pid)
-            or not gui.IsWindowVisible(hwnd)
-            or bool(gui.IsIconic(hwnd)) != minimized
+            or bool(gui.IsWindowVisible(hwnd)) != (phase != 'hidden')
+            or bool(gui.IsIconic(hwnd)) != (phase == 'minimized')
         ):
             raise RuntimeError("Unexpected window state")
 
@@ -206,12 +207,13 @@ def measure(exe, profile, seconds, emit):
             settleSeconds=10,
             cpuUnit="seconds",
             isolatedDesktop=True,
+            windowMode="hidden" if hidden else "visible-minimized",
         )
         deadline = time.perf_counter() + 45
         report = time.perf_counter() + 5
         while time.perf_counter() < deadline:
             hwnd = find_window(pid)
-            if hwnd and gui.IsWindowVisible(hwnd) and not gui.IsIconic(hwnd):
+            if hwnd and bool(gui.IsWindowVisible(hwnd)) != hidden and not gui.IsIconic(hwnd):
                 break
             if time.perf_counter() >= report:
                 emit("loading", window=bool(hwnd))
@@ -221,20 +223,20 @@ def measure(exe, profile, seconds, emit):
             raise TimeoutError("No application window")
         emit("window", pid=pid)
         wait_until(time.perf_counter() + 15)
-        for phase in ("visible", "minimized"):
+        for phase in phases:
             if phase == "minimized":
-                check_window(False)
+                check_window("visible")
                 gui.ShowWindow(hwnd, win32con.SW_SHOWMINNOACTIVE)
                 emit("minimize", pid=pid, operation="SW_SHOWMINNOACTIVE")
                 wait_until(time.perf_counter() + 10)
-            check_window(phase == "minimized")
+            check_window(phase)
             prev = sample(pid, roles)
             anchor = previous_clocks = prev["at"], time.time()
             emit("baseline", phase=phase, snapshot=prev, utc=anchor[1])
-            for index in range(1, seconds // (2 * STEP) + 1):
+            for index in range(1, seconds // (len(phases) * STEP) + 1):
                 target = anchor[0] + index * STEP
                 wait_until(target)
-                check_window(phase == "minimized")
+                check_window(phase)
                 now = sample(pid, roles)
                 clocks = now["at"], time.time()
                 late_ms = round((now["at"] - target) * 1000, 3)
@@ -291,9 +293,10 @@ def main():
     parser.add_argument("exe", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("seconds", type=int)
+    parser.add_argument("--hidden", action="store_true", help="Expect the test window to stay hidden")
     args = parser.parse_args()
-    if not 30 <= args.seconds <= 1800 or args.seconds % (2 * STEP):
-        parser.error("Choose 30..1800 seconds divisible by ten for two equal phases")
+    if not 30 <= args.seconds <= 1800 or args.seconds % (STEP if args.hidden else 2 * STEP):
+        parser.error("Choose 30..1800 seconds in complete five-second intervals for each phase")
     exe = args.exe.resolve()
     if not exe.is_file() or exe.name.lower() != "vlsistudio.exe":
         parser.error("Expected VLSIStudio.exe")
@@ -316,7 +319,7 @@ def main():
             with tempfile.TemporaryDirectory(
                 dir=args.output.resolve(), prefix="profile-", ignore_cleanup_errors=True
             ) as folder:
-                ok = measure(exe, Path(folder), args.seconds, emit)
+                ok = measure(exe, Path(folder), args.seconds, emit, args.hidden)
             if Path(folder).exists():
                 emit("profile-pending")
         except BaseException as exc:
