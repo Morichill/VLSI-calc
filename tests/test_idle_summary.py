@@ -48,6 +48,16 @@ class IdleSummary(unittest.TestCase):
         rows=verified_rows(events,exclude_process_changes=True)
         self.assertEqual([r['index'] for r in rows],[1,4,5,6])
 
+    def test_interrupted_hidden_prefix_is_opt_in(self):
+        complete=example(hidden=True)
+        interrupted=complete[:-4]+complete[-2:]+[dict(event='error',kind='RuntimeError')]
+        with self.assertRaisesRegex(ValueError,'incomplete run'):
+            verified_rows(interrupted)
+        self.assertEqual(len(verified_rows(interrupted,allow_hidden_prefix=True)),4)
+        interrupted[-1]['kind']='TimeoutError'
+        with self.assertRaisesRegex(ValueError,'Unexpected interruption'):
+            verified_rows(interrupted,allow_hidden_prefix=True)
+
     def test_recomputes_each_role_and_excludes_transition(self):
         rows = verified_rows(example())
         self.assertEqual(len(rows), 6)

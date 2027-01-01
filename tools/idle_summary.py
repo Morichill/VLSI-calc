@@ -33,7 +33,7 @@ def check_timing(phase, index, anchor, previous, now, late_ms):
           f'Invalid lateMs at {where}')
 
 
-def verified_rows(events, exclude_process_changes=False):
+def verified_rows(events, exclude_process_changes=False, allow_hidden_prefix=False):
     start = events[0]
     check(start['event'] == 'start' and start['isolatedDesktop'] and start['compact']
           and len(set(start['cpus'])) == 2, 'Expected compact mode on two logical CPUs')
@@ -51,6 +51,12 @@ def verified_rows(events, exclude_process_changes=False):
     if mode=='visible-minimized':
         expected.extend(['minimize', *group])
     expected.extend(['close', 'exit'])
+    if allow_hidden_prefix and mode=='hidden' and labels[-1:]==['error']:
+        observed=labels.count('sample')
+        check(0 < observed < count and events[-1]['kind']=='RuntimeError',
+              'Unexpected interruption in hidden run')
+        expected=['start','window','baseline',*(['sample']*observed),'close','exit','error']
+        count=observed
     check(labels == expected, 'Unexpected sequence or incomplete run')
     end = next(row for row in events if row['event'] == 'exit')
     check(end['posted'] and not end['forced'] and end['code'] == 0, 'Unclean exit')
@@ -124,10 +130,12 @@ if __name__ == '__main__':
     parser.add_argument('--csv', type=Path)
     parser.add_argument('--exclude-process-changes', action='store_true',
                         help='Exclude and count intervals whose process lifetime changed')
+    parser.add_argument('--allow-hidden-prefix', action='store_true',
+                        help='Validate the part of an interrupted single-phase hidden run')
     args = parser.parse_args()
     try:
         events = [json.loads(line) for line in args.journal.read_text('utf8').splitlines()]
-        verified = verified_rows(events, args.exclude_process_changes)
+        verified = verified_rows(events, args.exclude_process_changes, args.allow_hidden_prefix)
         check(bool(verified), 'No comparable intervals')
     except (ValueError, KeyError, TypeError, IndexError) as error:
         sys.exit(f'Invalid journal: {error}')
@@ -139,4 +147,7 @@ if __name__ == '__main__':
     excluded = sum(row['event']=='sample' for row in events) - len(verified)
     if excluded:
         print(f'Excluded {excluded} intervals with process changes')
+    if events[-1]['event']=='error':
+        elapsed=sum(item['delta']['seconds'] for item in events if item['event']=='sample')
+        print(f'Interrupted hidden run: validated prefix of {elapsed:.3f}s out of {events[0]["seconds"]}s')
     summarize(verified)
