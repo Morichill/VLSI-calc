@@ -1,0 +1,131 @@
+{
+  "format": "VLSI.icecrem-checks/1",
+  "groups": [
+    "routes",
+    "electrical",
+    "parser",
+    "watcom",
+    "windows",
+    "print"
+  ],
+  "originalSHA256": "40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae",
+  "kernelTextSHA256": "bf12e1887628495493d576d840066118c65a9338df678ab633f4148729298e10",
+  "htmlSHA256": "ca0752b88ad29564f70c4aabfd85d7ad15817921b8c3f5608188755215c4eca8",
+  "results": [
+    {
+      "check": "historical",
+      "status": "passed",
+      "seconds": 18.234
+    },
+    {
+      "check": "experimental_profiles",
+      "status": "passed",
+      "seconds": 4.828
+    },
+    {
+      "check": "reference_limits",
+      "status": "passed",
+      "seconds": 6.969
+    },
+    {
+      "check": "htii_route",
+      "status": "passed",
+      "seconds": 6.031
+    },
+    {
+      "check": "oxidation_constraints",
+      "status": "passed",
+      "seconds": 8.281
+    },
+    {
+      "check": "electrical",
+      "status": "passed",
+      "seconds": 19.688
+    },
+    {
+      "check": "reader",
+      "status": "passed",
+      "seconds": 20.328
+    },
+    {
+      "check": "writer",
+      "status": "passed",
+      "seconds": 7.312
+    },
+    {
+      "check": "macro_records",
+      "status": "passed",
+      "seconds": 0.813
+    },
+    {
+      "check": "macoff",
+      "status": "passed",
+      "seconds": 0.828
+    },
+    {
+      "check": "fortran",
+      "status": "passed",
+      "seconds": 3.531
+    },
+    {
+      "check": "status_records",
+      "status": "passed",
+      "seconds": 17.25
+    },
+    {
+      "check": "status_lists",
+      "status": "passed",
+      "seconds": 2.172
+    },
+    {
+      "check": "windows",
+      "status": "passed",
+      "seconds": 0.891
+    },
+    {
+      "check": "doc_window",
+      "status": "passed",
+      "seconds": 2.031
+    },
+    {
+      "check": "print_window",
+      "status": "passed",
+      "seconds": 1.031
+    },
+    {
+      "check": "binary_archive",
+      "status": "passed",
+      "seconds": 0.719
+    },
+    {
+      "check": "print_device",
+      "status": "passed",
+      "seconds": 0.984
+    },
+    {
+      "check": "print",
+      "status": "passed",
+      "seconds": 12.672
+    },
+    {
+      "check": "print_job",
+      "status": "passed",
+      "seconds": 2.672
+    },
+    {
+      "check": "vector",
+      "status": "passed",
+      "seconds": 10.016
+    },
+    {
+      "check": "plotter_sheet",
+      "status": "passed",
+      "seconds": 16.015
+    },
+    {
+      "check": "plotter_gdi",
+      "status": "passed",
+      "seconds": 21.766
+    }
+  ]
+}
