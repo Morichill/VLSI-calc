@@ -8,17 +8,22 @@ on:
         type: string
       sha256:
         description: SHA-256 of Setup-x64.exe
-        required: true
+        required: false
         type: string
       minutes:
         description: Project workload duration in minutes
         required: true
         type: number
         default: 30
+      bounded:
+        description: Run the six resource-budget checks
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   project:
+    if: ${{ ! inputs.bounded }}
     runs-on: windows-2022
     timeout-minutes: 105
     env:
@@ -70,5 +75,45 @@ jobs:
         with:
           name: windows-project-soak
           path: ${{ runner.temp }}/vlsi-workload/cycles.jsonl
+          if-no-files-found: warn
+          retention-days: 7
+  bounded:
+    if: ${{ inputs.bounded }}
+    runs-on: windows-2022
+    timeout-minutes: 18
+    env:
+      PYTHONUTF8: '1'
+      PLAYWRIGHT_PACKAGE: playwright-core
+      RELEASE_VERSION: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python -m pip install psutil==7.0.0 pywin32==310
+      - name: Run the release under the memory and CPU limit
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($env:RELEASE_VERSION -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
+          git diff --exit-code "v$env:RELEASE_VERSION" HEAD -- ICECREM.html src desktop
+          $report = Join-Path $env:RUNNER_TEMP 'low-resource.json'
+          python tests/low_resource_benchmark.py $report --timeout 150
+      - name: Save resource measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-low-resource
+          path: ${{ runner.temp }}/low-resource.json
           if-no-files-found: warn
           retention-days: 7
