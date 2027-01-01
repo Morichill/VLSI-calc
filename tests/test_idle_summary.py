@@ -36,6 +36,18 @@ class IdleSummary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Invalid index'):
             verified_rows(events)
 
+    def test_explicitly_excludes_process_changes_from_hidden_run(self):
+        events=example(hidden=True)
+        snapshot=events[4]['snapshot']
+        snapshot['rows']['temporary']={**snapshot['rows']['2']}
+        snapshot.update(active=5,privateBytes=500)
+        events[4]['delta']['incompleteRoles']=True
+        events[5]['delta']['incompleteRoles']=True
+        with self.assertRaisesRegex(ValueError,'Process changed'):
+            verified_rows(events)
+        rows=verified_rows(events,exclude_process_changes=True)
+        self.assertEqual([r['index'] for r in rows],[1,4,5,6])
+
     def test_recomputes_each_role_and_excludes_transition(self):
         rows = verified_rows(example())
         self.assertEqual(len(rows), 6)

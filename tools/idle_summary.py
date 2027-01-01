@@ -33,7 +33,7 @@ def check_timing(phase, index, anchor, previous, now, late_ms):
           f'Invalid lateMs at {where}')
 
 
-def verified_rows(events):
+def verified_rows(events, exclude_process_changes=False):
     start = events[0]
     check(start['event'] == 'start' and start['isolatedDesktop'] and start['compact']
           and len(set(start['cpus'])) == 2, 'Expected compact mode on two logical CPUs')
@@ -79,9 +79,13 @@ def verified_rows(events):
             previous_clocks = clocks
             delta = entry['delta']
             elapsed = snap['at'] - previous['at']
-            check(not delta['incompleteRoles'] and procs.keys() == previous['rows'].keys(),
-                  f'Process changed at {where}')
             check(0 < elapsed and math.isclose(elapsed, delta['seconds']), f'Invalid interval at {where}')
+            changed = procs.keys() != previous['rows'].keys()
+            check(delta['incompleteRoles'] == changed, f'Inconsistent process list at {where}')
+            if changed:
+                check(exclude_process_changes, f'Process changed at {where}')
+                previous = snap
+                continue
             cpu = Counter()
             for key, proc in procs.items():
                 old = previous['rows'][key]
@@ -118,9 +122,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('journal', type=Path)
     parser.add_argument('--csv', type=Path)
+    parser.add_argument('--exclude-process-changes', action='store_true',
+                        help='Exclude and count intervals whose process lifetime changed')
     args = parser.parse_args()
     try:
-        verified = verified_rows([json.loads(line) for line in args.journal.read_text('utf8').splitlines()])
+        events = [json.loads(line) for line in args.journal.read_text('utf8').splitlines()]
+        verified = verified_rows(events, args.exclude_process_changes)
+        check(bool(verified), 'No comparable intervals')
     except (ValueError, KeyError, TypeError, IndexError) as error:
         sys.exit(f'Invalid journal: {error}')
     if args.csv:
@@ -128,4 +136,7 @@ if __name__ == '__main__':
             writer = csv.DictWriter(stream, fieldnames=verified[0].keys(), lineterminator='\n')
             writer.writeheader()
             writer.writerows(verified)
+    excluded = sum(row['event']=='sample' for row in events) - len(verified)
+    if excluded:
+        print(f'Excluded {excluded} intervals with process changes')
     summarize(verified)
