@@ -1,0 +1,74 @@
+name: Windows project soak
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Published release version
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of Setup-x64.exe
+        required: true
+        type: string
+      minutes:
+        description: Project workload duration in minutes
+        required: true
+        type: number
+        default: 30
+permissions:
+  contents: read
+jobs:
+  project:
+    runs-on: windows-2022
+    timeout-minutes: 105
+    env:
+      PYTHONUTF8: '1'
+      PLAYWRIGHT_PACKAGE: playwright-core
+      VLSI_SOAK_NATIVE_LAUNCH: '1'
+      VLSI_PROJECT_LOCK_EVERY: '6'
+      RELEASE_VERSION: ${{ inputs.release }}
+      RELEASE_HASH: ${{ inputs.sha256 }}
+      SOAK_MINUTES: ${{ inputs.minutes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test driver
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Test the published installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($env:RELEASE_VERSION -notmatch '^\d+\.\d+\.\d+$' -or
+              $env:RELEASE_HASH -notmatch '^[a-fA-F0-9]{64}$' -or
+              $env:SOAK_MINUTES -notmatch '^\d+$' -or
+              [int]$env:SOAK_MINUTES -lt 2 -or [int]$env:SOAK_MINUTES -gt 90) {
+            throw 'Invalid release, installer hash or test duration'
+          }
+          $setup = Join-Path $env:RUNNER_TEMP "VLSI-Studio-$env:RELEASE_VERSION-Setup-x64.exe"
+          $target = Join-Path $env:RUNNER_TEMP 'VLSI-Soak'
+          $url = "https://github.com/${{ github.repository }}/releases/download/v$env:RELEASE_VERSION"
+          Invoke-WebRequest "$url/$(Split-Path -Leaf $setup)" -OutFile $setup
+          if ((Get-FileHash -LiteralPath $setup).Hash -ne $env:RELEASE_HASH) {
+            throw 'Downloaded installer checksum differs'
+          }
+          $installer = Start-Process -FilePath $setup -ArgumentList "/S /D=$target" -Wait -PassThru -WindowStyle Hidden
+          if ($installer.ExitCode) { throw "Installer failed with exit code $($installer.ExitCode)" }
+          $log = Join-Path $env:RUNNER_TEMP 'vlsi-workload'
+          node tests/project_soak.cjs "$target/VLSIStudio.exe" $log ([int]$env:SOAK_MINUTES * 60) default
+          python tests/project_soak_report.py "$log/cycles.jsonl"
+      - name: Save project measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-project-soak
+          path: ${{ runner.temp }}/vlsi-workload/cycles.jsonl
+          if-no-files-found: warn
+          retention-days: 7
