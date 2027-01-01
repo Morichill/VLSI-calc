@@ -4,8 +4,8 @@ const {spawn}=require('node:child_process');
 const {once}=require('node:events');
 const {setTimeout: delay}=require('node:timers/promises');
 
-async function launchNative(exe,profile,playwright){
- const child=spawn(exe,['--vlsi-compact','--user-data-dir='+profile,
+async function launchNative(exe,profile,playwright,flags=['--vlsi-compact']){
+ const child=spawn(exe,[...flags,'--user-data-dir='+profile,
   '--inspect=127.0.0.1:0','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0'],
   {stdio:['ignore','ignore','pipe'],windowsHide:true});
  let log='',socket,browser;

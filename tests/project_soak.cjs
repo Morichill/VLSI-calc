@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const {setTimeout:delay}=require('node:timers/promises');
 const {createHash}=require('node:crypto');
 const {cpuSnapshot,cpuWindow}=require('./cpu_window.cjs');
-const {_electron}=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+const playwright=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 
 function validateProject(bytes,index){
  const saved=JSON.parse(bytes.toString('utf8'));
@@ -26,6 +26,11 @@ async function main(){
  assert(['default','software','saved-software'].includes(graphics));
  const seconds=Number(duration);
  assert(Number.isInteger(seconds)&&seconds>=30&&seconds<=21600);
+ const nativeLaunch=process.env.VLSI_SOAK_NATIVE_LAUNCH==='1';
+ const transitionEvery=Number(process.env.VLSI_PROJECT_LOCK_EVERY||0);
+ assert(Number.isInteger(transitionEvery)&&transitionEvery>=0);
+ assert(!transitionEvery||nativeLaunch,'Lock trials require normal Chromium background scheduling');
+ assert(!nativeLaunch||graphics!=='software','Use saved-software for native launches');
  const dir=path.resolve(directory);
  await fs.mkdir(path.dirname(dir),{recursive:true});
  await fs.mkdir(dir);
@@ -40,14 +45,22 @@ async function main(){
   await fs.writeFile(path.join(profile,'vlsi-runtime.json'),JSON.stringify(saved),{flag:'wx'});
  }else args.push('--vlsi-compact');
  if(graphics==='software')args.push('--disable-gpu');
- const app=await _electron.launch({executablePath:path.resolve(exe),args,timeout:90000});
+ const app=nativeLaunch?
+  await require('./native_desktop.cjs').launchNative(path.resolve(exe),profile,playwright,
+   graphics==='saved-software'?[]:['--vlsi-compact']):
+  await playwright._electron.launch({executablePath:path.resolve(exe),args,timeout:90000});
  try{
   await app.evaluate(({app,dialog,powerMonitor},file)=>{
    dialog.showSaveDialog=async()=>({canceled:false,filePath:file});
    const log=globalThis.soakEvents=[];
-   const add=(event,detail)=>log.push({event,when:Date.now(),...detail});
+   globalThis.soakSessionLocked=powerMonitor.getSystemIdleState(1)==='locked';
+   const add=(event,detail)=>log.push({event,when:Date.now(),injected:!!globalThis.soakInjectingPower,...detail});
    for(const event of ['lock-screen','unlock-screen','suspend','resume','on-ac','on-battery']){
-    powerMonitor.on(event,()=>add(event));
+    powerMonitor.on(event,()=>{
+     if(!globalThis.soakInjectingPower&&['lock-screen','unlock-screen'].includes(event))
+      globalThis.soakSessionLocked=event==='lock-screen';
+     add(event);
+    });
    }
    app.on('gpu-info-update',()=>add('gpu-info-update'));
    app.on('child-process-gone',(_,details)=>add('child-process-gone',{
@@ -89,9 +102,23 @@ async function main(){
    const {gpu_compositing,rasterization,webgl}=app.getGPUFeatureStatus();
    return {gpu_compositing,rasterization,webgl};
   });
-  await record({event:'start',...identity,seconds,routes:1000,graphics,features,time:new Date().toISOString()});
+  await record({event:'start',...identity,seconds,routes:1000,graphics,features,nativeLaunch,transitionEvery,time:new Date().toISOString()});
+  const locked=()=>app.evaluate(({powerMonitor})=>
+   globalThis.soakSessionLocked||powerMonitor.getSystemIdleState(1)==='locked');
+  const emit=event=>app.evaluate(({powerMonitor},event)=>{
+   if(globalThis.soakSessionLocked||powerMonitor.getSystemIdleState(1)==='locked')return false;
+   globalThis.soakInjectingPower=true;
+   try{powerMonitor.emit(event);return true}
+   finally{globalThis.soakInjectingPower=false}
+  },event);
+  const idleTarget=seconds<120?1800:12000;
   let reference;
   do{
+   const waitStart=Date.now();
+   while(await locked()){
+    assert(Date.now()-waitStart<90000,'Session remained locked during the project workload');
+    await delay(1000);
+   }
    const index=(cycles*173+91)%1000;
    const started=performance.now();
    await page.evaluate(i=>{
@@ -123,10 +150,19 @@ async function main(){
     hidden:document.hidden,focused:document.hasFocus(),animations:document.getAnimations().length
    }));
    const before=await cpuSnapshot(app);
-   await delay(seconds<120?1800:12000);
+   if(transitionEvery&&(cycles+1)%transitionEvery===0&&idleTarget===12000){
+    await delay(1000);
+    if(await emit('lock-screen')){
+     await delay(4000);
+     await emit('unlock-screen');
+    }
+   }
+   await delay(Math.max(0,idleTarget-(Date.now()-before.wall)));
    const after=await cpuSnapshot(app);
    const idle=cpuWindow(before,after);
    const events=await app.evaluate(()=>globalThis.soakEvents.splice(0));
+   assert(Math.abs(idle.elapsedMs-idleTarget)<=1500&&Math.abs(after.wall-before.wall-idleTarget)<=1500,
+    'Sleep or clock change interrupted the idle measurement');
    await cdp.send('HeapProfiler.collectGarbage');
    const heap=(await cdp.send('Runtime.getHeapUsage')).usedSize/2**20;
    const {nodes,documents,jsEventListeners}=await cdp.send('Memory.getDOMCounters');
