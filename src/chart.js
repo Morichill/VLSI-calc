@@ -69,7 +69,12 @@ function draw(){
   if(!current){canvas.textContent=tr(worker?'wait':'missing');return}
   const r=current,items=series(plots), visible=items.filter(s=>!hidden.has(s.key));
   const peak=Math.max(...r.curves.map(c=>Math.max(...c.y.slice(r.no))));
-  $('metrics').innerHTML=[['nodes',r.x.length],['dx',fmt(r.dx*1000,4)+' '+tr('nm')],['oxide',fmt(r.ox*1000,4)+' '+tr('nm')],['peak',exp(peak)+' '+tr('cm')]].map(([k,v])=>'<div><span>'+tr(k)+'</span><b>'+v+'</b></div>').join('');
+  const metrics=[['nodes',r.x.length],['dx',fmt(r.dx*1000,4)+' '+tr('nm')],['oxide',fmt(r.ox*1000,4)+' '+tr('nm')],['peak',exp(peak)+' '+tr('cm')]];
+  const end=result.frames?.[r.frameCount-1];
+  if(Number.isFinite(end?.pressureBar)&&Number.isFinite(end.durationMin)){
+    metrics.push(['pressureResult',fmt(end.pressureBar,7)+' '+tr('pressureUnit')],['pressureTime',fmt(end.durationMin,7)+' '+tr('min')]);
+  }
+  $('metrics').innerHTML=metrics.map(([k,v])=>'<div><span>'+tr(k)+'</span><b>'+v+'</b></div>').join('');
   $('credit').textContent=r.reference?r.reference+'  ·  '+r.notes.filter(Boolean).join(' '):tr('offline');
   $('credit').title=$('credit').textContent;
   const quantity=$('quantity').value,unit=quantity==='fraction'?'%':units[quantity]||tr('cm');

@@ -83,7 +83,10 @@ function errorMessage(error){
  const [l,key,info,reason]=error.split('|');
  if(!key)return error;
  const title=tr(key==='FILE'?'fileError':key==='GRID'?'gridError':key);
- const detail=key==='MODEL'&&info==='OXIDI'&&reason==='negativeSolution'?tr(reason):'';
+ const solver=key==='MODEL'&&info==='OXIDI'&&
+   ['negativeSolution','oxideNoGrowth','siliconConsumed','oxidationTemperature','invalidOxidationStep'].includes(reason);
+ const overdetermined=key==='VALUE'&&reason==='oxidationPair';
+ const detail=solver||overdetermined?tr(reason):'';
  return [tr('line')+' '+l,title,info,detail].filter(Boolean).join(' · ');
 }
 function errorHistory(latest=false){

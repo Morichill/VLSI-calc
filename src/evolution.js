@@ -34,7 +34,10 @@ $('evolve').onclick=()=>{
   $('motion').dataset.motion='';
   $('motion').addEventListener('pause-motion',()=>{if(timer)stop()});
   $('dialog').addEventListener('close',stop,{once:true});
-  function labelFrame(f){return fmt(f.time,7)+' '+tr('min')+' · '+(f.plots?'PLOT '+(f.plots[0]+1):f.kind)+' · '+f.line}
+  function labelFrame(f){
+    const label=fmt(f.time,7)+' '+tr('min')+' · '+(f.plots?'PLOT '+(f.plots[0]+1):f.kind)+' · '+f.line;
+    return Number.isFinite(f.pressureBar)?label+' · PRES '+fmt(f.pressureBar,7)+' '+tr('pressureUnit'):label;
+  }
   function chart(fs,f,caption){
     const bounds=fs.reduce(([l,h],q)=>[Math.min(l,q.front-q.oxide),Math.max(h,q.front)],[0,.001]);
     const range=bounds[1]-bounds[0],x=t=>245+450*t/(total||1),y=z=>40+115*(z-bounds[0])/range;
@@ -108,6 +111,6 @@ $('evolve').onclick=()=>{
     if(time>=total)time=0;
     previous=performance.now();$('playMotion').textContent='Ⅱ';timer=requestAnimationFrame(tick);
   };
-  $('saveMotion').onclick=()=>download('frames.json',JSON.stringify({units:{time:'min',temperature:'°C',front:'um',oxide:'um'},frames,comparison:other}),'application/json');
+  $('saveMotion').onclick=()=>download('frames.json',JSON.stringify({units:{time:'min',temperature:'°C',front:'um',oxide:'um',pressureBar:'bar',durationMin:'min'},frames,comparison:other}),'application/json');
   reset();
 };

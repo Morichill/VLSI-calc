@@ -1,0 +1,338 @@
+{
+  "power-dry": {
+    "status": "ok",
+    "steps": 61,
+    "output": 88,
+    "digest": "9546e70b954bafcb6dc6f9d8e7400c6f99537eea27b18a211e64e72e3bd162ef"
+  },
+  "power-dry-forward": {
+    "status": "ok",
+    "steps": 61,
+    "output": 87,
+    "digest": "49911c287772a56863430ca6010eaf3d8d5acec9cf4f2d52f98728a6d1750f6c"
+  },
+  "power-film": {
+    "status": "ok",
+    "steps": 42,
+    "output": 88,
+    "digest": "39a51bd0125482694dd12332f3f9d8fb98842f55b3cfcfd9282b49df905a8b6e"
+  },
+  "power-film-forward": {
+    "status": "ok",
+    "steps": 42,
+    "output": 87,
+    "digest": "fe5c43fa577ff14538b2b1442685912b5c34ce0fe2efb151113dd10757bb7262"
+  },
+  "power-wet": {
+    "status": "ok",
+    "steps": 62,
+    "output": 88,
+    "digest": "6ac5c264bca856570ae65ff0f1763e9c0de0cc7afa41d8dabd77d3731342b709"
+  },
+  "power-wet-forward": {
+    "status": "ok",
+    "steps": 62,
+    "output": 87,
+    "digest": "3804d033e171245c81d79f0153f28c3c84b8c209ab1dd5a70b89a307718fef60"
+  },
+  "power-general": {
+    "status": "ok",
+    "steps": 61,
+    "output": 88,
+    "digest": "9546e70b954bafcb6dc6f9d8e7400c6f99537eea27b18a211e64e72e3bd162ef"
+  },
+  "power-general-forward": {
+    "status": "ok",
+    "steps": 61,
+    "output": 87,
+    "digest": "49911c287772a56863430ca6010eaf3d8d5acec9cf4f2d52f98728a6d1750f6c"
+  },
+  "power-ramp": {
+    "status": "ok",
+    "steps": 61,
+    "output": 88,
+    "digest": "82a77b3f5c3866d37842fa4433ea454f71810d3ff20292aab98dc30cb5c8008b"
+  },
+  "power-time": {
+    "status": "ok",
+    "steps": 60,
+    "output": 87,
+    "digest": "72e9dec83c33a8224a00457481909ab3e7c18fbe69e9e811001b0b42f516ac9f"
+  },
+  "power-triple": {
+    "status": "VALUE|TIME / OXTHI / PRES|oxidationPair",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "power-heating": {
+    "status": "MODEL|OXIDI|oxidationTemperature",
+    "steps": 36,
+    "output": 0,
+    "digest": "c2be3334b7c559f5613643186190eccace72284609456a0cde26c48bebb54308"
+  },
+  "power-consumed": {
+    "status": "MODEL|OXIDI|siliconConsumed",
+    "steps": 56,
+    "output": 0,
+    "digest": "ae939abd8d7640db1e1bfdffd4f42d7b4e90ee5362882df1b2447e27129ab581"
+  },
+  "deal-dry": {
+    "status": "ok",
+    "steps": 56,
+    "output": 88,
+    "digest": "8ca364af88bfc42e18688d386e4d35e77b62f01d912efb8bfde7de2fb559a386"
+  },
+  "deal-dry-forward": {
+    "status": "ok",
+    "steps": 56,
+    "output": 87,
+    "digest": "2abcad97c7e9a739f4031b6d830e5599670823527dd55f610f3ae5f1e07943d2"
+  },
+  "deal-film": {
+    "status": "ok",
+    "steps": 41,
+    "output": 88,
+    "digest": "031a841ee60b7f6a8c03c502511d272f7dfba7bca996b9ed1281b8e94f0f6924"
+  },
+  "deal-film-forward": {
+    "status": "ok",
+    "steps": 41,
+    "output": 87,
+    "digest": "20d8de6f642637bb0db602a1957766389ab2627baa51ba1bd0607ea44269ad5d"
+  },
+  "deal-wet": {
+    "status": "ok",
+    "steps": 56,
+    "output": 88,
+    "digest": "c4d1ce04a56b85591ca1a06105336369dab1f376d21261b57d0fca9a58671775"
+  },
+  "deal-wet-forward": {
+    "status": "ok",
+    "steps": 56,
+    "output": 87,
+    "digest": "6ef0482e6af30d14ee9adf4b1a1173b48a6716544591c4c6b7a010dae1f01abc"
+  },
+  "deal-general": {
+    "status": "ok",
+    "steps": 56,
+    "output": 88,
+    "digest": "8ca364af88bfc42e18688d386e4d35e77b62f01d912efb8bfde7de2fb559a386"
+  },
+  "deal-general-forward": {
+    "status": "ok",
+    "steps": 56,
+    "output": 87,
+    "digest": "2abcad97c7e9a739f4031b6d830e5599670823527dd55f610f3ae5f1e07943d2"
+  },
+  "deal-ramp": {
+    "status": "ok",
+    "steps": 56,
+    "output": 88,
+    "digest": "425d29e45f52082a93092ab28a9cf4b7f1c790bea341a8b51d828fafd0969fac"
+  },
+  "deal-time": {
+    "status": "ok",
+    "steps": 56,
+    "output": 87,
+    "digest": "90b855996419574711ef076e54c627550d1eaa8178dbe05d3593cc77a8afb529"
+  },
+  "deal-triple": {
+    "status": "VALUE|TIME / OXTHI / PRES|oxidationPair",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "deal-heating": {
+    "status": "MODEL|OXIDI|oxidationTemperature",
+    "steps": 20,
+    "output": 0,
+    "digest": "1b220c895a104c1c174a61d97107c3c72188c9533e45e0528ed2436f39a0af13"
+  },
+  "deal-consumed": {
+    "status": "MODEL|OXIDI|siliconConsumed",
+    "steps": 60,
+    "output": 0,
+    "digest": "58da680912c36e6e0cf797d2bd9b43ac5de8c6df3c005c5d63aa4ad7c06e8a4a"
+  },
+  "chlorine": {
+    "status": "ok",
+    "steps": 62,
+    "output": 88,
+    "digest": "8cc3acc1cafa32f09e37d2b834ba0f37f58e0d03bc0cb68f3f04a4a11d97a767"
+  },
+  "wet-chlorine": {
+    "status": "VALUE|HCL",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "no-growth": {
+    "status": "MODEL|OXIDI|oxideNoGrowth",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "zero-time": {
+    "status": "VALUE|TIME",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "negative-pressure": {
+    "status": "VALUE|PRES",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "pressure-101": {
+    "status": "ok",
+    "steps": 81,
+    "output": 87,
+    "digest": "bf6d73f923f69a085b0fedf74d86add41d9abbd27a96102dee15f02c9953a1d9"
+  },
+  "pressure-max": {
+    "status": "ok",
+    "steps": 65,
+    "output": 87,
+    "digest": "7dd9fbfd85b8e774ebd47dc0679a76aeb1f60ce319615f142f62d3c2600ea1ee"
+  },
+  "pressure-round": {
+    "status": "ok",
+    "steps": 65,
+    "output": 87,
+    "digest": "7dd9fbfd85b8e774ebd47dc0679a76aeb1f60ce319615f142f62d3c2600ea1ee"
+  },
+  "pressure-large": {
+    "status": "VALUE|PRES",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "thick": {
+    "status": "ok",
+    "steps": 117,
+    "output": 88,
+    "digest": "c5231ecc70a674947d0d22dc721b8dbf29d7445f90ef6429289bfbc9cd034e7f"
+  },
+  "too-thick": {
+    "status": "VALUE|OXTHI",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "shrinking": {
+    "status": "VALUE|OXTHI",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "pressure-unit": {
+    "status": "UNIT|PRES bar",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "source-default": {
+    "status": "ok",
+    "steps": 12,
+    "output": 90,
+    "digest": "98378b750f1bc23eb0de89714d66de90c9ffbe73b30e11635ec86c6b8dca6917"
+  },
+  "source-energy": {
+    "status": "ok",
+    "steps": 12,
+    "output": 90,
+    "digest": "c7da8defd66c4623b29548ed9d656f27cd1a3daa2bbb207a65290383c9ab05bb"
+  },
+  "source-explicit": {
+    "status": "ok",
+    "steps": 12,
+    "output": 90,
+    "digest": "88f86c36032a3af92f9050a155a1954e3cf62a0fed66670e8da78424c671b7dc"
+  },
+  "source-gap": {
+    "status": "ok",
+    "steps": 17,
+    "output": 170,
+    "digest": "b0594777d3313a475cb81b417138d86d1dd64faaac5558ab077159800d5eddbc"
+  },
+  "source-two": {
+    "status": "ok",
+    "steps": 12,
+    "output": 173,
+    "digest": "8dc4682ab58ca74e5c3891725a32a1e5827a34feeafaace30ee9cb706f7fc49e"
+  },
+  "source-recount": {
+    "status": "ok",
+    "steps": 17,
+    "output": 170,
+    "digest": "f0cc14119c844fc7fee52850fd9a830bde2605984b58f3c7a42385b2051b504b"
+  },
+  "source-energy-only": {
+    "status": "ok",
+    "steps": 12,
+    "output": 87,
+    "digest": "6c4e7ad447b56800ee0037fc66dabecd240c3b83aba39a665bdae265722ec6f1"
+  },
+  "source-zero": {
+    "status": "VALUE|CONC1",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "source-missing": {
+    "status": "VALUE|ELEM1 / CONC1",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "source-duplicate": {
+    "status": "ELEMENT|B",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "temperature-default": {
+    "status": "ok",
+    "steps": 63,
+    "output": 88,
+    "digest": "b1751af83e8e73801c0f4d8ee607df741619fc5b76015a1c610950773a183ada"
+  },
+  "temperature-ramp": {
+    "status": "ok",
+    "steps": 28,
+    "output": 174,
+    "digest": "d386dfdad450052a4a624ca0f377d773d69b5a260a4e1e52c3d41d2e9657c76a"
+  },
+  "temperature-hold": {
+    "status": "ok",
+    "steps": 35,
+    "output": 174,
+    "digest": "a10678dd4bf0026efacefbe88fcb9d836a0c85fa046d38e428c6badcced3b017"
+  },
+  "sub-millisecond": {
+    "status": "ok",
+    "steps": 3,
+    "output": 87,
+    "digest": "aa0098ebe1d36f38066c667c9a3fc21a74571c51421cf6f286132fb11999a5f6"
+  },
+  "ni-low": {
+    "status": "ok",
+    "steps": 12,
+    "output": 87,
+    "digest": "6c4e7ad447b56800ee0037fc66dabecd240c3b83aba39a665bdae265722ec6f1"
+  },
+  "ni-zero": {
+    "status": "VALUE|NI",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "ni-upper": {
+    "status": "VALUE|NI",
+    "steps": 0,
+    "output": 0,
+    "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}
