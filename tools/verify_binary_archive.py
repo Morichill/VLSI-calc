@@ -28,6 +28,21 @@ def capture(lines=TEXT):
     return data
 
 
+def compare_records(lines):
+    # Keep each Win386 output buffer well clear of the emulated code.
+    raw = b''.join(capture(lines[i:i+37]) for i in range(0,len(lines),37))
+    js = r"""const print=require('./src/winPrint');
+    const lines=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+    process.stdout.write(print.buffer(print(lines.join('\n'),120,12)));"""
+    actual = subprocess.check_output(['node','-e',js], input=json.dumps(lines).encode())
+    assert len(raw) == len(actual) == len(lines)*81
+    for i, control in enumerate(lines):
+        begin = 81*i
+        end = raw.index(0, begin, begin+81)+1
+        assert actual[begin:end] == raw[begin:end], (repr(control), raw[begin:end], actual[begin:end])
+        assert not any(actual[end:begin+81])
+
+
 def main():
     data = capture()
     assert [data[i:i+81].split(b'\0')[0].decode('cp1251') for i in range(0, len(data), 81)] == TEXT
@@ -42,18 +57,10 @@ def main():
     controls = ['   ', '  A   ', 'A  \0hidden', 'A  \0', '\0hidden', '\tA\t ',
                 ' '*79+'\0x', 'B  '+' '*77+'\0after field', 'X'*80+'!',
                 'БГУ.  \0Рабочий буфер', '  А'+'\0'+' '*75, '—Ё €']
-    raw = capture(controls)
-    js = r"""const print=require('./src/winPrint');
-    const lines=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
-    process.stdout.write(print.buffer(print(lines.join('\n'),120,12)));"""
-    actual = subprocess.check_output(['node','-e',js], input=json.dumps(controls).encode())
-    assert len(raw) == len(actual) == len(controls)*81
-    for i, control in enumerate(controls):
-        begin = 81*i
-        end = raw.index(0, begin, begin+81)+1
-        assert actual[begin:end] == raw[begin:end], (repr(control), raw[begin:end], actual[begin:end])
-        assert not any(actual[end:begin+81])
-    print(len(controls), 'Win386 print records matched including explicit NUL, tabs and byte 80')
+    boundaries = [('A'+fill*position)[:position]+'\0'+'Э'*7
+                  for position in range(82) for fill in (' ','\t','Я')]
+    compare_records(controls+boundaries)
+    print(len(controls)+len(boundaries), 'Win386 records matched across field boundaries')
     specimen = {
         'format':'VLSI.ice-binary-archive/1',
         'version':'ICECREM 4.3 Win386',

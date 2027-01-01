@@ -16,7 +16,7 @@ GROUPS = {
     'parser': ('reader', 'writer', 'macro_records', 'macoff'),
     'watcom': ('fortran', 'status_records', 'status_lists'),
     'windows': ('windows', 'doc_window', 'print_window', 'binary_archive'),
-    'print': ('print_device', 'print', 'print_job', 'vector', 'plotter_sheet', 'plotter_gdi'),
+    'print': ('print_device', 'print', 'print_job', 'print_message', 'vector', 'plotter_sheet', 'plotter_gdi'),
 }
 
 
