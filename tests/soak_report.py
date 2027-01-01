@@ -1,4 +1,4 @@
-"""Summarize a completed six-hour desktop soak without accepting partial runs."""
+"""Summarize a completed desktop soak without accepting partial runs."""
 import argparse
 from bisect import bisect_left, bisect_right
 from datetime import datetime, timedelta
@@ -8,14 +8,15 @@ from pathlib import Path
 from statistics import median
 
 
-def summarize(path, journal=None, version="0.74.2"):
+def summarize(path, journal=None, version="0.74.2", expected_hours=6):
     events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     start, end = events[0], events[-1]
-    assert start["event"] == "start" and start["hours"] == 6, "Expected a six-hour run"
+    assert math.isfinite(expected_hours) and expected_hours >= 1/60, "Invalid expected duration"
+    assert start["event"] == "start" and start["hours"] == expected_hours, "Unexpected test duration"
     samples = events[1:-1]
     assert end["event"] in ("pass", "fail") and len(samples) >= 3, "Run incomplete"
     elapsed_ms = samples[-1]["elapsedMs"]
-    assert elapsed_ms >= 21_600_000, "Run incomplete"
+    assert elapsed_ms >= expected_hours*3_600_000, "Run incomplete"
     if end["event"] == "pass":
         assert len(samples) == end["cycle"] and 0 <= end["elapsedMs"]-elapsed_ms < 2000, "End mismatch"
     assert all(row["event"] == "cycle" and row["cycle"] == i for i, row in enumerate(samples, 1))
@@ -45,6 +46,8 @@ def summarize(path, journal=None, version="0.74.2"):
 
     through_ui = all("cpuByProcess" in row for row in samples)
     title = "Повторный шестичасовой тест" if through_ui else "Шестичасовой тест"
+    if expected_hours != 6:
+        title = "Нагрузочный тест"
     lines = [f"# {title} VLSI Studio {version}", "",
              f"Проверен выпуск {version} в компактном режиме на Windows 11 x64, Electron {start['runtime']}.",
              f"Начало {start['time']}, завершение {end['time']}. Выполнено {len(samples)} циклов "
@@ -176,7 +179,7 @@ def summarize(path, journal=None, version="0.74.2"):
     if end["event"] == "fail":
         lines += ["", f"Итог штатного теста — порог не пройден. `{end['message']}`"]
     journal = journal or ("soak-0742-repeat.jsonl" if through_ui else "soak-0742.jsonl")
-    if not through_ui:
+    if not through_ui and expected_hours == 6 and version == "0.74.2":
         lines += ["", "Первый запуск из терминала потерял связь с окном через 11 минут. Этот прогон "
                   "запущен отдельно через планировщик Windows, с новым профилем приложения."]
     lines += ["", f"[Журнал по циклам]({journal})", ""]
@@ -189,5 +192,6 @@ if __name__ == "__main__":
     parser.add_argument("report", type=Path)
     parser.add_argument("--journal")
     parser.add_argument("--version", default="0.74.2")
+    parser.add_argument("--hours", type=float, default=6)
     args = parser.parse_args()
-    args.report.write_bytes(summarize(args.samples, args.journal, args.version).encode())
+    args.report.write_bytes(summarize(args.samples, args.journal, args.version, args.hours).encode())

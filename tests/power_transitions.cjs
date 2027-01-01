@@ -54,6 +54,12 @@ async function run(){
   const at=await page.locator('#spaceTime').inputValue();
   await emit('on-ac');
   assert.equal(await page.locator('#spaceTime').inputValue(),at);
+  await page.click('#spacePlay');
+  assert.equal(await page.locator('#spacePlay').textContent(),'Ⅱ');
+  await emit('lock-screen');
+  await page.waitForFunction(()=>$('spacePlay').textContent==='▶');
+  await emit('unlock-screen');
+  assert.equal(await page.locator('#spacePlay').textContent(),'▶');
   await page.click('#close');
   await win.evaluate(w=>w.minimize());
   await emit('lock-screen');
