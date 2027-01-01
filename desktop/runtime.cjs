@@ -45,10 +45,15 @@ function usage(processes){
   privateMiB:memoryMiB(processes,'privateBytes')};
 }
 
-function compareUsage(before,after,elapsed){
+const sampleMs=5000;
+function compareUsage(before,after,elapsed,wall=elapsed){
  const current=usage(after);
+ // A suspended monotonic clock can miss sleep, or wall time can jump.
+ // In either case keep the end-of-window memory figures only.
+ const onTime=ms=>Number.isFinite(ms)&&Math.abs(ms-sampleMs)<=1000;
+ if(!onTime(elapsed)||!onTime(wall))return {...current,interrupted:true};
  // Lifetime counters from replacement processes cannot be compared to the old ones.
- if(!before.length||before.length!==after.length||!(elapsed>0))return current;
+ if(!before.length||before.length!==after.length)return current;
  let total=0,gpu=0;
  for(const p of after){
   const prev=before.find(old=>old.pid===p.pid&&old.creationTime===p.creationTime);
@@ -91,9 +96,9 @@ function createRuntime(app,os,args){
   return describe();
  }
  async function sample(){
-  const begin=performance.now(),before=app.getAppMetrics();
-  await delay(5000);
-  return compareUsage(before,app.getAppMetrics(),performance.now()-begin);
+  const begin=performance.now(),wall=Date.now(),before=app.getAppMetrics();
+  await delay(sampleMs);
+  return compareUsage(before,app.getAppMetrics(),performance.now()-begin,Date.now()-wall);
  }
  function measure(){
   if(!measurement)measurement=sample().finally(()=>{measurement=null});

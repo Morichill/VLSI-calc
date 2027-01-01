@@ -103,11 +103,16 @@ async function showRuntime(){
  };
  sample.onclick=async()=>{
   sample.disabled=true;
+  $('runningCpu').textContent=$('runningGpu').textContent='—';
   status.textContent=t('Идёт измерение…|Measuring…|正在测量…');
   try{
    const data=await host.measureUsage();
    if(!current())return;
    stats(data);
+   if(data.interrupted){
+    status.textContent=t('Интервал измерения нарушен. Показана только память. Повторите замер.|Timing was interrupted. Only memory is shown. Measure again.|测量时间异常，仅显示内存。请重新测量。');
+    return;
+   }
    status.textContent=data.percent===undefined?
     t('Состав процессов изменился. Повторите замер.|Processes changed. Measure again.|进程发生变化，请重新测量。'):
     t('Средняя загрузка ЦП за 5 с. Память на конец замера.|Average CPU over 5 s. Memory at the end of the sample.|5 秒内的平均 CPU 负载和测量结束时的内存。');

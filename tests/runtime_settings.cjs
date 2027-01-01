@@ -22,6 +22,12 @@ const after=[sample(2,'GPU',1.25),sample(1,'Browser',.5)];
 assert.deepEqual(compareUsage(before,after,5000),{
  count:2,workingMiB:8,privateMiB:2,percent:15,gpuPercent:5
 });
+for(const [mono,wall] of [[3217590,3217590],[5000,3217590],[6100,5000],[5000,3999],[NaN,5000],[5000,Infinity]]){
+ assert.deepEqual(compareUsage(before,after,mono,wall),{
+  count:2,workingMiB:8,privateMiB:2,interrupted:true
+ });
+}
+assert.equal(compareUsage(before,after,6000,5998).percent,12.5);
 assert.equal(compareUsage(before,after.slice(1),5000).percent,undefined);
 assert.equal(compareUsage(before,[after[0],{...after[1],creationTime:1234}],5000).percent,undefined);
 assert.equal(compareUsage(after,before,5000).percent,undefined);
