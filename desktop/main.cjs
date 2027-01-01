@@ -16,7 +16,7 @@ app.setAppUserModelId('Morichill.VLSIStudio');
 const runtime=createRuntime(app,os,process.argv);
 const {compact}=runtime;
 const title=app.name+' '+app.getVersion()+'  ·  ICECREM 4.3';
-let primary,ready=false,screenLocked=false,restoreAfterUnlock=false;
+let primary,ready=false,screenLocked=false;
 const queue=[];
 let selectedSolver,externalJob;
 function trustedSheet(event){
@@ -175,17 +175,21 @@ function enqueue(argv,cwd){
   if(ready)openFiles();
 }
 async function openFiles(){
-  if(!ready)return;
+  if(!ready||screenLocked)return;
   ready=false;
-  while(queue.length){
+  while(queue.length&&!screenLocked&&primary&&!primary.isDestroyed()){
     const file=queue.shift();
     try{
       const info=await fs.stat(file);
       if(!info.isFile()||info.size>projectByteLimit)throw Error('Invalid .vlsi file or size > 64 MiB');
       const text=await fs.readFile(file,'utf8');
-      if(primary.webContents.getURL()===url)
+      if(screenLocked){queue.unshift(file);break}
+      if(!primary.isDestroyed()&&primary.webContents.getURL()===url)
         primary.webContents.send('vlsi-project',path.basename(file),text);
-    }catch(e){dialog.showErrorBox(title,e.message)}
+    }catch(e){
+      if(screenLocked){queue.unshift(file);break}
+      if(!primary.isDestroyed())dialog.showErrorBox(title,e.message);
+    }
   }
   ready=true;
 }
@@ -221,25 +225,32 @@ else{
     tabularExportHandlers();
     primary.on('page-title-updated',e=>e.preventDefault());
     primary.on('closed',()=>app.quit());
+    screenLocked=powerMonitor.getSystemIdleState(1)==='locked';
+    let firstShowPending=false;
     primary.once('ready-to-show',()=>{
-      if(screenLocked){restoreAfterUnlock=true;return}
+      if(screenLocked){firstShowPending=true;return}
       primary.maximize();primary.show();
     });
-    const pauseMotion=locked=>primary.webContents.send('vlsi-pause-motion',locked);
+    const pauseMotion=locked=>{
+      if(!primary.isDestroyed())primary.webContents.send('vlsi-pause-motion',locked);
+    };
     powerMonitor.on('on-ac',()=>pauseMotion(false));
     powerMonitor.on('on-battery',()=>pauseMotion(false));
     powerMonitor.on('lock-screen',()=>{
       if(screenLocked)return;
       screenLocked=true;
+      // The OS hides the desktop. Hiding this window again forces Chromium
+      // to rebuild its presentation state after the session is unlocked.
       pauseMotion(true);
-      restoreAfterUnlock=primary.isVisible()&&!primary.isMinimized();
-      if(restoreAfterUnlock)primary.hide();
     });
     powerMonitor.on('unlock-screen',()=>{
       if(!screenLocked)return;
       screenLocked=false;
-      if(restoreAfterUnlock)primary.showInactive();
-      restoreAfterUnlock=false;
+      if(firstShowPending&&!primary.isDestroyed()){
+        firstShowPending=false;
+        primary.showInactive();
+      }
+      openFiles();
     });
     primary.webContents.once('did-finish-load',()=>{ready=true;openFiles()});
     primary.loadURL(url).catch(e=>{dialog.showErrorBox(title,e.message);app.quit()});
