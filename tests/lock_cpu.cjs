@@ -70,7 +70,8 @@ function intervals(timeline) {
   }
   for (const p of current.processes) {
    const before = same(p);
-   assert(p.seconds >= before.seconds, 'CPU counter went backwards');
+   if (!Number.isFinite(p.seconds-before.seconds) || p.seconds<before.seconds)
+    return {second:i+1, ms, invalid:'cpu-counter', role:p.type};
    byType[p.type]=(byType[p.type]??0)+(p.seconds-before.seconds)*100000/ms;
    privateMiB[p.type]=(privateMiB[p.type]??0)+p.privateKiB/1024;
   }

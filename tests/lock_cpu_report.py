@@ -25,7 +25,8 @@ def summarize(events):
         assert [r['visible'] for r in t['transitions']] == [not hides, True]
     for mode in MODES:
         rows = [r for t in trials if t['mode'] == mode for r in t['intervals'] if 3 <= r['second'] <= 6]
-        valid = [r for r in rows if r.get('invalid') != 'process-change']
+        assert all(r.get('invalid') in (None, 'process-change', 'cpu-counter') for r in rows)
+        valid = [r for r in rows if 'invalid' not in r]
         assert valid and all(math.isclose(sum(r['byType'].values()), r['cpu']) for r in valid)
         cpu = [r['cpu'] for r in valid]
         yield dict(version=start['version'], mode=mode, windows=len(valid),
