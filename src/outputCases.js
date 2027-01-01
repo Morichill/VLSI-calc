@@ -19,6 +19,9 @@ function outputCases(proc,kernel,simulate){
     try{
       simulate(recipe,{},()=>{},()=>({...k,invoke(name,values){
         if(name===proc){
+          // This fixture isolates the sequential file device. Screen and
+          // combined output are checked separately against the GDI calls.
+          if(proc==='PLOTER')k.I[0x670c4/4]=0;
           state=k.I.slice(0x67000/4,0x98000/4);args=values;
           throw stop;
         }

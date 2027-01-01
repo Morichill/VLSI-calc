@@ -205,15 +205,16 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(r.output.paper)r.plotFile=p.PLOTFIL||'hpgl.dat';
   }
   let paperScratch,electricScratch;
-  function plotProfile(r){
+  function plotProfile(r,keep){
     const saved=paperScratch??=new Int32Array(0x90000/4),bytes=new Uint8Array(I.buffer);
+    const screen=r.output.screen&&!summary;
     saved.set(I.subarray(0,saved.length));
     const ranges=[[0x6a7c0,0x6d3e0],[0x6d434,0x6d438],[0x6d43c,0x6d5c0],[0x7e3d0,0x7e3d4]];
     try{
       if(plotMemory&&!r.output.fresh)ranges.forEach(([a],i)=>I.set(plotMemory[i],a/4));
       else ip(0x6d434,0);
       const style=r.plotStyle;
-      ip(0x670c4,0);ip(0x670c8,+r.output.paper);ip(0x670d0,+r.output.fresh);
+      ip(0x670c4,+screen);ip(0x670c8,+r.output.paper);ip(0x670d0,+r.output.fresh);
       ip(0x670d4,+r.output.last);ip(0x670e0,+r.output.overwrite);
       fp(0x6a7b8,r.window[0]);fp(0x6a7bc,r.window[1]);
       fp(0x6dbf4,style.XLEN??14);fp(0x6dbf8,style.YLEN??16);fp(0x6dbfc,style.REPMAX??0);
@@ -239,10 +240,31 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       });
       fp(0x69b10,peak);
       io.start(undefined,true);
+      // Keep screen paths compact across the worker boundary. Each opcode
+      // owns two REAL*4 values. T/V labels retain Fortran space padding.
+      const xy=[],labels=[];
+      let ops='';
+      if(screen)io.screen=(op,x,y=0,ptr,length)=>{
+        if(ops.length===16000){
+          r.gdi={overflow:true};
+          delete io.screen;
+          return;
+        }
+        ops+=op;
+        xy.push(x,y);
+        if(ptr!==undefined){
+          const text=String.fromCharCode(...bytes.subarray(ptr,ptr+Math.min(length,120)));
+          labels.push(text.split('\0',1)[0]);
+        }
+      };
       invoke('PLOTER',[]);
-      plotMemory=ranges.map(([a,b])=>I.slice(a/4,b/4));
+      if(keep){
+        plotMemory??=ranges.map(([a,b])=>new Int32Array((b-a)/4));
+        ranges.forEach(([a,b],i)=>plotMemory[i].set(I.subarray(a/4,b/4)));
+      }
+      if(ops&&!r.gdi)r.gdi={ops,xy:Float32Array.from(xy),labels};
       if(r.output.paper)r.hpgl=io.text();
-    }finally{I.set(saved)}
+    }finally{delete io.screen;I.set(saved)}
   }
   function printProfile(r){
     const keys=['B','P','SB','AS','GA','AL'];
@@ -531,13 +553,50 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(keys.startsWith('SIDC'))ip(0x6d5ec+4*id,1);
     if(keys.startsWith('DV0'))ip(0x6d5ec+4*id,2);
   }
+  function oxidationInputs(time,rate,initialOx){
+    check('TSINFO RELUE HCL TEMP TIME TRTE MODE PRES NI OXTHI NOELEM '+Array.from({length:6},(_,j)=>'ELEM'+(j+1)+' CONC'+(j+1)+' EA'+(j+1)).join(' '));
+    const modeId=['inert ambient','dry oxidation','wet oxidation','general oxidation model','high temperature implantation'].indexOf((p.MODE||'Inert ambient').toLowerCase());
+    const oxidizing=modeId>=1&&modeId<=3;
+    if(modeId<0||(!oxidizing&&p.PRES))fail('VALUE','MODE / PRES');
+    if(p.OXTHI&&!oxidizing)fail('VALUE','OXTHI / MODE');
+    // INPOXI 0x29a17..0x29a70 and 0x2a910. Two independent constraints
+    // determine the third. OXID1 computes PRES in bar when both flags are set.
+    const solvePressure=!!(p.TIME&&p.OXTHI);
+    if(solvePressure&&p.PRES)fail('VALUE','TIME / OXTHI / PRES|oxidationPair');
+    ip(0x698f4,modeId);
+    if(p.OXTHI){
+      const thickness=Math.fround(num('OXTHI','um')),ratio=fp(0x68a74);
+      // The legacy grid limit applies to the silicon consumed by oxidation.
+      if(thickness<initialOx/ratio||thickness*ratio>fp(0x74994)*Math.fround(.9))fail('VALUE','OXTHI');
+      fp(arg+12,thickness);ip(flag+12,3);
+    }
+    if(p.TIME){fp(arg+8,time);ip(flag+8,3)}
+    fp(arg+20,rate);ip(flag+20,rate?3:0);
+    if(!solvePressure){
+      const pressure=Math.fround(num('PRES','bar',0,1e29,1));
+      if(pressure>1e5)fail('VALUE','PRES');
+      fp(arg+24,pressure);ip(flag+24,p.PRES?3:0);
+    }
+    sources(true);
+    if(p.HCL){
+      if((modeId!==1&&modeId!==3)||ip(0x6d624+4*(ip(0x6d630)*3+modeId))!==2)fail('VALUE','HCL');
+      fp(arg+52,num('HCL','%',0,20));ip(flag+52,3);
+    }
+    if(modeId===4&&(!ip(0x6e540)||fp(0x74994)!==fp(0x6e520)||fp(0x74978)!==fp(0x6e524)||
+      ip(0x749a0)!==ip(0x6e534)||ip(0x749a4)!==ip(0x6e538)))fail('VALUE','HTII / GRID');
+    return solvePressure;
+  }
   function thermal(epi){
-    const temp=num('TEMP','oC',0,1400), time=p.OXTHI&&!epi?0:num('TIME','min',1e-5,1e6);
+    const target=!epi&&!!p.OXTHI,end={};
+    const temp=num('TEMP','oC',0,1400,epi?undefined:fp(0x6920c));
+    const time=target&&!p.TIME?0:num('TIME','min',epi?1e-5:0,1e6);
+    if(p.TIME&&Math.fround(time)===0)fail('VALUE','TIME');
     temperature=temp;
     const rate=num('TRTE','oC/min',-1e5,1e5,0);
     if(temp+rate*time<0||temp+rate*time>1400)fail('VALUE','TRTE');
     fp(arg+4,temp);ip(flag+4,3);
-    fp(arg+16,num('NI','cm^-3',1,5e22,invoke('FNI',[arg+4])));ip(flag+16,p.NI?3:rate?0:1);
+    fp(arg+16,num('NI','cm^-3',epi?1:0,5e22,invoke('FNI',[arg+4])));ip(flag+16,p.NI?3:rate?0:1);
+    if(!epi&&p.NI&&(fp(arg+16)<=0||fp(arg+16)>=Math.fround(5e22)))fail('VALUE','NI');
     ip(0x670c4,+bool("RELUE"));ip(0x670c8,+bool("TSINFO"));
     gas=epi?'EPITAXY':p.MODE||'Inert ambient';
     frame('start');
@@ -555,53 +614,62 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       call('EPI');
       interfaceShift-=time*growth;clock+=time;
     }else{
-      check('TSINFO RELUE HCL TEMP TIME TRTE MODE PRES NI OXTHI NOELEM '+Array.from({length:6},(_,j)=>'ELEM'+(j+1)+' CONC'+(j+1)+' EA'+(j+1)).join(' '));
-      const m=['inert ambient','dry oxidation','wet oxidation','general oxidation model','high temperature implantation'].indexOf((p.MODE||'Inert ambient').toLowerCase());
-      if(m<0||(!m&&p.PRES))fail('VALUE','MODE / PRES');
-      ip(0x698f4,m);
-      if(p.OXTHI){
-        if(p.TIME||!m||m===4)fail('VALUE','OXTHI / TIME');
-        fp(arg+12,num('OXTHI','um',mesh().ox+1e-8,mesh().x.at(-1)));ip(flag+12,3);
-      }else{fp(arg+8,time);ip(flag+8,3)}
-      fp(arg+20,rate);ip(flag+20,rate?3:0);
-      fp(arg+24,num('PRES','bar',0,100,1));ip(flag+24,p.PRES?3:0);
-      sources(true);
-      if(p.HCL){
-        if(m!==1||ip(0x6d624+4*(ip(0x6d630)*3+m))!==2)fail('VALUE','HCL');
-        fp(arg+52,num('HCL','%',0,20));ip(flag+52,3);
-      }
-      if(m===4&&(!ip(0x6e540)||fp(0x74994)!==fp(0x6e520)||fp(0x74978)!==fp(0x6e524)||
-        ip(0x749a0)!==ip(0x6e534)||ip(0x749a4)!==ip(0x6e538)))fail('VALUE','HTII / GRID');
+      const solvePressure=oxidationInputs(time,rate,initialOx);
       // OXID2 stores the accumulated time at 0x51c3b, even in thickness mode.
       let lastTime=initialTime;
       io.timeStep=(t,dt,consumed)=>{
-        if(watch&&times.length<5000)times.push([t,dt]);
         const elapsed=Math.fround(t+dt);
+        // A NaN thickness can never satisfy OXID2's stopping condition.
+        // Stop before recording a bad frame, even when frames are truncated.
+        if(!Number.isFinite(consumed)||!Number.isFinite(elapsed))fail('MODEL','OXIDI|invalidOxidationStep');
+        if(watch&&times.length<5000)times.push([t,dt]);
         lastTime=initialTime+elapsed;
         if(stepCount++>=frameLimit)return;
         frame('OXID2',{time:lastTime,temperature:temp+elapsed*rate,
           oxide:consumed/fp(0x68a74),front:initialFront+consumed-initialOx});
       };
       try{call('OXIDI')}finally{io.timeStep=null}
+      // INPOXI 0x2ac64..0x2ac9a retains the input temperature for the
+      // next oxidation. A ramp changes the default only with known TIME.
+      if(!p.TRTE)fp(0x6920c,temp);
+      else if(p.TIME)fp(0x6920c,Math.fround(temp)+Math.fround(rate)*Math.fround(time));
       interfaceShift+=fp(0x74978)-initialOx;
-      clock+=p.OXTHI?fp(0x69a78):Math.max(time,lastTime-initialTime);
+      clock+=target?fp(0x69a78):Math.max(time,lastTime-initialTime);
+      if(solvePressure){
+        end.pressureBar=fp(arg+24);
+        end.durationMin=fp(arg+8);
+        if(!Number.isFinite(end.pressureBar)||end.pressureBar<0)fail('MODEL','OXIDI|invalidOxidationStep');
+      }
     }
-    frame('end',{temperature:temp+(clock-initialTime)*rate});
+    end.temperature=temp+(clock-initialTime)*rate;
+    frame('end',end);
   }
   function sources(thermal){
     let count=0;
     const ids=new Set();
     for(let j=1;j<=6;j++){
-      if(!p['ELEM'+j]&&!p['CONC'+j]&&!p['EA'+j])continue;
-      const id=element(p['ELEM'+j]);
+      const species='ELEM'+j,conc='CONC'+j;
+      if(!p[species]&&!p[conc]&&!p['EA'+j])continue;
+      if(thermal&&!p[species]){
+        if(p[conc])fail('VALUE',species+' / '+conc);
+        num('EA'+j,'eV',-100,100);
+        continue;
+      }
+      const id=element(p[species]);
       if(id>6||ids.has(id))fail('ELEMENT',symbols[id]);
       ids.add(id);
       ip(elem+4*count,id);
-      fp(arg+(thermal?28:8)+4*count,num('CONC'+j,'cm^-3',0,1e29));
+      // INPOXI 0x2a453..0x2a56d defaults omitted concentrations to
+      // 10^15 cm^-3, but rejects an explicitly supplied zero.
+      const value=num(conc,'cm^-3',0,1e29,thermal?1e15:undefined);
+      if(thermal&&Math.fround(value)===0)fail('VALUE',conc);
+      fp(arg+(thermal?28:8)+4*count,value);
       if(thermal)fp(arg+56+4*count,num('EA'+j,'eV',-100,100,0));
       count++;
     }
-    if(num('NOELEM','',0,6,count)!==count)fail('VALUE','NOELEM');
+    // INPOXI 0x2ab82 recounts occupied slots after compacting gaps.
+    const declared=num('NOELEM','',0,6,count);
+    if(!Number.isInteger(declared)||(!thermal&&declared!==count))fail('VALUE','NOELEM');
     fp(arg,count);ip(flag,count?3:0);
   }
   function implant(){
@@ -640,6 +708,8 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
   const steps=studioReader(source);
   ip(status,1);invoke('DOINIT',[status]);line=0;call('RESTTL');
   const end=steps.findIndex(s=>s.cmd==='END');
+  const lastPlot=steps.findLastIndex((s,i)=>s.cmd==='PLOT'&&(end<0||i<end)&&
+    (!summary||s.p.PLOTFIL||/^true$/i.test(s.p.PAPER)));
   const lastStep=steps.slice(0,end<0?steps.length:end).findLast(s=>s.cmd!=='COMMENT');
   let dirty=false;
   const defaults=steps.some(s=>'CLEAR' in s.p)?I.slice(0,0x6dee0/4):null;
@@ -765,7 +835,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
             check('PAPER SCREEN FULL-L FULL-R W-LEFT W-RIGHT NEW WHENLAST OVERWRT PLOTFIL');
             plotInput(r);
             if(r.output.last&&step!==lastStep)r.output.screen=false;
-            if(r.output.paper||steps.slice(index+1).some(s=>s.cmd==='PLOT'&&(s.p.PLOTFIL||/^true$/i.test(s.p.PAPER))))plotProfile(r);
+            if(index<lastPlot||r.output.paper||r.output.screen&&!summary)plotProfile(r,index<lastPlot);
           }
           // Sweeps return one set of scalar metrics, never the earlier plots.
           if(memo)plots.length=0;

@@ -7,23 +7,27 @@ const {winPlotterPage}=require('../src/vectorPrint');
 const run=require('../src/engine');
 const make=require('../src/kernel');
 
-function sheets(name){
-  const files=Object.fromEntries(['ex6.out','ex7.ref','ex8.rf1','ex8.rf2',name]
+function sheets(name,device='paper',source){
+  const files=Object.fromEntries(['ex6.out','ex7.ref','ex8.rf1','ex8.rf2',name].filter(Boolean)
     .map(file=>[file,fs.readFileSync('Icecrem/'+file,'utf8')]));
   const kernel=make(),records=[];
   kernel.io.now=new Date(1998,0,21,9,46,59);
-  const result=run(files[name],files,undefined,()=>({...kernel,invoke(proc,args){
-    if(proc==='PLOTER'&&kernel.I[0x670c8/4]){
+  const flag=device==='screen'?0x670c4:0x670c8;
+  const result=run(source??files[name],files,undefined,()=>({...kernel,invoke(proc,args){
+    if(proc==='PLOTER'&&kernel.I[flag/4]){
       const state=Buffer.from(kernel.I.buffer,0x67000,0x15600).toString('base64');
       kernel.invoke(proc,args);
-      records.push({state,text:kernel.io.text()});
+      records.push({state,text:kernel.I[0x670c8/4]?kernel.io.text():undefined});
       return;
     }
     return kernel.invoke(proc,args);
   }}));
-  const plots=result.plots.filter(plot=>plot.output.paper);
+  const plots=result.plots.filter(plot=>plot.output?.[device]);
   assert.equal(plots.length,records.length);
-  for(const [index,plot] of plots.entries())assert.equal(plot.hpgl,records[index].text);
+  for(const [index,plot] of plots.entries()){
+    assert.equal(plot.hpgl,records[index].text);
+    if(device==='screen')records[index].screen=plot.gdi;
+  }
   return records;
 }
 function verify(){
@@ -69,5 +73,8 @@ function verify(){
   }
   console.log(count,'PLOTER sheets matched Watcom records,',strokes,'strokes and',labels,'labels checked at three DPIs and two orientations');
 }
-if(process.argv[2]==='--capture')console.log(JSON.stringify(sheets(process.argv[3])));
-else verify();
+module.exports=sheets;
+if(require.main===module){
+  if(process.argv[2]==='--capture')console.log(JSON.stringify(sheets(process.argv[3])));
+  else verify();
+}

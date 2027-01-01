@@ -2856,7 +2856,7 @@ exit43: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  io.startErrDialog(eax);
+  if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"oxideNoGrowth"}); io.startErrDialog(eax);
   break exit18;
 }
   s[t-1]=F[(0x68a74)>>2]; t--;
@@ -3209,7 +3209,7 @@ exit56: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  io.startErrDialog(eax);
+  if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"oxideNoGrowth"}); io.startErrDialog(eax);
   break exit18;
 }
   z=I[(0x7d804)>>2]-(0|0);
@@ -4835,7 +4835,7 @@ exit159: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  io.startErrDialog(eax);
+  if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"siliconConsumed"}); io.startErrDialog(eax);
   break exit18;
 }
   s[t-1]=F[(0x5fa08)>>2]; t--;
@@ -5664,7 +5664,7 @@ exit228: {
   if(io.dialogHost)io.endAbortDialog(eax,io.dialogHost);
 }
   eax=2|0;
-  io.startErrDialog(eax);
+  if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"oxidationTemperature"}); io.startErrDialog(eax);
   break exit18;
 }
   I[(0x7d7a8)>>2]=0xbf800000|0;
@@ -23175,11 +23175,13 @@ case 0x39d80:
   z=I[(ebx)>>2]-(2|0);
   if(io.cover)io.cover[236946]|=(z!=0?1:2); if(z!=0){pc=0x39d9d; continue};
   ebx=ecx|0;
+  I[ebx>>2]=0; io.screen?.("L",F[eax>>2],F[edx>>2]);
   pc=0x39dcf; continue;
 case 0x39d9d:
   z=I[(ebx)>>2]-(3|0);
   if(io.cover)io.cover[236960]|=(z!=0?1:2); if(z!=0){pc=0x39dcf; continue};
   ebx=ecx|0;
+  I[ebx>>2]=0; io.screen?.("M",F[eax>>2],F[edx>>2]);
   pc=0x39dcf; continue;
 case 0x39dab:
   z=I[(esi)>>2]-(2|0);
@@ -23217,6 +23219,7 @@ case 0x39df1:
   z=ebx-(1|0);
   if(io.cover)io.cover[237044]|=(z!=0?1:2); if(z!=0){pc=0x39e02; continue};
   eax=edx|0;
+  I[eax>>2]=0;
   z=esp=(esp+(4))|0;
   ebx=I[esp>>2]; esp+=4;
   esp+=4; return;
@@ -23252,6 +23255,7 @@ case 0x39e20:
   if(io.cover)io.cover[237116]|=(z!=0?1:2); if(z!=0){pc=0x39e4e; continue};
   v=I[(esp + 0x10)>>2]; esp-=4; I[esp>>2]=v;
   ebx=0x62bdc|0;
+  I[I[esp>>2]>>2]=0; esp+=4; io.screen?.(I[ecx>>2]?"V":"T",F[eax>>2],F[edx>>2],I[ebx>>2],I[(ebx+4)>>2]);
   pc=0x39e61; continue;
 case 0x39e4e:
   z=I[(ebx)>>2]-(2|0);
@@ -23273,6 +23277,7 @@ case 0x39d20:
   edx=ebx|0;
   z=I[(ecx)>>2]-(1|0);
   if(io.cover)io.cover[236843]|=(z!=0?1:2); if(z!=0){pc=0x39d37; continue};
+  io.screen?.("P",I[eax>>2]); I[edx>>2]=0;
   z=esp=(esp+(4))|0;
   ecx=I[esp>>2]; esp+=4;
   esp+=4; return;
@@ -23295,6 +23300,7 @@ case 0x39d50:
   z=I[(eax)>>2]-(1|0);
   if(io.cover)io.cover[236891]|=(z!=0?1:2); if(z!=0){pc=0x39d69; continue};
   eax=ebx|0;
+  I[eax>>2]=0; io.screen?.("P",7);
   z=esp=(esp+(4))|0;
   ecx=I[esp>>2]; esp+=4;
   esp+=4; return;

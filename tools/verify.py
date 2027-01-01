@@ -107,6 +107,13 @@ def check(example,oxidation=None,epitaxy=None,film=None,poisson=None,experimenta
                 uc.mem_write(sym['RT@IOClose'],b'\x31\xc0\xc3')
                 uc.mem_write(sym['RT@OutREAL'],b'\xd9\x1d'+pack('<I',0xd0000)+b'\xc3')
                 if name=='PLOTER':
+                    # Preserve the T* path and its status/stack conventions.
+                    # This numeric harness has no GDI. verify_plotter_gdi.py
+                    # runs these wrappers and checks both metafiles separately.
+                    for ext in ['fnnwPen_','fnSheet_','fnplend_']:
+                        uc.mem_write(sym[ext],b'\xc3')
+                    for ext,n in [('fnDraw_',8),('fnMove_',8),('fnSymbl_',16)]:
+                        uc.mem_write(sym[ext],b'\xc2'+pack('<H',n))
                     for ext in ['RT@OutCHAR','RT@SetIOS','MACHIN']:
                         uc.mem_write(sym[ext],b'\xc3')
                     uc.mem_write(sym['OPPLOF'],b'\xc7\x02\x00\x00\x00\x00\xc3')

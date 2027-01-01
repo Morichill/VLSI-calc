@@ -8,6 +8,8 @@ const oxide=src+'\nOXIDIZE MODE="Dry oxidation" TEMP=1050 TIME=10\nPLOT';
 // Repeat identical time callbacks only, without changing the solver's state.
 function dense(){
  const k=make();
+ // Both renders include a Win386 clock label. Keep the two inputs identical.
+ k.io.now=new Date(1998,0,21,9,46,59);
  return {...k,invoke(name,args){
   if(name==='OXIDI'){
    const emit=k.io.timeStep;

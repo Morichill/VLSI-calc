@@ -11,7 +11,7 @@ from verify_fortran import sequential_unit, watcom
 from win386 import R, sym
 
 
-def original(image):
+def prepare_plotter(image):
     m = watcom()
     m.m.mem_write(0x67000, image)
     unit = m.word(0x69660)
@@ -27,6 +27,12 @@ def original(image):
     m.hook('OPPLOF', lambda: (m.put(m.r(R[1]), 0), m.ret()))
     m.hook('RT@IOClose', lambda: m.ret())
     m.m.mem_write(sym['FLUSHUNIT'], b'\xd9\xee\xc3')
+    return m, unit, records
+
+
+def original(image):
+    m, unit, records = prepare_plotter(image)
+    m.put(0x670c4, 0)  # Paper only. The combined path is checked in verify_plotter_gdi.py.
     m.run(sym['PLOTER'], timeout=60000000, count=50000000)
     return unit, records
 

@@ -29,6 +29,16 @@ BESCHX BESCHY PLCUR1 UTIKY UNTERT UPLOT USHEET USYMBL UNWPEN UPLEND PDRAW PMOVE 
 ISTRT GFMT EXPFMT PRIOUT NBLEN INPPLO INPPRI MACOFF ANPASS DSSTAT DLSTAT CMPWRT CMPRD DEVINT CMPCON CMPEXT""".split()
 stops = {0x340ce,0x396e4,0x4391f,0x43b7c,0x43d10,0x440fd}
 
+# OXID2 call sites, identified by Watcom's message descriptors. Their
+# severity codes overlap, so the shared StartErrDialog_ cannot infer a cause.
+oxidation_errors = {
+    0x4f039: 'oxideNoGrowth',       # 0x63b8c
+    0x4f629: 'oxideNoGrowth',       # 0x63b8c
+    0x510fd: 'siliconConsumed',     # 0x63b84 and 0x63b7c
+    0x5155c: 'negativeSolution',    # 0x63b74
+    0x51f12: 'oxidationTemperature' # 0x63b44 or 0x63b3c
+}
+
 portable={'CUMIN','IMPPAR','AMOIMP','DOINIT','RESTTL','ISTRT','NBLEN','ARRHEN','FNI','GFMT','OXID1','OXITRI','SESTRT','CHASUM','CNIEFF','SENSIT'}
 
 def scan(n):
@@ -105,8 +115,18 @@ runtime = {
     'StartErrDialog_':'io.startErrDialog(eax)',
     'RT@OutREAL':'t++',
     'RT@OutINT4':'', 'ISTRT':'', 'NBLEN':'throw Error("PROFILE")', 'SetSensiInfo_':'io.setSensiInfo(eax,edx)', 'SENOUT':'',
+    # Win386 screen device. TSHEET selects and moves before creating either
+    # metafile. Only subsequent calls belong to the new sheet. TSYMBL alone
+    # takes a stack argument (the address of its status word).
+    'TSHEET':'I[eax>>2]=0',
+    'TMOVE':'I[ebx>>2]=0; io.screen?.("M",F[eax>>2],F[edx>>2])',
+    'TDRAW':'I[ebx>>2]=0; io.screen?.("L",F[eax>>2],F[edx>>2])',
+    'TNWPEN':'io.screen?.("P",I[eax>>2]); I[edx>>2]=0',
+    'TSYMBL':('I[I[esp>>2]>>2]=0; esp+=4; '
+              'io.screen?.(I[ecx>>2]?"V":"T",F[eax>>2],F[edx>>2],I[ebx>>2],I[(ebx+4)>>2])'),
+    'TPLEND':'I[eax>>2]=0; io.screen?.("P",7)',
 }
-for n in 'TDRAW TMOVE TNWPEN TPLEND TSHEET TSYMBL MACHIN RT@Move RT@Cat RT@IOWrite RT@EndIO RT@FmtScan RT@SetIntl RT@SetFmt GFMT'.split():
+for n in 'MACHIN RT@Move RT@Cat RT@IOWrite RT@EndIO RT@FmtScan RT@SetIntl RT@SetFmt GFMT'.split():
     runtime[n] = ''
 
 def translate(i):
@@ -127,9 +147,9 @@ def translate(i):
         return 'I[0x90100>>2]|='+('1' if i.address==0x42590 else '2')
     if m == 'call':
         name = rev[int(a,16)]
-        if i.address==0x5155c and name=='StartErrDialog_':
-            # OXID2's negative-solution branch uses descriptor 0x63b74.
-            return 'if(!io.dialogHost)throw Object.assign(Error("MODEL"),{reason:"negativeSolution"}); io.startErrDialog(eax)'
+        if name=='StartErrDialog_' and i.address in oxidation_errors:
+            reason = oxidation_errors[i.address]
+            return f'if(!io.dialogHost)throw Object.assign(Error("MODEL"),{{reason:"{reason}"}}); io.startErrDialog(eax)'
         if i.address in (0x46d10,0x38db1) and name=='MACHIN':
             return 'io.stamp(io.now,!!io.legacyDate)'
         # Other callers build unported progress/diagnostic strings.
