@@ -36,3 +36,40 @@ for i,name in enumerate(['Аппаратная графика','Программ
 fig.suptitle('Загрузка ЦП при изменении состояния окна Studio',fontsize=17,weight='bold',x=.012,ha='left')
 fig.supylabel('Проценты одного логического ядра',fontsize=11)
 fig.savefig(root/'lock-cpu-07488.png',dpi=150)
+
+def plot_project(path):
+    data = [json.loads(line) for line in path.read_text('utf8').splitlines()]
+    assert data[-1]['event'] == 'end'
+    records = data[2:-1]
+    elapsed = [r['elapsedMs']/60000 for r in records]
+    cpu = [r['cpuPercentOfCore'] for r in records]
+    injected = [i for i,r in enumerate(records) if any(e.get('injected') for e in r['events'])]
+    private = [r['privateMiB'] for r in records]
+    gpu = [sum(v for role,v in r['privateByProcess'] if role=='GPU') for r in records]
+    f, (top, bottom) = plt.subplots(2, 1, figsize=(11,6), sharex=True, layout='constrained')
+    f.suptitle(f'0.74.88 · {len(records)} сохранений проекта из 1 000 маршрутов',
+               fontsize=16,weight='bold',ha='left',x=.012)
+    top.scatter(elapsed,cpu,color='#2f5574',alpha=.8,s=14,label='Все интервалы простоя')
+    top.scatter([elapsed[i] for i in injected],[cpu[i] for i in injected],
+                color='#a34a15',s=27,label='Интервалы с тестовыми переходами')
+    if max(cpu)>=5:
+        top.axhline(5,color='#5d6673',ls=(0,(4,4)),linewidth=.9)
+    top.set_ylabel('ЦП, % одного ядра')
+    top.set_ylim(0,max(.6,1.2*max(cpu)))
+    bottom.plot(elapsed,private,color='#176c80',label='Частная память всех процессов',linewidth=1.6)
+    bottom.plot(elapsed,gpu,color='#815fa0',label='Из неё память процесса GPU',linewidth=1.5)
+    bottom.set_ylabel('Память, МиБ')
+    bottom.set_ylim(0,1.16*max(private))
+    bottom.set_xlabel('Минуты с начала прогона')
+    for ax in (top,bottom):
+        ax.grid(axis='y',color='#dce4ea')
+        ax.spines[['top','right']].set_visible(False)
+        ax.spines[['bottom','left']].set_color('#c3cdd5')
+        ax.legend(loc='upper left',ncols=2,frameon=False,fontsize=9)
+    f.savefig(path.with_name('project-07488.png'),dpi=150)
+    plt.close(f)
+
+
+project = root/'project-07488.jsonl'
+if project.is_file():
+    plot_project(project)
