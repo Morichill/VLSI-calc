@@ -1,0 +1,214 @@
+{
+  "format": "VLSI.reference-limits/1",
+  "version": "0.74.86",
+  "originalSHA256": "40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae",
+  "engineSHA256": "de1d8fff5af7594f81cf68e1b535928549cab2fc758b7de9e6ed8a595294b8f5",
+  "inputsSHA256": {
+    "ex6.out": "d44af519f403cc10d088e8413cecc26453c4661f2e34fcc7b0320fa34b815e82",
+    "ex6.ref": "aa8f6bbf6fd8114cfb2d788241e67abd7b32c93ae3dea10f4abbff91285eb504",
+    "ex7.ref": "75804695e6fdcfcecb7715ee919cb462d00a7a593f2e93df5a4cbb6c949545fd",
+    "ex8.rf1": "bb4a39094bf46b11132835d948fca27b5a756b55b5ec877701fba0be223fdca1",
+    "ex8.rf2": "eeb0272d2f47d77072b05f363415daa34f99bda4ed31ed2fa102bdc1e130a211"
+  },
+  "options": {
+    "grid": "GRID DXSI=.05um XMAX=2um",
+    "substrate": "SUBSTR ELEM=B CONC=1e15",
+    "routes": [
+      "PARAMS REFFIL=input.ref",
+      "DATA FILE=input.ref MODE=\"Load: Experimental profiles\"",
+      "DATA FILE=input.ref MODE=\"Load: Profiles for high-temperature II\""
+    ]
+  },
+  "totals": {
+    "cases": 22,
+    "archiveCases": 15,
+    "matchingWords": 6020,
+    "matchingErrors": 4
+  },
+  "cases": [
+    {
+      "name": "ex6.out",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 0,
+      "code": "REFPOINTS",
+      "limit": 400,
+      "line": 408
+    },
+    {
+      "name": "ex6.out",
+      "file": "ex6.out",
+      "mode": "load",
+      "match": true,
+      "words": 1609,
+      "wordsSHA256": "71d452f7580e81d542104c4da54a6d5e26473846bd901f7ec6229da671cb6d08"
+    },
+    {
+      "name": "ex6.out",
+      "file": "ex6.out",
+      "mode": "htii",
+      "match": true,
+      "words": 57,
+      "wordsSHA256": "ed08b232c06274d1e295b88706009daa5678ab1903337655d47f61b1d4b3c0d3"
+    },
+    {
+      "name": "points-399",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 802,
+      "wordsSHA256": "b15329f39a505df88503ef855afe9752751e425e4cc64c540b660a71f6fdca5c"
+    },
+    {
+      "name": "points-400",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 804,
+      "wordsSHA256": "c6be753e51972c74acfe35ccb42c9b854e850b25a94b32184f975b29fc12a4aa"
+    },
+    {
+      "name": "points-401",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 0,
+      "code": "REFPOINTS",
+      "limit": 400,
+      "line": 408
+    },
+    {
+      "name": "blank-records",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 0,
+      "code": "REFPOINTS",
+      "limit": 400,
+      "line": 408
+    },
+    {
+      "name": "curves-9",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 54,
+      "wordsSHA256": "f6c548d5f41027ec4f3342516a2e1a4ea3626aa6676368bbaf6a4010f0f9aa05"
+    },
+    {
+      "name": "curves-10",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 60,
+      "wordsSHA256": "adfa937eff534d52692f2b51dafa2190e549dc545c1ecd8a895a73fd1e6fc95b"
+    },
+    {
+      "name": "curves-11",
+      "file": "ex6.out",
+      "mode": "reference",
+      "match": true,
+      "words": 0,
+      "code": "REFCURVES",
+      "limit": 10,
+      "line": 45
+    },
+    {
+      "name": "ex6.ref",
+      "file": "ex6.ref",
+      "mode": "reference",
+      "match": true,
+      "words": 30,
+      "wordsSHA256": "169d42bcd11ba9bcf82c1e1906e5be286951309a11d5f5a3bd6b8e54a82a12e9"
+    },
+    {
+      "name": "ex6.ref",
+      "file": "ex6.ref",
+      "mode": "load",
+      "match": true,
+      "words": 797,
+      "wordsSHA256": "d30cdf12e1c8ade7e4f7df9202f9f3d15cae3b22463b467c7eb2e596eb040753"
+    },
+    {
+      "name": "ex6.ref",
+      "file": "ex6.ref",
+      "mode": "htii",
+      "match": true,
+      "words": 57,
+      "wordsSHA256": "1870476021bcfabff36fbad6cc2029dcb3ba3bf1cca92161211874c4786c1745"
+    },
+    {
+      "name": "ex7.ref",
+      "file": "ex7.ref",
+      "mode": "reference",
+      "match": true,
+      "words": 78,
+      "wordsSHA256": "7b2afda8d3778030d501e162cd4795e057b59c627b353eb69c1bfa01271cfdc0"
+    },
+    {
+      "name": "ex7.ref",
+      "file": "ex7.ref",
+      "mode": "load",
+      "match": true,
+      "words": 797,
+      "wordsSHA256": "d30cdf12e1c8ade7e4f7df9202f9f3d15cae3b22463b467c7eb2e596eb040753"
+    },
+    {
+      "name": "ex7.ref",
+      "file": "ex7.ref",
+      "mode": "htii",
+      "match": true,
+      "words": 57,
+      "wordsSHA256": "1870476021bcfabff36fbad6cc2029dcb3ba3bf1cca92161211874c4786c1745"
+    },
+    {
+      "name": "ex8.rf1",
+      "file": "ex8.rf1",
+      "mode": "reference",
+      "match": true,
+      "words": 62,
+      "wordsSHA256": "8aaacf09c993291a7fb4c21cf44d33c19a555d5e2458b67767f37abbb9a8901f"
+    },
+    {
+      "name": "ex8.rf1",
+      "file": "ex8.rf1",
+      "mode": "load",
+      "match": true,
+      "words": 105,
+      "wordsSHA256": "57334f70ae47f370e096e2e3a4d396067141ad10dd29306cac88d5d71e874957"
+    },
+    {
+      "name": "ex8.rf1",
+      "file": "ex8.rf1",
+      "mode": "htii",
+      "match": true,
+      "words": 57,
+      "wordsSHA256": "cca6bdab935adcfab9c0d5029d403f2ad840923a78bdb0c64b77c2223e4d8f74"
+    },
+    {
+      "name": "ex8.rf2",
+      "file": "ex8.rf2",
+      "mode": "reference",
+      "match": true,
+      "words": 432,
+      "wordsSHA256": "f95cd47373d8fbb28d15dda1a9e5eada827561f7ef08fb1913df3a817c168a8e"
+    },
+    {
+      "name": "ex8.rf2",
+      "file": "ex8.rf2",
+      "mode": "load",
+      "match": true,
+      "words": 105,
+      "wordsSHA256": "41d16b094e1a76cae7630cabefd16df34b30a77efb91362d8dbbc4e640c957b2"
+    },
+    {
+      "name": "ex8.rf2",
+      "file": "ex8.rf2",
+      "mode": "htii",
+      "match": true,
+      "words": 57,
+      "wordsSHA256": "570909bbb264214c9d33801f4850be8562547c557ae0ae67deed66a1868cbda1"
+    }
+  ]
+}

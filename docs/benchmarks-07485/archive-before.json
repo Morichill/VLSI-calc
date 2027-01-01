@@ -1,0 +1,273 @@
+{
+  "format": "VLSI.archive-modes/1",
+  "version": "0.74.85",
+  "originalSHA256": "40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae",
+  "options": {
+    "grid": "GRID DXSI=.05um XMAX=2um",
+    "substrate": "SUBSTR ELEM=B CONC=1e15",
+    "routes": [
+      "PARAMS REFFIL=input.ref",
+      "DATA FILE=input.ref MODE=\"Load: Experimental profiles\"",
+      "DATA FILE=input.ref MODE=\"Load: Profiles for high-temperature II\""
+    ]
+  },
+  "totals": {
+    "cases": 15,
+    "additional": 10,
+    "matching": 14,
+    "additionalMatching": 9,
+    "matchingWords": 4300,
+    "additionalMatchingWords": 1279
+  },
+  "cases": [
+    {
+      "file": "ex6.out",
+      "mode": "reference",
+      "additional": true,
+      "native": {
+        "rejected": true,
+        "line": 408
+      },
+      "match": false,
+      "studio": {
+        "wordCount": 2452,
+        "wordDigest": "7e16f294fdbb082b53964876fde52a36f113bc293dd0e87791b9102a64d5e1ba",
+        "curves": [
+          [
+            2,
+            311
+          ],
+          [
+            -2,
+            300
+          ],
+          [
+            6,
+            311
+          ],
+          [
+            -6,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "file": "ex6.out",
+      "mode": "load",
+      "additional": false,
+      "native": {
+        "wordCount": 1609,
+        "wordDigest": "71d452f7580e81d542104c4da54a6d5e26473846bd901f7ec6229da671cb6d08",
+        "nodes": 400,
+        "species": [
+          2,
+          6
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex6.out",
+      "mode": "htii",
+      "additional": true,
+      "native": {
+        "wordCount": 57,
+        "wordDigest": "ed08b232c06274d1e295b88706009daa5678ab1903337655d47f61b1d4b3c0d3",
+        "nodes": 50,
+        "species": [
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex6.ref",
+      "mode": "reference",
+      "additional": true,
+      "native": {
+        "wordCount": 30,
+        "wordDigest": "169d42bcd11ba9bcf82c1e1906e5be286951309a11d5f5a3bd6b8e54a82a12e9",
+        "curves": [
+          [
+            6,
+            14
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex6.ref",
+      "mode": "load",
+      "additional": false,
+      "native": {
+        "wordCount": 797,
+        "wordDigest": "d30cdf12e1c8ade7e4f7df9202f9f3d15cae3b22463b467c7eb2e596eb040753",
+        "nodes": 395,
+        "species": [
+          6
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex6.ref",
+      "mode": "htii",
+      "additional": true,
+      "native": {
+        "wordCount": 57,
+        "wordDigest": "1870476021bcfabff36fbad6cc2029dcb3ba3bf1cca92161211874c4786c1745",
+        "nodes": 50,
+        "species": [
+          6
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex7.ref",
+      "mode": "reference",
+      "additional": false,
+      "native": {
+        "wordCount": 78,
+        "wordDigest": "7b2afda8d3778030d501e162cd4795e057b59c627b353eb69c1bfa01271cfdc0",
+        "curves": [
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            23
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex7.ref",
+      "mode": "load",
+      "additional": true,
+      "native": {
+        "wordCount": 797,
+        "wordDigest": "d30cdf12e1c8ade7e4f7df9202f9f3d15cae3b22463b467c7eb2e596eb040753",
+        "nodes": 395,
+        "species": [
+          6
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex7.ref",
+      "mode": "htii",
+      "additional": true,
+      "native": {
+        "wordCount": 57,
+        "wordDigest": "1870476021bcfabff36fbad6cc2029dcb3ba3bf1cca92161211874c4786c1745",
+        "nodes": 50,
+        "species": [
+          6
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex8.rf1",
+      "mode": "reference",
+      "additional": true,
+      "native": {
+        "wordCount": 62,
+        "wordDigest": "8aaacf09c993291a7fb4c21cf44d33c19a555d5e2458b67767f37abbb9a8901f",
+        "curves": [
+          [
+            2,
+            30
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex8.rf1",
+      "mode": "load",
+      "additional": false,
+      "native": {
+        "wordCount": 105,
+        "wordDigest": "57334f70ae47f370e096e2e3a4d396067141ad10dd29306cac88d5d71e874957",
+        "nodes": 49,
+        "species": [
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex8.rf1",
+      "mode": "htii",
+      "additional": true,
+      "native": {
+        "wordCount": 57,
+        "wordDigest": "cca6bdab935adcfab9c0d5029d403f2ad840923a78bdb0c64b77c2223e4d8f74",
+        "nodes": 50,
+        "species": [
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex8.rf2",
+      "mode": "reference",
+      "additional": false,
+      "native": {
+        "wordCount": 432,
+        "wordDigest": "f95cd47373d8fbb28d15dda1a9e5eada827561f7ef08fb1913df3a817c168a8e",
+        "curves": [
+          [
+            2,
+            46
+          ],
+          [
+            2,
+            65
+          ],
+          [
+            2,
+            102
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex8.rf2",
+      "mode": "load",
+      "additional": true,
+      "native": {
+        "wordCount": 105,
+        "wordDigest": "41d16b094e1a76cae7630cabefd16df34b30a77efb91362d8dbbc4e640c957b2",
+        "nodes": 49,
+        "species": [
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "file": "ex8.rf2",
+      "mode": "htii",
+      "additional": true,
+      "native": {
+        "wordCount": 57,
+        "wordDigest": "570909bbb264214c9d33801f4850be8562547c557ae0ae67deed66a1868cbda1",
+        "nodes": 50,
+        "species": [
+          2
+        ]
+      },
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "format": "VLSI.icecrem-checks/1",
+  "groups": [
+    "routes",
+    "electrical",
+    "parser",
+    "watcom",
+    "windows",
+    "print"
+  ],
+  "originalSHA256": "40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae",
+  "kernelTextSHA256": "bf12e1887628495493d576d840066118c65a9338df678ab633f4148729298e10",
+  "htmlSHA256": "2597855abcf4219fd1938683b7f680751c3176591f8cb9fa0a588e50fb46763c",
+  "results": [
+    {
+      "check": "historical",
+      "status": "passed",
+      "seconds": 35.688
+    },
+    {
+      "check": "experimental_profiles",
+      "status": "passed",
+      "seconds": 10.531
+    },
+    {
+      "check": "htii_route",
+      "status": "passed",
+      "seconds": 15.953
+    },
+    {
+      "check": "oxidation_constraints",
+      "status": "passed",
+      "seconds": 15.484
+    },
+    {
+      "check": "electrical",
+      "status": "passed",
+      "seconds": 35.266
+    },
+    {
+      "check": "reader",
+      "status": "passed",
+      "seconds": 30.359
+    },
+    {
+      "check": "writer",
+      "status": "passed",
+      "seconds": 13.625
+    },
+    {
+      "check": "macro_records",
+      "status": "passed",
+      "seconds": 1.86
+    },
+    {
+      "check": "macoff",
+      "status": "passed",
+      "seconds": 2.859
+    },
+    {
+      "check": "fortran",
+      "status": "passed",
+      "seconds": 10.313
+    },
+    {
+      "check": "status_records",
+      "status": "passed",
+      "seconds": 31.062
+    },
+    {
+      "check": "status_lists",
+      "status": "passed",
+      "seconds": 5.625
+    },
+    {
+      "check": "windows",
+      "status": "passed",
+      "seconds": 3.484
+    },
+    {
+      "check": "doc_window",
+      "status": "passed",
+      "seconds": 6.375
+    },
+    {
+      "check": "print_window",
+      "status": "passed",
+      "seconds": 2.454
+    },
+    {
+      "check": "binary_archive",
+      "status": "passed",
+      "seconds": 2.484
+    },
+    {
+      "check": "print_device",
+      "status": "passed",
+      "seconds": 2.406
+    },
+    {
+      "check": "print",
+      "status": "passed",
+      "seconds": 14.688
+    },
+    {
+      "check": "print_job",
+      "status": "passed",
+      "seconds": 4.422
+    },
+    {
+      "check": "vector",
+      "status": "passed",
+      "seconds": 11.265
+    },
+    {
+      "check": "plotter_sheet",
+      "status": "passed",
+      "seconds": 23.235
+    },
+    {
+      "check": "plotter_gdi",
+      "status": "passed",
+      "seconds": 38.765
+    }
+  ]
+}
