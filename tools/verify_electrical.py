@@ -1,4 +1,4 @@
-"""Compare the six electrical procedures directly at the Watcom call boundary."""
+"""Compare eight electrical procedures directly at the Watcom call boundary."""
 import hashlib,json,sys
 from pathlib import Path
 from struct import pack,unpack_from

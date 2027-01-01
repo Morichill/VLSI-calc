@@ -27,6 +27,13 @@ for(const proc of ['RESDEP','SESTRT','UTH','CNIEFF','UMOD','CHASUM','SENSIT','AN
     }else{
       const fixture=expected[proc][index];
       assert.deepEqual(row,fixture.input);
+      if(row[2]===true){
+        // The implanted fixture includes OXIDIZE TEMP=1050. INPOXI retains
+        // that temperature for the next operation, also across the electrical call.
+        const offset=0x6920c-0x67000;
+        assert.equal(before.readFloatLE(offset),1050);
+        assert.equal(b.readFloatLE(offset),1050);
+      }
       const words=Object.keys(fixture.outputs).map(a=>I[Number(a)/4]);
       assert.deepEqual(words,Object.values(fixture.outputs),proc+index);
       const digest=()=>crypto.createHash('sha256').update(b).digest('hex');
