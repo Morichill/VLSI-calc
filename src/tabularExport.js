@@ -52,7 +52,7 @@ function writeTabularRows({header,rows,format,chunkRows,name,signal,progress,des
  return writeExportChunks({chunks,format,name,signal,progress,desktop,type,limit});
 }
 
-async function writeExportChunks({chunks,format,name,signal,progress=()=>{},desktop,type,limit}){
+async function writeExportChunks({chunks,format,name,signal,progress=()=>{},committing,desktop,type,limit}){
  const native=!!desktop?.beginTabularExport;
  let id,finished=false,size=0,count=0;
  const parts=[],encode=new TextEncoder();
@@ -80,7 +80,14 @@ async function writeExportChunks({chunks,format,name,signal,progress=()=>{},desk
    if(!native)await new Promise(resolve=>setTimeout(resolve,0));
   }
   signal?.throwIfAborted();
-  if(native)requireSuccess(await desktop.finishTabularExport(id));
+  if(native){
+   // The final atomic replacement cannot be undone by the renderer.
+   if(committing){
+    signal?.removeEventListener('abort',cancel);
+    committing();
+   }
+   requireSuccess(await desktop.finishTabularExport(id));
+  }
   finished=true;
   return {rows:count,bytes:size,blob:native?null:new Blob(parts,{type})};
  }finally{

@@ -49,6 +49,19 @@ async function main(){
   assert.equal(result.recent,null);
   assert.equal(result.bytes,Buffer.byteLength(expected));
   assert.equal(await fs.readFile(target,'utf8'),expected);
+  const late=new AbortController();
+  const committed=await writeProjectData({project,desktop,signal:late.signal,
+   committing:()=>late.abort()});
+  assert.equal(committed.bytes,Buffer.byteLength(expected));
+  assert.equal(await fs.readFile(target,'utf8'),expected);
+  assert.deepEqual(await fs.readdir(dir),['тест.vlsi']);
+  const oversized='x'.repeat(8000001);
+  for(const fields of [{macroDraft:oversized},{session:{partial:oversized}},
+   {session:{draft:{text:oversized}}},{session:{preview:oversized}}]){
+   const invalid={...project,routes:[{...route,...fields}]};
+   await assert.rejects(writeProjectData({project:invalid,desktop}),/project.macroSize/);
+  }
+  assert.equal(opened,4,'reject lossy snapshots before opening the dialog');
   const bounded=await openAtomicExport(target,4);
   await bounded.append(Buffer.from('1234'));
   await assert.rejects(bounded.append(Buffer.from('5')),/export.size/);

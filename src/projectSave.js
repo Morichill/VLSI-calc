@@ -59,7 +59,13 @@ function* projectChunks(project){
  if(text)yield {text};
 }
 
-async function writeProjectData({project,desktop,signal,progress,recentLimit=0}){
+async function writeProjectData({project,desktop,signal,progress,committing,recentLimit=0}){
+ // readSession and hydrate cannot restore a macro larger than this.
+ for(const {macroDraft,session} of project.routes){
+  for(const entry of [macroDraft,session?.partial,session?.preview,session?.draft?.text,session?.draft?.name]){
+   if(entry?.length>8e6)throw RangeError('project.macroSize');
+  }
+ }
  const write=typeof module==='undefined'?writeExportChunks:require('./tabularExport').writeExportChunks;
  const stem=project.name.replace(/[\x00-\x1f<>:"/\\|?*]/g,'-').slice(0,148).trim()||'ICECREM';
  const name=stem+'.vlsi';
@@ -72,7 +78,7 @@ async function writeProjectData({project,desktop,signal,progress,recentLimit=0})
   }
  }
  const limit=desktop?.beginTabularExport?64*1024*1024:Infinity;
- const result=await write({chunks:snapshot(),format:'vlsi',name,signal,progress,desktop,
+ const result=await write({chunks:snapshot(),format:'vlsi',name,signal,progress,committing,desktop,
   type:'application/json;charset=utf-8',limit});
  return {...result,name,recent};
 }
