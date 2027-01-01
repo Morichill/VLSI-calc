@@ -11,11 +11,11 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
-    'routes': ('historical', 'experimental_profiles', 'htii_route'),
+    'routes': ('historical', 'experimental_profiles', 'htii_route', 'oxidation_constraints'),
     'parser': ('reader', 'writer', 'macro_records', 'macoff'),
     'watcom': ('fortran', 'status_records', 'status_lists'),
     'windows': ('windows', 'doc_window', 'print_window', 'binary_archive'),
-    'print': ('print_device', 'print', 'print_job', 'vector', 'plotter_sheet'),
+    'print': ('print_device', 'print', 'print_job', 'vector', 'plotter_sheet', 'plotter_gdi'),
 }
 
 
