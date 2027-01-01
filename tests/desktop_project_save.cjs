@@ -50,7 +50,13 @@ async function main(){
   assert.equal(saved.routes[0].files['source.ref'],'Ёж 硅 😃'.repeat(88000));
   assert.equal(saved.routes[0].changed,false);
   await page.evaluate(()=>{changed=true;files['extra.ref']='new';scheduleDraft()});
+  await choose(null);
   await page.keyboard.press('Control+s');
+  await page.waitForSelector('#projectSaveStatus[data-state=cancelled]');
+  assert.equal(await page.locator('#deps').count(),0);
+  assert.equal(await page.evaluate(()=>changed),true);
+  await choose(target);
+  await page.click('#writeProject');
   await page.waitForFunction(()=>!changed);
   assert.equal(JSON.parse(await fs.readFile(target,'utf8')).routes[0].files['extra.ref'],'new');
   await pending();

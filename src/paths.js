@@ -15,6 +15,7 @@ function iceKey(path){
 }
 function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:500},args={}){
   const nodes=[];
+  const parse=typeof module==='undefined'?iceFields:require('./recipeFields');
   let cmd,block,line,scope;
   // The dependency view also handles incomplete edits. Leave unresolved names
   // visible here; the interpreter reports the precise declaration or call error.
@@ -23,7 +24,8 @@ function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:50
   }
   function emit(){
     if(!cmd||cmd==='COMMENT')return;
-    const fields=Object.fromEntries([...block.matchAll(/([\w/-]+)\s*=\s*(?:"([^"]*)"|(\S+))/g)].map(m=>[m[1].toUpperCase(),m[2]??m[3]]));
+    if(!/FILE|REFFIL/i.test(block))return;
+    const fields=Object.fromEntries(parse(block).map(m=>[m.key,m.value]));
     const input=cmd==='PARAMS'?fields.REFFIL:cmd==='STAT-R'||cmd==='MACRO'||(/^load:/i.test(fields.MODE)&&['DATA','STAT-R/W'].includes(cmd))?fields.FILE:null;
     if(fields.FILE&&(cmd==='STAT-W'||/^save:/i.test(fields.MODE)))created.add(iceKey(fields.FILE));
     if(!input)return;
@@ -56,7 +58,7 @@ function iceDependencies(text,fs,stack=[],created=new Set(),budget={remaining:50
       budget.expanded=(budget.expanded||0)+s.length;
       if(budget.expanded>8e6){budget.remaining=-1;return nodes}
     }
-    if(/^[\w/-]+\s*=/.test(s)){block+=' '+s;continue}
+    if(cmd&&parse.continues(s)){block+='\n'+s;continue}
     emit();
     if(budget.ended||budget.remaining<0)return nodes;
     cmd=s.split(/\s/)[0].toUpperCase();line=i;block=s;

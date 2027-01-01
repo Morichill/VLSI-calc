@@ -370,35 +370,38 @@ function bindDrop(button,b){
     replace(b,[rx.test(b.raw)?b.raw.replace(rx,()=>field):b.raw+' '+field]);staticLabels();
   };
 }
+function projectSaveControls(){
+  return '<input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
+    btn('writeProject','saveProject',true);
+}
+function saveDisplayedProject(){
+  saveProjectFile($('projectName').value.trim()||'ICECREM',$('writeProject'),()=>{
+    markProjectSaved();
+    $('dialog').close();
+  });
+}
 function projectDialog(note=''){
   commitFields();captureTab();
-  const deps=iceDependencies($('editor').value,files),all=flattenDeps(deps);
-  const folders=[...new Set(all.map(n=>n.key.slice(0,n.key.lastIndexOf('/')+1)))];
-  const list=nodes=>'<ul>'+nodes.map(n=>'<li class="'+(n.missing||n.cycle?'lost':'')+'">'+n.cmd+' · '+esc(n.key)+' — '+
-    (n.cycle?tr('cycle'):n.missing?tr('missingFile'):n.generated?tr('generated'):sizeOf(files[n.key]))+(n.children.length?list(n.children):'')+'</li>').join('')+'</ul>';
-  dialog(tr('project'),'<div class="actions"><input id="projectName" aria-label="'+tr('projectName')+'" value="'+esc(projectName)+'">'+
-    btn('writeProject','saveProject',true)+btn('readProject','openProject')+btn('folderIce','openDir')+
+  const source=$('editor').value;
+  const index=dependencyIndex(source,files,fileName,iceDependencies(source,files));
+  dialog(tr('project'),'<div class="actions">'+projectSaveControls()+btn('readProject','openProject')+btn('folderIce','openDir')+
     '<button id="classroomProfiles">'+labText(classroomProfileTitle)+'</button>'+
     '<label>'+labText('Кодировка ICE, MAC и данных|ICE, MAC and data encoding|ICE、MAC 和数据编码')+' <select id="routeFileEncoding">'+
     opt('auto',labText('Авто · UTF-8 или CP1251|Auto · UTF-8 or CP1251|自动 · UTF-8 或 CP1251'))+
     ['utf8',...Object.keys(iceCodePages)].map(key=>opt(key,key==='utf8'?'UTF-8':key.toUpperCase())).join('')+
-    '</select></label></div>'+
+    '</select></label>'+btn('journal','journal')+'</div>'+
     '<p>'+tr('dataHint')+'</p><div class="actions"><input id="routeName" value="'+esc(fileName)+'">'+btn('renameTab','rename')+btn('closeTab','closeTab')+'</div>'+
-    '<h3>'+tr('dependency')+' · '+(bytesOf($('editor').value)+Object.values(files).reduce((s,v)=>s+bytesOf(v),0)).toLocaleString(['ru','en','zh'][lang])+' '+tr('byteCount')+'</h3><div id="deps"><b>'+esc(fileName)+'</b> · '+sizeOf($('editor').value)+list(deps)+
-    Object.keys(files).filter(k=>!all.some(d=>d.key===k)).map(k=>'<div>'+esc(k)+' · '+sizeOf(files[k])+'</div>').join('')+'</div>'+
-    '<div class="actions">'+btn('attach','addFiles')+'<select aria-label="'+tr('sourceFolder')+'" id="refPath">'+(folders.length?folders:['']).map(p=>opt(p,p||'./')).join('')+'</select>'+btn('rebind','relink')+'</div><p>'+esc(note)+'</p>'+
+    '<div id="dependencyPanel"></div>'+
+    '<div class="actions">'+btn('attach','addFiles')+'<select aria-label="'+tr('sourceFolder')+'" id="refPath"></select>'+btn('rebind','relink')+'</div><p>'+esc(note)+'</p>'+
     '<input type="file" id="folderInput" webkitdirectory multiple hidden><input type="file" id="projectInput" accept=".vlsi" hidden><input type="file" id="dataInput" multiple hidden>'+
     '<h3>'+tr('recent')+'</h3>'+recent.map((r,i)=>'<button class="choice" data-recent="'+i+'">'+esc(r.name)+' · '+new Date(r.date).toLocaleString()+'</button>').join('')+
     '<div class="actions"><label><input id="autoSave" type="checkbox" '+(automatic?'checked':'')+'>'+tr('draft')+'</label>'+btn('openDrafts','drafts')+btn('clearRecent','clearHistory')+btn('clearDraft','discardDraft')+'</div>');
-  $('writeProject').parentNode.insertAdjacentHTML('afterend',btn('journal','journal'));
+  dependencyPanel(index);
   $('routeFileEncoding').value=routeFileEncoding;
   $('routeFileEncoding').onchange=e=>{routeFileEncoding=e.target.value};
   $('journal').onclick=journalDialog;
   $('classroomProfiles').onclick=showClassroomProfiles;
-  $('writeProject').onclick=()=>saveProjectFile($('projectName').value.trim()||'ICECREM',$('writeProject'),()=>{
-    markProjectSaved();
-    $('dialog').close();
-  });
+  $('writeProject').onclick=saveDisplayedProject;
   $('clearRecent').onclick=()=>{recent=[];try{classroomStore.removeItem(recentKey)}catch{}projectDialog()};
   $('openDrafts').onclick=draftRecoveryDialog;
   $('clearDraft').onclick=()=>{
@@ -436,7 +439,7 @@ function projectDialog(note=''){
   $('rebind').onclick=()=>{
     const prefix=$('refPath').value;
     $('folderInput').onchange=async e=>{
-      const paths=new Set(all.filter(n=>!n.generated&&n.key.startsWith(prefix)).map(n=>n.key));
+      const paths=new Set(index.rows.filter(n=>n.cmd&&!n.generated&&n.key.startsWith(prefix)).map(n=>n.key));
       const selected=[...e.target.files].filter(f=>paths.has(prefix+projectFilePath(f)));
       try{
         if(!await attachFiles(selected,prefix)||!e.target.isConnected)return;
@@ -449,7 +452,14 @@ function projectDialog(note=''){
 }
 $('project').onclick=()=>projectDialog();
 document.addEventListener('keydown',e=>{
-  if(!$('dialog').open&&e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();projectDialog();$('writeProject').click()}
+  if($('dialog').open||!e.ctrlKey||e.key.toLowerCase()!=='s')return;
+  e.preventDefault();
+  if(savingProject)return;
+  // Ctrl+S needs the writer and retry controls, not the dependency tree.
+  commitFields();
+  dialog(tr('saveProject'),'<div class="actions">'+projectSaveControls()+'</div>');
+  $('writeProject').onclick=saveDisplayedProject;
+  saveDisplayedProject();
 });
 
 window.studioDesktop?.onProject(acceptProject);
