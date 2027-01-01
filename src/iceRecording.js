@@ -30,6 +30,11 @@ function compareIceRecording(raw){
   return {event:e.event,line:e.line,text:e.text};
  });
  const conditions={format:iceRecordingFormat,before,observed,macro,merge,insertLine,recordingSource,actions};
+ if(p.encoding!==undefined){
+  const pages=typeof module==='undefined'?iceCodePages:require('./iceWorkshop').iceCodePages;
+  check(typeof p.encoding==='string'&&Object.hasOwn(pages,p.encoding),'encoding');
+  conditions.encoding=p.encoding;
+ }
  const fragment=macro.replace(/\r\n?/g,'\n').trimEnd();
  if(fragment)rows.splice(insertLine-1,0,fragment);
  const replay=rows.join('\n');
@@ -43,7 +48,8 @@ function compareIceRecording(raw){
   }
  }catch(error){comparable=false;diagnostic=error.message}
  if(fragment){
-  try{legacyMacro=write(original({lines:fragment.split('\n').map((text,i)=>({text,file:'recorded.mac',line:i+1}))}))}
+  const lines=fragment.split('\n').map((text,i)=>({text,file:'recorded.mac',line:i+1}));
+  try{legacyMacro=write(original({lines},conditions.encoding))}
   catch(error){diagnostic??=error.message}
  }
  return report('recording',conditions,{replay,firstDifference,matches:comparable&&firstDifference===null,

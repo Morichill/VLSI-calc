@@ -40,6 +40,10 @@ with studio() as p:
     service()
     p.click('#recCancel')
     assert data==save()
+    p.click('#record')
+    service()
+    p.click('#record')
+    assert data==save()
     source=route()
     for language in ['en','zh','ru']:
         p.click('#close')

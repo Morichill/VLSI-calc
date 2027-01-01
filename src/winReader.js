@@ -43,7 +43,7 @@ function winReal(s){
  }
  return true;
 }
-function winRead(source,{legacyEOF=false,lexical}={}){
+function winRead(source,{legacyEOF=false,lexical,continueValueErrors=false}={}){
  const {rows,combos}=typeof module!=='undefined'?require('./winTable'):winTable;
  const records=[],errors=[],fields=[],packed=[],commentRows=[],truncatedKeys=[],commandArguments=[];
  let strings=0,diagnosticLines=0;
@@ -52,7 +52,12 @@ function winRead(source,{legacyEOF=false,lexical}={}){
   // The quote error requires two report lines. Win386 tests the exact
   // last occupied slot for that diagnostic, so a pair from slot 8 skips 9.
   const width=code==='QUOTE'?2:1;
-  if(diagnosticLines=== (width===2?9:10))throw stop;
+  if(diagnosticLines===(width===2?9:10)){
+   // Only the Studio export prepass needs later fields for unit/enum conversion.
+   // Keep the diagnostic budget and stop on structural errors as in Win386.
+   if(continueValueErrors&&['REAL','INT','BOOL','BOX','INACTIVE'].includes(code))return;
+   throw stop;
+  }
   diagnosticLines+=width;
   errors.push({code,row,line,col,end,token,...(argumentColumn?{argumentColumn}:{})});
  };

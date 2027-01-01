@@ -15,18 +15,20 @@ function updateFields(raw,values){
   }
   return raw;
 }
-function findIssues(){
+function findIssues(implicitKeys){
   const found=[];let cmd='',spec,seen;
   for(const [i,line] of sourceLines().entries()){
     if(/^\s*[#!*]/.test(line)||!line.trim())continue;
-    const c=line.match(/^\s*([a-z][\w/-]*)\b(?!\s*=)/i);
+    const continuation=!!cmd&&iceFields.continues(line);
+    const c=!continuation&&line.match(/^\s*([a-z][\w/-]*)\b(?!\s*=)/i);
     const add=(start,token,error)=>found.push({line:i,start,length:token.length,token,error});
     if(c){
       cmd=c[1].toUpperCase();spec=fieldSpec(cmd);seen=new Set();
       if(!commands.includes(cmd))add(line.indexOf(c[1]),c[1],'COMMAND');
     }
     if(!spec||cmd==='COMMENT')continue;
-    for(const f of iceFields(line)){
+    for(const f of iceFields(line,{continuation})){
+      if(f.implicit&&implicitKeys)(implicitKeys[i]??=new Set()).add(f.index);
       if(seen.has(f.key))add(f.index,f.key,'DUP');
       else if(cmd!=='MACRO'&&!Object.hasOwn(spec,f.key))add(f.index,f.key,'KEY');
       seen.add(f.key);
@@ -84,12 +86,13 @@ function updateCaret(){
 function syncCode(){
   $('iceView').hidden=visual;
   if(visual)return;
-  const issues=findIssues(),lines=sourceLines();
+  const implicitKeys=[],issues=findIssues(implicitKeys),lines=sourceLines();
   const html=lines.map((line,i)=>{
     if(/^\s*[#!*]|^\s*COMMENT\b/i.test(line))return '<span class="note">'+esc(line)+'</span>';
     let output='',last=0;
     for(const m of line.matchAll(/"[^"]*"|[^\s=]+/g)){
-      const token=m[0],cls=issues.some(e=>e.line===i&&e.start===m.index)?'bad':/^\s*=/.test(line.slice(m.index+token.length))?'key':commands.includes(token.toUpperCase())?'cmd':'value';
+      const token=m[0],key=implicitKeys[i]?.has(m.index)||/^\s*=/.test(line.slice(m.index+token.length));
+      const cls=issues.some(e=>e.line===i&&e.start===m.index)?'bad':key?'key':commands.includes(token.toUpperCase())?'cmd':'value';
       output+=esc(line.slice(last,m.index))+'<span class="'+cls+'">'+esc(token)+'</span>';last=m.index+token.length;
     }
     return output+esc(line.slice(last));
@@ -106,9 +109,13 @@ $('editor').onkeydown=e=>{
 };
 $('formatCode').onclick=()=>{
   commitFields();
+  let hasCommand=false;
   const lines=sourceLines().map(s=>{
     if(!s.trim()||/^\s*(?:[#!*]|COMMENT\b)/i.test(s))return s;
-    const fields=iceFields(s),cmd=s.match(/^\s*([\w/-]+)\b(?!\s*=)/)?.[1];
+    const continuation=hasCommand&&iceFields.continues(s);
+    const cmd=continuation?undefined:s.match(/^\s*([\w/-]+)\b(?!\s*=)/)?.[1];
+    if(cmd)hasCommand=true;
+    const fields=iceFields(s,{continuation});
     if(!fields.length)return s;
     let row=cmd?cmd.toUpperCase().padEnd(10):' '.repeat(10),check=cmd?.length||0;
     const rows=[];

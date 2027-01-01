@@ -67,7 +67,7 @@ function traceDialog(){
   dialog(tr('macroTrace'),'<details><summary>'+tr('macroSyntax')+'</summary><pre>#@param D:length=100nm\n#@local X:length={{D}}\nDEPOSIT OXTHI={{X}}\n\nMACRO FILE=step.mac D=150nm</pre></details>'+
     '<div id="tracePages"><button id="tracePrevious">← '+labText('Назад|Previous|上一页')+'</button> <span id="traceRange" role="status"></span> <button id="traceNext">'+labText('Далее|Next|下一页')+' →</button></div>'+
     '<div id="traceRows"></div><b>'+tr('stack')+'</b><pre id="callStack"></pre><div class="actions">'+btn('stepThrough','breakHere')+btn('stepOut','leaveMacro')+'</div>'+
-    '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p>'+btn('saveExpanded','expandSave')+'<button id="winExport">Win386 · .ice</button><p id="winExportError" role="alert"></p>');
+    '<h3>'+tr('condition')+'</h3><div class="actions"><input id="condition" placeholder="TEMP >= 1000oC" value="CALL = 2">'+btn('runIf','breakIf',true)+'</div><p id="matchNote"></p><div class="actions">'+btn('saveExpanded','expandSave')+macroPageControl()+'<button id="winExport">Win386 · .ice</button></div><p id="winExportError" role="alert"></p>');
   let index=0;
   const select=macroTraceRows(ops,rows,i=>{
     index=i;const row=rows[ops[i].line],frame=row.stack.at(-1);
@@ -116,9 +116,12 @@ function traceDialog(){
     });
     if(i<0)$('matchNote').textContent=tr('noMatch');else execute(i);
   };
+  const page=$('macroEncoding'),problem=$('winExportError');
+  page.value=macroOutputPage(routeFileEncoding);
+  page.onchange=()=>{problem.textContent=''};
   $('winExport').onclick=()=>{
-    try{download(fileName.replace(/\.ice$/i,'')+'-win386.ice',winExport(trace))}
-    catch(e){$('winExportError').textContent=e.message}
+    try{saveWinArchive(fileName.replace(/\.ice$/i,'')+'-win386.ice',winExport(trace,page.value),page.value)}
+    catch(error){problem.textContent=macroExportError(error)}
   };
   $('saveExpanded').onclick=()=>download(fileName.replace(/\.ice$/i,'')+'-expanded.ice',trace.text);
 }

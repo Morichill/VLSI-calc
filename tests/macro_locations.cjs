@@ -89,6 +89,17 @@ assert.deepEqual(blocks.map(o=>[o.cmd,o.line,o.end]),[['GRID',0,4],['END',5,5],[
 assert.equal(blocks[0].raw,'GRID\n DXSI=.01\n\n* XMAX=12\n XMAX=1');
 assert.deepEqual(blocks[0].p,{DXSI:'.01',XMAX:'1'});
 assert.equal(parse('\n D=1\nEND')[0].line,1);
+const quoted=parse('GRID "label" DXSI=.01um\nTITLE\n\n* TITLE "ignored"\n TITLE "old lot"\n'+
+  'DATA\n FILE "old lot.sta" MODE "Save: Internal status file"\nPLOT\n PLOTFIL "old lot.plt" SCREEN=TRUE');
+assert.deepEqual(quoted.map(o=>[o.cmd,o.line,o.end,o.p]),[
+  ['GRID',0,0,{DXSI:'.01um'}],['TITLE',1,4,{TITLE:'old lot'}],
+  ['DATA',5,6,{FILE:'old lot.sta',MODE:'Save: Internal status file'}],
+  ['PLOT',7,8,{PLOTFIL:'old lot.plt',SCREEN:'TRUE'}],
+]);
+assert.deepEqual(parse('TITLE "label" TITLE "a=b"')[0].p,{TITLE:'a=b'});
+assert.deepEqual(parse('TITLE TITLE ""')[0].p,{TITLE:''});
+assert.equal(parse('PLOT\nCOMMENT "note"').length,2);
+assert.deepEqual(['GRID "label"','GRID "label"','GRID "label"'].map(scope.iceFields),[[],[],[]]);
 const start=scope.slices();
 const [long]=parse('GRID'+'\n X=1'.repeat(10000));
 assert.equal(long.end,10000);

@@ -13,7 +13,7 @@ function parseOperations(text){
   lines.forEach((s,line)=>{
     if(!s.trim()||/^\s*[#!*]/.test(s))return;
     const b=out.at(-1);
-    if(/^\s*[\w/-]+\s*=/.test(s)&&b){b.end=line;return}
+    if(b&&iceFields.continues(s)){b.end=line;return}
     out.push({cmd:s.trim().split(/\s/)[0].toUpperCase(),line,end:line,raw:s});
   });
   // Join a continued command once, including any intervening comments.

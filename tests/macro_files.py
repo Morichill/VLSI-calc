@@ -28,13 +28,15 @@ with studio() as p:
             assert p.input_value('#fragment')=='GRID'
             assert 'MAC_KEEP' in p.text_content('#recLog')
             p.click('#close')
-            p.evaluate("hydrate(JSON.stringify(projectState()))")
+            p.once('dialog',lambda d:d.accept())
+            assert p.evaluate("hydrate(JSON.stringify(projectState()))")
             p.wait_for_function('!worker')
             p.click('#services')
             p.click('[data-action="macro"]')
             assert p.input_value('#fragment')=='GRID' and p.input_value('#snippetName')==key+'.MAC'
             p.once('dialog',lambda d:d.accept())
             p.click('#linkMacro')
+            assert p.evaluate('docs[active].projectDirty')
             assert p.evaluate("key=>[files[key+'.mac'],files[key+'.ma~'],files[key+'.mac.2~']]",key)==['GRID','old','PLOT']
             assert key+'.MAC' in p.input_value('#editor')
 print('Macro file names, cancel and backup passed twice per locale')

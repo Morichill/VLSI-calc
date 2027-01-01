@@ -102,14 +102,42 @@ legacy_pages=[
     ('cp1252','TITLE TITLE="Série œ"\nPLOT PLOTFIL="mesure £.plt"'),
     ('cp1251','TITLE TITLE="Слой µ"\nPLOT PLOTFIL="профиль ё.plt"'),
 ]
-encode="""const fs=require('fs'),vm=require('vm'),winWrite=require('./src/winWriter');
-const ctx=vm.createContext({TextDecoder});
-vm.runInContext(fs.readFileSync('src/iceWorkshop.js','utf8'),ctx);
-const rows=JSON.parse(fs.readFileSync(0,'utf8'));
-console.log(JSON.stringify(rows.map(([page,text])=>Buffer.from(ctx.iceEncode(winWrite(text),page)).toString('hex'))));
+# MACRO FILE is a Studio directive. Compare only the expanded physical
+# records with the Win386 reader/writer, including the 72-byte wrap point.
+archives=legacy_pages+[
+    ('cp1251','TITLE\n\n* TITLE "ignored"\n\tTITLE "Пластина ё"'),
+    ('cp866','PLOT\n PLOTFIL "слой 7.plt" SCREEN=TRUE'),
+    ('cp1252','DATA\n FILE "mesuré €1.sta" MODE "Save: Internal status file"'),
+]+[
+    (page,'* archive\nTITLE TITLE="'+letter*length+'"')
+    for page,letter in [('cp1251','Я'),('cp866','я'),('cp1252','É')]
+    for length in (56,57)
+]+[
+    ('cp1251','GRID DXSI='+value)
+    for value in ('1e','1e+','1e-','+','-','.','+.','1e.3','e2','um','1eum','1e+um[S]','1e.3um','+um[S]')
+]
+
+
+def verify_pages(rows,expanded=False):
+    script="""const fs=require('fs'), expand=require('./src/macros'), {iceKey}=require('./src/paths');
+const winExport=require('./src/winExport'), write=require('./src/winWriter'), {iceEncode}=require('./src/iceWorkshop');
+const {rows,expanded}=JSON.parse(fs.readFileSync(0,'utf8'));
+console.log(JSON.stringify(rows.map(([page,text])=>{
+  if(expanded){
+    const trace=expand('MACRO FILE=archive.mac',{'archive.mac':text},iceKey,'test.ice');
+    text=winExport(trace,page);
+  }
+  return Buffer.from(iceEncode(write(text),page)).toString('hex');
+})));
 """
-got=json.loads(subprocess.check_output(['node','-e',encode],input=json.dumps(legacy_pages).encode()))
-for (page,text),out in zip(legacy_pages,got,strict=True):
-    native=write(text.encode(page).decode('latin1')).encode('latin1')
-    assert out==native.hex(),(page,text,out,native)
-print(len(legacy_pages),'code-page exports,',sum(len(x)//2 for x in got),'bytes match native ProcessFileWrite_')
+    payload=json.dumps(dict(rows=rows,expanded=expanded)).encode()
+    got=json.loads(subprocess.check_output(['node','-e',script],input=payload))
+    for (page,text),out in zip(rows,got,strict=True):
+        native=write(text.encode(page).decode('latin1')).encode('latin1')
+        assert out==native.hex(),(page,text,out,native)
+    label='expanded archives,' if expanded else 'code-page exports,'
+    print(len(rows),label,sum(len(x)//2 for x in got),'bytes match native ProcessFileWrite_')
+
+
+verify_pages(legacy_pages)
+verify_pages(archives,expanded=True)

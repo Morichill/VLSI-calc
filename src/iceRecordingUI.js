@@ -13,10 +13,16 @@ iceAuditLab({
     esc(r.diagnostic))+'</p>'+iceAuditTable('iceRecordingActions',['Действие|Action|操作','Строка|Line|行',
     'Записанный текст|Recorded text|记录文本'],r.conditions.actions.map(e=>[e.event,e.line,e.text]))+
    (r.firstDifference?'<pre>'+esc(JSON.stringify(r.firstDifference,null,2))+'</pre>':'')+
+   (r.diagnostic&&(r.matches||r.firstDifference)?'<p role="alert">'+esc(r.diagnostic)+'</p>':'')+
    '<button id="saveIceRecordingMacro" '+(r.legacyMacro?'':'disabled')+'>'+
-   t('Сохранить макрос Win386|Save Win386 macro|保存 Win386 宏')+' ↓</button>';
+   t('Сохранить макрос Win386|Save Win386 macro|保存 Win386 宏')+' · '+(r.conditions.encoding||'ascii').toUpperCase()+' ↓</button>';
  },
- mount(r){$('saveIceRecordingMacro').onclick=()=>download('recorded.mac',r.legacyMacro)}
+ mount(r){
+  $('saveIceRecordingMacro').onclick=()=>{
+   if(r.conditions.encoding)saveWinArchive('recorded.mac',r.legacyMacro,r.conditions.encoding);
+   else download('recorded.mac',r.legacyMacro);
+  };
+ }
 });
 
 function openIceRecordingAudit(packet){
