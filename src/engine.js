@@ -51,9 +51,16 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       return value;
     }
   }
-  function profile(file){
+  // DLMESS(0), 0x2f679 and 0x2f896. The limits apply across all reference
+  // curves, regardless of available padding in the numerical buffers.
+  const maxReferenceCurves=10,maxReferencePoints=400;
+  function profile(file,asReference=false){
     const key=inputPath(String(file));
-    if(cache.has(key))return cache.get(key);
+    const cached=cache.get(key);
+    if(cached){
+      if(asReference&&cached.referenceError)fail(...cached.referenceError);
+      return cached;
+    }
     if(!Object.hasOwn(files,key))fail('FILE',key);
     const rows=files[key].split(/\r\n?|\n/);
     const invalid=index=>fail('PROFILE',key+' #'+(index+1));
@@ -65,11 +72,19 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
     if(!Number.isFinite(oxide)||oxide<0)invalid(3);
     // DLMESS compares each REAL*4 coordinate separately with [0x5bfdd].
     const end=Math.fround(9.9e29);
-    let curve;
+    let curve,referenceError,records=4,points=0;
+    function overflow(code){
+      // DATA and HTII accept larger files. Save the first offending record
+      // in case this same attachment is later selected as REFFIL.
+      referenceError??=[code,key+' #'+records];
+      if(asReference)fail(...referenceError);
+    }
     for(let j=4;j<rows.length;j++){
       const row=rows[j].trim();
       if(!row)continue;
+      records++;
       if(/^[a-z]/i.test(row)){
+        if(curves.length===maxReferenceCurves)overflow('REFCURVES');
         if(curve&&!curve.x.length)invalid(j);
         // UCASE / CHABND remove ACTIVE before resolving a unique element prefix.
         // Keep accepting the explicit "total" label used by Studio projects.
@@ -88,11 +103,12 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
         curve=null;continue;
       }
       if(!curve||!(x>=0&&x<=1e6&&y>=0&&y<=1e25)||x<curve.x.at(-1))invalid(j);
+      if(++points>maxReferencePoints&&!referenceError)overflow('REFPOINTS');
       curve.x.push(x);curve.y.push(y);
     }
     if(!curves.length)invalid(4);
     if(curve&&!curve.x.length)invalid(rows.length-Number(rows.at(-1)===''));
-    const result={oxide,curves,notes:rows.slice(0,3)};
+    const result={oxide,curves,notes:rows.slice(0,3),referenceError};
     cache.set(key,result);
     return result;
   }
@@ -231,7 +247,6 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
         for(let i=0;i<64;i++)bytes[0x69680+64*j+i]=s[i]?(/[ -~]/.test(s[i])?s.charCodeAt(i):63):32;
       });
       let n=0,peak=0;
-      if(r.refs.length>10||r.refs.reduce((s,c)=>s+c.x.length,0)>405)return;
       ip(0x6d430,+!!r.refs.length);ip(0x6d438,r.refs.length);
       r.refs.forEach((c,j)=>{
         ip(0x6d3e0+4*j,c.active?-c.id:c.id);
@@ -489,7 +504,7 @@ function processFlow(source,files,progress=()=>{},kernelFactory=iceKernel,record
       curves.push({symbol:symbols[id],sign,y,active,boundary});
     }
     if(!curves.length)fail('EMPTY');
-    const ref=reference&&plotStyle.REFER!==false?profile(reference):null;
+    const ref=reference&&plotStyle.REFER!==false?profile(reference,true):null;
     return {interfaceShift,temperature,beam,clock,experiment,frameCount:frames.length,waferThickness:fp(0x6dc00),plotStyle:{...plotStyle},electric:electrical(no,n,curves),line,title,metadata,mode,x,no,ox,dx,curves,decades,reference,
       refs:ref?ref.curves.map(c=>({...c,symbol:symbols[c.id]})):[],notes:ref?.notes||[]};
   }
@@ -994,8 +1009,7 @@ function simulate(source,files={},progress=()=>{},kernelFactory=iceKernel,record
         const add=x=>{err=err<0?Math.abs(x):Math.hypot(err,x)*Math.SQRT1_2};
         if(profile){
           const refs=r.refs.filter(c=>! /^(total|active)$/i.test(p.PROFILE)||c.active===/^active$/i.test(p.PROFILE));
-          const count=refs.reduce((n,c)=>n+c.x.length,0);
-          if(!refs.length||count>405||refs.length>10||!refs.some(c=>c.x.some(x=>x>=r.x[0]&&x<=r.x.at(-1))))fail('TARGET','REFFIL');
+          if(!refs.some(c=>c.x.some(x=>x>=r.x[0]&&x<=r.x.at(-1))))fail('TARGET','REFFIL');
           let idx=0;
           I[0x6d438/4]=refs.length;
           refs.forEach((c,k)=>{

@@ -27,6 +27,7 @@ with TemporaryDirectory() as folder:
     run(['node','tests/oxidation_nonfinite.cjs'],cwd=dest,check=True)
     run(['node','tests/runtime_settings.cjs'],cwd=dest,check=True)
     run(['node','tests/experimental_profiles.cjs'],cwd=dest,check=True)
+    run(['node','tests/reference_limits.cjs'],cwd=dest,check=True)
     run(['node','tests/htii_diagnostics.cjs'],cwd=dest,check=True)
     run([sys.executable,'tests/test_icecrem_checks.py'],cwd=dest,check=True)
     run([sys.executable,'tests/test_project_soak_report.py'],cwd=dest,check=True)

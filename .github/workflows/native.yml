@@ -63,6 +63,7 @@ jobs:
           node tests/calculation_cache.cjs
           node tests/project_template.cjs
           node tests/draft_recovery.cjs
+          node tests/reference_limits.cjs
           node tests/profile_units.cjs
           node tests/training_export.cjs
           node tests/batch_queue.cjs

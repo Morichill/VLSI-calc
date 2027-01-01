@@ -11,7 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
-    'routes': ('historical', 'experimental_profiles', 'htii_route', 'oxidation_constraints'),
+    'routes': ('historical', 'experimental_profiles', 'reference_limits', 'htii_route', 'oxidation_constraints'),
     'electrical': ('electrical',),
     'parser': ('reader', 'writer', 'macro_records', 'macoff'),
     'watcom': ('fortran', 'status_records', 'status_lists'),

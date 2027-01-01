@@ -1,4 +1,6 @@
 const strings={
+REFPOINTS:'REFFIL допускает до 400 точек суммарно по всем кривым|REFFIL accepts up to 400 points across all curves|REFFIL 的全部曲线合计最多允许 400 个数据点',
+REFCURVES:'REFFIL допускает до 10 объявлений примесей, включая повторные|REFFIL accepts up to 10 element declarations, including repeats|REFFIL 最多允许 10 个元素声明，包含重复声明',
 invalidOxidationStep:'Расчёт остановлен. Модель окисления вернула некорректное число. Проверьте давление PRES и коэффициенты XMODEL.|Calculation stopped. The oxidation model returned an invalid number. Check pressure PRES and the XMODEL coefficients.|计算已停止。氧化模型返回了无效数值。请检查压力 PRES 和 XMODEL 系数。',
 oxidationTempDefault:'Последняя температура OXIDIZE, в начале 900 °C|Previous OXIDIZE temperature, initially 900 °C|上次 OXIDIZE 温度，初始值为 900 °C',
 sourceCount:'Пересчитано по источникам|Recalculated from sources|按实际源数量重新计算',
