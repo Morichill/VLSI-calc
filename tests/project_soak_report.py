@@ -71,6 +71,8 @@ def summarize(events):
     digests = set()
     detailed = 'features' in start
     idle_events = Counter()
+    injected_events = Counter()
+    system_events = Counter()
     event_cycles = []
     for i, row in enumerate(samples, 1):
         require(row['event'] == 'cycle' and row['cycle'] == i and
@@ -79,6 +81,10 @@ def summarize(events):
         if detailed:
             inside = check_window(row)
             idle_events.update(inside)
+            for event in row['events']:
+                if 'injected' in event:
+                    target = injected_events if event['injected'] else system_events
+                    target[event['event']] += 1
             if inside:
                 event_cycles.append(str(i))
         require(all(math.isfinite(row[key]) and row[key] >= 0 for key in METRICS),
@@ -134,6 +140,12 @@ def summarize(events):
             lines.append('Циклы с событиями во время замера — ' + ', '.join(event_cycles) + '.')
             lines.append('Совпадений с нагрузкой от 5% — ' + str(len(set(busy) & set(event_cycles))) + '.')
             lines.extend(f'- {event} — {n}' for event, n in sorted(idle_events.items()))
+        if 'transitionEvery' in start:
+            lines += ['', 'Учитываются события за весь прогон, включая интервалы между замерами.',
+                      f'Тестовые уведомления — {sum(injected_events.values())}.',
+                      f'Другие уведомления Electron — {sum(system_events.values())}.']
+            lines.extend(f'- Тест · {event} — {n}' for event, n in sorted(injected_events.items()))
+            lines.extend(f'- Electron · {event} — {n}' for event, n in sorted(system_events.items()))
     return '\n'.join(lines)
 
 

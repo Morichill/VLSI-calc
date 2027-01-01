@@ -79,20 +79,27 @@ function intervals(timeline) {
 }
 
 async function main() {
- const [exe, output, repeats='9', behavior='hide'] = process.argv.slice(2);
+ const [exe, output, repeats='9', behavior='hide', graphics='auto'] = process.argv.slice(2);
  assert(['hide','keep'].includes(behavior));
+ assert(['auto','software'].includes(graphics));
  const count = Number(repeats);
  assert(Number.isInteger(count) && count>=3 && count<=180 && count%3===0);
  const folder = path.resolve(output);
  await fs.mkdir(folder);
  const log = path.join(folder, 'transitions.jsonl');
  const write = row => fs.appendFile(log, JSON.stringify(row)+'\n');
- const app = await launchNative(path.resolve(exe), path.join(folder, 'profile'), playwright);
+ const flags = ['--vlsi-compact'];
+ if (graphics === 'software') flags.push('--vlsi-software');
+ const app = await launchNative(path.resolve(exe), path.join(folder, 'profile'), playwright, flags);
  try {
   const page = await app.firstWindow();
   await page.waitForFunction(()=>typeof current!=='undefined'&&!worker&&!!current,null,{polling:100});
   const version = await page.evaluate(async ()=>(await studioDesktop.captureDiagnostics()).version);
-  await write({event:'start', version, count, behavior, utc:new Date().toISOString()});
+  const features = await app.evaluate(({app})=>{
+   const {gpu_compositing, rasterization, webgl} = app.getGPUFeatureStatus();
+   return {gpu_compositing, rasterization, webgl};
+  });
+  await write({event:'start', version, count, behavior, graphics, features, utc:new Date().toISOString()});
   await delay(5000);
   const modes = ['control','window','lock'];
   for (let i=0; i<count; i++) {

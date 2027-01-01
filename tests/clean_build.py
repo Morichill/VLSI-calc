@@ -32,6 +32,7 @@ with TemporaryDirectory() as folder:
     run([sys.executable,'tests/test_icecrem_checks.py'],cwd=dest,check=True)
     run([sys.executable,'tests/test_project_soak_report.py'],cwd=dest,check=True)
     run([sys.executable,'tests/test_idle_summary.py'],cwd=dest,check=True)
+    run([sys.executable,'tests/test_lock_cpu_report.py'],cwd=dest,check=True)
     run(['node','--max-old-space-size=96','tests/macro_locations.cjs'],cwd=dest,check=True)
     run(['node','--max-old-space-size=96','tests/macro_archive.cjs'],cwd=dest,check=True)
     run(['node','tests/macro_action_audit.cjs'],cwd=dest,check=True)

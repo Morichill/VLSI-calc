@@ -27,6 +27,7 @@ async function run(){
   await emit('lock-screen');
   assert.equal(await win.evaluate(w=>w.isVisible()),true);
   await emit('lock-screen');
+  assert.equal(await page.evaluate(()=>window.draftWrites),1);
   const project=path.resolve(profile,'pending.vlsi');
   await fs.writeFile(project,JSON.stringify({
    format:'VLSI-Studio',version:1,name:'Deferred by session lock',active:0,

@@ -50,7 +50,9 @@ async function main(){
    graphics==='saved-software'?[]:['--vlsi-compact']):
   await playwright._electron.launch({executablePath:path.resolve(exe),args,timeout:90000});
  try{
-  await app.evaluate(({app,dialog,powerMonitor},file)=>{
+  await app.evaluate(({app,dialog,powerMonitor,powerSaveBlocker},{file,transitionEvery})=>{
+   // Keep the machine awake for the timed run without keeping the display on.
+   if(transitionEvery)powerSaveBlocker.start('prevent-app-suspension');
    dialog.showSaveDialog=async()=>({canceled:false,filePath:file});
    const log=globalThis.soakEvents=[];
    globalThis.soakSessionLocked=powerMonitor.getSystemIdleState(1)==='locked';
@@ -66,7 +68,7 @@ async function main(){
    app.on('child-process-gone',(_,details)=>add('child-process-gone',{
     type:details.type,reason:details.reason,exitCode:details.exitCode
    }));
-  },output);
+  },{file:output,transitionEvery});
   const page=await app.firstWindow();
   page.setDefaultTimeout(90000);
   const errors=[];
