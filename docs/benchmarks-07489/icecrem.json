@@ -10,132 +10,132 @@
   ],
   "originalSHA256": "40712351daa5246acd656a69aa6e28fa4da280dde9f7aa61fee9db0612bf18ae",
   "kernelTextSHA256": "bf12e1887628495493d576d840066118c65a9338df678ab633f4148729298e10",
-  "htmlSHA256": "0ea1da2658321437f44f8a1bdec0e62760376b253069f3a6e85d8dbf9f964bfc",
+  "htmlSHA256": "cf19dce7951ebbd095f5a2a0366c9439fad4a237dd0d283f90e9bf2ed848efca",
   "results": [
     {
       "check": "historical",
       "status": "passed",
-      "seconds": 15.969
+      "seconds": 46.64
     },
     {
       "check": "experimental_profiles",
       "status": "passed",
-      "seconds": 3.218
+      "seconds": 12.75
     },
     {
       "check": "reference_limits",
       "status": "passed",
-      "seconds": 9.375
+      "seconds": 21.5
     },
     {
       "check": "htii_route",
       "status": "passed",
-      "seconds": 6.922
+      "seconds": 15.328
     },
     {
       "check": "oxidation_constraints",
       "status": "passed",
-      "seconds": 9.156
+      "seconds": 21.829
     },
     {
       "check": "electrical",
       "status": "passed",
-      "seconds": 33.954
+      "seconds": 33.25
     },
     {
       "check": "reader",
       "status": "passed",
-      "seconds": 24.875
+      "seconds": 27.61
     },
     {
       "check": "writer",
       "status": "passed",
-      "seconds": 7.687
+      "seconds": 12.953
     },
     {
       "check": "macro_records",
       "status": "passed",
-      "seconds": 1.0
+      "seconds": 1.468
     },
     {
       "check": "macoff",
       "status": "passed",
-      "seconds": 1.156
+      "seconds": 1.532
     },
     {
       "check": "fortran",
       "status": "passed",
-      "seconds": 4.75
+      "seconds": 5.547
     },
     {
       "check": "status_records",
       "status": "passed",
-      "seconds": 17.875
+      "seconds": 21.046
     },
     {
       "check": "status_lists",
       "status": "passed",
-      "seconds": 3.032
+      "seconds": 3.422
     },
     {
       "check": "windows",
       "status": "passed",
-      "seconds": 1.328
+      "seconds": 1.438
     },
     {
       "check": "doc_window",
       "status": "passed",
-      "seconds": 2.375
+      "seconds": 2.515
     },
     {
       "check": "print_window",
       "status": "passed",
-      "seconds": 1.734
+      "seconds": 1.532
     },
     {
       "check": "binary_archive",
       "status": "passed",
-      "seconds": 6.375
+      "seconds": 5.797
     },
     {
       "check": "print_device",
       "status": "passed",
-      "seconds": 6.766
+      "seconds": 5.078
     },
     {
       "check": "print",
       "status": "passed",
-      "seconds": 19.515
+      "seconds": 13.312
     },
     {
       "check": "print_job",
       "status": "passed",
-      "seconds": 4.844
+      "seconds": 3.266
     },
     {
       "check": "print_viewport",
       "status": "passed",
-      "seconds": 2.578
+      "seconds": 13.64
     },
     {
       "check": "print_message",
       "status": "passed",
-      "seconds": 1.516
+      "seconds": 1.313
     },
     {
       "check": "vector",
       "status": "passed",
-      "seconds": 10.656
+      "seconds": 9.156
     },
     {
       "check": "plotter_sheet",
       "status": "passed",
-      "seconds": 28.594
+      "seconds": 12.906
     },
     {
       "check": "plotter_gdi",
       "status": "passed",
-      "seconds": 39.703
+      "seconds": 14.329
     }
   ]
 }
