@@ -1,0 +1,510 @@
+[
+  {
+    "version": "0.74.88",
+    "mode": "lock",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.014,
+    "excludedIntervals": 0,
+    "activeWallSeconds": 75.014,
+    "activeCpuSeconds": 0.266,
+    "activeMedianPctOfCore": 0.154,
+    "activeP95PctOfCore": 0.398,
+    "overallPeak": {
+      "interval": 29,
+      "elapsedMs": 996.27,
+      "cpuPctOfCore": 13.612,
+      "threadMsByEvent": {
+        "MajorGC": 19.72,
+        "V8.GCFinalizeMCReduceMemory": 19.51,
+        "V8.GC_MC_BACKGROUND_MARKING": 43.0
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 29,
+        "elapsedMs": 996.27,
+        "cpuPctOfCore": 13.612,
+        "threadMsByEvent": {
+          "MajorGC": 19.72,
+          "V8.GCFinalizeMCReduceMemory": 19.51,
+          "V8.GC_MC_BACKGROUND_MARKING": 43.0
+        }
+      }
+    ],
+    "cursorTasksThreadMs": null
+  },
+  {
+    "version": "0.74.88",
+    "mode": "control",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.013,
+    "excludedIntervals": 0,
+    "activeWallSeconds": 75.013,
+    "activeCpuSeconds": 0.205,
+    "activeMedianPctOfCore": 0.155,
+    "activeP95PctOfCore": 0.481,
+    "overallPeak": {
+      "interval": 29,
+      "elapsedMs": 998.42,
+      "cpuPctOfCore": 4.624,
+      "threadMsByEvent": {
+        "MajorGC": 4.3,
+        "V8.GCFinalizeMCReduceMemory": 4.24,
+        "V8.GC_MC_BACKGROUND_MARKING": 16.08
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 29,
+        "elapsedMs": 998.42,
+        "cpuPctOfCore": 4.624,
+        "threadMsByEvent": {
+          "MajorGC": 4.3,
+          "V8.GCFinalizeMCReduceMemory": 4.24,
+          "V8.GC_MC_BACKGROUND_MARKING": 16.08
+        }
+      },
+      {
+        "interval": 30,
+        "elapsedMs": 996.99,
+        "cpuPctOfCore": 3.427,
+        "threadMsByEvent": {
+          "MajorGC": 4.28,
+          "V8.GCFinalizeMCReduceMemory": 4.22,
+          "V8.GC_MC_BACKGROUND_MARKING": 12.07
+        }
+      }
+    ],
+    "cursorTasksThreadMs": null
+  },
+  {
+    "version": "0.74.88",
+    "mode": "pointer",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 74.998,
+    "excludedIntervals": 4,
+    "activeWallSeconds": 14.079,
+    "activeCpuSeconds": 8.548,
+    "activeMedianPctOfCore": 59.964,
+    "activeP95PctOfCore": 91.418,
+    "overallPeak": {
+      "interval": 10,
+      "elapsedMs": 1478.71,
+      "cpuPctOfCore": 91.418,
+      "threadMsByEvent": {
+        "EventDispatch": 361.28,
+        "Layout": 112.56,
+        "Paint": 533.81
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 30,
+        "elapsedMs": 1011.11,
+        "cpuPctOfCore": 4.617,
+        "threadMsByEvent": {
+          "MajorGC": 5.94,
+          "V8.GCFinalizeMCReduceMemory": 5.85,
+          "V8.GC_MC_BACKGROUND_MARKING": 13.7
+        }
+      },
+      {
+        "interval": 31,
+        "elapsedMs": 994.52,
+        "cpuPctOfCore": 3.661,
+        "threadMsByEvent": {
+          "MajorGC": 3.42,
+          "V8.GCFinalizeMCReduceMemory": 3.36,
+          "V8.GC_MC_BACKGROUND_MARKING": 14.43
+        }
+      }
+    ],
+    "cursorTasksThreadMs": {
+      "EventDispatch": 2228.08,
+      "Layout": 613.08,
+      "Paint": 3038.96
+    }
+  },
+  {
+    "version": "0.74.89",
+    "mode": "lock",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.018,
+    "excludedIntervals": 0,
+    "activeWallSeconds": 75.018,
+    "activeCpuSeconds": 0.314,
+    "activeMedianPctOfCore": 0.202,
+    "activeP95PctOfCore": 0.785,
+    "overallPeak": {
+      "interval": 28,
+      "elapsedMs": 1004.6,
+      "cpuPctOfCore": 7.582,
+      "threadMsByEvent": {
+        "MajorGC": 8.07,
+        "V8.GCFinalizeMCReduceMemory": 7.67,
+        "V8.GC_MC_BACKGROUND_MARKING": 16.87
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 28,
+        "elapsedMs": 1004.6,
+        "cpuPctOfCore": 7.582,
+        "threadMsByEvent": {
+          "MajorGC": 8.07,
+          "V8.GCFinalizeMCReduceMemory": 7.67,
+          "V8.GC_MC_BACKGROUND_MARKING": 16.87
+        }
+      },
+      {
+        "interval": 37,
+        "elapsedMs": 987.98,
+        "cpuPctOfCore": 5.156,
+        "threadMsByEvent": {
+          "MajorGC": 7.72,
+          "V8.GCFinalizeMCReduceMemory": 7.65,
+          "V8.GC_MC_BACKGROUND_MARKING": 17.13
+        }
+      }
+    ],
+    "cursorTasksThreadMs": null
+  },
+  {
+    "version": "0.74.89",
+    "mode": "control",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.013,
+    "excludedIntervals": 0,
+    "activeWallSeconds": 75.013,
+    "activeCpuSeconds": 0.273,
+    "activeMedianPctOfCore": 0.202,
+    "activeP95PctOfCore": 0.348,
+    "overallPeak": {
+      "interval": 28,
+      "elapsedMs": 989.48,
+      "cpuPctOfCore": 7.267,
+      "threadMsByEvent": {
+        "MajorGC": 9.94,
+        "V8.GCFinalizeMCReduceMemory": 9.82,
+        "V8.GC_MC_BACKGROUND_MARKING": 18.31
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 28,
+        "elapsedMs": 989.48,
+        "cpuPctOfCore": 7.267,
+        "threadMsByEvent": {
+          "MajorGC": 9.94,
+          "V8.GCFinalizeMCReduceMemory": 9.82,
+          "V8.GC_MC_BACKGROUND_MARKING": 18.31
+        }
+      },
+      {
+        "interval": 37,
+        "elapsedMs": 982.56,
+        "cpuPctOfCore": 4.671,
+        "threadMsByEvent": {
+          "MajorGC": 7.51,
+          "V8.GCFinalizeMCReduceMemory": 7.41,
+          "V8.GC_MC_BACKGROUND_MARKING": 15.1
+        }
+      }
+    ],
+    "cursorTasksThreadMs": null
+  },
+  {
+    "version": "0.74.89",
+    "mode": "pointer",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.018,
+    "excludedIntervals": 5,
+    "activeWallSeconds": 14.549,
+    "activeCpuSeconds": 11.066,
+    "activeMedianPctOfCore": 76.424,
+    "activeP95PctOfCore": 83.364,
+    "overallPeak": {
+      "interval": 9,
+      "elapsedMs": 1439.72,
+      "cpuPctOfCore": 83.364,
+      "threadMsByEvent": {
+        "EventDispatch": 27.84,
+        "Layout": 104.98,
+        "Paint": 481.66
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 31,
+        "elapsedMs": 1019.98,
+        "cpuPctOfCore": 8.76,
+        "threadMsByEvent": {
+          "EventDispatch": 0.24,
+          "Layout": 0.52,
+          "MajorGC": 12.33,
+          "Paint": 5.04,
+          "V8.GCFinalizeMCReduceMemory": 12.17,
+          "V8.GC_MC_BACKGROUND_MARKING": 21.0
+        }
+      },
+      {
+        "interval": 32,
+        "elapsedMs": 1002.18,
+        "cpuPctOfCore": 4.196,
+        "threadMsByEvent": {
+          "MajorGC": 3.9,
+          "V8.GCFinalizeMCReduceMemory": 3.84,
+          "V8.GC_MC_BACKGROUND_MARKING": 16.37
+        }
+      }
+    ],
+    "cursorTasksThreadMs": {
+      "EventDispatch": 186.56,
+      "Layout": 906.6,
+      "Paint": 4505.56
+    }
+  },
+  {
+    "version": "0.74.89",
+    "mode": "pointer",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.014,
+    "excludedIntervals": 4,
+    "activeWallSeconds": 13.411,
+    "activeCpuSeconds": 6.587,
+    "activeMedianPctOfCore": 46.421,
+    "activeP95PctOfCore": 67.086,
+    "overallPeak": {
+      "interval": 9,
+      "elapsedMs": 1361.49,
+      "cpuPctOfCore": 67.086,
+      "threadMsByEvent": {
+        "EventDispatch": 22.62,
+        "Layout": 82.98,
+        "Paint": 354.4
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 30,
+        "elapsedMs": 992.12,
+        "cpuPctOfCore": 4.888,
+        "threadMsByEvent": {
+          "MajorGC": 7.61,
+          "V8.GCFinalizeMCReduceMemory": 7.51,
+          "V8.GC_MC_BACKGROUND_MARKING": 14.2
+        }
+      },
+      {
+        "interval": 31,
+        "elapsedMs": 1001.52,
+        "cpuPctOfCore": 3.028,
+        "threadMsByEvent": {
+          "MajorGC": 2.05,
+          "V8.GCFinalizeMCReduceMemory": 2.0,
+          "V8.GC_MC_BACKGROUND_MARKING": 12.78
+        }
+      }
+    ],
+    "cursorTasksThreadMs": {
+      "EventDispatch": 152.24,
+      "Layout": 524.06,
+      "Paint": 2108.15
+    }
+  },
+  {
+    "version": "0.74.90",
+    "mode": "lock",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.014,
+    "excludedIntervals": 0,
+    "activeWallSeconds": 75.014,
+    "activeCpuSeconds": 0.215,
+    "activeMedianPctOfCore": 0.137,
+    "activeP95PctOfCore": 0.553,
+    "overallPeak": {
+      "interval": 29,
+      "elapsedMs": 998.12,
+      "cpuPctOfCore": 5.28,
+      "threadMsByEvent": {
+        "MajorGC": 5.69,
+        "V8.GCFinalizeMCReduceMemory": 5.51,
+        "V8.GC_MC_BACKGROUND_MARKING": 15.6
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 29,
+        "elapsedMs": 998.12,
+        "cpuPctOfCore": 5.28,
+        "threadMsByEvent": {
+          "MajorGC": 5.69,
+          "V8.GCFinalizeMCReduceMemory": 5.51,
+          "V8.GC_MC_BACKGROUND_MARKING": 15.6
+        }
+      },
+      {
+        "interval": 37,
+        "elapsedMs": 1002.8,
+        "cpuPctOfCore": 2.914,
+        "threadMsByEvent": {
+          "MajorGC": 5.06,
+          "V8.GCFinalizeMCReduceMemory": 5.01,
+          "V8.GC_MC_BACKGROUND_MARKING": 13.4
+        }
+      }
+    ],
+    "cursorTasksThreadMs": null
+  },
+  {
+    "version": "0.74.90",
+    "mode": "control",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.735,
+    "excludedIntervals": 0,
+    "activeWallSeconds": 75.735,
+    "activeCpuSeconds": 0.23,
+    "activeMedianPctOfCore": 0.148,
+    "activeP95PctOfCore": 0.473,
+    "overallPeak": {
+      "interval": 29,
+      "elapsedMs": 1014.49,
+      "cpuPctOfCore": 6.233,
+      "threadMsByEvent": {
+        "MajorGC": 10.34,
+        "V8.GCFinalizeMCReduceMemory": 10.17,
+        "V8.GC_MC_BACKGROUND_MARKING": 0.56
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 29,
+        "elapsedMs": 1014.49,
+        "cpuPctOfCore": 6.233,
+        "threadMsByEvent": {
+          "MajorGC": 10.34,
+          "V8.GCFinalizeMCReduceMemory": 10.17,
+          "V8.GC_MC_BACKGROUND_MARKING": 0.56
+        }
+      },
+      {
+        "interval": 45,
+        "elapsedMs": 1020.37,
+        "cpuPctOfCore": 4.079,
+        "threadMsByEvent": {
+          "MajorGC": 6.08,
+          "V8.GCFinalizeMCReduceMemory": 5.99,
+          "V8.GC_MC_BACKGROUND_MARKING": 15.19
+        }
+      }
+    ],
+    "cursorTasksThreadMs": null
+  },
+  {
+    "version": "0.74.90",
+    "mode": "pointer",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.011,
+    "excludedIntervals": 4,
+    "activeWallSeconds": 13.321,
+    "activeCpuSeconds": 2.996,
+    "activeMedianPctOfCore": 22.164,
+    "activeP95PctOfCore": 26.149,
+    "overallPeak": {
+      "interval": 18,
+      "elapsedMs": 1338.06,
+      "cpuPctOfCore": 26.149,
+      "threadMsByEvent": {
+        "EventDispatch": 13.45,
+        "Layout": 14.66,
+        "Paint": 105.65
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 37,
+        "elapsedMs": 1001.7,
+        "cpuPctOfCore": 8.062,
+        "threadMsByEvent": {
+          "MajorGC": 11.04,
+          "V8.GCFinalizeMCReduceMemory": 10.96,
+          "V8.GC_MC_BACKGROUND_MARKING": 15.4
+        }
+      },
+      {
+        "interval": 46,
+        "elapsedMs": 1001.97,
+        "cpuPctOfCore": 3.926,
+        "threadMsByEvent": {
+          "MajorGC": 4.5,
+          "V8.GCFinalizeMCReduceMemory": 4.45,
+          "V8.GC_MC_BACKGROUND_MARKING": 15.31
+        }
+      }
+    ],
+    "cursorTasksThreadMs": {
+      "EventDispatch": 124.79,
+      "Layout": 127.3,
+      "Paint": 737.49
+    }
+  },
+  {
+    "version": "0.74.90",
+    "mode": "pointer",
+    "graphics": "auto",
+    "intervals": 75,
+    "measuredSeconds": 75.002,
+    "excludedIntervals": 4,
+    "activeWallSeconds": 13.364,
+    "activeCpuSeconds": 2.71,
+    "activeMedianPctOfCore": 20.654,
+    "activeP95PctOfCore": 21.427,
+    "overallPeak": {
+      "interval": 10,
+      "elapsedMs": 1343.71,
+      "cpuPctOfCore": 21.427,
+      "threadMsByEvent": {
+        "EventDispatch": 12.32,
+        "Layout": 10.3,
+        "Paint": 75.33
+      }
+    },
+    "memoryReducerIntervals": [
+      {
+        "interval": 36,
+        "elapsedMs": 1003.72,
+        "cpuPctOfCore": 9.816,
+        "threadMsByEvent": {
+          "MajorGC": 16.62,
+          "V8.GCFinalizeMCReduceMemory": 16.53,
+          "V8.GC_MC_BACKGROUND_MARKING": 17.83
+        }
+      },
+      {
+        "interval": 45,
+        "elapsedMs": 1000.1,
+        "cpuPctOfCore": 4.062,
+        "threadMsByEvent": {
+          "MajorGC": 5.13,
+          "V8.GCFinalizeMCReduceMemory": 5.07,
+          "V8.GC_MC_BACKGROUND_MARKING": 14.79
+        }
+      }
+    ],
+    "cursorTasksThreadMs": {
+      "EventDispatch": 128.28,
+      "Layout": 98.17,
+      "Paint": 640.39
+    }
+  }
+]

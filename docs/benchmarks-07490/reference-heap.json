@@ -1,0 +1,37 @@
+[
+  {
+    "version": "0.74.90",
+    "before": 4483116,
+    "after": 4663660,
+    "extraBytes": 180544,
+    "firstReadMs": 0.6999999284744263
+  },
+  {
+    "version": "0.74.90",
+    "before": 4490268,
+    "after": 4670812,
+    "extraBytes": 180544,
+    "firstReadMs": 0.8999999761581421
+  },
+  {
+    "version": "0.74.90",
+    "before": 4483384,
+    "after": 4663928,
+    "extraBytes": 180544,
+    "firstReadMs": 0.7999999523162842
+  },
+  {
+    "version": "0.74.90",
+    "before": 4483328,
+    "after": 4663872,
+    "extraBytes": 180544,
+    "firstReadMs": 0.7000000476837158
+  },
+  {
+    "version": "0.74.90",
+    "before": 4483316,
+    "after": 4663860,
+    "extraBytes": 180544,
+    "firstReadMs": 1
+  }
+]
