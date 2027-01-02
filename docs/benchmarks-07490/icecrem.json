@@ -15,127 +15,127 @@
     {
       "check": "historical",
       "status": "passed",
-      "seconds": 23.375
+      "seconds": 13.5
     },
     {
       "check": "experimental_profiles",
       "status": "passed",
-      "seconds": 4.844
+      "seconds": 3.219
     },
     {
       "check": "reference_limits",
       "status": "passed",
-      "seconds": 11.781
+      "seconds": 6.75
     },
     {
       "check": "htii_route",
       "status": "passed",
-      "seconds": 7.953
+      "seconds": 5.687
     },
     {
       "check": "oxidation_constraints",
       "status": "passed",
-      "seconds": 8.313
+      "seconds": 7.188
     },
     {
       "check": "electrical",
       "status": "passed",
-      "seconds": 27.797
+      "seconds": 16.64
     },
     {
       "check": "reader",
       "status": "passed",
-      "seconds": 23.297
+      "seconds": 20.407
     },
     {
       "check": "writer",
       "status": "passed",
-      "seconds": 7.25
+      "seconds": 7.328
     },
     {
       "check": "macro_records",
       "status": "passed",
-      "seconds": 0.672
+      "seconds": 0.75
     },
     {
       "check": "macoff",
       "status": "passed",
-      "seconds": 0.75
+      "seconds": 0.812
     },
     {
       "check": "fortran",
       "status": "passed",
-      "seconds": 3.171
+      "seconds": 2.938
     },
     {
       "check": "status_records",
       "status": "passed",
-      "seconds": 15.422
+      "seconds": 12.406
     },
     {
       "check": "status_lists",
       "status": "passed",
-      "seconds": 2.86
+      "seconds": 2.063
     },
     {
       "check": "windows",
       "status": "passed",
-      "seconds": 1.187
+      "seconds": 0.875
     },
     {
       "check": "doc_window",
       "status": "passed",
-      "seconds": 2.266
+      "seconds": 2.0
     },
     {
       "check": "print_window",
       "status": "passed",
-      "seconds": 1.312
+      "seconds": 1.125
     },
     {
       "check": "binary_archive",
       "status": "passed",
-      "seconds": 5.563
+      "seconds": 4.859
     },
     {
       "check": "print_device",
       "status": "passed",
-      "seconds": 7.875
+      "seconds": 4.422
     },
     {
       "check": "print",
       "status": "passed",
-      "seconds": 14.828
+      "seconds": 12.39
     },
     {
       "check": "print_job",
       "status": "passed",
-      "seconds": 2.547
+      "seconds": 2.422
     },
     {
       "check": "print_viewport",
       "status": "passed",
-      "seconds": 17.156
+      "seconds": 19.157
     },
     {
       "check": "print_message",
       "status": "passed",
-      "seconds": 1.219
+      "seconds": 1.156
     },
     {
       "check": "vector",
       "status": "passed",
-      "seconds": 10.781
+      "seconds": 10.14
     },
     {
       "check": "plotter_sheet",
       "status": "passed",
-      "seconds": 16.219
+      "seconds": 12.375
     },
     {
       "check": "plotter_gdi",
       "status": "passed",
-      "seconds": 18.203
+      "seconds": 13.969
     }
   ]
 }

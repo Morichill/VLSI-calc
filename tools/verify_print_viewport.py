@@ -53,13 +53,13 @@ def trace(row, column, metrics, toolbar):
     return calls
 
 
-def scroll_trace(axis, request, position, thumb, control, reported):
+def scroll_trace(message, request, positions, thumb, control, reported):
     m = Machine()
     stack = 0xefe00
     m.w(SP, stack)
-    m.m.mem_write(stack+8, pack('<IIII', thumb, request, 0x114+axis, 42))
-    target = 0x7d8b8 if axis else 0x7d8b4
-    for address, value in [(0x7d8a0,80), (0x7d8a4,24), (0x7d8ac,17), (0x7d8b0,9), (target,position)]:
+    m.m.mem_write(stack+8, pack('<IIII', thumb, request, message, 42))
+    for address, value in [(0x7d8a0,80), (0x7d8a4,24), (0x7d8ac,17), (0x7d8b0,9),
+                           (0x7d8b4,positions[0]), (0x7d8b8,positions[1])]:
         m.put(address,value)
     m.m.mem_write(0x7d8bc,pack('<hhhhhh',13,0,0,0,3,8))
     m.m.mem_write(0x7d8dc,pack('<h',19))
@@ -76,17 +76,19 @@ def scroll_trace(axis, request, position, thumb, control, reported):
             elif name=='GETKEYSTATE':
                 result = 0x8000 if control else 0
             elif name=='GETSCROLLPOS':
-                result = reported
+                result = reported[args[1]]
+            elif name=='DEFMDICHILDPROC':
+                result = 0x4567
             calls.append((name,*args))
             m.ret(result,count)
         m.hook(name,capture)
 
     for name,count in [('GETCLIENTRECT',2),('GETKEYSTATE',1),('GETSCROLLPOS',2),
-                       ('SETSCROLLPOS',4),('INVALIDATERECT',3)]:
+                       ('SETSCROLLPOS',4),('INVALIDATERECT',3),('DEFMDICHILDPROC',4)]:
         hook(name,count)
-    m.run(sym['PRINTWNDPROC'],0x50e0 if axis else 0x515f)
-    assert m.r(SP)==stack and m.r(R[0])==0
-    return m.word(target),calls
+    m.run(sym['PRINTWNDPROC'],{0x100:0x4e65,0x114:0x515f,0x115:0x50e0}[message])
+    assert m.r(SP)==stack and m.r(R[0])==(0x4567 if message==0x100 else 0)
+    return (m.word(0x7d8b4),m.word(0x7d8b8)),calls
 
 
 def verify_scroll():
@@ -109,10 +111,36 @@ def verify_scroll():
             calls.append(('GETSCROLLPOS',42,axis))
             if not matching:
                 calls.extend([('SETSCROLLPOS',42,axis,expected,1),('INVALIDATERECT',42,0,1)])
-            actual = scroll_trace(axis,request,position,thumb|0xabcd0000,control,reported)
-            assert actual==(expected,calls),(axis,position,request,thumb,control,actual,expected,calls)
+            positions = (0,position) if axis else (position,0)
+            reports = (0,reported) if axis else (reported,0)
+            targets = (0,expected) if axis else (expected,0)
+            actual = scroll_trace(0x114+axis,request,positions,thumb|0xabcd0000,control,reports)
+            assert actual==(targets,calls),(axis,position,request,thumb,control,actual,targets,calls)
             cases += 1
     print(cases,'PRINTWNDPROC scroll dispatches matched')
+
+
+def verify_keyboard():
+    keys=(0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x41)
+    cases=list(product(keys,((0,0),(7,7),(63,15)),(False,True),(False,True)))
+    for key,(x,y),control,matching in cases:
+        horizontal = {0x23:63,0x24:0,0x25:max(0,x-1),0x27:min(63,x+1)}
+        vertical = {0x21:max(0,y-4),0x22:min(15,y+4),0x23:15 if control else y,
+                    0x24:0 if control else y,0x26:max(0,y-1),0x28:min(15,y+1)}
+        positions = (horizontal.get(key,x),vertical.get(key,y))
+        # Compare both scrollbars even if only one axis changed.
+        reported = positions if matching else (positions[0]+1,positions[1]+1)
+        calls = [('GETCLIENTRECT',42,'RECT')]
+        for axis,position in enumerate(positions):
+            if axis and key in (0x23,0x24):
+                calls.append(('GETKEYSTATE',0x11))
+            calls.append(('GETSCROLLPOS',42,axis))
+            if not matching:
+                calls.extend([('SETSCROLLPOS',42,axis,position,1),('INVALIDATERECT',42,0,1)])
+        calls.append(('DEFMDICHILDPROC',42,0x100,key,0x9abc0055))
+        actual = scroll_trace(0x100,key,(x,y),0x9abc0055,control,reported)
+        assert actual==(positions,calls),(key,x,y,control,matching,actual,positions,calls)
+    print(len(cases),'PRINTWNDPROC keyboard dispatches matched')
 
 
 def resize_trace(width, character_width, rows, visible_rows, top):
@@ -230,7 +258,7 @@ def action_trace(message, request, rows, buffer, dialog):
     payload = 0x9abc0055
     m.w(SP,stack)
     m.m.mem_write(stack+8,pack('<IIII',payload,0xdead0000|request,message,42))
-    for address,value in [(0x7d8a4,rows), (0x7d8a8,buffer), (0x7d820,dialog), (0x7d834,93|(91<<16))]:
+    for address,value in [(0x7d8a4,rows), (0x7d8a8,buffer), (0x7d820,dialog), (0x7d834,93|(91<<16)), (0x7d8aa,0x55440000)]:
         m.put(address,value)
     calls = []
 
@@ -249,14 +277,15 @@ def action_trace(message, request, rows, buffer, dialog):
                               ('GLOBALFREE',1,0),('DEFMDICHILDPROC',4,0x1234)]:
         hook(name,count,result)
     m.hook('PrintPrint_',print_job)
-    m.run(sym['PRINTWNDPROC'],0x4eb0 if message==0x111 else 0x4e65)
+    m.run(sym['PRINTWNDPROC'],{0x111:0x4eb0,2:0x5382}.get(message,0x4e65))
     assert m.r(SP)==stack
+    assert m.word(0x7d8aa)==(0x55440000|int(message==2))
     return (m.r(R[0]),m.word(0x7d8a4),calls)
 
 
 def verify_actions():
     actions=((0x111,0),(0x111,1),(0x111,2),(0x111,1501),(0x111,1502),
-             (0x102,ord('P')),(0x102,ord('p')),(0x102,ord('Q')),(0x10,0))
+             (0x102,ord('P')),(0x102,ord('p')),(0x102,ord('Q')),(0x10,0),(0x100,13),(2,0))
     cases=list(product(actions,(0,24,65536),((0,0),(31,71))))
     for (message,request),rows,(buffer,dialog) in cases:
         calls = []
@@ -266,18 +295,22 @@ def verify_actions():
             elif request==1501:
                 calls.append(('PrintPrint_',42,buffer,rows))
             expected = (0,rows,calls)
+        elif message==2:
+            expected = (0,rows,calls)
         else:
             if message==0x10:
                 calls.extend([('ENABLEWINDOW',91,1),('ENABLEWINDOW',dialog,1),
                               ('GLOBALLOCK',buffer),('GLOBALFREE',buffer),
                               ('_COVER_SENDMESSAGE',93,0x223,42,0)])
+            elif message==0x100:
+                calls.append(('_COVER_SENDMESSAGE',42,0x10,0,0))
             elif request in (ord('P'),ord('p')):
                 calls.append(('_COVER_SENDMESSAGE',42,0x111,1501,0))
             calls.append(('DEFMDICHILDPROC',42,message,request,0x9abc0055))
             expected = (0x1234,0 if message==0x10 else rows,calls)
         actual = action_trace(message,request,rows,buffer,dialog)
         assert actual==expected,(message,request,rows,buffer,dialog,actual,expected)
-    print(len(cases),'PRINTWNDPROC command, character and close dispatches matched')
+    print(len(cases),'PRINTWNDPROC command, character, close and destroy dispatches matched')
 
 
 if __name__=='__main__':
@@ -293,6 +326,7 @@ if __name__=='__main__':
         assert actual==expected,(row,column,height,leading,width,toolbar,actual,expected)
     print(len(cases),'PRINTWNDPROC paint traces matched')
     verify_scroll()
+    verify_keyboard()
     verify_resize()
     verify_create()
     verify_actions()
