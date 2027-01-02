@@ -10,7 +10,7 @@ const playwright = require(process.env.PLAYWRIGHT_PACKAGE || 'playwright');
 
 async function main() {
  const [exe, output, mode='lock', graphics='auto'] = process.argv.slice(2);
- assert(['lock','control','pointer','resize'].includes(mode));
+ assert(['lock','control','prefill','pointer','resize'].includes(mode));
  assert(['auto','software'].includes(graphics));
  const folder = path.resolve(output);
  await fs.mkdir(folder);
@@ -23,6 +23,13 @@ async function main() {
   const page = await app.firstWindow();
   await page.waitForFunction(()=>typeof current!=='undefined'&&!worker&&!!current,null,{polling:100});
   const version = await page.evaluate(async ()=>(await studioDesktop.captureDiagnostics()).version);
+  if(mode==='prefill'){
+   const tables=await page.evaluate(()=>{
+    for(const id of ['epiRef','oxidationRef','thermalRef','amorphDoses','impGrid','umodSamples'])legacyReference(id);
+    return legacyReferenceCache.size;
+   });
+   assert.equal(tables,6);
+  }
   const bounds = await page.locator('#canvas').boundingBox();
   assert(bounds?.width>200 && bounds?.height>150);
   cdp=await page.context().newCDPSession(page);

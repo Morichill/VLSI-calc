@@ -224,6 +224,62 @@ def verify_create():
     print(len(cases),'PRINTWNDPROC creation dispatches matched')
 
 
+def action_trace(message, request, rows, buffer, dialog):
+    m = Machine()
+    stack = 0xefe00
+    payload = 0x9abc0055
+    m.w(SP,stack)
+    m.m.mem_write(stack+8,pack('<IIII',payload,0xdead0000|request,message,42))
+    for address,value in [(0x7d8a4,rows), (0x7d8a8,buffer), (0x7d820,dialog), (0x7d834,93|(91<<16))]:
+        m.put(address,value)
+    calls = []
+
+    def hook(name,count,r=1):
+        def capture():
+            args = [m.word(m.r(SP)+4*j) for j in range(count,0,-1)]
+            calls.append((name,*args))
+            m.ret(r,count)
+        m.hook(name,capture)
+
+    def print_job():
+        calls.append(('PrintPrint_',*(m.r(reg) for reg in R[:3])))
+        m.ret()
+
+    for name,count,result in [('_COVER_SENDMESSAGE',4,1),('ENABLEWINDOW',2,1),('GLOBALLOCK',1,16<<16|0x8000),
+                              ('GLOBALFREE',1,0),('DEFMDICHILDPROC',4,0x1234)]:
+        hook(name,count,result)
+    m.hook('PrintPrint_',print_job)
+    m.run(sym['PRINTWNDPROC'],0x4eb0 if message==0x111 else 0x4e65)
+    assert m.r(SP)==stack
+    return (m.r(R[0]),m.word(0x7d8a4),calls)
+
+
+def verify_actions():
+    actions=((0x111,0),(0x111,1),(0x111,2),(0x111,1501),(0x111,1502),
+             (0x102,ord('P')),(0x102,ord('p')),(0x102,ord('Q')),(0x10,0))
+    cases=list(product(actions,(0,24,65536),((0,0),(31,71))))
+    for (message,request),rows,(buffer,dialog) in cases:
+        calls = []
+        if message==0x111:
+            if request==1:
+                calls.append(('_COVER_SENDMESSAGE',42,0x10,0,0))
+            elif request==1501:
+                calls.append(('PrintPrint_',42,buffer,rows))
+            expected = (0,rows,calls)
+        else:
+            if message==0x10:
+                calls.extend([('ENABLEWINDOW',91,1),('ENABLEWINDOW',dialog,1),
+                              ('GLOBALLOCK',buffer),('GLOBALFREE',buffer),
+                              ('_COVER_SENDMESSAGE',93,0x223,42,0)])
+            elif request in (ord('P'),ord('p')):
+                calls.append(('_COVER_SENDMESSAGE',42,0x111,1501,0))
+            calls.append(('DEFMDICHILDPROC',42,message,request,0x9abc0055))
+            expected = (0x1234,0 if message==0x10 else rows,calls)
+        actual = action_trace(message,request,rows,buffer,dialog)
+        assert actual==expected,(message,request,rows,buffer,dialog,actual,expected)
+    print(len(cases),'PRINTWNDPROC command, character and close dispatches matched')
+
+
 if __name__=='__main__':
     cases=list(product((0,1,3,5),(0,1,8,79),((9,0,5),(13,3,8)),(0,7,19)))
     for row,column,(height,leading,width),toolbar in cases:
@@ -239,3 +295,4 @@ if __name__=='__main__':
     verify_scroll()
     verify_resize()
     verify_create()
+    verify_actions()
