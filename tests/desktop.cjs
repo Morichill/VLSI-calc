@@ -15,6 +15,24 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     assert.equal(await page.evaluate(()=>typeof require),'undefined');
     assert(await app.evaluate(({app})=>app.isPackaged));
     assert(await page.evaluate(()=>compactMode&&result.frameLimit===2048));
+    assert.equal(await page.evaluate(()=>legacyReferenceCache.size),0);
+    await page.locator('#canvas svg').waitFor();
+    const pointer=await page.evaluate(async () => {
+      const canvas=$('canvas'),cursor=$('cursor'),tip=$('tip');
+      const rect=canvas.getBoundingClientRect();
+      const lastX=Math.round(rect.width*.55);
+      const clientY=rect.top+rect.height/2;
+      for(let i=0;i<100;i++)canvas.dispatchEvent(new PointerEvent('pointermove',{
+        clientX:rect.left+lastX+(i-99)/4,clientY
+      }));
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      const x=new DOMMatrixReadOnly(getComputedStyle(cursor).transform).m41;
+      const visible=!cursor.hidden&&!tip.hidden&&tip.textContent.trim().length>0;
+      canvas.dispatchEvent(new PointerEvent('pointerleave'));
+      return {visible,atLastPoint:Math.abs(x-lastX)<1,cleared:cursor.hidden&&tip.hidden,
+        outsideSvg:canvas.querySelector('#cursor')===null};
+    });
+    assert.deepEqual(pointer,{visible:true,atLastPoint:true,cleared:true,outsideSvg:true});
     console.log('Working sets KiB',await app.evaluate(({app})=>app.getAppMetrics().map(x=>[x.type,x.memory.workingSetSize])));
     if(process.argv.includes('--idle'))await require('./idle.cjs').measureIdle(app,'after-project-open');
     await page.click('#services');
@@ -60,6 +78,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await page.click('#close');
     await page.click('#implants');
     await page.click('#rangesLab');
+    assert(await page.evaluate(()=>legacyReferenceCache.has('impGrid')));
     assert(await page.isEnabled('#sheetJSON'));
     assert((await page.innerText('#sheetResult')).includes('0.2683'));
     await page.click('#ionFlightLab');
