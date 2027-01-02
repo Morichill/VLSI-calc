@@ -100,8 +100,8 @@ $('dialog').addEventListener('keydown',keepDialogFocus);
 function pauseMotion(){
   $('content').querySelector('[data-motion]')?.dispatchEvent(new Event('pause-motion'));
 }
-window.studioDesktop?.onPauseMotion?.(locked=>{pauseMotion();if(locked)saveDraft()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseMotion()});
+window.studioDesktop?.onPauseMotion?.(locked=>{pauseMotion();if(locked){clearChartPointer();saveDraft()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pauseMotion();clearChartPointer()}});
 // Release resources when a sheet is closed or replaced.
 function dialogLifetime(root,dispose,modal=$('dialog')){
   const watcher=new MutationObserver(()=>{if(!root.isConnected||!modal.open)stop()});

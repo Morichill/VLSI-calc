@@ -52,9 +52,34 @@ function series(plots,q=$('quantity').value){
   }
   return items;
 }
+let chartPointerFrame=0;
+function clearChartPointer(){
+  if(chartPointerFrame)cancelAnimationFrame(chartPointerFrame);
+  chartPointerFrame=0;
+  $('tip').hidden=true;
+  $('cursor')?.removeAttribute('d');
+}
+
+function profileCursorIndex(xs,depth,ordered){
+  if(!ordered)return xs.reduce((best,value,i)=>Math.abs(value-depth)<Math.abs(xs[best]-depth)?i:best,0);
+  const firstAtLeast=value=>{
+    let start=0,end=xs.length;
+    while(start<end){
+      const mid=(start+end)>>>1;
+      if(xs[mid]<value)start=mid+1;else end=mid;
+    }
+    return start;
+  };
+  const next=firstAtLeast(depth);
+  if(next===0||next<xs.length&&xs[next]-depth<depth-xs[next-1])return next;
+  // Match the first point on ties, including repeated layer boundaries.
+  return firstAtLeast(xs[next-1]);
+}
+
 function draw(){
   const canvas=$('canvas'),plots=selected();
-  current=plots.at(-1);$('tip').hidden=true;
+  clearChartPointer();
+  current=plots.at(-1);
   $('view').innerHTML=icon(table?'PLOT':'table');$('view').title=tr(table?'chart':'table');
   $('scale').disabled=['charge','phi'].includes($('quantity').value);
   if($('scale').disabled)log=false;
@@ -163,21 +188,34 @@ function draw(){
   canvas.innerHTML=svg+'</g><path id="cursor" stroke="#8596af" stroke-dasharray="4 3"/></svg>';
   bindNodeMarker(canvas,plots,frame);
   if(access.labels!==100)for(const el of canvas.querySelectorAll('svg text'))el.style.fontSize=(Number(el.getAttribute('font-size'))*access.labels/100)+'px';
-  canvas.onpointerleave=()=>{$('tip').hidden=true;$('cursor')?.removeAttribute('d')};
+  const hover=visible.map(s=>({series:s,dx:offset(s),ordered:s.x.every((x,i)=>!i||x>=s.x[i-1])}));
+  let point,lastMarkup;
+  canvas.onpointerleave=clearChartPointer;
   canvas.onpointermove=e=>{
-    if(!$('cursor'))return;
-    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
-    if(x<l||x>right||y<top||y>bottom)return canvas.onpointerleave();
-    const depth=depthAt(x);
-    $('cursor').setAttribute('d','M'+x+' '+top+'V'+bottom);
-    const tip=$('tip');
-    tip.innerHTML=fmt(depth*factor,5)+' '+xUnit+visible.map(s=>{
-      const d=depth-offset(s);
-      if(d<s.x[s.first||0]||d>s.x.at(-1))return '';
-      const i=s.x.reduce((best,v,j)=>Math.abs(v-d)<Math.abs(s.x[best]-d)?j:best,0);
-      return '<br>'+esc(s.name)+' &nbsp; <b>'+(s.y[i]==null?'—':exp(s.y[i]))+'</b>'
-    }).join('');
-    tip.hidden=false;tip.style.left=Math.max(0,x+tip.offsetWidth+20>w?x-tip.offsetWidth-12:x+12)+'px';tip.style.top=Math.max(0,Math.min(h-tip.offsetHeight,y-20))+'px';
+    if(document.hidden||!$('cursor'))return;
+    point={clientX:e.clientX,clientY:e.clientY};
+    if(chartPointerFrame)return;
+    chartPointerFrame=requestAnimationFrame(()=>{
+      chartPointerFrame=0;
+      const cursor=$('cursor');
+      if(document.hidden||!cursor)return;
+      const rect=canvas.getBoundingClientRect(),x=point.clientX-rect.left,y=point.clientY-rect.top;
+      if(x<l||x>right||y<top||y>bottom)return clearChartPointer();
+      const depth=depthAt(x);
+      cursor.setAttribute('d','M'+x+' '+top+'V'+bottom);
+      const tip=$('tip');
+      const markup=fmt(depth*factor,5)+' '+xUnit+hover.map(({series:s,dx,ordered})=>{
+        const d=depth-dx;
+        if(d<s.x[s.first||0]||d>s.x.at(-1))return '';
+        const i=profileCursorIndex(s.x,d,ordered);
+        return '<br>'+esc(s.name)+' &nbsp; <b>'+(s.y[i]==null?'—':exp(s.y[i]))+'</b>';
+      }).join('');
+      if(markup!==lastMarkup){tip.innerHTML=markup;lastMarkup=markup}
+      tip.hidden=false;
+      const width=tip.offsetWidth,height=tip.offsetHeight;
+      tip.style.left=Math.max(0,x+width+20>w?x-width-12:x+12)+'px';
+      tip.style.top=Math.max(0,Math.min(h-height,y-20))+'px';
+    });
   };
 }
 $('scale').onclick=()=>{log=!log;draw()};
