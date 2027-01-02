@@ -28,11 +28,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
       await new Promise(resolve=>requestAnimationFrame(resolve));
       const x=new DOMMatrixReadOnly(getComputedStyle(cursor).transform).m41;
       const visible=!cursor.hidden&&!tip.hidden&&tip.textContent.trim().length>0;
+      canvas.dispatchEvent(new PointerEvent('pointermove',{clientX:rect.left+lastX+3,clientY}));
+      const pending=!!(chartPointerFrame||chartPointerDelay);
       canvas.dispatchEvent(new PointerEvent('pointerleave'));
-      return {visible,atLastPoint:Math.abs(x-lastX)<1,cleared:cursor.hidden&&tip.hidden,
+      await new Promise(resolve=>setTimeout(resolve,55));
+      return {visible,atLastPoint:Math.abs(x-lastX)<1,pending,
+        cleared:cursor.hidden&&tip.hidden&&!chartPointerFrame&&!chartPointerDelay,
         outsideSvg:canvas.querySelector('#cursor')===null};
     });
-    assert.deepEqual(pointer,{visible:true,atLastPoint:true,cleared:true,outsideSvg:true});
+    assert.deepEqual(pointer,{visible:true,atLastPoint:true,pending:true,cleared:true,outsideSvg:true});
     console.log('Working sets KiB',await app.evaluate(({app})=>app.getAppMetrics().map(x=>[x.type,x.memory.workingSetSize])));
     if(process.argv.includes('--idle'))await require('./idle.cjs').measureIdle(app,'after-project-open');
     await page.click('#services');
