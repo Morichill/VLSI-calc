@@ -64,6 +64,10 @@ async function run(){
     if(name!=='section')assert(seen.size>0,name+' did not start a worker');
     p.samples.push(await sample(cycle,name,'open'));
     await page.click('#close');
+    // Chromium dispatches the close event asynchronously. Wait for the
+    // application's teardown before collecting and measuring DOM objects.
+    await page.waitForFunction(()=>!$('dialog').open&&!$('content').firstElementChild,
+     null,{polling:20,timeout:4000});
     const deadline=performance.now()+4000;
     const retained=()=>page.workers().filter(worker=>!baseline.has(worker));
     while(retained().length&&performance.now()<deadline)await delay(30);
