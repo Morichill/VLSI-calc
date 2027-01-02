@@ -31,7 +31,10 @@ with studio() as page:
     pointer = page.evaluate("""async () => {
         const canvas=$('canvas'), tip=$('tip'), cursor=$('cursor');
         const rect=canvas.getBoundingClientRect();
-        const bounds=cursor.ownerSVGElement.viewBox.baseVal;
+        const graph=canvas.querySelector('svg'),bounds=graph.viewBox.baseVal;
+        let svgMutations=0;
+        const history=new MutationObserver(records=>svgMutations+=records.length);
+        history.observe(graph,{subtree:true,attributes:true,childList:true});
         let reads=0;
         const read=canvas.getBoundingClientRect.bind(canvas);
         canvas.getBoundingClientRect=()=>{reads++;return read()};
@@ -42,12 +45,14 @@ with studio() as page:
         try{
             for(let i=0;i<100;i++)move(150+i);
             await afterFrame();
-            const collected={reads,visible:!tip.hidden,lastX:Number(cursor.getAttribute('d')?.match(/^M([\\d.]+)/)?.[1])};
+            const filled=!tip.hidden&&tip.textContent.trim().length>0;
+            const collected={reads,filled,graphUnchanged:svgMutations+history.takeRecords().length===0,
+                lastX:new DOMMatrixReadOnly(getComputedStyle(cursor).transform).m41};
             move(270);
             canvas.dispatchEvent(new PointerEvent('pointerleave'));
             await afterFrame();
-            return {...collected,cleared:tip.hidden&&!cursor.hasAttribute('d')&&reads===1};
-        } finally {delete canvas.getBoundingClientRect;}
+            return {...collected,cleared:tip.hidden&&cursor.hidden&&reads===1};
+        } finally {history.disconnect();delete canvas.getBoundingClientRect;}
     }""")
-    assert pointer == {'reads': 1, 'visible': True, 'lastX': 249, 'cleared': True}, pointer
+    assert pointer == {'reads': 1, 'filled': True, 'graphUnchanged': True, 'lastX': 249, 'cleared': True}, pointer
 print('Six deferred reference tables and profile cursor frame coalescing verified')

@@ -429,7 +429,6 @@ window.addEventListener('afterprint',()=>{document.body.classList.remove('printS
 function printSetup(){
   const s=printSettings;
   const chart=$('graphs').hidden?null:$('canvas').querySelector('svg')?.cloneNode(true);
-  chart?.querySelector('#cursor')?.remove();
   const parts=Object.create(null);
   if(chart){
     const r=current;

@@ -66,7 +66,8 @@ async function main() {
     await cdp.send('Tracing.end');
     const [{stream,dataLossOccurred}]=await done;
     assert(stream&&!dataLossOccurred,'Trace was incomplete');
-    const file=await fs.open(trace,'wx');
+    const partial=trace+'.partial';
+    const file=await fs.open(partial,'wx');
     let bytes=0;
     try {
      let eof;
@@ -79,6 +80,7 @@ async function main() {
       eof=part.eof;
      }while(!eof);
     } finally {await file.close();await cdp.send('IO.close',{handle:stream});}
+    await fs.rename(partial,trace);
    }
   }
   finally {await app.close();}

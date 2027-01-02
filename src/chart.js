@@ -52,12 +52,13 @@ function series(plots,q=$('quantity').value){
   }
   return items;
 }
-let chartPointerFrame=0;
+let chartPointerFrame=0,chartPointerDelay=0;
 function clearChartPointer(){
   if(chartPointerFrame)cancelAnimationFrame(chartPointerFrame);
-  chartPointerFrame=0;
+  if(chartPointerDelay)clearTimeout(chartPointerDelay);
+  chartPointerFrame=chartPointerDelay=0;
   $('tip').hidden=true;
-  $('cursor')?.removeAttribute('d');
+  $('cursor').hidden=true;
 }
 
 function profileCursorIndex(xs,depth,ordered){
@@ -79,6 +80,7 @@ function profileCursorIndex(xs,depth,ordered){
 function draw(){
   const canvas=$('canvas'),plots=selected();
   clearChartPointer();
+  canvas.onpointermove=null;
   current=plots.at(-1);
   $('view').innerHTML=icon(table?'PLOT':'table');$('view').title=tr(table?'chart':'table');
   $('scale').disabled=['charge','phi'].includes($('quantity').value);
@@ -185,37 +187,47 @@ function draw(){
     }
   }
   if(profileOptions.endNames)svg+=profileLabels(ends,top,bottom,right);
-  canvas.innerHTML=svg+'</g><path id="cursor" stroke="#8596af" stroke-dasharray="4 3"/></svg>';
+  canvas.innerHTML=svg+'</g></svg>';
   bindNodeMarker(canvas,plots,frame);
   if(access.labels!==100)for(const el of canvas.querySelectorAll('svg text'))el.style.fontSize=(Number(el.getAttribute('font-size'))*access.labels/100)+'px';
   const hover=visible.map(s=>({series:s,dx:offset(s),ordered:s.x.every((x,i)=>!i||x>=s.x[i-1])}));
-  let point,lastMarkup;
+  const cursor=$('cursor'),tip=$('tip');
+  cursor.style.top=top+'px';cursor.style.height=height+'px';
+  let clientX,clientY,lastMarkup,lastPaint=-Infinity;
+  function paintPointer(){
+    chartPointerFrame=0;
+    if(document.hidden)return;
+    const rect=canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top;
+    if(x<l||x>right||y<top||y>bottom)return clearChartPointer();
+    const depth=depthAt(x);
+    cursor.style.transform='translate3d('+x+'px,0,0)';
+    cursor.hidden=false;
+    const markup=fmt(depth*factor,5)+' '+xUnit+hover.map(({series:s,dx,ordered})=>{
+      const d=depth-dx;
+      if(d<s.x[s.first||0]||d>s.x.at(-1))return '';
+      const i=profileCursorIndex(s.x,d,ordered);
+      return '<br>'+esc(s.name)+' &nbsp; <b>'+(s.y[i]==null?'—':exp(s.y[i]))+'</b>';
+    }).join('');
+    if(markup!==lastMarkup){tip.innerHTML=markup;lastMarkup=markup}
+    tip.hidden=false;
+    const width=tip.offsetWidth,height=tip.offsetHeight;
+    const left=Math.max(0,x+width+20>w?x-width-12:x+12);
+    const above=Math.max(0,Math.min(h-height,y-20));
+    tip.style.transform='translate3d('+left+'px,'+above+'px,0)';
+    lastPaint=performance.now();
+  }
   canvas.onpointerleave=clearChartPointer;
   canvas.onpointermove=e=>{
-    if(document.hidden||!$('cursor'))return;
-    point={clientX:e.clientX,clientY:e.clientY};
-    if(chartPointerFrame)return;
-    chartPointerFrame=requestAnimationFrame(()=>{
-      chartPointerFrame=0;
-      const cursor=$('cursor');
-      if(document.hidden||!cursor)return;
-      const rect=canvas.getBoundingClientRect(),x=point.clientX-rect.left,y=point.clientY-rect.top;
-      if(x<l||x>right||y<top||y>bottom)return clearChartPointer();
-      const depth=depthAt(x);
-      cursor.setAttribute('d','M'+x+' '+top+'V'+bottom);
-      const tip=$('tip');
-      const markup=fmt(depth*factor,5)+' '+xUnit+hover.map(({series:s,dx,ordered})=>{
-        const d=depth-dx;
-        if(d<s.x[s.first||0]||d>s.x.at(-1))return '';
-        const i=profileCursorIndex(s.x,d,ordered);
-        return '<br>'+esc(s.name)+' &nbsp; <b>'+(s.y[i]==null?'—':exp(s.y[i]))+'</b>';
-      }).join('');
-      if(markup!==lastMarkup){tip.innerHTML=markup;lastMarkup=markup}
-      tip.hidden=false;
-      const width=tip.offsetWidth,height=tip.offsetHeight;
-      tip.style.left=Math.max(0,x+width+20>w?x-width-12:x+12)+'px';
-      tip.style.top=Math.max(0,Math.min(h-height,y-20))+'px';
-    });
+    if(document.hidden)return;
+    clientX=e.clientX;clientY=e.clientY;
+    if(chartPointerFrame||chartPointerDelay)return;
+    const wait=compactMode?40-(performance.now()-lastPaint):0;
+    if(wait>0){
+      chartPointerDelay=setTimeout(()=>{
+        chartPointerDelay=0;
+        chartPointerFrame=requestAnimationFrame(paintPointer);
+      },wait);
+    }else chartPointerFrame=requestAnimationFrame(paintPointer);
   };
 }
 $('scale').onclick=()=>{log=!log;draw()};
@@ -277,7 +289,6 @@ $('export').onclick=()=>{
    [labText('Потоковый экспорт CSV / TSV|Stream CSV / TSV|流式导出 CSV / TSV'),()=>showProfileStream(stem,result.plots),true]];
   if($('canvas').querySelector('svg'))actions.push(['SVG · '+tr('svg'),()=>{
     const svg=$('canvas').firstElementChild.cloneNode(true);
-    svg.querySelector('#cursor')?.remove();
     const h=+svg.getAttribute('height'), w=+svg.getAttribute('width');
     const items=series(selected()).filter(s=>!hidden.has(s.key));
     const height=h+items.length*20+16;
