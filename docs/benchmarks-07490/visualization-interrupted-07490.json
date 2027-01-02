@@ -1,0 +1,2459 @@
+{
+  "format": "VLSI.visualization-soak-report/1",
+  "conditions": {
+    "format": "VLSI.visualization-soak/1",
+    "source": {
+      "kind": "desktop",
+      "revision": "d37b676b12654a52c45bc3f4622c5f686293ddb7"
+    },
+    "cyclePeriodMs": 40000,
+    "warmupCycles": 3,
+    "windows": [
+      "mesh",
+      "pareto",
+      "section"
+    ],
+    "samplePoints": [
+      "before",
+      "open",
+      "closed"
+    ],
+    "limits": {
+      "growthMiB": 64,
+      "growthNodes": 100
+    },
+    "samples": [
+      {
+        "cycle": 1,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 10.285699999999906,
+        "privateMiB": 234.21875,
+        "domNodes": 3620,
+        "workers": 0
+      },
+      {
+        "cycle": 1,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 4302.0463,
+        "privateMiB": 393.3828125,
+        "domNodes": 5725,
+        "workers": 1
+      },
+      {
+        "cycle": 1,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 7126.869299999999,
+        "privateMiB": 380.54296875,
+        "domNodes": 1740,
+        "workers": 0
+      },
+      {
+        "cycle": 1,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 7130.257500000001,
+        "privateMiB": 380.54296875,
+        "domNodes": 1740,
+        "workers": 0
+      },
+      {
+        "cycle": 1,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 11175.230899999999,
+        "privateMiB": 376.37890625,
+        "domNodes": 4397,
+        "workers": 1
+      },
+      {
+        "cycle": 1,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 14160.0163,
+        "privateMiB": 388.03515625,
+        "domNodes": 1742,
+        "workers": 0
+      },
+      {
+        "cycle": 1,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 14162.738699999998,
+        "privateMiB": 388.03515625,
+        "domNodes": 1742,
+        "workers": 0
+      },
+      {
+        "cycle": 1,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 18213.5046,
+        "privateMiB": 390.1484375,
+        "domNodes": 3252,
+        "workers": 0
+      },
+      {
+        "cycle": 1,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 21230.9234,
+        "privateMiB": 393.90625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 40011.8224,
+        "privateMiB": 258.22265625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 43284.373999999996,
+        "privateMiB": 302.39453125,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 2,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 46091.268599999996,
+        "privateMiB": 306.80078125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 46093.8462,
+        "privateMiB": 306.80078125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 50148.0962,
+        "privateMiB": 315.3828125,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 2,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 53163.959899999994,
+        "privateMiB": 315.16015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 53167.01839999999,
+        "privateMiB": 315.16015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 57196.372299999995,
+        "privateMiB": 393.703125,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 2,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 60223.0156,
+        "privateMiB": 416.6171875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 80018.10339999999,
+        "privateMiB": 364.87109375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 83286.00779999999,
+        "privateMiB": 395.48828125,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 3,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 86098.04759999999,
+        "privateMiB": 386.484375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 86100.10979999999,
+        "privateMiB": 386.484375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 90160.69559999999,
+        "privateMiB": 321.80078125,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 3,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 93175.4483,
+        "privateMiB": 310.83203125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 93177.8198,
+        "privateMiB": 310.83203125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 97221.4473,
+        "privateMiB": 394.984375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 3,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 100271.7625,
+        "privateMiB": 393.65625,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 120015.4715,
+        "privateMiB": 369.16796875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 123303.5327,
+        "privateMiB": 399.6640625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 4,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 126141.94099999999,
+        "privateMiB": 390.109375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 126143.6218,
+        "privateMiB": 390.109375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 130182.4357,
+        "privateMiB": 312.73046875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 4,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 133216.4251,
+        "privateMiB": 306.05078125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 133218.4363,
+        "privateMiB": 306.05078125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 137259.2696,
+        "privateMiB": 387.52734375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 4,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 140299.7583,
+        "privateMiB": 388.078125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 160004.6191,
+        "privateMiB": 249.44921875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 163280.395,
+        "privateMiB": 296.671875,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 5,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 166074.394,
+        "privateMiB": 302.7890625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 166078.1203,
+        "privateMiB": 302.7890625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 170150.3328,
+        "privateMiB": 310.875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 5,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 173148.0197,
+        "privateMiB": 306.59765625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 173150.6632,
+        "privateMiB": 306.59765625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 177182.9045,
+        "privateMiB": 402.48828125,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 5,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 180218.675,
+        "privateMiB": 403.01953125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 200012.44269999999,
+        "privateMiB": 371.53125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 203284.6754,
+        "privateMiB": 400.75,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 6,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 206100.6194,
+        "privateMiB": 403.87890625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 206102.8139,
+        "privateMiB": 403.87890625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 210165.9118,
+        "privateMiB": 406.46875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 6,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 213187.6284,
+        "privateMiB": 395.25,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 213189.5617,
+        "privateMiB": 395.25,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 217239.1001,
+        "privateMiB": 399.671875,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 6,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 220309.86549999999,
+        "privateMiB": 392.265625,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 240007.1319,
+        "privateMiB": 375.98828125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 243267.97149999999,
+        "privateMiB": 404.86328125,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 7,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 246088.1458,
+        "privateMiB": 393.75,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 246090.5047,
+        "privateMiB": 393.75,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 250152.7168,
+        "privateMiB": 314.41796875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 7,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 253175.359,
+        "privateMiB": 308.828125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 253177.183,
+        "privateMiB": 308.83203125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 257212.7902,
+        "privateMiB": 390.3203125,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 7,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 260267.0451,
+        "privateMiB": 389.85546875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 280005.4535,
+        "privateMiB": 250.7734375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 283264.6838,
+        "privateMiB": 299.65234375,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 8,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 286117.8041,
+        "privateMiB": 305.09375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 286119.979,
+        "privateMiB": 305.09375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 290158.4072,
+        "privateMiB": 312.61328125,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 8,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 293171.1194,
+        "privateMiB": 306.60546875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 293173.6575,
+        "privateMiB": 306.60546875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 297228.0601,
+        "privateMiB": 389.44921875,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 8,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 300289.0803,
+        "privateMiB": 389.7421875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 320005.768,
+        "privateMiB": 376.26953125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 323282.19,
+        "privateMiB": 405.44140625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 9,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 326127.2162,
+        "privateMiB": 314.41796875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 326128.9686,
+        "privateMiB": 314.41796875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 330176.4786,
+        "privateMiB": 315.91796875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 9,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 333197.547,
+        "privateMiB": 305.41015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 333199.8553,
+        "privateMiB": 305.41015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 337249.5033,
+        "privateMiB": 390.5625,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 9,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 340318.1691,
+        "privateMiB": 389.37109375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 360014.9139,
+        "privateMiB": 376.484375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 363299.1775,
+        "privateMiB": 406.25390625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 10,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 366128.6048,
+        "privateMiB": 398.16796875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 366130.5441,
+        "privateMiB": 398.16796875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 370202.1104,
+        "privateMiB": 316.24609375,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 10,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 373219.2887,
+        "privateMiB": 311.1015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 373221.4303,
+        "privateMiB": 311.3515625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 377261.9793,
+        "privateMiB": 392.74609375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 10,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 380304.632,
+        "privateMiB": 391.296875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 400006.8528,
+        "privateMiB": 252.5234375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 403289.4452,
+        "privateMiB": 300.59765625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 11,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 406130.1388,
+        "privateMiB": 305.9453125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 406131.8483,
+        "privateMiB": 306.015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 410164.647,
+        "privateMiB": 314.1171875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 11,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 413189.1433,
+        "privateMiB": 307.234375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 413190.86329999997,
+        "privateMiB": 307.234375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 417241.872,
+        "privateMiB": 391.109375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 11,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 420288.869,
+        "privateMiB": 393.37109375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 440013.8333,
+        "privateMiB": 377.234375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 443296.3402,
+        "privateMiB": 405.87109375,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 12,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 446114.6748,
+        "privateMiB": 399.58984375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 446116.7253,
+        "privateMiB": 399.58984375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 450189.3328,
+        "privateMiB": 318.90625,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 12,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 453224.6601,
+        "privateMiB": 307.99609375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 453226.3732,
+        "privateMiB": 307.99609375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 457263.9293,
+        "privateMiB": 401.00390625,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 12,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 460308.205,
+        "privateMiB": 394.046875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 480011.5709,
+        "privateMiB": 374.9296875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 483284.3581,
+        "privateMiB": 403.57421875,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 13,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 486105.1953,
+        "privateMiB": 402.24609375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 486107.6271,
+        "privateMiB": 402.24609375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 490156.9639,
+        "privateMiB": 325.4375,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 13,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 493170.5654,
+        "privateMiB": 316.41796875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 493172.2166,
+        "privateMiB": 316.41796875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 497220.1631,
+        "privateMiB": 393.88671875,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 13,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 500267.3632,
+        "privateMiB": 392.55859375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 520004.0514,
+        "privateMiB": 255.03515625,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 523279.9446,
+        "privateMiB": 302.4140625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 14,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 526121.1277000001,
+        "privateMiB": 307.80078125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 526123.8831000001,
+        "privateMiB": 307.80078125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 530161.6886000001,
+        "privateMiB": 316.01953125,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 14,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 533178.1584000001,
+        "privateMiB": 313.48828125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 533180.3504000001,
+        "privateMiB": 313.48828125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 537232.4492,
+        "privateMiB": 393.609375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 14,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 540277.2754,
+        "privateMiB": 395.48046875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 560009.2846,
+        "privateMiB": 379.96875,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 563287.177,
+        "privateMiB": 408.02734375,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 15,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 566099.5306,
+        "privateMiB": 317.87109375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 566102.9637000001,
+        "privateMiB": 317.87109375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 570161.3430000001,
+        "privateMiB": 318.515625,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 15,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 573190.7588000001,
+        "privateMiB": 310.21484375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 573192.8207,
+        "privateMiB": 310.21484375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 577217.9821,
+        "privateMiB": 395.72265625,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 15,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 580269.577,
+        "privateMiB": 392.89453125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 600012.8001000001,
+        "privateMiB": 380.5078125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 603297.2372000001,
+        "privateMiB": 414.390625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 16,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 606118.6223,
+        "privateMiB": 403.296875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 606120.8028000001,
+        "privateMiB": 403.296875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 610187.9214000001,
+        "privateMiB": 323.44921875,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 16,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 613227.6866,
+        "privateMiB": 317.0859375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 613229.3914000001,
+        "privateMiB": 317.0859375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 617254.0357,
+        "privateMiB": 395.77734375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 16,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 620311.2879000001,
+        "privateMiB": 394.75,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 640006.1147,
+        "privateMiB": 256.69140625,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 643278.8278000001,
+        "privateMiB": 311.56640625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 17,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 646119.1077,
+        "privateMiB": 314.2734375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 646122.2143000001,
+        "privateMiB": 314.2734375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 650167.1828000001,
+        "privateMiB": 321.21484375,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 17,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 653195.9107,
+        "privateMiB": 318.40234375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 653197.6122000001,
+        "privateMiB": 318.40625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 657227.6098000001,
+        "privateMiB": 394.91796875,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 17,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 660282.7078000001,
+        "privateMiB": 395.45703125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 680012.9756,
+        "privateMiB": 379.8125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 683280.9433,
+        "privateMiB": 409.015625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 18,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 686132.8018,
+        "privateMiB": 404.77734375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 686135.1314000001,
+        "privateMiB": 405.02734375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 690168.2316,
+        "privateMiB": 412.125,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 18,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 693195.4391000001,
+        "privateMiB": 402.15625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 693197.0786,
+        "privateMiB": 402.16015625,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 697255.2228000001,
+        "privateMiB": 398.5859375,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 18,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 700319.824,
+        "privateMiB": 395.92578125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 720018.3115000001,
+        "privateMiB": 378.765625,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 723302.7191000001,
+        "privateMiB": 407.6015625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 19,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 726123.6862000001,
+        "privateMiB": 399.734375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 726125.6923000001,
+        "privateMiB": 399.734375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 730192.2352000001,
+        "privateMiB": 320.2109375,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 19,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 733233.4164000001,
+        "privateMiB": 315.98828125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 733235.3952,
+        "privateMiB": 315.9921875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 737264.1315,
+        "privateMiB": 396.98828125,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 19,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 740320.1457000001,
+        "privateMiB": 396.578125,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 760007.875,
+        "privateMiB": 259.0234375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 763286.9600000001,
+        "privateMiB": 306.61328125,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 20,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 766100.0560000001,
+        "privateMiB": 311.17578125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 766102.3631000001,
+        "privateMiB": 311.17578125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 770169.6832000001,
+        "privateMiB": 318.4453125,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 20,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 773193.7916000001,
+        "privateMiB": 313.18359375,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 773195.4766,
+        "privateMiB": 313.1875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 777237.9492,
+        "privateMiB": 405.34765625,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 20,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 780250.5184000001,
+        "privateMiB": 400.65234375,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "mesh",
+        "phase": "before",
+        "elapsedMs": 800013.4302000001,
+        "privateMiB": 374.7265625,
+        "domNodes": 1749,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "mesh",
+        "phase": "open",
+        "elapsedMs": 803302.2080000001,
+        "privateMiB": 407.640625,
+        "domNodes": 3850,
+        "workers": 1
+      },
+      {
+        "cycle": 21,
+        "window": "mesh",
+        "phase": "closed",
+        "elapsedMs": 806137.1245,
+        "privateMiB": 407.6171875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "pareto",
+        "phase": "before",
+        "elapsedMs": 806139.5592,
+        "privateMiB": 407.6171875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "pareto",
+        "phase": "open",
+        "elapsedMs": 810205.6482,
+        "privateMiB": 416.1640625,
+        "domNodes": 4403,
+        "workers": 1
+      },
+      {
+        "cycle": 21,
+        "window": "pareto",
+        "phase": "closed",
+        "elapsedMs": 813228.096,
+        "privateMiB": 411.19921875,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "section",
+        "phase": "before",
+        "elapsedMs": 813230.2694000001,
+        "privateMiB": 411.203125,
+        "domNodes": 1748,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "section",
+        "phase": "open",
+        "elapsedMs": 817262.2135000001,
+        "privateMiB": 407.421875,
+        "domNodes": 3253,
+        "workers": 0
+      },
+      {
+        "cycle": 21,
+        "window": "section",
+        "phase": "closed",
+        "elapsedMs": 820302.7691,
+        "privateMiB": 401.7265625,
+        "domNodes": 1749,
+        "workers": 0
+      }
+    ]
+  },
+  "summary": [
+    {
+      "window": "mesh",
+      "cycles": 21,
+      "warmupCycles": 3,
+      "growthMiB": 10.326171875,
+      "growthNodes": 0,
+      "peakOpenMiB": 414.390625,
+      "peakCycleDeltaMiB": 91.0234375,
+      "unreleased": 0,
+      "passed": true
+    },
+    {
+      "window": "pareto",
+      "cycles": 21,
+      "warmupCycles": 3,
+      "growthMiB": 51.359375,
+      "growthNodes": 0,
+      "peakOpenMiB": 416.1640625,
+      "peakCycleDeltaMiB": 11.21875,
+      "unreleased": 0,
+      "passed": true
+    },
+    {
+      "window": "section",
+      "cycles": 21,
+      "warmupCycles": 3,
+      "growthMiB": 7.5546875,
+      "growthNodes": 0,
+      "peakOpenMiB": 407.421875,
+      "peakCycleDeltaMiB": 7.40625,
+      "unreleased": 0,
+      "passed": true
+    }
+  ],
+  "rows": [
+    {
+      "window": "mesh",
+      "cycle": 1,
+      "elapsedMs": 7126.869299999999,
+      "openedMiB": 393.3828125,
+      "closedMiB": 380.54296875,
+      "closedNodes": 1740,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 1,
+      "elapsedMs": 14160.0163,
+      "openedMiB": 376.37890625,
+      "closedMiB": 388.03515625,
+      "closedNodes": 1742,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 1,
+      "elapsedMs": 21230.9234,
+      "openedMiB": 390.1484375,
+      "closedMiB": 393.90625,
+      "closedNodes": 1748,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 2,
+      "elapsedMs": 46091.268599999996,
+      "openedMiB": 302.39453125,
+      "closedMiB": 306.80078125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 2,
+      "elapsedMs": 53163.959899999994,
+      "openedMiB": 315.3828125,
+      "closedMiB": 315.16015625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 2,
+      "elapsedMs": 60223.0156,
+      "openedMiB": 393.703125,
+      "closedMiB": 416.6171875,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 3,
+      "elapsedMs": 86098.04759999999,
+      "openedMiB": 395.48828125,
+      "closedMiB": 386.484375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 3,
+      "elapsedMs": 93175.4483,
+      "openedMiB": 321.80078125,
+      "closedMiB": 310.83203125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 3,
+      "elapsedMs": 100271.7625,
+      "openedMiB": 394.984375,
+      "closedMiB": 393.65625,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 4,
+      "elapsedMs": 126141.94099999999,
+      "openedMiB": 399.6640625,
+      "closedMiB": 390.109375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 4,
+      "elapsedMs": 133216.4251,
+      "openedMiB": 312.73046875,
+      "closedMiB": 306.05078125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 4,
+      "elapsedMs": 140299.7583,
+      "openedMiB": 387.52734375,
+      "closedMiB": 388.078125,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 5,
+      "elapsedMs": 166074.394,
+      "openedMiB": 296.671875,
+      "closedMiB": 302.7890625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 5,
+      "elapsedMs": 173148.0197,
+      "openedMiB": 310.875,
+      "closedMiB": 306.59765625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 5,
+      "elapsedMs": 180218.675,
+      "openedMiB": 402.48828125,
+      "closedMiB": 403.01953125,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 6,
+      "elapsedMs": 206100.6194,
+      "openedMiB": 400.75,
+      "closedMiB": 403.87890625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 6,
+      "elapsedMs": 213187.6284,
+      "openedMiB": 406.46875,
+      "closedMiB": 395.25,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 6,
+      "elapsedMs": 220309.86549999999,
+      "openedMiB": 399.671875,
+      "closedMiB": 392.265625,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 7,
+      "elapsedMs": 246088.1458,
+      "openedMiB": 404.86328125,
+      "closedMiB": 393.75,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 7,
+      "elapsedMs": 253175.359,
+      "openedMiB": 314.41796875,
+      "closedMiB": 308.828125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 7,
+      "elapsedMs": 260267.0451,
+      "openedMiB": 390.3203125,
+      "closedMiB": 389.85546875,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 8,
+      "elapsedMs": 286117.8041,
+      "openedMiB": 299.65234375,
+      "closedMiB": 305.09375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 8,
+      "elapsedMs": 293171.1194,
+      "openedMiB": 312.61328125,
+      "closedMiB": 306.60546875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 8,
+      "elapsedMs": 300289.0803,
+      "openedMiB": 389.44921875,
+      "closedMiB": 389.7421875,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 9,
+      "elapsedMs": 326127.2162,
+      "openedMiB": 405.44140625,
+      "closedMiB": 314.41796875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 9,
+      "elapsedMs": 333197.547,
+      "openedMiB": 315.91796875,
+      "closedMiB": 305.41015625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 9,
+      "elapsedMs": 340318.1691,
+      "openedMiB": 390.5625,
+      "closedMiB": 389.37109375,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 10,
+      "elapsedMs": 366128.6048,
+      "openedMiB": 406.25390625,
+      "closedMiB": 398.16796875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 10,
+      "elapsedMs": 373219.2887,
+      "openedMiB": 316.24609375,
+      "closedMiB": 311.1015625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 10,
+      "elapsedMs": 380304.632,
+      "openedMiB": 392.74609375,
+      "closedMiB": 391.296875,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 11,
+      "elapsedMs": 406130.1388,
+      "openedMiB": 300.59765625,
+      "closedMiB": 305.9453125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 11,
+      "elapsedMs": 413189.1433,
+      "openedMiB": 314.1171875,
+      "closedMiB": 307.234375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 11,
+      "elapsedMs": 420288.869,
+      "openedMiB": 391.109375,
+      "closedMiB": 393.37109375,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 12,
+      "elapsedMs": 446114.6748,
+      "openedMiB": 405.87109375,
+      "closedMiB": 399.58984375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 12,
+      "elapsedMs": 453224.6601,
+      "openedMiB": 318.90625,
+      "closedMiB": 307.99609375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 12,
+      "elapsedMs": 460308.205,
+      "openedMiB": 401.00390625,
+      "closedMiB": 394.046875,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 13,
+      "elapsedMs": 486105.1953,
+      "openedMiB": 403.57421875,
+      "closedMiB": 402.24609375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 13,
+      "elapsedMs": 493170.5654,
+      "openedMiB": 325.4375,
+      "closedMiB": 316.41796875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 13,
+      "elapsedMs": 500267.3632,
+      "openedMiB": 393.88671875,
+      "closedMiB": 392.55859375,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 14,
+      "elapsedMs": 526121.1277000001,
+      "openedMiB": 302.4140625,
+      "closedMiB": 307.80078125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 14,
+      "elapsedMs": 533178.1584000001,
+      "openedMiB": 316.01953125,
+      "closedMiB": 313.48828125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 14,
+      "elapsedMs": 540277.2754,
+      "openedMiB": 393.609375,
+      "closedMiB": 395.48046875,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 15,
+      "elapsedMs": 566099.5306,
+      "openedMiB": 408.02734375,
+      "closedMiB": 317.87109375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 15,
+      "elapsedMs": 573190.7588000001,
+      "openedMiB": 318.515625,
+      "closedMiB": 310.21484375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 15,
+      "elapsedMs": 580269.577,
+      "openedMiB": 395.72265625,
+      "closedMiB": 392.89453125,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 16,
+      "elapsedMs": 606118.6223,
+      "openedMiB": 414.390625,
+      "closedMiB": 403.296875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 16,
+      "elapsedMs": 613227.6866,
+      "openedMiB": 323.44921875,
+      "closedMiB": 317.0859375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 16,
+      "elapsedMs": 620311.2879000001,
+      "openedMiB": 395.77734375,
+      "closedMiB": 394.75,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 17,
+      "elapsedMs": 646119.1077,
+      "openedMiB": 311.56640625,
+      "closedMiB": 314.2734375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 17,
+      "elapsedMs": 653195.9107,
+      "openedMiB": 321.21484375,
+      "closedMiB": 318.40234375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 17,
+      "elapsedMs": 660282.7078000001,
+      "openedMiB": 394.91796875,
+      "closedMiB": 395.45703125,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 18,
+      "elapsedMs": 686132.8018,
+      "openedMiB": 409.015625,
+      "closedMiB": 404.77734375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 18,
+      "elapsedMs": 693195.4391000001,
+      "openedMiB": 412.125,
+      "closedMiB": 402.15625,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 18,
+      "elapsedMs": 700319.824,
+      "openedMiB": 398.5859375,
+      "closedMiB": 395.92578125,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 19,
+      "elapsedMs": 726123.6862000001,
+      "openedMiB": 407.6015625,
+      "closedMiB": 399.734375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 19,
+      "elapsedMs": 733233.4164000001,
+      "openedMiB": 320.2109375,
+      "closedMiB": 315.98828125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 19,
+      "elapsedMs": 740320.1457000001,
+      "openedMiB": 396.98828125,
+      "closedMiB": 396.578125,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 20,
+      "elapsedMs": 766100.0560000001,
+      "openedMiB": 306.61328125,
+      "closedMiB": 311.17578125,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 20,
+      "elapsedMs": 773193.7916000001,
+      "openedMiB": 318.4453125,
+      "closedMiB": 313.18359375,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 20,
+      "elapsedMs": 780250.5184000001,
+      "openedMiB": 405.34765625,
+      "closedMiB": 400.65234375,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "mesh",
+      "cycle": 21,
+      "elapsedMs": 806137.1245,
+      "openedMiB": 407.640625,
+      "closedMiB": 407.6171875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "pareto",
+      "cycle": 21,
+      "elapsedMs": 813228.096,
+      "openedMiB": 416.1640625,
+      "closedMiB": 411.19921875,
+      "closedNodes": 1748,
+      "openedWorkers": 1,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    },
+    {
+      "window": "section",
+      "cycle": 21,
+      "elapsedMs": 820302.7691,
+      "openedMiB": 407.421875,
+      "closedMiB": 401.7265625,
+      "closedNodes": 1749,
+      "openedWorkers": 0,
+      "closedWorkers": 0,
+      "workersRemained": 0
+    }
+  ]
+}
