@@ -7,7 +7,7 @@ function showMobility(){
   dialog(tr('umodView'),'<div class="scienceLab"><small>'+tr('umodHelp')+'</small><div class="measureTools"><select id="umodDopant">'+['B','P','As'].map(s=>opt(s,s)).join('')+'</select><button id="umodCSV">CSV ↓</button></div><div id="umodData" style="overflow:auto"></div></div>');
   function draw(){
     const dopant=$('umodDopant').value;
-    const samples=umodSamples.filter(([a])=>a===dopant[0]);
+    const samples=legacyReference('umodSamples').filter(([a])=>a===dopant[0]);
     const ids=[...new Set(samples.map(v=>v[1]))],colors=['#0058a3','#dd6409','#047561','#ab3686','#6d53be','#6e5a1c'];
     const peak=Math.max(...samples.map(v=>v[3]));
     const rows=Array.from({length:10},(_,i)=>[10**(12+i),...ids.map(id=>samples.find(([a,m,p])=>m===id&&p===12+i)[3])]);

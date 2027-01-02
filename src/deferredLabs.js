@@ -97,6 +97,14 @@ function readDeferredAsset(id){
  return node.textContent;
 }
 
+// These tables are needed only by the scientific sheets and replay passport.
+const legacyReferenceCache=new Map();
+function legacyReference(id){
+ if(!legacyReferenceCache.has(id))
+  legacyReferenceCache.set(id,JSON.parse(readDeferredAsset(id)));
+ return legacyReferenceCache.get(id);
+}
+
 const deferredAssets=typeof module==='undefined'?deferredAssetStore({read:readDeferredAsset}):null;
 
 if(typeof module!=='undefined')module.exports={readDeferredLabs,deferredAssetStore};

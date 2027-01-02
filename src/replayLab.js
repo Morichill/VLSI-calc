@@ -27,7 +27,7 @@ function replayRun(data,signal){
 }
 async function replayEnvironment(){
  return {version:'VLSI Studio 0.35.0',solver:'ICECREM 4.3',core:await replayHash($('worker').textContent),
-  constants:await replayHash(JSON.stringify([impGrid,oxidationRef,thermalRef,epiRef])),
+  constants:await replayHash(JSON.stringify([legacyReference('impGrid'),legacyReference('oxidationRef'),legacyReference('thermalRef'),legacyReference('epiRef')])),
   platform:window.studioDesktop?.platform||navigator.userAgentData?.platform||'browser',
   arch:window.studioDesktop?.architecture||'?',lang:['ru','en','zh'][lang]};
 }

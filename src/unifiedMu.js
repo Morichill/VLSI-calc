@@ -38,7 +38,7 @@ physicsLab({name:'unifiedMu',title:'Подвижность Si|Si mobility|硅迁
  hint:'UMOD — исходные точки Win386 при штатных условиях. K и M — приближения Клаассена для основных носителей и Масетти с одинаковыми поправками Ломбарди и Канали. c — компенсация, Δ — инжекция, r — отношение поперечной подвижности к продольной до поворота.|UMOD shows original Win386 samples at native settings. K and M are majority Klaassen and Masetti approximations with common Lombardi and Canali corrections. c compensation, Δ injection, r transverse to longitudinal ratio before rotation.|UMOD 为原始 Win386 数据。K 和 M 分别为多数载流子 Klaassen 和 Masetti 近似，均使用 Lombardi 和 Canali 修正。c 补偿比，Δ 注入量，r 旋转前横向与纵向迁移率之比。',
  fields:[phTemp,['tag','Si',[['P','P'],['A','As'],['B','B']]],['N','N, cm⁻³',1e16,1e12,1e21],['comp','c',.1,0,.99],['injection','Δ, cm⁻³',0,0,1e20],['normal','E⊥, V/cm',1e4,0,1e7],['E','E∥, V/cm',1000,0,1e6],['ratio','r',1,.01,10],['angle','θ, °',0,-180,180]],
  run(v){
-  const samples=umodSamples.filter(([a])=>a===v.tag);
+  const samples=legacyReference('umodSamples').filter(([a])=>a===v.tag);
   const ids=[...new Set(samples.map(x=>x[1]))];
   const umod=trGrid(10,i=>Object.fromEntries([['lgN',i+12],...ids.map(id=>['U'+id,samples.find(x=>x[1]===id&&x[2]===i+12)[3]])]));
   return {...phMobility(v),umod,ids};

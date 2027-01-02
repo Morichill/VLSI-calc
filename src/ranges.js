@@ -1,5 +1,5 @@
 'use strict';
-const ionOptions=Object.keys(impGrid).map(k=>[k,k]);
+const ionOptions=implantIons.map(k=>[k,k]);
 function rangeAt(rows,e){
   const lo=rows[0][0],hi=rows.at(-1)[0];
   labCheck(e>=lo&&e<=hi,'E ∉ ['+lo+', '+hi+'] keV');
@@ -14,7 +14,7 @@ const rangesSheet={
  fields:[['ion','Ion',ionOptions],['E','E, keV',80,1,7100],['dose','D, cm⁻²',1e15,1,1e22],['medium','Rp',[['1','Si'],['0','SiO₂'],['2','AM']]],['b','b',.65,0,10],['d','d, µm',.1,1e-6,100],
  ['data','E, Rp, σz, σ⊥','']],file:'data',
  run({ion,E,medium,b,d,data,dose}){
-   const source=impGrid[ion],values=rangeAt(source,E);
+   const source=legacyReference('impGrid')[ion],values=rangeAt(source,E);
    const sets=['SiO₂','Si','AM'].map((medium,i)=>{
      const [Rp,sigma,skew,kurt]=values.slice(4*i,4*i+4);
      return {medium,Rp,sigma,skew,kurt,lateral:b*sigma,ratio:Rp/d};
@@ -27,7 +27,7 @@ const rangesSheet={
      comparison={Rp,sigma,lateral,deltaR:Rp-current.Rp,deltaZ:sigma-current.sigma,deltaT:lateral-current.lateral};
    }
    const rows=source.map(([keV,...v])=>({keV,ox_um:v[0],Si_um:v[4],AM_um:v[8],R_um:v[4*medium],sigmaZ_um:v[4*medium+1],sigmaT_um:b*v[4*medium+1],skew:v[4*medium+2],kurt:v[4*medium+3]}));
-   const baseDose=Math.fround(E)>=1000?null:amorphDoses[ion];
+   const baseDose=Math.fround(E)>=1000?null:legacyReference('amorphDoses')[ion];
    const ratio=baseDose===null?5:Math.fround(100*dose/(dose+baseDose));
    return {baseDose,ratio,exact:source.some(x=>x[0]===E),sets,rows,comparison,tab};
  },

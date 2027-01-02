@@ -16,7 +16,7 @@ const pulsesSheet={
      const state=time=>rate?disorder*Math.exp(-rate*time)+growth/rate*(-Math.expm1(-rate*time)):disorder;
      const am=state(t/2),end=state(t);
      disorder=end*Math.exp(-decay*pause);
-     const v=ion==='B'?rangeAt(impGrid.B,E):null;
+     const v=ion==='B'?rangeAt(legacyReference('impGrid').B,E):null;
      const R=v?v[4]:(ion==='Ge'?.00055:.002)*E;
      const components=v?[[R,v[5],1-am],[v[8],v[9],am]]:[[R,.3*R,1]];
      return {ion,E,w,T,t,pause,am,end,after:disorder,components};

@@ -26,7 +26,7 @@ courseLab({name:'simulators',title:'Тренажёры|Simulators|模拟器',
      const x=u-.5;return {x,y:.5-(rsDeviate(x/Math.sqrt(.02*k),'uniform',1)-1)/(2*Math.sqrt(3))};
     }
     case 'implant':case 'graz':{
-     const graz=demo==='graz',[Rp,s]=rangeAt(impGrid.B,80*(graz?1:k)).slice(4);
+     const graz=demo==='graz',[Rp,s]=rangeAt(legacyReference('impGrid').B,80*(graz?1:k)).slice(4);
      const x=.65*u,Q=graz?2.5e15*k:1e14;
      if(!graz){Object.assign(metrics,{Rp,ΔRp:s,'Rp−0.25':Rp-.25});return {x,y:gauss(x,Rp,s,Q)}}
      keys=['Graz','Si'];Object.assign(metrics,{'Rp Graz':.2683,'ΔRp Graz':.0734,'Rp Si':Rp,'Rp−oxide':.1683});

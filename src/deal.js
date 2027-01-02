@@ -1,7 +1,7 @@
 'use strict';
 const trOxGas=['gas','Gas',[['Dry','O₂'],['Wet','H₂O']]];
 const trOxPlane=['plane','Si',[['100','(100)'],['111','(111)']]];
-const trOxRef=(gas,plane,T,mode)=>oxidationRef.find(r=>r.gas===gas&&r.orientation===+plane&&r.T_C===T&&r.mode===mode);
+const trOxRef=(gas,plane,T,mode)=>legacyReference('oxidationRef').find(r=>r.gas===gas&&r.orientation===+plane&&r.T_C===T&&r.mode===mode);
 function trOxParams(gas,plane,T,p){
   const ref=trOxRef(gas,plane,1000,1),d=ref.DG,kelvin=T+273.15;
   const rate=(j)=>d[j]?trAt(d[j],d[j+1],kelvin):Infinity;

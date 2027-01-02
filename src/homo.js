@@ -20,7 +20,7 @@ const homoSheet={
      P=trAdvance(P,h,duration/160,D*1e8/h);
    }
    rows.forEach((q,i)=>{q.B=B[i];q.P=P[i];q.net=P[i]-B[i]});
-   const legacy=epiRef.find(r=>r.time===+ref);
+   const legacy=legacyReference('epiRef').find(r=>r.time===+ref);
    const contrast=legacy.profile.filter(([x])=>x<=.8).map(([x,p])=>({x,P:Math.abs(p)}));
    const imposed=F*duration,fromGas=trDose(rows.map(q=>q.Bgas+q.P0),h);
    return {rows,contrast,calls:legacy.calls,imposed,fromGas,thickness:n*h,v,reaction,dose:trDose(B,h)+trDose(P,h),blur:Math.sqrt(D*duration)*1e7};

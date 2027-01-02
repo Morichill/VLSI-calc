@@ -25,7 +25,7 @@ const fickSheet={
      return {x,C,ref,J_left:flux[i].J,J_right:flux[i+1].J};
    });
    const curve=trGrid(101,i=>{const inv=800/T+i*4/T;return {inv,logD:Math.log10(at(1000/inv))}});
-   const legacy=thermalRef.filter(q=>q[0]==='FNI').map(([, [C],ni])=>({C,ni,log:Math.log10(ni)}));
+   const legacy=legacyReference('thermalRef').filter(q=>q[0]==='FNI').map(([, [C],ni])=>({C,ni,log:Math.log10(ni)}));
    return {legacy,rows,flux,history,D,length:s*Math.SQRT2,curve,error:Math.max(...rows.map(v=>Math.abs(v.C-v.ref)))/rows[0].ref};
  },
  view(r){
