@@ -31,21 +31,33 @@ def summarize(folder):
         if 0<=interval<len(tasks) and event.get('tdur',-1)>=0:
             tasks[interval][event['name']] += event['tdur']/1000
     values = [next(p['seconds'] for p in row['processes'] if p['pid']==pid) for row in rows]
-    cpu = [100000*(bv-av)/(b['mono']-a['mono'])
-           for a,b,av,bv in zip(rows,rows[1:],values,values[1:])]
+    durations = [b['mono']-a['mono'] for a,b in zip(rows,rows[1:])]
+    consumed = [b-a for a,b in zip(values,values[1:])]
+    cpu = [100000*seconds/ms for seconds,ms in zip(consumed,durations)]
     assert all(isfinite(x) and x>=0 for x in cpu)
 
     def peak(i):
-        return {'seconds':i+1, 'cpuPctOfCore':round(cpu[i],3),
+        return {'interval':i+1, 'elapsedMs':round(durations[i],2), 'cpuPctOfCore':round(cpu[i],3),
                 'threadMsByEvent':{name:round(ms,2) for name,ms in sorted(tasks[i].items())}}
 
-    active = cpu[8:18] if samples['mode'] in ('pointer','resize') else cpu
+    interactive = samples['mode'] in ('pointer','resize')
+    epochs = range(8,18) if interactive else range(len(cpu))
+    # Interactive batches hold a fixed number of inputs and may take over one second.
+    # Catch-up samples from earlier traces are too short for an idle comparison.
+    idle = [i for i,ms in enumerate(durations) if (not interactive or i not in epochs) and 750<=ms<=1250]
+    active = list(epochs) if interactive else idle
+    assert active and (not interactive or all(durations[i]>=750 for i in active))
+    valid = sorted(set(idle)|set(active))
+    rates = sorted(cpu[i] for i in active)
     return {'version':samples['version'], 'mode':samples['mode'], 'graphics':samples['graphics'],
             'intervals':len(cpu), 'measuredSeconds':round((rows[-1]['mono']-rows[0]['mono'])/1000,3),
-            'activeMedianPctOfCore':round(median(active),3),
-            'activeP95PctOfCore':round(sorted(active)[ceil(.95*len(active))-1],3),
-            'overallPeak':peak(cpu.index(max(cpu))),
-            'memoryReducerIntervals':[peak(i) for i,t in enumerate(tasks) if t['V8.GCFinalizeMCReduceMemory']],
+            'excludedIntervals':len(cpu)-len(valid),
+            'activeWallSeconds':round(sum(durations[i] for i in active)/1000,3),
+            'activeCpuSeconds':round(sum(consumed[i] for i in active),3),
+            'activeMedianPctOfCore':round(median(rates),3),
+            'activeP95PctOfCore':round(rates[ceil(.95*len(rates))-1],3),
+            'overallPeak':peak(max(valid,key=cpu.__getitem__)),
+            'memoryReducerIntervals':[peak(i) for i in valid if tasks[i]['V8.GCFinalizeMCReduceMemory']],
             'cursorTasksThreadMs':{name:round(sum(t[name] for t in tasks[8:18]),2)
                                    for name in ('EventDispatch','Layout','Paint')} if samples['mode']=='pointer' else None}
 

@@ -56,7 +56,7 @@ async function main() {
    }
    if (mode==='resize' && second>=8 && second<18)
     await page.evaluate(second=>document.body.style.zoom=second%2?'1.01':'1',second);
-   if (second<75) await delay(Math.max(0,rows[0].utc+1000*(second+1)-Date.now()));
+   if (second<75) await delay(Math.max(0,snapshot.utc+1000-Date.now()));
   }
   await fs.writeFile(path.join(folder,'samples.json'),JSON.stringify({version,mode,graphics,rows}),{flag:'wx'});
  } finally {

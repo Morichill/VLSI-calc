@@ -115,6 +115,115 @@ def verify_scroll():
     print(cases,'PRINTWNDPROC scroll dispatches matched')
 
 
+def resize_trace(width, character_width, rows, visible_rows, top):
+    m = Machine()
+    stack = 0xefe00
+    m.w(SP, stack)
+    size = 317<<16 | width
+    m.m.mem_write(stack+8, pack('<IIII', size, 1, 5, 42))
+    for address,value in [(0x7d8a4,rows), (0x7d8ac,17), (0x7d8b0,visible_rows), (0x7d8b4,7), (0x7d8b8,top)]:
+        m.put(address,value)
+    m.m.mem_write(0x7d8c6,pack('<h',character_width))
+    calls = []
+
+    def hook(name,count,r=1):
+        def capture():
+            args = [m.word(m.r(SP)+4*j) for j in range(count,0,-1)]
+            if name in ('SETSCROLLRANGE','SETSCROLLPOS'):
+                args[-2] = signed_word(args[-2])
+            calls.append((name,*args))
+            m.ret(r,count)
+        m.hook(name,capture)
+
+    hook('SETSCROLLRANGE',5)
+    hook('SETSCROLLPOS',4)
+    hook('INVALIDATERECT',3)
+    hook('DEFMDICHILDPROC',4,0x12345678)
+    m.run(sym['PRINTWNDPROC'],0x4e65)
+    assert m.r(SP)==stack and m.r(R[0])==0x12345678
+    assert m.word(0x7d8b4)==7 and m.word(0x7d8b0)==visible_rows
+    return (signed_word(m.word(0x7d8ac)),m.word(0x7d8b8),calls)
+
+
+def verify_resize():
+    states=((0,3,0),(4,7,2),(4,4,0),(4,4,1),(24,9,0),(24,9,15),(24,9,18),(70000,3,70001))
+    cases=list(product((0,9,10,153,512,65535),(5,8,17),states))
+    for width,char_width,(rows,visible_rows,top) in cases:
+        last = max(0,rows-visible_rows)
+        # WM_SIZE sets the horizontal range using the previously stored row capacity.
+        calls = [('SETSCROLLRANGE',42,0,0,signed_word(last),1)]
+        if visible_rows<=rows and top>last:
+            calls.extend([('SETSCROLLPOS',42,1,signed_word(last),1),('INVALIDATERECT',42,0,1)])
+        calls.append(('DEFMDICHILDPROC',42,5,1,317<<16 | width))
+        expected = (trunc((width-10)/char_width),min(top,last),calls)
+        actual = resize_trace(width,char_width,rows,visible_rows,top)
+        assert actual==expected,(width,char_width,rows,visible_rows,top,actual,expected)
+    print(len(cases),'PRINTWNDPROC resize dispatches matched')
+
+
+def create_trace(first_font, selected_font, size, columns, rows, child_ids):
+    m = Machine()
+    stack = 0xefe00
+    m.w(SP, stack)
+    m.m.mem_write(stack+8, pack('<IIII', 0x9800, 0, 1, 42))
+    for address,value in [(0x7d832,91), (0x7d8a0,columns), (0x7d8a4,rows), (0x7d8b8,15), (0x7d8b4,7)]:
+        m.put(address,value)
+    calls = []
+    fonts = iter((first_font,selected_font))
+    children = iter(child_ids)
+
+    def hook(name,count,r=1):
+        def capture():
+            args = [m.word(m.r(SP)+4*j) for j in range(count,0,-1)]
+            result = r
+            if name=='GETTEXTMETRICS':
+                height,leading,width = next(fonts)
+                m.m.mem_write(args[1],pack('<hhhhhh',height,0,0,0,leading,width))
+                args[1] = 'METRICS'
+            elif name=='GETCLIENTRECT':
+                m.m.mem_write(args[1],pack('<hhhh',0,0,*size))
+                args[1] = 'RECT'
+            elif name=='CREATEWINDOW':
+                args[:2] = map(m.string,args[:2])
+                result = next(children)
+            calls.append((name,*args))
+            m.ret(result,count)
+        m.hook(name,capture)
+
+    for name,count,result in [('GETDC',1,7),('GETTEXTMETRICS',2,1),('CREATEWINDOW',11,0),
+                              ('GETSTOCKOBJECT',1,21),('SELECTOBJECT',2,19),('RELEASEDC',2,1),
+                              ('GETCLIENTRECT',2,1),('SETSCROLLRANGE',5,1)]:
+        hook(name,count,result)
+    m.run(sym['PRINTWNDPROC'],0x4d9b)
+    assert m.r(SP)==stack and m.r(R[0])==0
+    assert m.word(0x7d8b8)==m.word(0x7d8b4)==0
+    return (m.word(0x7d8ac),m.word(0x7d8b0),m.word(0x7d8e2)&0xffff,m.word(0x7d8e0)&0xffff,calls)
+
+
+def verify_create():
+    cases=list(product(((12,3,7),(13,4,8)),((9,2,6),(12,4,8)),
+                       ((0,0),(137,113),(640,480)),((0,0),(6,2),(80,24)),((0x12340031,0xabcd0032),(0,0))))
+    for initial,selected,(width,height),(columns,rows),children in cases:
+        toolbar = initial[0]+initial[1]
+        button_height,button_width = trunc(1.5*toolbar),10*initial[2]
+        visible_columns = trunc((width-10)/selected[2])
+        visible_rows = trunc((height-10-1.5*toolbar)/(selected[0]+selected[1]))
+        calls = [
+            ('GETDC',42), ('GETTEXTMETRICS',7,'METRICS'),
+            ('CREATEWINDOW','Button','Close',0x50000001,0,0,button_width,button_height,42,1,91,0),
+            ('CREATEWINDOW','Button','&Print',0x50000000,button_width,0,button_width,button_height,42,1501,91,0),
+            ('GETSTOCKOBJECT',10), ('SELECTOBJECT',7,21), ('GETTEXTMETRICS',7,'METRICS'),
+            ('RELEASEDC',42,7), ('GETCLIENTRECT',42,'RECT'),
+            ('SETSCROLLRANGE',42,0,0,max(0,columns-visible_columns),0),
+            ('SETSCROLLRANGE',42,1,0,max(0,rows-visible_rows),0),
+        ]
+        expected = (visible_columns&0xffffffff,visible_rows&0xffffffff,
+                    children[0]&0xffff,children[1]&0xffff,calls)
+        actual = create_trace(initial,selected,(width,height),columns,rows,children)
+        assert actual==expected,(initial,selected,width,height,columns,rows,children,actual,expected)
+    print(len(cases),'PRINTWNDPROC creation dispatches matched')
+
+
 if __name__=='__main__':
     cases=list(product((0,1,3,5),(0,1,8,79),((9,0,5),(13,3,8)),(0,7,19)))
     for row,column,(height,leading,width),toolbar in cases:
@@ -128,3 +237,5 @@ if __name__=='__main__':
         assert actual==expected,(row,column,height,leading,width,toolbar,actual,expected)
     print(len(cases),'PRINTWNDPROC paint traces matched')
     verify_scroll()
+    verify_resize()
+    verify_create()
